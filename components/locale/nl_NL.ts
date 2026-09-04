@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Transparant',
     singleColor: 'Enkele kleur',
     gradientColor: 'Kleurverloop',
+    clear: 'Kleur wissen',
   },
   Input: {
     otpCell: 'Teken ${index} van ${total}',
