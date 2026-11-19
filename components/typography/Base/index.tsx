@@ -210,6 +210,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   const typographyRef = React.useRef<HTMLElement>(null);
   const editIconRef = React.useRef<HTMLButtonElement>(null);
   const editClickEventRef = React.useRef<React.MouseEvent | null>(null);
+  const expandIconRef = React.useRef<HTMLButtonElement>(null);
 
   const [mergedClassNames, mergedStyles, prefixCls, direction, rootPrefixCls] =
     useTypographySemantic(customizePrefixCls, classNames, styles, typographyDirection, props);
@@ -454,15 +455,13 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       <button
         type="button"
         key="expand"
+        ref={expandIconRef}
         className={clsx(
           `${prefixCls}-${expanded ? 'collapse' : 'expand'}`,
           mergedClassNames.action,
         )}
         style={mergedStyles.action}
-        onClick={(e) => {
-          e.stopPropagation();
-          onExpandClick(e!, { expanded: !expanded });
-        }}
+        onClick={(e) => onExpandClick(e!, { expanded: !expanded })}
         aria-label={expanded ? textLocale.collapse : textLocale?.expand}
       >
         {isFunction(symbol) ? symbol(expanded) : symbol}
@@ -606,7 +605,11 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
             onClick={(e) => {
               // Skip if the click event is already marked as handled by the edit icon
               if (triggerType.includes('text') && editClickEventRef.current !== e) {
-                onEditClick(e);
+                // Skip if click on the expand/collapse icon
+                const fromExpandIcon = !!expandIconRef.current?.contains(e.target as Node);
+                if (!fromExpandIcon) {
+                  onEditClick(e);
+                }
               }
               onClick?.(e);
             }}
