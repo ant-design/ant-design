@@ -48,22 +48,16 @@ export function getOverflowOptions(
       baseOverflow.shiftX = true;
       baseOverflow.adjustX = true;
       break;
+
+    default:
+      baseOverflow.adjustX = true;
+      baseOverflow.adjustY = true;
   }
 
-  const mergedOverflow = {
+  return {
     ...baseOverflow,
     ...overflow,
   };
-
-  // Support auto shift
-  if (!mergedOverflow.shiftX && mergedOverflow.adjustX === undefined) {
-    mergedOverflow.adjustX = true;
-  }
-  if (!mergedOverflow.shiftY && mergedOverflow.adjustY === undefined) {
-    mergedOverflow.adjustY = true;
-  }
-
-  return mergedOverflow;
 }
 
 type PlacementType = keyof BuildInPlacements;
