@@ -34,6 +34,10 @@ const serializer = <T>(value: T): string | undefined => {
   }
 };
 
+const isCustomEvent = <T>(event: Event): event is CustomEvent<T> => {
+  return event instanceof CustomEvent && event.detail;
+};
+
 const notifyChange = (key: string) => {
   window.dispatchEvent(new CustomEvent<string>(CHANGE_EVENT, { detail: key }));
 };
@@ -60,9 +64,9 @@ const useLocalStorage = <T>(key: string, options: Options<T>): UseLocalStorageRe
           onChange();
         }
       };
-      // 当前页面通过本 Hook 进行的修改。
+      // 当前页面通过本 Hook 进行的修改
       const onLocalChange = (event: Event) => {
-        if ((event as CustomEvent<string>).detail === key) {
+        if (isCustomEvent<string>(event) && event.detail === key) {
           onChange();
         }
       };
