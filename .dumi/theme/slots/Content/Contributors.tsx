@@ -133,6 +133,7 @@ const Contributors: React.FC<ContributorsProps> = (props) => {
         </Button>
       </Flex>
       <Modal
+        destroyOnHidden
         title={label}
         open={open}
         onCancel={() => setOpen(false)}
