@@ -165,7 +165,7 @@ const CheckboxGroup = React.forwardRef(
         ? memoizedOptions.map((option) => (
             <Checkbox
               prefixCls={prefixCls}
-              key={option.value.toString()}
+              key={`${typeof option.value}:${String(option.value)}`}
               disabled={'disabled' in option ? option.disabled : restProps.disabled}
               value={option.value}
               checked={mergedValue.includes(option.value)}
