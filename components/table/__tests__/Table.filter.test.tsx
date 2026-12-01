@@ -52,6 +52,36 @@ describe('Table.filter', () => {
     { key: 3, name: 'Jerry' },
   ];
 
+  it('keeps class instances when filtering flat records', () => {
+    class Invoice {
+      constructor(readonly key: number) {}
+
+      get reference() {
+        return `INV-${this.key}`;
+      }
+    }
+
+    const invoices = [new Invoice(1), new Invoice(2)];
+    const { getByText, queryByText } = render(
+      <Table<Invoice>
+        dataSource={invoices}
+        columns={[
+          {
+            title: 'Reference',
+            dataIndex: 'reference',
+            filters: [{ text: 'Second invoice', value: 'INV-2' }],
+            defaultFilteredValue: ['INV-2'],
+            onFilter: (value, invoice) => invoice.reference === value,
+            render: (_, invoice) => invoice.reference,
+          },
+        ]}
+      />,
+    );
+
+    expect(getByText('INV-2')).toBeInTheDocument();
+    expect(queryByText('INV-1')).toBeNull();
+  });
+
   const longData: Record<'key' | 'name', string>[] = [];
   for (let i = 0; i < 100; i += 1) {
     longData.push({ key: i.toString(), name: 'name' });
