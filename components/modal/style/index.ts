@@ -149,6 +149,11 @@ export const genModalMaskStyle: GenerateStyle<TokenWithCommonCls<AliasToken>> = 
           userSelect: 'none',
         },
 
+        [`${componentCls}${antCls}-zoom-enter-active, ${componentCls}${antCls}-zoom-appear-active`]:
+          {
+            opacity: 1,
+          },
+
         // https://github.com/ant-design/ant-design/issues/37329
         // https://github.com/ant-design/ant-design/issues/40272
         [`${componentCls}${antCls}-zoom-leave ${componentCls}-container`]: {
