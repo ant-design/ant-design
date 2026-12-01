@@ -167,6 +167,10 @@ export const genModalMaskStyle: GenerateStyle<TokenWithCommonCls<AliasToken>> = 
           backgroundColor: token.colorBgMask,
           pointerEvents: 'none',
 
+          [`&${antCls}-fade-enter-active, &${antCls}-fade-appear-active`]: {
+            opacity: 1,
+          },
+
           [`&${componentCls}-mask-blur`]: {
             backdropFilter: 'blur(4px)',
           },
