@@ -1,4 +1,5 @@
 import React from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { SmileOutlined } from '@ant-design/icons';
 
 import Tree from '..';
@@ -10,6 +11,29 @@ import type { AntTreeNodeProps } from '../Tree';
 const { TreeNode } = Tree;
 
 describe('Tree', () => {
+  it.each([
+    ['uses colorSplit by default', undefined, '#345678'],
+    ['uses the configured treeScrollBg', '#e6f4ff', '#e6f4ff'],
+  ])('%s for the virtual scrollbar background', (_, treeScrollBg, expected) => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <ConfigProvider
+          theme={{
+            token: { colorSplit: '#345678' },
+            components: treeScrollBg ? { Tree: { treeScrollBg } } : undefined,
+          }}
+        >
+          <Tree height={100} treeData={[{ key: '1', title: 'Node' }]} />
+        </ConfigProvider>
+      </StyleProvider>,
+    );
+
+    const styleText = extractStyle(cache, { plain: true });
+    expect(styleText).toContain('--rc-virtual-list-scrollbar-bg:var(--ant-tree-tree-scroll-bg);');
+    expect(styleText).toContain(`--ant-tree-tree-scroll-bg:${expected};`);
+  });
+
   it('icon and switcherIcon of Tree with showLine should render correctly', () => {
     const { asFragment } = render(
       <Tree showLine showIcon>
