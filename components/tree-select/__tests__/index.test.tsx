@@ -14,12 +14,32 @@ import Input from '../../input';
 import jaJP from '../../locale/ja_JP';
 import zhCN from '../../locale/zh_CN';
 import Space from '../../space';
+import theme from '../../theme';
 import type { AntTreeNodeProps } from '../../tree';
 
 describe('TreeSelect', () => {
   focusTest(TreeSelect, { refFocus: true });
   mountTest(TreeSelect);
   rtlTest(TreeSelect);
+
+  it('keeps the dark scrollbar color with a custom prefixCls', () => {
+    const treeData = [{ value: 'leaf', title: 'Leaf' }];
+    const { container } = render(
+      <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
+        <TreeSelect open treeData={treeData} />
+        <TreeSelect open prefixCls="demo-select" treeData={treeData} />
+      </ConfigProvider>,
+    );
+
+    const getScrollbarColor = (prefix: string) =>
+      getComputedStyle(container.querySelector(`.${prefix}-tree`)!).getPropertyValue(
+        '--rc-virtual-list-scrollbar-bg',
+      );
+    const defaultColor = getScrollbarColor('ant-select');
+
+    expect(defaultColor).toBeTruthy();
+    expect(getScrollbarColor('demo-select')).toBe(defaultColor);
+  });
 
   describe('TreeSelect Custom Icons', () => {
     it('should support customized icons', () => {
