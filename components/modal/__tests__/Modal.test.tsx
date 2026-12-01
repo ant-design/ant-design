@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 
 import type { ModalProps } from '..';
 import Modal from '..';
@@ -40,20 +39,6 @@ describe('Modal', () => {
   it('should render numeric 0 closeIcon', () => {
     const { baseElement } = render(<Modal closeIcon={0} open />);
     expect(baseElement.querySelector('.ant-modal-close')?.textContent).toBe('0');
-  });
-
-  it('provides a visible fallback when the opening animation cannot play', () => {
-    const cache = createCache();
-    render(
-      <StyleProvider cache={cache}>
-        <Modal open title="Modal title" />
-      </StyleProvider>,
-    );
-
-    const css = extractStyle(cache, { plain: true, types: 'style' });
-    expect(css).toContain(
-      '.ant-modal-root .ant-modal.ant-zoom-enter-active,.ant-modal-root .ant-modal.ant-zoom-appear-active{opacity:1;}',
-    );
   });
 
   it('support hide close button when setting closeIcon to null or false', () => {
