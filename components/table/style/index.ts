@@ -482,7 +482,7 @@ export const prepareComponentToken: GetDefaultToken<'Table'> = (token) => {
     filterDropdownBg: colorBgContainer,
     expandIconBg: colorBgContainer,
     selectionColumnWidth: controlHeight,
-    tableScrollBg: 'initial',
+    tableScrollBg: token.colorSplit,
     stickyScrollBarBg: colorTextPlaceholder,
     stickyScrollBarBorderRadius: 100,
     expandIconMarginTop:
@@ -510,7 +510,6 @@ export default genStyleHooks(
   (token) => {
     const {
       colorTextHeading,
-      colorSplit,
       colorBgContainer,
       controlInteractiveSize: checkboxSize,
       headerBg,
@@ -588,8 +587,6 @@ export default genStyleHooks(
       tableScrollThumbSize: 8, // Mac scroll bar size
       tableScrollThumbBg: stickyScrollBarBg,
       tableScrollThumbBgHover: colorTextHeading,
-      // Resolve colorSplit on the scrollbar so local CSS variable overrides still apply.
-      tableScrollBg: token.tableScrollBg.replace(')', `, ${colorSplit})`),
     });
 
     return [
