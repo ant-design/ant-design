@@ -20,6 +20,11 @@ export interface ComponentToken {
    * @descEN Horizontal padding of a list item.
    */
   itemPaddingInline: number;
+  /**
+   * @desc 虚拟列表滚动条滑块背景色，默认取 colorSplit
+   * @descEN Background of the virtual scrollbar thumb. Defaults to colorSplit.
+   */
+  listyScrollBg: string;
 }
 
 type ListyToken = FullToken<'Listy'>;
@@ -32,7 +37,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       ...resetComponent(token),
       position: 'relative',
       // fix https://github.com/ant-design/ant-design/issues/59633
-      ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
+      ['--rc-virtual-list-scrollbar-bg' as const]: token.listyScrollBg,
       color: token.colorText,
       fontSize: token.fontSize,
       lineHeight: token.lineHeight,
@@ -109,6 +114,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
 export const prepareComponentToken: GetDefaultToken<'Listy'> = (token) => ({
   itemPaddingBlock: token.paddingSM,
   itemPaddingInline: token.padding,
+  listyScrollBg: token.colorSplit,
 });
 
 export default genStyleHooks('Listy', genListyStyle, prepareComponentToken);

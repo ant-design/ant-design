@@ -73,10 +73,37 @@ describe('Listy', () => {
   // https://github.com/ant-design/ant-design/issues/59633
   it('uses colorSplit for the virtual scrollbar background', () => {
     const cache = createCache();
-    render(<StyleProvider cache={cache}>{renderListy({ virtual: true })}</StyleProvider>);
+    render(
+      <StyleProvider cache={cache}>
+        <ConfigProvider theme={{ token: { colorSplit: '#345678' } }}>
+          {renderListy({ virtual: true })}
+        </ConfigProvider>
+      </StyleProvider>,
+    );
 
     const styleText = extractStyle(cache, { plain: true });
 
-    expect(styleText).toContain('--rc-virtual-list-scrollbar-bg:var(--ant-color-split);');
+    expect(styleText).toContain('--ant-listy-listy-scroll-bg:#345678;');
+    expect(styleText).toContain('--rc-virtual-list-scrollbar-bg:var(--ant-listy-listy-scroll-bg);');
+  });
+
+  it('customizes the virtual scrollbar background with listyScrollBg', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <ConfigProvider
+          theme={{
+            token: { colorSplit: '#345678' },
+            components: { Listy: { listyScrollBg: '#e6f4ff' } },
+          }}
+        >
+          {renderListy({ virtual: true })}
+        </ConfigProvider>
+      </StyleProvider>,
+    );
+
+    const styleText = extractStyle(cache, { plain: true });
+
+    expect(styleText).toContain('--ant-listy-listy-scroll-bg:#e6f4ff;');
   });
 });
