@@ -628,6 +628,89 @@ describe('Form', () => {
         iframe.remove();
       }
     });
+
+    it.each([
+      {
+        scenario: 'an outer container clips a field visible in an inner container',
+        innerTop: 120,
+        fieldTop: 130,
+        outerScrollable: true,
+        expected: [{ container: 'outer', top: 50 }],
+      },
+      {
+        scenario: 'an inner scroll moves the field outside the viewport',
+        innerTop: 581,
+        fieldTop: 580,
+        outerScrollable: false,
+        expected: [
+          { container: 'inner', top: 399 },
+          { container: 'viewport', top: 1 },
+        ],
+      },
+      {
+        scenario: 'an inner scroll brings the field inside the viewport',
+        innerTop: 480,
+        fieldTop: 590,
+        outerScrollable: false,
+        expected: [{ container: 'inner', top: 430 }],
+      },
+    ])(
+      'should scroll only as needed when $scenario',
+      ({ innerTop, fieldTop, outerScrollable, expected }) => {
+        const iframe = document.createElement('iframe');
+        document.body.appendChild(iframe);
+        const iframeDoc = iframe.contentDocument!;
+        Object.defineProperty(iframe.contentWindow, 'innerHeight', { value: 600 });
+        const formRef = React.createRef<FormInstance>();
+        const { unmount } = render(
+          createPortal(
+            <Form ref={formRef} name="frame">
+              <div id="outer" style={{ overflow: outerScrollable ? 'auto' : 'visible' }}>
+                <div id="inner" style={{ overflow: 'auto' }}>
+                  <Form.Item name="test">
+                    <Input />
+                  </Form.Item>
+                </div>
+              </div>
+            </Form>,
+            iframeDoc.body,
+          ),
+        );
+
+        try {
+          const outer = iframeDoc.getElementById('outer')!;
+          const inner = iframeDoc.getElementById('inner')!;
+          const field = iframeDoc.getElementById('frame_test')!;
+          for (const [container, top] of [
+            [outer, 0],
+            [inner, innerTop],
+          ] as const) {
+            Object.defineProperties(container, {
+              clientHeight: { value: 100 },
+              clientWidth: { value: 100 },
+              scrollHeight: { value: 800 },
+            });
+            jest
+              .spyOn(container, 'getBoundingClientRect')
+              .mockReturnValue(new DOMRect(0, top, 100, 100));
+          }
+          inner.scrollTop = 400;
+          jest
+            .spyOn(field, 'getBoundingClientRect')
+            .mockReturnValue(new DOMRect(0, fieldTop, 50, 20));
+          const behavior = jest.fn((actions: { el: Element; top: number }[]) =>
+            actions.map(({ el, top }) => ({ container: el.id || 'viewport', top })),
+          );
+
+          formRef.current!.scrollToField('test', { behavior });
+
+          expect(behavior).toHaveReturnedWith(expected);
+        } finally {
+          unmount();
+          iframe.remove();
+        }
+      },
+    );
   });
 
   describe('scrollToField with focus', () => {

@@ -59,8 +59,6 @@ export default function scrollInFrame(node: Element, view: Window, options: Scro
   let targetBottom = rect.bottom + (Number.parseFloat(style.scrollMarginBottom) || 0);
   let targetLeft = rect.left - (Number.parseFloat(style.scrollMarginLeft) || 0);
   let targetRight = rect.right + (Number.parseFloat(style.scrollMarginRight) || 0);
-  const inViewport =
-    rect.top >= 0 && rect.bottom <= height && rect.left >= 0 && rect.right <= width;
   const actions: { el: Element; top: number; left: number }[] = [];
   const continuePast = isFunction(boundary) ? boundary : (element: Element) => element !== boundary;
   const rootStyle = view.getComputedStyle(doc.documentElement);
@@ -103,13 +101,15 @@ export default function scrollInFrame(node: Element, view: Window, options: Scro
 
     if (
       scrollMode === 'if-needed' &&
-      inViewport &&
-      rect.top >= topEdge &&
-      rect.bottom <= bottomEdge &&
-      rect.left >= leftEdge &&
-      rect.right <= rightEdge
+      targetTop >= topEdge &&
+      targetBottom <= bottomEdge &&
+      targetLeft >= leftEdge &&
+      targetRight <= rightEdge
     ) {
-      break;
+      if (viewport) {
+        break;
+      }
+      continue;
     }
 
     const currentTop = viewport ? view.scrollY : parent.scrollTop;
@@ -140,6 +140,8 @@ export default function scrollInFrame(node: Element, view: Window, options: Scro
   if (isFunction(behavior)) {
     behavior(actions);
   } else {
-    actions.forEach(({ el, top, left }) => el.scroll({ top, left, behavior }));
+    actions.forEach(({ el, top, left }) => {
+      el.scroll({ top, left, behavior });
+    });
   }
 }
