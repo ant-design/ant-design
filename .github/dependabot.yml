@@ -31,6 +31,9 @@ updates:
       - dependency-name: "rc-*"
       - dependency-name: "@rc-component*"
       - dependency-name: "@ant-design*"
+      # Hold major version upgrades for `@babel/*` (e.g. 7 -> 8), minor and patch updates are still allowed
+      - dependency-name: "@babel/*"
+        update-types: [version-update:semver-major]
       - dependency-name: dayjs
         versions: [1.x]
 
