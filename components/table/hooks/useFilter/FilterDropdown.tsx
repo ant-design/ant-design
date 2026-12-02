@@ -107,15 +107,18 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
     }
 
     const Component = filterMultiple ? Checkbox : Radio;
+    const checked = filteredKeys.includes(key);
 
     const item = {
       key: filter.value !== undefined ? key : index,
       label: (
         <>
-          <Component checked={filteredKeys.includes(key)} />
+          <Component checked={checked} />
           <span>{filter.text}</span>
         </>
       ),
+      role: filterMultiple ? 'menuitemcheckbox' : 'menuitemradio',
+      'aria-checked': checked,
     };
     if (normalizedSearchValue) {
       if (isFunction(filterSearch)) {
