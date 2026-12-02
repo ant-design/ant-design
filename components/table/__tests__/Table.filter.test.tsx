@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import type { ColumnGroupType, ColumnType, TableProps } from '..';
 import Table from '..';
 import { resetWarned } from '../../_util/warning';
-import { act, fireEvent, render, waitFakeTimer, waitFor } from '../../../tests/utils';
+import { act, fireEvent, render, waitFakeTimer, waitFor, within } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 import Input from '../../input';
@@ -183,6 +183,77 @@ describe('Table.filter', () => {
     fireEvent.click(container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
     await waitFor(() =>
       expect(container.querySelector('.ant-table-filter-dropdown')).toMatchSnapshot(),
+    );
+  });
+
+  it('exposes filter option checked state to assistive technologies', () => {
+    const filters: ColumnFilterItem[] = [
+      { text: 'Boy', value: 'boy' },
+      { text: 'Girl', value: 'girl' },
+    ];
+
+    const openFilter = (filterMultiple: boolean) => {
+      const view = render(
+        createTable({
+          columns: [
+            {
+              ...column,
+              filters,
+              filterMultiple,
+            },
+          ],
+        }),
+      );
+      fireEvent.click(view.container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
+      return view;
+    };
+
+    const multiple = openFilter(true);
+    const multipleMenu = within(multiple.container);
+
+    expect(multipleMenu.getByRole('menuitemcheckbox', { name: 'Boy' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    expect(multipleMenu.getByRole('menuitemcheckbox', { name: 'Girl' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+
+    fireEvent.click(multipleMenu.getByRole('menuitemcheckbox', { name: 'Boy' }));
+
+    expect(multipleMenu.getByRole('menuitemcheckbox', { name: 'Boy' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(multipleMenu.getByRole('menuitemcheckbox', { name: 'Girl' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+
+    multiple.unmount();
+
+    const single = openFilter(false);
+    const singleMenu = within(single.container);
+
+    expect(singleMenu.getByRole('menuitemradio', { name: 'Boy' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    expect(singleMenu.getByRole('menuitemradio', { name: 'Girl' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+
+    fireEvent.click(singleMenu.getByRole('menuitemradio', { name: 'Boy' }));
+
+    expect(singleMenu.getByRole('menuitemradio', { name: 'Boy' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(singleMenu.getByRole('menuitemradio', { name: 'Girl' })).toHaveAttribute(
+      'aria-checked',
+      'false',
     );
   });
 
