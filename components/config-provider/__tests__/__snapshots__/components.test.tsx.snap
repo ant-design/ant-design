@@ -25489,9 +25489,10 @@ exports[`ConfigProvider components Table configProvider 1`] = `
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               class="config-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -25796,9 +25797,10 @@ exports[`ConfigProvider components Table configProvider componentDisabled 1`] = 
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               class="config-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -26105,9 +26107,10 @@ exports[`ConfigProvider components Table configProvider componentSize large 1`] 
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               class="config-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -26412,9 +26415,10 @@ exports[`ConfigProvider components Table configProvider componentSize medium 1`]
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               class="config-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -26719,9 +26723,10 @@ exports[`ConfigProvider components Table configProvider componentSize small 1`] 
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               class="config-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -27026,9 +27031,10 @@ exports[`ConfigProvider components Table normal 1`] = `
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -27333,9 +27339,10 @@ exports[`ConfigProvider components Table prefixCls 1`] = `
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
