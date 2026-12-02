@@ -46,9 +46,10 @@ Common props ref：[Common props](/docs/react/common-props)
 | mask | Whether to enable masking, change mask style and fill color by pass custom props | `boolean \| { style?: React.CSSProperties; color?: string; }` | `true` |  | × |
 | type | Type, affects the background color and text color | `default` \| `primary` | `default` |  | × |
 | open | Open tour | `boolean` | - |  | × |
-| onChange | Callback when the step changes. Current is the previous step | `(current: number) => void` | - |  | × |
+| onChange | Callback when the step changes. `current` is the new step | `(current: number) => void` | - |  | × |
 | current | What is the current step | `number` | - |  | × |
 | scrollIntoViewOptions | support pass custom scrollIntoView options | `boolean \| ScrollIntoViewOptions` | `true` | 5.2.0 | × |
+| steps | The steps of the tour | [TourStep](#tourstep)\[] | - |  | × |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | indicatorsRender | custom indicator | `(current: number, total: number) => ReactNode` | - | 5.2.0 | × |
 | actionsRender | custom action | `(originNode: ReactNode, info: { current: number, total: number }) => ReactNode` | - | 5.25.0 | × |
