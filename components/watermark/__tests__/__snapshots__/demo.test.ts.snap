@@ -891,7 +891,7 @@ exports[`renders components/watermark/demo/debug.tsx correctly 1`] = `
                   <tr
                     aria-hidden="true"
                     class="ant-table-measure-row"
-                    style="height:0"
+                    style="height:0;visibility:hidden"
                   >
                     <td
                       style="padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0"
