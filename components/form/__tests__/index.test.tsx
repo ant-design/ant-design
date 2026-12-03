@@ -629,6 +629,57 @@ describe('Form', () => {
       }
     });
 
+    it.each(['container', 'viewport'])('should scroll left in an RTL iframe %s', (target) => {
+      const iframe = document.createElement('iframe');
+      document.body.appendChild(iframe);
+      const iframeDoc = iframe.contentDocument!;
+      const isViewport = target === 'viewport';
+      const root = iframeDoc.documentElement;
+      if (isViewport) {
+        root.style.direction = 'rtl';
+        Object.defineProperty(iframe.contentWindow, 'innerWidth', { value: 100 });
+      }
+      const formRef = React.createRef<FormInstance>();
+      const { unmount } = render(
+        createPortal(
+          <Form ref={formRef} name="frame">
+            <div id="scroll-container" style={{ direction: 'rtl', overflow: 'auto' }}>
+              <Form.Item name="test">
+                <Input />
+              </Form.Item>
+            </div>
+          </Form>,
+          iframeDoc.body,
+        ),
+      );
+
+      try {
+        const scroller = isViewport ? root : iframeDoc.getElementById('scroll-container')!;
+        const field = iframeDoc.getElementById('frame_test')!;
+        const scroll = jest.fn();
+        scroller.scroll = scroll;
+        Object.defineProperties(scroller, {
+          clientHeight: { value: 100 },
+          clientWidth: { value: 100 },
+          scrollWidth: { value: 300 },
+        });
+        jest.spyOn(scroller, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 100));
+        const measureField = jest.spyOn(field, 'getBoundingClientRect');
+        measureField.mockReturnValue(new DOMRect(-150, 20, 50, 20));
+        const behavior = jest.fn();
+
+        formRef.current!.scrollToField('test', { boundary: scroller, behavior });
+        expect(behavior).toHaveBeenCalledWith([{ el: scroller, top: 0, left: -150 }]);
+
+        measureField.mockReturnValue(new DOMRect(-250, 20, 50, 20));
+        formRef.current!.scrollToField('test', { boundary: scroller });
+        expect(scroll).toHaveBeenCalledWith({ top: 0, left: -200, behavior: undefined });
+      } finally {
+        unmount();
+        iframe.remove();
+      }
+    });
+
     it.each([
       {
         scenario: 'an outer container clips a field visible in an inner container',

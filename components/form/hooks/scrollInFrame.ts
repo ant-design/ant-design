@@ -115,7 +115,12 @@ export default function scrollInFrame(node: Element, view: Window, options: Scro
     const currentTop = viewport ? view.scrollY : parent.scrollTop;
     const currentLeft = viewport ? view.scrollX : parent.scrollLeft;
     const maxTop = viewport ? Infinity : parent.scrollHeight - parent.clientHeight;
-    const maxLeft = viewport ? Infinity : parent.scrollWidth - parent.clientWidth;
+    const { direction, writingMode } = viewport ? rootStyle : parentStyle;
+    const scrollsLeft =
+      writingMode.endsWith('-rl') ||
+      ((!writingMode || writingMode === 'horizontal-tb') && direction === 'rtl');
+    const horizontalRange =
+      viewport && !scrollsLeft ? Infinity : parent.scrollWidth - parent.clientWidth;
     const dy = scaleY
       ? getScrollDelta(targetTop, targetBottom, topEdge, bottomEdge, block) / scaleY
       : 0;
@@ -123,7 +128,9 @@ export default function scrollInFrame(node: Element, view: Window, options: Scro
       ? getScrollDelta(targetLeft, targetRight, leftEdge, rightEdge, inline) / scaleX
       : 0;
     const top = Math.max(0, Math.min(maxTop, currentTop + dy));
-    const left = Math.max(0, Math.min(maxLeft, currentLeft + dx));
+    const left = scrollsLeft
+      ? Math.min(0, Math.max(-horizontalRange, currentLeft + dx))
+      : Math.max(0, Math.min(horizontalRange, currentLeft + dx));
 
     actions.push({ el: parent, top, left });
     if (viewport) {
