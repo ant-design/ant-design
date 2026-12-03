@@ -624,6 +624,20 @@ describe('Tag', () => {
 
       expect(container.querySelector('.ant-tag-checkable-group')?.id).toBe('test-id');
     });
+
+    it('distinguishes numeric and string option values when options are reordered', () => {
+      const zero = { value: 0, label: 'Zero' };
+      const numberOne = { value: 1, label: 'Number one' };
+      const textOne = { value: '1', label: 'Text one' };
+      const two = { value: 2, label: 'Two' };
+      const { getAllByRole, rerender } = render(
+        <Tag.CheckableTagGroup<string | number> options={[zero, numberOne, textOne, two]} />,
+      );
+
+      rerender(<Tag.CheckableTagGroup<string | number> options={[two, textOne]} />);
+
+      expect(getAllByRole('checkbox').map((tag) => tag.textContent)).toEqual(['Two', 'Text one']);
+    });
   });
 
   it('dark theme default', () => {
