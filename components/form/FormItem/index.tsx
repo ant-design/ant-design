@@ -118,6 +118,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
     children,
     required,
     label,
+    labelAlign,
     messageVariables,
     trigger = 'onChange',
     validateTrigger,
@@ -153,6 +154,11 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
 
   if (process.env.NODE_ENV !== 'production') {
     warning(name !== null, 'usage', '`null` is passed as `name` property');
+    warning.deprecated(
+      labelAlign !== 'left' && labelAlign !== 'right',
+      'labelAlign=left|right',
+      'labelAlign=start|end',
+    );
   }
 
   // ========================= MISC =========================
@@ -239,6 +245,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
     baseChildren: React.ReactNode,
     fieldId?: string,
     isRequired?: boolean,
+    controlId?: string,
   ): React.ReactNode {
     if (noStyle && !hidden) {
       return (
@@ -257,10 +264,17 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
       );
     }
 
+    // The label should point at the id the control actually renders with, which is
+    // `controlId` when children provide their own `id` and the generated `fieldId` otherwise.
+    // A user provided `htmlFor` always takes precedence, including the documented
+    // `htmlFor={null}` used to turn the association off, so only `undefined` falls back.
+    const mergedHtmlFor = props.htmlFor === undefined ? (controlId ?? fieldId) : props.htmlFor;
+
     return (
       <ItemHolder
         key="row"
         {...props}
+        htmlFor={mergedHtmlFor}
         className={clsx(className, cssVarCls, rootCls, hashId)}
         prefixCls={prefixCls}
         fieldId={fieldId}
@@ -284,7 +298,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   let variables: Record<string, string> = {};
   if (typeof label === 'string') {
     variables.label = label;
-  } else if (name) {
+  } else if (hasName) {
     variables.label = String(name);
   }
   if (messageVariables) {
@@ -328,6 +342,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
         };
 
         let childNode: React.ReactNode = null;
+        let controlId: string | undefined;
 
         warning(
           !(shouldUpdate && dependencies),
@@ -373,12 +388,13 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           if (!childProps.id) {
             childProps.id = fieldId;
           }
+          controlId = childProps.id;
 
           const hasExtra = isReactRenderable(props.extra);
 
           if (help || mergedErrors.length > 0 || mergedWarnings.length > 0 || hasExtra) {
             const describedbyArr: string[] = [];
-            if (help || mergedErrors.length > 0) {
+            if (help || mergedErrors.length > 0 || mergedWarnings.length > 0) {
               describedbyArr.push(`${fieldId}_help`);
             }
             if (hasExtra) {
@@ -439,7 +455,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           childNode = mergedChildren as React.ReactNode;
         }
 
-        return renderLayout(childNode, fieldId, isRequired);
+        return renderLayout(childNode, fieldId, isRequired, controlId);
       }}
     </Field>
   );
