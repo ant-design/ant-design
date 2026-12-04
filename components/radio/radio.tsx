@@ -17,7 +17,7 @@ import type { RadioChangeEvent, RadioProps, RadioRef, RadioSemanticAllType } fro
 import useStyle from './style';
 
 const InternalRadio: React.ForwardRefRenderFunction<RadioRef, RadioProps> = (props, ref) => {
-  const groupContext = React.useContext(RadioGroupContext);
+  const radioGroup = React.useContext(RadioGroupContext);
   const radioOptionTypeContext = React.useContext(RadioOptionTypeContext);
 
   const {
@@ -52,6 +52,7 @@ const InternalRadio: React.ForwardRefRenderFunction<RadioRef, RadioProps> = (pro
     classNames,
     styles,
     checked,
+    skipGroup,
     onMouseEnter,
     onMouseLeave,
     onPointerEnter,
@@ -59,6 +60,7 @@ const InternalRadio: React.ForwardRefRenderFunction<RadioRef, RadioProps> = (pro
     ...restProps
   } = props as RadioProps &
     Pick<React.DOMAttributes<HTMLElement>, 'onPointerEnter' | 'onPointerLeave'>;
+  const groupContext = skipGroup ? undefined : radioGroup;
   const radioPrefixCls = getPrefixCls('radio', customizePrefixCls);
 
   const isButtonType = (groupContext?.optionType || radioOptionTypeContext) === 'button';

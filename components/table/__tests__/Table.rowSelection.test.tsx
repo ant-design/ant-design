@@ -10,6 +10,7 @@ import type { Locale } from '../../locale';
 import enUS from '../../locale/en_US';
 import frFR from '../../locale/fr_FR';
 import zhTW from '../../locale/zh_TW';
+import Radio from '../../radio';
 import type { TableRowSelection } from '../interface';
 
 describe('Table.rowSelection', () => {
@@ -2397,6 +2398,21 @@ describe('Table.rowSelection', () => {
     const changeEvent = onChangeMock.mock.calls[0][0];
     expect(changeEvent).toHaveProperty('target');
     expect(changeEvent.target).toHaveProperty('checked');
+  });
+
+  it('keeps row radios independent of an enclosing Radio.Group', () => {
+    const onModeChange = jest.fn();
+    const { container, getByLabelText } = render(
+      <Radio.Group defaultValue="manual" onChange={onModeChange}>
+        <Radio value="manual">Manual</Radio>
+        {createTable({ rowSelection: { type: 'radio', defaultSelectedRowKeys: [0] } })}
+      </Radio.Group>,
+    );
+    expect(getSelections(container)).toEqual([0]);
+    fireEvent.click(container.querySelectorAll('tbody input')[1]);
+    expect(getSelections(container)).toEqual([1]);
+    expect(getByLabelText('Manual')).toBeChecked();
+    expect(onModeChange).not.toHaveBeenCalled();
   });
 
   it('should trigger both custom and internal radio events', () => {
