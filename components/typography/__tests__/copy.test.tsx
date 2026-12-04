@@ -94,7 +94,6 @@ describe('Typography copy', () => {
             );
           }
 
-          jest.useFakeTimers();
           fireEvent.click(container.querySelectorAll('.ant-typography-copy')[0]);
           await waitFakeTimer();
 
@@ -265,11 +264,11 @@ describe('Typography copy', () => {
       const { container: wrapper } = render(<Test />);
       const copyBtn = wrapper.querySelectorAll('.ant-typography-copy')[0];
       fireEvent.click(copyBtn);
-      expect(spy.mock.calls[0][0]).toEqual(originText);
+      expect(spy.mock.calls[0][0]).toBe(originText);
       await waitFakeTimer();
       spy.mockReset();
       fireEvent.click(copyBtn);
-      expect(spy.mock.calls[0][0]).toEqual(nextText);
+      expect(spy.mock.calls[0][0]).toBe(nextText);
       jest.useRealTimers();
       spy.mockReset();
     });
@@ -289,7 +288,7 @@ describe('Typography copy', () => {
       fireEvent.click(wrapper.querySelectorAll('.ant-typography-copy')[0]);
       expect(wrapper.querySelectorAll('.anticon-loading')[0]).toBeTruthy();
       await waitFakeTimer();
-      expect(spy.mock.calls[0][0]).toEqual('Request text');
+      expect(spy.mock.calls[0][0]).toBe('Request text');
       spy.mockReset();
       expect(wrapper.querySelectorAll('.anticon-loading')[0]).toBeFalsy();
     });
@@ -344,6 +343,32 @@ describe('Typography copy', () => {
       </Base>,
     );
     expect(container.querySelector('.ant-typography-copy')?.getAttribute('tabIndex')).toBe('-1');
+  });
+
+  it('action bar placement', () => {
+    const { container, rerender } = render(
+      <Base component="p" copyable editable>
+        test
+      </Base>,
+    );
+
+    const typography = container.querySelector('.ant-typography')!;
+    expect(typography.lastElementChild).toHaveClass('ant-typography-actions');
+    expect(typography.lastElementChild).not.toHaveClass('ant-typography-actions-start');
+    expect(typography.querySelector('.ant-typography-edit')).toBeTruthy();
+    expect(typography.querySelector('.ant-typography-copy')).toBeTruthy();
+
+    rerender(
+      <Base component="p" copyable editable actions={{ placement: 'start' }}>
+        test
+      </Base>,
+    );
+
+    const updatedTypography = container.querySelector('.ant-typography')!;
+    expect(updatedTypography.firstElementChild).toHaveClass('ant-typography-actions');
+    expect(updatedTypography.firstElementChild).toHaveClass('ant-typography-actions-start');
+    expect(updatedTypography.querySelector('.ant-typography-edit')).toBeTruthy();
+    expect(updatedTypography.querySelector('.ant-typography-copy')).toBeTruthy();
   });
 
   it('locale text for button tooltip', async () => {

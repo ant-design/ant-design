@@ -1,4 +1,14 @@
+import React from 'react';
+
 import type { MasonryProps } from '..';
+import Masonry from '..';
+import { isNumber } from '../../_util/is';
+import { render } from '../../../tests/utils';
+import {
+  expectSemanticRootStylePriority,
+  semanticRootStylePriority,
+} from '../../../tests/shared/semanticStylePriority';
+import ConfigProvider from '../../config-provider';
 
 describe('Masonry.Semantic', () => {
   it('should support classNames and styles props types', () => {
@@ -19,7 +29,7 @@ describe('Masonry.Semantic', () => {
     };
 
     const classNamesFn = ({ props }: { props: MasonryProps }) => ({
-      root: `dynamic-root-${typeof props.columns === 'number' ? props.columns : 'default'}`,
+      root: `dynamic-root-${isNumber(props.columns) ? props.columns : 'default'}`,
       item: 'dynamic-item',
     });
 
@@ -54,12 +64,12 @@ describe('Masonry.Semantic', () => {
   it('should support function form classNames and styles with different props', () => {
     // Test function behavior with different prop values
     const classNamesFn = ({ props }: { props: MasonryProps }) => ({
-      root: `cols-${typeof props.columns === 'number' ? props.columns : 'responsive'}`,
+      root: `cols-${isNumber(props.columns) ? props.columns : 'responsive'}`,
       item: `gutter-${Array.isArray(props.gutter) ? props.gutter[0] : props.gutter || 0}`,
     });
 
     const stylesFn = ({ props }: { props: MasonryProps }) => {
-      const isWideLayout = typeof props.columns === 'number' && props.columns >= 4;
+      const isWideLayout = isNumber(props.columns) && props.columns >= 4;
       return {
         root: {
           backgroundColor: isWideLayout ? '#e6f7ff' : '#f6ffed',
@@ -101,5 +111,30 @@ describe('Masonry.Semantic', () => {
     expect(responsiveClassNames.root).toBe('cols-responsive');
     expect(responsiveClassNames.item).toBe('gutter-0');
     expect(responsiveStyles.root.backgroundColor).toBe('#f6ffed');
+  });
+
+  it('should follow root style priority', () => {
+    const { container } = render(
+      <ConfigProvider
+        masonry={{
+          styles: semanticRootStylePriority.contextStyles,
+          style: semanticRootStylePriority.contextStyle,
+        }}
+      >
+        <Masonry
+          items={[
+            {
+              key: 'item',
+              data: 'item',
+              children: <div style={{ height: 20 }}>item</div>,
+            },
+          ]}
+          styles={semanticRootStylePriority.styles}
+          style={semanticRootStylePriority.style}
+        />
+      </ConfigProvider>,
+    );
+
+    expectSemanticRootStylePriority(container.querySelector('.ant-masonry'));
   });
 });

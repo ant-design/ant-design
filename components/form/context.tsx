@@ -1,27 +1,17 @@
 import type { PropsWithChildren, ReactNode } from 'react';
 import * as React from 'react';
-import { FormProvider as RcFormProvider } from '@rc-component/form';
-import type { FormProviderProps as RcFormProviderProps } from '@rc-component/form/lib/FormContext';
-import type { Meta } from '@rc-component/form/lib/interface';
-import { omit } from '@rc-component/util';
+import type { Meta } from '@rc-component/form';
 
-import type { Variant } from '../config-provider';
 import type { ColProps } from '../grid/col';
-import type {
-  FormInstance,
-  FormLayout,
-  FormSemanticClassNames,
-  FormSemanticStyles,
-  RequiredMark,
-} from './Form';
+import type { FormInstance, FormLayout, FormSemanticAllType, RequiredMark } from './Form';
 import type { FeedbackIcons, ValidateStatus } from './FormItem';
 import type { FormTooltipProps } from './FormItemLabel';
 import type { FormLabelAlign, NamePath } from './interface';
 
 /** Form Context. Set top form style and pass to Form Item usage. */
 export interface FormContextProps {
-  classNames?: FormSemanticClassNames;
-  styles?: FormSemanticStyles;
+  classNames?: FormSemanticAllType['classNames'];
+  styles?: FormSemanticAllType['styles'];
   layout: FormLayout;
   name?: string;
   colon?: boolean;
@@ -46,15 +36,7 @@ export const FormContext = React.createContext<FormContextProps>({
 export type ReportMetaChange = (meta: Meta, uniqueKeys: React.Key[]) => void;
 export const NoStyleItemContext = React.createContext<ReportMetaChange | null>(null);
 
-/** Form Provider */
-export interface FormProviderProps extends Omit<RcFormProviderProps, 'validateMessages'> {
-  prefixCls?: string;
-}
-
-export const FormProvider: React.FC<FormProviderProps> = (props) => {
-  const providerProps = omit(props, ['prefixCls']);
-  return <RcFormProvider {...providerProps} />;
-};
+export type { FormProviderProps } from './FormProvider';
 
 /** Used for ErrorList only */
 export interface FormItemPrefixContextProps {
@@ -82,10 +64,7 @@ if (process.env.NODE_ENV !== 'production') {
   FormItemInputContext.displayName = 'FormItemInputContext';
 }
 
-export type NoFormStyleProps = PropsWithChildren<{
-  status?: boolean;
-  override?: boolean;
-}>;
+export type NoFormStyleProps = PropsWithChildren<{ status?: boolean; override?: boolean }>;
 
 export const NoFormStyle: React.FC<NoFormStyleProps> = ({ children, status, override }) => {
   const formItemInputContext = React.useContext(FormItemInputContext);
@@ -110,4 +89,4 @@ export const NoFormStyle: React.FC<NoFormStyleProps> = ({ children, status, over
   );
 };
 
-export const VariantContext = React.createContext<Variant | undefined>(undefined);
+export { VariantContext } from './variantContext';

@@ -1,7 +1,12 @@
 import type { CSSObject } from '@ant-design/cssinjs';
 import { unit } from '@ant-design/cssinjs';
 
-import { genBasicInputStyle, genPlaceholderStyle, initInputToken } from '../../input/style';
+import {
+  genAllowClearStyle,
+  genBasicInputStyle,
+  genPlaceholderStyle,
+  initInputToken,
+} from '../../input/style';
 import {
   genBorderlessStyle,
   genFilledStyle,
@@ -32,6 +37,7 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
     paddingBlockLG,
     paddingInlineLG,
     colorIcon,
+    colorTextDisabled,
     motionDurationMid,
     handleHoverColor,
     handleOpacity,
@@ -140,7 +146,7 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
           textAlign: 'start',
           backgroundColor: 'transparent',
           border: 0,
-          borderRadius,
+          borderRadius: 0,
           outline: 0,
           transition: `all ${motionDurationMid} linear`,
           appearance: 'textfield',
@@ -154,11 +160,6 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
               appearance: 'none',
             },
         },
-        [`&:hover ${componentCls}-handler-wrap, &-focused ${componentCls}-handler-wrap`]: {
-          width: token.handleWidth,
-          opacity: 1,
-        },
-
         // ======================= Disabled =======================
         [`&-disabled ${componentCls}-input`]: {
           cursor: 'not-allowed',
@@ -173,30 +174,32 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
     {
       [componentCls]: {
         // ======================= Shared =======================
-        [`
-          ${componentCls}-action-up-disabled,
-          ${componentCls}-action-down-disabled
-        `]: {
-          cursor: 'not-allowed',
-        },
-
         [`${componentCls}-action`]: {
           ...resetIcon(),
 
           userSelect: 'none',
           overflow: 'hidden',
-          fontWeight: 'bold',
+          fontWeight: 700,
           lineHeight: 0,
           textAlign: 'center',
           cursor: 'pointer',
           transition: `all ${motionDurationMid} linear`,
 
-          '&:active': {
-            background: handleActiveBg,
-          },
-          // Hover
-          '&:hover': {
-            color: handleHoverColor,
+          // Active: change background not disabled only;
+          [`&:active:not(${componentCls}-action-up-disabled):not(${componentCls}-action-down-disabled)`]:
+            {
+              background: handleActiveBg,
+            },
+
+          // Hover: change color not disabled only;
+          [`&:hover:not(${componentCls}-action-up-disabled):not(${componentCls}-action-down-disabled)`]:
+            {
+              color: handleHoverColor,
+            },
+
+          [`&${componentCls}-action-up-disabled, &${componentCls}-action-down-disabled`]: {
+            cursor: 'not-allowed',
+            color: colorTextDisabled,
           },
         },
 
@@ -242,10 +245,11 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
             height: '50%',
             borderInlineStart: borderStyle,
 
-            // Hover
-            '&:hover': {
-              height: `60%`,
-            },
+            // Hover: change height not disabled only;
+            [`&:hover:not(${componentCls}-action-up-disabled):not(${componentCls}-action-down-disabled)`]:
+              {
+                height: `60%`,
+              },
           },
 
           [`&${componentCls}-disabled, &${componentCls}-readonly`]: {
@@ -259,6 +263,14 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
         [`&${componentCls}-mode-spinner`]: {
           padding: 0,
           width: 'auto',
+
+          [`${componentCls}-prefix`]: {
+            marginInlineStart: varRef('input-padding-inline'),
+          },
+
+          [`${componentCls}-suffix`]: {
+            marginInlineEnd: varRef('input-padding-inline'),
+          },
 
           [`${componentCls}-action`]: {
             flex: 'none',
@@ -311,6 +323,8 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
     // ==========================================================
     {
       [componentCls]: {
+        ...genAllowClearStyle(token),
+
         [`${componentCls}-prefix, ${componentCls}-suffix`]: {
           display: 'flex',
           flex: 'none',
@@ -327,11 +341,22 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
           height: '100%',
           marginInlineStart: inputAffixPadding,
           transition: `margin ${motionDurationMid}`,
+
+          [`${componentCls}-clear-icon`]: {
+            flex: 'none',
+            pointerEvents: 'auto',
+          },
         },
 
-        [`&:hover:not(${componentCls}-without-controls)`]: {
+        [`&-mode-input:not(${componentCls}-without-controls)`]: {
           [`${componentCls}-suffix`]: {
-            marginInlineEnd: token.handleWidth,
+            marginInlineEnd: token.handleVisibleWidth,
+          },
+
+          [`&:hover, &${componentCls}-focused`]: {
+            [`${componentCls}-suffix`]: {
+              marginInlineEnd: token.handleWidth,
+            },
           },
         },
       },

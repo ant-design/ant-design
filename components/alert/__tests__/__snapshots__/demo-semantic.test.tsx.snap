@@ -11,7 +11,7 @@ exports[`renders components/alert/demo/_semantic.tsx correctly 1`] = `
       class="ant-col ant-col-16 acss-my3sst css-var-test-id"
     >
       <div
-        class="ant-alert ant-alert-info ant-alert-with-description semantic-mark-root css-var-test-id"
+        class="ant-alert ant-alert-info ant-alert-outlined ant-alert-with-description semantic-mark-root css-var-test-id"
         data-show="true"
         role="alert"
       >
@@ -56,37 +56,29 @@ exports[`renders components/alert/demo/_semantic.tsx correctly 1`] = `
           class="ant-alert-actions semantic-mark-actions"
         >
           <div
-            class="ant-space ant-space-vertical ant-space-gap-row-small ant-space-gap-col-small css-var-test-id"
+            class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-gap-small ant-flex-vertical"
+            style="min-width: 80px;"
           >
-            <div
-              class="ant-space-item"
+            <button
+              class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-btn-block"
+              type="button"
             >
-              <button
-                class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                type="button"
-              >
-                <span>
-                  Accept
-                </span>
-              </button>
-            </div>
-            <div
-              class="ant-space-item"
+              <span>
+                Accept
+              </span>
+            </button>
+            <button
+              class="ant-btn css-var-test-id ant-btn-default ant-btn-dangerous ant-btn-color-dangerous ant-btn-variant-outlined ant-btn-sm ant-btn-background-ghost ant-btn-block"
+              type="button"
             >
-              <button
-                class="ant-btn css-var-test-id ant-btn-default ant-btn-dangerous ant-btn-color-dangerous ant-btn-variant-outlined ant-btn-sm ant-btn-background-ghost"
-                type="button"
-              >
-                <span>
-                  Decline
-                </span>
-              </button>
-            </div>
+              <span>
+                Decline
+              </span>
+            </button>
           </div>
         </div>
         <button
           class="ant-alert-close-icon semantic-mark-close"
-          tabindex="0"
           type="button"
         >
           <span
@@ -116,7 +108,7 @@ exports[`renders components/alert/demo/_semantic.tsx correctly 1`] = `
       class="ant-col ant-col-8 css-var-test-id"
     >
       <ul
-        class="acss-1ry21g5"
+        class="acss-11b5qta"
       >
         <li
           class="acss-1ehfz5v"

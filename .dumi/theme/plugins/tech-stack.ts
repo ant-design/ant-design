@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from 'node:fs';
 import type { IApi } from 'dumi';
 import ReactTechStack from 'dumi/dist/techStacks/react';
 import tsToJs from '../utils/tsToJs';
@@ -8,7 +8,7 @@ import { dependencies, devDependencies } from '../../../package.json';
 /**
  * extends dumi internal tech stack, for customize previewer props
  */
-class AntdReactTechStack extends ReactTechStack {
+export class AntdReactTechStack extends ReactTechStack {
   generatePreviewerProps(...[props, opts]: any) {
     props.pkgDependencyList = { ...devDependencies, ...dependencies };
     props.jsx ??= '';

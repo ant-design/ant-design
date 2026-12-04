@@ -11,12 +11,14 @@ import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
+import enUS from '../../locale/en_US';
 import Group from '../../radio/group';
 import Button from '../../radio/radioButton';
 import Select from '../../select';
 import type { DefaultOptionType } from '../../select';
 import Header from '../Header';
 import type { CalendarHeaderProps } from '../Header';
+import zhCN from '../locale/zh_CN';
 
 import 'dayjs/locale/zh-cn';
 
@@ -66,6 +68,13 @@ describe('Calendar', () => {
     fireEvent.click(findSelectItem(wrapper)[index]);
   }
 
+  it('should support nativeElement ref', () => {
+    const ref = React.createRef<React.ComponentRef<typeof Calendar>>();
+    const { container } = render(<Calendar ref={ref} fullscreen={false} />);
+
+    expect(ref.current?.nativeElement).toBe(container.querySelector('.ant-picker-calendar'));
+  });
+
   // https://github.com/ant-design/ant-design/issues/30392
   it('should be able to set undefined or null', () => {
     expect(() => {
@@ -104,6 +113,24 @@ describe('Calendar', () => {
     fireEvent.click(wrapper.container.querySelectorAll('[title="2018-02-01"]')[0]);
     fireEvent.click(wrapper.container.querySelectorAll('[title="2018-02-02"]')[0]);
     expect(onSelect.mock.calls.length).toBe(1);
+  });
+
+  it('allows both boundary days when validRange includes a time of day', () => {
+    const onSelect = jest.fn();
+    const { container } = render(
+      <Calendar
+        defaultValue={Dayjs('2018-02-10T12:00:00')}
+        validRange={[Dayjs('2018-02-02T23:59:00'), Dayjs('2018-02-18T00:01:00')]}
+        onSelect={onSelect}
+      />,
+    );
+    for (const day of ['01', '02', '18', '19']) {
+      fireEvent.click(container.querySelector(`[title="2018-02-${day}"]`)!);
+    }
+    expect(onSelect.mock.calls.map(([date]) => date.format('YYYY-MM-DD'))).toEqual([
+      '2018-02-02',
+      '2018-02-18',
+    ]);
   });
 
   it('dates other than in valid range should be disabled', () => {
@@ -188,9 +215,9 @@ describe('Calendar', () => {
     const monthMode = 'month';
     const yearMode = 'year';
     const wrapper = render(<Calendar />);
-    expect(ref.calendarHeaderProps?.mode).toEqual(monthMode);
+    expect(ref.calendarHeaderProps?.mode).toBe(monthMode);
     wrapper.rerender(<Calendar mode={yearMode} />);
-    expect(ref.calendarHeaderProps?.mode).toEqual(yearMode);
+    expect(ref.calendarHeaderProps?.mode).toBe(yearMode);
   });
 
   it('Calendar should switch mode', () => {
@@ -198,16 +225,15 @@ describe('Calendar', () => {
     const yearMode = 'year';
     const onPanelChangeStub = jest.fn();
     const wrapper = render(<Calendar mode={yearMode} onPanelChange={onPanelChangeStub} />);
-    expect(ref.calendarHeaderProps?.mode).toEqual(yearMode);
+    expect(ref.calendarHeaderProps?.mode).toBe(yearMode);
     wrapper.rerender(<Calendar mode={monthMode} onPanelChange={onPanelChangeStub} />);
-    expect(ref.calendarHeaderProps?.mode).toEqual(monthMode);
+    expect(ref.calendarHeaderProps?.mode).toBe(monthMode);
     expect(onPanelChangeStub).toHaveBeenCalledTimes(0);
   });
 
   it('Calendar should support locale', () => {
     MockDate.set(Dayjs('2018-10-19').valueOf());
 
-    const zhCN = require('../locale/zh_CN').default;
     const wrapper = render(<Calendar locale={zhCN} />);
     expect(wrapper.container.children[0]).toMatchSnapshot();
     MockDate.reset();
@@ -216,11 +242,8 @@ describe('Calendar', () => {
   it('Calendar locale support should override ConfigProvider locale', () => {
     MockDate.set(Dayjs('2018-10-19').valueOf());
 
-    const zhCN = require('../locale/zh_CN').default;
-
-    const enUs = require('../../locale/en_US').default;
     const wrapper = render(
-      <ConfigProvider locale={enUs}>
+      <ConfigProvider locale={enUS}>
         <Calendar locale={zhCN} />
       </ConfigProvider>,
     );
@@ -239,7 +262,7 @@ describe('Calendar', () => {
       fireEvent.click(Array.from(wrapper.container.querySelectorAll('.ant-picker-cell'))[0]!);
 
       expect(onPanelChange).toHaveBeenCalled();
-      expect(onPanelChange.mock.calls[0][0].month()).toEqual(date.month() - 1);
+      expect(onPanelChange.mock.calls[0][0].month()).toBe(date.month() - 1);
     });
 
     it('not trigger when in same month', () => {
@@ -266,7 +289,7 @@ describe('Calendar', () => {
     expect(wrapper.container.querySelectorAll('.ant-picker-month-panel').length).toBe(1);
 
     expect(onPanelChange).toHaveBeenCalled();
-    expect(onPanelChange.mock.calls[0][1]).toEqual('year');
+    expect(onPanelChange.mock.calls[0][1]).toBe('year');
   });
 
   const createWrapper = (
@@ -469,28 +492,28 @@ describe('Calendar', () => {
     const { container } = render(
       <Calendar dateFullCellRender={() => <div className="light">Bamboo</div>} />,
     );
-    expect(container.querySelectorAll('.light')[0].innerHTML).toEqual('Bamboo');
+    expect(container.querySelectorAll('.light')[0].innerHTML).toBe('Bamboo');
   });
 
   it('monthFullCellRender', () => {
     const { container } = render(
       <Calendar mode="year" monthFullCellRender={() => <div className="bamboo">Light</div>} />,
     );
-    expect(container.querySelectorAll('.bamboo')[0].innerHTML).toEqual('Light');
+    expect(container.querySelectorAll('.bamboo')[0].innerHTML).toBe('Light');
   });
 
   it('fullCellRender in date', () => {
     const { container } = render(
       <Calendar fullCellRender={() => <div className="light">Bamboo</div>} />,
     );
-    expect(container.querySelectorAll('.light')[0].innerHTML).toEqual('Bamboo');
+    expect(container.querySelectorAll('.light')[0].innerHTML).toBe('Bamboo');
   });
 
   it('fullCellRender in month', () => {
     const { container } = render(
       <Calendar mode="year" fullCellRender={() => <div className="bamboo">Light</div>} />,
     );
-    expect(container.querySelectorAll('.bamboo')[0].innerHTML).toEqual('Light');
+    expect(container.querySelectorAll('.bamboo')[0].innerHTML).toBe('Light');
   });
 
   it('when fullscreen is false, the element returned by dateFullCellRender should be interactive', () => {
@@ -556,7 +579,7 @@ describe('Calendar', () => {
   });
 
   it('support Calendar.generateCalendar', () => {
-    jest.useFakeTimers().setSystemTime(new Date('2000-01-01'));
+    jest.useFakeTimers().setSystemTime(new Date('2000-01-01').getTime());
 
     const MyCalendar = Calendar.generateCalendar(dayjsGenerateConfig);
     const { container } = render(<MyCalendar />);

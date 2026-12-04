@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/ar_EG';
+import Pagination from '@rc-component/pagination/locale/ar_EG';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/ar_EG';
@@ -16,6 +16,9 @@ const localeValues: Locale = {
   global: {
     placeholder: 'يرجى التحديد',
     close: 'إغلاق',
+    show: 'إظهار',
+    hide: 'إخفاء',
+    sortable: 'قابل للفرز',
   },
   Table: {
     filterTitle: 'الفلاتر',
@@ -24,12 +27,22 @@ const localeValues: Locale = {
     selectAll: 'اختيار الكل',
     selectInvert: 'إلغاء الاختيار',
     selectionAll: 'حدد جميع البيانات',
+    selectRow: 'تحديد الصف',
+    selectedRow: 'تم تحديد الصف',
+    selectionMenu: 'قائمة التحديد',
     sortTitle: 'رتب',
     expand: 'توسيع الصف',
     collapse: 'طي الصف',
+    expandAll: 'توسيع كل الصفوف',
+    collapseAll: 'طي كل الصفوف',
     triggerDesc: 'ترتيب تنازلي',
     triggerAsc: 'ترتيب تصاعدي',
     cancelSort: 'إلغاء الترتيب',
+    filterEmptyText: 'لا مرشحات',
+    filterCheckAll: 'حدد كافة العناصر',
+    filterSearchPlaceholder: 'البحث في المرشحات',
+    emptyText: 'لا توجد بيانات',
+    selectNone: 'مسح كافة البيانات',
   },
   Tour: {
     Next: 'التالي',
@@ -45,11 +58,22 @@ const localeValues: Locale = {
     okText: 'تأكيد',
     cancelText: 'إلغاء',
   },
+  Splitter: {
+    toggleStartPanel: 'تبديل لوحة البداية',
+    toggleEndPanel: 'تبديل لوحة النهاية',
+  },
   Transfer: {
     titles: ['', ''],
     searchPlaceholder: 'ابحث هنا',
     itemUnit: 'عنصر',
     itemsUnit: 'عناصر',
+    remove: 'إزالة',
+    selectCurrent: 'حدد الصفحة الحالية',
+    removeCurrent: 'إزالة الصفحة الحالية',
+    selectAll: 'حدد كافة البيانات',
+    deselectAll: 'إلغاء تحديد كافة البيانات',
+    removeAll: 'إزالة كافة البيانات',
+    selectInvert: 'عكس الصفحة الحالية',
   },
   Upload: {
     uploading: 'جاري الرفع...',
@@ -69,8 +93,17 @@ const localeValues: Locale = {
     copy: 'نسخ',
     copied: 'نقل',
     expand: 'وسع',
+    collapse: 'طي',
+  },
+  Breadcrumb: {
+    label: 'مسار التنقل',
+  },
+  Carousel: {
+    prevSlide: 'الشريحة السابقة',
+    nextSlide: 'الشريحة التالية',
   },
   Form: {
+    optional: '(اختياري)',
     defaultValidateMessages: {
       default: 'خطأ في حقل الإدخال ${label}',
       required: 'يرجى إدخال ${label}',

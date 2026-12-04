@@ -3,13 +3,16 @@ import { forwardRef } from 'react';
 import type {
   TextAreaProps as RcTextAreaProps,
   TextAreaRef as RcTextAreaRef,
-} from '@rc-component/textarea';
-import RcTextArea from '@rc-component/textarea';
+} from '@rc-component/input';
+import { TextArea as RcTextArea } from '@rc-component/input';
+import { triggerFocus } from '@rc-component/util';
+import type { InputFocusOptions } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import getAllowClear from '../_util/getAllowClear';
-import { useMergeSemantic } from '../_util/hooks';
-import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks';
+import { useAllowClear } from '../_util/hooks';
+import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
+import { isFunction } from '../_util/is';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
@@ -21,32 +24,27 @@ import useSize from '../config-provider/hooks/useSize';
 import type { SizeType } from '../config-provider/SizeContext';
 import { FormItemInputContext } from '../form/context';
 import useVariant from '../form/hooks/useVariants';
-import { useCompactItemContext } from '../space/Compact';
-import type { InputFocusOptions } from './Input';
-import { triggerFocus } from './Input';
+import { useLocale } from '../locale';
+import { useCompactItemContext } from '../space/CompactContext';
 import { useSharedStyle } from './style';
 import useStyle from './style/textarea';
 
-export type TextAreaSemanticName = keyof TextAreaSemanticClassNames & keyof TextAreaSemanticStyles;
-
-export type TextAreaSemanticClassNames = {
-  root?: string;
-  textarea?: string;
-  count?: string;
+export type TextAreaSemanticType = {
+  classNames?: {
+    root?: string;
+    textarea?: string;
+    clear?: string;
+    count?: string;
+  };
+  styles?: {
+    root?: React.CSSProperties;
+    textarea?: React.CSSProperties;
+    clear?: React.CSSProperties;
+    count?: React.CSSProperties;
+  };
 };
 
-export type TextAreaSemanticStyles = {
-  root?: React.CSSProperties;
-  textarea?: React.CSSProperties;
-  count?: React.CSSProperties;
-};
-
-export type TextAreaClassNamesType = SemanticClassNamesType<
-  TextAreaProps,
-  TextAreaSemanticClassNames
->;
-
-export type TextAreaStylesType = SemanticStylesType<TextAreaProps, TextAreaSemanticStyles>;
+export type TextAreaSemanticAllType = GenerateSemantic<TextAreaSemanticType, TextAreaProps>;
 
 export interface TextAreaProps extends Omit<RcTextAreaProps, 'suffix' | 'classNames' | 'styles'> {
   /** @deprecated Use `variant` instead */
@@ -59,8 +57,8 @@ export interface TextAreaProps extends Omit<RcTextAreaProps, 'suffix' | 'classNa
    * @default "outlined"
    */
   variant?: Variant;
-  classNames?: TextAreaClassNamesType;
-  styles?: TextAreaStylesType;
+  classNames?: TextAreaSemanticAllType['classNamesAndFn'];
+  styles?: TextAreaSemanticAllType['stylesAndFn'];
 }
 
 export interface TextAreaRef {
@@ -118,11 +116,14 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
   } = React.useContext(FormItemInputContext);
   const mergedStatus = getMergedStatus(contextStatus, customStatus);
 
+  const contextStyleRoot = useSemanticRootStyle(contextStyle);
+  const styleRoot = useSemanticRootStyle(style);
+
   const [mergedClassNames, mergedStyles] = useMergeSemantic<
-    TextAreaClassNamesType,
-    TextAreaStylesType,
+    TextAreaSemanticAllType['classNames'],
+    TextAreaSemanticAllType['styles'],
     TextAreaProps
-  >([contextClassNames, classNames], [contextStyles, styles], {
+  >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
     props,
   });
 
@@ -153,7 +154,13 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
 
   const [variant, enableVariantCls] = useVariant('textArea', customVariant, bordered);
 
-  const mergedAllowClear = getAllowClear(allowClear ?? contextAllowClear);
+  const [locale] = useLocale('global');
+  const mergedAllowClear = useAllowClear({
+    allowClear,
+    contextAllowClear,
+    componentName: 'TextArea',
+    defaultLabel: locale.clear,
+  });
 
   // ==================== Resize ====================
   // https://github.com/ant-design/ant-design/issues/51594
@@ -178,9 +185,8 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
     onResize?.(size);
 
     // Change to dirty since this maybe from the `resize: both` style
-    if (isMouseDown && typeof getComputedStyle === 'function') {
+    if (isMouseDown && isFunction(getComputedStyle)) {
       const ele = innerRef.current?.nativeElement?.querySelector('textarea');
-
       if (ele && getComputedStyle(ele).resize === 'both') {
         setResizeDirty(true);
       }
@@ -192,7 +198,7 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
     <RcTextArea
       autoComplete={contextAutoComplete}
       {...rest}
-      style={{ ...mergedStyles.root, ...contextStyle, ...style }}
+      style={mergedStyles.root}
       styles={mergedStyles}
       disabled={mergedDisabled}
       allowClear={mergedAllowClear}

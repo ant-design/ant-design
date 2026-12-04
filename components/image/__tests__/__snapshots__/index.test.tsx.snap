@@ -4,7 +4,10 @@ exports[`Image Default Group preview props 1`] = `
 <body>
   <div>
     <div
+      aria-label="test image"
       class="ant-image css-var-root ant-image-css-var"
+      role="button"
+      tabindex="0"
     >
       <img
         alt="test image"
@@ -18,7 +21,10 @@ exports[`Image Default Group preview props 1`] = `
   </div>
   <div>
     <div
-      class="ant-image-preview css-var-root ant-image-css-var ant-image-preview-fade-appear ant-image-preview-fade-appear-start ant-image-preview-fade"
+      aria-modal="true"
+      class="ant-image-preview css-var-root ant-image-css-var ant-image-preview-fade-appear ant-image-preview-fade-appear-start ant-image-preview-fade ant-image-preview-movable"
+      role="dialog"
+      tabindex="-1"
     >
       <div
         class="ant-image-preview-mask"
@@ -69,8 +75,10 @@ exports[`Image Default Group preview props 1`] = `
         <div
           class="ant-image-preview-actions"
         >
-          <div
+          <button
+            aria-label="flipY"
             class="ant-image-preview-actions-action ant-image-preview-actions-action-flipY"
+            type="button"
           >
             <span
               aria-label="swap"
@@ -92,9 +100,11 @@ exports[`Image Default Group preview props 1`] = `
                 />
               </svg>
             </span>
-          </div>
-          <div
+          </button>
+          <button
+            aria-label="flipX"
             class="ant-image-preview-actions-action ant-image-preview-actions-action-flipX"
+            type="button"
           >
             <span
               aria-label="swap"
@@ -115,9 +125,11 @@ exports[`Image Default Group preview props 1`] = `
                 />
               </svg>
             </span>
-          </div>
-          <div
+          </button>
+          <button
+            aria-label="rotateLeft"
             class="ant-image-preview-actions-action ant-image-preview-actions-action-rotateLeft"
+            type="button"
           >
             <span
               aria-label="rotate-left"
@@ -133,9 +145,6 @@ exports[`Image Default Group preview props 1`] = `
                 viewBox="64 64 896 896"
                 width="1em"
               >
-                <defs>
-                  <style />
-                </defs>
                 <path
                   d="M672 418H144c-17.7 0-32 14.3-32 32v414c0 17.7 14.3 32 32 32h528c17.7 0 32-14.3 32-32V450c0-17.7-14.3-32-32-32zm-44 402H188V494h440v326z"
                 />
@@ -144,9 +153,11 @@ exports[`Image Default Group preview props 1`] = `
                 />
               </svg>
             </span>
-          </div>
-          <div
+          </button>
+          <button
+            aria-label="rotateRight"
             class="ant-image-preview-actions-action ant-image-preview-actions-action-rotateRight"
+            type="button"
           >
             <span
               aria-label="rotate-right"
@@ -162,9 +173,6 @@ exports[`Image Default Group preview props 1`] = `
                 viewBox="64 64 896 896"
                 width="1em"
               >
-                <defs>
-                  <style />
-                </defs>
                 <path
                   d="M480.5 251.2c13-1.6 25.9-2.4 38.8-2.5v63.9c0 6.5 7.5 10.1 12.6 6.1L660 217.6c4-3.2 4-9.2 0-12.3l-128-101c-5.1-4-12.6-.4-12.6 6.1l-.2 64c-118.6.5-235.8 53.4-314.6 154.2A399.75 399.75 0 00123.5 631h74.9c-.9-5.3-1.7-10.7-2.4-16.1-5.1-42.1-2.1-84.1 8.9-124.8 11.4-42.2 31-81.1 58.1-115.8 27.2-34.7 60.3-63.2 98.4-84.3 37-20.6 76.9-33.6 119.1-38.8z"
                 />
@@ -173,9 +181,12 @@ exports[`Image Default Group preview props 1`] = `
                 />
               </svg>
             </span>
-          </div>
-          <div
+          </button>
+          <button
+            aria-label="zoomOut"
             class="ant-image-preview-actions-action ant-image-preview-actions-action-zoomOut ant-image-preview-actions-action-disabled"
+            disabled=""
+            type="button"
           >
             <span
               aria-label="zoom-out"
@@ -196,9 +207,11 @@ exports[`Image Default Group preview props 1`] = `
                 />
               </svg>
             </span>
-          </div>
-          <div
+          </button>
+          <button
+            aria-label="zoomIn"
             class="ant-image-preview-actions-action ant-image-preview-actions-action-zoomIn"
+            type="button"
           >
             <span
               aria-label="zoom-in"
@@ -219,7 +232,7 @@ exports[`Image Default Group preview props 1`] = `
                 />
               </svg>
             </span>
-          </div>
+          </button>
         </div>
       </div>
     </div>
@@ -230,6 +243,8 @@ exports[`Image Default Group preview props 1`] = `
 exports[`Image rtl render component should be rendered correctly in RTL direction 1`] = `
 <div
   class="ant-image css-var-root ant-image-css-var"
+  role="button"
+  tabindex="0"
 >
   <img
     class="ant-image-img"

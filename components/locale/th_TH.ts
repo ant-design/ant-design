@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/th_TH';
+import Pagination from '@rc-component/pagination/locale/th_TH';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/th_TH';
@@ -16,6 +16,9 @@ const localeValues: Locale = {
   global: {
     placeholder: 'กรุณาเลือก',
     close: 'ปิด',
+    show: 'แสดง',
+    hide: 'ซ่อน',
+    sortable: 'จัดเรียงได้',
   },
   Table: {
     filterTitle: 'ตัวกรอง',
@@ -29,9 +32,14 @@ const localeValues: Locale = {
     selectInvert: 'กลับสถานะการเลือกในหน้านี้',
     selectNone: 'ไม่เลือกข้อมูลทั้งหมด',
     selectionAll: 'เลือกข้อมูลทั้งหมด',
+    selectRow: 'เลือกแถว',
+    selectedRow: 'เลือกแถวแล้ว',
+    selectionMenu: 'เมนูการเลือก',
     sortTitle: 'เรียง',
     expand: 'แสดงแถวข้อมูล',
     collapse: 'ย่อแถวข้อมูล',
+    expandAll: 'ขยายแถวทั้งหมด',
+    collapseAll: 'ย่อแถวทั้งหมด',
     triggerDesc: 'คลิกเรียงจากมากไปน้อย',
     triggerAsc: 'คลิกเรียงจากน้อยไปมาก',
     cancelSort: 'คลิกเพื่อยกเลิกการเรียง',
@@ -49,6 +57,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'ตกลง',
     cancelText: 'ยกเลิก',
+  },
+  Splitter: {
+    toggleStartPanel: 'สลับแผงเริ่มต้น',
+    toggleEndPanel: 'สลับแผงสิ้นสุด',
   },
   Transfer: {
     titles: ['', ''],
@@ -82,6 +94,13 @@ const localeValues: Locale = {
     copied: 'คัดลอกแล้ว',
     expand: 'ขยาย',
     collapse: 'ย่อ',
+  },
+  Breadcrumb: {
+    label: 'เส้นทางนำทาง',
+  },
+  Carousel: {
+    prevSlide: 'สไลด์ก่อนหน้า',
+    nextSlide: 'สไลด์ถัดไป',
   },
   Form: {
     optional: '(ไม่จำเป็น)',

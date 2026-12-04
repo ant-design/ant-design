@@ -1,4 +1,4 @@
-import isNonNullable from './isNonNullable';
+import { isNonNullable } from '@rc-component/util';
 
 interface Config {
   skipEmpty?: boolean;

@@ -90,6 +90,13 @@ const getThemeStyle = (token: MenuToken, themeSuffix: string): CSSInterpolation 
           },
         },
 
+      // SubMenu active (when hover on parent menu item)
+      [`${componentCls}-submenu:not(${componentCls}-submenu-selected)`]: {
+        [`> ${componentCls}-submenu-title:hover`]: {
+          color: itemHoverColor,
+        },
+      },
+
       [`&:not(${componentCls}-horizontal)`]: {
         [`${componentCls}-item:not(${componentCls}-item-selected)`]: {
           '&:hover': {
@@ -161,10 +168,6 @@ const getThemeStyle = (token: MenuToken, themeSuffix: string): CSSInterpolation 
 
       // ===== 设置浮层的颜色 =======
       // ！dark 模式会被popupBg 会被rest 为 darkPopupBg
-      [`&${componentCls}-popup > ${componentCls}`]: {
-        backgroundColor: popupBg,
-      },
-
       [`&${componentCls}-submenu-popup > ${componentCls}`]: {
         backgroundColor: popupBg,
       },
@@ -188,6 +191,7 @@ const getThemeStyle = (token: MenuToken, themeSuffix: string): CSSInterpolation 
             position: 'absolute',
             insetInline: itemPaddingInline,
             bottom: 0,
+            pointerEvents: 'none',
             borderBottom: `${unit(activeBarHeight)} solid transparent`,
             transition: `border-color ${motionDurationSlow} ${motionEaseInOut}`,
             content: '""',
@@ -253,7 +257,7 @@ const getThemeStyle = (token: MenuToken, themeSuffix: string): CSSInterpolation 
           },
         },
 
-        [`${componentCls}-selected, ${componentCls}-item-selected`]: {
+        [`${componentCls}-item-selected`]: {
           '&::after': {
             transform: 'scaleY(1)',
             opacity: 1,

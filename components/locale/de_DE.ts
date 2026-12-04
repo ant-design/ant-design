@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/de_DE';
+import Pagination from '@rc-component/pagination/locale/de_DE';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/de_DE';
@@ -16,6 +16,10 @@ const localeValues: Locale = {
   global: {
     placeholder: 'Bitte auswählen',
     close: 'Schließen',
+    clear: 'Löschen',
+    show: 'Anzeigen',
+    hide: 'Ausblenden',
+    sortable: 'sortierbar',
   },
   Table: {
     filterTitle: 'Filter-Menü',
@@ -27,13 +31,19 @@ const localeValues: Locale = {
     selectAll: 'Selektiere Alle',
     selectInvert: 'Selektion Invertieren',
     selectionAll: 'Wählen Sie alle Daten aus',
+    selectRow: 'Zeile auswählen',
+    selectedRow: 'Zeile ausgewählt',
+    selectionMenu: 'Auswahlmenü',
     sortTitle: 'Sortieren',
     emptyText: 'Keine Daten',
     expand: 'Zeile erweitern',
     collapse: 'Zeile reduzieren',
+    expandAll: 'Alle Zeilen erweitern',
+    collapseAll: 'Alle Zeilen reduzieren',
     triggerDesc: 'Klicken zur absteigenden Sortierung',
     triggerAsc: 'Klicken zur aufsteigenden Sortierung',
     cancelSort: 'Klicken zum Abbrechen der Sortierung',
+    selectNone: 'Alle Daten löschen',
   },
   Tour: {
     Next: 'Weiter',
@@ -48,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Abbrechen',
+  },
+  Splitter: {
+    toggleStartPanel: 'Startpanel umschalten',
+    toggleEndPanel: 'Endpanel umschalten',
   },
   Transfer: {
     titles: ['', ''],
@@ -72,13 +86,25 @@ const localeValues: Locale = {
   Empty: {
     description: 'Keine Daten',
   },
+  Icon: {
+    icon: 'Symbol',
+  },
   Text: {
     edit: 'Bearbeiten',
     copy: 'Kopieren',
     copied: 'Kopiert',
     expand: 'Erweitern',
+    collapse: 'Zusammenbruch',
+  },
+  Breadcrumb: {
+    label: 'Brotkrümelnavigation',
+  },
+  Carousel: {
+    prevSlide: 'Vorherige Folie',
+    nextSlide: 'Nächste Folie',
   },
   Form: {
+    optional: '(optional)',
     defaultValidateMessages: {
       default: 'Feld-Validierungsfehler: ${label}',
       required: 'Bitte geben Sie ${label} an',
@@ -130,6 +156,16 @@ const localeValues: Locale = {
   QRCode: {
     expired: 'QR-Code abgelaufen',
     refresh: 'Aktualisieren',
+    scanned: 'Gescannt',
+  },
+  ColorPicker: {
+    presetEmpty: 'Leer',
+    transparent: 'Transparent',
+    singleColor: 'Einfarbig',
+    gradientColor: 'Farbverlauf',
+  },
+  Input: {
+    otpCell: 'Zeichen ${index} von ${total}',
   },
 };
 

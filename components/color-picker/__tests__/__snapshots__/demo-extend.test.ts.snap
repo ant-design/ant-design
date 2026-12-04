@@ -45,7 +45,10 @@ Array [
               class="ant-color-picker-operation"
             >
               <div
+                aria-label="Clear color"
                 class="ant-color-picker-clear"
+                role="button"
+                tabindex="0"
               />
             </div>
             <div
@@ -63,8 +66,39 @@ Array [
                   >
                     <div
                       class="ant-color-picker-handler"
-                      style="background-color: rgb(22, 119, 255);"
-                    />
+                      style="position: relative; background-color: rgb(22, 119, 255);"
+                    >
+                      <input
+                        aria-hidden="false"
+                        aria-label="Color picker"
+                        aria-orientation="horizontal"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Saturation: 91%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="0"
+                        type="range"
+                        value="91"
+                      />
+                      <input
+                        aria-hidden="true"
+                        aria-label="Color picker"
+                        aria-orientation="vertical"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Brightness: 100%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="-1"
+                        type="range"
+                        value="100"
+                      />
+                    </div>
                   </div>
                   <div
                     class="ant-color-picker-saturation"
@@ -153,7 +187,7 @@ Array [
                     id="test-id"
                     readonly=""
                     role="combobox"
-                    type="search"
+                    type="text"
                     value=""
                   />
                 </div>
@@ -161,6 +195,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -193,7 +228,9 @@ Array [
                   >
                     <div
                       aria-label="HEX"
+                      aria-posinset="1"
                       aria-selected="true"
+                      aria-setsize="3"
                       id="test-id_list_0"
                       role="option"
                     >
@@ -201,7 +238,9 @@ Array [
                     </div>
                     <div
                       aria-label="HSB"
+                      aria-posinset="2"
                       aria-selected="false"
+                      aria-setsize="3"
                       id="test-id_list_1"
                       role="option"
                     >
@@ -209,16 +248,16 @@ Array [
                     </div>
                   </div>
                   <div
-                    class="rc-virtual-list"
+                    class="ant-select-dropdown-list"
                     style="position: relative;"
                   >
                     <div
-                      class="rc-virtual-list-holder"
+                      class="ant-select-dropdown-list-holder"
                       style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                     >
                       <div>
                         <div
-                          class="rc-virtual-list-holder-inner"
+                          class="ant-select-dropdown-list-holder-inner"
                           style="display: flex; flex-direction: column;"
                         >
                           <div
@@ -435,8 +474,39 @@ Array [
                   >
                     <div
                       class="ant-color-picker-handler"
-                      style="background-color: rgb(22, 119, 255);"
-                    />
+                      style="position: relative; background-color: rgb(22, 119, 255);"
+                    >
+                      <input
+                        aria-hidden="false"
+                        aria-label="Color picker"
+                        aria-orientation="horizontal"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Saturation: 91%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="0"
+                        type="range"
+                        value="91"
+                      />
+                      <input
+                        aria-hidden="true"
+                        aria-label="Color picker"
+                        aria-orientation="vertical"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Brightness: 100%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="-1"
+                        type="range"
+                        value="100"
+                      />
+                    </div>
                   </div>
                   <div
                     class="ant-color-picker-saturation"
@@ -525,7 +595,7 @@ Array [
                     id="test-id"
                     readonly=""
                     role="combobox"
-                    type="search"
+                    type="text"
                     value=""
                   />
                 </div>
@@ -533,6 +603,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -565,7 +636,9 @@ Array [
                   >
                     <div
                       aria-label="HEX"
+                      aria-posinset="1"
                       aria-selected="true"
+                      aria-setsize="3"
                       id="test-id_list_0"
                       role="option"
                     >
@@ -573,7 +646,9 @@ Array [
                     </div>
                     <div
                       aria-label="HSB"
+                      aria-posinset="2"
                       aria-selected="false"
+                      aria-setsize="3"
                       id="test-id_list_1"
                       role="option"
                     >
@@ -581,16 +656,16 @@ Array [
                     </div>
                   </div>
                   <div
-                    class="rc-virtual-list"
+                    class="ant-select-dropdown-list"
                     style="position: relative;"
                   >
                     <div
-                      class="rc-virtual-list-holder"
+                      class="ant-select-dropdown-list-holder"
                       style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                     >
                       <div>
                         <div
-                          class="rc-virtual-list-holder-inner"
+                          class="ant-select-dropdown-list-holder-inner"
                           style="display: flex; flex-direction: column;"
                         >
                           <div
@@ -812,8 +887,39 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                     >
                       <div
                         class="ant-color-picker-handler"
-                        style="background-color: rgb(22, 119, 255);"
-                      />
+                        style="position: relative; background-color: rgb(22, 119, 255);"
+                      >
+                        <input
+                          aria-hidden="false"
+                          aria-label="Color picker"
+                          aria-orientation="horizontal"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Saturation: 91%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="0"
+                          type="range"
+                          value="91"
+                        />
+                        <input
+                          aria-hidden="true"
+                          aria-label="Color picker"
+                          aria-orientation="vertical"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Brightness: 100%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="-1"
+                          type="range"
+                          value="100"
+                        />
+                      </div>
                     </div>
                     <div
                       class="ant-color-picker-saturation"
@@ -902,7 +1008,7 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                       id="test-id"
                       readonly=""
                       role="combobox"
-                      type="search"
+                      type="text"
                       value=""
                     />
                   </div>
@@ -910,6 +1016,7 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -942,7 +1049,9 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                     >
                       <div
                         aria-label="HEX"
+                        aria-posinset="1"
                         aria-selected="true"
+                        aria-setsize="3"
                         id="test-id_list_0"
                         role="option"
                       >
@@ -950,7 +1059,9 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                       </div>
                       <div
                         aria-label="HSB"
+                        aria-posinset="2"
                         aria-selected="false"
+                        aria-setsize="3"
                         id="test-id_list_1"
                         role="option"
                       >
@@ -958,16 +1069,16 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                       </div>
                     </div>
                     <div
-                      class="rc-virtual-list"
+                      class="ant-select-dropdown-list"
                       style="position: relative;"
                     >
                       <div
-                        class="rc-virtual-list-holder"
+                        class="ant-select-dropdown-list-holder"
                         style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                       >
                         <div>
                           <div
-                            class="rc-virtual-list-holder-inner"
+                            class="ant-select-dropdown-list-holder-inner"
                             style="display: flex; flex-direction: column;"
                           >
                             <div
@@ -1181,8 +1292,39 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                     >
                       <div
                         class="ant-color-picker-handler"
-                        style="background-color: rgb(22, 119, 255);"
-                      />
+                        style="position: relative; background-color: rgb(22, 119, 255);"
+                      >
+                        <input
+                          aria-hidden="false"
+                          aria-label="Color picker"
+                          aria-orientation="horizontal"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Saturation: 91%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="0"
+                          type="range"
+                          value="91"
+                        />
+                        <input
+                          aria-hidden="true"
+                          aria-label="Color picker"
+                          aria-orientation="vertical"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Brightness: 100%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="-1"
+                          type="range"
+                          value="100"
+                        />
+                      </div>
                     </div>
                     <div
                       class="ant-color-picker-saturation"
@@ -1271,7 +1413,7 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                       id="test-id"
                       readonly=""
                       role="combobox"
-                      type="search"
+                      type="text"
                       value=""
                     />
                   </div>
@@ -1279,6 +1421,7 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -1311,7 +1454,9 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                     >
                       <div
                         aria-label="HEX"
+                        aria-posinset="1"
                         aria-selected="true"
+                        aria-setsize="3"
                         id="test-id_list_0"
                         role="option"
                       >
@@ -1319,7 +1464,9 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                       </div>
                       <div
                         aria-label="HSB"
+                        aria-posinset="2"
                         aria-selected="false"
+                        aria-setsize="3"
                         id="test-id_list_1"
                         role="option"
                       >
@@ -1327,16 +1474,16 @@ exports[`renders components/color-picker/demo/controlled.tsx extend context corr
                       </div>
                     </div>
                     <div
-                      class="rc-virtual-list"
+                      class="ant-select-dropdown-list"
                       style="position: relative;"
                     >
                       <div
-                        class="rc-virtual-list-holder"
+                        class="ant-select-dropdown-list-holder"
                         style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                       >
                         <div>
                           <div
-                            class="rc-virtual-list-holder-inner"
+                            class="ant-select-dropdown-list-holder-inner"
                             style="display: flex; flex-direction: column;"
                           >
                             <div
@@ -1559,8 +1706,39 @@ Array [
                   >
                     <div
                       class="ant-color-picker-handler"
-                      style="background-color: rgb(22, 119, 255);"
-                    />
+                      style="position: relative; background-color: rgb(22, 119, 255);"
+                    >
+                      <input
+                        aria-hidden="false"
+                        aria-label="Color picker"
+                        aria-orientation="horizontal"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Saturation: 91%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="0"
+                        type="range"
+                        value="91"
+                      />
+                      <input
+                        aria-hidden="true"
+                        aria-label="Color picker"
+                        aria-orientation="vertical"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Brightness: 100%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="-1"
+                        type="range"
+                        value="100"
+                      />
+                    </div>
                   </div>
                   <div
                     class="ant-color-picker-saturation"
@@ -1649,7 +1827,7 @@ Array [
                     id="test-id"
                     readonly=""
                     role="combobox"
-                    type="search"
+                    type="text"
                     value=""
                   />
                 </div>
@@ -1657,6 +1835,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -1689,7 +1868,9 @@ Array [
                   >
                     <div
                       aria-label="HEX"
+                      aria-posinset="1"
                       aria-selected="true"
+                      aria-setsize="3"
                       id="test-id_list_0"
                       role="option"
                     >
@@ -1697,7 +1878,9 @@ Array [
                     </div>
                     <div
                       aria-label="HSB"
+                      aria-posinset="2"
                       aria-selected="false"
+                      aria-setsize="3"
                       id="test-id_list_1"
                       role="option"
                     >
@@ -1705,16 +1888,16 @@ Array [
                     </div>
                   </div>
                   <div
-                    class="rc-virtual-list"
+                    class="ant-select-dropdown-list"
                     style="position: relative;"
                   >
                     <div
-                      class="rc-virtual-list-holder"
+                      class="ant-select-dropdown-list-holder"
                       style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                     >
                       <div>
                         <div
-                          class="rc-virtual-list-holder-inner"
+                          class="ant-select-dropdown-list-holder-inner"
                           style="display: flex; flex-direction: column;"
                         >
                           <div
@@ -1931,8 +2114,39 @@ Array [
                   >
                     <div
                       class="ant-color-picker-handler"
-                      style="background-color: rgb(22, 119, 255);"
-                    />
+                      style="position: relative; background-color: rgb(22, 119, 255);"
+                    >
+                      <input
+                        aria-hidden="false"
+                        aria-label="Color picker"
+                        aria-orientation="horizontal"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Saturation: 91%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="0"
+                        type="range"
+                        value="91"
+                      />
+                      <input
+                        aria-hidden="true"
+                        aria-label="Color picker"
+                        aria-orientation="vertical"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Brightness: 100%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="-1"
+                        type="range"
+                        value="100"
+                      />
+                    </div>
                   </div>
                   <div
                     class="ant-color-picker-saturation"
@@ -1999,7 +2213,7 @@ Array [
                     id="test-id"
                     readonly=""
                     role="combobox"
-                    type="search"
+                    type="text"
                     value=""
                   />
                 </div>
@@ -2007,6 +2221,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -2039,7 +2254,9 @@ Array [
                   >
                     <div
                       aria-label="HEX"
+                      aria-posinset="1"
                       aria-selected="true"
+                      aria-setsize="3"
                       id="test-id_list_0"
                       role="option"
                     >
@@ -2047,7 +2264,9 @@ Array [
                     </div>
                     <div
                       aria-label="HSB"
+                      aria-posinset="2"
                       aria-selected="false"
+                      aria-setsize="3"
                       id="test-id_list_1"
                       role="option"
                     >
@@ -2055,16 +2274,16 @@ Array [
                     </div>
                   </div>
                   <div
-                    class="rc-virtual-list"
+                    class="ant-select-dropdown-list"
                     style="position: relative;"
                   >
                     <div
-                      class="rc-virtual-list-holder"
+                      class="ant-select-dropdown-list-holder"
                       style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                     >
                       <div>
                         <div
-                          class="rc-virtual-list-holder-inner"
+                          class="ant-select-dropdown-list-holder-inner"
                           style="display: flex; flex-direction: column;"
                         >
                           <div
@@ -2221,8 +2440,39 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(22, 119, 255);"
-                          />
+                            style="position: relative; background-color: rgb(22, 119, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -2311,7 +2561,7 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -2319,6 +2569,7 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -2351,7 +2602,9 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="true"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -2359,7 +2612,9 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -2367,16 +2622,16 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -2605,8 +2860,39 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(23, 120, 255);"
-                          />
+                            style="position: relative; background-color: rgb(23, 120, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -2695,7 +2981,7 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -2703,6 +2989,7 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -2735,7 +3022,9 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -2743,7 +3032,9 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="true"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -2751,16 +3042,16 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -3195,8 +3486,39 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(22, 119, 255);"
-                          />
+                            style="position: relative; background-color: rgb(22, 119, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -3285,7 +3607,7 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -3293,6 +3615,7 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -3325,7 +3648,9 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -3333,7 +3658,9 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -3341,16 +3668,16 @@ exports[`renders components/color-picker/demo/format.tsx extend context correctl
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -3816,10 +4143,9 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                       </div>
                     </label>
                     <label
-                      class="ant-segmented-item ant-segmented-item-selected"
+                      class="ant-segmented-item ant-segmented-item-selected ant-segmented-item-selected-text"
                     >
                       <input
-                        checked=""
                         class="ant-segmented-item-input"
                         name="test-id"
                         type="radio"
@@ -3834,7 +4160,10 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                   </div>
                 </div>
                 <div
+                  aria-label="Clear color"
                   class="ant-color-picker-clear"
+                  role="button"
+                  tabindex="0"
                 />
               </div>
               <div
@@ -3885,8 +4214,39 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                     >
                       <div
                         class="ant-color-picker-handler"
-                        style="background-color: rgb(16, 143, 233);"
-                      />
+                        style="position: relative; background-color: rgb(16, 143, 233);"
+                      >
+                        <input
+                          aria-hidden="false"
+                          aria-label="Color picker"
+                          aria-orientation="horizontal"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Saturation: 93%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="0"
+                          type="range"
+                          value="93"
+                        />
+                        <input
+                          aria-hidden="true"
+                          aria-label="Color picker"
+                          aria-orientation="vertical"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Brightness: 91%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="-1"
+                          type="range"
+                          value="91"
+                        />
+                      </div>
                     </div>
                     <div
                       class="ant-color-picker-saturation"
@@ -3975,7 +4335,7 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                       id="test-id"
                       readonly=""
                       role="combobox"
-                      type="search"
+                      type="text"
                       value=""
                     />
                   </div>
@@ -3983,6 +4343,7 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -4015,7 +4376,9 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                     >
                       <div
                         aria-label="HEX"
+                        aria-posinset="1"
                         aria-selected="true"
+                        aria-setsize="3"
                         id="test-id_list_0"
                         role="option"
                       >
@@ -4023,7 +4386,9 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                       </div>
                       <div
                         aria-label="HSB"
+                        aria-posinset="2"
                         aria-selected="false"
+                        aria-setsize="3"
                         id="test-id_list_1"
                         role="option"
                       >
@@ -4031,16 +4396,16 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                       </div>
                     </div>
                     <div
-                      class="rc-virtual-list"
+                      class="ant-select-dropdown-list"
                       style="position: relative;"
                     >
                       <div
-                        class="rc-virtual-list-holder"
+                        class="ant-select-dropdown-list-holder"
                         style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                       >
                         <div>
                           <div
-                            class="rc-virtual-list-holder-inner"
+                            class="ant-select-dropdown-list-holder-inner"
                             style="display: flex; flex-direction: column;"
                           >
                             <div
@@ -4257,7 +4622,10 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                 class="ant-color-picker-operation"
               >
                 <div
+                  aria-label="Clear color"
                   class="ant-color-picker-clear"
+                  role="button"
+                  tabindex="0"
                 />
               </div>
               <div
@@ -4308,8 +4676,39 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                     >
                       <div
                         class="ant-color-picker-handler"
-                        style="background-color: rgb(16, 143, 233);"
-                      />
+                        style="position: relative; background-color: rgb(16, 143, 233);"
+                      >
+                        <input
+                          aria-hidden="false"
+                          aria-label="Color picker"
+                          aria-orientation="horizontal"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Saturation: 93%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="0"
+                          type="range"
+                          value="93"
+                        />
+                        <input
+                          aria-hidden="true"
+                          aria-label="Color picker"
+                          aria-orientation="vertical"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Brightness: 91%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="-1"
+                          type="range"
+                          value="91"
+                        />
+                      </div>
                     </div>
                     <div
                       class="ant-color-picker-saturation"
@@ -4398,7 +4797,7 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                       id="test-id"
                       readonly=""
                       role="combobox"
-                      type="search"
+                      type="text"
                       value=""
                     />
                   </div>
@@ -4406,6 +4805,7 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -4438,7 +4838,9 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                     >
                       <div
                         aria-label="HEX"
+                        aria-posinset="1"
                         aria-selected="true"
+                        aria-setsize="3"
                         id="test-id_list_0"
                         role="option"
                       >
@@ -4446,7 +4848,9 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                       </div>
                       <div
                         aria-label="HSB"
+                        aria-posinset="2"
                         aria-selected="false"
+                        aria-setsize="3"
                         id="test-id_list_1"
                         role="option"
                       >
@@ -4454,16 +4858,16 @@ exports[`renders components/color-picker/demo/line-gradient.tsx extend context c
                       </div>
                     </div>
                     <div
-                      class="rc-virtual-list"
+                      class="ant-select-dropdown-list"
                       style="position: relative;"
                     >
                       <div
-                        class="rc-virtual-list-holder"
+                        class="ant-select-dropdown-list-holder"
                         style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                       >
                         <div>
                           <div
-                            class="rc-virtual-list-holder-inner"
+                            class="ant-select-dropdown-list-holder-inner"
                             style="display: flex; flex-direction: column;"
                           >
                             <div
@@ -4707,8 +5111,39 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           >
                             <div
                               class="ant-color-picker-handler"
-                              style="background-color: rgb(22, 119, 255);"
-                            />
+                              style="position: relative; background-color: rgb(22, 119, 255);"
+                            >
+                              <input
+                                aria-hidden="false"
+                                aria-label="Color picker"
+                                aria-orientation="horizontal"
+                                aria-roledescription="2D slider"
+                                aria-valuetext="Saturation: 91%"
+                                class="ant-color-picker-handler-range"
+                                max="100"
+                                min="0"
+                                step="1"
+                                style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                                tabindex="0"
+                                type="range"
+                                value="91"
+                              />
+                              <input
+                                aria-hidden="true"
+                                aria-label="Color picker"
+                                aria-orientation="vertical"
+                                aria-roledescription="2D slider"
+                                aria-valuetext="Brightness: 100%"
+                                class="ant-color-picker-handler-range"
+                                max="100"
+                                min="0"
+                                step="1"
+                                style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                                tabindex="-1"
+                                type="range"
+                                value="100"
+                              />
+                            </div>
                           </div>
                           <div
                             class="ant-color-picker-saturation"
@@ -4797,7 +5232,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                             id="test-id"
                             readonly=""
                             role="combobox"
-                            type="search"
+                            type="text"
                             value=""
                           />
                         </div>
@@ -4805,6 +5240,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           class="ant-select-suffix"
                         >
                           <span
+                            aria-hidden="true"
                             aria-label="down"
                             class="anticon anticon-down"
                             role="img"
@@ -4837,7 +5273,9 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           >
                             <div
                               aria-label="HEX"
+                              aria-posinset="1"
                               aria-selected="true"
+                              aria-setsize="3"
                               id="test-id_list_0"
                               role="option"
                             >
@@ -4845,7 +5283,9 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                             </div>
                             <div
                               aria-label="HSB"
+                              aria-posinset="2"
                               aria-selected="false"
+                              aria-setsize="3"
                               id="test-id_list_1"
                               role="option"
                             >
@@ -4853,16 +5293,16 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                             </div>
                           </div>
                           <div
-                            class="rc-virtual-list"
+                            class="ant-select-dropdown-list"
                             style="position: relative;"
                           >
                             <div
-                              class="rc-virtual-list-holder"
+                              class="ant-select-dropdown-list-holder"
                               style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                             >
                               <div>
                                 <div
-                                  class="rc-virtual-list-holder-inner"
+                                  class="ant-select-dropdown-list-holder-inner"
                                   style="display: flex; flex-direction: column;"
                                 >
                                   <div
@@ -5091,6 +5531,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           class="ant-collapse-item ant-collapse-item-active"
                         >
                           <div
+                            aria-controls="test-id"
                             aria-disabled="false"
                             aria-expanded="true"
                             class="ant-collapse-header"
@@ -5101,7 +5542,8 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                               class="ant-collapse-expand-icon"
                             >
                               <span
-                                aria-label="expanded"
+                                aria-hidden="true"
+                                aria-label="right"
                                 class="anticon anticon-right ant-collapse-arrow"
                                 role="img"
                               >
@@ -5133,6 +5575,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           </div>
                           <div
                             class="ant-collapse-panel ant-collapse-panel-active"
+                            id="test-id"
                           >
                             <div
                               class="ant-collapse-body"
@@ -5140,86 +5583,106 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                               <div
                                 class="ant-color-picker-presets-items"
                               >
-                                <div
+                                <button
+                                  aria-label="rgb(230,244,255)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(230, 244, 255);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(186,224,255)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(186, 224, 255);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(145,202,255)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(145, 202, 255);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(105,177,255)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(105, 177, 255);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(64,150,255)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(64, 150, 255);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(22,119,255)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-checked"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(22, 119, 255);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(9,88,217)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(9, 88, 217);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(0,62,179)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(0, 62, 179);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(0,44,140)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(0, 44, 140);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(0,29,102)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(0, 29, 102);"
                                   />
-                                </div>
+                                </button>
                               </div>
                             </div>
                           </div>
@@ -5228,6 +5691,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           class="ant-collapse-item ant-collapse-item-active"
                         >
                           <div
+                            aria-controls="test-id"
                             aria-disabled="false"
                             aria-expanded="true"
                             class="ant-collapse-header"
@@ -5238,7 +5702,8 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                               class="ant-collapse-expand-icon"
                             >
                               <span
-                                aria-label="expanded"
+                                aria-hidden="true"
+                                aria-label="right"
                                 class="anticon anticon-right ant-collapse-arrow"
                                 role="img"
                               >
@@ -5270,6 +5735,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           </div>
                           <div
                             class="ant-collapse-panel ant-collapse-panel-active"
+                            id="test-id"
                           >
                             <div
                               class="ant-collapse-body"
@@ -5277,86 +5743,106 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                               <div
                                 class="ant-color-picker-presets-items"
                               >
-                                <div
+                                <button
+                                  aria-label="rgb(255,241,240)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(255, 241, 240);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(255,204,199)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(255, 204, 199);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(255,163,158)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(255, 163, 158);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(255,120,117)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(255, 120, 117);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(255,77,79)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(255, 77, 79);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(245,34,45)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(245, 34, 45);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(207,19,34)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(207, 19, 34);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(168,7,26)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(168, 7, 26);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(130,0,20)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(130, 0, 20);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(92,0,17)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(92, 0, 17);"
                                   />
-                                </div>
+                                </button>
                               </div>
                             </div>
                           </div>
@@ -5365,6 +5851,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           class="ant-collapse-item ant-collapse-item-active"
                         >
                           <div
+                            aria-controls="test-id"
                             aria-disabled="false"
                             aria-expanded="true"
                             class="ant-collapse-header"
@@ -5375,7 +5862,8 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                               class="ant-collapse-expand-icon"
                             >
                               <span
-                                aria-label="expanded"
+                                aria-hidden="true"
+                                aria-label="right"
                                 class="anticon anticon-right ant-collapse-arrow"
                                 role="img"
                               >
@@ -5407,6 +5895,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           </div>
                           <div
                             class="ant-collapse-panel ant-collapse-panel-active"
+                            id="test-id"
                           >
                             <div
                               class="ant-collapse-body"
@@ -5414,86 +5903,106 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                               <div
                                 class="ant-color-picker-presets-items"
                               >
-                                <div
+                                <button
+                                  aria-label="rgb(246,255,237)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(246, 255, 237);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(217,247,190)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(217, 247, 190);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(183,235,143)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(183, 235, 143);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(149,222,100)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(149, 222, 100);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(115,209,61)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(115, 209, 61);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(82,196,26)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(82, 196, 26);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(56,158,13)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(56, 158, 13);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(35,120,4)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(35, 120, 4);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(19,82,0)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(19, 82, 0);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(9,43,0)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(9, 43, 0);"
                                   />
-                                </div>
+                                </button>
                               </div>
                             </div>
                           </div>
@@ -5502,6 +6011,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           class="ant-collapse-item ant-collapse-item-active"
                         >
                           <div
+                            aria-controls="test-id"
                             aria-disabled="false"
                             aria-expanded="true"
                             class="ant-collapse-header"
@@ -5512,7 +6022,8 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                               class="ant-collapse-expand-icon"
                             >
                               <span
-                                aria-label="expanded"
+                                aria-hidden="true"
+                                aria-label="right"
                                 class="anticon anticon-right ant-collapse-arrow"
                                 role="img"
                               >
@@ -5544,6 +6055,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           </div>
                           <div
                             class="ant-collapse-panel ant-collapse-panel-active"
+                            id="test-id"
                           >
                             <div
                               class="ant-collapse-body"
@@ -5551,86 +6063,106 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                               <div
                                 class="ant-color-picker-presets-items"
                               >
-                                <div
+                                <button
+                                  aria-label="rgb(230,255,251)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(230, 255, 251);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(181,245,236)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(181, 245, 236);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(135,232,222)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(135, 232, 222);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(92,219,211)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(92, 219, 211);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(54,207,201)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(54, 207, 201);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(19,194,194)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(19, 194, 194);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(8,151,156)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(8, 151, 156);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(0,109,117)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(0, 109, 117);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(0,71,79)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(0, 71, 79);"
                                   />
-                                </div>
-                                <div
+                                </button>
+                                <button
+                                  aria-label="rgb(0,35,41)"
                                   class="ant-color-picker-color-block ant-color-picker-presets-color"
+                                  type="button"
                                 >
-                                  <div
+                                  <span
                                     class="ant-color-picker-color-block-inner"
                                     style="background: rgb(0, 35, 41);"
                                   />
-                                </div>
+                                </button>
                               </div>
                             </div>
                           </div>
@@ -5662,8 +6194,39 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           >
                             <div
                               class="ant-color-picker-handler"
-                              style="background-color: rgb(22, 119, 255);"
-                            />
+                              style="position: relative; background-color: rgb(22, 119, 255);"
+                            >
+                              <input
+                                aria-hidden="false"
+                                aria-label="Color picker"
+                                aria-orientation="horizontal"
+                                aria-roledescription="2D slider"
+                                aria-valuetext="Saturation: 91%"
+                                class="ant-color-picker-handler-range"
+                                max="100"
+                                min="0"
+                                step="1"
+                                style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                                tabindex="0"
+                                type="range"
+                                value="91"
+                              />
+                              <input
+                                aria-hidden="true"
+                                aria-label="Color picker"
+                                aria-orientation="vertical"
+                                aria-roledescription="2D slider"
+                                aria-valuetext="Brightness: 100%"
+                                class="ant-color-picker-handler-range"
+                                max="100"
+                                min="0"
+                                step="1"
+                                style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                                tabindex="-1"
+                                type="range"
+                                value="100"
+                              />
+                            </div>
                           </div>
                           <div
                             class="ant-color-picker-saturation"
@@ -5752,7 +6315,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                             id="test-id"
                             readonly=""
                             role="combobox"
-                            type="search"
+                            type="text"
                             value=""
                           />
                         </div>
@@ -5760,6 +6323,7 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           class="ant-select-suffix"
                         >
                           <span
+                            aria-hidden="true"
                             aria-label="down"
                             class="anticon anticon-down"
                             role="img"
@@ -5792,7 +6356,9 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                           >
                             <div
                               aria-label="HEX"
+                              aria-posinset="1"
                               aria-selected="true"
+                              aria-setsize="3"
                               id="test-id_list_0"
                               role="option"
                             >
@@ -5800,7 +6366,9 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                             </div>
                             <div
                               aria-label="HSB"
+                              aria-posinset="2"
                               aria-selected="false"
+                              aria-setsize="3"
                               id="test-id_list_1"
                               role="option"
                             >
@@ -5808,16 +6376,16 @@ exports[`renders components/color-picker/demo/panel-render.tsx extend context co
                             </div>
                           </div>
                           <div
-                            class="rc-virtual-list"
+                            class="ant-select-dropdown-list"
                             style="position: relative;"
                           >
                             <div
-                              class="rc-virtual-list-holder"
+                              class="ant-select-dropdown-list-holder"
                               style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                             >
                               <div>
                                 <div
-                                  class="rc-virtual-list-holder-inner"
+                                  class="ant-select-dropdown-list-holder-inner"
                                   style="display: flex; flex-direction: column;"
                                 >
                                   <div
@@ -6038,8 +6606,39 @@ Array [
                   >
                     <div
                       class="ant-color-picker-handler"
-                      style="background-color: rgb(22, 119, 255);"
-                    />
+                      style="position: relative; background-color: rgb(22, 119, 255);"
+                    >
+                      <input
+                        aria-hidden="false"
+                        aria-label="Color picker"
+                        aria-orientation="horizontal"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Saturation: 91%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="0"
+                        type="range"
+                        value="91"
+                      />
+                      <input
+                        aria-hidden="true"
+                        aria-label="Color picker"
+                        aria-orientation="vertical"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Brightness: 100%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="-1"
+                        type="range"
+                        value="100"
+                      />
+                    </div>
                   </div>
                   <div
                     class="ant-color-picker-saturation"
@@ -6128,7 +6727,7 @@ Array [
                     id="test-id"
                     readonly=""
                     role="combobox"
-                    type="search"
+                    type="text"
                     value=""
                   />
                 </div>
@@ -6136,6 +6735,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -6168,7 +6768,9 @@ Array [
                   >
                     <div
                       aria-label="HEX"
+                      aria-posinset="1"
                       aria-selected="true"
+                      aria-setsize="3"
                       id="test-id_list_0"
                       role="option"
                     >
@@ -6176,7 +6778,9 @@ Array [
                     </div>
                     <div
                       aria-label="HSB"
+                      aria-posinset="2"
                       aria-selected="false"
+                      aria-setsize="3"
                       id="test-id_list_1"
                       role="option"
                     >
@@ -6184,16 +6788,16 @@ Array [
                     </div>
                   </div>
                   <div
-                    class="rc-virtual-list"
+                    class="ant-select-dropdown-list"
                     style="position: relative;"
                   >
                     <div
-                      class="rc-virtual-list-holder"
+                      class="ant-select-dropdown-list-holder"
                       style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                     >
                       <div>
                         <div
-                          class="rc-virtual-list-holder-inner"
+                          class="ant-select-dropdown-list-holder-inner"
                           style="display: flex; flex-direction: column;"
                         >
                           <div
@@ -6358,6 +6962,7 @@ Array [
                   class="ant-collapse-item ant-collapse-item-active"
                 >
                   <div
+                    aria-controls="test-id"
                     aria-disabled="false"
                     aria-expanded="true"
                     class="ant-collapse-header"
@@ -6368,7 +6973,8 @@ Array [
                       class="ant-collapse-expand-icon"
                     >
                       <span
-                        aria-label="expanded"
+                        aria-hidden="true"
+                        aria-label="right"
                         class="anticon anticon-right ant-collapse-arrow"
                         role="img"
                       >
@@ -6400,6 +7006,7 @@ Array [
                   </div>
                   <div
                     class="ant-collapse-panel ant-collapse-panel-active"
+                    id="test-id"
                   >
                     <div
                       class="ant-collapse-body"
@@ -6407,86 +7014,106 @@ Array [
                       <div
                         class="ant-color-picker-presets-items"
                       >
-                        <div
+                        <button
+                          aria-label="rgb(230,244,255)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(230, 244, 255);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(186,224,255)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(186, 224, 255);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(145,202,255)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(145, 202, 255);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(105,177,255)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(105, 177, 255);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(64,150,255)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(64, 150, 255);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(22,119,255)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-checked"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(22, 119, 255);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(9,88,217)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(9, 88, 217);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(0,62,179)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(0, 62, 179);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(0,44,140)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(0, 44, 140);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(0,29,102)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(0, 29, 102);"
                           />
-                        </div>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -6495,6 +7122,7 @@ Array [
                   class="ant-collapse-item ant-collapse-item-active"
                 >
                   <div
+                    aria-controls="test-id"
                     aria-disabled="false"
                     aria-expanded="true"
                     class="ant-collapse-header"
@@ -6505,7 +7133,8 @@ Array [
                       class="ant-collapse-expand-icon"
                     >
                       <span
-                        aria-label="expanded"
+                        aria-hidden="true"
+                        aria-label="right"
                         class="anticon anticon-right ant-collapse-arrow"
                         role="img"
                       >
@@ -6537,6 +7166,7 @@ Array [
                   </div>
                   <div
                     class="ant-collapse-panel ant-collapse-panel-active"
+                    id="test-id"
                   >
                     <div
                       class="ant-collapse-body"
@@ -6544,86 +7174,106 @@ Array [
                       <div
                         class="ant-color-picker-presets-items"
                       >
-                        <div
+                        <button
+                          aria-label="rgb(255,241,240)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(255, 241, 240);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(255,204,199)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(255, 204, 199);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(255,163,158)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(255, 163, 158);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(255,120,117)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(255, 120, 117);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(255,77,79)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(255, 77, 79);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(245,34,45)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(245, 34, 45);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(207,19,34)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(207, 19, 34);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(168,7,26)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(168, 7, 26);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(130,0,20)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(130, 0, 20);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(92,0,17)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(92, 0, 17);"
                           />
-                        </div>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -6632,6 +7282,7 @@ Array [
                   class="ant-collapse-item ant-collapse-item-active"
                 >
                   <div
+                    aria-controls="test-id"
                     aria-disabled="false"
                     aria-expanded="true"
                     class="ant-collapse-header"
@@ -6642,7 +7293,8 @@ Array [
                       class="ant-collapse-expand-icon"
                     >
                       <span
-                        aria-label="expanded"
+                        aria-hidden="true"
+                        aria-label="right"
                         class="anticon anticon-right ant-collapse-arrow"
                         role="img"
                       >
@@ -6674,6 +7326,7 @@ Array [
                   </div>
                   <div
                     class="ant-collapse-panel ant-collapse-panel-active"
+                    id="test-id"
                   >
                     <div
                       class="ant-collapse-body"
@@ -6681,86 +7334,106 @@ Array [
                       <div
                         class="ant-color-picker-presets-items"
                       >
-                        <div
+                        <button
+                          aria-label="rgb(246,255,237)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(246, 255, 237);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(217,247,190)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(217, 247, 190);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(183,235,143)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color ant-color-picker-presets-color-bright"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(183, 235, 143);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(149,222,100)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(149, 222, 100);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(115,209,61)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(115, 209, 61);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(82,196,26)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(82, 196, 26);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(56,158,13)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(56, 158, 13);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(35,120,4)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(35, 120, 4);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(19,82,0)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(19, 82, 0);"
                           />
-                        </div>
-                        <div
+                        </button>
+                        <button
+                          aria-label="rgb(9,43,0)"
                           class="ant-color-picker-color-block ant-color-picker-presets-color"
+                          type="button"
                         >
-                          <div
+                          <span
                             class="ant-color-picker-color-block-inner"
                             style="background: rgb(9, 43, 0);"
                           />
-                        </div>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -6839,8 +7512,39 @@ exports[`renders components/color-picker/demo/pure-panel.tsx extend context corr
                     >
                       <div
                         class="ant-color-picker-handler"
-                        style="background-color: rgb(22, 119, 255);"
-                      />
+                        style="position: relative; background-color: rgb(22, 119, 255);"
+                      >
+                        <input
+                          aria-hidden="false"
+                          aria-label="Color picker"
+                          aria-orientation="horizontal"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Saturation: 91%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="0"
+                          type="range"
+                          value="91"
+                        />
+                        <input
+                          aria-hidden="true"
+                          aria-label="Color picker"
+                          aria-orientation="vertical"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Brightness: 100%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="-1"
+                          type="range"
+                          value="100"
+                        />
+                      </div>
                     </div>
                     <div
                       class="ant-color-picker-saturation"
@@ -6929,7 +7633,7 @@ exports[`renders components/color-picker/demo/pure-panel.tsx extend context corr
                       id="test-id"
                       readonly=""
                       role="combobox"
-                      type="search"
+                      type="text"
                       value=""
                     />
                   </div>
@@ -6937,6 +7641,7 @@ exports[`renders components/color-picker/demo/pure-panel.tsx extend context corr
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -6969,7 +7674,9 @@ exports[`renders components/color-picker/demo/pure-panel.tsx extend context corr
                     >
                       <div
                         aria-label="HEX"
+                        aria-posinset="1"
                         aria-selected="true"
+                        aria-setsize="3"
                         id="test-id_list_0"
                         role="option"
                       >
@@ -6977,7 +7684,9 @@ exports[`renders components/color-picker/demo/pure-panel.tsx extend context corr
                       </div>
                       <div
                         aria-label="HSB"
+                        aria-posinset="2"
                         aria-selected="false"
+                        aria-setsize="3"
                         id="test-id_list_1"
                         role="option"
                       >
@@ -6985,16 +7694,16 @@ exports[`renders components/color-picker/demo/pure-panel.tsx extend context corr
                       </div>
                     </div>
                     <div
-                      class="rc-virtual-list"
+                      class="ant-select-dropdown-list"
                       style="position: relative;"
                     >
                       <div
-                        class="rc-virtual-list-holder"
+                        class="ant-select-dropdown-list-holder"
                         style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                       >
                         <div>
                           <div
-                            class="rc-virtual-list-holder-inner"
+                            class="ant-select-dropdown-list-holder-inner"
                             style="display: flex; flex-direction: column;"
                           >
                             <div
@@ -7223,8 +7932,39 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(22, 119, 255);"
-                          />
+                            style="position: relative; background-color: rgb(22, 119, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -7313,7 +8053,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -7321,6 +8061,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -7353,7 +8094,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="true"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -7361,7 +8104,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -7369,16 +8114,16 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -7592,8 +8337,39 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(22, 119, 255);"
-                          />
+                            style="position: relative; background-color: rgb(22, 119, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -7682,7 +8458,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -7690,6 +8466,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -7722,7 +8499,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="true"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -7730,7 +8509,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -7738,16 +8519,16 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -7961,8 +8742,39 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(22, 119, 255);"
-                          />
+                            style="position: relative; background-color: rgb(22, 119, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -8051,7 +8863,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -8059,6 +8871,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -8091,7 +8904,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="true"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -8099,7 +8914,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -8107,16 +8924,16 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -8343,8 +9160,39 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(22, 119, 255);"
-                          />
+                            style="position: relative; background-color: rgb(22, 119, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -8433,7 +9281,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -8441,6 +9289,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -8473,7 +9322,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="true"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -8481,7 +9332,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -8489,16 +9342,16 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -8717,8 +9570,39 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(22, 119, 255);"
-                          />
+                            style="position: relative; background-color: rgb(22, 119, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -8807,7 +9691,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -8815,6 +9699,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -8847,7 +9732,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="true"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -8855,7 +9742,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -8863,16 +9752,16 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -9091,8 +9980,39 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             class="ant-color-picker-handler"
-                            style="background-color: rgb(22, 119, 255);"
-                          />
+                            style="position: relative; background-color: rgb(22, 119, 255);"
+                          >
+                            <input
+                              aria-hidden="false"
+                              aria-label="Color picker"
+                              aria-orientation="horizontal"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Saturation: 91%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="0"
+                              type="range"
+                              value="91"
+                            />
+                            <input
+                              aria-hidden="true"
+                              aria-label="Color picker"
+                              aria-orientation="vertical"
+                              aria-roledescription="2D slider"
+                              aria-valuetext="Brightness: 100%"
+                              class="ant-color-picker-handler-range"
+                              max="100"
+                              min="0"
+                              step="1"
+                              style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                              tabindex="-1"
+                              type="range"
+                              value="100"
+                            />
+                          </div>
                         </div>
                         <div
                           class="ant-color-picker-saturation"
@@ -9181,7 +10101,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           id="test-id"
                           readonly=""
                           role="combobox"
-                          type="search"
+                          type="text"
                           value=""
                         />
                       </div>
@@ -9189,6 +10109,7 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         class="ant-select-suffix"
                       >
                         <span
+                          aria-hidden="true"
                           aria-label="down"
                           class="anticon anticon-down"
                           role="img"
@@ -9221,7 +10142,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                         >
                           <div
                             aria-label="HEX"
+                            aria-posinset="1"
                             aria-selected="true"
+                            aria-setsize="3"
                             id="test-id_list_0"
                             role="option"
                           >
@@ -9229,7 +10152,9 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                           <div
                             aria-label="HSB"
+                            aria-posinset="2"
                             aria-selected="false"
+                            aria-setsize="3"
                             id="test-id_list_1"
                             role="option"
                           >
@@ -9237,16 +10162,16 @@ exports[`renders components/color-picker/demo/size.tsx extend context correctly 
                           </div>
                         </div>
                         <div
-                          class="rc-virtual-list"
+                          class="ant-select-dropdown-list"
                           style="position: relative;"
                         >
                           <div
-                            class="rc-virtual-list-holder"
+                            class="ant-select-dropdown-list-holder"
                             style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                           >
                             <div>
                               <div
-                                class="rc-virtual-list-holder-inner"
+                                class="ant-select-dropdown-list-holder-inner"
                                 style="display: flex; flex-direction: column;"
                               >
                                 <div
@@ -9467,8 +10392,39 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                       >
                         <div
                           class="ant-color-picker-handler"
-                          style="background-color: rgb(22, 119, 255);"
-                        />
+                          style="position: relative; background-color: rgb(22, 119, 255);"
+                        >
+                          <input
+                            aria-hidden="false"
+                            aria-label="Color picker"
+                            aria-orientation="horizontal"
+                            aria-roledescription="2D slider"
+                            aria-valuetext="Saturation: 91%"
+                            class="ant-color-picker-handler-range"
+                            max="100"
+                            min="0"
+                            step="1"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                            tabindex="0"
+                            type="range"
+                            value="91"
+                          />
+                          <input
+                            aria-hidden="true"
+                            aria-label="Color picker"
+                            aria-orientation="vertical"
+                            aria-roledescription="2D slider"
+                            aria-valuetext="Brightness: 100%"
+                            class="ant-color-picker-handler-range"
+                            max="100"
+                            min="0"
+                            step="1"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                            tabindex="-1"
+                            type="range"
+                            value="100"
+                          />
+                        </div>
                       </div>
                       <div
                         class="ant-color-picker-saturation"
@@ -9557,7 +10513,7 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                         id="test-id"
                         readonly=""
                         role="combobox"
-                        type="search"
+                        type="text"
                         value=""
                       />
                     </div>
@@ -9565,6 +10521,7 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                       class="ant-select-suffix"
                     >
                       <span
+                        aria-hidden="true"
                         aria-label="down"
                         class="anticon anticon-down"
                         role="img"
@@ -9597,7 +10554,9 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                       >
                         <div
                           aria-label="HEX"
+                          aria-posinset="1"
                           aria-selected="true"
+                          aria-setsize="3"
                           id="test-id_list_0"
                           role="option"
                         >
@@ -9605,7 +10564,9 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                         </div>
                         <div
                           aria-label="HSB"
+                          aria-posinset="2"
                           aria-selected="false"
+                          aria-setsize="3"
                           id="test-id_list_1"
                           role="option"
                         >
@@ -9613,16 +10574,16 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                         </div>
                       </div>
                       <div
-                        class="rc-virtual-list"
+                        class="ant-select-dropdown-list"
                         style="position: relative;"
                       >
                         <div
-                          class="rc-virtual-list-holder"
+                          class="ant-select-dropdown-list-holder"
                           style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                         >
                           <div>
                             <div
-                              class="rc-virtual-list-holder-inner"
+                              class="ant-select-dropdown-list-holder-inner"
                               style="display: flex; flex-direction: column;"
                             >
                               <div
@@ -9832,8 +10793,39 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                       >
                         <div
                           class="ant-color-picker-handler"
-                          style="background-color: rgb(114, 46, 209);"
-                        />
+                          style="position: relative; background-color: rgb(114, 46, 209);"
+                        >
+                          <input
+                            aria-hidden="false"
+                            aria-label="Color picker"
+                            aria-orientation="horizontal"
+                            aria-roledescription="2D slider"
+                            aria-valuetext="Saturation: 78%"
+                            class="ant-color-picker-handler-range"
+                            max="100"
+                            min="0"
+                            step="1"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                            tabindex="0"
+                            type="range"
+                            value="78"
+                          />
+                          <input
+                            aria-hidden="true"
+                            aria-label="Color picker"
+                            aria-orientation="vertical"
+                            aria-roledescription="2D slider"
+                            aria-valuetext="Brightness: 82%"
+                            class="ant-color-picker-handler-range"
+                            max="100"
+                            min="0"
+                            step="1"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                            tabindex="-1"
+                            type="range"
+                            value="82"
+                          />
+                        </div>
                       </div>
                       <div
                         class="ant-color-picker-saturation"
@@ -9922,7 +10914,7 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                         id="test-id"
                         readonly=""
                         role="combobox"
-                        type="search"
+                        type="text"
                         value=""
                       />
                     </div>
@@ -9930,6 +10922,7 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                       class="ant-select-suffix"
                     >
                       <span
+                        aria-hidden="true"
                         aria-label="down"
                         class="anticon anticon-down"
                         role="img"
@@ -9962,7 +10955,9 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                       >
                         <div
                           aria-label="HEX"
+                          aria-posinset="1"
                           aria-selected="true"
+                          aria-setsize="3"
                           id="test-id_list_0"
                           role="option"
                         >
@@ -9970,7 +10965,9 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                         </div>
                         <div
                           aria-label="HSB"
+                          aria-posinset="2"
                           aria-selected="false"
+                          aria-setsize="3"
                           id="test-id_list_1"
                           role="option"
                         >
@@ -9978,16 +10975,16 @@ exports[`renders components/color-picker/demo/style-class.tsx extend context cor
                         </div>
                       </div>
                       <div
-                        class="rc-virtual-list"
+                        class="ant-select-dropdown-list"
                         style="position: relative;"
                       >
                         <div
-                          class="rc-virtual-list-holder"
+                          class="ant-select-dropdown-list-holder"
                           style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                         >
                           <div>
                             <div
-                              class="rc-virtual-list-holder-inner"
+                              class="ant-select-dropdown-list-holder-inner"
                               style="display: flex; flex-direction: column;"
                             >
                               <div
@@ -10205,7 +11202,10 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                 class="ant-color-picker-operation"
               >
                 <div
+                  aria-label="Clear color"
                   class="ant-color-picker-clear"
+                  role="button"
+                  tabindex="0"
                 />
               </div>
               <div
@@ -10223,8 +11223,39 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     >
                       <div
                         class="ant-color-picker-handler"
-                        style="background-color: rgb(22, 119, 255);"
-                      />
+                        style="position: relative; background-color: rgb(22, 119, 255);"
+                      >
+                        <input
+                          aria-hidden="false"
+                          aria-label="Color picker"
+                          aria-orientation="horizontal"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Saturation: 91%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="0"
+                          type="range"
+                          value="91"
+                        />
+                        <input
+                          aria-hidden="true"
+                          aria-label="Color picker"
+                          aria-orientation="vertical"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Brightness: 100%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="-1"
+                          type="range"
+                          value="100"
+                        />
+                      </div>
                     </div>
                     <div
                       class="ant-color-picker-saturation"
@@ -10313,7 +11344,7 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       id="test-id"
                       readonly=""
                       role="combobox"
-                      type="search"
+                      type="text"
                       value=""
                     />
                   </div>
@@ -10321,6 +11352,7 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -10353,7 +11385,9 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     >
                       <div
                         aria-label="HEX"
+                        aria-posinset="1"
                         aria-selected="true"
+                        aria-setsize="3"
                         id="test-id_list_0"
                         role="option"
                       >
@@ -10361,7 +11395,9 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       </div>
                       <div
                         aria-label="HSB"
+                        aria-posinset="2"
                         aria-selected="false"
+                        aria-setsize="3"
                         id="test-id_list_1"
                         role="option"
                       >
@@ -10369,16 +11405,16 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       </div>
                     </div>
                     <div
-                      class="rc-virtual-list"
+                      class="ant-select-dropdown-list"
                       style="position: relative;"
                     >
                       <div
-                        class="rc-virtual-list-holder"
+                        class="ant-select-dropdown-list-holder"
                         style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                       >
                         <div>
                           <div
-                            class="rc-virtual-list-holder-inner"
+                            class="ant-select-dropdown-list-holder-inner"
                             style="display: flex; flex-direction: column;"
                           >
                             <div
@@ -10599,8 +11635,39 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     >
                       <div
                         class="ant-color-picker-handler"
-                        style="background-color: rgb(22, 119, 255);"
-                      />
+                        style="position: relative; background-color: rgb(22, 119, 255);"
+                      >
+                        <input
+                          aria-hidden="false"
+                          aria-label="Color picker"
+                          aria-orientation="horizontal"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Saturation: 91%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="0"
+                          type="range"
+                          value="91"
+                        />
+                        <input
+                          aria-hidden="true"
+                          aria-label="Color picker"
+                          aria-orientation="vertical"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Brightness: 100%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="-1"
+                          type="range"
+                          value="100"
+                        />
+                      </div>
                     </div>
                     <div
                       class="ant-color-picker-saturation"
@@ -10689,7 +11756,7 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       id="test-id"
                       readonly=""
                       role="combobox"
-                      type="search"
+                      type="text"
                       value=""
                     />
                   </div>
@@ -10697,6 +11764,7 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -10729,7 +11797,9 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     >
                       <div
                         aria-label="HEX"
+                        aria-posinset="1"
                         aria-selected="true"
+                        aria-setsize="3"
                         id="test-id_list_0"
                         role="option"
                       >
@@ -10737,7 +11807,9 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       </div>
                       <div
                         aria-label="HSB"
+                        aria-posinset="2"
                         aria-selected="false"
+                        aria-setsize="3"
                         id="test-id_list_1"
                         role="option"
                       >
@@ -10745,16 +11817,16 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       </div>
                     </div>
                     <div
-                      class="rc-virtual-list"
+                      class="ant-select-dropdown-list"
                       style="position: relative;"
                     >
                       <div
-                        class="rc-virtual-list-holder"
+                        class="ant-select-dropdown-list-holder"
                         style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                       >
                         <div>
                           <div
-                            class="rc-virtual-list-holder-inner"
+                            class="ant-select-dropdown-list-holder-inner"
                             style="display: flex; flex-direction: column;"
                           >
                             <div
@@ -10992,8 +12064,39 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     >
                       <div
                         class="ant-color-picker-handler"
-                        style="background-color: rgb(22, 119, 255);"
-                      />
+                        style="position: relative; background-color: rgb(22, 119, 255);"
+                      >
+                        <input
+                          aria-hidden="false"
+                          aria-label="Color picker"
+                          aria-orientation="horizontal"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Saturation: 91%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="0"
+                          type="range"
+                          value="91"
+                        />
+                        <input
+                          aria-hidden="true"
+                          aria-label="Color picker"
+                          aria-orientation="vertical"
+                          aria-roledescription="2D slider"
+                          aria-valuetext="Brightness: 100%"
+                          class="ant-color-picker-handler-range"
+                          max="100"
+                          min="0"
+                          step="1"
+                          style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                          tabindex="-1"
+                          type="range"
+                          value="100"
+                        />
+                      </div>
                     </div>
                     <div
                       class="ant-color-picker-saturation"
@@ -11082,7 +12185,7 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       id="test-id"
                       readonly=""
                       role="combobox"
-                      type="search"
+                      type="text"
                       value=""
                     />
                   </div>
@@ -11090,6 +12193,7 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -11122,7 +12226,9 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                     >
                       <div
                         aria-label="HEX"
+                        aria-posinset="1"
                         aria-selected="true"
+                        aria-setsize="3"
                         id="test-id_list_0"
                         role="option"
                       >
@@ -11130,7 +12236,9 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       </div>
                       <div
                         aria-label="HSB"
+                        aria-posinset="2"
                         aria-selected="false"
+                        aria-setsize="3"
                         id="test-id_list_1"
                         role="option"
                       >
@@ -11138,16 +12246,16 @@ exports[`renders components/color-picker/demo/text-render.tsx extend context cor
                       </div>
                     </div>
                     <div
-                      class="rc-virtual-list"
+                      class="ant-select-dropdown-list"
                       style="position: relative;"
                     >
                       <div
-                        class="rc-virtual-list-holder"
+                        class="ant-select-dropdown-list-holder"
                         style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                       >
                         <div>
                           <div
-                            class="rc-virtual-list-holder-inner"
+                            class="ant-select-dropdown-list-holder-inner"
                             style="display: flex; flex-direction: column;"
                           >
                             <div
@@ -11362,8 +12470,39 @@ Array [
                   >
                     <div
                       class="ant-color-picker-handler"
-                      style="background-color: rgb(22, 119, 255);"
-                    />
+                      style="position: relative; background-color: rgb(22, 119, 255);"
+                    >
+                      <input
+                        aria-hidden="false"
+                        aria-label="Color picker"
+                        aria-orientation="horizontal"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Saturation: 91%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="0"
+                        type="range"
+                        value="91"
+                      />
+                      <input
+                        aria-hidden="true"
+                        aria-label="Color picker"
+                        aria-orientation="vertical"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Brightness: 100%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="-1"
+                        type="range"
+                        value="100"
+                      />
+                    </div>
                   </div>
                   <div
                     class="ant-color-picker-saturation"
@@ -11452,7 +12591,7 @@ Array [
                     id="test-id"
                     readonly=""
                     role="combobox"
-                    type="search"
+                    type="text"
                     value=""
                   />
                 </div>
@@ -11460,6 +12599,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -11492,7 +12632,9 @@ Array [
                   >
                     <div
                       aria-label="HEX"
+                      aria-posinset="1"
                       aria-selected="true"
+                      aria-setsize="3"
                       id="test-id_list_0"
                       role="option"
                     >
@@ -11500,7 +12642,9 @@ Array [
                     </div>
                     <div
                       aria-label="HSB"
+                      aria-posinset="2"
                       aria-selected="false"
+                      aria-setsize="3"
                       id="test-id_list_1"
                       role="option"
                     >
@@ -11508,16 +12652,16 @@ Array [
                     </div>
                   </div>
                   <div
-                    class="rc-virtual-list"
+                    class="ant-select-dropdown-list"
                     style="position: relative;"
                   >
                     <div
-                      class="rc-virtual-list-holder"
+                      class="ant-select-dropdown-list-holder"
                       style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                     >
                       <div>
                         <div
-                          class="rc-virtual-list-holder-inner"
+                          class="ant-select-dropdown-list-holder-inner"
                           style="display: flex; flex-direction: column;"
                         >
                           <div
@@ -11734,8 +12878,39 @@ Array [
                   >
                     <div
                       class="ant-color-picker-handler"
-                      style="background-color: rgb(22, 119, 255);"
-                    />
+                      style="position: relative; background-color: rgb(22, 119, 255);"
+                    >
+                      <input
+                        aria-hidden="false"
+                        aria-label="Color picker"
+                        aria-orientation="horizontal"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Saturation: 91%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="0"
+                        type="range"
+                        value="91"
+                      />
+                      <input
+                        aria-hidden="true"
+                        aria-label="Color picker"
+                        aria-orientation="vertical"
+                        aria-roledescription="2D slider"
+                        aria-valuetext="Brightness: 100%"
+                        class="ant-color-picker-handler-range"
+                        max="100"
+                        min="0"
+                        step="1"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                        tabindex="-1"
+                        type="range"
+                        value="100"
+                      />
+                    </div>
                   </div>
                   <div
                     class="ant-color-picker-saturation"
@@ -11824,7 +12999,7 @@ Array [
                     id="test-id"
                     readonly=""
                     role="combobox"
-                    type="search"
+                    type="text"
                     value=""
                   />
                 </div>
@@ -11832,6 +13007,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -11864,7 +13040,9 @@ Array [
                   >
                     <div
                       aria-label="HEX"
+                      aria-posinset="1"
                       aria-selected="true"
+                      aria-setsize="3"
                       id="test-id_list_0"
                       role="option"
                     >
@@ -11872,7 +13050,9 @@ Array [
                     </div>
                     <div
                       aria-label="HSB"
+                      aria-posinset="2"
                       aria-selected="false"
+                      aria-setsize="3"
                       id="test-id_list_1"
                       role="option"
                     >
@@ -11880,16 +13060,16 @@ Array [
                     </div>
                   </div>
                   <div
-                    class="rc-virtual-list"
+                    class="ant-select-dropdown-list"
                     style="position: relative;"
                   >
                     <div
-                      class="rc-virtual-list-holder"
+                      class="ant-select-dropdown-list-holder"
                       style="max-height: 256px; overflow-y: auto; overflow-anchor: none;"
                     >
                       <div>
                         <div
-                          class="rc-virtual-list-holder-inner"
+                          class="ant-select-dropdown-list-holder-inner"
                           style="display: flex; flex-direction: column;"
                         >
                           <div

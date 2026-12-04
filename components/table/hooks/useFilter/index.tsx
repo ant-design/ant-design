@@ -169,38 +169,57 @@ export const getFilterData = <RecordType extends AnyObject = AnyObject>(
   filterStates: FilterState<RecordType>[],
   childrenColumnName: string,
 ) => {
+  let childrenFiltered = false;
   const filterDatas = filterStates.reduce<RecordType[]>((currentData, filterState) => {
     const {
       column: { onFilter, filters },
       filteredKeys,
     } = filterState;
+
     if (onFilter && filteredKeys && filteredKeys.length) {
-      return (
-        currentData
-          // shallow copy
-          .map((record) => ({ ...record }))
-          .filter((record: any) =>
-            filteredKeys.some((key) => {
-              const keys = flattenKeys(filters);
-              const keyIndex = keys.findIndex((k) => String(k) === String(key));
-              const realKey = keyIndex !== -1 ? keys[keyIndex] : key;
+      // Preprocess the keys corresponding to the filter tree,
+      // use Map to improve lookup performance to O(1).
+      const flatKeys = flattenKeys(filters);
+      const keyMap = new Map<string, FilterValue[number]>();
+      flatKeys.forEach((k) => {
+        const strKey = String(k);
+        if (!keyMap.has(strKey)) {
+          keyMap.set(strKey, k);
+        }
+      });
 
-              // filter children
-              if (record[childrenColumnName]) {
-                record[childrenColumnName] = getFilterData(
-                  record[childrenColumnName],
-                  filterStates,
-                  childrenColumnName,
-                );
-              }
+      const realKeys = filteredKeys.map((key) => {
+        const strKey = String(key);
+        return keyMap.get(strKey) ?? key;
+      });
 
-              return onFilter(realKey, record);
-            }),
-          )
-      );
+      const internalFilter = (subset: RecordType[]): RecordType[] =>
+        subset.reduce<RecordType[]>((acc, record) => {
+          const clonedRecord = { ...record } as any;
+
+          if (!childrenFiltered && clonedRecord[childrenColumnName]) {
+            clonedRecord[childrenColumnName] = getFilterData(
+              clonedRecord[childrenColumnName],
+              filterStates,
+              childrenColumnName,
+            );
+          }
+
+          if (realKeys.some((realKey) => onFilter(realKey, clonedRecord))) {
+            acc.push(clonedRecord);
+          }
+          return acc;
+        }, []);
+
+      const filteredData = internalFilter(currentData);
+      // Descendants already passed all filters during the first active filter.
+      childrenFiltered = true;
+      return filteredData;
     }
+
     return currentData;
   }, data);
+
   return filterDatas;
 };
 
@@ -208,6 +227,8 @@ export interface FilterConfig<RecordType = AnyObject> {
   prefixCls: string;
   dropdownPrefixCls: string;
   mergedColumns: ColumnsType<RecordType>;
+  /** Columns before applying the responsive filter. */
+  baseColumns?: ColumnsType<RecordType>;
   locale: TableLocale;
   onFilterChange: (
     filters: Record<string, FilterValue | null>,
@@ -238,6 +259,7 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
     prefixCls,
     dropdownPrefixCls,
     mergedColumns: rawMergedColumns,
+    baseColumns,
     onFilterChange,
     getPopupContainer,
     locale: tableLocale,
@@ -246,8 +268,8 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
   const warning = devUseWarning('Table');
 
   const mergedColumns = React.useMemo(
-    () => getMergedColumns<RecordType>(rawMergedColumns || []),
-    [rawMergedColumns],
+    () => getMergedColumns<RecordType>(baseColumns ?? rawMergedColumns ?? []),
+    [baseColumns, rawMergedColumns],
   );
 
   const [filterStates, setFilterStates] = React.useState<FilterState<RecordType>[]>(() =>
@@ -275,19 +297,21 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
       const keyList = (mergedColumns || []).map((column, index) =>
         getColumnKey(column, getColumnPos(index)),
       );
-      return filterStates
-        .filter(({ key }) => keyList.includes(key))
-        .map((item) => {
-          const col = mergedColumns[keyList.indexOf(item.key)];
-          return {
+      return filterStates.reduce<FilterState<RecordType>[]>((list, item) => {
+        const keyIndex = keyList.indexOf(item.key);
+        if (keyIndex !== -1) {
+          const col = mergedColumns[keyIndex];
+          list.push({
             ...item,
             column: {
               ...item.column,
               ...col,
             },
             forceFiltered: col.filtered,
-          };
-        });
+          });
+        }
+        return list;
+      }, []);
     }
 
     warning(

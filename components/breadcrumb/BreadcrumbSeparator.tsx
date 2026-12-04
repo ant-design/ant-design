@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { clsx } from 'clsx';
 
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import BreadcrumbContext from './BreadcrumbContext';
 
 type CompoundedComponent = React.FC<React.PropsWithChildren> & {
@@ -21,7 +21,7 @@ const BreadcrumbSeparator: CompoundedComponent = ({ children }) => {
       style={mergedStyles?.separator}
       aria-hidden="true"
     >
-      {children === '' ? children : children || '/'}
+      {children ?? '/'}
     </li>
   );
 };

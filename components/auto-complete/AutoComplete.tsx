@@ -3,40 +3,42 @@ import type { BaseSelectRef } from '@rc-component/select';
 import { omit, toArray } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks';
-import { useMergeSemantic } from '../_util/hooks';
+import { useMergeSemantic } from '../_util/hooks/useMergeSemantic';
+import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import type { InputStatus } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
 import type { ConfigConsumerProps } from '../config-provider';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import type {
   BaseOptionType,
   DefaultOptionType,
   InternalSelectProps,
   RefSelectProps,
-  SelectPopupSemanticClassNames,
-  SelectPopupSemanticStyles,
+  SearchConfig,
   SelectProps,
+  SelectSemanticAllType,
 } from '../select';
 import Select from '../select';
 
-export type AutoCompleteSemanticName = keyof AutoCompleteSemanticClassNames &
-  keyof AutoCompleteSemanticStyles;
-
-export type AutoCompleteSemanticClassNames = {
-  root?: string;
-  prefix?: string;
-  input?: string;
-  placeholder?: string;
-  content?: string;
-};
-
-export type AutoCompleteSemanticStyles = {
-  root?: React.CSSProperties;
-  prefix?: React.CSSProperties;
-  input?: React.CSSProperties;
-  placeholder?: React.CSSProperties;
-  content?: React.CSSProperties;
+export type AutoCompleteSemanticType = {
+  classNames?: {
+    root?: string;
+    prefix?: string;
+    input?: string;
+    placeholder?: string;
+    content?: string;
+    clear?: string;
+    popup?: NonNullable<SelectSemanticAllType['classNames']>['popup'];
+  };
+  styles?: {
+    root?: React.CSSProperties;
+    prefix?: React.CSSProperties;
+    input?: React.CSSProperties;
+    placeholder?: React.CSSProperties;
+    content?: React.CSSProperties;
+    clear?: React.CSSProperties;
+    popup?: NonNullable<SelectSemanticAllType['styles']>['popup'];
+  };
 };
 
 const { Option } = Select;
@@ -48,16 +50,9 @@ export interface DataSourceItemObject {
 
 export type DataSourceItemType = DataSourceItemObject | React.ReactNode;
 
-export type AutoCompleteClassNamesType = SemanticClassNamesType<
-  AutoCompleteProps,
-  AutoCompleteSemanticClassNames,
-  { popup?: SelectPopupSemanticClassNames }
->;
-
-export type AutoCompleteStylesType = SemanticStylesType<
-  AutoCompleteProps,
-  AutoCompleteSemanticStyles,
-  { popup?: SelectPopupSemanticStyles }
+export type AutoCompleteSemanticAllType = GenerateSemantic<
+  AutoCompleteSemanticType,
+  AutoCompleteProps
 >;
 
 export interface AutoCompleteProps<
@@ -65,7 +60,15 @@ export interface AutoCompleteProps<
   OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType,
 > extends Omit<
     InternalSelectProps<ValueType, OptionType>,
-    'loading' | 'mode' | 'optionLabelProp' | 'labelInValue'
+    | 'loading'
+    | 'mode'
+    | 'optionLabelProp'
+    | 'labelInValue'
+    | 'styles'
+    | 'classNames'
+    | 'showSearch'
+    | 'optionFilterProp'
+    | 'filterSort'
   > {
   /** @deprecated Please use `options` instead */
   dataSource?: DataSourceItemType[];
@@ -77,16 +80,22 @@ export interface AutoCompleteProps<
   /** @deprecated Please use `popupMatchSelectWidth` instead */
   dropdownMatchSelectWidth?: boolean | number;
   popupMatchSelectWidth?: boolean | number;
-  styles?: AutoCompleteStylesType;
-  classNames?: AutoCompleteClassNamesType;
+  classNames?: AutoCompleteSemanticAllType['classNamesAndFn'];
+  styles?: AutoCompleteSemanticAllType['stylesAndFn'];
   /** @deprecated Please use `popupRender` instead */
-  dropdownRender?: (menu: React.ReactElement) => React.ReactElement;
-  popupRender?: (menu: React.ReactElement) => React.ReactElement;
+  dropdownRender?: (menu: React.ReactElement) => React.ReactNode;
+  popupRender?: (menu: React.ReactElement) => React.ReactNode;
   /** @deprecated Please use `styles.popup.root` instead */
   dropdownStyle?: React.CSSProperties;
   /** @deprecated Please use `onOpenChange` instead */
   onDropdownVisibleChange?: (visible: boolean) => void;
-  onOpenChange?: (visible: boolean) => void;
+  onOpenChange?: (open: boolean) => void;
+  showSearch?:
+    | boolean
+    | Pick<
+        SearchConfig<OptionType> & { searchIcon?: React.ReactNode },
+        'filterOption' | 'onSearch' | 'searchIcon'
+      >;
 }
 
 function isSelectOptionOrSelectOptGroup(child: any): boolean {
@@ -113,11 +122,17 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     onOpenChange,
     styles,
     classNames,
+    suffix,
+    suffixIcon,
+    popupMatchSelectWidth,
+    dropdownMatchSelectWidth,
+    allowClear,
   } = props;
   const childNodes: React.ReactElement[] = toArray(children);
 
   const mergedPopupRender = popupRender || dropdownRender;
   const mergedOnOpenChange = onOpenChange || onDropdownVisibleChange;
+  const mergedPopupMatchSelectWidth = popupMatchSelectWidth ?? dropdownMatchSelectWidth;
 
   // ============================= Input =============================
   let customizeInput: React.ReactElement | undefined;
@@ -183,6 +198,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       dropdownRender: 'popupRender',
       onDropdownVisibleChange: 'onOpenChange',
       dataSource: 'options',
+      suffixIcon: 'suffix',
     };
 
     Object.entries(deprecatedProps).forEach(([oldProp, newProp]) => {
@@ -197,19 +213,13 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
   // =========== Merged Props for Semantic ===========
   const mergedProps: AutoCompleteProps = {
     ...props,
-    dataSource,
-    status: props.status,
-    popupMatchSelectWidth: props.popupMatchSelectWidth || props.dropdownMatchSelectWidth,
     popupRender: mergedPopupRender,
     onOpenChange: mergedOnOpenChange,
+    popupMatchSelectWidth: mergedPopupMatchSelectWidth,
   };
 
   // ========================= Style ==========================
-  const [mergedClassNames, mergedStyles] = useMergeSemantic<
-    AutoCompleteClassNamesType,
-    AutoCompleteStylesType,
-    AutoCompleteProps
-  >(
+  const [mergedClassNames, mergedStyles] = useMergeSemantic(
     [classNames],
     [styles],
     {
@@ -231,10 +241,11 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       input: mergedClassNames.input,
       placeholder: mergedClassNames.placeholder,
       content: mergedClassNames.content,
+      clear: mergedClassNames.clear,
       popup: {
-        root: clsx(popupClassName, dropdownClassName, mergedClassNames.popup?.root),
-        list: mergedClassNames.popup?.list,
-        listItem: mergedClassNames.popup?.listItem,
+        root: clsx(popupClassName, dropdownClassName, mergedClassNames.popup.root),
+        list: mergedClassNames.popup.list,
+        listItem: mergedClassNames.popup.listItem,
       },
     }),
     [prefixCls, className, rootClassName, mergedClassNames, popupClassName, dropdownClassName],
@@ -247,26 +258,39 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       prefix: mergedStyles.prefix,
       placeholder: mergedStyles.placeholder,
       content: mergedStyles.content,
+      clear: mergedStyles.clear,
       popup: {
-        root: { ...dropdownStyle, ...mergedStyles.popup?.root },
-        list: mergedStyles.popup?.list,
-        listItem: mergedStyles.popup?.listItem,
+        root: { ...dropdownStyle, ...mergedStyles.popup.root },
+        list: mergedStyles.popup.list,
+        listItem: mergedStyles.popup.listItem,
       },
     }),
     [mergedStyles, style, dropdownStyle],
   );
 
+  const mergedSuffix = suffix !== undefined ? suffix : (suffixIcon ?? null);
+
   return (
     <Select
       ref={ref}
-      suffixIcon={null}
-      {...omit(props, ['dataSource', 'dropdownClassName', 'popupClassName'])}
+      {...omit(props, [
+        'dataSource',
+        'dropdownClassName',
+        'popupClassName',
+        'onDropdownVisibleChange',
+        'onOpenChange',
+        'suffixIcon',
+        'allowClear',
+      ])}
+      suffix={mergedSuffix}
       prefixCls={prefixCls}
       classNames={finalClassNames}
       styles={finalStyles}
       mode={Select.SECRET_COMBOBOX_MODE_DO_NOT_USE as SelectProps['mode']}
       popupRender={mergedPopupRender}
-      onPopupVisibleChange={mergedOnOpenChange}
+      onOpenChange={mergedOnOpenChange}
+      popupMatchSelectWidth={mergedPopupMatchSelectWidth}
+      allowClear={allowClear}
       {...{
         // Internal api
         getInputElement,

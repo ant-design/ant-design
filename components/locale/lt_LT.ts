@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/lt_LT';
+import Pagination from '@rc-component/pagination/locale/lt_LT';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/lt_LT';
@@ -16,6 +16,9 @@ const localeValues: Locale = {
   global: {
     placeholder: 'Pasirinkite',
     close: 'Uždaryti',
+    show: 'Rodyti',
+    hide: 'Slėpti',
+    sortable: 'rūšiuojami',
   },
   Table: {
     filterTitle: 'Filtras',
@@ -29,9 +32,14 @@ const localeValues: Locale = {
     selectInvert: 'Apversti pasirinkimą',
     selectNone: 'Išvalyti visus',
     selectionAll: 'Rinktis visus',
+    selectRow: 'Pasirinkti eilutę',
+    selectedRow: 'Eilutė pasirinkta',
+    selectionMenu: 'Pasirinkimo meniu',
     sortTitle: 'Rikiavimas',
     expand: 'Išskleisti',
     collapse: 'Suskleisti',
+    expandAll: 'Išskleisti visas eilutes',
+    collapseAll: 'Suskleisti visas eilutes',
     triggerDesc: 'Spustelėkite norėdami rūšiuoti mažėjančia tvarka',
     triggerAsc: 'Spustelėkite norėdami rūšiuoti didėjančia tvarka',
     cancelSort: 'Spustelėkite, kad atšauktumėte rūšiavimą',
@@ -50,6 +58,10 @@ const localeValues: Locale = {
     okText: 'Taip',
     cancelText: 'Atšaukti',
   },
+  Splitter: {
+    toggleStartPanel: 'Perjungti pradžios skydelį',
+    toggleEndPanel: 'Perjungti pabaigos skydelį',
+  },
   Transfer: {
     titles: ['', ''],
     searchPlaceholder: 'Paieška',
@@ -61,6 +73,7 @@ const localeValues: Locale = {
     selectAll: 'Pasirinkti viską',
     removeAll: 'Ištrinti viską',
     selectInvert: 'Apversti pasirinkimą',
+    deselectAll: 'Panaikinkite visų duomenų pasirinkimą',
   },
   Upload: {
     uploading: 'Įkeliami duomenys...',
@@ -80,6 +93,14 @@ const localeValues: Locale = {
     copy: 'Kopijuoti',
     copied: 'Nukopijuota',
     expand: 'Plačiau',
+    collapse: 'Sutraukti',
+  },
+  Breadcrumb: {
+    label: 'Naršymo kelias',
+  },
+  Carousel: {
+    prevSlide: 'Ankstesnė skaidrė',
+    nextSlide: 'Kita skaidrė',
   },
   Form: {
     optional: '(neprivaloma)',
@@ -134,6 +155,7 @@ const localeValues: Locale = {
   QRCode: {
     expired: 'QR kodo galiojimas baigėsi',
     refresh: 'Atnaujinti',
+    scanned: 'Nuskaityta',
   },
   ColorPicker: {
     presetEmpty: 'Tuščia',

@@ -1,7 +1,7 @@
-import { spawnSync } from 'child_process';
-import path from 'path';
-import { Readable } from 'stream';
-import { finished } from 'stream/promises';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { Readable } from 'node:stream';
+import { finished } from 'node:stream/promises';
 import { checkbox, confirm, input, select } from '@inquirer/prompts';
 import { Octokit } from '@octokit/rest';
 import envPaths from 'env-paths';
@@ -11,7 +11,7 @@ import difference from 'lodash/difference';
 import minimist from 'minimist';
 import open from 'open';
 import { getUserAgent, resolveCommand } from 'package-manager-detector';
-import simpleGit from 'simple-git';
+import { simpleGit } from 'simple-git';
 import { extract } from 'tar';
 
 const ROOT = path.resolve(__dirname, '../../');

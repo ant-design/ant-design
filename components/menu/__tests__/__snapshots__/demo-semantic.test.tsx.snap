@@ -27,7 +27,6 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
               class="ant-segmented-item"
             >
               <input
-                checked=""
                 class="ant-segmented-item-input"
                 name="test-id"
                 type="radio"
@@ -55,7 +54,7 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
               </div>
             </label>
             <label
-              class="ant-segmented-item ant-segmented-item-selected"
+              class="ant-segmented-item ant-segmented-item-selected ant-segmented-item-selected-text"
             >
               <input
                 class="ant-segmented-item-input"
@@ -77,14 +76,13 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
           <ul
             class="ant-menu ant-menu-root ant-menu-inline ant-menu-light css-var-test-id ant-menu-css-var semantic-mark-root"
             data-menu-list="true"
-            item="[object Object],[object Object],[object Object]"
             role="menu"
             style="width: 230px;"
             tabindex="0"
           >
             <li
               class="ant-menu-item ant-menu-item-selected semantic-mark-item"
-              data-menu-id="rc-menu-uuid-mail"
+              data-menu-id="rc-menu-uuid-test-id-mail"
               role="menuitem"
               style="padding-left: 24px;"
               tabindex="-1"
@@ -119,23 +117,23 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
               role="none"
             >
               <div
-                aria-controls="rc-menu-uuid-SubMenu-popup"
+                aria-controls="rc-menu-uuid-test-id-SubMenu-popup"
                 aria-expanded="true"
                 aria-haspopup="true"
                 class="ant-menu-submenu-title"
-                data-menu-id="rc-menu-uuid-SubMenu"
+                data-menu-id="rc-menu-uuid-test-id-SubMenu"
                 role="menuitem"
                 style="padding-left: 24px;"
                 tabindex="-1"
               >
                 <span
-                  aria-label="mail"
-                  class="anticon anticon-mail ant-menu-item-icon semantic-mark-itemIcon"
+                  aria-label="appstore"
+                  class="anticon anticon-appstore ant-menu-item-icon semantic-mark-itemIcon"
                   role="img"
                 >
                   <svg
                     aria-hidden="true"
-                    data-icon="mail"
+                    data-icon="appstore"
                     fill="currentColor"
                     focusable="false"
                     height="1em"
@@ -143,14 +141,14 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
                     width="1em"
                   >
                     <path
-                      d="M928 160H96c-17.7 0-32 14.3-32 32v640c0 17.7 14.3 32 32 32h832c17.7 0 32-14.3 32-32V192c0-17.7-14.3-32-32-32zm-40 110.8V792H136V270.8l-27.6-21.5 39.3-50.5 42.8 33.3h643.1l42.8-33.3 39.3 50.5-27.7 21.5zM833.6 232L512 482 190.4 232l-42.8-33.3-39.3 50.5 27.6 21.5 341.6 265.6a55.99 55.99 0 0068.7 0L888 270.8l27.6-21.5-39.3-50.5-42.7 33.2z"
+                      d="M464 144H160c-8.8 0-16 7.2-16 16v304c0 8.8 7.2 16 16 16h304c8.8 0 16-7.2 16-16V160c0-8.8-7.2-16-16-16zm-52 268H212V212h200v200zm452-268H560c-8.8 0-16 7.2-16 16v304c0 8.8 7.2 16 16 16h304c8.8 0 16-7.2 16-16V160c0-8.8-7.2-16-16-16zm-52 268H612V212h200v200zM464 544H160c-8.8 0-16 7.2-16 16v304c0 8.8 7.2 16 16 16h304c8.8 0 16-7.2 16-16V560c0-8.8-7.2-16-16-16zm-52 268H212V612h200v200zm452-268H560c-8.8 0-16 7.2-16 16v304c0 8.8 7.2 16 16 16h304c8.8 0 16-7.2 16-16V560c0-8.8-7.2-16-16-16zm-52 268H612V612h200v200z"
                     />
                   </svg>
                 </span>
                 <span
                   class="ant-menu-title-content"
                 >
-                  Navigation One
+                  Navigation Two
                 </span>
                 <i
                   class="ant-menu-submenu-arrow"
@@ -159,7 +157,7 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
               <ul
                 class="ant-menu ant-menu-sub ant-menu-inline"
                 data-menu-list="true"
-                id="rc-menu-uuid-SubMenu-popup"
+                id="rc-menu-uuid-test-id-SubMenu-popup"
                 role="menu"
               >
                 <li
@@ -179,7 +177,7 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
                   >
                     <li
                       class="ant-menu-item semantic-mark-subMenu-item"
-                      data-menu-id="rc-menu-uuid-1"
+                      data-menu-id="rc-menu-uuid-test-id-1"
                       role="menuitem"
                       style="padding-left: 48px;"
                       tabindex="-1"
@@ -211,7 +209,7 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
                     </li>
                     <li
                       class="ant-menu-item semantic-mark-subMenu-item ant-menu-item-only-child"
-                      data-menu-id="rc-menu-uuid-2"
+                      data-menu-id="rc-menu-uuid-test-id-2"
                       role="menuitem"
                       style="padding-left: 48px;"
                       tabindex="-1"
@@ -233,9 +231,9 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
               <div
                 class="ant-menu-item-group-title semantic-mark-itemTitle"
                 role="presentation"
-                title="Group"
+                title="Navigation Three"
               >
-                Group
+                Navigation Three
               </div>
               <ul
                 class="ant-menu-item-group-list semantic-mark-list"
@@ -243,7 +241,7 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
               >
                 <li
                   class="ant-menu-item semantic-mark-item ant-menu-item-only-child"
-                  data-menu-id="rc-menu-uuid-13"
+                  data-menu-id="rc-menu-uuid-test-id-3"
                   role="menuitem"
                   style="padding-left: 24px;"
                   tabindex="-1"
@@ -251,12 +249,12 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
                   <span
                     class="ant-menu-title-content semantic-mark-itemContent"
                   >
-                    Option 13
+                    Option 3
                   </span>
                 </li>
                 <li
                   class="ant-menu-item semantic-mark-item ant-menu-item-only-child"
-                  data-menu-id="rc-menu-uuid-14"
+                  data-menu-id="rc-menu-uuid-test-id-4"
                   role="menuitem"
                   style="padding-left: 24px;"
                   tabindex="-1"
@@ -264,7 +262,7 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
                   <span
                     class="ant-menu-title-content semantic-mark-itemContent"
                   >
-                    Option 14
+                    Option 4
                   </span>
                 </li>
               </ul>
@@ -281,7 +279,7 @@ exports[`renders components/menu/demo/_semantic.tsx correctly 1`] = `
       class="ant-col ant-col-8 css-var-test-id"
     >
       <ul
-        class="acss-1ry21g5"
+        class="acss-11b5qta"
       >
         <li
           class="acss-1ehfz5v"

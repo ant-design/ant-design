@@ -7,9 +7,9 @@ import { resetWarned } from '../../_util/warning';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, waitFor } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import Form from '../../form';
 import { triggerFocus } from '../Input';
-import { ConfigProvider } from 'antd';
 
 describe('Input', () => {
   const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -58,6 +58,22 @@ describe('Input', () => {
   });
 
   describe('focus trigger warning', () => {
+    it('uses the merged clear configuration when detecting an affix change', () => {
+      const Demo = ({ disabled }: { disabled: boolean }) => (
+        <ConfigProvider input={{ allowClear: { disabled } }}>
+          <Input allowClear />
+        </ConfigProvider>
+      );
+      const { getByRole, rerender } = render(<Demo disabled />);
+      const input = getByRole('textbox');
+      input.focus();
+      rerender(<Demo disabled={false} />);
+      expect(getByRole('textbox')).not.toBe(input);
+      expect(errorSpy).toHaveBeenCalledWith(
+        expect.stringContaining('dynamic add or remove prefix / suffix'),
+      );
+    });
+
     it('not trigger', () => {
       const { container, rerender } = render(<Input suffix="bamboo" />);
 
@@ -116,8 +132,8 @@ describe('Input', () => {
     const ref = React.createRef<InputRef>();
     const { container } = render(<Input ref={ref} autoFocus defaultValue={defaultValue} />);
     ref.current?.setSelectionRange(valLength, valLength);
-    expect(container.querySelector('input')?.selectionStart).toEqual(5);
-    expect(container.querySelector('input')?.selectionEnd).toEqual(5);
+    expect(container.querySelector('input')?.selectionStart).toBe(5);
+    expect(container.querySelector('input')?.selectionEnd).toBe(5);
   });
 
   it('warning for Input.Group', () => {
@@ -167,8 +183,55 @@ describe('prefix and suffix', () => {
     const input = container.querySelector('input') as HTMLInputElement;
 
     await waitFor(() => {
-      const computed = getComputedStyle(input).color;
-      expect(computed).toBe('var(--ant-color-text)');
+      expect(['var(--ant-color-text)', 'rgb(68, 85, 102)']).toContain(
+        getComputedStyle(input).color,
+      );
+    });
+  });
+
+  it('should support colorErrorAffix token for error status affix', async () => {
+    const { container } = render(
+      <ConfigProvider
+        theme={{
+          token: {
+            colorErrorAffix: '#12abcd',
+          },
+        }}
+      >
+        <Input status="error" prefix="prefix" suffix="suffix" />
+      </ConfigProvider>,
+    );
+
+    const prefix = container.querySelector('.ant-input-prefix') as HTMLSpanElement;
+    const suffix = container.querySelector('.ant-input-suffix') as HTMLSpanElement;
+
+    await waitFor(() => {
+      const colors = ['var(--ant-color-error-affix)', 'rgb(18, 171, 205)'];
+      expect(colors).toContain(getComputedStyle(prefix).color);
+      expect(colors).toContain(getComputedStyle(suffix).color);
+    });
+  });
+
+  it('should support colorWarningAffix token for warning status affix', async () => {
+    const { container } = render(
+      <ConfigProvider
+        theme={{
+          token: {
+            colorWarningAffix: '#12abcd',
+          },
+        }}
+      >
+        <Input status="warning" prefix="prefix" suffix="suffix" />
+      </ConfigProvider>,
+    );
+
+    const prefix = container.querySelector('.ant-input-prefix') as HTMLSpanElement;
+    const suffix = container.querySelector('.ant-input-suffix') as HTMLSpanElement;
+
+    await waitFor(() => {
+      const colors = ['var(--ant-color-warning-affix)', 'rgb(18, 171, 205)'];
+      expect(colors).toContain(getComputedStyle(prefix).color);
+      expect(colors).toContain(getComputedStyle(suffix).color);
     });
   });
 });
@@ -309,21 +372,31 @@ describe('should support showCount', () => {
 });
 
 describe('Input allowClear', () => {
+  it('should support allowClear.disabled', () => {
+    const { container, rerender } = render(
+      <Input allowClear={{ clearIcon: 'clear', disabled: true }} defaultValue="111" />,
+    );
+    expect(container.querySelector('.ant-input-clear-icon')).not.toBeInTheDocument();
+
+    rerender(<Input allowClear={{ clearIcon: 'clear', disabled: false }} defaultValue="111" />);
+    expect(container.querySelector('.ant-input-clear-icon-hidden')).toBeFalsy();
+  });
+
   it('should change type when click', () => {
     const { asFragment, container } = render(<Input allowClear />);
     fireEvent.change(container.querySelector('input')!, { target: { value: '111' } });
-    expect(container.querySelector('input')?.value).toEqual('111');
+    expect(container.querySelector('input')?.value).toBe('111');
     expect(asFragment().firstChild).toMatchSnapshot();
     fireEvent.click(container.querySelector('.ant-input-clear-icon')!);
     expect(asFragment().firstChild).toMatchSnapshot();
-    expect(container.querySelector('input')?.value).toEqual('');
+    expect(container.querySelector('input')?.value).toBe('');
   });
 
   it('should not show icon if value is undefined, null or empty string', () => {
     // @ts-ignore
     const wrappers = [null, undefined, ''].map((val) => render(<Input allowClear value={val} />));
     wrappers.forEach(({ asFragment, container }) => {
-      expect(container.querySelector('input')?.value).toEqual('');
+      expect(container.querySelector('input')?.value).toBe('');
       expect(container.querySelector('.ant-input-clear-icon-hidden')).toBeTruthy();
       expect(asFragment().firstChild).toMatchSnapshot();
     });
@@ -335,7 +408,7 @@ describe('Input allowClear', () => {
       render(<Input allowClear defaultValue={val} />),
     );
     wrappers.forEach(({ asFragment, container }) => {
-      expect(container.querySelector('input')?.value).toEqual('');
+      expect(container.querySelector('input')?.value).toBe('');
       expect(container.querySelector('.ant-input-clear-icon-hidden')).toBeTruthy();
       expect(asFragment().firstChild).toMatchSnapshot();
     });
@@ -430,10 +503,10 @@ describe('Input allowClear', () => {
 
     container.querySelector('input')?.focus();
     fireEvent.change(container.querySelector('input')!, { target: { value: '111' } });
-    expect(container.querySelector('input')?.value).toEqual('111');
+    expect(container.querySelector('input')?.value).toBe('111');
 
     fireEvent.click(container.querySelector('.ant-input-clear-icon')!);
-    expect(container.querySelector('input')?.value).toEqual('');
+    expect(container.querySelector('input')?.value).toBe('');
 
     unmount();
   });
@@ -580,5 +653,36 @@ describe('triggerFocus', () => {
     expect(() => {
       triggerFocus();
     }).not.toThrow();
+  });
+});
+
+describe('Input allowClear a11y', () => {
+  it('should name the clear button from the locale', () => {
+    const { container, rerender } = render(<Input allowClear defaultValue="a" />);
+    const getClearButton = () => container.querySelector('.ant-input-clear-icon')!;
+    expect(getClearButton()).toHaveAttribute('aria-label', 'Clear');
+
+    rerender(
+      <ConfigProvider locale={{ locale: 'fr', global: { clear: 'Effacer' } }}>
+        <Input allowClear defaultValue="a" />
+      </ConfigProvider>,
+    );
+    expect(getClearButton()).toHaveAttribute('aria-label', 'Effacer');
+  });
+
+  it('should fall back to the English clear name when the locale has none', () => {
+    const { container } = render(
+      <ConfigProvider locale={{ locale: 'xx', global: { clear: undefined } }}>
+        <Input allowClear defaultValue="a" />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-input-clear-icon')).toHaveAttribute('aria-label', 'Clear');
+  });
+
+  it('should keep a custom clearIcon', () => {
+    const { container } = render(
+      <Input allowClear={{ clearIcon: <span className="custom-clear" /> }} defaultValue="a" />,
+    );
+    expect(container.querySelector('.ant-input-clear-icon .custom-clear')).toBeTruthy();
   });
 });

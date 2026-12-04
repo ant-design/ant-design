@@ -55,6 +55,9 @@ const preserve: {
   screenXLMax: true,
   screenXXL: true,
   screenXXLMin: true,
+  screenXXLMax: true,
+  screenXXXL: true,
+  screenXXXLMin: true,
 };
 
 export const getComputedToken = (
@@ -118,10 +121,10 @@ export default function useToken(): [
     zeroRuntime,
   } = React.useContext(DesignTokenContext);
 
-  const { csp } = React.useContext(ConfigContext);
+  const { csp, getPrefixCls } = React.useContext(ConfigContext);
 
   const cssVar = {
-    prefix: ctxCssVar?.prefix ?? 'ant',
+    prefix: ctxCssVar?.prefix ?? getPrefixCls(),
     key: ctxCssVar?.key ?? 'css-var-root',
   };
 

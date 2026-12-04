@@ -3,7 +3,7 @@ import { useControlledState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import ContextIsolator from '../_util/ContextIsolator';
-import { useMergeSemantic } from '../_util/hooks';
+import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import genPurePanel from '../_util/PurePanel';
 import { getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
@@ -14,14 +14,20 @@ import useSize from '../config-provider/hooks/useSize';
 import { FormItemInputContext } from '../form/context';
 import type { PopoverProps } from '../popover';
 import Popover from '../popover';
-import { useCompactItemContext } from '../space/Compact';
+import { useCompactItemContext } from '../space/CompactContext';
 import useMergedArrow from '../tooltip/hook/useMergedArrow';
 import { AggregationColor } from './color';
 import type { ColorPickerPanelProps } from './ColorPickerPanel';
 import ColorPickerPanel from './ColorPickerPanel';
 import ColorTrigger from './components/ColorTrigger';
 import useModeColor from './hooks/useModeColor';
-import type { ColorFormatType, ColorPickerProps, ModeType, TriggerPlacement } from './interface';
+import type {
+  ColorFormatType,
+  ColorPickerProps,
+  ColorPickerSemanticAllType,
+  ModeType,
+  TriggerPlacement,
+} from './interface';
 import useStyle from './style';
 import { genAlphaColor, generateColor, getColorAlpha } from './util';
 
@@ -75,6 +81,7 @@ const ColorPicker: CompoundedComponent = (props) => {
     classNames: contextClassNames,
     styles: contextStyles,
     arrow: contextArrow,
+    destroyOnHidden: contextDestroyOnHidden,
   } = useComponentConfig('colorPicker');
 
   const contextDisabled = useContext(DisabledContext);
@@ -100,13 +107,16 @@ const ColorPicker: CompoundedComponent = (props) => {
     size: mergedSize,
   };
 
+  const contextStyleRoot = useSemanticRootStyle(contextStyle);
+  const styleRoot = useSemanticRootStyle(style);
+
   const [mergedClassNames, mergedStyles] = useMergeSemantic<
-    NonNullable<ColorPickerProps['classNames']>,
-    NonNullable<ColorPickerProps['styles']>,
+    ColorPickerSemanticAllType['classNames'],
+    ColorPickerSemanticAllType['styles'],
     ColorPickerProps
   >(
     [contextClassNames, classNames],
-    [contextStyles, styles],
+    [contextStyles, contextStyleRoot, styles, styleRoot],
     {
       props: mergedProps,
     },
@@ -129,10 +139,10 @@ const ColorPicker: CompoundedComponent = (props) => {
     }
   };
 
-  const triggerOpenChange = (visible: boolean) => {
-    if (!visible || !mergedDisabled) {
-      setPopupOpen(visible);
-      onOpenChange?.(visible);
+  const triggerOpenChange = (open: boolean) => {
+    if (!open || !mergedDisabled) {
+      setPopupOpen(open);
+      onOpenChange?.(open);
     }
   };
 
@@ -227,7 +237,7 @@ const ColorPicker: CompoundedComponent = (props) => {
 
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
-  const rtlCls = { [`${prefixCls}-rtl`]: direction };
+  const rtlCls = { [`${prefixCls}-rtl`]: direction === 'rtl' };
   const mergedRootCls = clsx(rootClassName, cssVarCls, rootCls, rtlCls);
   const mergedCls = clsx(
     getStatusClassNames(prefixCls, contextStatus),
@@ -247,6 +257,12 @@ const ColorPicker: CompoundedComponent = (props) => {
   if (process.env.NODE_ENV !== 'production') {
     const warning = devUseWarning('ColorPicker');
 
+    warning.deprecated(
+      !mergedStyles.popupOverlayInner,
+      'styles.popupOverlayInner',
+      'styles.popup.container',
+    );
+
     warning(
       !(disabledAlpha && isAlphaColor),
       'usage',
@@ -262,17 +278,21 @@ const ColorPicker: CompoundedComponent = (props) => {
     rootClassName,
     getPopupContainer,
     autoAdjustOverflow,
-    destroyOnHidden: destroyOnHidden ?? !!destroyTooltipOnHide,
+    destroyOnHidden: destroyOnHidden ?? !!(destroyTooltipOnHide ?? contextDestroyOnHidden),
   };
-
-  const mergedStyle: React.CSSProperties = { ...contextStyle, ...style };
 
   // ============================ zIndex ============================
 
   return (
     <Popover
-      classNames={{ root: mergedPopupCls }}
-      styles={{ root: mergedStyles.popup?.root, container: styles?.popupOverlayInner }}
+      classNames={{ root: mergedPopupCls, container: mergedClassNames.popup?.container }}
+      styles={{
+        root: mergedStyles.popup?.root,
+        container: {
+          ...mergedStyles.popupOverlayInner,
+          ...mergedStyles.popup?.container,
+        },
+      }}
       onOpenChange={triggerOpenChange}
       content={
         <ContextIsolator form>
@@ -307,7 +327,6 @@ const ColorPicker: CompoundedComponent = (props) => {
           activeIndex={popupOpen ? activeIndex : -1}
           open={popupOpen}
           className={mergedCls}
-          style={mergedStyle}
           classNames={mergedClassNames}
           styles={mergedStyles}
           prefixCls={prefixCls}

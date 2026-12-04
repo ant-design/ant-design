@@ -1,9 +1,10 @@
 import * as React from 'react';
 import { clsx } from 'clsx';
 
+import { isNumber, isPlainObject, isString } from '../_util/is';
 import type { Breakpoint, ScreenMap } from '../_util/responsiveObserver';
 import { responsiveArray } from '../_util/responsiveObserver';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import useBreakpoint from './hooks/useBreakpoint';
 import useGutter from './hooks/useGutter';
 import RowContext from './RowContext';
@@ -38,39 +39,29 @@ export interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
   wrap?: boolean;
 }
 
-function useMergedPropByScreen(
+const getMergedPropByScreen = (
   oriProp: RowProps['align'] | RowProps['justify'],
   screen: ScreenMap | null,
-) {
-  const [prop, setProp] = React.useState(typeof oriProp === 'string' ? oriProp : '');
+) => {
+  if (isString(oriProp)) {
+    return oriProp;
+  }
 
-  const calcMergedAlignOrJustify = () => {
-    if (typeof oriProp === 'string') {
-      setProp(oriProp);
-    }
-    if (typeof oriProp !== 'object') {
-      return;
-    }
+  if (isPlainObject(oriProp)) {
     for (let i = 0; i < responsiveArray.length; i++) {
       const breakpoint: Breakpoint = responsiveArray[i];
-      // if do not match, do nothing
       if (!screen || !screen[breakpoint]) {
         continue;
       }
       const curVal = oriProp[breakpoint];
       if (curVal !== undefined) {
-        setProp(curVal);
-        return;
+        return curVal;
       }
     }
-  };
+  }
 
-  React.useEffect(() => {
-    calcMergedAlignOrJustify();
-  }, [JSON.stringify(oriProp), screen]);
-
-  return prop;
-}
+  return '';
+};
 
 const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
   const {
@@ -89,8 +80,8 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
 
   const screens = useBreakpoint(true, null);
 
-  const mergedAlign = useMergedPropByScreen(align, screens);
-  const mergedJustify = useMergedPropByScreen(justify, screens);
+  const mergedAlign = getMergedPropByScreen(align, screens);
+  const mergedJustify = getMergedPropByScreen(justify, screens);
 
   const prefixCls = getPrefixCls('row', customizePrefixCls);
 
@@ -114,8 +105,9 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
   const rowStyle: React.CSSProperties = {};
 
   if (gutters?.[0]) {
-    const horizontalGutter =
-      typeof gutters[0] === 'number' ? `${gutters[0] / -2}px` : `calc(${gutters[0]} / -2)`;
+    const horizontalGutter = isNumber(gutters[0])
+      ? `${gutters[0] / -2}px`
+      : `calc(${gutters[0]} / -2)`;
     rowStyle.marginInline = horizontalGutter;
   }
 

@@ -6,8 +6,9 @@ import type { CellRenderInfo } from '@rc-component/picker/interface';
 import { merge, useControlledState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { useMergeSemantic } from '../_util/hooks';
-import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks';
+import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
+import { isFunction } from '../_util/is';
 import type { AnyObject } from '../_util/type';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
@@ -29,32 +30,28 @@ export interface SelectInfo {
   source: 'year' | 'month' | 'date' | 'customize';
 }
 
-export type CalendarSemanticName = keyof CalendarSemanticClassNames & keyof CalendarSemanticStyles;
-
-export type CalendarSemanticClassNames = {
-  root?: string;
-  header?: string;
-  body?: string;
-  content?: string;
-  item?: string;
+export type CalendarSemanticType = {
+  classNames?: {
+    root?: string;
+    header?: string;
+    body?: string;
+    content?: string;
+    item?: string;
+    itemContent?: string;
+  };
+  styles?: {
+    root?: React.CSSProperties;
+    header?: React.CSSProperties;
+    body?: React.CSSProperties;
+    content?: React.CSSProperties;
+    item?: React.CSSProperties;
+    itemContent?: React.CSSProperties;
+  };
 };
 
-export type CalendarSemanticStyles = {
-  root?: React.CSSProperties;
-  header?: React.CSSProperties;
-  body?: React.CSSProperties;
-  content?: React.CSSProperties;
-  item?: React.CSSProperties;
-};
-
-export type CalendarClassNamesType<DateType> = SemanticClassNamesType<
-  CalendarProps<DateType>,
-  CalendarSemanticClassNames
->;
-
-export type CalendarStylesType<DateType> = SemanticStylesType<
-  CalendarProps<DateType>,
-  CalendarSemanticStyles
+export type CalendarSemanticAllType<T = any> = GenerateSemantic<
+  CalendarSemanticType,
+  CalendarProps<T>
 >;
 
 export interface CalendarProps<DateType> {
@@ -62,8 +59,8 @@ export interface CalendarProps<DateType> {
   className?: string;
   rootClassName?: string;
   style?: React.CSSProperties;
-  classNames?: CalendarClassNamesType<DateType>;
-  styles?: CalendarStylesType<DateType>;
+  classNames?: CalendarSemanticAllType<DateType>['classNamesAndFn'];
+  styles?: CalendarSemanticAllType<DateType>['stylesAndFn'];
   locale?: typeof enUS;
   validRange?: [DateType, DateType];
   disabledDate?: (date: DateType) => boolean;
@@ -88,6 +85,10 @@ export interface CalendarProps<DateType> {
   onSelect?: (date: DateType, selectInfo: SelectInfo) => void;
 }
 
+export interface CalendarRef {
+  nativeElement: HTMLDivElement;
+}
+
 const isSameYear = <T extends AnyObject>(date1: T, date2: T, config: GenerateConfig<T>) => {
   const { getYear } = config;
   return date1 && date2 && getYear(date1) === getYear(date2);
@@ -104,7 +105,10 @@ const isSameDate = <T extends AnyObject>(date1: T, date2: T, config: GenerateCon
 };
 
 const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateConfig<DateType>) => {
-  const Calendar: React.FC<Readonly<CalendarProps<DateType>>> = (props) => {
+  const InternalCalendar = (
+    props: Readonly<CalendarProps<DateType>>,
+    ref: React.ForwardedRef<CalendarRef>,
+  ) => {
     const {
       prefixCls: customizePrefixCls,
       className,
@@ -147,11 +151,14 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
       showWeek,
     };
 
+    const contextStyleRoot = useSemanticRootStyle(contextStyle);
+    const styleRoot = useSemanticRootStyle(style);
+
     const [mergedClassNames, mergedStyles] = useMergeSemantic<
-      CalendarClassNamesType<DateType>,
-      CalendarStylesType<DateType>,
+      CalendarSemanticAllType<DateType>['classNames'],
+      CalendarSemanticAllType<DateType>['styles'],
       CalendarProps<DateType>
-    >([contextClassNames, classNames], [contextStyles, styles], {
+    >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
       props: mergedProps,
     });
 
@@ -172,6 +179,9 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
           nextPanelStyles,
         ] as const;
       }, [mergedClassNames, mergedStyles]);
+
+    const mergedItemContentClassName = mergedClassNames.itemContent;
+    const mergedItemContentStyle = mergedStyles.itemContent;
 
     const prefixCls = getPrefixCls('picker', customizePrefixCls);
     const calendarPrefixCls = `${prefixCls}-calendar`;
@@ -212,8 +222,10 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
     const mergedDisabledDate = React.useCallback(
       (date: DateType) => {
         const notInRange = validRange
-          ? generateConfig.isAfter(validRange[0], date) ||
-            generateConfig.isAfter(date, validRange[1])
+          ? (generateConfig.isAfter(validRange[0], date) &&
+              !isSameDate(date, validRange[0], generateConfig)) ||
+            (generateConfig.isAfter(date, validRange[1]) &&
+              !isSameDate(date, validRange[1], generateConfig))
           : false;
         return notInRange || !!disabledDate?.(date);
       },
@@ -248,20 +260,18 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
 
     const onInternalSelect = (date: DateType, source: SelectInfo['source']) => {
       triggerChange(date);
-
       onSelect?.(date, { source });
     };
 
     // ====================== Render ======================
     const dateRender = React.useCallback(
       (date: DateType, info: CellRenderInfo<DateType>): React.ReactNode => {
-        if (fullCellRender) {
+        if (isFunction(fullCellRender)) {
           return fullCellRender(date, info);
         }
-        if (dateFullCellRender) {
+        if (isFunction(dateFullCellRender)) {
           return dateFullCellRender(date);
         }
-
         return (
           <div
             className={clsx(`${prefixCls}-cell-inner`, `${calendarPrefixCls}-date`, {
@@ -271,8 +281,11 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
             <div className={`${calendarPrefixCls}-date-value`}>
               {String(generateConfig.getDate(date)).padStart(2, '0')}
             </div>
-            <div className={`${calendarPrefixCls}-date-content`}>
-              {typeof cellRender === 'function' ? cellRender(date, info) : dateCellRender?.(date)}
+            <div
+              className={clsx(`${calendarPrefixCls}-date-content`, mergedItemContentClassName)}
+              style={mergedItemContentStyle}
+            >
+              {isFunction(cellRender) ? cellRender(date, info) : dateCellRender?.(date)}
             </div>
           </div>
         );
@@ -285,6 +298,8 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
         dateFullCellRender,
         cellRender,
         dateCellRender,
+        mergedItemContentClassName,
+        mergedItemContentStyle,
       ],
     );
 
@@ -309,8 +324,11 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
             <div className={`${calendarPrefixCls}-date-value`}>
               {months[generateConfig.getMonth(date)]}
             </div>
-            <div className={`${calendarPrefixCls}-date-content`}>
-              {typeof cellRender === 'function' ? cellRender(date, info) : monthCellRender?.(date)}
+            <div
+              className={clsx(`${calendarPrefixCls}-date-content`, mergedItemContentClassName)}
+              style={mergedItemContentStyle}
+            >
+              {isFunction(cellRender) ? cellRender(date, info) : monthCellRender?.(date)}
             </div>
           </div>
         );
@@ -323,6 +341,8 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
         monthFullCellRender,
         cellRender,
         monthCellRender,
+        mergedItemContentClassName,
+        mergedItemContentStyle,
       ],
     );
 
@@ -343,8 +363,15 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
       }
     };
 
+    const nativeElementRef = React.useRef<HTMLDivElement>(null);
+
+    React.useImperativeHandle(ref, () => ({
+      nativeElement: nativeElementRef.current!,
+    }));
+
     return (
       <div
+        ref={nativeElementRef}
         className={clsx(
           calendarPrefixCls,
           {
@@ -359,7 +386,7 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
           hashId,
           cssVarCls,
         )}
-        style={{ ...rootStyle, ...contextStyle, ...style }}
+        style={rootStyle}
       >
         {headerRender ? (
           headerRender({
@@ -405,6 +432,10 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
       </div>
     );
   };
+
+  const Calendar = React.forwardRef(InternalCalendar) as React.ForwardRefExoticComponent<
+    Readonly<CalendarProps<DateType>> & React.RefAttributes<CalendarRef>
+  >;
 
   if (process.env.NODE_ENV !== 'production') {
     Calendar.displayName = 'Calendar';

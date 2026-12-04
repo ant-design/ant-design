@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Tooltip } from 'antd';
 
 import type { ProgressProps } from '..';
 import Progress from '..';
@@ -7,6 +6,7 @@ import { resetWarned } from '../../_util/warning';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render } from '../../../tests/utils';
+import Tooltip from '../../tooltip';
 import { handleGradient, sortGradient } from '../Line';
 import { ProgressTypes } from '../progress';
 
@@ -367,6 +367,16 @@ describe('Progress', () => {
     });
   });
 
+  it('should support string width in `size` for line progress', () => {
+    const { container } = render(<Progress percent={50} size={['50%', 20]} />);
+    expect(container.querySelector('.ant-progress-line .ant-progress-body')).toHaveStyle({
+      width: '50%',
+    });
+    expect(container.querySelector('.ant-progress-line .ant-progress-rail')).toHaveStyle({
+      height: '20px',
+    });
+  });
+
   it('no strict warning', () => {
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     const { rerender } = render(
@@ -402,6 +412,21 @@ describe('Progress', () => {
     progress = wrapper.querySelector('[role="progressbar"]');
     expect(progress).toHaveAttribute('aria-labelledby', 'progressLabel');
     expect(progress).toHaveAttribute('aria-valuenow', '90');
+  });
+
+  it('aria-valuenow should reflect percent instead of success percent', () => {
+    const { container, rerender } = render(<Progress percent={60} success={{ percent: 30 }} />);
+    const progress = container.querySelector('[role="progressbar"]');
+    expect(progress).toHaveAttribute('aria-valuenow', '60');
+
+    rerender(<Progress percent={60} success={{ percent: 30 }} type="circle" />);
+    expect(progress).toHaveAttribute('aria-valuenow', '60');
+
+    rerender(<Progress percent={120} />);
+    expect(progress).toHaveAttribute('aria-valuenow', '100');
+
+    rerender(<Progress percent={-10} />);
+    expect(progress).toHaveAttribute('aria-valuenow', '0');
   });
 
   it('circle progress should accept steps', () => {

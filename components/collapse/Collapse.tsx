@@ -6,8 +6,9 @@ import type { CSSMotionProps } from '@rc-component/motion';
 import { omit, toArray } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { useMergeSemantic } from '../_util/hooks';
-import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks';
+import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
+import { isFunction } from '../_util/is';
 import initCollapseMotion from '../_util/motion';
 import { cloneElement } from '../_util/reactNode';
 import { devUseWarning } from '../_util/warning';
@@ -20,30 +21,24 @@ import useStyle from './style';
 
 export type ExpandIconPlacement = 'start' | 'end';
 
-export type CollapseSemanticName = keyof CollapseSemanticClassNames & keyof CollapseSemanticStyles;
-
-export type CollapseSemanticClassNames = {
-  root?: string;
-  header?: string;
-  title?: string;
-  body?: string;
-  icon?: string;
+export type CollapseSemanticType = {
+  classNames?: {
+    root?: string;
+    header?: string;
+    title?: string;
+    body?: string;
+    icon?: string;
+  };
+  styles?: {
+    root?: React.CSSProperties;
+    header?: React.CSSProperties;
+    title?: React.CSSProperties;
+    body?: React.CSSProperties;
+    icon?: React.CSSProperties;
+  };
 };
 
-export type CollapseSemanticStyles = {
-  root?: React.CSSProperties;
-  header?: React.CSSProperties;
-  title?: React.CSSProperties;
-  body?: React.CSSProperties;
-  icon?: React.CSSProperties;
-};
-
-export type CollapseClassNamesType = SemanticClassNamesType<
-  CollapseProps,
-  CollapseSemanticClassNames
->;
-
-export type CollapseStylesType = SemanticStylesType<CollapseProps, CollapseSemanticStyles>;
+export type CollapseSemanticAllType = GenerateSemantic<CollapseSemanticType, CollapseProps>;
 
 export interface CollapseProps extends Pick<RcCollapseProps, 'items'> {
   activeKey?: Array<string | number> | string | number;
@@ -73,8 +68,8 @@ export interface CollapseProps extends Pick<RcCollapseProps, 'items'> {
    * @deprecated use `items` instead
    */
   children?: React.ReactNode;
-  classNames?: CollapseClassNamesType;
-  styles?: CollapseStylesType;
+  classNames?: CollapseSemanticAllType['classNamesAndFn'];
+  styles?: CollapseSemanticAllType['stylesAndFn'];
 }
 
 interface PanelProps {
@@ -86,8 +81,8 @@ interface PanelProps {
   forceRender?: boolean;
   extra?: React.ReactNode;
   collapsible?: CollapsibleType;
-  classNames?: CollapseSemanticClassNames;
-  styles?: CollapseSemanticStyles;
+  classNames?: CollapseSemanticAllType['classNames'];
+  styles?: CollapseSemanticAllType['styles'];
 }
 
 const Collapse = React.forwardRef<HTMLDivElement, CollapseProps>((props, ref) => {
@@ -99,6 +94,7 @@ const Collapse = React.forwardRef<HTMLDivElement, CollapseProps>((props, ref) =>
     style: contextStyle,
     classNames: contextClassNames,
     styles: contextStyles,
+    destroyOnHidden: contextDestroyOnHidden,
   } = useComponentConfig('collapse');
 
   const {
@@ -133,11 +129,14 @@ const Collapse = React.forwardRef<HTMLDivElement, CollapseProps>((props, ref) =>
     expandIconPlacement: mergedPlacement,
   };
 
+  const contextStyleRoot = useSemanticRootStyle(contextStyle);
+  const styleRoot = useSemanticRootStyle(style);
+
   const [mergedClassNames, mergedStyles] = useMergeSemantic<
-    CollapseClassNamesType,
-    CollapseStylesType,
+    CollapseSemanticAllType['classNames'],
+    CollapseSemanticAllType['styles'],
     CollapseProps
-  >([contextClassNames, classNames], [contextStyles, styles], {
+  >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
     props: mergedProps,
   });
 
@@ -155,15 +154,18 @@ const Collapse = React.forwardRef<HTMLDivElement, CollapseProps>((props, ref) =>
 
   const renderExpandIcon = React.useCallback(
     (panelProps: PanelProps = {}) => {
-      const icon =
-        typeof mergedExpandIcon === 'function' ? (
-          mergedExpandIcon(panelProps)
-        ) : (
-          <RightOutlined
-            rotate={panelProps.isActive ? (direction === 'rtl' ? -90 : 90) : undefined}
-            aria-label={panelProps.isActive ? 'expanded' : 'collapsed'}
-          />
-        );
+      const iconIsInteractive =
+        panelProps.collapsible === 'header' || panelProps.collapsible === 'icon';
+      const icon = isFunction(mergedExpandIcon) ? (
+        mergedExpandIcon(panelProps)
+      ) : (
+        <RightOutlined
+          rotate={panelProps.isActive ? (direction === 'rtl' ? -90 : 90) : undefined}
+          {...(iconIsInteractive
+            ? { 'aria-label': panelProps.isActive ? 'expanded' : 'collapsed' }
+            : { 'aria-hidden': true })}
+        />
+      );
       return cloneElement(icon, (oriProps) => ({
         className: clsx(oriProps.className, `${prefixCls}-arrow`),
       }));
@@ -213,10 +215,10 @@ const Collapse = React.forwardRef<HTMLDivElement, CollapseProps>((props, ref) =>
       expandIcon={renderExpandIcon}
       prefixCls={prefixCls}
       className={collapseClassName}
-      style={{ ...mergedStyles.root, ...contextStyle, ...style }}
+      style={mergedStyles.root}
       classNames={mergedClassNames}
       styles={mergedStyles}
-      destroyOnHidden={destroyOnHidden ?? destroyInactivePanel}
+      destroyOnHidden={destroyOnHidden ?? destroyInactivePanel ?? contextDestroyOnHidden}
     >
       {items}
     </RcCollapse>

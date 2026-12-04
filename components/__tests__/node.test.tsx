@@ -18,7 +18,7 @@ jest.mock('../../tests/shared/demoTest', () => {
 
 describe('node', () => {
   beforeAll(() => {
-    jest.useFakeTimers().setSystemTime(new Date('2016-11-22'));
+    jest.useFakeTimers().setSystemTime(new Date('2016-11-22').getTime());
   });
 
   // Find the component exist demo test file
@@ -34,15 +34,19 @@ describe('node', () => {
       );
 
       // Use mock to get config
-      require(`../../${componentTestFile}`);
+      jest.requireActual(`../../${componentTestFile}`);
       const option = (global as any).testConfig?.[componentName];
 
       demoList.forEach((demoFile) => {
-        const skip: string[] = option?.skip || [];
-        const test = skip.some((skipMarkdown) => demoFile.includes(skipMarkdown)) ? it.skip : it;
+        const skip = option?.skip || [];
+        const test =
+          skip === true ||
+          (Array.isArray(skip) && skip.some((skipMarkdown) => demoFile.includes(skipMarkdown)))
+            ? it.skip
+            : it;
 
         test(demoFile, () => {
-          const Demo = require(`../../${demoFile}`).default;
+          const Demo = jest.requireActual(`../../${demoFile}`).default;
           expect(() => {
             renderToString(<Demo />);
           }).not.toThrow();

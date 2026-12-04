@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react';
 import { isValidElement } from 'react';
+import { isReactRenderable } from '@rc-component/util';
 
 import type { TooltipProps } from '../tooltip';
-import isNonNullable from './isNonNullable';
+import { isPlainObject } from './is';
 
 const convertToTooltipProps = <P extends TooltipProps>(tooltip: P | ReactNode, context?: P) => {
-  if (!isNonNullable(tooltip)) {
+  if (!isReactRenderable(tooltip)) {
     return null;
   }
 
-  if (typeof tooltip === 'object' && !isValidElement(tooltip)) {
-    return { ...context, ...tooltip } as P;
+  if (!Array.isArray(tooltip) && isPlainObject<TooltipProps>(tooltip) && !isValidElement(tooltip)) {
+    return { ...context, ...tooltip };
   }
 
   return { ...context, title: tooltip } as P;

@@ -2,19 +2,19 @@ name: Upgrade Dependencies
 
 on:
   schedule:
-    - cron: "0 18 * * *" # every day at 18:00 UTC
+    - cron: "0 0 * * *" # every day at 08:00 Beijing time (UTC+8)
     # - timezone: Asia/Shanghai # not supported yet https://github.com/orgs/community/discussions/13454
 
 jobs:
   upgrade-deps:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-latest
     if: github.repository == 'ant-design/ant-design' && github.ref == 'refs/heads/master'
     permissions:
       pull-requests: write # for peter-evans/create-pull-request to create PRs
       contents: write # for git push
     steps:
       - name: checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           sparse-checkout: |
             .github
@@ -22,7 +22,7 @@ jobs:
             package.json
 
       - name: setup utoo
-        uses: utooland/setup-utoo@v1
+        uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
 
       - name: upgrade deps
         id: upgrade
@@ -40,7 +40,7 @@ jobs:
 
       - name: create pull request
         id: cpr
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }} # Cannot be default!!!
           assignees: 'afc163, yoyo837, Wxh16144, li-jia-nan, thinkasany'

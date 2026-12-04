@@ -3,12 +3,7 @@ import { useEvent } from '@rc-component/util';
 
 import { getStyleStr } from './utils';
 
-/**
- * Base size of the canvas, 1 for parallel layout and 2 for alternate layout
- * Only alternate layout is currently supported
- */
-export const BaseSize = 2;
-export const FontGap = 3;
+const noop: VoidFunction = () => {};
 
 // Prevent external hidden elements from adding accent styles
 const emphasizedStyle: React.CSSProperties = {
@@ -21,16 +16,16 @@ export type AppendWatermark = (
   container: HTMLElement,
 ) => void;
 
-function useWatermark(
+const useWatermark = (
   markStyle: React.CSSProperties,
   onRemove?: () => void,
 ): [
   appendWatermark: AppendWatermark,
   removeWatermark: (container: HTMLElement) => void,
   isWatermarkEle: (ele: Node, index?: number) => boolean,
-] {
+] => {
   const watermarkMapRef = React.useRef(new Map<HTMLElement, HTMLDivElement>());
-  const onRemoveEvent = useEvent(onRemove);
+  const onRemoveEvent = useEvent(onRemove ?? noop);
 
   const appendWatermark = (base64Url: string, markWidth: number, container: HTMLElement) => {
     if (container) {
@@ -80,6 +75,6 @@ function useWatermark(
   const isWatermarkEle = (ele: any) => Array.from(watermarkMapRef.current.values()).includes(ele);
 
   return [appendWatermark, removeWatermark, isWatermarkEle] as const;
-}
+};
 
 export default useWatermark;

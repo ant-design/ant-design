@@ -1,10 +1,11 @@
 import * as React from 'react';
-import pickAttrs from '@rc-component/util/lib/pickAttrs';
+import { isReactRenderable, pickAttrs } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { HTMLAriaDataAttributes } from '../_util/aria-data-attrs';
-import { useMergeSemantic } from '../_util/hooks';
-import type { SemanticClassNamesType, SemanticStylesType } from '../_util/hooks';
+import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
+import { isFunction } from '../_util/is';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
 import Skeleton from '../skeleton';
@@ -12,33 +13,28 @@ import StatisticNumber from './Number';
 import useStyle from './style';
 import type { FormatConfig, valueType } from './utils';
 
-export type StatisticSemanticName = keyof StatisticSemanticClassNames &
-  keyof StatisticSemanticStyles;
-
-export type StatisticSemanticClassNames = {
-  root?: string;
-  content?: string;
-  title?: string;
-  header?: string;
-  prefix?: string;
-  suffix?: string;
+export type StatisticSemanticType = {
+  classNames?: {
+    root?: string;
+    content?: string;
+    value?: string /* 👈 6.4.0+ */;
+    title?: string;
+    header?: string;
+    prefix?: string;
+    suffix?: string;
+  };
+  styles?: {
+    root?: React.CSSProperties;
+    content?: React.CSSProperties;
+    value?: React.CSSProperties /* 👈 6.4.0+ */;
+    title?: React.CSSProperties;
+    header?: React.CSSProperties;
+    prefix?: React.CSSProperties;
+    suffix?: React.CSSProperties;
+  };
 };
 
-export type StatisticSemanticStyles = {
-  root?: React.CSSProperties;
-  content?: React.CSSProperties;
-  title?: React.CSSProperties;
-  header?: React.CSSProperties;
-  prefix?: React.CSSProperties;
-  suffix?: React.CSSProperties;
-};
-
-export type StatisticClassNamesType = SemanticClassNamesType<
-  StatisticProps,
-  StatisticSemanticClassNames
->;
-
-export type StatisticStylesType = SemanticStylesType<StatisticProps, StatisticSemanticStyles>;
+export type StatisticSemanticAllType = GenerateSemantic<StatisticSemanticType, StatisticProps>;
 
 export interface StatisticRef {
   nativeElement: HTMLDivElement;
@@ -47,8 +43,8 @@ export interface StatisticRef {
 interface StatisticReactProps extends FormatConfig {
   prefixCls?: string;
   className?: string;
-  classNames?: StatisticClassNamesType;
-  styles?: StatisticStylesType;
+  classNames?: StatisticSemanticAllType['classNamesAndFn'];
+  styles?: StatisticSemanticAllType['stylesAndFn'];
   rootClassName?: string;
   style?: React.CSSProperties;
   value?: valueType;
@@ -111,11 +107,14 @@ const Statistic = React.forwardRef<StatisticRef, StatisticProps>((props, ref) =>
     loading,
     value,
   };
+  const contextStyleRoot = useSemanticRootStyle(contextStyle);
+  const styleRoot = useSemanticRootStyle(style);
+
   const [mergedClassNames, mergedStyles] = useMergeSemantic<
-    StatisticClassNamesType,
-    StatisticStylesType,
+    StatisticSemanticAllType['classNames'],
+    StatisticSemanticAllType['styles'],
     StatisticProps
-  >([contextClassNames, classNames], [contextStyles, styles], {
+  >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
     props: mergedProps,
   });
 
@@ -127,17 +126,6 @@ const Statistic = React.forwardRef<StatisticRef, StatisticProps>((props, ref) =>
       warning.deprecated(!(deprecatedName in props), deprecatedName, newName);
     });
   }
-
-  const valueNode: React.ReactNode = (
-    <StatisticNumber
-      decimalSeparator={decimalSeparator}
-      groupSeparator={groupSeparator}
-      prefixCls={prefixCls}
-      formatter={formatter}
-      precision={precision}
-      value={value}
-    />
-  );
 
   const rootClassNames = clsx(
     prefixCls,
@@ -158,9 +146,24 @@ const Statistic = React.forwardRef<StatisticRef, StatisticProps>((props, ref) =>
 
   const contentClassNames = clsx(`${prefixCls}-content`, mergedClassNames.content);
 
+  const valueClassNames = clsx(`${prefixCls}-content-value`, mergedClassNames.value);
+
   const prefixClassNames = clsx(`${prefixCls}-content-prefix`, mergedClassNames.prefix);
 
   const suffixClassNames = clsx(`${prefixCls}-content-suffix`, mergedClassNames.suffix);
+
+  const valueNode = (
+    <StatisticNumber
+      decimalSeparator={decimalSeparator}
+      groupSeparator={groupSeparator}
+      prefixCls={prefixCls}
+      formatter={formatter}
+      precision={precision}
+      value={value}
+      className={valueClassNames}
+      style={mergedStyles.value}
+    />
+  );
 
   const internalRef = React.useRef<HTMLDivElement>(null);
 
@@ -174,12 +177,12 @@ const Statistic = React.forwardRef<StatisticRef, StatisticProps>((props, ref) =>
     <div
       {...restProps}
       className={rootClassNames}
-      style={{ ...mergedStyles.root, ...contextStyle, ...style }}
+      style={mergedStyles.root}
       ref={internalRef}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      {title && (
+      {isReactRenderable(title) && (
         <div className={headerClassNames} style={mergedStyles.header}>
           <div className={titleClassNames} style={mergedStyles.title}>
             {title}
@@ -188,13 +191,13 @@ const Statistic = React.forwardRef<StatisticRef, StatisticProps>((props, ref) =>
       )}
       <Skeleton paragraph={false} loading={loading} className={`${prefixCls}-skeleton`} active>
         <div className={contentClassNames} style={{ ...valueStyle, ...mergedStyles.content }}>
-          {prefix && (
+          {isReactRenderable(prefix) && (
             <span className={prefixClassNames} style={mergedStyles.prefix}>
               {prefix}
             </span>
           )}
-          {valueRender ? valueRender(valueNode) : valueNode}
-          {suffix && (
+          {isFunction(valueRender) ? valueRender(valueNode) : valueNode}
+          {isReactRenderable(suffix) && (
             <span className={suffixClassNames} style={mergedStyles.suffix}>
               {suffix}
             </span>

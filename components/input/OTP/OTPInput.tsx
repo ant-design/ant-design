@@ -1,8 +1,8 @@
 import * as React from 'react';
-import raf from '@rc-component/util/lib/raf';
+import { raf } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { ConfigContext } from '../../config-provider';
+import { ConfigContext } from '../../config-provider/context';
 import Input from '../Input';
 import type { InputProps, InputRef } from '../Input';
 
@@ -15,20 +15,73 @@ export interface OTPInputProps extends Omit<InputProps, 'onChange'> {
   mask?: boolean | string;
 }
 
+const DEFAULT_MASK_VALUE = '•';
+
 const OTPInput = React.forwardRef<InputRef, OTPInputProps>((props, ref) => {
-  const { className, value, onChange, onActiveChange, index, mask, onFocus, ...restProps } = props;
+  const {
+    className,
+    value,
+    onChange,
+    onActiveChange,
+    index,
+    mask,
+    onFocus,
+    onCompositionStart,
+    onCompositionEnd,
+    type,
+    ...restProps
+  } = props;
   const { getPrefixCls } = React.useContext(ConfigContext);
   const prefixCls = getPrefixCls('otp');
-  const maskValue = typeof mask === 'string' ? mask : value;
+  const maskValue = typeof mask === 'string' ? mask : DEFAULT_MASK_VALUE;
 
   // ========================== Ref ===========================
   const inputRef = React.useRef<InputRef>(null);
+  const composingRef = React.useRef(false);
+  const composedValueRef = React.useRef<string | null>(null);
 
   React.useImperativeHandle(ref, () => inputRef.current!);
 
   // ========================= Input ==========================
   const onInternalChange: React.InputEventHandler<HTMLInputElement> = (e) => {
-    onChange(index, (e.target as HTMLInputElement).value);
+    if (composingRef.current || (e.nativeEvent as InputEvent).isComposing) {
+      return;
+    }
+
+    const nextValue = (e.target as HTMLInputElement).value;
+
+    if (composedValueRef.current !== null) {
+      const composedValue = composedValueRef.current;
+      composedValueRef.current = null;
+
+      if (nextValue === composedValue) {
+        return;
+      }
+    }
+
+    onChange(index, nextValue);
+  };
+
+  const onInternalCompositionStart: React.CompositionEventHandler<HTMLInputElement> = (e) => {
+    composingRef.current = true;
+    composedValueRef.current = null;
+    onCompositionStart?.(e);
+  };
+
+  const onInternalCompositionEnd: React.CompositionEventHandler<HTMLInputElement> = (e) => {
+    composingRef.current = false;
+    const nextValue = (e.target as HTMLInputElement).value;
+    composedValueRef.current = nextValue;
+
+    if (nextValue !== value) {
+      onChange(index, nextValue);
+    }
+
+    raf(() => {
+      composedValueRef.current = null;
+    });
+
+    onCompositionEnd?.(e);
   };
 
   // ========================= Focus ==========================
@@ -74,12 +127,13 @@ const OTPInput = React.forwardRef<InputRef, OTPInputProps>((props, ref) => {
       )}
 
       <Input
-        aria-label={`OTP Input ${index + 1}`}
-        type={mask === true ? 'password' : 'text'}
         {...restProps}
+        type={type ?? (mask ? 'password' : 'text')}
         ref={inputRef}
         value={value}
         onInput={onInternalChange}
+        onCompositionStart={onInternalCompositionStart}
+        onCompositionEnd={onInternalCompositionEnd}
         onFocus={onInternalFocus}
         onKeyDown={onInternalKeyDown}
         onMouseDown={syncSelection}

@@ -3,9 +3,12 @@ import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
 import DownloadOutlined from '@ant-design/icons/DownloadOutlined';
 import EyeOutlined from '@ant-design/icons/EyeOutlined';
 import CSSMotion from '@rc-component/motion';
+import { isReactRenderable, useDelayState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { ConfigContext } from '../../config-provider';
+import { isFunction, isString } from '../../_util/is';
+import { devUseWarning } from '../../_util/warning';
+import { ConfigContext } from '../../config-provider/context';
 import Progress from '../../progress';
 import Tooltip from '../../tooltip';
 import type {
@@ -14,16 +17,15 @@ import type {
   UploadListProgressProps,
   UploadListType,
   UploadLocale,
-  UploadSemanticClassNames,
-  UploadSemanticStyles,
+  UploadSemanticAllType,
 } from '../interface';
 
 export interface ListItemProps {
   prefixCls: string;
   className?: string;
   style?: React.CSSProperties;
-  classNames?: UploadSemanticClassNames;
-  styles?: UploadSemanticStyles;
+  classNames?: UploadSemanticAllType['classNames'];
+  styles?: UploadSemanticAllType['styles'];
   locale: UploadLocale;
   file: UploadFile;
   items: UploadFile[];
@@ -46,6 +48,7 @@ export interface ListItemProps {
   ) => React.ReactNode;
   itemRender?: ItemRender;
   onPreview: (file: UploadFile, e: React.SyntheticEvent<HTMLElement>) => void;
+  hasPreview?: boolean;
   onClose: (file: UploadFile) => void;
   onDownload: (file: UploadFile) => void;
   progress?: UploadListProgressProps;
@@ -76,6 +79,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       downloadIcon: customDownloadIcon,
       extra: customExtra,
       onPreview,
+      hasPreview,
       onDownload,
       onClose,
     },
@@ -91,14 +95,9 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     }, [status]);
 
     // Delay to show the progress bar
-    const [showProgress, setShowProgress] = React.useState(false);
+    const [showProgress, setShowProgress] = useDelayState(false);
     React.useEffect(() => {
-      const timer = setTimeout(() => {
-        setShowProgress(true);
-      }, 300);
-      return () => {
-        clearTimeout(timer);
-      };
+      setShowProgress(true, { ms: 300 });
     }, []);
 
     const iconNode = iconRender(file);
@@ -142,16 +141,29 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       `${prefixCls}-list-item-${mergedStatus}`,
       itemClassNames?.item,
     );
-    const linkProps =
-      typeof file.linkProps === 'string' ? JSON.parse(file.linkProps) : file.linkProps;
+    let linkProps = file.linkProps;
+    let invalidLinkProps = false;
+    if (isString(linkProps)) {
+      try {
+        linkProps = JSON.parse(linkProps);
+      } catch {
+        linkProps = {};
+        invalidLinkProps = true;
+      }
+    }
 
-    const removeIcon = (
-      typeof showRemoveIcon === 'function'
-        ? showRemoveIcon(file)
-        : showRemoveIcon
-    )
+    if (process.env.NODE_ENV !== 'production') {
+      const warning = devUseWarning('Upload');
+      warning(
+        !invalidLinkProps,
+        'usage',
+        '`linkProps` is not a valid JSON string. It will be ignored.',
+      );
+    }
+
+    const removeIcon = (isFunction(showRemoveIcon) ? showRemoveIcon(file) : showRemoveIcon)
       ? actionIconRender(
-          (typeof customRemoveIcon === 'function' ? customRemoveIcon(file) : customRemoveIcon) || (
+          (isFunction(customRemoveIcon) ? customRemoveIcon(file) : customRemoveIcon) || (
             <DeleteOutlined />
           ),
           () => onClose(file),
@@ -164,12 +176,12 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       : null;
 
     const downloadIcon =
-      (typeof showDownloadIcon === 'function' ? showDownloadIcon(file) : showDownloadIcon) &&
+      (isFunction(showDownloadIcon) ? showDownloadIcon(file) : showDownloadIcon) &&
       mergedStatus === 'done'
         ? actionIconRender(
-            (typeof customDownloadIcon === 'function'
-              ? customDownloadIcon(file)
-              : customDownloadIcon) || <DownloadOutlined />,
+            (isFunction(customDownloadIcon) ? customDownloadIcon(file) : customDownloadIcon) || (
+              <DownloadOutlined />
+            ),
             () => onDownload(file),
             prefixCls,
             locale.downloadFile,
@@ -185,12 +197,26 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       </span>
     );
 
-    const extraContent = typeof customExtra === 'function' ? customExtra(file) : customExtra;
-    const extra = extraContent && (
+    const extraContent = isFunction(customExtra) ? customExtra(file) : customExtra;
+    const extra = isReactRenderable(extraContent) && (
       <span className={`${prefixCls}-list-item-extra`}>{extraContent}</span>
     );
 
     const listItemNameClass = clsx(`${prefixCls}-list-item-name`);
+    const onPreviewKeyDown: React.KeyboardEventHandler<HTMLSpanElement> = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onPreview(file, e);
+      }
+    };
+    const spanProps: React.HTMLAttributes<HTMLSpanElement> = hasPreview
+      ? {
+          role: 'button',
+          tabIndex: 0,
+          onClick: (e) => onPreview(file, e),
+          onKeyDown: onPreviewKeyDown,
+        }
+      : {};
     const fileName = file.url ? (
       <a
         key="view"
@@ -200,25 +226,25 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
         title={file.name}
         {...linkProps}
         href={file.url}
-        onClick={(e) => onPreview(file, e)}
+        onClick={(e) => {
+          linkProps?.onClick?.(e);
+          if (!e.defaultPrevented) {
+            onPreview(file, e);
+          }
+        }}
       >
         {file.name}
         {extra}
       </a>
     ) : (
-      <span
-        key="view"
-        className={listItemNameClass}
-        onClick={(e) => onPreview(file, e)}
-        title={file.name}
-      >
+      <span key="view" className={listItemNameClass} {...spanProps} title={file.name}>
         {file.name}
         {extra}
       </span>
     );
 
     const previewIcon =
-      (typeof showPreviewIcon === 'function' ? showPreviewIcon(file) : showPreviewIcon) &&
+      (isFunction(showPreviewIcon) ? showPreviewIcon(file) : showPreviewIcon) &&
       (file.url || file.thumbUrl) ? (
         <a
           href={file.url || file.thumbUrl}
@@ -226,8 +252,9 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
           rel="noopener noreferrer"
           onClick={(e) => onPreview(file, e)}
           title={locale.previewFile}
+          aria-label={locale.previewFile || undefined}
         >
-          {typeof customPreviewIcon === 'function'
+          {isFunction(customPreviewIcon)
             ? customPreviewIcon(file)
             : customPreviewIcon || <EyeOutlined />}
         </a>

@@ -1,13 +1,11 @@
 import React from 'react';
-import { useEvent } from '@rc-component/util';
-import raf from '@rc-component/util/lib/raf';
+import { raf, useEvent } from '@rc-component/util';
 
 /**
  * Callback will only execute last one for each raf
  */
 export default function useRafDebounce(callback: VoidFunction) {
   const executeRef = React.useRef(false);
-  const rafRef = React.useRef<number>(null);
 
   const wrapperCallback = useEvent(callback);
 
@@ -19,7 +17,7 @@ export default function useRafDebounce(callback: VoidFunction) {
     executeRef.current = true;
     wrapperCallback();
 
-    rafRef.current = raf(() => {
+    raf(() => {
       executeRef.current = false;
     });
   };

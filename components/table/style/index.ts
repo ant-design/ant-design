@@ -306,10 +306,7 @@ const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
 
       // ============================ Header ============================
       [`${componentCls}-thead`]: {
-        [`
-          > tr > th,
-          > tr > td
-        `]: {
+        '> tr > th, > tr > td': {
           position: 'relative',
           color: tableHeaderTextColor,
           fontWeight: fontWeightStrong,
@@ -334,6 +331,10 @@ const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
               transition: `background-color ${motionDurationMid}`,
               content: '""',
             },
+        },
+
+        [`> tr > ${componentCls}-cell-scrollbar`]: {
+          paddingInline: 0,
         },
 
         '> tr:not(:last-child) > th[colspan]': {

@@ -3,9 +3,9 @@ import { theme } from 'antd';
 import type { ConfigProviderProps } from 'antd';
 import { createStyles } from 'antd-style';
 
-import type { UseTheme } from '.';
+const useStyles = createStyles((props) => {
+  const { css, cssVar } = props;
 
-const useStyles = createStyles(({ css, cssVar }) => {
   const illustrationBorder = {
     border: `${cssVar.lineWidth} solid ${cssVar.colorBorder}`,
   };
@@ -35,6 +35,16 @@ const useStyles = createStyles(({ css, cssVar }) => {
       borderRadius: cssVar.borderRadiusLG,
       backgroundColor: cssVar.colorBgContainer,
     }),
+    notificationRoot: css({
+      '&.ant-notification-notice, & .ant-notification-notice': {
+        ...illustrationBox,
+      },
+    }),
+    notificationTitle: css({
+      fontWeight: 600,
+      textTransform: 'uppercase',
+      letterSpacing: '0.5px',
+    }),
     progressRail: css({
       border: `${cssVar.lineWidth} solid ${cssVar.colorBorder}`,
       boxShadow: `2px 2px 0 ${cssVar.colorBorder}`,
@@ -48,7 +58,7 @@ const useStyles = createStyles(({ css, cssVar }) => {
   };
 });
 
-const useIllustrationTheme: UseTheme = () => {
+const useIllustrationTheme = () => {
   const { styles } = useStyles();
 
   return useMemo<ConfigProviderProps>(
@@ -105,6 +115,38 @@ const useIllustrationTheme: UseTheme = () => {
             colorPrimaryBorder: '#237804',
             colorPrimaryBorderHover: '#237804',
           },
+          Notification: {
+            colorSuccessBg: '#F6FFED',
+            colorErrorBg: '#FFF1F0',
+            colorInfoBg: '#E6F4FF',
+            colorWarningBg: '#FFFBE6',
+          },
+          Layout: {
+            bodyBg: '#FFF9F0',
+            footerBg: '#FFF9F0',
+            headerBg: '#FFFFFF',
+            headerColor: '#2C2C2C',
+            siderBg: '#FFF0F6',
+            triggerBg: '#FFE7BA',
+            triggerColor: '#2C2C2C',
+          },
+          Menu: {
+            activeBarBorderWidth: 0,
+            itemBg: 'transparent',
+            subMenuItemBg: 'transparent',
+          },
+          Alert: {},
+          Checkbox: {},
+          Radio: {},
+          Input: {},
+          Switch: {},
+          Progress: {
+            circleTextColor: '#2C2C2C',
+            defaultColor: '#52C41A',
+            remainingColor: '#D9F7BE',
+          },
+          Steps: {},
+          ColorPicker: {},
         },
       },
       button: {
@@ -136,6 +178,12 @@ const useIllustrationTheme: UseTheme = () => {
         classNames: {
           root: styles.tooltipRoot,
           container: styles.illustrationBox,
+        },
+      },
+      notification: {
+        classNames: {
+          root: styles.notificationRoot,
+          title: styles.notificationTitle,
         },
       },
       dropdown: {
@@ -176,8 +224,28 @@ const useIllustrationTheme: UseTheme = () => {
           },
         },
       },
+      wave: {},
+      app: {},
+      card: {},
+      checkbox: {},
+      datePicker: {},
+      switch: {},
+      radio: {},
+      segmented: {},
     }),
-    [],
+    [
+      styles.buttonRoot,
+      styles.illustrationBorder,
+      styles.illustrationBox,
+      styles.inputNumberActions,
+      styles.modalContainer,
+      styles.notificationRoot,
+      styles.notificationTitle,
+      styles.popupBox,
+      styles.progressRail,
+      styles.progressTrack,
+      styles.tooltipRoot,
+    ],
   );
 };
 

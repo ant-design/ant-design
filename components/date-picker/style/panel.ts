@@ -2,6 +2,7 @@ import { unit } from '@ant-design/cssinjs';
 import type { CSSObject } from '@ant-design/cssinjs';
 import { FastColor } from '@ant-design/fast-color';
 
+import { genLinkStyle } from '../../style';
 import type { GenerateStyle } from '../../theme/internal';
 import type { PickerToken, SharedPickerToken } from './token';
 
@@ -230,17 +231,12 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
       // ========================================================
       // =                     Shared Panel                     =
       // ========================================================
-      [`&-decade-panel,
-        &-year-panel,
-        &-quarter-panel,
-        &-month-panel,
-        &-week-panel,
-        &-date-panel,
-        &-time-panel`]: {
-        display: 'flex',
-        flexDirection: 'column',
-        width: pickerPanelWidth,
-      },
+      '&-decade-panel, &-year-panel, &-quarter-panel, &-month-panel, &-week-panel, &-date-panel, &-time-panel':
+        {
+          display: 'flex',
+          flexDirection: 'column',
+          width: pickerPanelWidth,
+        },
 
       // ======================= Header =======================
       '&-header': {
@@ -306,10 +302,7 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
         },
       },
       // Arrow button
-      [`&-prev-icon,
-        &-next-icon,
-        &-super-prev-icon,
-        &-super-next-icon`]: {
+      '&-prev-icon, &-next-icon, &-super-prev-icon, &-super-next-icon': {
         position: 'relative',
         width: pickerControlIconSize,
         height: pickerControlIconSize,
@@ -327,8 +320,7 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
         },
       },
 
-      [`&-super-prev-icon,
-        &-super-next-icon`]: {
+      '&-super-prev-icon, &-super-next-icon': {
         '&::after': {
           position: 'absolute',
           top: pickerControlIconMargin,
@@ -360,7 +352,7 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
         'th, td': {
           position: 'relative',
           minWidth: cellHeight,
-          fontWeight: 'normal',
+          fontWeight: 400,
         },
 
         th: {
@@ -383,10 +375,7 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
         ...genPickerCellInnerStyle(token),
       },
 
-      [`&-decade-panel,
-        &-year-panel,
-        &-quarter-panel,
-        &-month-panel`]: {
+      '&-decade-panel, &-year-panel, &-quarter-panel, &-month-panel': {
         [`${componentCls}-content`]: {
           height: token.calc(withoutTimeCellHeight).mul(4).equal(),
         },
@@ -418,9 +407,7 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
       },
 
       // ============= Year & Quarter & Month Panel =============
-      [`&-year-panel,
-        &-quarter-panel,
-        &-month-panel`]: {
+      '&-year-panel, &-quarter-panel, &-month-panel': {
         [`${componentCls}-body`]: {
           padding: `0 ${unit(paddingXS)}`,
         },
@@ -539,8 +526,8 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
           width: timeColumnWidth,
           margin: `${unit(paddingXXS)} 0`,
           padding: 0,
-          overflowY: 'hidden',
-          textAlign: 'start',
+          overflowY: 'auto',
+          textAlign: 'center',
           listStyle: 'none',
           transition: `background-color ${motionDurationMid}`,
           overflowX: 'hidden',
@@ -575,10 +562,6 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
             background: new FastColor(controlItemBgActive).setA(0.2).toHexString(),
           },
 
-          '&:hover': {
-            overflowY: 'auto',
-          },
-
           '> li': {
             margin: 0,
             padding: 0,
@@ -587,12 +570,10 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
               marginInline: marginXXS,
               [`${componentCls}-time-panel-cell-inner`]: {
                 display: 'block',
-                width: token.calc(timeColumnWidth).sub(token.calc(marginXXS).mul(2)).equal(),
+                width: 'auto',
                 height: timeCellHeight,
                 margin: 0,
-                paddingBlock: 0,
-                paddingInlineEnd: 0,
-                paddingInlineStart: token.calc(timeColumnWidth).sub(timeCellHeight).div(2).equal(),
+                padding: 0,
                 color: colorText,
                 lineHeight: unit(timeCellHeight),
                 borderRadius: borderRadiusSM,
@@ -626,18 +607,7 @@ export const genPanelStyle: GenerateStyle<SharedPickerToken, CSSObject> = (token
 };
 
 const genPickerPanelStyle: GenerateStyle<PickerToken, CSSObject> = (token) => {
-  const {
-    componentCls,
-    textHeight,
-    lineWidth,
-    paddingSM,
-    antCls,
-    colorPrimary,
-    cellActiveWithRangeBg,
-    colorPrimaryBorder,
-    lineType,
-    colorSplit,
-  } = token;
+  const { componentCls, textHeight, lineWidth, paddingSM, lineType, colorSplit } = token;
 
   return {
     [`${componentCls}-dropdown`]: {
@@ -666,31 +636,31 @@ const genPickerPanelStyle: GenerateStyle<PickerToken, CSSObject> = (token) => {
         paddingInline: unit(paddingSM),
         overflow: 'hidden',
         textAlign: 'start',
-        listStyle: 'none',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
 
-        '> li': {
+        [`${componentCls}-now`]: {
+          ...(genLinkStyle(token).a as CSSObject),
+          padding: 0,
+          border: 0,
+          font: 'inherit',
           lineHeight: unit(token.calc(textHeight).sub(token.calc(lineWidth).mul(2)).equal()),
-          display: 'inline-block',
-        },
 
-        [`${componentCls}-now-btn-disabled`]: {
-          pointerEvents: 'none',
-          color: token.colorTextDisabled,
-        },
-
-        // https://github.com/ant-design/ant-design/issues/23687
-        [`${componentCls}-preset > ${antCls}-tag-blue`]: {
-          color: colorPrimary,
-          background: cellActiveWithRangeBg,
-          borderColor: colorPrimaryBorder,
-          cursor: 'pointer',
+          '&:disabled': {
+            pointerEvents: 'none',
+            color: token.colorTextDisabled,
+          },
         },
 
         [`${componentCls}-ok`]: {
-          paddingBlock: token.calc(lineWidth).mul(2).equal(),
+          // Preserve the footer height without the list-item wrapper.
+          marginBlock: token
+            .calc(textHeight)
+            .sub(token.controlHeightSM)
+            .div(2)
+            .add(lineWidth)
+            .equal(),
           marginInlineStart: 'auto',
         },
       },

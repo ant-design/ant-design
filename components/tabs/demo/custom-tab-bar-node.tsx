@@ -15,19 +15,21 @@ interface DraggableTabPaneProps extends React.HTMLAttributes<HTMLDivElement> {
   'data-node-key': string;
 }
 
-const DraggableTabNode: React.FC<Readonly<DraggableTabPaneProps>> = ({ className, ...props }) => {
+const DraggableTabNode: React.FC<Readonly<DraggableTabPaneProps>> = (props) => {
+  const { className, ...rest } = props;
+
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({
-    id: props['data-node-key'],
+    id: rest['data-node-key'],
   });
 
   const style: React.CSSProperties = {
-    ...props.style,
+    ...rest.style,
     transform: CSS.Translate.toString(transform),
     transition,
     cursor: 'move',
   };
 
-  return React.cloneElement(props.children as React.ReactElement<any>, {
+  return React.cloneElement(rest.children as React.ReactElement<any>, {
     ref: setNodeRef,
     style,
     ...attributes,

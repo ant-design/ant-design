@@ -1,5 +1,5 @@
-import type { CSSObject } from '@ant-design/cssinjs';
 import { unit } from '@ant-design/cssinjs';
+import type { CSSObject } from '@ant-design/cssinjs';
 
 import type { GenerateStyle } from '../../theme/internal';
 import { mergeToken } from '../../theme/internal';
@@ -13,7 +13,7 @@ export const genHoverStyle: GenerateStyle<InputToken, CSSObject> = (token) => ({
 export const genDisabledStyle: GenerateStyle<InputToken, CSSObject> = (token) => ({
   color: token.colorTextDisabled,
   backgroundColor: token.colorBgContainerDisabled,
-  borderColor: token.colorBorder,
+  borderColor: token.colorBorderDisabled,
   boxShadow: 'none',
   cursor: 'not-allowed',
   opacity: 1,
@@ -25,7 +25,7 @@ export const genDisabledStyle: GenerateStyle<InputToken, CSSObject> = (token) =>
   '&:hover:not([disabled])': {
     ...genHoverStyle(
       mergeToken<InputToken>(token, {
-        hoverBorderColor: token.colorBorder,
+        hoverBorderColor: token.colorBorderDisabled,
         hoverBg: token.colorBgContainerDisabled,
       }),
     ),
@@ -102,7 +102,7 @@ export const genOutlinedStyle = (token: InputToken, extraStyles?: CSSObject): CS
       hoverBorderColor: token.colorErrorBorderHover,
       activeBorderColor: token.colorError,
       activeShadow: token.errorActiveShadow,
-      affixColor: token.colorError,
+      affixColor: token.colorErrorAffix,
     }),
 
     ...genOutlinedStatusStyle(token, {
@@ -111,7 +111,7 @@ export const genOutlinedStyle = (token: InputToken, extraStyles?: CSSObject): CS
       hoverBorderColor: token.colorWarningBorderHover,
       activeBorderColor: token.colorWarning,
       activeShadow: token.warningActiveShadow,
-      affixColor: token.colorWarning,
+      affixColor: token.colorWarningAffix,
     }),
 
     ...extraStyles,
@@ -172,6 +172,31 @@ export const genOutlinedGroupStyle: GenerateStyle<InputToken, CSSObject> = (toke
 });
 
 /* ============ Borderless ============ */
+const borderlessFocusVisibleSelector =
+  '&:focus-visible, &:has(input:focus-visible), &:has(textarea:focus-visible)';
+
+const genBorderlessFocusVisibleStyle = (token: InputToken, outlineColor: string): CSSObject => ({
+  outline: `${unit(token.lineWidthFocus)} ${token.lineType} ${outlineColor}`,
+  outlineOffset: unit(token.calc(token.lineWidth).mul(-1).equal()),
+  transition: [`outline-offset`, `outline`].map((prop) => `${prop} 0s`).join(', '),
+});
+
+const genBorderlessStatusStyle = (
+  token: InputToken,
+  options: {
+    color: string;
+    affixColor: string;
+  },
+): CSSObject => ({
+  '&, & input, & textarea': {
+    color: options.color,
+  },
+  [borderlessFocusVisibleSelector]: genBorderlessFocusVisibleStyle(token, options.color),
+  [`${token.componentCls}-prefix, ${token.componentCls}-suffix`]: {
+    color: options.affixColor,
+  },
+});
+
 export const genBorderlessStyle = (token: InputToken, extraStyles?: CSSObject): CSSObject => {
   const { componentCls } = token;
 
@@ -195,6 +220,11 @@ export const genBorderlessStyle = (token: InputToken, extraStyles?: CSSObject): 
         outline: 'none',
       },
 
+      [borderlessFocusVisibleSelector]: genBorderlessFocusVisibleStyle(
+        token,
+        token.activeBorderColor,
+      ),
+
       // >>>>> Disabled
       [`&${componentCls}-disabled, &[disabled]`]: {
         color: token.colorTextDisabled,
@@ -202,17 +232,15 @@ export const genBorderlessStyle = (token: InputToken, extraStyles?: CSSObject): 
       },
 
       // >>>>> Status
-      [`&${componentCls}-status-error`]: {
-        '&, & input, & textarea': {
-          color: token.colorError,
-        },
-      },
+      [`&${componentCls}-status-error`]: genBorderlessStatusStyle(token, {
+        color: token.colorError,
+        affixColor: token.colorErrorAffix,
+      }),
 
-      [`&${componentCls}-status-warning`]: {
-        '&, & input, & textarea': {
-          color: token.colorWarning,
-        },
-      },
+      [`&${componentCls}-status-warning`]: genBorderlessStatusStyle(token, {
+        color: token.colorWarning,
+        affixColor: token.colorWarningAffix,
+      }),
 
       ...extraStyles,
     },
@@ -288,7 +316,7 @@ export const genFilledStyle = (token: InputToken, extraStyles?: CSSObject): CSSO
       hoverBg: token.colorErrorBgHover,
       activeBorderColor: token.colorError,
       inputColor: token.colorErrorText,
-      affixColor: token.colorError,
+      affixColor: token.colorErrorAffix,
     }),
 
     ...genFilledStatusStyle(token, {
@@ -297,7 +325,7 @@ export const genFilledStyle = (token: InputToken, extraStyles?: CSSObject): CSSO
       hoverBg: token.colorWarningBgHover,
       activeBorderColor: token.colorWarning,
       inputColor: token.colorWarningText,
-      affixColor: token.colorWarning,
+      affixColor: token.colorWarningAffix,
     }),
 
     ...extraStyles,
@@ -445,7 +473,7 @@ export const genUnderlinedStyle = (token: InputToken, extraStyles?: CSSObject): 
       hoverBorderColor: token.colorErrorBorderHover,
       activeBorderColor: token.colorError,
       activeShadow: token.errorActiveShadow,
-      affixColor: token.colorError,
+      affixColor: token.colorErrorAffix,
     }),
 
     ...genUnderlinedStatusStyle(token, {
@@ -454,7 +482,7 @@ export const genUnderlinedStyle = (token: InputToken, extraStyles?: CSSObject): 
       hoverBorderColor: token.colorWarningBorderHover,
       activeBorderColor: token.colorWarning,
       activeShadow: token.warningActiveShadow,
-      affixColor: token.colorWarning,
+      affixColor: token.colorWarningAffix,
     }),
 
     ...extraStyles,

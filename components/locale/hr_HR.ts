@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/hr_HR';
+import Pagination from '@rc-component/pagination/locale/hr_HR';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/hr_HR';
@@ -16,6 +16,9 @@ const localeValues: Locale = {
   global: {
     placeholder: 'Molimo označite',
     close: 'Zatvori',
+    show: 'Prikaži',
+    hide: 'Sakrij',
+    sortable: 'sortibilan',
   },
   Table: {
     filterTitle: 'Filter meni',
@@ -26,12 +29,20 @@ const localeValues: Locale = {
     selectAll: 'Označi trenutnu stranicu',
     selectInvert: 'Invertiraj trenutnu stranicu',
     selectionAll: 'Odaberite sve podatke',
+    selectRow: 'Odaberi redak',
+    selectedRow: 'Redak je odabran',
+    selectionMenu: 'Izbornik odabira',
     sortTitle: 'Sortiraj',
     expand: 'Proširi redak',
     collapse: 'Sažmi redak',
+    expandAll: 'Proširi sve retke',
+    collapseAll: 'Sažmi sve retke',
     triggerDesc: 'Kliknite za sortiranje silazno',
     triggerAsc: 'Kliknite za sortiranje uzlazno',
     cancelSort: 'Kliknite da biste otkazali sortiranje',
+    filterCheckAll: 'Odaberite sve stavke',
+    filterSearchPlaceholder: 'Traži u filterima',
+    selectNone: 'Izbriši sve podatke',
   },
   Tour: {
     Next: 'Slijedeći',
@@ -47,6 +58,10 @@ const localeValues: Locale = {
     okText: 'OK',
     cancelText: 'Odustani',
   },
+  Splitter: {
+    toggleStartPanel: 'Prebaci početnu ploču',
+    toggleEndPanel: 'Prebaci završnu ploču',
+  },
   Transfer: {
     titles: ['', ''],
     searchPlaceholder: 'Pretraži ovdje',
@@ -58,6 +73,7 @@ const localeValues: Locale = {
     selectAll: 'Odaberite sve podatke',
     removeAll: 'Uklonite sve podatke',
     selectInvert: 'Obrni trenutnu stranicu',
+    deselectAll: 'Poništi odabir svih podataka',
   },
   Upload: {
     uploading: 'Upload u tijeku...',
@@ -77,6 +93,14 @@ const localeValues: Locale = {
     copy: 'Kopiraj',
     copied: 'Kopiranje uspješno',
     expand: 'Proširi',
+    collapse: 'Sažimanje',
+  },
+  Breadcrumb: {
+    label: 'Navigacijska putanja',
+  },
+  Carousel: {
+    prevSlide: 'Prethodni slajd',
+    nextSlide: 'Sljedeći slajd',
   },
   Form: {
     optional: '(neobavezno)',
@@ -127,6 +151,17 @@ const localeValues: Locale = {
         mismatch: '${label} ne odgovara obrascu ${pattern}',
       },
     },
+  },
+  QRCode: {
+    expired: 'QR kod je istekao',
+    refresh: 'Osvježi',
+    scanned: 'Skenirano',
+  },
+  ColorPicker: {
+    presetEmpty: 'Prazna',
+    transparent: 'Prozirno',
+    singleColor: 'Jedna boja',
+    gradientColor: 'Gradijent boje',
   },
 };
 

@@ -1,6 +1,6 @@
 import * as React from 'react';
+import { isNonNullable } from '@rc-component/util';
 
-import isNonNullable from '../_util/isNonNullable';
 import Alert from './Alert';
 
 export interface ErrorBoundaryProps {

@@ -1,113 +1,135 @@
-import React, { useCallback, useEffect } from 'react';
+import React from 'react';
+import { isFunction } from 'antd/lib/_util/is';
 
-const ANT_SYNC_STORAGE_EVENT_KEY = 'ANT_SYNC_STORAGE_EVENT_KEY';
+const CHANGE_EVENT = 'antd:local-storage-change';
 
-const isFunction = (val: any): val is (...args: any[]) => any => {
-  return typeof val === 'function';
+const readRaw = (key: string): string | null => {
+  try {
+    if (typeof window === 'undefined') {
+      return null;
+    } else {
+      return window.localStorage.getItem(key);
+    }
+  } catch {
+    return null;
+  }
+};
+
+const deserializer = <T>(raw: string | null, fallback: T): T => {
+  if (raw === null) {
+    return fallback;
+  }
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+};
+
+const serializer = <T>(value: T): string | undefined => {
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return undefined;
+  }
+};
+
+const isCustomEvent = <T>(event: Event): event is CustomEvent<T> => {
+  return event instanceof CustomEvent && event.detail;
+};
+
+const notifyChange = (key: string) => {
+  window.dispatchEvent(new CustomEvent<string>(CHANGE_EVENT, { detail: key }));
 };
 
 interface Options<T> {
-  defaultValue?: T;
-  serializer?: (value: T) => string;
-  deserializer?: (value: string) => T;
-  onError?: (error: unknown) => void;
+  initialValue: T;
+  onError?: (err: any) => void;
 }
 
-const useLocalStorage = <T>(key: string, options: Options<T> = {}) => {
-  const storage = typeof window !== 'undefined' ? localStorage : null;
+type UseLocalStorageReturn<T> = readonly [
+  value: T,
+  setValue: React.Dispatch<React.SetStateAction<T>>,
+  removeValue: () => void,
+];
 
-  const { serializer, deserializer, onError, defaultValue } = options;
+const useLocalStorage = <T>(key: string, options: Options<T>): UseLocalStorageReturn<T> => {
+  const { initialValue, onError } = options;
 
-  const mergedSerializer = typeof serializer === 'function' ? serializer : JSON.stringify;
-
-  const mergedDeserializer = typeof deserializer === 'function' ? deserializer : JSON.parse;
-
-  const handleError = typeof onError === 'function' ? onError : console.error;
-
-  const getStoredValue = () => {
-    try {
-      const rawData = storage?.getItem(key);
-      if (rawData) {
-        return mergedDeserializer(rawData);
-      }
-    } catch (e) {
-      if (process.env.NODE_ENV !== 'production') {
-        handleError(e);
-      }
-      return defaultValue;
-    }
-    return defaultValue;
-  };
-
-  const [state, setState] = React.useState<T>(getStoredValue);
-
-  useEffect(() => {
-    setState(getStoredValue());
-  }, [key]);
-
-  const updateState: React.Dispatch<React.SetStateAction<T>> = (value) => {
-    const currentState = isFunction(value) ? value(state) : value;
-    setState(currentState);
-    try {
-      let newValue: string | null;
-      const oldValue = storage?.getItem(key);
-      if (typeof currentState === 'undefined') {
-        newValue = null;
-        storage?.removeItem(key);
-      } else {
-        newValue = mergedSerializer(currentState);
-        storage?.setItem(key, newValue);
-      }
-      dispatchEvent(
-        new CustomEvent(ANT_SYNC_STORAGE_EVENT_KEY, {
-          detail: { key, newValue, oldValue, storageArea: storage },
-        }),
-      );
-    } catch (e) {
-      if (process.env.NODE_ENV !== 'production') {
-        handleError(e);
-      }
-    }
-  };
-
-  const shouldSync = (ev: StorageEvent) => {
-    return ev && ev.key === key && ev.storageArea === storage;
-  };
-
-  const onNativeStorage = useCallback(
-    (event: StorageEvent) => {
-      if (shouldSync(event)) {
-        setState(getStoredValue());
-      }
+  const subscribe = React.useCallback(
+    (onChange: () => void) => {
+      // 其他同源页面的修改；clear() 对应的 key 为 null。
+      const onStorage = (event: StorageEvent) => {
+        if (event.key === key || event.key === null) {
+          onChange();
+        }
+      };
+      // 当前页面通过本 Hook 进行的修改
+      const onLocalChange = (event: Event) => {
+        if (isCustomEvent<string>(event) && event.detail === key) {
+          onChange();
+        }
+      };
+      window.addEventListener('storage', onStorage);
+      window.addEventListener(CHANGE_EVENT, onLocalChange);
+      return () => {
+        window.removeEventListener('storage', onStorage);
+        window.removeEventListener(CHANGE_EVENT, onLocalChange);
+      };
     },
     [key],
   );
 
-  const shouldSyncCustomEvent = (ev: CustomEvent<{ key: string; storageArea: Storage }>) => {
-    return ev?.detail?.key === key && ev?.detail?.storageArea === storage;
-  };
+  // 客户端渲染时，使用 readRaw 的值作为快照
+  const getSnapshot = React.useCallback(() => readRaw(key), [key]);
 
-  const onCustomStorage = useCallback(
-    (event: Event) => {
-      const customEvent = event as CustomEvent;
+  // 服务端渲染时，统一使用 null 作为快照
+  const getServerSnapshot = React.useCallback(() => null, []);
 
-      if (shouldSyncCustomEvent(customEvent)) {
-        setState(getStoredValue());
+  const raw = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  const value = React.useMemo(() => deserializer<T>(raw, initialValue), [raw, initialValue]);
+
+  const setValue = React.useCallback<React.Dispatch<React.SetStateAction<T>>>(
+    (next) => {
+      if (typeof window === 'undefined') {
+        return;
+      }
+      // 从存储读取最新值，连续调用函数式更新时不会使用旧闭包值。
+      const previous = deserializer<T>(readRaw(key), initialValue);
+
+      const nextValue = isFunction(next) ? next(previous) : next;
+
+      const serialized = serializer(nextValue);
+
+      if (serialized === undefined) {
+        throw new TypeError('useLocalStorage 的值必须可以序列化为 JSON');
+      }
+
+      // 存储不可用时不阻断调用方流程，成功后再通知订阅者。
+      try {
+        window.localStorage.setItem(key, serialized);
+        notifyChange(key);
+      } catch (err) {
+        onError?.(err);
       }
     },
-    [key],
+    [key, initialValue, onError],
   );
 
-  useEffect(() => {
-    window?.addEventListener('storage', onNativeStorage);
-    window?.addEventListener(ANT_SYNC_STORAGE_EVENT_KEY, onCustomStorage);
-    return () => {
-      window?.removeEventListener('storage', onNativeStorage);
-      window?.removeEventListener(ANT_SYNC_STORAGE_EVENT_KEY, onCustomStorage);
-    };
-  }, [key, onNativeStorage, onCustomStorage]);
+  const removeValue = React.useCallback(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    try {
+      window.localStorage.removeItem(key);
+      notifyChange(key);
+    } catch (err) {
+      onError?.(err);
+    }
+  }, [key, onError]);
 
-  return [state, updateState] as const;
+  return [value, setValue, removeValue] as const;
 };
 
 export default useLocalStorage;

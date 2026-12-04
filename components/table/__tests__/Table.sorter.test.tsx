@@ -60,8 +60,34 @@ describe('Table.sorter', () => {
     const { container } = render(createTable({}, { defaultSortOrder: 'descend' }));
 
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
-    expect(container.querySelector('th')?.getAttribute('aria-sort')).toEqual('descending');
+    expect(container.querySelector('th')?.getAttribute('aria-sort')).toBe('descending');
   });
+
+  // https://github.com/ant-design/ant-design/issues/32847
+  it('defaultSortOrder still applies when column is hidden by responsive', () => {
+    // jsdom matchMedia mock only matches `max-width` queries (i.e. `xs`),
+    // so a column with `responsive: ['md']` is filtered out of `mergedColumns`.
+    // The default sort should still apply because base columns are used to
+    // collect default sort states.
+    const columns: ColumnType<any>[] = [
+      // Always-visible column we can read to assert row order.
+      { title: 'Name', dataIndex: 'name', key: 'name' },
+      {
+        title: 'NameSorted',
+        dataIndex: 'name',
+        key: 'name-sorted',
+        sorter: sorterFn,
+        defaultSortOrder: 'descend',
+        responsive: ['md'],
+      },
+    ];
+    const { container } = render(<Table columns={columns} dataSource={data} pagination={false} />);
+    // The responsive sorter column should not render a header.
+    expect(container.querySelectorAll('thead th')).toHaveLength(1);
+    // But the data should still be sorted by the hidden column's defaultSortOrder.
+    expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
+  });
+
   it('sort will work when column with children', () => {
     const onChange = jest.fn();
     const tableData = [
@@ -124,13 +150,13 @@ describe('Table.sorter', () => {
 
     // Test that it cycles through the order of sortDirections
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
 
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
 
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
   });
 
   it('should have aria-label if the column is sortable and is not sorted', () => {
@@ -148,16 +174,16 @@ describe('Table.sorter', () => {
     const getNameColumn = () => container.querySelector('th');
 
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
-    expect(getNameColumn()?.getAttribute('aria-label')).toEqual('Name');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
+    expect(getNameColumn()?.getAttribute('aria-label')).toBe('Name');
 
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
-    expect(getNameColumn()?.getAttribute('aria-label')).toEqual('Name');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
+    expect(getNameColumn()?.getAttribute('aria-label')).toBe('Name');
 
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
-    expect(getNameColumn()?.getAttribute('aria-label')).toEqual('Name');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
+    expect(getNameColumn()?.getAttribute('aria-label')).toBe('Name');
   });
 
   it('sort records', () => {
@@ -166,17 +192,17 @@ describe('Table.sorter', () => {
 
     // first assert default state
     expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
 
     // ascend
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
     expect(renderedNames(container)).toEqual(['Jack', 'Jerry', 'Lucy', 'Tom']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
 
     // descend
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
   });
 
   it('sort records when press enter', () => {
@@ -265,7 +291,7 @@ describe('Table.sorter', () => {
         },
       ),
     );
-    expect(actualSortOrder!).toEqual('ascend');
+    expect(actualSortOrder!).toBe('ascend');
   });
 
   it('can update column sortOrder', () => {
@@ -347,7 +373,7 @@ describe('Table.sorter', () => {
     expect(sorter.columnKey).toBe(undefined);
 
     // change page
-    fireEvent.click(container.querySelector('.ant-pagination-item-2')!);
+    fireEvent.click(container.querySelector('.ant-pagination-item-2 > :is(a, button)')!);
     expect(handleChange).toHaveBeenCalledTimes(4);
     sorter = handleChange.mock.calls[3][2];
 
@@ -624,6 +650,32 @@ describe('Table.sorter', () => {
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
   });
 
+  // https://github.com/ant-design/ant-design/issues/30791
+  it('works with defaultSortOrder on a grouping column', () => {
+    const columns: TableProps['columns'] = [
+      {
+        title: 'group',
+        key: 'group',
+        sorter: sorterFn,
+        defaultSortOrder: 'descend',
+        children: [
+          { title: 'Name', dataIndex: 'name', key: 'name' },
+          { title: 'Age', dataIndex: 'age', key: 'age' },
+        ],
+      },
+    ];
+    const testData = [
+      { key: 0, name: 'Jack', age: 11 },
+      { key: 1, name: 'Lucy', age: 20 },
+      { key: 2, name: 'Tom', age: 21 },
+      { key: 3, name: 'Jerry', age: 22 },
+    ];
+    const { container } = render(<Table columns={columns} dataSource={testData} />);
+
+    expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
+    expect(container.querySelector('th[aria-sort]')?.getAttribute('aria-sort')).toBe('descending');
+  });
+
   // https://github.com/ant-design/ant-design/issues/11246#issuecomment-405009167
   it('Allow column title as render props with sortOrder argument', () => {
     const title: NonNullable<TableProps['columns']>[number]['title'] = ({ sortColumns }) => (
@@ -637,11 +689,11 @@ describe('Table.sorter', () => {
       { key: 3, name: 'Jerry', age: 22 },
     ];
     const { container } = render(<Table columns={columns} dataSource={testData} />);
-    expect(container.querySelector('.custom-title')?.textContent).toEqual('');
+    expect(container.querySelector('.custom-title')?.textContent).toBe('');
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
-    expect(container.querySelector('.custom-title')?.textContent).toEqual('ascend');
+    expect(container.querySelector('.custom-title')?.textContent).toBe('ascend');
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
-    expect(container.querySelector('.custom-title')?.textContent).toEqual('descend');
+    expect(container.querySelector('.custom-title')?.textContent).toBe('descend');
   });
 
   // https://github.com/ant-design/ant-design/pull/12264#discussion_r218053034
@@ -670,16 +722,16 @@ describe('Table.sorter', () => {
     // sort name
     fireEvent.click(getNameColumn()!);
     expect(getNameIcon('up')?.className.includes('active')).toBeTruthy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
     expect(getAgeIcon('up')?.className.includes('active')).toBeFalsy();
-    expect(getAgeColumn().getAttribute('aria-sort')).toEqual(null);
+    expect(getAgeColumn().getAttribute('aria-sort')).toBe(null);
 
     // sort age
     fireEvent.click(getAgeColumn());
     expect(getNameIcon('up')?.className.includes('active')).toBeFalsy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
     expect(getAgeIcon('up')?.className.includes('active')).toBeTruthy();
-    expect(getAgeColumn().getAttribute('aria-sort')).toEqual('ascending');
+    expect(getAgeColumn().getAttribute('aria-sort')).toBe('ascending');
   });
 
   // https://github.com/ant-design/ant-design/issues/12571
@@ -719,19 +771,19 @@ describe('Table.sorter', () => {
     fireEvent.click(getNameColumn()!);
     expect(getIcon('up')?.className.includes('active')).toBeTruthy();
     expect(getIcon('down')?.className.includes('active')).toBeFalsy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
 
     // sort name
     fireEvent.click(getNameColumn()!);
     expect(getIcon('up')?.className.includes('active')).toBeFalsy();
     expect(getIcon('down')?.className.includes('active')).toBeTruthy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
 
     // sort name
     fireEvent.click(getNameColumn()!);
     expect(getIcon('up')?.className.includes('active')).toBeFalsy();
     expect(getIcon('down')?.className.includes('active')).toBeFalsy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
   });
 
   // https://github.com/ant-design/ant-design/issues/12737
@@ -781,19 +833,19 @@ describe('Table.sorter', () => {
     fireEvent.click(getNameColumn()!);
     expect(getIcon('up')?.className.includes('active')).toBeTruthy();
     expect(getIcon('down')?.className.includes('active')).toBeFalsy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
 
     // sort name
     fireEvent.click(getNameColumn()!);
     expect(getIcon('up')?.className.includes('active')).toBeFalsy();
     expect(getIcon('down')?.className.includes('active')).toBeTruthy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
 
     // sort name
     fireEvent.click(getNameColumn()!);
     expect(getIcon('up')?.className.includes('active')).toBeFalsy();
     expect(getIcon('down')?.className.includes('active')).toBeFalsy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
   });
 
   // https://github.com/ant-design/ant-design/issues/12870
@@ -837,7 +889,7 @@ describe('Table.sorter', () => {
     expect(
       getNameColumn()?.querySelector('.ant-table-column-sorter-down')?.className.includes('active'),
     ).toBeFalsy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
 
     // sort name
     fireEvent.click(getNameColumn()!);
@@ -847,7 +899,7 @@ describe('Table.sorter', () => {
     expect(
       getNameColumn()?.querySelector('.ant-table-column-sorter-down')?.className.includes('active'),
     ).toBeFalsy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
 
     // sort name
     fireEvent.click(getNameColumn()!);
@@ -857,7 +909,7 @@ describe('Table.sorter', () => {
     expect(
       getNameColumn()?.querySelector('.ant-table-column-sorter-down')?.className.includes('active'),
     ).toBeTruthy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
 
     // sort name
     fireEvent.click(getNameColumn()!);
@@ -867,7 +919,7 @@ describe('Table.sorter', () => {
     expect(
       getNameColumn()?.querySelector('.ant-table-column-sorter-down')?.className.includes('active'),
     ).toBeFalsy();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
   });
 
   it('should first sort by descend, then ascend, then cancel sort', () => {
@@ -877,17 +929,17 @@ describe('Table.sorter', () => {
     // descend
     fireEvent.click(getNameColumn()!);
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
 
     // ascend
     fireEvent.click(getNameColumn()!);
     expect(renderedNames(container)).toEqual(['Jack', 'Jerry', 'Lucy', 'Tom']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
 
     // cancel sort
     fireEvent.click(getNameColumn()!);
     expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
   });
 
   it('should first sort by descend, then cancel sort', () => {
@@ -900,17 +952,17 @@ describe('Table.sorter', () => {
     const getNameColumn = () => container.querySelector('th');
 
     // default
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
 
     // descend
     fireEvent.click(getNameColumn()!);
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
 
     // cancel sort
     fireEvent.click(getNameColumn()!);
     expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
   });
 
   it('should first sort by descend, then cancel sort. (column prop)', () => {
@@ -926,17 +978,17 @@ describe('Table.sorter', () => {
     const getNameColumn = () => container.querySelector('th');
 
     // default
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
 
     // descend
     fireEvent.click(getNameColumn()!);
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('descending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('descending');
 
     // cancel sort
     fireEvent.click(getNameColumn()!);
     expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
   });
 
   it('pagination back', () => {
@@ -956,12 +1008,12 @@ describe('Table.sorter', () => {
 
     const getNameColumn = () => container.querySelector('th');
 
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual(null);
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe(null);
 
     fireEvent.click(getNameColumn()!);
     expect(onChange.mock.calls[0][0].current).toBe(2);
     expect(onPageChange).not.toHaveBeenCalled();
-    expect(getNameColumn()?.getAttribute('aria-sort')).toEqual('ascending');
+    expect(getNameColumn()?.getAttribute('aria-sort')).toBe('ascending');
   });
 
   it('should support onHeaderCell in sort column', () => {
@@ -971,6 +1023,20 @@ describe('Table.sorter', () => {
     );
     fireEvent.click(container.querySelector('th')!);
     expect(onClick).toHaveBeenCalled();
+  });
+
+  it('should trigger onHeaderCell onKeyDown for every key in sort column', () => {
+    const onKeyDown = jest.fn();
+    const { container } = render(createTable({}, { onHeaderCell: () => ({ onKeyDown }) }));
+    const headerCell = container.querySelector('th')!;
+
+    fireEvent.keyDown(headerCell, { key: 'Escape' });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
+
+    fireEvent.keyDown(headerCell, { key: 'Enter', keyCode: 13 });
+    expect(onKeyDown).toHaveBeenCalledTimes(2);
+    expect(renderedNames(container)).toEqual(['Jack', 'Jerry', 'Lucy', 'Tom']);
   });
 
   it('could sort data with children', () => {

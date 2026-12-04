@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { GlobalToken } from '../theme/internal';
 import { useToken } from '../theme/internal';
+import { isFunction } from './is';
 
 export const responsiveArray = ['xxxl', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs'] as const;
 export const responsiveArrayReversed = [...responsiveArray].reverse();
@@ -77,6 +78,8 @@ export const matchScreen = (screens: ScreenMap, screenSizes?: ScreenSizeMap) => 
 
 interface ResponsiveObserverType {
   responsiveMap: BreakpointMap;
+  getSnapshot?: () => ScreenMap | undefined;
+  getServerSnapshot?: () => ScreenMap | undefined;
   dispatch: (map: ScreenMap) => boolean;
   subscribe: (func: SubscribeFunc) => number;
   unsubscribe: (token: number) => void;
@@ -93,19 +96,35 @@ interface ResponsiveObserverType {
 
 const useResponsiveObserver = () => {
   const [, token] = useToken();
-  const responsiveMap = getResponsiveMap(validateBreakpoints(token));
+  const { xs, sm, md, lg, xl, xxl, xxxl } = getResponsiveMap(validateBreakpoints(token));
 
   // To avoid repeat create instance, we add `useMemo` here.
   return React.useMemo<ResponsiveObserverType>(() => {
+    const responsiveMap = { xs, sm, md, lg, xl, xxl, xxxl };
     const subscribers = new Map<number, SubscribeFunc>();
     let subUid = -1;
-    let screens: Partial<Record<Breakpoint, boolean>> = {};
+    let screens: ScreenMap | undefined;
     return {
       responsiveMap,
       matchHandlers: {},
+      getSnapshot() {
+        // Read client breakpoints before the first commit without registering listeners in render.
+        screens ??= Object.fromEntries(
+          Object.entries(responsiveMap).map<[string, boolean]>(([screen, query]) => [
+            screen,
+            window.matchMedia(query).matches,
+          ]),
+        );
+        return screens;
+      },
+      getServerSnapshot: () => undefined,
       dispatch(pointMap: ScreenMap) {
-        screens = pointMap;
-        subscribers.forEach((func) => func(screens));
+        if (!screens || responsiveArray.some((screen) => screens?.[screen] !== pointMap[screen])) {
+          screens = pointMap;
+          subscribers.forEach((func) => {
+            func(pointMap);
+          });
+        }
         return subscribers.size >= 1;
       },
       subscribe(func: SubscribeFunc): number {
@@ -114,7 +133,8 @@ const useResponsiveObserver = () => {
         }
         subUid += 1;
         subscribers.set(subUid, func);
-        func(screens);
+        // Register initializes all breakpoints before notifying the first subscriber.
+        func(screens!);
         return subUid;
       },
       unsubscribe(paramToken: number) {
@@ -129,7 +149,7 @@ const useResponsiveObserver = () => {
             this.dispatch({ ...screens, [screen]: matches });
           };
           const mql = window.matchMedia(mediaQuery);
-          if (typeof mql?.addEventListener === 'function') {
+          if (isFunction(mql.addEventListener)) {
             mql.addEventListener('change', listener);
           }
           this.matchHandlers[mediaQuery] = { mql, listener };
@@ -139,14 +159,14 @@ const useResponsiveObserver = () => {
       unregister() {
         Object.values(responsiveMap).forEach((mediaQuery) => {
           const handler = this.matchHandlers[mediaQuery];
-          if (typeof handler?.mql?.removeEventListener === 'function') {
+          if (isFunction(handler?.mql.removeEventListener)) {
             handler.mql.removeEventListener('change', handler?.listener);
           }
         });
         subscribers.clear();
       },
     };
-  }, [responsiveMap]);
+  }, [xs, sm, md, lg, xl, xxl, xxxl]);
 };
 
 export default useResponsiveObserver;

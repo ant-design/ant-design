@@ -1,5 +1,7 @@
-import type { DataNode, Key } from '@rc-component/tree/lib/interface';
-import { fillFieldNames } from '@rc-component/tree/lib/utils/treeUtil';
+import type React from 'react';
+import { fillFieldNames } from '@rc-component/tree';
+import type { DataNode } from '@rc-component/tree';
+import { isNonNullable } from '@rc-component/util';
 
 import type { TreeProps } from '../Tree';
 
@@ -13,7 +15,7 @@ type FieldNames = TreeProps['fieldNames'];
 
 function traverseNodesKey(
   treeData: DataNode[],
-  callback: (key: Key | number | null, node: DataNode) => boolean,
+  callback: (key: React.Key | number | null, node: DataNode) => boolean,
   fieldNames: Required<NonNullable<FieldNames>>,
 ) {
   const { key: fieldKey, children: fieldChildren } = fieldNames;
@@ -38,28 +40,30 @@ export function calcRangeKeys({
   fieldNames,
 }: {
   treeData: DataNode[];
-  expandedKeys: Key[];
-  startKey?: Key;
-  endKey?: Key;
+  expandedKeys: React.Key[];
+  startKey?: React.Key;
+  endKey?: React.Key;
   fieldNames?: FieldNames;
-}): Key[] {
-  const keys: Key[] = [];
+}): React.Key[] {
+  const keys: React.Key[] = [];
   let record: Record = RECORD_NONE;
 
-  if (startKey && startKey === endKey) {
-    return [startKey];
-  }
-  if (!startKey || !endKey) {
+  if (!isNonNullable(startKey) || !isNonNullable(endKey)) {
     return [];
   }
+  if (startKey === endKey) {
+    return [startKey];
+  }
 
-  function matchKey(key: Key) {
+  const expandedKeySet = new Set(expandedKeys);
+
+  function matchKey(key: React.Key) {
     return key === startKey || key === endKey;
   }
 
   traverseNodesKey(
     treeData,
-    (key) => {
+    (key, node) => {
       if (record === RECORD_END) {
         return false;
       }
@@ -74,11 +78,11 @@ export function calcRangeKeys({
           record = RECORD_END;
           return false;
         }
-      } else if (record === RECORD_START) {
+      } else if (record === RECORD_START && !node.disabled && node.selectable !== false) {
         // Append selection
         keys.push(key as any);
       }
-      return expandedKeys.includes(key as any);
+      return expandedKeySet.has(key as React.Key);
     },
     fillFieldNames(fieldNames),
   );
@@ -88,21 +92,19 @@ export function calcRangeKeys({
 
 export function convertDirectoryKeysToNodes(
   treeData: DataNode[],
-  keys: Key[],
+  keys: React.Key[],
   fieldNames?: FieldNames,
 ) {
-  const restKeys: Key[] = [...keys];
+  const restKeys = new Set(keys);
   const nodes: DataNode[] = [];
   traverseNodesKey(
     treeData,
     (key, node) => {
-      const index = restKeys.indexOf(key as any);
-      if (index !== -1) {
+      if (key !== null && restKeys.delete(key)) {
         nodes.push(node);
-        restKeys.splice(index, 1);
       }
 
-      return !!restKeys.length;
+      return restKeys.size > 0;
     },
     fillFieldNames(fieldNames),
   );

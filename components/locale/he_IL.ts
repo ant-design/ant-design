@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/he_IL';
+import Pagination from '@rc-component/pagination/locale/he_IL';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/he_IL';
@@ -16,6 +16,9 @@ const localeValues: Locale = {
   global: {
     placeholder: 'אנא בחר',
     close: 'סגור',
+    show: 'הצג',
+    hide: 'הסתר',
+    sortable: 'ניתן למיין',
   },
   Table: {
     filterTitle: 'תפריט סינון',
@@ -24,12 +27,22 @@ const localeValues: Locale = {
     selectAll: 'בחר הכל',
     selectInvert: 'הפוך בחירה',
     selectionAll: 'בחר את כל הנתונים',
+    selectRow: 'בחירת שורה',
+    selectedRow: 'השורה נבחרה',
+    selectionMenu: 'תפריט בחירה',
     sortTitle: 'מיון',
     expand: 'הרחב שורה',
     collapse: 'צמצם שורה',
+    expandAll: 'הרחב את כל השורות',
+    collapseAll: 'צמצם את כל השורות',
     triggerDesc: 'לחץ למיון לפי סדר יורד',
     triggerAsc: 'לחץ למיון לפי סדר עולה',
     cancelSort: 'לחץ כדי לבטל את המיון',
+    filterEmptyText: 'אין מסננים',
+    filterCheckAll: 'בחר את כל הפריטים',
+    filterSearchPlaceholder: 'חפש במסננים',
+    emptyText: 'אין נתונים',
+    selectNone: 'נקה את כל הנתונים',
   },
   Tour: {
     Next: 'הבא',
@@ -45,11 +58,22 @@ const localeValues: Locale = {
     okText: 'אישור',
     cancelText: 'ביטול',
   },
+  Splitter: {
+    toggleStartPanel: 'החלפת מצב הלוח ההתחלתי',
+    toggleEndPanel: 'החלפת מצב הלוח הסופי',
+  },
   Transfer: {
     titles: ['', ''],
     searchPlaceholder: 'חפש כאן',
     itemUnit: 'פריט',
     itemsUnit: 'פריטים',
+    remove: 'הסר',
+    selectCurrent: 'בחר את הדף הנוכחי',
+    removeCurrent: 'הסר את הדף הנוכחי',
+    selectAll: 'בחר את כל הנתונים',
+    deselectAll: 'בטל את הבחירה בכל הנתונים',
+    removeAll: 'הסר את כל הנתונים',
+    selectInvert: 'הפוך את הדף הנוכחי',
   },
   Upload: {
     uploading: 'מעלה...',
@@ -69,8 +93,17 @@ const localeValues: Locale = {
     copy: 'העתק',
     copied: 'הועתק',
     expand: 'הרחב',
+    collapse: 'התמוטט',
+  },
+  Breadcrumb: {
+    label: 'נתיב ניווט',
+  },
+  Carousel: {
+    prevSlide: 'השקופית הקודמת',
+    nextSlide: 'השקופית הבאה',
   },
   Form: {
+    optional: '(אופציונלי)',
     defaultValidateMessages: {
       default: 'ערך השדה שגוי ${label}',
       required: 'בבקשה הזן ${label}',
@@ -118,6 +151,17 @@ const localeValues: Locale = {
         mismatch: '${label} לא תואם לתבנית ${pattern}',
       },
     },
+  },
+  QRCode: {
+    expired: 'פג תוקפו של קוד QR',
+    refresh: 'רענן',
+    scanned: 'נסרק',
+  },
+  ColorPicker: {
+    presetEmpty: 'ריק',
+    transparent: 'שקוף',
+    singleColor: 'צבע יחיד',
+    gradientColor: 'צבע שיפוע',
   },
 };
 

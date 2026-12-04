@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/pt_PT';
+import Pagination from '@rc-component/pagination/locale/pt_PT';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/pt_PT';
@@ -16,6 +16,9 @@ const localeValues: Locale = {
   global: {
     placeholder: 'Por favor, selecione',
     close: 'Fechar',
+    show: 'Mostrar',
+    hide: 'Ocultar',
+    sortable: 'classificável',
   },
   Table: {
     filterTitle: 'Filtro',
@@ -29,9 +32,14 @@ const localeValues: Locale = {
     selectInvert: 'Inverter página atual',
     selectNone: 'Limpar todos os dados',
     selectionAll: 'Selecionar todos os dados',
+    selectRow: 'Selecionar linha',
+    selectedRow: 'Linha selecionada',
+    selectionMenu: 'Menu de seleção',
     sortTitle: 'Ordenar',
     expand: 'Expandir linha',
     collapse: 'Colapsar linha',
+    expandAll: 'Expandir todas as linhas',
+    collapseAll: 'Colapsar todas as linhas',
     triggerDesc: 'Clique para ordenar decrescente',
     triggerAsc: 'Clique para ordenar crescente',
     cancelSort: 'Clique para cancelar ordenação',
@@ -49,6 +57,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Cancelar',
+  },
+  Splitter: {
+    toggleStartPanel: 'Alternar painel inicial',
+    toggleEndPanel: 'Alternar painel final',
   },
   Transfer: {
     titles: ['', ''],
@@ -82,6 +94,13 @@ const localeValues: Locale = {
     copied: 'Copiado',
     expand: 'Expandir',
     collapse: 'Colapsar',
+  },
+  Breadcrumb: {
+    label: 'Caminho de navegação',
+  },
+  Carousel: {
+    prevSlide: 'Diapositivo anterior',
+    nextSlide: 'Diapositivo seguinte',
   },
   Form: {
     optional: '(opcional)',

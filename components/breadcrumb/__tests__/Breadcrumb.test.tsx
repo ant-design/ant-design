@@ -1,12 +1,14 @@
 import React from 'react';
 
+import Breadcrumb from '..';
+import type { GetProp } from '../../_util/type';
 import { accessibilityTest } from '../../../tests/shared/accessibilityTest';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { render, screen } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
-import type { ItemType } from '../Breadcrumb';
-import Breadcrumb from '../index';
+import zhCN from '../../locale/zh_CN';
+import type { BreadcrumbProps, ItemType } from '../Breadcrumb';
 
 describe('Breadcrumb', () => {
   mountTest(Breadcrumb);
@@ -21,6 +23,13 @@ describe('Breadcrumb', () => {
 
   afterAll(() => {
     errorSpy.mockRestore();
+  });
+
+  it('should support nativeElement ref', () => {
+    const ref = React.createRef<React.ComponentRef<typeof Breadcrumb>>();
+    const { container } = render(<Breadcrumb ref={ref} items={[{ title: 'Home' }]} />);
+
+    expect(ref.current?.nativeElement).toBe(container.querySelector('.ant-breadcrumb'));
   });
 
   it('warns on non-Breadcrumb.Item and non-Breadcrumb.Separator children', () => {
@@ -171,6 +180,27 @@ describe('Breadcrumb', () => {
     ];
     const { asFragment } = render(<Breadcrumb items={items} />);
     expect(asFragment().firstChild).toMatchSnapshot();
+  });
+
+  it.each([
+    { item: {}, expectedHref: '/child' },
+    { item: { href: '/parent' }, expectedHref: '/parent/child' },
+    { item: { path: 'parent' }, expectedHref: '#/parent/child' },
+  ])('should render menu path as $expectedHref', ({ item, expectedHref }) => {
+    render(
+      <Breadcrumb
+        items={[
+          {
+            ...item,
+            title: 'Parent',
+            menu: { items: [{ path: '/child', title: 'Child' }] },
+            dropdownProps: { open: true },
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole('link', { name: 'Child' })).toHaveAttribute('href', expectedHref);
   });
 
   it('should accept undefined items', () => {
@@ -389,12 +419,12 @@ describe('Breadcrumb', () => {
   });
 
   it('support classNames and styles', async () => {
-    const customClassNames = {
+    const customClassNames: Required<GetProp<BreadcrumbProps, 'classNames', 'Return'>> = {
       root: 'custom-root',
       item: 'custom-item',
       separator: 'custom-separator',
     };
-    const customStyles = {
+    const customStyles: Required<GetProp<BreadcrumbProps, 'styles', 'Return'>> = {
       root: { color: 'rgb(255, 0, 0)' },
       item: { color: 'rgb(0, 128, 0)' },
       separator: { color: 'rgb(0, 0, 255)' },
@@ -431,9 +461,9 @@ describe('Breadcrumb', () => {
     expect(item).toHaveClass(customClassNames.item);
     expect(separator).toHaveClass(customClassNames.separator);
 
-    expect(root).toHaveStyle({ color: customStyles.root?.color });
-    expect(item).toHaveStyle({ color: customStyles.item?.color });
-    expect(separator).toHaveStyle({ color: customStyles.separator?.color });
+    expect(root).toHaveStyle({ color: customStyles.root.color });
+    expect(item).toHaveStyle({ color: customStyles.item.color });
+    expect(separator).toHaveStyle({ color: customStyles.separator.color });
   });
 
   it('supports ConfigProvider separator', () => {
@@ -443,5 +473,93 @@ describe('Breadcrumb', () => {
       </ConfigProvider>,
     );
     getByText('666');
+  });
+
+  it('supports numeric 0 separator', () => {
+    const { container } = render(
+      <Breadcrumb separator={0} items={[{ title: 'foo' }, { title: 'bar' }]} />,
+    );
+    expect(container.querySelector('.ant-breadcrumb-separator')?.textContent).toBe('0');
+  });
+
+  it('should label the navigation landmark', () => {
+    render(<Breadcrumb items={[{ title: 'foo' }]} />);
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeTruthy();
+  });
+
+  it('should label the navigation landmark from ConfigProvider locale', () => {
+    render(
+      <ConfigProvider locale={zhCN}>
+        <Breadcrumb items={[{ title: 'foo' }]} />
+      </ConfigProvider>,
+    );
+    expect(screen.getByRole('navigation', { name: '面包屑导航' })).toBeTruthy();
+  });
+
+  it('should prefer user aria-label and aria-labelledby on the navigation landmark', () => {
+    render(
+      <>
+        <Breadcrumb aria-label="Custom" items={[{ title: 'foo' }]} />
+        <span id="trail">Trail</span>
+        <Breadcrumb aria-labelledby="trail" items={[{ title: 'bar' }]} />
+      </>,
+    );
+    expect(screen.getByRole('navigation', { name: 'Custom' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Trail' })).toBeTruthy();
+  });
+
+  it('should mark the last item as the current page', () => {
+    const { unmount } = render(
+      <Breadcrumb
+        items={[
+          { title: 'Home', href: '/' },
+          { title: 'List', href: '/list' },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('List');
+    expect(screen.getByRole('link', { current: false })).toHaveTextContent('Home');
+    unmount();
+
+    render(<Breadcrumb items={[{ title: 'Home' }, { title: 'List' }]} />);
+    expect(screen.getByText('Home')).not.toHaveAttribute('aria-current');
+    expect(screen.getByText('List')).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('should prefer item aria-current over the default', () => {
+    render(
+      <Breadcrumb
+        items={[
+          { title: 'Home', 'aria-current': 'location' },
+          { title: 'List', 'aria-current': false },
+        ]}
+      />,
+    );
+    expect(screen.getByText('Home')).toHaveAttribute('aria-current', 'location');
+    expect(screen.getByText('List')).toHaveAttribute('aria-current', 'false');
+  });
+
+  it('should not mark the last item when another item is already current', () => {
+    const { rerender } = render(
+      <Breadcrumb items={[{ title: 'Home', 'aria-current': 'page' }, { title: 'List' }]} />,
+    );
+    expect(screen.getByText('Home')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByText('List')).not.toHaveAttribute('aria-current');
+
+    // `'false'` is not a current item, so the default still applies
+    rerender(
+      <Breadcrumb items={[{ title: 'Home', 'aria-current': 'false' }, { title: 'List' }]} />,
+    );
+    expect(screen.getByText('List')).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('should not change the route passed to itemRender', () => {
+    const items = [{ title: 'Home' }, { title: 'List' }];
+    const itemRender = jest.fn((route: ItemType) => <span>{route.title}</span>);
+    render(<Breadcrumb items={items} itemRender={itemRender} />);
+    itemRender.mock.calls.forEach(([route]) => {
+      expect(items).toContain(route);
+    });
+    expect(screen.getByText('List')).not.toHaveAttribute('aria-current');
   });
 });

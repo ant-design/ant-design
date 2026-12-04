@@ -1,22 +1,21 @@
 import * as React from 'react';
-import type { DrawerProps as RcDrawerProps } from '@rc-component/drawer';
+import type { Placement, DrawerProps as RcDrawerProps } from '@rc-component/drawer';
 import RcDrawer from '@rc-component/drawer';
-import type { Placement } from '@rc-component/drawer/lib/Drawer';
 import type { CSSMotionProps } from '@rc-component/motion';
-import useId from '@rc-component/util/lib/hooks/useId';
-import { composeRef } from '@rc-component/util/lib/ref';
+import { composeRef, isReactRenderable, useId } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import ContextIsolator from '../_util/ContextIsolator';
-import { useMergedMask, useMergeSemantic, useZIndex } from '../_util/hooks';
+import { useMergedMask, useZIndex } from '../_util/hooks';
 import type { MaskType } from '../_util/hooks';
+import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import { isNumber } from '../_util/is';
 import { getTransitionName } from '../_util/motion';
 import { devUseWarning } from '../_util/warning';
 import zIndexContext from '../_util/zindexContext';
-import { ConfigContext } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import { usePanelRef } from '../watermark/context';
-import type { DrawerClassNamesType, DrawerPanelProps, DrawerStylesType } from './DrawerPanel';
+import type { DrawerPanelProps, DrawerSemanticAllType } from './DrawerPanel';
 import DrawerPanel from './DrawerPanel';
 import useStyle from './style';
 import type { FocusableConfig, OmitFocusType } from './useFocusable';
@@ -48,7 +47,7 @@ export interface DrawerProps
       | 'styles'
       | OmitFocusType
     >,
-    Omit<DrawerPanelProps, 'prefixCls' | 'ariaId'> {
+    Omit<DrawerPanelProps, 'prefixCls' | 'ariaId' | 'onClose'> {
   size?: sizeType | number | string;
   resizable?: boolean | DrawerResizableConfig;
   open?: boolean;
@@ -113,7 +112,7 @@ const Drawer: React.FC<DrawerProps> & {
 
   const { placement } = rest;
   const id = useId();
-  const ariaId = rest.title ? id : undefined;
+  const ariaId = isReactRenderable(rest.title) ? id : undefined;
 
   const {
     getPopupContainer,
@@ -124,6 +123,8 @@ const Drawer: React.FC<DrawerProps> & {
     classNames: contextClassNames,
     styles: contextStyles,
     mask: contextMask,
+    focusable: contextFocusable,
+    destroyOnHidden: contextDestroyOnHidden,
   } = useComponentConfig('drawer');
 
   const prefixCls = getPrefixCls('drawer', customizePrefixCls);
@@ -138,7 +139,7 @@ const Drawer: React.FC<DrawerProps> & {
 
   // ============================ Size ============================
   const drawerSize = React.useMemo<string | number | undefined>(() => {
-    if (typeof size === 'number') {
+    if (isNumber(size)) {
       return size;
     }
 
@@ -191,7 +192,10 @@ const Drawer: React.FC<DrawerProps> & {
   );
 
   // ========================== Focusable =========================
-  const mergedFocusable = useFocusable(focusable, getContainer !== false && mergedMask);
+  const mergedFocusable = useFocusable(
+    { ...contextFocusable, ...focusable },
+    getContainer !== false && mergedMask,
+  );
 
   // =========================== Render ===========================
   const { classNames, styles, rootStyle } = rest;
@@ -205,14 +209,21 @@ const Drawer: React.FC<DrawerProps> & {
     push,
     focusable: mergedFocusable,
   };
+  const contextSectionStyle = useSemanticRootStyle(contextStyle, 'section');
+  const drawerSectionStyle = useSemanticRootStyle(drawerStyle, 'section');
+  const sectionStyle = useSemanticRootStyle(style, 'section');
 
   const [mergedClassNames, mergedStyles] = useMergeSemantic<
-    DrawerClassNamesType,
-    DrawerStylesType,
+    DrawerSemanticAllType['classNames'],
+    DrawerSemanticAllType['styles'],
     DrawerProps
-  >([contextClassNames, classNames], [contextStyles, styles], {
-    props: mergedProps,
-  });
+  >(
+    [contextClassNames, classNames],
+    [contextStyles, contextSectionStyle, styles, drawerSectionStyle, sectionStyle],
+    {
+      props: mergedProps,
+    },
+  );
 
   const drawerClassName = clsx(
     {
@@ -235,7 +246,7 @@ const Drawer: React.FC<DrawerProps> & {
       ['contentWrapperStyle', 'styles.wrapper'],
       ['maskStyle', 'styles.mask'],
       ['drawerStyle', 'styles.section'],
-      ['destroyInactivePanel', 'destroyOnHidden'],
+      ['destroyOnClose', 'destroyOnHidden'],
       ['width', 'size'],
       ['height', 'size'],
     ].forEach(([deprecatedName, newName]) => {
@@ -274,7 +285,7 @@ const Drawer: React.FC<DrawerProps> & {
           }}
           styles={{
             mask: { ...mergedStyles.mask, ...maskStyle },
-            section: { ...mergedStyles.section, ...drawerStyle },
+            section: mergedStyles.section,
             wrapper: { ...mergedStyles.wrapper, ...contentWrapperStyle },
             dragger: mergedStyles.dragger,
           }}
@@ -284,8 +295,7 @@ const Drawer: React.FC<DrawerProps> & {
           push={push}
           size={drawerSize}
           defaultSize={defaultSize}
-          style={{ ...contextStyle, ...style }}
-          rootStyle={{ ...rootStyle, ...mergedStyles.root }}
+          rootStyle={{ ...mergedStyles.root, ...rootStyle }}
           className={clsx(contextClassName, className)}
           rootClassName={drawerClassName}
           getContainer={getContainer}
@@ -294,7 +304,7 @@ const Drawer: React.FC<DrawerProps> & {
           zIndex={zIndex}
           {...(resizable ? { resizable } : {})}
           aria-labelledby={ariaLabelledby ?? ariaId}
-          destroyOnHidden={destroyOnHidden ?? destroyOnClose}
+          destroyOnHidden={destroyOnHidden ?? destroyOnClose ?? contextDestroyOnHidden}
           // Focusable
           focusTriggerAfterClose={mergedFocusable.focusTriggerAfterClose}
           focusTrap={mergedFocusable.trap}

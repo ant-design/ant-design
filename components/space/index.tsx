@@ -1,11 +1,12 @@
 import * as React from 'react';
-import { toArray } from '@rc-component/util';
+import { isReactRenderable, toArray } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { isPresetSize, isValidGapNumber } from '../_util/gapSize';
-import { useMergeSemantic, useOrientation } from '../_util/hooks';
-import type { Orientation, SemanticClassNamesType, SemanticStylesType } from '../_util/hooks';
-import isNonNullable from '../_util/isNonNullable';
+import { useOrientation } from '../_util/hooks';
+import type { Orientation } from '../_util/hooks';
+import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
 import type { SizeType } from '../config-provider/SizeContext';
@@ -20,23 +21,20 @@ export { SpaceContext } from './context';
 
 export type SpaceSize = SizeType | number;
 
-export type SpaceSemanticName = keyof SpaceSemanticClassNames & keyof SpaceSemanticStyles;
-
-export type SpaceSemanticClassNames = {
-  root?: string;
-  item?: string;
-  separator?: string;
+export type SpaceSemanticType = {
+  classNames?: {
+    root?: string;
+    item?: string;
+    separator?: string;
+  };
+  styles?: {
+    root?: React.CSSProperties;
+    item?: React.CSSProperties;
+    separator?: React.CSSProperties;
+  };
 };
 
-export type SpaceSemanticStyles = {
-  root?: React.CSSProperties;
-  item?: React.CSSProperties;
-  separator?: React.CSSProperties;
-};
-
-export type SpaceClassNamesType = SemanticClassNamesType<SpaceProps, SpaceSemanticClassNames>;
-
-export type SpaceStylesType = SemanticStylesType<SpaceProps, SpaceSemanticStyles>;
+export type SpaceSemanticAllType = GenerateSemantic<SpaceSemanticType, SpaceProps>;
 
 export interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> {
   prefixCls?: string;
@@ -48,14 +46,13 @@ export interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> {
   direction?: Orientation;
   vertical?: boolean;
   orientation?: Orientation;
-  // No `stretch` since many components do not support that.
-  align?: 'start' | 'end' | 'center' | 'baseline';
+  align?: 'start' | 'end' | 'center' | 'baseline' | 'stretch';
   /** @deprecated please use `separator` instead */
   split?: React.ReactNode;
   separator?: React.ReactNode;
   wrap?: boolean;
-  classNames?: SpaceClassNamesType;
-  styles?: SpaceStylesType;
+  classNames?: SpaceSemanticAllType['classNamesAndFn'];
+  styles?: SpaceSemanticAllType['stylesAndFn'];
 }
 
 const InternalSpace = React.forwardRef<HTMLDivElement, SpaceProps>((props, ref) => {
@@ -118,11 +115,14 @@ const InternalSpace = React.forwardRef<HTMLDivElement, SpaceProps>((props, ref) 
     align: mergedAlign,
   };
 
+  const contextStyleRoot = useSemanticRootStyle(contextStyle);
+  const styleRoot = useSemanticRootStyle(style);
+
   const [mergedClassNames, mergedStyles] = useMergeSemantic<
-    SpaceClassNamesType,
-    SpaceStylesType,
+    SpaceSemanticAllType['classNames'],
+    SpaceSemanticAllType['styles'],
     SpaceProps
-  >([contextClassNames, classNames], [contextStyles, styles], {
+  >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
     props: mergedProps,
   });
 
@@ -177,7 +177,7 @@ const InternalSpace = React.forwardRef<HTMLDivElement, SpaceProps>((props, ref) 
 
   const memoizedSpaceContext = React.useMemo<SpaceContextType>(() => {
     const calcLatestIndex = childNodes.reduce<number>(
-      (latest, child, i) => (isNonNullable(child) ? i : latest),
+      (latest, child, i) => (isReactRenderable(child) ? i : latest),
       0,
     );
     return { latestIndex: calcLatestIndex };
@@ -206,7 +206,7 @@ const InternalSpace = React.forwardRef<HTMLDivElement, SpaceProps>((props, ref) 
     <div
       ref={ref}
       className={rootClassNames}
-      style={{ ...gapStyle, ...mergedStyles.root, ...contextStyle, ...style }}
+      style={{ ...gapStyle, ...mergedStyles.root }}
       {...restProps}
     >
       <SpaceContextProvider value={memoizedSpaceContext}>{renderedItems}</SpaceContextProvider>

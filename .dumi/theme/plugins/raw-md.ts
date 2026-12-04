@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import type { IApi } from 'dumi';
 
 type TokenMeta = {
@@ -133,6 +133,34 @@ function detectDocLocale(docFileAbs: string): 'zh-CN' | 'en-US' {
  */
 function replacePrettierIgnore(md: string) {
   return md.replace(/<!--\s*prettier-ignore\s*-->\s*\n?/g, '');
+}
+
+/**
+ * 为中文原始 Markdown 中的站内链接补充语言后缀。
+ * 网页中的链接由 LocaleLink 处理，原始 Markdown 则需要在构建时显式指定中文路由。
+ */
+function replaceLocaleLinks(md: string, context: ContentFilterContext) {
+  if (detectDocLocale(context.file) !== 'zh-CN') {
+    return md;
+  }
+
+  return md.replace(/(?<!!)(\[[^\]\n]+\]\(\s*)(\/[^)\s]*)/g, (link, prefix, url) => {
+    const suffixIndex = url.search(/[?#]/);
+    const pathname = suffixIndex === -1 ? url : url.slice(0, suffixIndex);
+    const suffix = suffixIndex === -1 ? '' : url.slice(suffixIndex);
+    const trailingSlash = pathname.endsWith('/');
+    const basePath = trailingSlash ? pathname.slice(0, -1) : pathname;
+
+    if (!basePath) {
+      return `${prefix}/index-cn${suffix}`;
+    }
+
+    if (basePath.endsWith('-cn')) {
+      return link;
+    }
+
+    return `${prefix}${basePath}-cn${trailingSlash ? '/' : ''}${suffix}`;
+  });
 }
 
 /**
@@ -569,6 +597,9 @@ function emitRawMd(api: IApi) {
       if (PLUGIN_OPTIONS.enableReplaceCodeSrc !== false) {
         content = replaceCodeSrcToMarkdown(content, file, PLUGIN_OPTIONS.codeAppend);
       }
+
+      // 5. 为中文原始 Markdown 中的站内链接补充语言后缀
+      content = replaceLocaleLinks(content, filterContext);
 
       const outMd = path.join(outRoot, `${relPath}.md`);
       fs.mkdirSync(path.dirname(outMd), { recursive: true });

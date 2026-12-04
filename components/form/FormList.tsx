@@ -1,9 +1,10 @@
 import * as React from 'react';
 import { List } from '@rc-component/form';
-import type { StoreValue, ValidatorRule } from '@rc-component/form/lib/interface';
+import type { StoreValue, ValidatorRule } from '@rc-component/form';
 
-import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
+import { isNumber } from '../_util/is';
+import { useDevWarning } from '../_util/warning';
+import { ConfigContext } from '../config-provider/context';
 import { FormItemPrefixContext } from './context';
 
 export interface FormListFieldData {
@@ -35,11 +36,10 @@ const FormList: React.FC<FormListProps> = ({
   ...props
 }) => {
   if (process.env.NODE_ENV !== 'production') {
-    const warning = devUseWarning('Form.List');
+    const warning = useDevWarning('Form.List');
 
     warning(
-      typeof props.name === 'number' ||
-        (Array.isArray(props.name) ? !!props.name.length : !!props.name),
+      isNumber(props.name) || (Array.isArray(props.name) ? !!props.name.length : !!props.name),
       'usage',
       'Miss `name` prop.',
     );

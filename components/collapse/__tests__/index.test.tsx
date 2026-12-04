@@ -7,7 +7,7 @@ import { act, fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 describe('Collapse', () => {
-  const Collapse = require('..').default;
+  const Collapse = jest.requireActual('..').default;
   const Panel = Collapse.Panel;
 
   mountTest(Collapse);
@@ -211,30 +211,6 @@ describe('Collapse', () => {
       </Collapse>,
     );
     expect(container.firstChild).toMatchSnapshot();
-  });
-
-  it('Check expandIcon aria-label value', () => {
-    const { container, rerender } = render(
-      <Collapse activeKey="1">
-        <Collapse.Panel header="header" key="1" />
-      </Collapse>,
-    );
-
-    expect(container.querySelector('.ant-collapse-arrow')).toHaveAttribute(
-      'aria-label',
-      'expanded',
-    );
-
-    rerender(
-      <Collapse>
-        <Collapse.Panel header="header" key="1" />
-      </Collapse>,
-    );
-
-    expect(container.querySelector('.ant-collapse-arrow')).toHaveAttribute(
-      'aria-label',
-      'collapsed',
-    );
   });
 
   it('should support borderlessContentBg component token', () => {

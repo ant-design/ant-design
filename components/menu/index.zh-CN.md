@@ -12,7 +12,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*Vn4XSqJFAxcAAA
 
 导航菜单是一个网站的灵魂，用户依赖导航在各个页面中进行跳转。一般分为顶部导航和侧边导航，顶部导航提供全局性的类目和功能，侧边导航提供多级结构来收纳和排列网站架构。
 
-更多布局和导航的使用可以参考：[通用布局](/components/layout-cn)。
+更多布局和导航的使用可以参考：[通用布局](/components/layout)。
 
 ## 开发者注意事项 {#notes-for-developers}
 
@@ -37,7 +37,9 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*Vn4XSqJFAxcAAA
 <code src="./demo/menu-v4.tsx" debug>v4 版本 Menu</code>
 <code src="./demo/component-token.tsx" debug>组件 Token</code>
 <code src="./demo/extra-style.tsx" debug>Extra Style debug</code>
+<code src="./demo/extra-collapsed-debug.tsx" debug>Extra 折叠调试</code>
 <code src="./demo/custom-popup-render.tsx">自定义弹出框</code>
+<code src="./demo/collapsed-icon-debug.tsx" debug>折叠菜单 icon 对齐</code>
 
 ## API
 
@@ -45,34 +47,33 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*Vn4XSqJFAxcAAA
 
 ### Menu
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 |
-| --- | --- | --- | --- | --- |
-| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - |  |
-| defaultOpenKeys | 初始展开的 SubMenu 菜单项 key 数组 | string\[] | - |  |
-| defaultSelectedKeys | 初始选中的菜单项 key 数组 | string\[] | - |  |
-| expandIcon | 自定义展开图标 | ReactNode \| `(props: SubMenuProps & { isSubMenu: boolean }) => ReactNode` | - | 4.9.0 |
-| forceSubMenuRender | 在子菜单展示之前就渲染进 DOM | boolean | false |  |
-| inlineCollapsed | inline 时菜单是否收起状态 | boolean | - |  |
-| inlineIndent | inline 模式的菜单缩进宽度 | number | 24 |  |
-| items | 菜单内容 | [ItemType\[\]](#itemtype) | - | 4.20.0 |
-| mode | 菜单类型，现在支持垂直、水平、和内嵌模式三种 | `vertical` \| `horizontal` \| `inline` | `vertical` |  |
-| multiple | 是否允许多选 | boolean | false |  |
-| openKeys | 当前展开的 SubMenu 菜单项 key 数组 | string\[] | - |  |
-| overflowedIndicator | 用于自定义 Menu 水平空间不足时的省略收缩的图标 | ReactNode | `<EllipsisOutlined />` |  |
-| selectable | 是否允许选中 | boolean | true |  |
-| selectedKeys | 当前选中的菜单项 key 数组 | string\[] | - |  |
-| style | 根节点样式 | CSSProperties | - |  |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom) , CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom) , CSSProperties> | - |  |
-| subMenuCloseDelay | 用户鼠标离开子菜单后关闭延时，单位：秒 | number | 0.1 |  |
-| subMenuOpenDelay | 用户鼠标进入子菜单后开启延时，单位：秒 | number | 0 |  |
-| tooltip | 配置 inline 折叠时的 MenuItem 悬浮提示，设为 `false` 可关闭 | false \| TooltipProps | - | 6.3.0 |
-| theme | 主题颜色 | `light` \| `dark` | `light` |  |
-| triggerSubMenuAction | SubMenu 展开/关闭的触发行为 | `hover` \| `click` | `hover` |  |
-| onClick | 点击 MenuItem 调用此函数 | function({ key, keyPath, domEvent }) | - |  |
-| onDeselect | 取消选中时调用，仅在 multiple 生效 | function({ key, keyPath, selectedKeys, domEvent }) | - |  |
-| onOpenChange | SubMenu 展开/关闭的回调 | function(openKeys: string\[]) | - |  |
-| onSelect | 被选中时调用 | function({ key, keyPath, selectedKeys, domEvent }) | -   |  |
-| popupRender | 自定义子菜单的弹出框 | (node: ReactElement, props: { item: SubMenuProps; keys: string[] }) => ReactElement | - |  |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
+| --- | --- | --- | --- | --- | --- |
+| classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
+| defaultOpenKeys | 初始展开的 SubMenu 菜单项 key 数组 | string\[] | - |  | × |
+| defaultSelectedKeys | 初始选中的菜单项 key 数组 | string\[] | - |  | × |
+| expandIcon | 自定义展开图标 | ReactNode \| `(props: SubMenuProps & { isSubMenu: boolean }) => ReactNode` | - | 4.9.0 | 5.15.0 |
+| forceSubMenuRender | 在子菜单展示之前就渲染进 DOM | boolean | false |  | × |
+| inlineCollapsed | inline 时菜单是否收起状态 | boolean | - |  | × |
+| inlineIndent | inline 模式的菜单缩进宽度 | number | 24 |  | × |
+| items | 菜单内容 | [ItemType\[\]](#itemtype) | - | 4.20.0 | × |
+| mode | 菜单类型，现在支持垂直、水平、和内嵌模式三种 | `vertical` \| `horizontal` \| `inline` | `vertical` |  | × |
+| multiple | 是否允许多选 | boolean | false |  | × |
+| openKeys | 当前展开的 SubMenu 菜单项 key 数组 | string\[] | - |  | × |
+| overflowedIndicator | 用于自定义 Menu 水平空间不足时的省略收缩的图标 | ReactNode | `<EllipsisOutlined />` |  | × |
+| selectable | 是否允许选中 | boolean | true |  | × |
+| selectedKeys | 当前选中的菜单项 key 数组 | string\[] | - |  | × |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom) , CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom) , CSSProperties> | - |  | 6.0.0 |
+| subMenuCloseDelay | 用户鼠标离开子菜单后关闭延时，单位：秒 | number | 0.1 |  | × |
+| subMenuOpenDelay | 用户鼠标进入子菜单后开启延时，单位：秒 | number | 0 |  | × |
+| tooltip | 配置 inline 折叠时的 MenuItem 悬浮提示，设为 `false` 可关闭 | false \| TooltipProps | - | 6.3.0 | × |
+| theme | 主题颜色 | `light` \| `dark` | `light` |  | × |
+| triggerSubMenuAction | SubMenu 展开/关闭的触发行为 | `hover` \| `click` | `hover` |  | × |
+| onClick | 点击 MenuItem 调用此函数 | function({ key, keyPath, domEvent, itemData }) | - |  | × |
+| onDeselect | 取消选中时调用，仅在 multiple 生效 | function({ key, keyPath, selectedKeys, domEvent, itemData }) | - |  | × |
+| onOpenChange | SubMenu 展开/关闭的回调 | function(openKeys: string\[]) | - |  | × |
+| onSelect | 被选中时调用 | function({ key, keyPath, selectedKeys, domEvent, itemData }) | - |  | × |
+| popupRender | 自定义子菜单的弹出框 | (node: ReactElement, props: { item: SubMenuProps; keys: string[] }) => ReactNode | - |  | × |
 
 > 更多属性查看 [@rc-component/menu](https://github.com/react-component/menu#api)
 
@@ -103,9 +104,9 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*Vn4XSqJFAxcAAA
 | label | 菜单项标题 | ReactNode | - |  |
 | popupClassName | 子菜单样式，`mode="inline"` 时无效 | string | - |  |
 | popupOffset | 子菜单偏移量，`mode="inline"` 时无效 | \[number, number] | - |  |
-| onTitleClick | 点击子菜单标题 | function({ key, domEvent }) | - |  |
 | theme | 设置子菜单的主题，默认从 Menu 上继承 | `light` \| `dark` | - |  |
-| popupRender | 自定义当前子菜单的弹出框 | (node: ReactElement, props: { item: SubMenuProps; keys: string[] }) => ReactElement | - |  |
+| onTitleClick | 点击子菜单标题 | function({ key, domEvent }) | - |  |
+| popupRender | 自定义当前子菜单的弹出框 | (node: ReactElement, props: { item: SubMenuProps; keys: string[] }) => ReactNode | - |  |
 
 #### MenuItemGroupType
 

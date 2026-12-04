@@ -6,15 +6,15 @@
     "jsxFragmentFactory": "React.Fragment",
     "lib": ["dom", "es2017"],
     "experimentalDecorators": true,
-    "baseUrl": "./",
     "module": "esnext",
     "moduleResolution": "Bundler",
+    "rewriteRelativeImportExtensions": true,
     "paths": {
-      "@@/*": [".dumi/tmp/*"],
-      "antd": ["components/index.ts"],
-      "antd/es/*": ["components/*"],
-      "antd/lib/*": ["components/*"],
-      "antd/locale/*": ["components/locale/*"]
+      "@@/*": ["./.dumi/tmp/*"],
+      "antd": ["./components/index.ts"],
+      "antd/es/*": ["./components/*"],
+      "antd/lib/*": ["./components/*"],
+      "antd/locale/*": ["./components/locale/*"]
     },
     "resolvePackageJsonExports": true,
     "strict": true,
@@ -26,6 +26,6 @@
     "esModuleInterop": true,
     "skipLibCheck": true
   },
-  "include": [".dumirc.ts", "**/*"],
+  "include": [".dumirc.ts", ".jest*.ts", ".size-limit.ts", "**/*"],
   "exclude": ["node_modules", "lib", "es"]
 }

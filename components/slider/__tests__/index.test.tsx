@@ -37,6 +37,19 @@ describe('Slider', () => {
     jest.useRealTimers();
   });
 
+  it('should trigger focus and blur events once', () => {
+    const onFocus = jest.fn();
+    const onBlur = jest.fn();
+    const { container } = render(<Slider onFocus={onFocus} onBlur={onBlur} />);
+    const handle = container.querySelector('.ant-slider-handle')!;
+
+    fireEvent.focus(handle);
+    expect(onFocus).toHaveBeenCalledTimes(1);
+
+    fireEvent.blur(handle);
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
   it('should show tooltip when hovering slider handler', async () => {
     const { container } = render(<Slider defaultValue={30} />);
 
@@ -55,7 +68,7 @@ describe('Slider', () => {
     );
 
     fireEvent.mouseEnter(container.querySelector('.ant-slider-handle')!);
-    expect(tooltipProps().placement).toEqual('left');
+    expect(tooltipProps().placement).toBe('left');
   });
 
   it('support autoAdjustOverflow', () => {
@@ -87,6 +100,14 @@ describe('Slider', () => {
       <Slider defaultValue={30} tooltip={{ open: false }} />,
     );
     expect(container2.querySelector('.ant-tooltip-container')!).toBeNull();
+  });
+
+  it.each([
+    { value: 20, left: '50%' },
+    { value: -20, left: '30%' },
+  ])('fills the track from startPoint to $value', ({ value, left }) => {
+    const { container } = render(<Slider min={-50} max={50} startPoint={0} value={value} />);
+    expect(container.querySelector('.ant-slider-track')).toHaveStyle({ left, width: '20%' });
   });
 
   it('when step is null, thumb can only be slid to the specific mark', () => {

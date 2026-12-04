@@ -2,7 +2,7 @@ import React from 'react';
 import { css, Global } from '@emotion/react';
 import { useTheme } from 'antd-style';
 
-export default () => {
+const Responsive: React.FC = () => {
   const token = useTheme();
 
   return (
@@ -25,6 +25,11 @@ export default () => {
             float: none;
             width: 100%;
             max-width: unset;
+          }
+
+          .code-box-demo,
+          ${token.antCls}-table-content {
+            overflow-x: auto;
           }
         }
 
@@ -336,3 +341,5 @@ export default () => {
     />
   );
 };
+
+export default Responsive;

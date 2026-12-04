@@ -1,3 +1,5 @@
+/// <reference types="jquery" />
+
 // https://github.com/facebook/create-react-app/blob/f09d3d3a52c1b938cecc977c2bbc0942ea0a7e70/packages/react-scripts/lib/react-app.d.ts#L42-L49
 declare module '*.svg' {
   import type * as React from 'react';
@@ -35,3 +37,29 @@ declare module '@microflash/rehype-figure';
 declare module 'dekko';
 
 declare module 'csstree-validator';
+
+declare module '*?raw' {
+  const content: string;
+  export default content;
+}
+
+interface Window {
+  antdCssinjs?: typeof import('@ant-design/cssinjs');
+  gtag?: (...args: any[]) => void;
+}
+
+// eslint-disable-next-line no-var, vars-on-top -- Extend globalThis for the CSS-in-JS UMD bundle.
+declare var antdCssinjs: typeof import('@ant-design/cssinjs') | undefined;
+
+declare namespace NodeJS {
+  interface Require {
+    context: <T>(
+      directory: string,
+      useSubdirectories: boolean,
+      regExp: RegExp,
+    ) => {
+      (id: string): T;
+      keys: () => string[];
+    };
+  }
+}

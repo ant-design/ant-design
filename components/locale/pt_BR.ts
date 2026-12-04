@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/pt_BR';
+import Pagination from '@rc-component/pagination/locale/pt_BR';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/pt_BR';
@@ -16,6 +16,10 @@ const localeValues: Locale = {
   global: {
     placeholder: 'Por favor escolha',
     close: 'Fechar',
+    show: 'Mostrar',
+    hide: 'Ocultar',
+    sortable: 'classificável',
+    clear: 'Limpar',
   },
   Table: {
     filterTitle: 'Menu de Filtro',
@@ -29,9 +33,14 @@ const localeValues: Locale = {
     selectInvert: 'Inverter seleção',
     selectNone: 'Apagar todo o conteúdo',
     selectionAll: 'Selecionar todo o conteúdo',
+    selectRow: 'Selecionar linha',
+    selectedRow: 'Linha selecionada',
+    selectionMenu: 'Menu de seleção',
     sortTitle: 'Ordenar título',
     expand: 'Expandir linha',
     collapse: 'Colapsar linha',
+    expandAll: 'Expandir todas as linhas',
+    collapseAll: 'Colapsar todas as linhas',
     triggerDesc: 'Clique organiza por descendente',
     triggerAsc: 'Clique organiza por ascendente',
     cancelSort: 'Clique para cancelar organização',
@@ -50,17 +59,22 @@ const localeValues: Locale = {
     okText: 'OK',
     cancelText: 'Cancelar',
   },
+  Splitter: {
+    toggleStartPanel: 'Alternar painel inicial',
+    toggleEndPanel: 'Alternar painel final',
+  },
   Transfer: {
     titles: ['', ''],
     searchPlaceholder: 'Procurar',
     itemUnit: 'item',
-    itemsUnit: 'items',
+    itemsUnit: 'itens',
     remove: 'Remover',
     selectCurrent: 'Selecionar página atual',
     removeCurrent: 'Remover página atual',
     selectAll: 'Selecionar todos',
     removeAll: 'Remover todos',
     selectInvert: 'Inverter seleção atual',
+    deselectAll: 'Desmarcar todos os dados',
   },
   Upload: {
     uploading: 'Enviando...',
@@ -80,16 +94,24 @@ const localeValues: Locale = {
     copy: 'copiar',
     copied: 'copiado',
     expand: 'expandir',
+    collapse: 'Recolher',
+  },
+  Breadcrumb: {
+    label: 'Trilha de navegação',
+  },
+  Carousel: {
+    prevSlide: 'Slide anterior',
+    nextSlide: 'Próximo slide',
   },
   Form: {
     optional: '(opcional)',
     defaultValidateMessages: {
       default: 'Erro ${label} na validação de campo',
       required: 'Por favor, insira ${label}',
-      enum: '${label} deve ser um dos seguinte: [${enum}]',
-      whitespace: '${label} não pode ser um carácter vazio',
+      enum: '${label} deve ser um dos seguintes: [${enum}]',
+      whitespace: '${label} não pode ser um caractere vazio',
       date: {
-        format: ' O formato de data ${label} é inválido',
+        format: 'O formato de data ${label} é inválido',
         parse: '${label} não pode ser convertido para uma data',
         invalid: '${label} é uma data inválida',
       },
@@ -115,7 +137,7 @@ const localeValues: Locale = {
         range: '${label} deve possuir entre ${min} e ${max} caracteres',
       },
       number: {
-        len: '${label} deve ser igual à ${len}',
+        len: '${label} deve ser igual a ${len}',
         min: 'O valor mínimo de ${label} é ${min}',
         max: 'O valor máximo de ${label} é ${max}',
         range: '${label} deve estar entre ${min} e ${max}',
@@ -130,6 +152,20 @@ const localeValues: Locale = {
         mismatch: '${label} não se encaixa no padrão ${pattern}',
       },
     },
+  },
+  QRCode: {
+    expired: 'Código QR expirado',
+    refresh: 'Atualizar',
+    scanned: 'Escaneado',
+  },
+  ColorPicker: {
+    presetEmpty: 'Vazio',
+    transparent: 'Transparente',
+    singleColor: 'Único',
+    gradientColor: 'Gradiente',
+  },
+  Input: {
+    otpCell: 'Caractere ${index} de ${total}',
   },
 };
 

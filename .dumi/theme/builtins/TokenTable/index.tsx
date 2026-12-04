@@ -4,14 +4,15 @@ import type { TableProps } from 'antd';
 import { Table } from 'antd';
 import { createStyles } from 'antd-style';
 import { getDesignToken } from 'antd-token-previewer';
-import tokenMeta from 'antd/es/version/token-meta.json';
 
 import useLocale from '../../../hooks/useLocale';
 import BezierVisualizer from '../../common/BezierVisualizer';
 import ColorChunk from '../ColorChunk';
+import { tokenMeta } from '../versionToken';
+import type { GlobalTokenSource } from '../versionToken';
 
 type TokenTableProps = {
-  type: 'seed' | 'map' | 'alias';
+  type: GlobalTokenSource;
   lang: 'zh' | 'en';
 };
 
@@ -45,7 +46,7 @@ const useStyle = createStyles(({ css, cssVar, token }) => ({
     padding: 0.2em 0.4em;
     font-size: 0.9em;
     background: ${token.siteMarkdownCodeBg};
-    border: 1px solid ${cssVar.colorSplit};
+    border: ${cssVar.lineWidth} ${cssVar.lineType} ${cssVar.colorSplit};
     border-radius: ${cssVar.borderRadiusSM};
     font-family: monospace;
   `,

@@ -102,7 +102,7 @@ describe('ConfigProvider.Locale', () => {
       </ConfigProvider>,
     );
 
-    fireEvent.click(wrapper.container.querySelector('.ant-pagination-item-3')!);
+    fireEvent.click(wrapper.container.querySelector('.ant-pagination-item-3 > a')!);
 
     const datepicker = wrapper.container.querySelector<HTMLInputElement>('.ant-picker-input input');
 
@@ -113,6 +113,25 @@ describe('ConfigProvider.Locale', () => {
     expect(wrapper.container.querySelector('.ant-pagination-item-3')).toHaveClass(
       'ant-pagination-item-active',
     );
+  });
+
+  it('should unwrap nested default locale object automatically caused by ESM/CJS interop', () => {
+    const mockLocale: Locale = {
+      locale: 'test-locale',
+      Pagination: { items_per_page: '/ test page' },
+    } as Locale;
+
+    const wrappedLocale = { default: mockLocale };
+
+    const { container } = render(
+      <ConfigProvider locale={wrappedLocale as any}>
+        <Pagination total={50} showSizeChanger />
+      </ConfigProvider>,
+    );
+
+    expect(container.textContent).toContain('/ test page');
+
+    expect(container.textContent).not.toContain('/ page');
   });
 
   describe('support legacy LocaleProvider', () => {

@@ -1,4 +1,4 @@
-import Pagination from '@rc-component/pagination/lib/locale/uz_UZ';
+import Pagination from '@rc-component/pagination/locale/uz_UZ';
 
 import type { Locale } from '.';
 import Calendar from '../calendar/locale/uz_UZ';
@@ -21,6 +21,9 @@ const localeValues: Locale = {
   global: {
     placeholder: 'Iltimos tanlang',
     close: 'Yopish',
+    show: "Ko'rsat",
+    hide: 'Yashir',
+    sortable: 'saralanadigan',
   },
   Table: {
     filterTitle: 'Filtr',
@@ -34,15 +37,20 @@ const localeValues: Locale = {
     selectInvert: 'Tanlovni aylantirish',
     selectNone: "Barcha ma'lumotlarni tozalang",
     selectionAll: 'Barchasini tanlash',
+    selectRow: 'Qatorni tanlash',
+    selectedRow: 'Qator tanlandi',
+    selectionMenu: 'Tanlash menyusi',
     sortTitle: 'Tartiblash',
-    expand: 'Satirni yozish',
-    collapse: "Satirni yig'ish",
+    expand: 'Qatorni yoyish',
+    collapse: "Qatorni yig'ish",
+    expandAll: 'Barcha qatorlarni yoyish',
+    collapseAll: "Barcha qatorlarni yig'ish",
     triggerDesc: 'Kamayish tartibida tartiblash uchun bosing',
     triggerAsc: "O'sish tartibida tartiblash uchun bosing",
-    cancelSort: 'Tartiblshni rad etish uchun bosing',
+    cancelSort: 'Tartiblashni bekor qilish uchun bosing',
   },
   Tour: {
-    Next: "So'ngra",
+    Next: 'Keyingi',
     Previous: 'Ortga',
     Finish: 'Tugatish',
   },
@@ -55,17 +63,22 @@ const localeValues: Locale = {
     okText: 'OK',
     cancelText: 'Bekor qilish',
   },
+  Splitter: {
+    toggleStartPanel: 'Boshlang‘ich panelni almashtirish',
+    toggleEndPanel: 'Yakuniy panelni almashtirish',
+  },
   Transfer: {
     titles: ['', ''],
     searchPlaceholder: 'Qidiruv',
     itemUnit: 'elem.',
     itemsUnit: 'elem.',
     remove: 'Oʻchirish',
-    selectAll: "Barch ma'lumotlarni tanlash",
+    selectAll: "Barcha ma'lumotlarni tanlash",
     selectCurrent: 'Joriy sahifani tanlash',
     selectInvert: 'Tanlovni aylantirish',
     removeAll: "Barcha ma'lumotlarni o'chirish",
     removeCurrent: "Joriy sahifani o'chirish",
+    deselectAll: "Barcha ma'lumotlarni bekor qiling",
   },
   Upload: {
     uploading: 'Yuklanmoqda...',
@@ -84,7 +97,15 @@ const localeValues: Locale = {
     edit: 'Tahrirlash',
     copy: 'Nusxalash',
     copied: 'Nusxalandi',
-    expand: 'Ochib qoyish',
+    expand: 'Yoyish',
+    collapse: 'Yigʻish',
+  },
+  Breadcrumb: {
+    label: 'Navigatsiya yoʻli',
+  },
+  Carousel: {
+    prevSlide: 'Oldingi slayd',
+    nextSlide: 'Keyingi slayd',
   },
   Form: {
     optional: '(shart emas)',
@@ -96,7 +117,7 @@ const localeValues: Locale = {
       date: {
         format: '${label} toʻgʻri sana formatida emas',
         parse: '${label} sanaga aylantirilmaydi',
-        invalid: "${label} tog'ri sana emas",
+        invalid: '${label} toʻgʻri sana emas',
       },
       types: {
         string: typeTemplate,
@@ -115,8 +136,8 @@ const localeValues: Locale = {
       },
       string: {
         len: '${label}, ${len} ta belgidan iborat boʻlishi kerak',
-        min: '${label} должна быть больше или равна ${min} символов',
-        max: '${label}, ${max} belgidan katta yoki teng boʻlishi kerak',
+        min: '${label} kamida ${min} ta belgidan iborat boʻlishi kerak',
+        max: '${label} koʻpi bilan ${max} ta belgidan iborat boʻlishi kerak',
         range: '${label} uzunligi ${min}-${max} belgilar orasida boʻlishi kerak',
       },
       number: {
@@ -139,6 +160,13 @@ const localeValues: Locale = {
   QRCode: {
     expired: 'QR-kod eskirgan',
     refresh: 'Yangilash',
+    scanned: 'Skanerlangan',
+  },
+  ColorPicker: {
+    presetEmpty: "Bo'sh",
+    transparent: 'Shaffof',
+    singleColor: 'Yagona rang',
+    gradientColor: 'Gradient rangi',
   },
 };
 
