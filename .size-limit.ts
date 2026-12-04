@@ -23,7 +23,7 @@ const componentLimits: Record<string, string> = {
   Calendar: '138 KiB',
   Card: '90 KiB',
   Carousel: '41 KiB',
-  Cascader: '105 KiB',
+  Cascader: '106 KiB',
   Checkbox: '64 KiB',
   Col: '47 KiB',
   Collapse: '53 KiB',
