@@ -94,6 +94,10 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
     filterSearch,
   } = options;
 
+  // Menu item keys are strings, but defaultFilteredValue may keep raw numbers.
+  // Compare as strings without rewriting the stored keys.
+  const filteredKeySet = new Set(filteredKeys.map(String));
+
   return filters.map((filter, index) => {
     const key = String(filter.value);
 
@@ -115,7 +119,7 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
     }
 
     const Component = filterMultiple ? Checkbox : Radio;
-    const checked = filteredKeys.includes(key);
+    const checked = filteredKeySet.has(key);
 
     const item = {
       key: filter.value !== undefined ? key : index,
@@ -402,6 +406,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
     dropdownContent = column.filterDropdown;
   } else {
     const selectedKeys = getFilteredKeysSync() || [];
+    const menuSelectedKeys = selectedKeys.map(String);
     const getFilterComponent = () => {
       const empty = renderEmpty?.('Table.filter') ?? (
         <Empty
@@ -453,8 +458,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
                 checkStrictly={!filterMultiple}
                 className={`${dropdownPrefixCls}-menu`}
                 onCheck={onCheck as any}
-                checkedKeys={selectedKeys}
-                selectedKeys={selectedKeys}
+                checkedKeys={menuSelectedKeys}
+                selectedKeys={menuSelectedKeys}
                 showIcon={false}
                 treeData={getTreeData({ filters: column.filters })}
                 autoExpandParent
@@ -506,7 +511,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
               className={dropdownMenuClass}
               onSelect={onSelectKeys}
               onDeselect={onSelectKeys}
-              selectedKeys={selectedKeys}
+              selectedKeys={menuSelectedKeys}
               getPopupContainer={getPopupContainer}
               openKeys={openKeys}
               onOpenChange={onOpenChange}

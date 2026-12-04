@@ -259,6 +259,65 @@ describe('Table.filter', () => {
   });
 
   it.each([
+    ['menu', true],
+    ['menu', false],
+    ['tree', true],
+    ['tree', false],
+  ] as const)(
+    'checks numeric defaultFilteredValue in %s %s filter items',
+    (filterMode, filterMultiple) => {
+      const { container } = render(
+        createTable({
+          columns: [
+            {
+              ...column,
+              filters: [
+                { text: 'One', value: 1 },
+                { text: 'Two', value: 2 },
+              ],
+              filterMode,
+              filterMultiple,
+              defaultFilteredValue: [1],
+              onFilter: (value, record) => record.key === value,
+            },
+          ],
+          dataSource: [
+            { key: 1, name: 'One' },
+            { key: 2, name: 'Two' },
+          ],
+        }),
+      );
+
+      expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
+      expect(container.querySelector('tbody tr')?.textContent).toBe('One');
+
+      fireEvent.click(container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
+
+      if (filterMode === 'tree') {
+        const one = within(container).getByRole('treeitem', { name: 'One' });
+        const two = within(container).getByRole('treeitem', { name: 'Two' });
+        expect(one.querySelector('.ant-tree-checkbox')).toHaveClass('ant-tree-checkbox-checked');
+        expect(two.querySelector('.ant-tree-checkbox')).not.toHaveClass(
+          'ant-tree-checkbox-checked',
+        );
+        return;
+      }
+
+      const role = filterMultiple ? 'menuitemcheckbox' : 'menuitemradio';
+      const menu = within(container);
+      const one = menu.getByRole(role, { name: 'One' });
+      const two = menu.getByRole(role, { name: 'Two' });
+
+      expect(one).toHaveAttribute('aria-checked', 'true');
+      expect(one).toHaveClass('ant-dropdown-menu-item-selected');
+      expect(one.querySelector('input')).toBeChecked();
+      expect(two).toHaveAttribute('aria-checked', 'false');
+      expect(two).not.toHaveClass('ant-dropdown-menu-item-selected');
+      expect(two.querySelector('input')).not.toBeChecked();
+    },
+  );
+
+  it.each([
     ['multiple', true],
     ['single', false],
   ])(
