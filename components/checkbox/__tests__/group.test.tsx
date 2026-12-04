@@ -278,6 +278,37 @@ describe('CheckboxGroup', () => {
     expect(onChange).toHaveBeenCalledWith([1]);
   });
 
+  it('should remove options whose number and string values have the same text', () => {
+    const onChange = jest.fn();
+    const { getByRole, queryByRole, rerender } = render(
+      <Checkbox.Group
+        defaultValue={[1, '1']}
+        options={[
+          { value: 1, label: 'Number one' },
+          { value: '1', label: 'String one' },
+          { value: 'other', label: 'Other' },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    rerender(
+      <Checkbox.Group
+        defaultValue={[1, '1']}
+        options={[
+          { value: 'new', label: 'New' },
+          { value: 'other', label: 'Other' },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    expect(queryByRole('checkbox', { name: 'Number one' })).not.toBeInTheDocument();
+    expect(queryByRole('checkbox', { name: 'String one' })).not.toBeInTheDocument();
+    fireEvent.click(getByRole('checkbox', { name: 'New' }));
+    expect(onChange).toHaveBeenLastCalledWith(['new']);
+  });
+
   it('should ignore options with nullish values', () => {
     const onChange = jest.fn();
     const { container } = render(
