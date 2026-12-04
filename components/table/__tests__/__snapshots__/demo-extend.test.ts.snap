@@ -2235,6 +2235,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -2281,6 +2282,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -3646,6 +3648,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -3692,6 +3695,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -6799,6 +6803,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -6845,6 +6850,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -11745,6 +11751,7 @@ exports[`renders components/table/demo/filter-in-tree.tsx extend context correct
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -11791,6 +11798,7 @@ exports[`renders components/table/demo/filter-in-tree.tsx extend context correct
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -12531,6 +12539,7 @@ exports[`renders components/table/demo/filter-search.tsx extend context correctl
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -12577,6 +12586,7 @@ exports[`renders components/table/demo/filter-search.tsx extend context correctl
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -14314,6 +14324,7 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -14360,6 +14371,7 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -15804,6 +15816,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -15850,6 +15863,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -15948,6 +15962,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                       >
                                         <span
                                           class="ant-checkbox ant-wave-target"
+                                          inert=""
                                         >
                                           <input
                                             class="ant-checkbox-input"
@@ -15994,6 +16009,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                       >
                                         <span
                                           class="ant-checkbox ant-wave-target"
+                                          inert=""
                                         >
                                           <input
                                             class="ant-checkbox-input"
@@ -16210,6 +16226,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -16256,6 +16273,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -17550,6 +17568,7 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -17596,6 +17615,7 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -17642,6 +17662,7 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -24074,6 +24095,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -24120,6 +24142,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -24413,6 +24436,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -24459,6 +24483,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"

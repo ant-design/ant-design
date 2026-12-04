@@ -25503,6 +25503,7 @@ exports[`ConfigProvider components Table configProvider 1`] = `
                                 >
                                   <span
                                     class="config-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="config-checkbox-input"
@@ -25811,6 +25812,7 @@ exports[`ConfigProvider components Table configProvider componentDisabled 1`] = 
                                 >
                                   <span
                                     class="config-checkbox ant-wave-target config-checkbox-disabled"
+                                    inert=""
                                   >
                                     <input
                                       class="config-checkbox-input"
@@ -26121,6 +26123,7 @@ exports[`ConfigProvider components Table configProvider componentSize large 1`] 
                                 >
                                   <span
                                     class="config-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="config-checkbox-input"
@@ -26429,6 +26432,7 @@ exports[`ConfigProvider components Table configProvider componentSize medium 1`]
                                 >
                                   <span
                                     class="config-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="config-checkbox-input"
@@ -26737,6 +26741,7 @@ exports[`ConfigProvider components Table configProvider componentSize small 1`] 
                                 >
                                   <span
                                     class="config-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="config-checkbox-input"
@@ -27045,6 +27050,7 @@ exports[`ConfigProvider components Table normal 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -27353,6 +27359,7 @@ exports[`ConfigProvider components Table prefixCls 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"

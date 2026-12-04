@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { axe } from 'jest-axe';
 
 import type { ColumnGroupType, ColumnType, TableProps } from '..';
 import Table from '..';
@@ -256,6 +257,45 @@ describe('Table.filter', () => {
       'false',
     );
   });
+
+  it.each([
+    ['multiple', true],
+    ['single', false],
+  ])(
+    'keeps focusable inputs out of %s filter items',
+    async (_, filterMultiple) => {
+      const { container } = render(
+        createTable({
+          columns: [
+            {
+              ...column,
+              filters: [
+                { text: 'Boy', value: 'boy' },
+                { text: 'Girl', value: 'girl' },
+                {
+                  text: 'Other',
+                  value: 'other',
+                  children: [{ text: 'Unknown', value: 'unknown' }],
+                },
+              ],
+              filterMultiple,
+              defaultFilteredValue: ['boy'],
+            },
+          ],
+        }),
+      );
+      fireEvent.click(container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
+
+      const dropdown = container.querySelector<HTMLElement>('.ant-table-filter-dropdown')!;
+      expect(dropdown).toBeTruthy();
+
+      // axe schedules its work with timers, so it needs the real ones
+      jest.useRealTimers();
+      const results = await axe(dropdown, { runOnly: ['nested-interactive'] });
+      expect(results).toHaveNoViolations();
+    },
+    50000,
+  );
 
   it('renders custom content correctly', async () => {
     const filter = <div className="custom-filter-dropdown">custom filter</div>;
