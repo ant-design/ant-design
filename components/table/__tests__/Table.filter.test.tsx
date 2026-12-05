@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { axe } from 'jest-axe';
 
 import type { ColumnGroupType, ColumnType, TableProps } from '..';
 import Table from '..';
 import { resetWarned } from '../../_util/warning';
-import { act, fireEvent, render, waitFakeTimer, waitFor } from '../../../tests/utils';
+import { act, fireEvent, render, waitFakeTimer, waitFor, within } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 import Input from '../../input';
@@ -185,6 +186,175 @@ describe('Table.filter', () => {
       expect(container.querySelector('.ant-table-filter-dropdown')).toMatchSnapshot(),
     );
   });
+
+  it('exposes filter option checked state to assistive technologies', () => {
+    const filters: ColumnFilterItem[] = [
+      { text: 'Boy', value: 'boy' },
+      { text: 'Girl', value: 'girl' },
+    ];
+
+    const openFilter = (filterMultiple: boolean) => {
+      const view = render(
+        createTable({
+          columns: [
+            {
+              ...column,
+              filters,
+              filterMultiple,
+            },
+          ],
+        }),
+      );
+      fireEvent.click(view.container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
+      return view;
+    };
+
+    const multiple = openFilter(true);
+    const multipleMenu = within(multiple.container);
+
+    expect(multipleMenu.getByRole('menuitemcheckbox', { name: 'Boy' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    expect(multipleMenu.getByRole('menuitemcheckbox', { name: 'Girl' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+
+    fireEvent.click(multipleMenu.getByRole('menuitemcheckbox', { name: 'Boy' }));
+
+    expect(multipleMenu.getByRole('menuitemcheckbox', { name: 'Boy' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(multipleMenu.getByRole('menuitemcheckbox', { name: 'Girl' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+
+    multiple.unmount();
+
+    const single = openFilter(false);
+    const singleMenu = within(single.container);
+
+    expect(singleMenu.getByRole('menuitemradio', { name: 'Boy' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    expect(singleMenu.getByRole('menuitemradio', { name: 'Girl' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+
+    fireEvent.click(singleMenu.getByRole('menuitemradio', { name: 'Boy' }));
+
+    expect(singleMenu.getByRole('menuitemradio', { name: 'Boy' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(singleMenu.getByRole('menuitemradio', { name: 'Girl' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+  });
+
+  it.each([
+    ['menu', true],
+    ['menu', false],
+    ['tree', true],
+    ['tree', false],
+  ] as const)(
+    'checks numeric defaultFilteredValue in %s %s filter items',
+    (filterMode, filterMultiple) => {
+      const { container } = render(
+        createTable({
+          columns: [
+            {
+              ...column,
+              filters: [
+                { text: 'One', value: 1 },
+                { text: 'Two', value: 2 },
+              ],
+              filterMode,
+              filterMultiple,
+              defaultFilteredValue: [1],
+              onFilter: (value, record) => record.key === value,
+            },
+          ],
+          dataSource: [
+            { key: 1, name: 'One' },
+            { key: 2, name: 'Two' },
+          ],
+        }),
+      );
+
+      expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
+      expect(container.querySelector('tbody tr')?.textContent).toBe('One');
+
+      fireEvent.click(container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
+
+      if (filterMode === 'tree') {
+        const one = within(container).getByRole('treeitem', { name: 'One' });
+        const two = within(container).getByRole('treeitem', { name: 'Two' });
+        expect(one.querySelector('.ant-tree-checkbox')).toHaveClass('ant-tree-checkbox-checked');
+        expect(two.querySelector('.ant-tree-checkbox')).not.toHaveClass(
+          'ant-tree-checkbox-checked',
+        );
+        return;
+      }
+
+      const role = filterMultiple ? 'menuitemcheckbox' : 'menuitemradio';
+      const menu = within(container);
+      const one = menu.getByRole(role, { name: 'One' });
+      const two = menu.getByRole(role, { name: 'Two' });
+
+      expect(one).toHaveAttribute('aria-checked', 'true');
+      expect(one).toHaveClass('ant-dropdown-menu-item-selected');
+      expect(one.querySelector('input')).toBeChecked();
+      expect(two).toHaveAttribute('aria-checked', 'false');
+      expect(two).not.toHaveClass('ant-dropdown-menu-item-selected');
+      expect(two.querySelector('input')).not.toBeChecked();
+    },
+  );
+
+  it.each([
+    ['multiple', true],
+    ['single', false],
+  ])(
+    'keeps focusable inputs out of %s filter items',
+    async (_, filterMultiple) => {
+      const { container } = render(
+        createTable({
+          columns: [
+            {
+              ...column,
+              filters: [
+                { text: 'Boy', value: 'boy' },
+                { text: 'Girl', value: 'girl' },
+                {
+                  text: 'Other',
+                  value: 'other',
+                  children: [{ text: 'Unknown', value: 'unknown' }],
+                },
+              ],
+              filterMultiple,
+              defaultFilteredValue: ['boy'],
+            },
+          ],
+        }),
+      );
+      fireEvent.click(container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
+
+      const dropdown = container.querySelector<HTMLElement>('.ant-table-filter-dropdown')!;
+      expect(dropdown).toBeTruthy();
+
+      // axe schedules its work with timers, so it needs the real ones
+      jest.useRealTimers();
+      const results = await axe(dropdown, { runOnly: ['nested-interactive'] });
+      expect(results).toHaveNoViolations();
+    },
+    50000,
+  );
 
   it('renders custom content correctly', async () => {
     const filter = <div className="custom-filter-dropdown">custom filter</div>;
