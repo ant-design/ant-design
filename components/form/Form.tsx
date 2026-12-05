@@ -204,39 +204,22 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   const { __INTERNAL__ } = wrapForm;
   __INTERNAL__.name = name;
 
-  const formContextValue = React.useMemo<FormContextProps>(
-    () => ({
-      name,
-      labelAlign: mergedLabelAlign,
-      labelCol,
-      labelWrap: mergedLabelWrap,
-      wrapperCol,
-      layout,
-      colon: mergedColon,
-      requiredMark: mergedRequiredMark,
-      itemRef: __INTERNAL__.itemRef,
-      form: wrapForm,
-      feedbackIcons,
-      tooltip: mergedTooltip,
-      classNames: mergedClassNames,
-      styles: mergedStyles,
-    }),
-    [
-      name,
-      mergedLabelAlign,
-      mergedLabelWrap,
-      labelCol,
-      wrapperCol,
-      layout,
-      mergedColon,
-      mergedRequiredMark,
-      wrapForm,
-      feedbackIcons,
-      mergedClassNames,
-      mergedStyles,
-      mergedTooltip,
-    ],
-  );
+  const formContextValue: FormContextProps = {
+    name,
+    labelAlign: mergedLabelAlign,
+    labelCol,
+    labelWrap: mergedLabelWrap,
+    wrapperCol,
+    layout,
+    colon: mergedColon,
+    requiredMark: mergedRequiredMark,
+    itemRef: __INTERNAL__.itemRef,
+    form: wrapForm,
+    feedbackIcons,
+    tooltip: mergedTooltip,
+    classNames: mergedClassNames,
+    styles: mergedStyles,
+  };
 
   const nativeElementRef = React.useRef<FormRef>(null);
   React.useImperativeHandle(ref, () => ({
