@@ -195,18 +195,17 @@ export const getFilterData = <RecordType extends AnyObject = AnyObject>(
 
       const internalFilter = (subset: RecordType[]): RecordType[] =>
         subset.reduce<RecordType[]>((acc, record) => {
-          const clonedRecord = { ...record } as any;
-
-          if (!childrenFiltered && clonedRecord[childrenColumnName]) {
-            clonedRecord[childrenColumnName] = getFilterData(
-              clonedRecord[childrenColumnName],
-              filterStates,
-              childrenColumnName,
-            );
+          const children = record[childrenColumnName];
+          let filteredRecord = record;
+          if (!childrenFiltered && Array.isArray(children) && children.length) {
+            filteredRecord = {
+              ...record,
+              [childrenColumnName]: getFilterData(children, filterStates, childrenColumnName),
+            };
           }
 
-          if (realKeys.some((realKey) => onFilter(realKey, clonedRecord))) {
-            acc.push(clonedRecord);
+          if (realKeys.some((realKey) => onFilter(realKey, filteredRecord))) {
+            acc.push(filteredRecord);
           }
           return acc;
         }, []);
