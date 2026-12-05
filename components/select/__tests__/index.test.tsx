@@ -1,6 +1,7 @@
 import React from 'react';
 import { CloseOutlined } from '@ant-design/icons';
 import userEvent from '@testing-library/user-event';
+import omit from 'rc-util/lib/omit';
 
 import type { SelectProps } from '..';
 import Select from '..';
@@ -540,10 +541,16 @@ describe('Select', () => {
     });
 
     it('should fall back to English for locales that do not translate `clear`', () => {
-      expect(jaJP.global).not.toHaveProperty('clear');
+      // Build the fixture explicitly so the test does not rely on a real locale
+      // happening to lack the `clear` translation.
+      const localeWithoutClear = {
+        ...jaJP,
+        global: omit(jaJP.global!, ['clear']),
+      };
+      expect(localeWithoutClear.global).not.toHaveProperty('clear');
 
       const { container } = render(
-        <ConfigProvider locale={jaJP}>
+        <ConfigProvider locale={localeWithoutClear}>
           <Select {...props} allowClear />
         </ConfigProvider>,
       );

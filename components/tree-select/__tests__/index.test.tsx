@@ -1,5 +1,6 @@
 import React from 'react';
 import { SmileOutlined } from '@ant-design/icons';
+import omit from 'rc-util/lib/omit';
 
 import TreeSelect, { TreeNode } from '..';
 import { resetWarned } from '../../_util/warning';
@@ -479,10 +480,16 @@ describe('TreeSelect', () => {
     });
 
     it('should fall back to English for locales that do not translate `clear`', () => {
-      expect(jaJP.global).not.toHaveProperty('clear');
+      // Build the fixture explicitly so the test does not rely on a real locale
+      // happening to lack the `clear` translation.
+      const localeWithoutClear = {
+        ...jaJP,
+        global: omit(jaJP.global!, ['clear']),
+      };
+      expect(localeWithoutClear.global).not.toHaveProperty('clear');
 
       const { container } = render(
-        <ConfigProvider locale={jaJP}>
+        <ConfigProvider locale={localeWithoutClear}>
           <TreeSelect {...props} allowClear />
         </ConfigProvider>,
       );
