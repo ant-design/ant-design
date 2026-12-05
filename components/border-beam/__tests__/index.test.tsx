@@ -142,6 +142,14 @@ describe('BorderBeam', () => {
     expect(getBeamElement(container).style.getPropertyValue(varName('inset-offset'))).toBe(
       'calc(-1 * 2em)',
     );
+
+    rerender(
+      <BorderBeam outset={-4}>
+        <div style={{ border: '2px solid red' }}>content</div>
+      </BorderBeam>,
+    );
+
+    expect(getBeamElement(container).style.getPropertyValue(varName('inset-offset'))).toBe('4px');
   });
 
   it('should remove the effect when the host becomes unavailable', async () => {
