@@ -4,7 +4,13 @@ import { composeRef, omit, pickAttrs } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import fallbackProp from '../_util/fallbackProp';
-import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import {
+  mergeClassNames,
+  mergeStyles,
+  resolveStyleOrClass,
+  useMergeSemantic,
+  useSemanticRootStyle,
+} from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { cloneElement } from '../_util/reactNode';
 import Button from '../button/Button';
@@ -227,8 +233,16 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
     button = (
       <Button
         {...restEnterButtonProps}
-        classNames={{ ...mergedClassNames.button, ...enterButtonClassNames }}
-        styles={{ ...mergedStyles.button, ...enterButtonStyles }}
+        classNames={(info) =>
+          mergeClassNames(
+            {},
+            mergedClassNames.button,
+            resolveStyleOrClass(enterButtonClassNames, info),
+          )
+        }
+        styles={(info) =>
+          mergeStyles(mergedStyles.button, resolveStyleOrClass(enterButtonStyles, info))
+        }
         className={clsx(btnClassName, enterButtonClassName)}
         color={enterButton ? 'primary' : 'default'}
         size={size}

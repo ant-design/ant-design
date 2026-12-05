@@ -187,6 +187,25 @@ describe('Input.Search', () => {
     expect(onSearch).toHaveBeenCalledWith('search text', expect.anything(), { source: 'input' });
   });
 
+  it('should merge function classNames and styles from enterButtonProps', () => {
+    const { getByRole } = render(
+      <Search
+        enterButton
+        variant="filled"
+        classNames={{ button: { root: 'search-button' } }}
+        styles={{ button: { root: { opacity: 0.8, paddingLeft: 12 } } }}
+        enterButtonProps={{
+          classNames: ({ props }) => ({ root: `button-${props.variant}` }),
+          styles: ({ props }) => ({ root: { opacity: props.variant === 'text' ? 0.5 : 1 } }),
+        }}
+      />,
+    );
+
+    const button = getByRole('button');
+    expect(button).toHaveClass('search-button', 'button-text');
+    expect(button).toHaveStyle({ opacity: 0.5, paddingLeft: '12px' });
+  });
+
   it('should trigger onSearch when click search button with customize button', () => {
     const onSearch = jest.fn();
     const { container } = render(
