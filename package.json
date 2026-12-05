@@ -130,7 +130,7 @@
     "@rc-component/image": "~1.10.1",
     "@rc-component/input": "~1.4.2",
     "@rc-component/input-number": "~1.8.1",
-    "@rc-component/listy": "~1.4.0",
+    "@rc-component/listy": "~1.5.0",
     "@rc-component/mentions": "~1.14.1",
     "@rc-component/menu": "~1.6.3",
     "@rc-component/motion": "^1.4.0",
