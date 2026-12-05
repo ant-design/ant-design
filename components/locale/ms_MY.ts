@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Tunjukkan',
     hide: 'Sembunyikan',
     sortable: 'boleh disusun',
+    clear: 'Kosongkan',
   },
   Table: {
     filterTitle: 'Cari dengan tajuk',
@@ -160,6 +161,9 @@ const localeValues: Locale = {
     transparent: 'Tidak tembus cahaya',
     singleColor: 'Warna tunggal',
     gradientColor: 'Warna gradien',
+  },
+  Input: {
+    otpCell: 'Aksara ${index} daripada ${total}',
   },
 };
 
