@@ -58,6 +58,16 @@ describe('Image.Deprecated', () => {
     );
   });
 
+  it('mask as string', () => {
+    const { container } = render(<Image preview={{ mask: 'Click to preview' }} />);
+
+    expect(container.querySelector('.ant-image-cover')).toHaveTextContent('Click to preview');
+
+    expect(errSpy).toHaveBeenCalledWith(
+      'Warning: [antd: Image] `mask` used as ReactNode is deprecated. Please use `cover` instead.',
+    );
+  });
+
   it('preview.rootClassName', () => {
     render(<Image preview={{ open: true, rootClassName: 'bamboo' }} />);
 
