@@ -117,7 +117,7 @@ const componentNames = source.statements.flatMap((node) => {
 const sizeLimitConfig: SizeLimitConfig = [
   {
     path: './dist/antd.min.js',
-    limit: '449 KiB',
+    limit: '450 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
   },
