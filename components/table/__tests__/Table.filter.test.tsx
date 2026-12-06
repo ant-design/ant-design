@@ -143,6 +143,53 @@ describe('Table.filter', () => {
     });
   });
 
+  // https://github.com/ant-design/ant-design/issues/60030
+  it('exposes filter option checked state to screen readers', async () => {
+    const { container } = render(createTable());
+    fireEvent.click(container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
+
+    await waitFor(() => {
+      const items = container.querySelectorAll('li.ant-dropdown-menu-item');
+      expect(items).toHaveLength(2);
+      items.forEach((item) => {
+        expect(item).toHaveAttribute('role', 'menuitemcheckbox');
+        expect(item).toHaveAttribute('aria-checked', 'false');
+      });
+    });
+
+    fireEvent.click(container.querySelectorAll('li.ant-dropdown-menu-item')[0]);
+
+    await waitFor(() => {
+      const items = container.querySelectorAll('li.ant-dropdown-menu-item');
+      expect(items[0]).toHaveAttribute('aria-checked', 'true');
+      expect(items[1]).toHaveAttribute('aria-checked', 'false');
+    });
+  });
+
+  // https://github.com/ant-design/ant-design/issues/60030
+  it('exposes single filter option checked state as radio to screen readers', async () => {
+    const { container } = render(
+      createTable({
+        columns: [
+          {
+            ...column,
+            filterMultiple: false,
+          },
+        ],
+      }),
+    );
+    fireEvent.click(container.querySelector('span.ant-dropdown-trigger')!, nativeEvent);
+
+    await waitFor(() => {
+      const items = container.querySelectorAll('li.ant-dropdown-menu-item');
+      expect(items).toHaveLength(2);
+      items.forEach((item) => {
+        expect(item).toHaveAttribute('role', 'menuitemradio');
+        expect(item).toHaveAttribute('aria-checked', 'false');
+      });
+    });
+  });
+
   it('renders empty menu correctly', () => {
     resetWarned();
 

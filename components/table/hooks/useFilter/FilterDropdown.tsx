@@ -116,6 +116,8 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
           <span>{filter.text}</span>
         </>
       ),
+      role: filterMultiple ? 'menuitemcheckbox' : 'menuitemradio',
+      'aria-checked': filteredKeys.includes(key),
     };
     if (normalizedSearchValue) {
       if (isFunction(filterSearch)) {
