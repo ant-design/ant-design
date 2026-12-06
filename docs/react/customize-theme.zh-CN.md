@@ -244,6 +244,33 @@ const theme = {
 };
 ```
 
+### 自定义算法
+
+当需要系统性地调整派生 Map Token 时，可以使用自定义算法。先调用预设算法并展开其返回结果，
+再只覆盖需要调整的 Map Token。自定义算法接收 Seed Token，并返回 Map Token：
+
+```tsx
+import { Button, ConfigProvider, theme } from 'antd';
+
+const customAlgorithm: typeof theme.defaultAlgorithm = (seed) => {
+  const mapToken = theme.defaultAlgorithm(seed);
+
+  return {
+    ...mapToken,
+    borderRadiusLG: seed.borderRadius + 4,
+  };
+};
+
+const App = () => (
+  <ConfigProvider theme={{ algorithm: customAlgorithm }}>
+    <Button>自定义圆角</Button>
+  </ConfigProvider>
+);
+```
+
+建议尽量基于 Seed Token 计算覆盖值，例如上面的 `seed.borderRadius`，这样主题仍会随 Seed Token
+的变化而调整。
+
 ## API
 
 ### Theme
