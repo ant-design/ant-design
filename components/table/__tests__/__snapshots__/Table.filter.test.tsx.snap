@@ -578,9 +578,10 @@ exports[`Table.filter renders menu correctly 1`] = `
     tabindex="0"
   >
     <li
+      aria-checked="false"
       class="ant-dropdown-menu-item"
       data-menu-id="rc-menu-uuid-test-id-boy"
-      role="menuitem"
+      role="menuitemcheckbox"
       tabindex="-1"
     >
       <span
@@ -604,9 +605,10 @@ exports[`Table.filter renders menu correctly 1`] = `
       </span>
     </li>
     <li
+      aria-checked="false"
       class="ant-dropdown-menu-item"
       data-menu-id="rc-menu-uuid-test-id-girl"
-      role="menuitem"
+      role="menuitemcheckbox"
       tabindex="-1"
     >
       <span
@@ -713,9 +715,10 @@ exports[`Table.filter renders radio filter correctly 1`] = `
     tabindex="0"
   >
     <li
+      aria-checked="false"
       class="ant-dropdown-menu-item"
       data-menu-id="rc-menu-uuid-test-id-boy"
-      role="menuitem"
+      role="menuitemradio"
       tabindex="-1"
     >
       <span
@@ -739,9 +742,10 @@ exports[`Table.filter renders radio filter correctly 1`] = `
       </span>
     </li>
     <li
+      aria-checked="false"
       class="ant-dropdown-menu-item"
       data-menu-id="rc-menu-uuid-test-id-girl"
-      role="menuitem"
+      role="menuitemradio"
       tabindex="-1"
     >
       <span
