@@ -215,6 +215,33 @@ describe('Layout', () => {
     ).toBe(true);
   });
 
+  it('should not add light class to Header by default', () => {
+    const { container } = render(<Header>Header</Header>);
+    const header = container.querySelector('.ant-layout-header')!;
+    expect(header).not.toHaveClass('ant-layout-header-light');
+    expect(header).not.toHaveAttribute('theme');
+  });
+
+  it('should add ant-layout-header-light when Header sets light theme', () => {
+    const { container, rerender } = render(<Header theme="light">Header</Header>);
+    const header = container.querySelector('.ant-layout-header')!;
+    expect(header).toHaveClass('ant-layout-header-light');
+    expect(header).not.toHaveAttribute('theme');
+
+    rerender(<Header theme="dark">Header</Header>);
+    expect(header).not.toHaveClass('ant-layout-header-light');
+    expect(header).not.toHaveAttribute('theme');
+  });
+
+  it('should add light class with custom prefixCls', () => {
+    const { container } = render(
+      <Header prefixCls="custom" theme="light">
+        Header
+      </Header>,
+    );
+    expect(container.firstChild).toHaveClass('custom-header', 'custom-header-light');
+  });
+
   it('renders string width correctly', () => {
     const { asFragment } = render(<Sider width="200">Sider</Sider>);
     expect(asFragment().firstChild).toMatchSnapshot();
