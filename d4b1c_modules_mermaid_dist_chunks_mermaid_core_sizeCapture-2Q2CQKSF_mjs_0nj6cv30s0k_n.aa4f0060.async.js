@@ -1,0 +1,1 @@
+(globalThis.utooChunk_antd||(globalThis.utooChunk_antd=[])).push(["object"==typeof document?document.currentScript:void 0,953667,a=>{a.v(b=>Promise.all(["d4b1c_modules_mermaid_dist_chunks_mermaid_core_sizeCapture-2Q2CQKSF_mjs_0ht26gnghgte1.2d002bf5.async.js"].map(b=>a.l(b))).then(()=>b(867840)))}]);

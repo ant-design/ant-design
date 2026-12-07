@@ -1,0 +1,44 @@
+(()=>{"use strict";(globalThis.utooChunk_antd||(globalThis.utooChunk_antd=[])).push(["object"==typeof document?document.currentScript:void 0,865690,a=>{var b=a.i(391398),c=a.i(191788),d=a.i(231372),e=a.i(183504),f=a.i(876591),g=a.i(789795),h=a.i(122381),i=a.i(844678),j=a.i(360945),k=a.i(504909),l=a.i(975278),m=a.i(69017),n=a.i(290265),o=a.i(974398),p=a.i(827830),q=a.i(116432),r=a.i(64247),s=a.i(38451),t=a.i(979021),u=a.i(635707),v=a.i(921478),w=a.i(171745),x=a.i(558222),y=[{cover:"https://gw.alipayobjects.com/zos/antfincdn/4n5H%24UX%24j/bianzu%2525204.svg",link:"https://procomponents.ant.design/components/layout",subtitle:"高级布局",title:"ProLayout",backgroundImage:"https://gw.alipayobjects.com/zos/antfincdn/OG4ajVYzh/bianzu%2525202.svg"},{cover:"https://gw.alipayobjects.com/zos/antfincdn/mStei5BFC/bianzu%2525207.svg",link:"https://procomponents.ant.design/components/form",subtitle:"高级表单",title:"ProForm",backgroundImage:"https://gw.alipayobjects.com/zos/antfincdn/OG4ajVYzh/bianzu%2525202.svg"},{cover:"https://gw.alipayobjects.com/zos/antfincdn/AwU0Cv%26Ju/bianzu%2525208.svg",link:"https://procomponents.ant.design/components/table",subtitle:"高级表格",title:"ProTable",backgroundImage:"https://gw.alipayobjects.com/zos/antfincdn/OG4ajVYzh/bianzu%2525202.svg"},{cover:"https://gw.alipayobjects.com/zos/antfincdn/H0%26LSYYfh/bianzu%2525209.svg",link:"https://procomponents.ant.design/components/descriptions",subtitle:"高级定义列表",title:"ProDescriptions",backgroundImage:"https://gw.alipayobjects.com/zos/antfincdn/OG4ajVYzh/bianzu%2525202.svg"},{cover:"https://gw.alipayobjects.com/zos/antfincdn/uZUmLtne5/bianzu%2525209.svg",link:"https://procomponents.ant.design/components/list",subtitle:"高级列表",title:"ProList",backgroundImage:"https://gw.alipayobjects.com/zos/antfincdn/OG4ajVYzh/bianzu%2525202.svg"},{cover:"https://gw.alipayobjects.com/zos/antfincdn/N3eU432oA/bianzu%2525209.svg",link:"https://procomponents.ant.design/components/editable-table",subtitle:"可编辑表格",title:"EditableProTable",backgroundImage:"https://gw.alipayobjects.com/zos/antfincdn/OG4ajVYzh/bianzu%2525202.svg"}];let z=(0,p.l)(({cssVar:a,css:b})=>({componentsOverviewGroupTitle:b`
+    margin-bottom: ${a.marginLG} !important;
+  `,componentsOverviewTitle:b`
+    overflow: hidden;
+    color: ${a.colorTextHeading};
+    text-overflow: ellipsis;
+  `,componentsOverviewImg:b`
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 152px;
+  `,componentsOverviewCard:b`
+    cursor: pointer;
+    transition: all 0.5s;
+    &:hover {
+      box-shadow:
+        0 6px 16px -8px #00000014,
+        0 9px 28px #0000000d,
+        0 12px 48px 16px #00000008;
+    }
+  `,componentsOverviewAffix:b`
+    display: flex;
+    transition: all ${a.motionDurationSlow};
+    justify-content: space-between;
+  `,componentsOverviewSearch:b`
+    padding: 0;
+    box-shadow: none !important;
+    .anticon-search {
+      color: ${a.colorTextDisabled};
+    }
+    &:focus-visible,
+    &:has(input:focus-visible) {
+      outline: none !important;
+    }
+  `,componentsOverviewContent:b`
+    &:empty:after {
+      display: block;
+      padding: ${a.padding} 0 calc(${a.paddingMD} * 2);
+      color: ${a.colorTextDisabled};
+      text-align: center;
+      border-bottom: 1px solid ${a.colorSplit};
+      content: 'Not Found';
+    }
+  `})),A=(0,t.default)(a=>{window.gtag?.("event","搜索",{event_category:"组件总览卡片",event_label:a})},2e3),{Title:B}=o.f;var C=(0,c.memo)(()=>{let{isDark:a}=c.default.use(x.f),o=(0,s.G)(),[t,C]=(0,c.useState)(!1),{borderRadius:D,colorBgContainer:E,fontSizeXL:F,anchorTop:G}=(0,p.i)(),{search:H}=(0,r._)(),{locale:I,formatMessage:J}=(0,q.f)(),K=J({id:"app.components.overview.deprecated"}),[L,M]=(0,c.useState)(()=>{let a=new URLSearchParams(H);return a.has("s")&&a.get("s")||""}),N=(0,c.useRef)(null),O=(0,c.useMemo)(()=>o.filter(a=>a?.title).map(a=>({title:a?.title||"",children:a.children.map(a=>({title:a.frontmatter?.title||"",subtitle:a.frontmatter?.subtitle,cover:a.frontmatter?.cover,coverDark:a.frontmatter?.coverDark,tag:a.frontmatter?.tag,link:a.link}))})).concat([{title:"zh-CN"===I?"重型组件":"Others",children:"zh-CN"===I?y:y.map(a=>({...a,subtitle:""}))}]),[o,I]);return(0,b.jsxs)("section",{className:"markdown",ref:N,children:[(0,b.jsx)(j.f,{}),(0,b.jsx)(e.f,{offsetTop:G,onChange:a=>C(!!a),children:(0,b.jsx)("div",{className:z.componentsOverviewAffix,style:t?{boxShadow:"rgba(50, 50, 93, 0.25) 0 6px 12px -2px, rgba(0, 0, 0, 0.3) 0 3px 7px -3px",padding:8,margin:-8,borderRadius:D,backgroundColor:E}:{},children:(0,b.jsx)(l.f,{autoFocus:!0,value:L,placeholder:J({id:"app.components.overview.search"}),className:z.componentsOverviewSearch,onChange:a=>{M(a.target.value),A(a.target.value),N.current&&t&&(0,u.f)(N.current,{scrollMode:"if-needed",block:"start",behavior:a=>a.forEach(({el:a,top:b})=>{a.scrollTop=b-64})})},onKeyDown:a=>{13===a.keyCode&&L.trim().length&&N.current?.querySelector(`.${z.componentsOverviewCard}`)?.click()},variant:"borderless",suffix:(0,b.jsx)(d.f,{}),style:{fontSize:t?F-2:F}})})}),(0,b.jsx)(j.f,{}),(0,b.jsx)("div",{className:z.componentsOverviewContent,children:O.filter(a=>a?.title).map(c=>{let d=c?.children??[],e=L.trim().toLowerCase(),j=e?d.filter(a=>{let b=a?.title?.toLowerCase()??"",c=a?.subtitle?.toLowerCase()??"";return b.includes(e)||c.includes(e)}):d;return j?.length?(0,b.jsxs)("div",{children:[(0,b.jsx)(B,{level:2,className:z.componentsOverviewGroupTitle,children:(0,b.jsxs)(k.f,{gap:"small",align:"center",children:[(0,b.jsx)("span",{style:{fontSize:24},children:c?.title}),(0,b.jsx)(n.f,{style:{display:"block"},children:j.length})]})}),(0,b.jsx)(m.f,{gutter:[24,24],children:j.map(c=>{let d=c.link,e=c.cover,j=d.startsWith("http"),k="BorderBeam"===c.title,l=c.tag?.toUpperCase()==="DEPRECATED",m=c.tag&&null!==v.default.valid(c.tag)&&v.default.gte(c.tag,"6.0.0");j||(d+=H),a&&c.coverDark&&(e=c.coverDark);let n=(0,b.jsx)(h.f,{onClick:()=>{var a;a=d,window.gtag?.("event","点击",{event_category:"组件总览卡片",event_label:a})},styles:{body:{backgroundRepeat:"no-repeat",backgroundPosition:"bottom right",backgroundSize:"32px 32px",backgroundColor:"transparent",backgroundImage:c.backgroundImage?`url(${c.backgroundImage})`:void 0}},size:"small",className:z.componentsOverviewCard,title:(0,b.jsxs)("div",{className:z.componentsOverviewTitle,children:[c.title," ",c.subtitle]}),children:(0,b.jsx)("div",{className:z.componentsOverviewImg,children:e&&(0,b.jsx)("img",{src:e,alt:c.title,title:c.title,draggable:!1})})},c.title);k&&(n=(0,b.jsx)(g.f,{duration:6,lineWidth:2,children:n})),l&&(n=(0,b.jsx)(f.f.Ribbon,{color:"orange",text:K,children:n})),m&&(n=(0,b.jsx)(f.f.Ribbon,{color:"green",text:c.tag,children:n}));let o=j?(0,b.jsx)("a",{href:d,target:"_blank",rel:"noopener noreferrer",children:n},`${c.title}-external-link`):(0,b.jsx)(w.f,{to:d,children:n},`${c.title}-internal-link`);return(0,b.jsx)(i.f,{xs:24,sm:12,lg:8,xl:6,children:o},c.title)})})]},c?.title):null})})]})});a.s(["f",0,C],865690)},171745,a=>{var b=a.i(391398),c=a.i(191788),d=a.i(846205),e=a.i(181509),f=a.i(64247);a.s(["f",0,a=>{let{component:g,children:h,to:i,ref:j,...k}=a,{pathname:l}=(0,f._)(),{preloadRoute:m}=(0,e.Y)(),n=(0,f.f)(),o=(0,c.useMemo)(()=>"object"==typeof i?`${i.pathname||l}${i.search||""}${i.hash||""}`:i,[l,i]);return g?c.default.createElement(g,{...k,ref:j,href:o,onClick:a=>{k.onClick?.(a),o?.startsWith("http")||a.metaKey||a.ctrlKey||a.shiftKey||(a.preventDefault(),n(o))},onMouseEnter:()=>m?.(o)},h):(0,b.jsx)(d.f,{ref:j,...k,to:o,prefetch:!0,children:h})}])},183504,a=>{var b=a.i(599761);a.s(["f",()=>b.f])},789795,a=>{var b=a.i(983492);a.s(["f",()=>b.f])},122381,a=>{var b=a.i(620775);a.s(["f",()=>b.f])},360945,a=>{var b=a.i(415052);a.s(["f",()=>b.f])},975278,a=>{var b=a.i(897826);a.s(["f",()=>b.f])},954920,a=>{var b=a.i(391398);a.i(245420),a.i(795073),a.i(580372),a.i(309930),a.i(80157);var c=a.i(865690),d=a.i(979085),e=a.i(445682),f=a.i(191788),g=a.i(611282);let h=[{value:"antd",paraId:0},{value:" provides plenty of UI components to enrich your web applications, and we will improve components experience consistently. We also recommend some great ",paraId:0},{value:"Third-Party Libraries",paraId:1},{value:" additionally.",paraId:0}];a.s(["default",0,function(){return(0,b.jsx)(g.f,{children:(0,b.jsx)(f.Suspense,{fallback:(0,b.jsx)(e.f,{}),children:(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("div",{className:"markdown",children:(0,b.jsxs)("p",{children:[(0,b.jsx)("code",{children:h[0].value}),h[1].value,(0,b.jsx)(d.f,{to:"/docs/react/recommendation",sourceType:"Link",children:h[2].value}),h[3].value]})}),(0,b.jsx)(c.f,{})]})})})}],954920)},231372,a=>{var b=a.i(690417);a.s(["f",()=>b.f])}]);})()

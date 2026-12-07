@@ -1,0 +1,1 @@
+(globalThis.utooChunk_antd||(globalThis.utooChunk_antd=[])).push(["object"==typeof document?document.currentScript:void 0,972441,a=>{"use strict";var b=a.i(360781),c=a.i(724505);let d={layout:{ProjectionNode:b.f,Lifecycle:c.P}};a.s(["layout",0,d])}]);

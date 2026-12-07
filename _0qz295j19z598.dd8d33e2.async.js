@@ -1,0 +1,61 @@
+(globalThis.utooChunk_antd||(globalThis.utooChunk_antd=[])).push(["object"==typeof document?document.currentScript:void 0,(()=>{"use strict";return[37271,395714,395039,a=>{var b=a.i(391398),c=a.i(191788),d=a.i(344670),e=a.i(363106),e=e,f=a.i(151304),g=a.i(183668),h=a.i(844678),i=a.i(606552),j=a.i(504909),k=a.i(831036),l=a.i(69017),m=a.i(290265),n=a.i(38415),o=a.i(974398),p=a.i(827830),q=a.i(56206),r=a.i(470318);a.i(56925);let s=(0,p.o)(({cssVar:a,cx:b})=>{let c=a.motionDurationSlow,d=(0,p.m)({"--mark-border-size":"1px",position:"absolute",border:`var(--mark-border-size) solid ${a.colorWarning}`,boxSizing:"border-box",zIndex:999999,pointerEvents:"none",left:"calc(var(--rect-left) * 1px - var(--mark-border-size))",top:"calc(var(--rect-top) * 1px - var(--mark-border-size))",width:"calc(var(--rect-width) * 1px + var(--mark-border-size) * 2)",height:"calc(var(--rect-height) * 1px + var(--mark-border-size) * 2)",opacity:0,transition:`all ${c} ease`}),e=(0,p.m)({[`&.${b(d)}`]:{opacity:.875}}),f=(0,p.m)({[`&.${b(d)}.${b(e)}`]:{"--mark-border-size":"2px",opacity:1,boxShadow:"0 0 0 1px #fff",zIndex:1e6}});return{marker:d,markerActive:e,markerPrimary:f}}),t=c.memo(a=>{let{styles:d}=s(),{rect:e,primary:f,...g}=a,h=c.useRef(e);e.visible&&(h.current=e);let[i,j]=c.useState(!1);c.useEffect(()=>{j(e.visible)},[e.visible]);let k=h.current;return(0,b.jsx)("div",{className:(0,q.clsx)(d.marker,i&&d.markerActive,f&&d.markerPrimary),style:{"--rect-left":k.left,"--rect-top":k.top,"--rect-width":k.width,"--rect-height":k.height},...g})});a.s(["default",0,t],395714);var u=a=>{let{targetClassName:d,containerRef:e}=a,[g,h]=c.useState([]);return c.useEffect(()=>{let a="u">typeof IntersectionObserver,b=(d?Array.from(e.current?.querySelectorAll(`.${d}`)||[]):[]).filter(a=>{let b=a,c=0;for(;b&&c<=5;){if(0===Number.parseFloat(window.getComputedStyle(b).opacity))return!1;b=b.parentElement,c++}return!0}),c=e.current?.getBoundingClientRect()||{},g=b.map(b=>{let d=b.getBoundingClientRect();return{left:d.left-(c.left||0),top:d.top-(c.top||0),width:d.width,height:d.height,visible:!a&&(0,f.isVisible)(b)}});if(h(a=>Array.from({length:Math.max(a.length,g.length)}).map((b,c)=>{let d=a[c]||{},e=g[c]||{};return{left:e.left??d.left??0,top:e.top??d.top??0,width:e.width??d.width??0,height:e.height??d.height??0,visible:!!e.visible}})),!a)return;let i=!1,j=new IntersectionObserver(a=>{i||h(c=>{let d=[...c];return a.forEach(a=>{let c=b.indexOf(a.target);-1!==c&&d[c]&&(d[c]={...d[c],visible:a.isIntersecting&&a.intersectionRatio>0&&(0,f.isVisible)(a.target)})}),d})},{root:e.current});return b.forEach(a=>{j.observe(a)}),()=>{i=!0,j.disconnect()}},[e,d]),(0,b.jsx)(b.Fragment,{children:g.map((a,c)=>{let d=`key-${c}`;return(0,b.jsx)(t,{rect:a,"data-id":d,primary:0===c},d)})})};a.s(["default",0,u],395039);let v=(0,p.l)(({css:a,cssVar:b})=>({container:a`
+    position: relative;
+    z-index: 0;
+  `,colWrap:a`
+    border-inline-end: 1px solid ${b.colorBorderSecondary};
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: ${b.paddingMD};
+    overflow: hidden;
+    position: relative;
+    z-index: 0;
+  `,colWrapPaddingLess:a`
+    padding: 0;
+  `,listWrap:a`
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    max-height: 600px;
+  `,listItem:a`
+    cursor: pointer;
+    padding: ${b.paddingSM};
+    transition: background-color ${b.motionDurationFast} ease;
+    &:hover {
+      background-color: ${b.controlItemBgHover};
+    }
+    &:not(:first-of-type) {
+      border-top: 1px solid ${b.colorBorderSecondary};
+    }
+  `}));function w(a){return a.split(".")}function x(a){let{componentName:d,semanticName:e,itemsAPI:g}=a,h=c.default.useMemo(()=>{let a,b=(0,f.set)({},w(e),"my-classname"),c=(0,f.set)({},w(e),{color:"red"});function h(a,b=1){return JSON.stringify(a,null,2).split("\n").map(a=>`${"  ".repeat(b)}${a}`).join("\n").trim().replace(/"/g,"'").replace(/'([^']+)':/g,"$1:")}return a=g?`
+<${d}
+  ${g}={[{
+    classNames: ${h(b,2)},
+    styles: ${h(c,2)},
+  }]}
+/>`.trim():`
+<${d}
+  classNames={${h(b)}}
+  styles={${h(c)}}
+/>`.trim(),r.default.highlight(a,r.default.languages.jsx||r.default.languages.javascript,"jsx")},[d,g,e]);return(0,b.jsx)("div",{dangerouslySetInnerHTML:{__html:h}})}let y=a=>`semantic-mark-${a}`.replace(/\./g,"-"),z=c.default.createContext(null);a.s(["SemanticActiveContext",0,z,"default",0,a=>{let{semantics:p=[],children:r,height:s,padding:t,style:A,componentName:B="Component",itemsAPI:C,motion:D=!1}=a,{token:E}=n.f.useToken(),F=c.default.useMemo(()=>{let a={};return p.forEach(b=>{let c=w(b.name);a=(0,f.set)(a,c,y(b.name))}),a},[p]),G=c.default.useRef(null),[H,I]=c.default.useState(null),[J,K]=c.default.useState(null),L=H||J,M=c.default.useMemo(()=>{if(!L)return F;let a=w(L);return(0,f.set)(F,a,(0,q.clsx)((0,f.get)(F,a),y("active")))},[F,L]),N=c.default.cloneElement(r,{classNames:M});return(0,b.jsxs)("div",{className:(0,q.clsx)(v.container),ref:G,children:[(0,b.jsxs)(l.f,{style:{minHeight:s},children:[(0,b.jsx)(h.f,{span:16,className:(0,q.clsx)(v.colWrap,!1===t&&v.colWrapPaddingLess),style:A,children:(0,b.jsx)(i.f,{theme:{token:{motion:D}},children:(0,b.jsx)(z,{value:L,children:N})})}),(0,b.jsx)(h.f,{span:8,children:(0,b.jsx)("ul",{className:(0,q.clsx)(v.listWrap),children:p.map(a=>(0,b.jsx)("li",{className:(0,q.clsx)(v.listItem),onMouseEnter:()=>K(a.name),onMouseLeave:()=>K(null),children:(0,b.jsxs)(j.f,{vertical:!0,gap:"small",children:[(0,b.jsxs)(j.f,{gap:"small",align:"center",justify:"space-between",children:[(0,b.jsxs)(j.f,{gap:"small",align:"center",children:[(0,b.jsx)(o.f.Title,{level:5,style:{margin:0},children:a.name}),a.version&&(0,b.jsx)(m.f,{color:"blue",children:a.version})]}),(0,b.jsxs)(j.f,{gap:"small",align:"center",children:[(0,b.jsx)(g.f,{"aria-hidden":"true",size:"small",variant:H===a.name?"solid":"text",color:H===a.name?"primary":"default",icon:(0,b.jsx)(e.f,{}),onClick:()=>{I(b=>b===a.name?null:a.name)}}),(0,b.jsx)(k.f,{content:(0,b.jsx)(o.f,{style:{fontSize:12,minWidth:300},children:(0,b.jsx)("pre",{dir:"ltr",children:(0,b.jsx)("code",{dir:"ltr",children:(0,b.jsx)(x,{componentName:B,semanticName:a.name,itemsAPI:C})})})}),children:(0,b.jsx)(g.f,{"aria-hidden":"true",size:"small",type:"text",icon:(0,b.jsx)(d.f,{})})})]})]}),(0,b.jsx)(o.f.Paragraph,{style:{margin:0,fontSize:E.fontSizeSM},children:a.desc})]})},a.name))})})]}),(0,b.jsx)(u,{containerRef:G,targetClassName:L?y(L):null})]})}],37271)},528147,a=>{var b=a.i(940149);a.s(["f",()=>b.f])},121616,a=>{var b=a.i(391398),c=a.i(612518);a.s(["default",0,()=>(0,b.jsx)(c.f,{items:[{title:"Home"},{title:(0,b.jsx)("a",{href:"",children:"Application Center"})},{title:(0,b.jsx)("a",{href:"",children:"Application List"})},{title:"An Application"}]})])},952480,a=>{var b=a.i(391398),c=a.i(612518);let d=[{key:"1",label:(0,b.jsx)("a",{target:"_blank",rel:"noopener noreferrer",href:"http://www.alipay.com/",children:"General"})},{key:"2",label:(0,b.jsx)("a",{target:"_blank",rel:"noopener noreferrer",href:"http://www.taobao.com/",children:"Layout"})},{key:"3",label:(0,b.jsx)("a",{target:"_blank",rel:"noopener noreferrer",href:"http://www.tmall.com/",children:"Navigation"})}];a.s(["default",0,()=>(0,b.jsx)(c.f,{items:[{title:"Ant Design"},{title:(0,b.jsx)("a",{href:"",children:"Component"})},{title:(0,b.jsx)("a",{href:"",children:"General"}),menu:{items:d}},{title:"Button"}]})])},808921,a=>{var b=a.i(391398),c=a.i(612518);a.s(["default",0,()=>(0,b.jsx)(c.f,{separator:">",items:[{title:"Home"},{title:"Application Center",href:""},{title:"Application List",href:""},{title:"An Application"}]})])},160053,a=>{var b=a.i(391398),c=a.i(612518),d=a.i(504909);let e=(0,a.i(827830).l)(({css:a})=>({root:a`
+    padding: 8px;
+    border-radius: 4px;
+  `,item:a`
+    color: #1890ff;
+  `,separator:a`
+    color: rgba(0, 0, 0, 0.45);
+  `})),f={root:{border:"1px solid #f0f0f0",padding:8,borderRadius:4},item:{color:"#1890ff"},separator:{color:"rgba(0, 0, 0, 0.45)"}},g=a=>(a.props.items||[]).length>2?{root:{border:"1px solid #F5EFFF",padding:8,borderRadius:4},item:{color:"#8F87F1"}}:{},h=[{title:"Ant Design"},{title:(0,b.jsx)("a",{href:"",children:"Component"})},{title:"Breadcrumb"}];a.s(["default",0,()=>(0,b.jsxs)(d.f,{vertical:!0,gap:"medium",children:[(0,b.jsx)(c.f,{classNames:e,items:h.slice(0,2),styles:f,"aria-label":"Breadcrumb with Object"}),(0,b.jsx)(c.f,{classNames:e,items:h,styles:g,"aria-label":"Breadcrumb with Function"})]})])},717124,a=>{var b=a.i(391398),c=a.i(534825),d=a.i(825310),e=a.i(612518);let f=()=>(0,b.jsxs)("svg",{viewBox:"0 0 24 24",width:"1em",height:"1em",fill:"none",stroke:"currentColor",strokeWidth:2,"aria-hidden":"true",children:[(0,b.jsx)("path",{d:"M3 3v18h18"}),(0,b.jsx)("path",{d:"M7 14l4-4 3 3 5-6"})]});a.s(["default",0,()=>(0,b.jsx)(e.f,{items:[{href:"",title:(0,b.jsx)(c.f,{})},{href:"",title:(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(d.f,{}),(0,b.jsx)("span",{children:"Application List"})]})},{href:"",title:(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(f,{}),(0,b.jsx)("span",{children:"Dashboard"})]})},{title:"Application"}]})])},612518,a=>{var b=a.i(409855);a.s(["f",()=>b.f])},373271,a=>{var b=a.i(120235);a.s(["f",()=>b.f])},844678,69017,a=>{var b=a.i(289473);a.s(["f",()=>b.f],844678);var c=a.i(9292);a.s(["f",()=>c.f],69017)},820244,a=>{var b=a.i(993238);a.s(["f",()=>b.f])},439363,a=>{var b=a.i(996004);a.s(["f",()=>b.f])},360945,a=>{var b=a.i(415052);a.s(["f",()=>b.f])},767372,a=>{var b=a.i(199346);a.s(["f",()=>b.f])},897782,a=>{var b=a.i(482791);a.s(["f",()=>b.f])},517344,a=>{var b=a.i(391398),c=a.i(504909),d=a.i(975278);let e=(0,a.i(827830).l)(({css:a,cssVar:b})=>({root:a`
+    border-width: ${b.lineWidth};
+    border-radius: ${b.borderRadius};
+    transition: box-shadow ${b.motionDurationMid};
+    &:hover {
+      border: 1px solid #d9d9d9;
+    }
+    &:focus-visible {
+      border-color: lab(66.128% 0 0);
+      box-shadow: 0 0 0 4px color-mix(in oklab, lab(66.128% 0 0) 50%, transparent);
+    }
+  `})),{Search:f,TextArea:g,OTP:h,Password:i}=d.f,j=a=>"medium"===a.props.size?{root:{borderColor:"#696FC7"}}:{},k=a=>a.props.showCount?{root:{borderColor:"#BDE3C3"},textarea:{resize:"none"},count:{color:"#BDE3C3"}}:{},l=a=>"medium"===a.props.size?{root:{borderColor:"#F5D3C4"}}:{},m=a=>"medium"===a.props.size?{root:{borderWidth:0},input:{borderColor:"#6E8CFB",width:32}}:{},n=a=>"large"===a.props.size?{root:{color:"#4DA8DA",borderWidth:0},input:{color:"#4DA8DA",borderColor:"#4DA8DA"},prefix:{color:"#4DA8DA"},suffix:{color:"#4DA8DA"},count:{color:"#4DA8DA"},button:{root:{color:"#4DA8DA",borderColor:"#4DA8DA"},icon:{color:"#4DA8DA"}}}:{};a.s(["default",0,()=>(0,b.jsxs)(c.f,{vertical:!0,gap:"large",children:[(0,b.jsx)(d.f,{classNames:e,placeholder:"Object",name:"input-object"}),(0,b.jsx)(d.f,{classNames:e,styles:j,placeholder:"Function",size:"medium",name:"input-fn"}),(0,b.jsx)(g,{classNames:e,styles:k,value:"TextArea",showCount:!0,name:"textarea-fn"}),(0,b.jsx)(i,{classNames:e,styles:l,value:"Password",size:"medium",name:"password-fn"}),(0,b.jsx)(h,{classNames:e,styles:m,size:"medium",length:6,separator:"*"}),(0,b.jsx)(f,{classNames:e,styles:n,size:"large",placeholder:"Search",name:"search-fn"})]})])},975278,a=>{var b=a.i(897826);a.s(["f",()=>b.f])},321365,a=>{var b=a.i(296459);a.s(["f",()=>b.f])},724741,a=>{var b=a.i(391398),c=a.i(845386);let d=(a,c,d)=>"prev"===c?(0,b.jsx)("a",{children:"Previous"}):"next"===c?(0,b.jsx)("a",{children:"Next"}):d;a.s(["default",0,()=>(0,b.jsx)(c.f,{total:500,itemRender:d})])},845386,a=>{var b=a.i(975367);a.s(["f",()=>b.f])},58795,a=>{var b=a.i(54089);a.s(["f",()=>b.f])},606365,a=>{var b=a.i(737989);a.s(["f",()=>b.f])},183056,a=>{var b=a.i(184229);a.s(["f",()=>b.f])},997643,a=>{var b=a.i(640440);a.s(["f",()=>b.f])},706439,a=>{var b=a.i(248158);a.s(["f",()=>b.f])},340242,a=>{var b=a.i(274994);a.s(["f",()=>b.default])},534825,a=>{var b=a.i(962520);a.s(["f",()=>b.f])},344670,a=>{var b=a.i(253570);a.s(["f",()=>b.f])},360618,a=>{var b=a.i(439214);a.s(["f",()=>b.f])},587834,a=>{var b=a.i(800791);a.s(["f",()=>b.f])},582209,a=>{var b=a.i(163828);a.s(["f",()=>b.f])},825310,a=>{var b=a.i(364478);a.s(["f",()=>b.f])}]})(),697938,a=>{a.v(b=>Promise.all(["_06ggvbqvuvx2s.44c2092e.async.js"].map(b=>a.l(b))).then(()=>b(238922)))}]);
