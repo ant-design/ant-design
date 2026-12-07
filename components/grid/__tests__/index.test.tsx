@@ -64,6 +64,11 @@ describe('Grid', () => {
     expect(asFragment().firstChild).toMatchSnapshot();
   });
 
+  it('should support string span on breakpoints', () => {
+    const { container } = render(<Col span="24" sm="12" md={{ span: '8' }} />);
+    expect(container.firstElementChild).toHaveClass('ant-col-24', 'ant-col-sm-12', 'ant-col-md-8');
+  });
+
   it('should support zero flex', () => {
     const { container } = render(<Col flex={0} />);
     expect(container.firstElementChild).toHaveStyle({ flex: '0 0 auto' });

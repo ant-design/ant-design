@@ -2,7 +2,7 @@ import * as React from 'react';
 import { isNonNullable } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { isNumber, isPlainObject } from '../_util/is';
+import { isNumber, isPlainObject, isString } from '../_util/is';
 import { responsiveArrayReversed } from '../_util/responsiveObserver';
 import type { Breakpoint } from '../_util/responsiveObserver';
 import type { LiteralUnion } from '../_util/type';
@@ -85,7 +85,7 @@ const Col = React.forwardRef<HTMLDivElement, ColProps>((props, ref) => {
   responsiveArrayReversed.forEach((size) => {
     let sizeProps: ColSize = {};
     const propSize = props[size];
-    if (isNumber(propSize)) {
+    if (isNumber(propSize) || isString(propSize)) {
       sizeProps.span = propSize;
     } else if (isPlainObject(propSize)) {
       sizeProps = propSize || {};
