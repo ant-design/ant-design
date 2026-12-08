@@ -252,7 +252,7 @@ const InternalTag = React.forwardRef<HTMLSpanElement | HTMLAnchorElement, TagPro
       style: mergedStyles.icon,
     });
 
-    const child: React.ReactNode = iconNode ? (
+    const child: React.ReactNode = isReactRenderable(iconNode) ? (
       <>
         {iconNode}
         {isReactRenderable(children) && (

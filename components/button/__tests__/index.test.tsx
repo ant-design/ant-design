@@ -232,6 +232,24 @@ describe('Button', () => {
     expect(container).toMatchSnapshot();
   });
 
+  it('should render numeric 0 as icon', () => {
+    const { container } = render(<Button icon={0}>Text</Button>);
+    expect(container.querySelector('.ant-btn-icon')?.textContent).toBe('0');
+    expect(container.querySelector('.ant-btn')?.textContent).toBe('0Text');
+  });
+
+  it('should not insert a space between two Chinese characters when the icon is numeric 0', () => {
+    const { container } = render(<Button icon={0}>按钮</Button>);
+    expect(container.querySelector('.ant-btn')?.textContent).toBe('0按钮');
+  });
+
+  it('should treat numeric 0 icon as an icon when deciding whether the button is icon-only', () => {
+    const { container } = render(<Button icon={0} />);
+    expect(container.querySelector('.ant-btn')).toHaveClass('ant-btn-icon-only');
+    const { container: withContent } = render(<Button icon={0}>{0}</Button>);
+    expect(withContent.querySelector('.ant-btn')).not.toHaveClass('ant-btn-icon-only');
+  });
+
   it('reset when loading back of delay', () => {
     jest.useFakeTimers();
     const { rerender, container } = render(<Button loading={{ delay: 1000 }} />);

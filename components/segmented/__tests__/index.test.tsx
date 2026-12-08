@@ -334,6 +334,21 @@ describe('Segmented', () => {
     ).toBeTruthy();
   });
 
+  it('should render numeric 0 as icon', () => {
+    const { container } = render(
+      <Segmented
+        options={[
+          { icon: 0, label: 'Map', value: 'map' },
+          { label: 'List', value: 'list' },
+        ]}
+      />,
+    );
+    const icons = container.querySelectorAll(`span.${prefixCls}-item-icon`);
+    expect(icons).toHaveLength(1);
+    expect(icons[0].textContent).toBe('0');
+    expect(container.querySelector(`.${prefixCls}-item-label`)?.textContent).toBe('0Map');
+  });
+
   it('all children should have a name property', () => {
     const GROUP_NAME = 'GROUP_NAME';
     const { container } = render(
