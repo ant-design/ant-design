@@ -679,6 +679,31 @@ describe('Input allowClear a11y', () => {
     expect(container.querySelector('.ant-input-clear-icon')).toHaveAttribute('aria-label', 'Clear');
   });
 
+  describe('clearIconColor token', () => {
+    const getCss = () =>
+      Array.from(document.querySelectorAll('style'))
+        .map((style) => style.innerHTML)
+        .join('');
+
+    it('keeps the current color by default', () => {
+      render(<Input allowClear defaultValue="a" />);
+      const css = getCss();
+      expect(css.match(/\.ant-input-clear-icon\{[^}]*\}/)?.[0]).toContain(
+        'color:var(--ant-input-clear-icon-color)',
+      );
+      expect(css).toContain('--ant-input-clear-icon-color:rgba(0,0,0,0.25)');
+    });
+
+    it('can be customized through the component token', () => {
+      render(
+        <ConfigProvider theme={{ components: { Input: { clearIconColor: '#112233' } } }}>
+          <Input allowClear defaultValue="a" />
+        </ConfigProvider>,
+      );
+      expect(getCss()).toContain('--ant-input-clear-icon-color:#112233');
+    });
+  });
+
   it('should keep a custom clearIcon', () => {
     const { container } = render(
       <Input allowClear={{ clearIcon: <span className="custom-clear" /> }} defaultValue="a" />,

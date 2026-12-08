@@ -3,7 +3,7 @@ import type { CSSObject } from '@ant-design/cssinjs';
 import type { GenerateStyle } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
 import type { InputToken } from './token';
-import { initComponentToken, initInputToken } from './token';
+import { initInputToken, prepareComponentToken } from './token';
 
 // =============================== OTP ================================
 const genOTPStyle: GenerateStyle<InputToken, CSSObject> = (token) => {
@@ -70,5 +70,5 @@ export default genStyleHooks(
     const inputToken = mergeToken<InputToken>(token, initInputToken(token));
     return genOTPStyle(inputToken);
   },
-  initComponentToken,
+  prepareComponentToken,
 );

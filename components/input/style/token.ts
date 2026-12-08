@@ -1,5 +1,5 @@
 import { mergeToken } from '../../theme/internal';
-import type { AliasToken, FullToken } from '../../theme/internal';
+import type { AliasToken, FullToken, GetDefaultToken } from '../../theme/internal';
 
 export interface SharedComponentToken {
   /**
@@ -89,13 +89,23 @@ export interface SharedComponentToken {
   inputFontSizeSM: number;
 }
 
-export interface ComponentToken extends SharedComponentToken {}
+export interface ClearIconToken {
+  /**
+   * @desc 清除图标颜色
+   * @descEN Color of the clear icon (`allowClear`)
+   */
+  clearIconColor: string;
+}
+
+export interface ComponentToken extends SharedComponentToken, ClearIconToken {}
 
 export interface SharedInputToken {
   inputAffixPadding: number;
 }
 
-export interface InputToken extends FullToken<'Input'>, SharedInputToken {}
+// `clearIconColor` is left out: other components (DatePicker, Mentions...) reuse the Input style
+// generators with their own token, and only the ones that draw the Input clear icon need it.
+export interface InputToken extends Omit<FullToken<'Input'>, 'clearIconColor'>, SharedInputToken {}
 
 export function initInputToken(token: AliasToken): SharedInputToken {
   return mergeToken<InputToken>(token, {
@@ -166,3 +176,8 @@ export const initComponentToken = (
 
   return componentToken;
 };
+
+export const prepareComponentToken: GetDefaultToken<'Input'> = (token) => ({
+  ...initComponentToken(token),
+  clearIconColor: token.colorTextQuaternary,
+});
