@@ -1,5 +1,5 @@
 import React, { Suspense, useState } from 'react';
-import { Avatar, Button, Modal } from 'antd';
+import { Avatar, Button, Flex, Modal } from 'antd';
 import { createStaticStyles } from 'antd-style';
 import { clsx } from 'clsx';
 import { useIntl } from 'dumi';
@@ -30,6 +30,10 @@ const styles = createStaticStyles(({ cssVar, css }) => ({
     .ant-avatar {
       flex-shrink: 0;
     }
+  `,
+  moreButton: css`
+    margin: 0;
+    padding-inline: ${cssVar.paddingXS};
   `,
 }));
 
@@ -110,7 +114,7 @@ const Contributors: React.FC<ContributorsProps> = (props) => {
   return (
     <div className={clsx({ [styles.listMobile]: isMobile })}>
       <div className={styles.title}>{title}</div>
-      <Button type="text" aria-label={label} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <Flex gap={4} justify="flex-start" align="center">
         <Avatar.Group size="small">
           {contributors.slice(0, 5).map(({ username, url }) => (
             <Avatar key={username} src={url} alt={username}>
@@ -118,9 +122,18 @@ const Contributors: React.FC<ContributorsProps> = (props) => {
             </Avatar>
           ))}
         </Avatar.Group>
-        <span>{contributors.length}</span>
-      </Button>
+        <Button
+          type="text"
+          className={styles.moreButton}
+          aria-label={label}
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+        >
+          +{Math.max(0, contributors.length - 5)}
+        </Button>
+      </Flex>
       <Modal
+        destroyOnHidden
         title={label}
         open={open}
         onCancel={() => setOpen(false)}
