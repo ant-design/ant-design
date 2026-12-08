@@ -29,7 +29,7 @@ class ErrorBoundary extends React.PureComponent<ErrorBoundaryProps, ErrorBoundar
     this.setState({ error, info });
   }
 
-  render() {
+  render(): React.ReactNode {
     const { message, title, description, id, children } = this.props;
     const { error, info } = this.state;
     const mergedTitle = title ?? message;
