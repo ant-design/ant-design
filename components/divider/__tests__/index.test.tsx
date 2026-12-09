@@ -36,7 +36,7 @@ describe('Divider', () => {
     it('not show children when vertical', () => {
       const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-      const { container } = render(<Divider type="vertical">Bamboo</Divider>);
+      const { container } = render(<Divider vertical>Bamboo</Divider>);
       expect(container.querySelector<HTMLSpanElement>('.ant-divider-inner-text')).toBeFalsy();
 
       errSpy.mockRestore();
