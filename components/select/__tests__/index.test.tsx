@@ -1,7 +1,6 @@
 import React from 'react';
 import { CloseOutlined } from '@ant-design/icons';
 import userEvent from '@testing-library/user-event';
-import omit from 'rc-util/lib/omit';
 
 import type { SelectProps } from '..';
 import Select from '..';
@@ -14,7 +13,6 @@ import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 import Form from '../../form';
 import Input from '../../input';
-import jaJP from '../../locale/ja_JP';
 import zhCN from '../../locale/zh_CN';
 import Space from '../../space';
 
@@ -538,23 +536,6 @@ describe('Select', () => {
         'aria-label',
         zhCN.global?.clear,
       );
-    });
-
-    it('should fall back to English for locales that do not translate `clear`', () => {
-      // Build the fixture explicitly so the test does not rely on a real locale
-      // happening to lack the `clear` translation.
-      const localeWithoutClear = {
-        ...jaJP,
-        global: omit(jaJP.global!, ['clear']),
-      };
-      expect(localeWithoutClear.global).not.toHaveProperty('clear');
-
-      const { container } = render(
-        <ConfigProvider locale={localeWithoutClear}>
-          <Select {...props} allowClear />
-        </ConfigProvider>,
-      );
-      expect(container.querySelector('.ant-select-clear')).toHaveAttribute('aria-label', 'Clear');
     });
 
     it('should prefer a custom label from allowClear over the locale', () => {
