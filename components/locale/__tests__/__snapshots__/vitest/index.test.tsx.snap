@@ -6606,7 +6606,7 @@ exports[`Locale Provider > should display the text as bn-bd 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="সাফ করুন"
+                aria-label="পরিষ্কার করুন"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -6840,7 +6840,7 @@ exports[`Locale Provider > should display the text as bn-bd 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="সাফ করুন"
+                aria-label="পরিষ্কার করুন"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
