@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import Divider from '..';
-import type { DividerProps, TitlePlacement } from '..';
+import type { DividerProps } from '..';
 import type { Orientation } from '../../_util/hooks';
 import mountTest from '../../../tests/shared/mountTest';
 import { render } from '../../../tests/utils';
@@ -50,61 +50,16 @@ describe('Divider', () => {
     });
   });
 
-  describe('orientation / titlePlacement', () => {
+  describe('orientation', () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
 
-    const testCases: Array<
-      [
-        params: [
-          orientation?: Orientation | TitlePlacement,
-          vertical?: boolean,
-          type?: Orientation,
-          titlePlacement?: TitlePlacement,
-          orientationMargin?: number,
-        ],
-        expected: string,
-      ]
-    > = [
-      [['right'], '.ant-divider-with-text-end'],
-      [['vertical', undefined, 'horizontal'], '.ant-divider-vertical'],
-      [[undefined, undefined, 'vertical'], '.ant-divider-vertical'],
-      [['center', undefined, undefined, 'left'], '.ant-divider-with-text-start'],
-      [['horizontal', true, undefined], '.ant-divider-horizontal'],
-      [[undefined, true, 'horizontal'], '.ant-divider-vertical'],
-      [['center', undefined, 'horizontal', 'left', 20], '.ant-divider-with-text-start'],
-    ];
-
-    it.each(testCases)('with args %j should have %s node', (params, expected) => {
+    it('gives orientation precedence over vertical', () => {
       const { container } = render(
-        <Divider
-          orientation={params[0] as Orientation}
-          vertical={params[1]}
-          type={params[2]}
-          titlePlacement={params[3]}
-          {...(params[4] && { orientationMargin: params[4] })}
-        >
+        <Divider orientation="horizontal" vertical>
           Bamboo
         </Divider>,
       );
-      expect(container.querySelector<HTMLSpanElement>(expected)).not.toBeNull();
-      if (params[4]) {
-        expect(container.querySelector<HTMLSpanElement>('.ant-divider-inner-text')).toHaveStyle({
-          marginInlineStart: `${params[4]}px`,
-        });
-      }
-    });
-  });
-
-  describe('orientationMargin', () => {
-    it('support string orientationMargin', () => {
-      const { container } = render(
-        <Divider titlePlacement="end" orientationMargin="10">
-          test test test
-        </Divider>,
-      );
-      expect(container?.querySelector<HTMLSpanElement>('.ant-divider-inner-text')).toHaveStyle({
-        marginRight: 10,
-      });
+      expect(container.querySelector('.ant-divider-horizontal')).not.toBeNull();
     });
   });
 
@@ -267,6 +222,67 @@ describe('Divider', () => {
       } else {
         expect(divider).toHaveClass(`ant-divider-${expected}`);
       }
+    });
+  });
+
+  describe('deprecated props', () => {
+    it('uses the legacy placement when titlePlacement is omitted', () => {
+      const { container } = render(<Divider orientation={'right' as Orientation}>Bamboo</Divider>);
+      expect(container.querySelector('.ant-divider-with-text-end')).not.toBeNull();
+    });
+
+    it('gives titlePlacement precedence over the legacy placement', () => {
+      const { container } = render(
+        <Divider orientation={'center' as Orientation} titlePlacement="left">
+          Bamboo
+        </Divider>,
+      );
+      expect(container.querySelector('.ant-divider-with-text-start')).not.toBeNull();
+    });
+
+    it('applies a numeric orientationMargin to the start of the title', () => {
+      const { container } = render(
+        <Divider titlePlacement="start" orientationMargin={20}>
+          Bamboo
+        </Divider>,
+      );
+      expect(container.querySelector('.ant-divider-inner-text')).toHaveStyle({
+        marginInlineStart: '20px',
+      });
+    });
+
+    it('support string orientationMargin', () => {
+      const { container } = render(
+        <Divider titlePlacement="end" orientationMargin="10">
+          test test test
+        </Divider>,
+      );
+      expect(container?.querySelector<HTMLSpanElement>('.ant-divider-inner-text')).toHaveStyle({
+        marginRight: 10,
+      });
+    });
+
+    it('supports a vertical divider', () => {
+      const { container } = render(<Divider type="vertical">Bamboo</Divider>);
+      expect(container.querySelector('.ant-divider-vertical')).not.toBeNull();
+    });
+
+    it('gives orientation precedence over type', () => {
+      const { container } = render(
+        <Divider orientation="vertical" type="horizontal">
+          Bamboo
+        </Divider>,
+      );
+      expect(container.querySelector('.ant-divider-vertical')).not.toBeNull();
+    });
+
+    it('gives vertical precedence over type', () => {
+      const { container } = render(
+        <Divider vertical type="horizontal">
+          Bamboo
+        </Divider>,
+      );
+      expect(container.querySelector('.ant-divider-vertical')).not.toBeNull();
     });
   });
 });
