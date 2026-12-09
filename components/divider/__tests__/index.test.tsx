@@ -43,36 +43,10 @@ describe('Divider', () => {
     });
   });
 
-  describe('classNames / styles', () => {
-    it('passes the configured variant to semantic functions', () => {
-      const { container } = render(
-        <ConfigProvider divider={{ variant: 'dotted' }}>
-          <Divider
-            classNames={({ props }) => ({ root: `custom-${props.variant}` })}
-            styles={({ props }) => ({ root: { opacity: props.variant === 'dotted' ? 0.5 : 1 } })}
-          />
-        </ConfigProvider>,
-      );
-
-      expect(container.querySelector('.ant-divider')).toHaveClass('custom-dotted');
-      expect(container.querySelector('.ant-divider')).toHaveStyle({ opacity: 0.5 });
-    });
-  });
-
   describe('dashed', () => {
     it('support bool dashed', () => {
       const { getByRole } = render(<Divider dashed />);
       expect(getByRole('separator')).toHaveStyle({ borderTopStyle: 'dashed' });
-    });
-
-    it('preserves the legacy dashed prop with a top-level variant', () => {
-      const { container } = render(
-        <ConfigProvider variant="filled">
-          <Divider dashed />
-        </ConfigProvider>,
-      );
-
-      expect(container.querySelector('.ant-divider')).toHaveStyle({ borderStyle: 'dashed' });
     });
   });
 
@@ -134,7 +108,47 @@ describe('Divider', () => {
     });
   });
 
-  describe('size', () => {
+  describe('variant', () => {
+    it('support string variant', () => {
+      const { getByRole } = render(<Divider variant="dotted" />);
+      expect(getByRole('separator')).toHaveStyle({ borderTopStyle: 'dotted' });
+    });
+  });
+
+  describe('ref', () => {
+    it('should support nativeElement ref', () => {
+      const ref = React.createRef<React.ComponentRef<typeof Divider>>();
+      const { container } = render(<Divider ref={ref} />);
+
+      expect(ref.current?.nativeElement).toBe(container.querySelector('.ant-divider'));
+    });
+  });
+
+  describe('ConfigProvider', () => {
+    it('passes the configured variant to semantic functions', () => {
+      const { container } = render(
+        <ConfigProvider divider={{ variant: 'dotted' }}>
+          <Divider
+            classNames={({ props }) => ({ root: `custom-${props.variant}` })}
+            styles={({ props }) => ({ root: { opacity: props.variant === 'dotted' ? 0.5 : 1 } })}
+          />
+        </ConfigProvider>,
+      );
+
+      expect(container.querySelector('.ant-divider')).toHaveClass('custom-dotted');
+      expect(container.querySelector('.ant-divider')).toHaveStyle({ opacity: 0.5 });
+    });
+
+    it('preserves the legacy dashed prop with a top-level variant', () => {
+      const { container } = render(
+        <ConfigProvider variant="filled">
+          <Divider dashed />
+        </ConfigProvider>,
+      );
+
+      expect(container.querySelector('.ant-divider')).toHaveStyle({ borderStyle: 'dashed' });
+    });
+
     it('should apply the componentSize of ConfigProvider', () => {
       const { container, rerender } = render(
         <ConfigProvider componentSize="medium">
@@ -149,13 +163,6 @@ describe('Divider', () => {
         </ConfigProvider>,
       );
       expect(container.querySelector<HTMLSpanElement>('.ant-divider-sm')).toBeTruthy();
-    });
-  });
-
-  describe('variant', () => {
-    it('support string variant', () => {
-      const { getByRole } = render(<Divider variant="dotted" />);
-      expect(getByRole('separator')).toHaveStyle({ borderTopStyle: 'dotted' });
     });
 
     it.each<[DividerProps['variant'], DividerProps['variant'], string]>([
@@ -260,15 +267,6 @@ describe('Divider', () => {
       } else {
         expect(divider).toHaveClass(`ant-divider-${expected}`);
       }
-    });
-  });
-
-  describe('ref', () => {
-    it('should support nativeElement ref', () => {
-      const ref = React.createRef<React.ComponentRef<typeof Divider>>();
-      const { container } = render(<Divider ref={ref} />);
-
-      expect(ref.current?.nativeElement).toBe(container.querySelector('.ant-divider'));
     });
   });
 });
