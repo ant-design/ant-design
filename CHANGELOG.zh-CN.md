@@ -15,6 +15,49 @@ tag: vVERSION
 
 ---
 
+## 6.7.3
+
+`2026-12-07`
+
+- Table
+  - 🐞 修复 Table 在固定表头场景下横向滚动至末尾后表头与表体错位的问题。 [#59963](https://github.com/ant-design/ant-design/pull/59963) [@QDyanbing](https://github.com/QDyanbing)
+  - ⌨️ 修复 Table 隐藏测量行中的控件仍可被键盘聚焦的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/table#1525](https://github.com/react-component/table/pull/1525) [@liliang-cn](https://github.com/liliang-cn)
+  - 🐞 修复 Table 的 `summary` 返回 `0` 时未渲染的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/table#1511](https://github.com/react-component/table/pull/1511) [@QDyanbing](https://github.com/QDyanbing)
+- Steps
+  - 🐞 修复 Steps 设置 `items[].icon` 为 `0` 时图标内容和样式不正确的问题。 [#59977](https://github.com/ant-design/ant-design/pull/59977) [react-component/steps#399](https://github.com/react-component/steps/pull/399) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 修复 Steps 未传入 `onChange` 时点击设置了 `onClick` 的步骤项触发报错的问题。 [#59977](https://github.com/ant-design/ant-design/pull/59977) [react-component/steps#400](https://github.com/react-component/steps/pull/400) [@feritcemkahraman](https://github.com/feritcemkahraman)
+  - ⌨️ 修复可点击的 Steps 项会拦截内部可聚焦元素的 Enter 和 Space 按键事件的问题。 [#59995](https://github.com/ant-design/ant-design/pull/59995) [react-component/steps#402](https://github.com/react-component/steps/pull/402) [@yoyo837](https://github.com/yoyo837)
+- FloatButton
+  - 🐞 修复 FloatButton.BackTop 开启 `showProgress` 后进度环在悬停和按下时变细的问题。 [#60058](https://github.com/ant-design/ant-design/pull/60058) [@li-jia-nan](https://github.com/li-jia-nan)
+  - 🐞 修复 FloatButton.BackTop 纵向滚动目标窗口时意外改变该窗口横向位置的问题。 [#59482](https://github.com/ant-design/ant-design/pull/59482) [@cangen185-sudo](https://github.com/cangen185-sudo)
+- Form
+  - 🐞 修复 Form.Item 子控件自定义 `id` 后，标签无法正确关联该控件的问题。 [#59991](https://github.com/ant-design/ant-design/pull/59991) [@Aminark](https://github.com/Aminark)
+  - 🐞 修复 Form 表单控件显式设置 `status=""` 时无法覆盖 Form.Item 上下文校验状态的问题。 [#60001](https://github.com/ant-design/ant-design/pull/60001) [@adityajai119](https://github.com/adityajai119)
+- Drawer
+  - 🐞 修复 Drawer 在进场动画期间关闭时跳过退场动画的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/drawer#632](https://github.com/react-component/drawer/pull/632) [@Ye-YiChen](https://github.com/Ye-YiChen)
+  - 🐞 修复 Drawer 将空字符串 `width` 或 `height` 错误转为 `0px` 的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/drawer#631](https://github.com/react-component/drawer/pull/631) [@feritcemkahraman](https://github.com/feritcemkahraman)
+- Select
+  - 🐞 修复 Select 取消失焦延迟关闭后选项列表仍处于锁定状态、无法更新的问题。 [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/select#1262](https://github.com/react-component/select/pull/1262) [@clean99](https://github.com/clean99)
+  - 🐞 修复 Select 在 `notFoundContent`、`menuItemSelectedIcon` 或选项标签为 `0` 时未正常显示的问题。 [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/select#1254](https://github.com/react-component/select/pull/1254) [@QDyanbing](https://github.com/QDyanbing)
+- Tour
+  - 🐞 修复 Tour 导出静态样式时生成非法选择器导致 CSS 压缩失败的问题。 [#60026](https://github.com/ant-design/ant-design/pull/60026) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 修复 Tour 步骤级 `closeIcon` 为 `0` 时无法覆盖根配置或 `closeIcon={false}` 的问题。 [#59973](https://github.com/ant-design/ant-design/pull/59973) [react-component/tour#112](https://github.com/react-component/tour/pull/112) [@QDyanbing](https://github.com/QDyanbing)
+- ⚡️ 优化暗色主题 Design Token 生成性能，预设主题色直接复用预设暗色色板。 [#59979](https://github.com/ant-design/ant-design/pull/59979) [@g4lb](https://github.com/g4lb)
+- 🐞 修复已废弃 Component Token 的兼容映射会忽略 `0`、`""` 和 `false` 等假值的问题。 [#60048](https://github.com/ant-design/ant-design/pull/60048) [ant-design/cssinjs-util#40](https://github.com/ant-design/cssinjs-util/pull/40) [@mokshupadhyay](https://github.com/mokshupadhyay)
+- 🤖 修复在 React 18 类型环境且关闭 `skipLibCheck` 时使用 Alert.ErrorBoundary 的 TypeScript 报错。 [#60049](https://github.com/ant-design/ant-design/pull/60049) [@zherunliu](https://github.com/zherunliu)
+- 🐞 修复 Listy 未将 `data-*`、`aria-*` 等原生属性透传到根节点的问题。 [#60057](https://github.com/ant-design/ant-design/pull/60057) [react-component/listy#68](https://github.com/react-component/listy/pull/68) [@aojunhao123](https://github.com/aojunhao123)
+- 🐞 修复 Checkbox.Group 更新选项后仍显示已移除的同名数字和字符串选项的问题。 [#60018](https://github.com/ant-design/ant-design/pull/60018) [@nrps9909](https://github.com/nrps9909)
+- 🐞 修复 Transfer 嵌套在 Checkbox.Group 中时，行选择和全选会错误影响外层分组的问题。 [#59971](https://github.com/ant-design/ant-design/pull/59971) [@Aminark](https://github.com/Aminark)
+- 🐞 修复 Form.Item 和 FloatButton 的 `tooltip` 传入数组内容时无法正常显示为提示标题的问题。 [#60000](https://github.com/ant-design/ant-design/pull/60000) [@adityajai119](https://github.com/adityajai119)
+- 🐞 修复 Badge 在某位数字保持不变的计数更新后，后续滚动方向错误的问题。 [#59931](https://github.com/ant-design/ant-design/pull/59931) [@adityajai119](https://github.com/adityajai119)
+- ⌨️ 修复 Dropdown 使用自定义容器包裹菜单时键盘聚焦失效的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/dropdown#268](https://github.com/react-component/dropdown/pull/268) [@nrps9909](https://github.com/nrps9909)
+- 🐞 修复 InputNumber 在 `readOnly` 或 `disabled` 状态下仍触发 `onStep` 的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/input-number#764](https://github.com/react-component/input-number/pull/764) [@mokshupadhyay](https://github.com/mokshupadhyay)
+- 🐞 修复 Switch 使用方向键切换到当前相同状态时重复触发 `onChange` 的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/switch#183](https://github.com/react-component/switch/pull/183) [@feritcemkahraman](https://github.com/feritcemkahraman)
+- 🐞 修复 Menu 的 `itemIcon` 和 `expandIcon` 设置为 `0` 时未正常显示的问题。 [#59973](https://github.com/ant-design/ant-design/pull/59973) [react-component/menu#897](https://github.com/react-component/menu/pull/897) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 修复 Image 预览和 Slider 拖拽在不可取消的触摸事件上调用 `preventDefault()` 触发浏览器警告的问题。 [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/image#539](https://github.com/react-component/image/pull/539) [react-component/slider#1101](https://github.com/react-component/slider/pull/1101) [@Pareder](https://github.com/Pareder)
+- 🇰🇷 完善 ConfigProvider 韩语（`ko_KR`）国际化，补充清除按钮和 Input.OTP 单元格文案，并修正 Form 校验提示的语序与助词。 [#59978](https://github.com/ant-design/ant-design/pull/59978) [#59982](https://github.com/ant-design/ant-design/pull/59982) [@wonjangcloud9](https://github.com/wonjangcloud9)
+- 🇧🇷 完善 ConfigProvider 巴西葡萄牙语（`pt_BR`）国际化，补充清除按钮和 Input.OTP 单元格文案，并修正 Form 和 Transfer 中的拼写错误。 [#60002](https://github.com/ant-design/ant-design/pull/60002) [@cgb102000](https://github.com/cgb102000)
+
 ## 6.7.2
 
 `2026-11-23`

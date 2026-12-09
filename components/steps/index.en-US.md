@@ -55,7 +55,7 @@ The whole of the step bar.
 | orientation | To specify the orientation of the step bar, `horizontal` or `vertical` | string | `horizontal` |  | × |
 | percent | Progress circle percentage of current step in `process` status (only works on basic Steps) | number | - | 4.5.0 | × |
 | ~~progressDot~~ | Steps with progress dot style, customize the progress dot by setting it to a function. Please use `type="dot"` instead. `titlePlacement` will be `vertical` | boolean \| (iconDot, { index, status, title, content }) => ReactNode | false |  | × |
-| responsive | Change to vertical direction when screen width smaller than `532px` | boolean | true |  | × |
+| responsive | Change to vertical orientation when the screen width is less than the `xs` breakpoint (`576px` by default) | boolean | true |  | × |
 | size | To specify the size of the step bar, `medium` and `small` are currently supported | string | `medium` |  | × |
 | status | To specify the status of current step, can be set to one of the following values: `wait` `process` `finish` `error` | string | `process` |  | × |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |

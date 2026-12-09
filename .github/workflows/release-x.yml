@@ -12,7 +12,7 @@ jobs:
     if: ${{ github.event.ref_type == 'tag' && !contains(github.event.ref, 'alpha') }}
     steps:
       - name: Tweet
-        uses: nearform-actions/github-action-notify-twitter@9bd39a489f5e1fd13be7b37b395347e4970f639a # master
+        uses: nearform-actions/github-action-notify-twitter@7069c6f0cd64ed8ac474c8ec61d35d72523ddeb5 # master
         with:
           message: |
             🤖 Ant Design just released antd@${{ github.event.ref }} ✨🎊✨ Check out the full release note: https://github.com/ant-design/ant-design/releases/tag/${{ github.event.ref }}
