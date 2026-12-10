@@ -228,41 +228,62 @@ describe('Alert', () => {
   });
 
   it('close button should be named from the locale', () => {
+    const zhCN = { locale: 'zh-cn', global: { close: '关闭' } };
     const { container, rerender } = render(
-      <ConfigProvider locale={{ locale: 'zh-cn', global: { close: '关闭' } }}>
+      <ConfigProvider locale={zhCN}>
         <Alert closable />
       </ConfigProvider>,
     );
     const getClose = () => container.querySelector<HTMLElement>('.ant-alert-close-icon')!;
     expect(getClose()).toHaveAttribute('aria-label', '关闭');
 
-    // A string close icon is the name of the button.
+    // `closeIcon` set to `true` also renders the default icon.
     rerender(
-      <ConfigProvider locale={{ locale: 'zh-cn', global: { close: '关闭' } }}>
-        <Alert closable={{ closeIcon: '知道了' }} />
+      <ConfigProvider locale={zhCN}>
+        <Alert closeIcon />
       </ConfigProvider>,
     );
-    expect(getClose()).not.toHaveAttribute('aria-label');
-    expect(getClose().textContent).toBe('知道了');
+    expect(getClose()).toHaveAttribute('aria-label', '关闭');
 
+    // An `aria-label` of `closable` or `ConfigProvider.alert.closable` still wins.
     rerender(
-      <ConfigProvider locale={{ locale: 'zh-cn', global: { close: '关闭' } }}>
-        <Alert closable closeIcon="关闭提醒" />
+      <ConfigProvider locale={zhCN}>
+        <Alert closable={{ 'aria-label': '关闭提示' }} />
       </ConfigProvider>,
     );
-    expect(getClose()).not.toHaveAttribute('aria-label');
-    expect(getClose().textContent).toBe('关闭提醒');
-
-    rerender(<Alert closable />);
-    expect(getClose()).toHaveAttribute('aria-label', 'Close');
+    expect(getClose()).toHaveAttribute('aria-label', '关闭提示');
 
     rerender(
-      <ConfigProvider alert={{ closable: { 'aria-label': '关闭提示' } }}>
+      <ConfigProvider locale={zhCN} alert={{ closable: { 'aria-label': '关闭提示' } }}>
         <Alert />
       </ConfigProvider>,
     );
     expect(getClose()).toHaveAttribute('aria-label', '关闭提示');
+
+    // An undefined `aria-label` falls back to the locale.
+    rerender(
+      <ConfigProvider locale={zhCN}>
+        <Alert closable={{ 'aria-label': undefined }} />
+      </ConfigProvider>,
+    );
+    expect(getClose()).toHaveAttribute('aria-label', '关闭');
+
+    // A custom close icon keeps the name of its own content.
+    const customIcons = ['知道了', <span key="span">知道了</span>];
+    customIcons.forEach((icon) => {
+      rerender(
+        <ConfigProvider locale={zhCN}>
+          <Alert closable={{ closeIcon: icon }} />
+        </ConfigProvider>,
+      );
+      expect(getClose()).not.toHaveAttribute('aria-label');
+      expect(getClose().textContent).toBe('知道了');
+    });
+
+    rerender(<Alert closable />);
+    expect(getClose()).toHaveAttribute('aria-label', 'Close');
   });
+
   it('close button should be support custom icon by closable', () => {
     const { container, rerender } = render(<Alert />);
     expect(container.querySelector('.ant-alert-close-icon')).toBeFalsy();

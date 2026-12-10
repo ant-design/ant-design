@@ -337,10 +337,11 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
     const ariaProps: React.AriaAttributes = isPlainObject(merged)
       ? pickAttrs(merged, { data: true, aria: true })
       : {};
-    // A string close icon is read out as it is. Anything else is an icon that only says "close",
-    // so name the button like the other closable components do.
-    if (ariaProps['aria-label'] === undefined && typeof mergedCloseIcon !== 'string') {
-      return { 'aria-label': contextLocale.close, ...ariaProps };
+    // Only the default icon is named here. A custom close icon or text is named by its content.
+    // `undefined` and `true` are what `CloseIconNode` replaces with the default icon.
+    const isDefaultIcon = mergedCloseIcon === undefined || mergedCloseIcon === true;
+    if (isDefaultIcon && ariaProps['aria-label'] === undefined) {
+      return { ...ariaProps, 'aria-label': contextLocale.close };
     }
     return ariaProps;
   }, [closable, contextClosable, contextLocale, mergedCloseIcon]);
