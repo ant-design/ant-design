@@ -173,6 +173,11 @@ export interface ComponentToken {
    */
   stickyScrollBarBg: string;
   /**
+   * @desc 滚动条轨道背景色
+   * @descEN Background of scrollbar track
+   */
+  scrollBarTrackBg: string;
+  /**
    * @desc Sticky 模式下滚动条圆角
    * @descEN Border radius of sticky scrollbar
    */
@@ -419,6 +424,7 @@ export const prepareComponentToken: GetDefaultToken<'Table'> = (token) => {
     paddingSM,
     paddingXS,
     colorBorderSecondary,
+    colorSplit,
     borderRadiusLG,
     controlHeight,
     colorTextPlaceholder,
@@ -479,6 +485,7 @@ export const prepareComponentToken: GetDefaultToken<'Table'> = (token) => {
     expandIconBg: colorBgContainer,
     selectionColumnWidth: controlHeight,
     stickyScrollBarBg: colorTextPlaceholder,
+    scrollBarTrackBg: colorSplit,
     stickyScrollBarBorderRadius: 100,
     expandIconMarginTop:
       (fontSize * lineHeight - lineWidth * 3) / 2 -
@@ -505,7 +512,6 @@ export default genStyleHooks(
   (token) => {
     const {
       colorTextHeading,
-      colorSplit,
       colorBgContainer,
       controlInteractiveSize: checkboxSize,
       headerBg,
@@ -537,6 +543,7 @@ export default genStyleHooks(
       expandIconBg,
       selectionColumnWidth,
       stickyScrollBarBg,
+      scrollBarTrackBg,
       calc,
     } = token;
 
@@ -583,7 +590,7 @@ export default genStyleHooks(
       tableScrollThumbSize: 8, // Mac scroll bar size
       tableScrollThumbBg: stickyScrollBarBg,
       tableScrollThumbBgHover: colorTextHeading,
-      tableScrollBg: colorSplit,
+      tableScrollBg: scrollBarTrackBg,
     });
 
     return [
