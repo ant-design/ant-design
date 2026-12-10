@@ -79,4 +79,25 @@ describe('Listy', () => {
 
     expect(styleText).toContain('--rc-virtual-list-scrollbar-bg:var(--ant-color-split);');
   });
+
+  // https://github.com/ant-design/ant-design/issues/59641
+  it('reserves virtual scrollbar width in item padding', () => {
+    const cache = createCache();
+    const { container } = render(
+      <StyleProvider cache={cache}>{renderListy({ virtual: true })}</StyleProvider>,
+    );
+
+    expect(container.querySelector('.ant-listy')).toHaveClass('ant-listy-virtual');
+
+    const styleText = extractStyle(cache, { plain: true });
+
+    expect(styleText).toContain('padding-inline-end:calc(');
+    expect(styleText).toContain('+ 8px)');
+  });
+
+  it('does not mark non-virtual Listy as virtual', () => {
+    const { container } = render(renderListy({ virtual: false }));
+
+    expect(container.querySelector('.ant-listy')).not.toHaveClass('ant-listy-virtual');
+  });
 });

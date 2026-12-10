@@ -43,6 +43,16 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
         borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${token.colorSplit}`,
       },
 
+      // The virtual scrollbar (8px, from @rc-component/virtual-list) is
+      // absolutely positioned over the inline-end edge, so reserve its
+      // width on top of the item padding instead of covering it.
+      // https://github.com/ant-design/ant-design/issues/59641
+      [`&${componentCls}-virtual`]: {
+        [`${componentCls}-item, ${componentCls}-group-header`]: {
+          paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
+        },
+      },
+
       [`&${componentCls}-hoverable`]: {
         [`${componentCls}-item`]: {
           transition: `background-color ${token.motionDurationMid} ${token.motionEaseInOut}`,
