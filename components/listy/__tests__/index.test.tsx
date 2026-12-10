@@ -87,7 +87,7 @@ describe('Listy', () => {
       <StyleProvider cache={cache}>{renderListy({ virtual: true })}</StyleProvider>,
     );
 
-    expect(container.querySelector('.ant-listy')).toHaveClass('ant-listy-virtual');
+    expect(container.querySelector('.ant-listy')).toHaveClass('ant-listy-v');
 
     const styleText = extractStyle(cache, { plain: true });
 
@@ -98,6 +98,6 @@ describe('Listy', () => {
   it('does not mark non-virtual Listy as virtual', () => {
     const { container } = render(renderListy({ virtual: false }));
 
-    expect(container.querySelector('.ant-listy')).not.toHaveClass('ant-listy-virtual');
+    expect(container.querySelector('.ant-listy')).not.toHaveClass('ant-listy-v');
   });
 });

@@ -91,7 +91,7 @@ const InternalListy = <T, K extends React.Key = React.Key>(
     className,
     {
       [`${prefixCls}-hoverable`]: rowHoverable,
-      [`${prefixCls}-virtual`]: mergedVirtual,
+      [`${prefixCls}-v`]: mergedVirtual,
     },
     hashId,
     cssVarCls,

@@ -26,6 +26,8 @@ type ListyToken = FullToken<'Listy'>;
 
 const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
   const { componentCls, itemPaddingBlock, itemPaddingInline } = token;
+  const itemCls = `${componentCls}-item`;
+  const groupHeaderCls = `${componentCls}-group-header`;
 
   return {
     [componentCls]: {
@@ -38,7 +40,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       lineHeight: token.lineHeight,
 
       // ======================== Item ========================
-      [`${componentCls}-item`]: {
+      [itemCls]: {
         padding: `${unit(itemPaddingBlock)} ${unit(itemPaddingInline)}`,
         borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${token.colorSplit}`,
       },
@@ -47,14 +49,12 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       // absolutely positioned over the inline-end edge, so reserve its
       // width on top of the item padding instead of covering it.
       // https://github.com/ant-design/ant-design/issues/59641
-      [`&${componentCls}-virtual`]: {
-        [`${componentCls}-item, ${componentCls}-group-header`]: {
-          paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
-        },
+      [`&${componentCls}-v :is(${itemCls},${groupHeaderCls})`]: {
+        paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
       },
 
       [`&${componentCls}-hoverable`]: {
-        [`${componentCls}-item`]: {
+        [itemCls]: {
           transition: `background-color ${token.motionDurationMid} ${token.motionEaseInOut}`,
 
           '&:hover': {
@@ -64,7 +64,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       },
 
       // ==================== Group header ====================
-      [`${componentCls}-group-header`]: {
+      [groupHeaderCls]: {
         boxSizing: 'border-box',
         padding: `${unit(token.paddingXS)} ${unit(itemPaddingInline)}`,
         color: token.colorTextDescription,
