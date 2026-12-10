@@ -26,8 +26,6 @@ type ListyToken = FullToken<'Listy'>;
 
 const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
   const { componentCls, itemPaddingBlock, itemPaddingInline } = token;
-  const itemCls = `${componentCls}-item`;
-  const groupHeaderCls = `${componentCls}-group-header`;
 
   return {
     [componentCls]: {
@@ -40,21 +38,20 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       lineHeight: token.lineHeight,
 
       // ======================== Item ========================
-      [itemCls]: {
+      [`${componentCls}-item`]: {
         padding: `${unit(itemPaddingBlock)} ${unit(itemPaddingInline)}`,
         borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${token.colorSplit}`,
       },
 
-      // The virtual scrollbar (8px, from @rc-component/virtual-list) is
-      // absolutely positioned over the inline-end edge, so reserve its
-      // width on top of the item padding instead of covering it.
-      // https://github.com/ant-design/ant-design/issues/59641
-      [`&${componentCls}-v :is(${itemCls},${groupHeaderCls})`]: {
+      // The virtual scrollbar (8px) overlays the inline-end edge, so
+      // reserve its width on top of the row padding. Only virtual rows
+      // live inside the holder-inner. https://github.com/ant-design/ant-design/issues/59641
+      [`${componentCls}-holder-inner>*`]: {
         paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
       },
 
       [`&${componentCls}-hoverable`]: {
-        [itemCls]: {
+        [`${componentCls}-item`]: {
           transition: `background-color ${token.motionDurationMid} ${token.motionEaseInOut}`,
 
           '&:hover': {
@@ -64,7 +61,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       },
 
       // ==================== Group header ====================
-      [groupHeaderCls]: {
+      [`${componentCls}-group-header`]: {
         boxSizing: 'border-box',
         padding: `${unit(token.paddingXS)} ${unit(itemPaddingInline)}`,
         color: token.colorTextDescription,
@@ -92,6 +89,8 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
           inset: 0,
           overflow: 'hidden',
           pointerEvents: 'none',
+          // Keep the sticky header clear of the virtual scrollbar.
+          paddingInlineEnd: 8,
         },
       },
 

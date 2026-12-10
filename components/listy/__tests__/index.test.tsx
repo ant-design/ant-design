@@ -87,17 +87,18 @@ describe('Listy', () => {
       <StyleProvider cache={cache}>{renderListy({ virtual: true })}</StyleProvider>,
     );
 
-    expect(container.querySelector('.ant-listy')).toHaveClass('ant-listy-v');
+    expect(container.querySelector('.ant-listy-holder-inner')).toBeTruthy();
 
     const styleText = extractStyle(cache, { plain: true });
 
     expect(styleText).toContain('padding-inline-end:calc(');
     expect(styleText).toContain('+ 8px)');
+    expect(styleText).toContain('padding-inline-end:8px');
   });
 
-  it('does not mark non-virtual Listy as virtual', () => {
+  it('does not reserve scrollbar width for non-virtual Listy', () => {
     const { container } = render(renderListy({ virtual: false }));
 
-    expect(container.querySelector('.ant-listy')).not.toHaveClass('ant-listy-v');
+    expect(container.querySelector('.ant-listy-holder-inner')).toBeFalsy();
   });
 });

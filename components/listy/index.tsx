@@ -82,8 +82,6 @@ const InternalListy = <T, K extends React.Key = React.Key>(
     props: props as unknown as ListyProps,
   });
 
-  const mergedVirtual = virtual ?? contextVirtual ?? false;
-
   const rootClassNames = clsx(
     contextClassName,
     mergedClassNames.root,
@@ -91,12 +89,13 @@ const InternalListy = <T, K extends React.Key = React.Key>(
     className,
     {
       [`${prefixCls}-hoverable`]: rowHoverable,
-      [`${prefixCls}-v`]: mergedVirtual,
     },
     hashId,
     cssVarCls,
     rootCls,
   );
+
+  const mergedVirtual = virtual ?? contextVirtual ?? false;
 
   return (
     <RcListy<T, K>
