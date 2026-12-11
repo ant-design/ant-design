@@ -53,7 +53,7 @@ demo:
 | 参数 | 说明 | 类型 | 默认值 | 版本 |
 | --- | --- | --- | --- | --- |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-group), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-group), string> | - | 6.7.0 |
-| defaultValue | 默认选中的选项 | (string \| number)\[] | \[] |  |
+| defaultValue | 默认选中的选项 | (string \| number \| boolean)\[] | \[] |  |
 | disabled | 整组失效 | boolean | false |  |
 | name | CheckboxGroup 下所有 `input[type="checkbox"]` 的 `name` 属性 | string | - |  |
 | options | 指定可选项 | string\[] \| number\[] \| Option\[] | \[] |  |
@@ -68,8 +68,8 @@ demo:
 
 ```typescript
 interface Option {
-  label: string;
-  value: string;
+  label: React.ReactNode;
+  value: string | number | boolean;
   disabled?: boolean;
 }
 ```
