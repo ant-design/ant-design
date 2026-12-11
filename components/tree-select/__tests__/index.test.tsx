@@ -1,4 +1,5 @@
 import React from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { SmileOutlined } from '@ant-design/icons';
 
 import TreeSelect, { TreeNode } from '..';
@@ -19,6 +20,31 @@ describe('TreeSelect', () => {
   focusTest(TreeSelect, { refFocus: true });
   mountTest(TreeSelect);
   rtlTest(TreeSelect);
+
+  it.each([
+    ['uses colorSplit by default', undefined, '#345678'],
+    ['uses the configured treeSelectScrollBg', '#e6f4ff', '#e6f4ff'],
+  ])('%s for the virtual scrollbar background', (_, treeSelectScrollBg, expected) => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <ConfigProvider
+          theme={{
+            token: { colorSplit: '#345678' },
+            components: treeSelectScrollBg ? { TreeSelect: { treeSelectScrollBg } } : undefined,
+          }}
+        >
+          <TreeSelect open listHeight={100} treeData={[{ value: '1', title: 'Node' }]} />
+        </ConfigProvider>
+      </StyleProvider>,
+    );
+
+    const styleText = extractStyle(cache, { plain: true });
+    expect(styleText).toContain(
+      '--rc-virtual-list-scrollbar-bg:var(--ant-tree-select-tree-select-scroll-bg);',
+    );
+    expect(styleText).toContain(`--ant-tree-select-tree-select-scroll-bg:${expected};`);
+  });
 
   describe('TreeSelect Custom Icons', () => {
     it('should support customized icons', () => {

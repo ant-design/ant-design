@@ -12,7 +12,13 @@ import { genStyleHooks, mergeToken } from '../../theme/internal';
 import type { TreeSharedToken } from '../../tree/style';
 import { genTreeStyle, initComponentToken } from '../../tree/style';
 
-export interface ComponentToken extends TreeSharedToken {}
+export interface ComponentToken extends TreeSharedToken {
+  /**
+   * @desc 下拉树虚拟滚动条滑块背景色，默认取 colorSplit
+   * @descEN Background of the virtual scrollbar thumb in the dropdown. Defaults to colorSplit.
+   */
+  treeSelectScrollBg: string;
+}
 
 interface TreeSelectToken extends FullToken<'TreeSelect'> {
   treePrefixCls: string;
@@ -38,6 +44,7 @@ const genBaseStyle: GenerateStyle<TreeSelectToken> = (token) => {
           treePrefixCls,
           mergeToken<AliasToken & TreeSharedToken & CSSUtil>(token, {
             colorBgContainer: colorBgElevated,
+            colorSplit: token.treeSelectScrollBg,
           }),
           false, // No need style of directory tree
         ),
@@ -76,7 +83,10 @@ const genBaseStyle: GenerateStyle<TreeSelectToken> = (token) => {
   ];
 };
 
-export const prepareComponentToken: GetDefaultToken<'TreeSelect'> = initComponentToken;
+export const prepareComponentToken: GetDefaultToken<'TreeSelect'> = (token) => ({
+  ...initComponentToken(token),
+  treeSelectScrollBg: token.colorSplit,
+});
 
 // ============================== Export ==============================
 export default function useTreeSelectStyle(
@@ -90,7 +100,7 @@ export default function useTreeSelectStyle(
       const treeSelectToken = mergeToken<TreeSelectToken>(token, { treePrefixCls });
       return genBaseStyle(treeSelectToken);
     },
-    initComponentToken,
+    prepareComponentToken,
     {
       resetFont: false,
     },
