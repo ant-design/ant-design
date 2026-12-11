@@ -67,9 +67,7 @@ const InternalListy = <T, K extends React.Key = React.Key>(
   const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
   const [, token] = useToken();
 
-  const listyToken = { ...token, ...token.Listy };
-  const itemHeight =
-    listyToken.fontHeight + (listyToken.itemPaddingBlock ?? listyToken.paddingSM) * 2;
+  const itemHeight = token.fontHeight + (token.Listy?.itemPaddingBlock ?? token.paddingSM) * 2;
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
   const styleRoot = useSemanticRootStyle(style);
@@ -95,15 +93,13 @@ const InternalListy = <T, K extends React.Key = React.Key>(
     rootCls,
   );
 
-  const mergedVirtual = virtual ?? contextVirtual ?? false;
-
   return (
     <RcListy<T, K>
       {...restProps}
       ref={ref}
       prefixCls={prefixCls}
       direction={direction}
-      virtual={mergedVirtual}
+      virtual={virtual ?? contextVirtual}
       itemHeight={itemHeight}
       classNames={{ ...mergedClassNames, root: rootClassNames }}
       styles={mergedStyles}
