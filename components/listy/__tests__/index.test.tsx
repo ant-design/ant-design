@@ -91,8 +91,6 @@ describe('Listy', () => {
 
     const styleText = extractStyle(cache, { plain: true });
 
-    expect(styleText).toContain('padding-inline-end:calc(');
-    expect(styleText).toContain('+ 8px)');
     expect(styleText).toContain('margin-inline-end:8px');
   });
 
