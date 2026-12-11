@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { clsx } from 'clsx';
-import { debounce } from 'throttle-debounce';
 
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
@@ -133,12 +132,11 @@ const Spin = React.forwardRef<SpinRef, SpinProps>((props, ref) => {
 
   React.useEffect(() => {
     if (customSpinning) {
-      const showSpinning = debounce(delay, () => {
+      const timer = setTimeout(() => {
         setSpinning(true);
-      });
-      showSpinning();
+      }, delay);
       return () => {
-        showSpinning?.cancel?.();
+        clearTimeout(timer);
       };
     }
 
