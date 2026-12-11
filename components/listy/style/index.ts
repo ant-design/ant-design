@@ -30,7 +30,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
   return {
     [componentCls]: {
       ...resetComponent(token),
-      position: 'relative',
+      '&, &-group-section': { position: 'relative' },
       // fix https://github.com/ant-design/ant-design/issues/59633
       ['--rc-virtual-list-scrollbar-bg' as const]: colorSplit,
 
@@ -47,19 +47,13 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
         paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
       },
 
-      '&-hoverable': {
-        [`${componentCls}-item`]: {
+      '&-hoverable &-item': {
           transition: `background-color ${token.motionDurationMid} ${token.motionEaseInOut}`,
-
-          '&:hover': {
-            backgroundColor: token.controlItemBgHover,
-          },
-        },
+        '&:hover': { backgroundColor: token.controlItemBgHover },
       },
 
       // ==================== Group header ====================
       '&-group-header': {
-        boxSizing: 'border-box',
         padding: `${unit(token.paddingXS)} ${unit(itemPaddingInline)}`,
         color: token.colorTextDescription,
         fontWeight: token.fontWeightStrong,
@@ -89,10 +83,6 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
           // Keep the sticky header clear of the virtual scrollbar.
           paddingInlineEnd: 8,
         },
-      },
-
-      '&-group-section': {
-        position: 'relative',
       },
 
       '&-scrollbar': {
