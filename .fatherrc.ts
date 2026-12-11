@@ -1,5 +1,38 @@
-import { defineConfig } from 'father';
 import path from 'node:path';
+import { buildSync } from 'esbuild';
+import { defineConfig } from 'father';
+
+// Group only SVG definitions reachable from the public entry, keeping separate package versions apart.
+function getIconGroups() {
+  const { metafile } = buildSync({
+    entryPoints: [path.resolve(__dirname, 'components/index.ts')],
+    bundle: true,
+    external: ['react', 'react-dom', 'dayjs'],
+    define: { 'process.env.NODE_ENV': '"production"' },
+    format: 'esm',
+    metafile: true,
+    write: false,
+    logLevel: 'silent',
+  });
+  const groups: Record<string, string[]> = {};
+  const { inputs } = Object.values(metafile.outputs)[0];
+  for (const [file, { bytesInOutput }] of Object.entries(inputs)) {
+    if (bytesInOutput && /\/@ant-design\/icons-svg\/es\/asn\/\w+\.js$/.test(file)) {
+      const directory = path.resolve(path.dirname(file));
+      groups[directory] ??= [];
+      groups[directory].push(path.basename(file, '.js'));
+    }
+  }
+  return groups;
+}
+
+const groupQuery = '?antd-umd-icons';
+const iconLoaders = [
+  {
+    loader: path.resolve(__dirname, 'scripts/group-icon-definitions.cjs'),
+    options: { groups: getIconGroups(), groupQuery },
+  },
+];
 
 const externalsConfig = {
   react: {
@@ -58,6 +91,15 @@ export default defineConfig({
     },
     bundler: 'utoopack',
     utoopack: {
+      module: {
+        rules: {
+          '**/@ant-design/icons-svg/es/asn/*.js': { condition: 'production', loaders: iconLoaders },
+          '**/@ant-design/icons-svg/es/index.js': {
+            condition: { all: ['production', { query: groupQuery }] },
+            loaders: iconLoaders,
+          },
+        },
+      },
       optimization: {
         concatenateModules: true,
       },
