@@ -67,9 +67,9 @@ const InternalListy = <T, K extends React.Key = React.Key>(
   const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
   const [, token] = useToken();
 
+  const listyToken = { ...token, ...token.Listy };
   const itemHeight =
-    token.fontHeight +
-    (token.Listy?.itemPaddingBlock ?? token.Listy?.paddingSM ?? token.paddingSM) * 2;
+    listyToken.fontHeight + (listyToken.itemPaddingBlock ?? listyToken.paddingSM) * 2;
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
   const styleRoot = useSemanticRootStyle(style);
