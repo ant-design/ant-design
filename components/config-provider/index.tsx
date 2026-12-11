@@ -228,7 +228,7 @@ export interface ConfigProviderProps {
   virtual?: boolean;
   /** @deprecated Please use `popupMatchSelectWidth` instead */
   dropdownMatchSelectWidth?: boolean;
-  popupMatchSelectWidth?: boolean;
+  popupMatchSelectWidth?: boolean | number;
   popupOverflow?: PopupOverflow;
   theme?: ThemeConfig;
   warning?: WarningContextProps;
