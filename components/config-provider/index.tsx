@@ -656,7 +656,7 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
 
   let childNode = (
     <>
-      <IconStyle iconPrefixCls={iconPrefixCls} csp={csp} />
+      {!mergedTheme?.zeroRuntime && <IconStyle iconPrefixCls={iconPrefixCls} csp={csp} />}
       <PropWarning dropdownMatchSelectWidth={dropdownMatchSelectWidth} />
       {children}
     </>
