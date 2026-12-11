@@ -93,7 +93,7 @@ describe('Listy', () => {
 
     expect(styleText).toContain('padding-inline-end:calc(');
     expect(styleText).toContain('+ 8px)');
-    expect(styleText).toContain('padding-inline-end:8px');
+    expect(styleText).toContain('margin-inline-end:8px');
   });
 
   it('does not reserve scrollbar width for non-virtual Listy', () => {
