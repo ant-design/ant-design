@@ -25,55 +25,36 @@ export interface ComponentToken {
 type ListyToken = FullToken<'Listy'>;
 
 const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
-  const {
-    componentCls,
-    itemPaddingBlock,
-    itemPaddingInline,
-    colorSplit,
-    colorFillAlter,
-    lineWidth,
-    lineType,
-    motionDurationMid,
-    motionEaseInOut,
-    controlItemBgHover,
-    paddingXS,
-    colorTextDescription,
-    fontWeightStrong,
-    colorBgContainer,
-    colorFillQuaternary,
-  } = token;
+  const { componentCls, itemPaddingBlock, itemPaddingInline, colorSplit, colorFillAlter } = token;
 
   return {
     [componentCls]: {
       ...resetComponent(token),
-      '&, &-group-section': { position: 'relative' },
+      position: 'relative',
       // fix https://github.com/ant-design/ant-design/issues/59633
       ['--rc-virtual-list-scrollbar-bg' as const]: colorSplit,
 
       // ======================== Item ========================
-      '&-item': {
+      [`${componentCls}-item`]: {
         padding: `${unit(itemPaddingBlock)} ${unit(itemPaddingInline)}`,
-        borderBottom: `${unit(lineWidth)} ${lineType} ${colorSplit}`,
+        borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${colorSplit}`,
       },
 
-      // The virtual scrollbar (8px) overlays the inline-end edge, so
-      // reserve its width on top of the row padding. Only virtual rows
-      // live inside the holder-inner. https://github.com/ant-design/ant-design/issues/59641
-      '&-holder-inner>*': {
-        paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
-      },
-
-      '&-hoverable &-item': {
-          transition: `background-color ${motionDurationMid} ${motionEaseInOut}`,
-        '&:hover': { backgroundColor: controlItemBgHover },
+      [`&${componentCls}-hoverable`]: {
+        [`${componentCls}-item`]: {
+          transition: `background-color ${token.motionDurationMid} ${token.motionEaseInOut}`,
+          '&:hover': {
+            backgroundColor: token.controlItemBgHover,
+          },
+        },
       },
 
       // ==================== Group header ====================
-      '&-group-header': {
-        padding: `${unit(paddingXS)} ${unit(itemPaddingInline)}`,
-        color: colorTextDescription,
-        fontWeight: fontWeightStrong,
-        backgroundColor: colorBgContainer,
+      [`${componentCls}-group-header`]: {
+        padding: `${unit(token.paddingXS)} ${unit(itemPaddingInline)}`,
+        color: token.colorTextDescription,
+        fontWeight: token.fontWeightStrong,
+        backgroundColor: token.colorBgContainer,
         backgroundImage: `linear-gradient(${colorFillAlter}, ${colorFillAlter})`,
 
         '&-sticky': {
@@ -87,7 +68,6 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
           position: 'absolute',
           top: 0,
           insetInline: 0,
-          transform: 'translateY(0)',
           pointerEvents: 'auto',
         },
 
@@ -97,16 +77,24 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
           overflow: 'hidden',
           pointerEvents: 'none',
           // Keep the sticky header clear of the virtual scrollbar.
-          paddingInlineEnd: 8,
+          marginInlineEnd: 8,
         },
       },
 
-      '&-scrollbar': {
+      [`${componentCls}-holder-inner>*`]: {
+        paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
+      },
+
+      [`${componentCls}-group-section`]: {
+        position: 'relative',
+      },
+
+      [`${componentCls}-scrollbar`]: {
         zIndex: 1,
         cursor: 'pointer',
 
         '&:hover': {
-          backgroundColor: colorFillQuaternary,
+          backgroundColor: token.colorFillQuaternary,
         },
       },
 
