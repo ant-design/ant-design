@@ -25,7 +25,23 @@ export interface ComponentToken {
 type ListyToken = FullToken<'Listy'>;
 
 const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
-  const { componentCls, itemPaddingBlock, itemPaddingInline, colorSplit, colorFillAlter } = token;
+  const {
+    componentCls,
+    itemPaddingBlock,
+    itemPaddingInline,
+    colorSplit,
+    colorFillAlter,
+    lineWidth,
+    lineType,
+    motionDurationMid,
+    motionEaseInOut,
+    controlItemBgHover,
+    paddingXS,
+    colorTextDescription,
+    fontWeightStrong,
+    colorBgContainer,
+    colorFillQuaternary,
+  } = token;
 
   return {
     [componentCls]: {
@@ -37,7 +53,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       // ======================== Item ========================
       '&-item': {
         padding: `${unit(itemPaddingBlock)} ${unit(itemPaddingInline)}`,
-        borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${colorSplit}`,
+        borderBottom: `${unit(lineWidth)} ${lineType} ${colorSplit}`,
       },
 
       // The virtual scrollbar (8px) overlays the inline-end edge, so
@@ -48,16 +64,16 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       },
 
       '&-hoverable &-item': {
-          transition: `background-color ${token.motionDurationMid} ${token.motionEaseInOut}`,
-        '&:hover': { backgroundColor: token.controlItemBgHover },
+          transition: `background-color ${motionDurationMid} ${motionEaseInOut}`,
+        '&:hover': { backgroundColor: controlItemBgHover },
       },
 
       // ==================== Group header ====================
       '&-group-header': {
-        padding: `${unit(token.paddingXS)} ${unit(itemPaddingInline)}`,
-        color: token.colorTextDescription,
-        fontWeight: token.fontWeightStrong,
-        backgroundColor: token.colorBgContainer,
+        padding: `${unit(paddingXS)} ${unit(itemPaddingInline)}`,
+        color: colorTextDescription,
+        fontWeight: fontWeightStrong,
+        backgroundColor: colorBgContainer,
         backgroundImage: `linear-gradient(${colorFillAlter}, ${colorFillAlter})`,
 
         '&-sticky': {
@@ -90,7 +106,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
         cursor: 'pointer',
 
         '&:hover': {
-          backgroundColor: token.colorFillQuaternary,
+          backgroundColor: colorFillQuaternary,
         },
       },
 
