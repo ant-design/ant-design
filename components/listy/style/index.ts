@@ -25,32 +25,29 @@ export interface ComponentToken {
 type ListyToken = FullToken<'Listy'>;
 
 const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
-  const { componentCls, itemPaddingBlock, itemPaddingInline } = token;
+  const { componentCls, itemPaddingBlock, itemPaddingInline, colorSplit, colorFillAlter } = token;
 
   return {
     [componentCls]: {
       ...resetComponent(token),
       position: 'relative',
       // fix https://github.com/ant-design/ant-design/issues/59633
-      ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
-      color: token.colorText,
-      fontSize: token.fontSize,
-      lineHeight: token.lineHeight,
+      ['--rc-virtual-list-scrollbar-bg' as const]: colorSplit,
 
       // ======================== Item ========================
-      [`${componentCls}-item`]: {
+      '&-item': {
         padding: `${unit(itemPaddingBlock)} ${unit(itemPaddingInline)}`,
-        borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${token.colorSplit}`,
+        borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${colorSplit}`,
       },
 
       // The virtual scrollbar (8px) overlays the inline-end edge, so
       // reserve its width on top of the row padding. Only virtual rows
       // live inside the holder-inner. https://github.com/ant-design/ant-design/issues/59641
-      [`${componentCls}-holder-inner>*`]: {
+      '&-holder-inner>*': {
         paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
       },
 
-      [`&${componentCls}-hoverable`]: {
+      '&-hoverable': {
         [`${componentCls}-item`]: {
           transition: `background-color ${token.motionDurationMid} ${token.motionEaseInOut}`,
 
@@ -61,13 +58,13 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       },
 
       // ==================== Group header ====================
-      [`${componentCls}-group-header`]: {
+      '&-group-header': {
         boxSizing: 'border-box',
         padding: `${unit(token.paddingXS)} ${unit(itemPaddingInline)}`,
         color: token.colorTextDescription,
         fontWeight: token.fontWeightStrong,
         backgroundColor: token.colorBgContainer,
-        backgroundImage: `linear-gradient(${token.colorFillAlter}, ${token.colorFillAlter})`,
+        backgroundImage: `linear-gradient(${colorFillAlter}, ${colorFillAlter})`,
 
         '&-sticky': {
           position: 'sticky',
@@ -94,11 +91,11 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
         },
       },
 
-      [`${componentCls}-group-section`]: {
+      '&-group-section': {
         position: 'relative',
       },
 
-      [`${componentCls}-scrollbar`]: {
+      '&-scrollbar': {
         zIndex: 1,
         cursor: 'pointer',
 
