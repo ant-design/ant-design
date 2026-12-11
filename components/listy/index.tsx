@@ -69,16 +69,17 @@ const InternalListy = <T, K extends React.Key = React.Key>(
 
   const itemHeight = token.fontHeight + (token.Listy?.itemPaddingBlock ?? token.paddingSM) * 2;
 
-  const contextStyleRoot = useSemanticRootStyle(contextStyle);
-  const styleRoot = useSemanticRootStyle(style);
-
   const [mergedClassNames, mergedStyles] = useMergeSemantic<
     ListySemanticAllType['classNames'],
     ListySemanticAllType['styles'],
     ListyProps
-  >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
-    props: props as unknown as ListyProps,
-  });
+  >(
+    [contextClassNames, classNames],
+    [contextStyles, useSemanticRootStyle(contextStyle), styles, useSemanticRootStyle(style)],
+    {
+      props: props as unknown as ListyProps,
+    },
+  );
 
   const rootClassNames = clsx(
     contextClassName,
@@ -99,7 +100,7 @@ const InternalListy = <T, K extends React.Key = React.Key>(
       ref={ref}
       prefixCls={prefixCls}
       direction={direction}
-      virtual={virtual ?? contextVirtual}
+      virtual={virtual ?? contextVirtual ?? false}
       itemHeight={itemHeight}
       classNames={{ ...mergedClassNames, root: rootClassNames }}
       styles={mergedStyles}
