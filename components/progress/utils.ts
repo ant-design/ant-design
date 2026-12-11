@@ -78,6 +78,9 @@ export const getSize = (
     } else if (Array.isArray(size)) {
       width = (size[0] ?? size[1] ?? 120) as number;
       height = (size[0] ?? size[1] ?? 120) as number;
+    } else {
+      width = size.width ?? size.height ?? 120;
+      height = size.width ?? size.height ?? 120;
     }
   }
   return [width, height];
