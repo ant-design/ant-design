@@ -40,6 +40,14 @@ const styles = createStaticStyles(({ cssVar, css }) => ({
     justify-content: center;
     height: 152px;
   `,
+  componentsOverviewImgFallback: css`
+      box-sizing: border-box;
+      max-width: 100%;
+      max-height: 100%;
+      padding: ${cssVar.paddingSM};
+      background: #fff;
+      border-radius: ${cssVar.borderRadiusLG};
+  `,
   componentsOverviewCard: css`
     cursor: pointer;
     transition: all 0.5s;
@@ -271,6 +279,11 @@ const Overview: React.FC = () => {
                               src={src}
                               alt={component.title}
                               title={component.title}
+                              className={
+                                isDark && !component.coverDark
+                                  ? styles.componentsOverviewImgFallback
+                                : undefined
+                              }
                               draggable={false}
                             />
                           )}
