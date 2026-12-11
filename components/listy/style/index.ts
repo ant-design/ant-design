@@ -82,7 +82,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       },
 
       [`${componentCls}-holder-inner>*`]: {
-        paddingInlineEnd: `calc(${unit(itemPaddingInline)} + 8px)`,
+        marginInlineEnd: 8,
       },
 
       [`${componentCls}-group-section`]: {
