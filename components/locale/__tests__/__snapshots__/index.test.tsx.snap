@@ -107843,7 +107843,7 @@ exports[`Locale Provider should display the text as fi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Tyhjennä"
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -108077,7 +108077,7 @@ exports[`Locale Provider should display the text as fi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Tyhjennä"
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -149605,7 +149605,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="साफ़ करें"
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -149839,7 +149839,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="साफ़ करें"
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -394200,7 +394200,7 @@ exports[`Locale Provider should display the text as tr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Temizle"
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -394434,7 +394434,7 @@ exports[`Locale Provider should display the text as tr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Temizle"
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >

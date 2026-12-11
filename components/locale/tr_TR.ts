@@ -19,7 +19,6 @@ const localeValues: Locale = {
     show: 'Göster',
     hide: 'Gizle',
     sortable: 'sıralanabilir',
-    clear: 'Temizle',
   },
   Table: {
     filterTitle: 'Filtre menüsü',
@@ -160,9 +159,6 @@ const localeValues: Locale = {
     transparent: 'Şeffaf',
     singleColor: 'Tek renk',
     gradientColor: 'Gradyan rengi',
-  },
-  Input: {
-    otpCell: 'Karakter ${index} / ${total}',
   },
 };
 

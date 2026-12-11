@@ -12,12 +12,10 @@ import elGR from '../el_GR';
 import enGB from '../en_GB';
 import esES from '../es_ES';
 import faIR from '../fa_IR';
-import fiFI from '../fi_FI';
 import frBE from '../fr_BE';
 import frCA from '../fr_CA';
 import glES from '../gl_ES';
 import heIL from '../he_IL';
-import hiIN from '../hi_IN';
 import hrHR from '../hr_HR';
 import huHU from '../hu_HU';
 import jaJP from '../ja_JP';
@@ -38,7 +36,6 @@ import sqAL from '../sq_AL';
 import srRS from '../sr_RS';
 import svSE from '../sv_SE';
 import thTH from '../th_TH';
-import trTR from '../tr_TR';
 import ukUA from '../uk_UA';
 import viVN from '../vi_VN';
 import zhHK from '../zh_HK';
@@ -49,6 +46,10 @@ import zhTW from '../zh_TW';
 // "Character 1 of 6") through useLocale's shallow en_US merge. Each touched
 // locale module must export both keys itself (own properties, not fallbacks),
 // and the otpCell label must keep the ${index} and ${total} placeholders.
+//
+// fi_FI, hi_IN and tr_TR are intentionally omitted here: their OTP cell
+// wording ("Merkki 1 / 6", "वर्ण 1 / 6", "Karakter 1 / 6") needs a native
+// review, so those locale files stay untouched in this PR.
 
 const locales: Array<[string, Record<string, any>]> = [
   ['ar_EG', arEG],
@@ -60,12 +61,10 @@ const locales: Array<[string, Record<string, any>]> = [
   ['en_GB', enGB],
   ['es_ES', esES],
   ['fa_IR', faIR],
-  ['fi_FI', fiFI],
   ['fr_BE', frBE],
   ['fr_CA', frCA],
   ['gl_ES', glES],
   ['he_IL', heIL],
-  ['hi_IN', hiIN],
   ['hr_HR', hrHR],
   ['hu_HU', huHU],
   ['ja_JP', jaJP],
@@ -86,7 +85,6 @@ const locales: Array<[string, Record<string, any>]> = [
   ['sr_RS', srRS],
   ['sv_SE', svSE],
   ['th_TH', thTH],
-  ['tr_TR', trTR],
   ['uk_UA', ukUA],
   ['vi_VN', viVN],
   ['zh_HK', zhHK],
