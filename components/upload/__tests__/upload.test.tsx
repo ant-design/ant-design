@@ -110,6 +110,29 @@ describe('Upload', () => {
     expect(done).toHaveBeenCalled();
   });
 
+  it('keeps the paths and modification dates of files selected for manual directory upload', async () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <Upload directory beforeUpload={() => false} onChange={onChange} />,
+    );
+    const paths = ['project/en/messages.json', 'project/fr/messages.json'];
+    const files = paths.map((path, index) => {
+      const file = new File(['{}'], 'messages.json', { lastModified: 1000 + index });
+      Object.defineProperty(file, 'webkitRelativePath', { value: path });
+      return file;
+    });
+
+    fireEvent.change(container.querySelector('input')!, { target: { files } });
+    await waitFakeTimer();
+
+    expect(
+      onChange.mock.calls.map(([{ file }]) => [file.webkitRelativePath, file.lastModified]),
+    ).toEqual([
+      [paths[0], 1000],
+      [paths[1], 1001],
+    ]);
+  });
+
   it('upload promise return file in beforeUpload', async () => {
     const done = jest.fn();
     const data = jest.fn();
