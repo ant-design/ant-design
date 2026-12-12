@@ -24319,7 +24319,7 @@ exports[`Locale Provider should display the text as bn-bd 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="পরিষ্কার করুন"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -24553,7 +24553,7 @@ exports[`Locale Provider should display the text as bn-bd 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="পরিষ্কার করুন"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -149496,7 +149496,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               type="button"
             >
               <span>
-                रद्द करना
+                रद्द करें
               </span>
             </button>
             <button
@@ -149504,7 +149504,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               type="button"
             >
               <span>
-                अच्छी तरह से
+                ठीक है
               </span>
             </button>
           </div>
@@ -149557,7 +149557,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
           class="ant-transfer-list-header-selected"
         >
           0
-          तत्त्व
+          आइटम
         </span>
         <span
           class="ant-transfer-list-header-title"
@@ -149791,7 +149791,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
           class="ant-transfer-list-header-selected"
         >
           0
-          तत्त्व
+          आइटम
         </span>
         <span
           class="ant-transfer-list-header-title"
@@ -151054,7 +151054,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               type="button"
             >
               <span>
-                रद्द करना
+                रद्द करें
               </span>
             </button>
             <button
@@ -151062,7 +151062,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               type="button"
             >
               <span>
-                अच्छी तरह से
+                ठीक है
               </span>
             </button>
           </div>
@@ -173466,7 +173466,7 @@ exports[`Locale Provider should display the text as id 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Hapus"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -173700,7 +173700,7 @@ exports[`Locale Provider should display the text as id 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Hapus"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -221192,7 +221192,7 @@ exports[`Locale Provider should display the text as ko 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="지우기"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -221426,7 +221426,7 @@ exports[`Locale Provider should display the text as ko 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="지우기"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -322614,7 +322614,7 @@ exports[`Locale Provider should display the text as pt-br 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Limpar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -322848,7 +322848,7 @@ exports[`Locale Provider should display the text as pt-br 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Limpar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >

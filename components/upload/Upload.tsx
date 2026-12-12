@@ -221,6 +221,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
         try {
           clone = new File([originFileObj], originFileObj.name, {
+            lastModified: originFileObj.lastModified,
             type: originFileObj.type,
           }) as any as UploadFile;
         } catch {
@@ -228,10 +229,15 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
             type: originFileObj.type,
           }) as any as UploadFile;
           clone.name = originFileObj.name;
-          clone.lastModifiedDate = new Date();
-          clone.lastModified = new Date().getTime();
+          clone.lastModified = originFileObj.lastModified ?? Date.now();
+          clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
         }
 
+        if (originFileObj.webkitRelativePath) {
+          Object.defineProperty(clone, 'webkitRelativePath', {
+            value: originFileObj.webkitRelativePath,
+          });
+        }
         clone.uid = fileObj.uid;
         triggerFileObj = clone;
       } else {
