@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FastColor } from '@ant-design/fast-color';
 import { createPortal } from 'react-dom';
 
 import type { InputProps, InputRef } from '..';
@@ -9,6 +10,7 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, waitFor } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import Form from '../../form';
+import theme from '../../theme';
 import { triggerFocus } from '../Input';
 
 describe('Input', () => {
@@ -677,6 +679,33 @@ describe('Input allowClear a11y', () => {
       </ConfigProvider>,
     );
     expect(container.querySelector('.ant-input-clear-icon')).toHaveAttribute('aria-label', 'Clear');
+  });
+
+  describe('clear icon contrast (WCAG 1.4.11)', () => {
+    // Contrast ratio of `color` (may be translucent) over the opaque `background`
+    const contrast = (color: string, background: string) => {
+      const fg = new FastColor(color).onBackground(background).getLuminance();
+      const bg = new FastColor(background).getLuminance();
+      return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+    };
+
+    it.each([
+      ['light', theme.defaultAlgorithm],
+      ['dark', theme.darkAlgorithm],
+    ])('uses a color with at least 3:1 against the input background (%s)', (_name, algorithm) => {
+      const token = theme.getDesignToken({ algorithm });
+      expect(contrast(token.colorIcon, token.colorBgContainer)).toBeGreaterThanOrEqual(3);
+    });
+
+    it('does not use the translucent quaternary text color in the default state', () => {
+      render(<Input allowClear defaultValue="a" />);
+      const css = Array.from(document.querySelectorAll('style'))
+        .map((style) => style.innerHTML)
+        .join('');
+      const rule = css.match(/.ant-input-clear-icon{[^}]*}/)?.[0] ?? '';
+      expect(rule).toContain('color:var(--ant-color-icon)');
+      expect(rule).not.toContain('--ant-color-text-quaternary');
+    });
   });
 
   it('should keep a custom clearIcon', () => {

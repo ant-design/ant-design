@@ -381,7 +381,8 @@ export const genAllowClearStyle: GenerateStyle<InputToken, CSSObject> = (token) 
       margin: 0,
       padding: 0,
       lineHeight: 0,
-      color: token.colorTextQuaternary,
+      // WCAG 1.4.11: the icon needs at least 3:1 against its background, `colorTextQuaternary` (25%) does not
+      color: token.colorIcon,
       fontSize: token.fontSizeIcon,
       verticalAlign: -1,
       // https://github.com/ant-design/ant-design/pull/18151
@@ -392,11 +393,11 @@ export const genAllowClearStyle: GenerateStyle<InputToken, CSSObject> = (token) 
       outline: 'none',
       backgroundColor: 'transparent',
       '&:hover': {
-        color: token.colorIcon,
+        color: token.colorIconHover,
       },
 
       '&:focus-visible': {
-        color: token.colorIcon,
+        color: token.colorIconHover,
         borderRadius: token.borderRadiusSM,
         ...genFocusOutline(token),
       },
