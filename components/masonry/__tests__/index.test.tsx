@@ -164,6 +164,26 @@ describe('Masonry', () => {
     expect(columnOrders[2]).toBe('1');
   });
 
+  it('should honor explicit heights and measure items without a height', async () => {
+    const { container } = render(
+      <DemoMasonry
+        columns={1}
+        items={[
+          { key: 'a', height: 200, data: 0 },
+          { key: 'b', height: 0, data: 80 },
+          { key: 'c', data: 100 },
+        ]}
+      />,
+    );
+    await resizeMasonry();
+
+    const items = container.querySelectorAll('.ant-masonry-item');
+    expect(items[0]).toHaveStyle({ height: '200px' });
+    expect(items[1]).toHaveStyle({ height: '0px', top: '200px' });
+    expect(items[2]).toHaveStyle({ top: '200px' });
+    expect(container.querySelector('.ant-masonry')).toHaveStyle({ height: '300px' });
+  });
+
   it('should rearrange after item update', async () => {
     const items = [20, 10, 30, 40, 10].map((height, index) => ({
       key: index,
