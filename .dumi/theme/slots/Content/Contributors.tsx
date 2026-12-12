@@ -110,6 +110,7 @@ const Contributors: React.FC<ContributorsProps> = (props) => {
 
   const title = formatMessage({ id: 'app.content.contributors' });
   const label = `${title} (${contributors.length})`;
+  const remainingCount = Math.max(0, contributors.length - 5);
 
   return (
     <div className={clsx({ [styles.listMobile]: isMobile })}>
@@ -129,7 +130,9 @@ const Contributors: React.FC<ContributorsProps> = (props) => {
           aria-haspopup="dialog"
           onClick={() => setOpen(true)}
         >
-          +{Math.max(0, contributors.length - 5)}
+          {remainingCount > 0
+            ? `+${remainingCount}`
+            : formatMessage({ id: 'app.content.contributors.all' })}
         </Button>
       </Flex>
       <Modal
