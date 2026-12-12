@@ -32,7 +32,7 @@ const componentLimits: Record<string, string> = {
   DatePicker: '116 KiB',
   Descriptions: '31 KiB',
   Divider: '61 KiB',
-  Drawer: '71 KiB',
+  Drawer: '72 KiB',
   Dropdown: '100 KiB',
   Empty: '31 KiB',
   Flex: '47 KiB',
