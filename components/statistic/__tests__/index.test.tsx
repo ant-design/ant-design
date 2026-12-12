@@ -328,11 +328,12 @@ describe('Statistic', () => {
     });
 
     describe('time finished', () => {
-      it('not call if time already passed', () => {
+      it('not call if time already passed', async () => {
         const now = Date.now() - 1000;
         const onFinish = jest.fn();
         render(<Statistic.Countdown value={now} onFinish={onFinish} />);
 
+        await waitFakeTimer();
         expect(onFinish).not.toHaveBeenCalled();
       });
 
