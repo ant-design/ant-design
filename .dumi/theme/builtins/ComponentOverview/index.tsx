@@ -15,6 +15,7 @@ import {
   Typography,
 } from 'antd';
 import { createStaticStyles, useTheme } from 'antd-style';
+import { clsx } from 'clsx';
 import { useIntl, useLocation, useSidebarData } from 'dumi';
 import debounce from 'lodash/debounce';
 import scrollIntoView from 'scroll-into-view-if-needed';
@@ -40,13 +41,13 @@ const styles = createStaticStyles(({ cssVar, css }) => ({
     justify-content: center;
     height: 152px;
   `,
-  componentsOverviewImgFallback: css`
-      box-sizing: border-box;
-      max-width: 100%;
-      max-height: 100%;
-      padding: ${cssVar.paddingSM};
-      background: #fff;
-      border-radius: ${cssVar.borderRadiusLG};
+  coverDarkImgFallback: css`
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: 100%;
+    padding: ${cssVar.paddingSM};
+    background-color: #fff;
+    border-radius: ${cssVar.borderRadiusLG};
   `,
   componentsOverviewCard: css`
     cursor: pointer;
@@ -279,12 +280,10 @@ const Overview: React.FC = () => {
                               src={src}
                               alt={component.title}
                               title={component.title}
-                              className={
-                                isDark && !component.coverDark
-                                  ? styles.componentsOverviewImgFallback
-                                : undefined
-                              }
                               draggable={false}
+                              className={clsx({
+                                [styles.coverDarkImgFallback]: isDark && !component.coverDark,
+                              })}
                             />
                           )}
                         </div>
