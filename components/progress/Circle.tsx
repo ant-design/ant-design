@@ -13,7 +13,8 @@ import type {
   ProgressProps,
   ProgressSemanticAllType,
 } from './progress';
-import { getPercentage, getSize, getStrokeColor } from './utils';
+import { CircleRailColorVar } from './style';
+import { getPercentage, getSize, getStrokeColor, validProgress } from './utils';
 
 const CIRCLE_MIN_STROKE_WIDTH = 3;
 
@@ -51,7 +52,9 @@ const Circle: React.FC<CircleProps> = (props) => {
 
   const { direction } = useComponentConfig('progress');
 
-  const mergedRailColor = railColor ?? trailColor;
+  // Stepped circles use the track class for the remaining steps too.
+  const mergedRailColor =
+    railColor ?? trailColor ?? (steps ? `var(${CircleRailColorVar})` : undefined);
 
   const [width, height] = getSize(size, 'circle');
 
@@ -60,7 +63,14 @@ const Circle: React.FC<CircleProps> = (props) => {
     strokeWidth = Math.max(getMinPercent(width), 6);
   }
 
-  const circleStyle: React.CSSProperties = { width, height, fontSize: width * 0.15 + 6 };
+  const percent = validProgress(props.percent);
+  const stepSuccessPercent = steps ? Math.min(percent, validProgress(success?.percent)) : 0;
+  const circleStyle: React.CSSProperties = {
+    width,
+    height,
+    fontSize: width * 0.15 + 6,
+    display: stepSuccessPercent > 0 ? 'grid' : undefined,
+  };
 
   const realGapDegree = React.useMemo<RcProgressProps['gapDegree']>(() => {
     // Support gapDeg = 0 when type = 'dashboard'
@@ -73,7 +83,6 @@ const Circle: React.FC<CircleProps> = (props) => {
     return undefined;
   }, [gapDegree, type]);
 
-  const percentArray = getPercentage(props);
   const gapPos: GapPosition | undefined = React.useMemo(() => {
     const mergedPlacement =
       (gapPlacement ?? gapPosition) || (type === 'dashboard' && 'bottom') || undefined;
@@ -98,27 +107,37 @@ const Circle: React.FC<CircleProps> = (props) => {
     classNames.body,
   );
 
-  const circleContent = (
-    <RCCircle
-      steps={steps}
-      percent={steps ? percentArray[1] : percentArray}
-      strokeWidth={strokeWidth}
-      railWidth={strokeWidth}
-      strokeColor={steps ? strokeColor[1] : strokeColor}
-      strokeLinecap={strokeLinecap}
-      railColor={mergedRailColor}
-      prefixCls={prefixCls}
-      gapDegree={realGapDegree}
-      gapPosition={gapPos}
-      classNames={omit(classNames, OMIT_SEMANTIC_NAMES)}
-      styles={omit(styles, OMIT_SEMANTIC_NAMES)}
-    />
-  );
+  const circleProps = {
+    steps,
+    style: stepSuccessPercent > 0 ? { gridArea: '1 / 1' } : undefined,
+    strokeWidth,
+    railWidth: strokeWidth,
+    strokeLinecap,
+    prefixCls,
+    gapDegree: realGapDegree,
+    gapPosition: gapPos,
+    classNames: omit(classNames, OMIT_SEMANTIC_NAMES),
+    styles: omit(styles, OMIT_SEMANTIC_NAMES),
+  };
 
   const smallCircle = width <= 20;
   const node = (
     <div className={wrapperClassName} style={{ ...circleStyle, ...styles.body }}>
-      {circleContent}
+      <RCCircle
+        {...circleProps}
+        percent={steps ? percent : getPercentage(props)}
+        strokeColor={steps ? strokeColor[1] : strokeColor}
+        railColor={mergedRailColor}
+      />
+      {/* RCCircle supports one active color per stepped circle. */}
+      {stepSuccessPercent > 0 && (
+        <RCCircle
+          {...circleProps}
+          percent={stepSuccessPercent}
+          strokeColor={strokeColor[0]}
+          railColor="transparent"
+        />
+      )}
       {!smallCircle && children}
     </div>
   );
