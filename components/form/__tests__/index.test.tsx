@@ -390,6 +390,22 @@ describe('Form', () => {
     expect(container.querySelector('.ant-form-item-extra')?.id).toBe('test_extra');
   });
 
+  it('links numeric help to the control alongside its own description and extra', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="test" help={0} extra="More">
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('#test_help')).toHaveTextContent('0');
+    expect(container.querySelector('input')).toHaveAttribute(
+      'aria-describedby',
+      'custom test_help test_extra',
+    );
+  });
+
   it('renders numeric zero as extra content and links it with aria-describedby', () => {
     const { container } = render(
       <Form>
@@ -867,6 +883,8 @@ describe('Form', () => {
       expect(container.querySelector('.ant-form-item')).toHaveClass('ant-form-item-has-error');
       expect(container.querySelector('.ant-form-item-with-help')).toBeTruthy();
       expect(container.querySelector('.ant-form-item-explain')?.textContent).toBe('');
+      expect(container.querySelector('input')).toHaveAttribute('aria-invalid', 'true');
+      expect(container.querySelector('input')).not.toHaveAttribute('aria-describedby');
     });
   });
 

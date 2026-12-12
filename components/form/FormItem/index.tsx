@@ -390,15 +390,19 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           }
           controlId = childProps.id;
 
+          // Explicit help replaces validation messages in ErrorList, even when hidden.
+          const hasHelp = isNonNullable(help)
+            ? isReactRenderable(help)
+            : mergedErrors.length > 0 || mergedWarnings.length > 0;
           const hasExtra = isReactRenderable(props.extra);
 
-          if (help || mergedErrors.length > 0 || mergedWarnings.length > 0 || hasExtra) {
+          if (hasHelp || hasExtra) {
             const describedbyArr: string[] = [];
             // The control's own `aria-describedby` comes first, Form.Item only appends to it.
             if (childProps['aria-describedby']) {
               describedbyArr.push(childProps['aria-describedby']);
             }
-            if (help || mergedErrors.length > 0 || mergedWarnings.length > 0) {
+            if (hasHelp) {
               describedbyArr.push(`${fieldId}_help`);
             }
             if (hasExtra) {
