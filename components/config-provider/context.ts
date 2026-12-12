@@ -625,7 +625,7 @@ export interface ConfigConsumerProps extends ConfigComponentProps {
   virtual?: boolean;
   locale?: Locale;
   direction?: DirectionType;
-  popupMatchSelectWidth?: boolean;
+  popupMatchSelectWidth?: boolean | number;
   popupOverflow?: PopupOverflow;
   theme?: ThemeConfig;
   warning?: WarningContextProps;

@@ -149496,7 +149496,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               type="button"
             >
               <span>
-                रद्द करना
+                रद्द करें
               </span>
             </button>
             <button
@@ -149504,7 +149504,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               type="button"
             >
               <span>
-                अच्छी तरह से
+                ठीक है
               </span>
             </button>
           </div>
@@ -149557,7 +149557,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
           class="ant-transfer-list-header-selected"
         >
           0
-          तत्त्व
+          आइटम
         </span>
         <span
           class="ant-transfer-list-header-title"
@@ -149791,7 +149791,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
           class="ant-transfer-list-header-selected"
         >
           0
-          तत्त्व
+          आइटम
         </span>
         <span
           class="ant-transfer-list-header-title"
@@ -151054,7 +151054,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               type="button"
             >
               <span>
-                रद्द करना
+                रद्द करें
               </span>
             </button>
             <button
@@ -151062,7 +151062,7 @@ exports[`Locale Provider should display the text as hi 1`] = `
               type="button"
             >
               <span>
-                अच्छी तरह से
+                ठीक है
               </span>
             </button>
           </div>
