@@ -708,7 +708,7 @@ exports[`Locale Provider > should display the text as ar 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="مسح"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -942,7 +942,7 @@ exports[`Locale Provider > should display the text as ar 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="مسح"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -4640,7 +4640,7 @@ exports[`Locale Provider > should display the text as bg 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Изчисти"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -4874,7 +4874,7 @@ exports[`Locale Provider > should display the text as bg 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Изчисти"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -8572,7 +8572,7 @@ exports[`Locale Provider > should display the text as by 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Ачысціць"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -8806,7 +8806,7 @@ exports[`Locale Provider > should display the text as by 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Ачысціць"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -10538,7 +10538,7 @@ exports[`Locale Provider > should display the text as ca 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Neteja"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -10772,7 +10772,7 @@ exports[`Locale Provider > should display the text as ca 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Neteja"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -14470,7 +14470,7 @@ exports[`Locale Provider > should display the text as da 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Ryd"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -14704,7 +14704,7 @@ exports[`Locale Provider > should display the text as da 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Ryd"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -18402,7 +18402,7 @@ exports[`Locale Provider > should display the text as el 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Εκκαθάριση"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -18636,7 +18636,7 @@ exports[`Locale Provider > should display the text as el 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Εκκαθάριση"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -24300,7 +24300,7 @@ exports[`Locale Provider > should display the text as es 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Borrar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -24534,7 +24534,7 @@ exports[`Locale Provider > should display the text as es 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Borrar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -26266,7 +26266,7 @@ exports[`Locale Provider > should display the text as es-us 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Borrar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -26500,7 +26500,7 @@ exports[`Locale Provider > should display the text as es-us 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Borrar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -32164,7 +32164,7 @@ exports[`Locale Provider > should display the text as fa 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="پاک کردن"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -32398,7 +32398,7 @@ exports[`Locale Provider > should display the text as fa 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="پاک کردن"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -34130,7 +34130,7 @@ exports[`Locale Provider > should display the text as fi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Tyhjennä"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -34364,7 +34364,7 @@ exports[`Locale Provider > should display the text as fi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Tyhjennä"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -36096,7 +36096,7 @@ exports[`Locale Provider > should display the text as fr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Effacer"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -36330,7 +36330,7 @@ exports[`Locale Provider > should display the text as fr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Effacer"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -38062,7 +38062,7 @@ exports[`Locale Provider > should display the text as fr 2`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Effacer"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -38296,7 +38296,7 @@ exports[`Locale Provider > should display the text as fr 2`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Effacer"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -43960,7 +43960,7 @@ exports[`Locale Provider > should display the text as gl 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Limpar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -44194,7 +44194,7 @@ exports[`Locale Provider > should display the text as gl 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Limpar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -45926,7 +45926,7 @@ exports[`Locale Provider > should display the text as he 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="נקה"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -46160,7 +46160,7 @@ exports[`Locale Provider > should display the text as he 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="נקה"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -47892,7 +47892,7 @@ exports[`Locale Provider > should display the text as hi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="साफ़ करें"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -48126,7 +48126,7 @@ exports[`Locale Provider > should display the text as hi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="साफ़ करें"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -49858,7 +49858,7 @@ exports[`Locale Provider > should display the text as hr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Očisti"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -50092,7 +50092,7 @@ exports[`Locale Provider > should display the text as hr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Očisti"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -51824,7 +51824,7 @@ exports[`Locale Provider > should display the text as hu 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Törlés"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -52058,7 +52058,7 @@ exports[`Locale Provider > should display the text as hu 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Törlés"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -61654,7 +61654,7 @@ exports[`Locale Provider > should display the text as ja 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="クリア"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -61888,7 +61888,7 @@ exports[`Locale Provider > should display the text as ja 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="クリア"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -77380,7 +77380,7 @@ exports[`Locale Provider > should display the text as lt 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Valyti"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -77614,7 +77614,7 @@ exports[`Locale Provider > should display the text as lt 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Valyti"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -79346,7 +79346,7 @@ exports[`Locale Provider > should display the text as lv 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Notīrīt"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -79580,7 +79580,7 @@ exports[`Locale Provider > should display the text as lv 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Notīrīt"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -81312,7 +81312,7 @@ exports[`Locale Provider > should display the text as mk 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Избриши"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -81546,7 +81546,7 @@ exports[`Locale Provider > should display the text as mk 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Избриши"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -89176,7 +89176,7 @@ exports[`Locale Provider > should display the text as ms-my 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Kosongkan"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -89410,7 +89410,7 @@ exports[`Locale Provider > should display the text as ms-my 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Kosongkan"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -93108,7 +93108,7 @@ exports[`Locale Provider > should display the text as nb 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Tøm"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -93342,7 +93342,7 @@ exports[`Locale Provider > should display the text as nb 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Tøm"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -97040,7 +97040,7 @@ exports[`Locale Provider > should display the text as nl 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Wissen"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -97274,7 +97274,7 @@ exports[`Locale Provider > should display the text as nl 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Wissen"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -99006,7 +99006,7 @@ exports[`Locale Provider > should display the text as nl-be 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Wissen"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -99240,7 +99240,7 @@ exports[`Locale Provider > should display the text as nl-be 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Wissen"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -100972,7 +100972,7 @@ exports[`Locale Provider > should display the text as pl 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Wyczyść"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -101206,7 +101206,7 @@ exports[`Locale Provider > should display the text as pl 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Wyczyść"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -102938,7 +102938,7 @@ exports[`Locale Provider > should display the text as pt 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Limpar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -103172,7 +103172,7 @@ exports[`Locale Provider > should display the text as pt 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Limpar"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -106870,7 +106870,7 @@ exports[`Locale Provider > should display the text as ro 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Șterge"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -107104,7 +107104,7 @@ exports[`Locale Provider > should display the text as ro 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Șterge"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -108836,7 +108836,7 @@ exports[`Locale Provider > should display the text as ru 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Очистить"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -109070,7 +109070,7 @@ exports[`Locale Provider > should display the text as ru 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Очистить"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -112768,7 +112768,7 @@ exports[`Locale Provider > should display the text as sk 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Vymazať"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -113002,7 +113002,7 @@ exports[`Locale Provider > should display the text as sk 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Vymazať"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -114734,7 +114734,7 @@ exports[`Locale Provider > should display the text as sl 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Počisti"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -114968,7 +114968,7 @@ exports[`Locale Provider > should display the text as sl 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Počisti"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -116700,7 +116700,7 @@ exports[`Locale Provider > should display the text as sq 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Pastro"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -116934,7 +116934,7 @@ exports[`Locale Provider > should display the text as sq 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Pastro"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -118666,7 +118666,7 @@ exports[`Locale Provider > should display the text as sr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Očisti"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -118900,7 +118900,7 @@ exports[`Locale Provider > should display the text as sr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Očisti"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -120632,7 +120632,7 @@ exports[`Locale Provider > should display the text as sv 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Rensa"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -120866,7 +120866,7 @@ exports[`Locale Provider > should display the text as sv 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Rensa"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -124564,7 +124564,7 @@ exports[`Locale Provider > should display the text as th 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="ล้าง"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -124798,7 +124798,7 @@ exports[`Locale Provider > should display the text as th 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="ล้าง"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -128496,7 +128496,7 @@ exports[`Locale Provider > should display the text as tr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Temizle"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -128730,7 +128730,7 @@ exports[`Locale Provider > should display the text as tr 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Temizle"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -130462,7 +130462,7 @@ exports[`Locale Provider > should display the text as uk 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Очистити"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -130696,7 +130696,7 @@ exports[`Locale Provider > should display the text as uk 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Очистити"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -136360,7 +136360,7 @@ exports[`Locale Provider > should display the text as vi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Xóa"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -136594,7 +136594,7 @@ exports[`Locale Provider > should display the text as vi 1`] = `
               class="ant-input-suffix"
             >
               <button
-                aria-label="Clear"
+                aria-label="Xóa"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
