@@ -75,12 +75,10 @@ export const getSize = (
       [width, height] = size === 'small' ? [60, 60] : [120, 120];
     } else if (isNumber(size)) {
       [width, height] = [size, size];
-    } else if (Array.isArray(size)) {
-      width = (size[0] ?? size[1] ?? 120) as number;
-      height = (size[0] ?? size[1] ?? 120) as number;
     } else {
-      width = size.width ?? size.height ?? 120;
-      height = size.width ?? size.height ?? 120;
+      width = height = ((Array.isArray(size)
+        ? (size[0] ?? size[1])
+        : (size.width ?? size.height)) ?? 120) as number;
     }
   }
   return [width, height];
