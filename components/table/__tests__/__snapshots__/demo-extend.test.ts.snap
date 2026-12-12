@@ -2220,10 +2220,11 @@ Array [
                               tabindex="0"
                             >
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-London"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -2234,6 +2235,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -2265,10 +2267,11 @@ Array [
                                 />
                               </div>
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-New York"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -2279,6 +2282,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -3629,10 +3633,11 @@ Array [
                               tabindex="0"
                             >
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-gte35"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -3643,6 +3648,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -3674,10 +3680,11 @@ Array [
                                 />
                               </div>
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-lt18"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -3688,6 +3695,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -6780,10 +6788,11 @@ Array [
                               tabindex="0"
                             >
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-London"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -6794,6 +6803,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -6825,10 +6835,11 @@ Array [
                                 />
                               </div>
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-New York"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -6839,6 +6850,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -11724,10 +11736,11 @@ exports[`renders components/table/demo/filter-in-tree.tsx extend context correct
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-London"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -11738,6 +11751,7 @@ exports[`renders components/table/demo/filter-in-tree.tsx extend context correct
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -11769,10 +11783,11 @@ exports[`renders components/table/demo/filter-in-tree.tsx extend context correct
                               />
                             </div>
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-New York"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -11783,6 +11798,7 @@ exports[`renders components/table/demo/filter-in-tree.tsx extend context correct
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -12508,10 +12524,11 @@ exports[`renders components/table/demo/filter-search.tsx extend context correctl
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-London"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -12522,6 +12539,7 @@ exports[`renders components/table/demo/filter-search.tsx extend context correctl
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -12553,10 +12571,11 @@ exports[`renders components/table/demo/filter-search.tsx extend context correctl
                               />
                             </div>
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-New York"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -12567,6 +12586,7 @@ exports[`renders components/table/demo/filter-search.tsx extend context correctl
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -14289,10 +14309,11 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -14303,6 +14324,7 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -14334,10 +14356,11 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
                               />
                             </div>
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-John"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -14348,6 +14371,7 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -15777,10 +15801,11 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -15791,6 +15816,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -15822,10 +15848,11 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                               />
                             </div>
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Jim"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -15836,6 +15863,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -15919,10 +15947,11 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                   role="menu"
                                 >
                                   <li
+                                    aria-checked="false"
                                     aria-describedby="test-id"
                                     class="ant-dropdown-menu-item"
                                     data-menu-id="rc-menu-uuid-test-id-Green"
-                                    role="menuitem"
+                                    role="menuitemcheckbox"
                                     tabindex="-1"
                                   >
                                     <span
@@ -15933,6 +15962,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                       >
                                         <span
                                           class="ant-checkbox ant-wave-target"
+                                          inert=""
                                         >
                                           <input
                                             class="ant-checkbox-input"
@@ -15964,10 +15994,11 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                     />
                                   </div>
                                   <li
+                                    aria-checked="false"
                                     aria-describedby="test-id"
                                     class="ant-dropdown-menu-item"
                                     data-menu-id="rc-menu-uuid-test-id-Black"
-                                    role="menuitem"
+                                    role="menuitemcheckbox"
                                     tabindex="-1"
                                   >
                                     <span
@@ -15978,6 +16009,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                       >
                                         <span
                                           class="ant-checkbox ant-wave-target"
+                                          inert=""
                                         >
                                           <input
                                             class="ant-checkbox-input"
@@ -16179,10 +16211,11 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-London"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -16193,6 +16226,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -16224,10 +16258,11 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                               />
                             </div>
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-New York"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -16238,6 +16273,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -17517,10 +17553,11 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                             tabindex="0"
                           >
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Joe"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -17531,6 +17568,7 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -17562,10 +17600,11 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                               />
                             </div>
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Category 1"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -17576,6 +17615,7 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -17607,10 +17647,11 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                               />
                             </div>
                             <li
+                              aria-checked="false"
                               aria-describedby="test-id"
                               class="ant-dropdown-menu-item"
                               data-menu-id="rc-menu-uuid-test-id-Category 2"
-                              role="menuitem"
+                              role="menuitemcheckbox"
                               tabindex="-1"
                             >
                               <span
@@ -17621,6 +17662,7 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                                 >
                                   <span
                                     class="ant-checkbox ant-wave-target"
+                                    inert=""
                                   >
                                     <input
                                       class="ant-checkbox-input"
@@ -24038,10 +24080,11 @@ Array [
                               tabindex="0"
                             >
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-Joe"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -24052,6 +24095,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -24083,10 +24127,11 @@ Array [
                                 />
                               </div>
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-Jim"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -24097,6 +24142,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -24375,10 +24421,11 @@ Array [
                               tabindex="0"
                             >
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-London"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -24389,6 +24436,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
@@ -24420,10 +24468,11 @@ Array [
                                 />
                               </div>
                               <li
+                                aria-checked="false"
                                 aria-describedby="test-id"
                                 class="ant-dropdown-menu-item"
                                 data-menu-id="rc-menu-uuid-test-id-New York"
-                                role="menuitem"
+                                role="menuitemcheckbox"
                                 tabindex="-1"
                               >
                                 <span
@@ -24434,6 +24483,7 @@ Array [
                                   >
                                     <span
                                       class="ant-checkbox ant-wave-target"
+                                      inert=""
                                     >
                                       <input
                                         class="ant-checkbox-input"
