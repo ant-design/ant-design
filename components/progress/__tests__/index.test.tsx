@@ -365,6 +365,14 @@ describe('Progress', () => {
       width: '60px',
       height: '20px',
     });
+    expect(container.querySelectorAll('.ant-progress-circle .ant-progress-body')[0]).toHaveStyle({
+      width: '60px',
+      height: '60px',
+    });
+    expect(container.querySelectorAll('.ant-progress-circle .ant-progress-body')[1]).toHaveStyle({
+      width: '60px',
+      height: '60px',
+    });
   });
 
   it('should support string width in `size` for line progress', () => {
