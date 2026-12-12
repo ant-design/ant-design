@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'הצג',
     hide: 'הסתר',
     sortable: 'ניתן למיין',
+    clear: 'נקה',
   },
   Table: {
     filterTitle: 'תפריט סינון',
@@ -159,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'שקוף',
     singleColor: 'צבע יחיד',
     gradientColor: 'צבע שיפוע',
+  },
+  Input: {
+    otpCell: 'תו ${index} מתוך ${total}',
   },
 };
 
