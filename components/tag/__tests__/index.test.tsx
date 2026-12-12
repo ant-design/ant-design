@@ -199,6 +199,14 @@ describe('Tag', () => {
     });
   });
 
+  it('should render numeric 0 as icon', () => {
+    const { container } = render(<Tag icon={0}>Text</Tag>);
+    const tag = container.querySelector('.ant-tag')!;
+    expect(tag.textContent).toBe('0Text');
+    expect(tag.firstChild?.textContent).toBe('0');
+    expect(tag.lastElementChild?.textContent).toBe('Text');
+  });
+
   describe('CheckableTag', () => {
     it('support onChange', () => {
       const onChange = jest.fn();

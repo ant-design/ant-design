@@ -57,7 +57,9 @@ interface SegmentedLabeledOptionWithIcon<ValueType = RcSegmentedValue>
 function isSegmentedLabeledOptionWithIcon(
   option: SegmentedRawOption | SegmentedLabeledOptionWithIcon | SegmentedLabeledOptionWithoutIcon,
 ): option is SegmentedLabeledOptionWithIcon {
-  return isPlainObject(option) && !!(option as SegmentedLabeledOptionWithIcon)?.icon;
+  return (
+    isPlainObject(option) && isReactRenderable((option as SegmentedLabeledOptionWithIcon)?.icon)
+  );
 }
 
 export type SegmentedLabeledOption<ValueType = RcSegmentedValue> =
