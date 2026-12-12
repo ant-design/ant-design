@@ -2,12 +2,16 @@ import { isValidElement, useMemo } from 'react';
 
 import type { PreviewConfig } from '..';
 import type { MaskType } from '../../_util/hooks';
-import { isPlainObject } from '../../_util/is';
+import { isNumber, isPlainObject, isString } from '../../_util/is';
 import { devUseWarning } from '../../_util/warning';
 import type { GroupPreviewConfig } from '../PreviewGroup';
 
+// The legacy `mask` as ReactNode, which is now `cover`
+const isLegacyCover = (mask?: MaskType | React.ReactNode) =>
+  isValidElement(mask) || isString(mask) || isNumber(mask);
+
 function normalizeMask(mask?: MaskType | React.ReactNode) {
-  if (isValidElement(mask)) {
+  if (isLegacyCover(mask)) {
     return [mask, undefined];
   }
   if (typeof mask === 'boolean' || isPlainObject(mask)) {
@@ -95,7 +99,7 @@ export default function usePreviewConfig<T extends PreviewConfig | GroupPreviewC
         warning.deprecated(!(deprecatedName in rawPreviewConfig), deprecatedName, newName);
       });
       warning(
-        !isValidElement(rawPreviewConfig.mask),
+        !isLegacyCover(rawPreviewConfig.mask),
         'deprecated',
         '`mask` used as ReactNode is deprecated. Please use `cover` instead.',
       );
