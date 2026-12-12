@@ -86,6 +86,80 @@ describe('ConfigProvider.Icon', () => {
     expect(container.querySelector('#zero-runtime')?.innerHTML).toBe('true');
   });
 
+  it('skips runtime icon reset styles when zeroRuntime is enabled', () => {
+    render(
+      <StyleProvider cache={createCache()}>
+        <ConfigProvider theme={{ zeroRuntime: true }}>
+          <SmileOutlined />
+        </ConfigProvider>
+      </StyleProvider>,
+    );
+
+    const styles = Array.from(document.querySelectorAll('style'));
+    expect(styles.some((style) => style.innerHTML.includes('.anticon'))).toBeFalsy();
+    expect(styles.some((style) => style.innerHTML.includes('loadingCircle'))).toBeFalsy();
+  });
+
+  it('skips runtime icon reset styles in nested ConfigProvider inheriting zeroRuntime', () => {
+    render(
+      <StyleProvider cache={createCache()}>
+        <ConfigProvider theme={{ zeroRuntime: true }}>
+          <ConfigProvider>
+            <ConfigProvider theme={{ inherit: false }}>
+              <SmileOutlined />
+            </ConfigProvider>
+          </ConfigProvider>
+        </ConfigProvider>
+      </StyleProvider>,
+    );
+
+    const styles = Array.from(document.querySelectorAll('style'));
+    expect(styles.some((style) => style.innerHTML.includes('.anticon'))).toBeFalsy();
+    expect(styles.some((style) => style.innerHTML.includes('loadingCircle'))).toBeFalsy();
+  });
+
+  it('supports dynamically toggling zeroRuntime for icon reset styles', () => {
+    const cache = createCache();
+    const { rerender } = render(
+      <StyleProvider cache={cache}>
+        <ConfigProvider theme={{ zeroRuntime: true }}>
+          <SmileOutlined />
+        </ConfigProvider>
+      </StyleProvider>,
+    );
+
+    expect(
+      Array.from(document.querySelectorAll('style')).some(
+        (style) =>
+          style.innerHTML.includes('.anticon') || style.innerHTML.includes('loadingCircle'),
+      ),
+    ).toBeFalsy();
+
+    rerender(
+      <StyleProvider cache={cache}>
+        <ConfigProvider theme={{ zeroRuntime: false }}>
+          <SmileOutlined />
+        </ConfigProvider>
+      </StyleProvider>,
+    );
+
+    const cssinjsStyles = Array.from(
+      document.querySelectorAll('style:not([rc-util-key="@ant-design-icons"])'),
+    );
+    expect(cssinjsStyles.some((style) => style.innerHTML.includes('.anticon'))).toBeTruthy();
+    expect(cssinjsStyles.some((style) => style.innerHTML.includes('loadingCircle'))).toBeTruthy();
+
+    expect(() => {
+      rerender(
+        <StyleProvider cache={cache}>
+          <ConfigProvider theme={{ zeroRuntime: true }}>
+            <SmileOutlined />
+          </ConfigProvider>
+        </StyleProvider>,
+      );
+    }).not.toThrow();
+  });
+
   it('does not rewrite icon runtime style when cssinjs layer is enabled', () => {
     render(<SmileOutlined />);
 

@@ -6,9 +6,9 @@ title: 阴影
 
 阴影来源于现实生活的反映物体与物体之间距离的物理现象。在界面中，我们往往通过模拟元素的投影直截了当的来告诉用户，元素之间的高度距离与层次关系。
 
-## 高度
+## 高度 {#height}
 
-阴影是由两个不同阶层的平面产生，且强度由两者之间的距离决定。所以物体的高度直接影响物体的阴影，对象离地面越远阴影越大，模糊值越高。我们将系统分为无、低、中、高四个 UI 层级，各自分布在不同的高度层级，阴影属性也有所不同。
+物体离下方的平面越远，阴影越大，边缘也越柔和。下图用无、低、中、高四种高度说明元素之间的位置和运动关系。不同高度的元素可以使用相同的阴影。
 
 <div>
 <img class="preview-img no-padding" src="https://gw.alipayobjects.com/mdn/rms_08e378/afts/img/A*o-OFQK5hJP0AAAAAAAAAAABkARQnAQ" alt="高度">
@@ -38,7 +38,7 @@ title: 阴影
 <img class="preview-img no-padding" src="https://gw.alipayobjects.com/mdn/rms_08e378/afts/img/A*4pFoR4gWL2oAAAAAAAAAAABkARQnAQ" alt="高度">
 </div>
 
-## 光源
+## 光源 {#light-source}
 
 阴影的方向是由光源与物体的相对位置所决定的。假定光源所处高度不变，光源与物体的距离和物体与阴影的距离成正比。光源越远，则阴影距离物体越远。阴影的方向在界面里通常使用 `X, Y` 坐标轴来表示。
 
@@ -46,7 +46,7 @@ title: 阴影
 <img class="preview-img no-padding" src="https://gw.alipayobjects.com/mdn/rms_08e378/afts/img/A*KgGmQ79c38oAAAAAAAAAAABkARQnAQ" alt="光源">
 </div>
 
-## 阴影值
+## 阴影值 {#shadow-values}
 
 综上可知。阴影由光照而产生。主要影响其值的是物体高度与光源位置：
 
@@ -61,13 +61,23 @@ title: 阴影
 - 阴影向左：主要应用于右边导航栏、抽屉组件或固定表格栏
 - 阴影向右：主要应用于左边导航栏、抽屉组件或固定表格栏
 
-阴影是模拟的真实世界的反馈，Ant Design 为了更符合真实阴影，在 4.0 中采用了三层阴影的表达方式，让阴影更柔和，更符合真实状态。
+### 常用阴影设计表 {#common-shadow-usage-design-table}
+
+从 Ant Design 5 开始，常用阴影按用途分为两级。常驻页面的组件用较浅的阴影与背景分隔，弹出层用较明显的阴影与触发元素或周围内容分隔。每个 CSS 值都叠加了三道阴影，使边缘更柔和。
+
+| 用途 | 设计 Token | 默认亮色主题的值 |
+| --- | --- | --- |
+| 常驻页面，如无边框卡片 | `boxShadowTertiary` | `0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px 0 rgba(0, 0, 0, 0.03)` |
+| 弹出层，如下拉菜单或对话框 | `boxShadowSecondary`（下拉菜单）、`boxShadow`（对话框） | `0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05)` |
+
+表中列出当前版本的默认值。可通过[主题 Token](/docs/react/customize-theme-cn#aliastoken) 获取当前主题的实际值。
+
+<details>
+<summary>Ant Design 4 的阴影层级和 Less 变量</summary>
 
 <div>
 <img class="preview-img no-padding" src="https://gw.alipayobjects.com/mdn/rms_08e378/afts/img/A*1oijTJh2HEIAAAAAAAAAAABkARQnAQ" alt="阴影值">
 </div>
-
-### 常用阴影设计表
 
 **第一层：**
 
@@ -344,3 +354,5 @@ title: 阴影
     </tr>
   </tbody>
 </table>
+
+</details>
