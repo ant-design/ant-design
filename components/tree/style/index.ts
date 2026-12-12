@@ -57,6 +57,11 @@ export interface ComponentToken extends TreeSharedToken {
    * @descEN Background color of selected directory node
    */
   directoryNodeSelectedBg: string;
+  /**
+   * @desc 虚拟树滚动条滑块背景色，默认取 colorSplit
+   * @descEN Background of the virtual tree scrollbar thumb. Defaults to colorSplit.
+   */
+  treeScrollBg: string;
 }
 
 // ============================ Keyframes =============================
@@ -132,7 +137,7 @@ export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => 
     [treeCls]: {
       ...resetComponent(token),
       // fix https://github.com/ant-design/ant-design/issues/50316
-      ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
+      ['--rc-virtual-list-scrollbar-bg' as const]: token.treeScrollBg,
       background: token.colorBgContainer,
       borderRadius: token.borderRadius,
       transition: `background-color ${token.motionDurationSlow}`,
@@ -485,7 +490,7 @@ export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => 
 // ============================== Merged ==============================
 export const genTreeStyle = (
   prefixCls: string,
-  token: AliasToken & TreeSharedToken & CSSUtil,
+  token: AliasToken & TreeSharedToken & CSSUtil & Partial<ComponentToken>,
   /**
    * @descCN 是否启用目录树样式
    * @descEN Whether to enable directory style
@@ -502,6 +507,7 @@ export const genTreeStyle = (
     treeCls,
     treeNodeCls,
     treeNodePadding,
+    treeScrollBg: token.treeScrollBg ?? token.colorSplit,
   });
 
   return [
@@ -534,6 +540,7 @@ export const prepareComponentToken: GetDefaultToken<'Tree'> = (token) => {
     ...initComponentToken(token),
     directoryNodeSelectedColor: colorTextLightSolid,
     directoryNodeSelectedBg: colorPrimary,
+    treeScrollBg: token.colorSplit,
   };
 };
 
