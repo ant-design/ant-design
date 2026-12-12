@@ -51,6 +51,7 @@ exports[`Alert > custom action 1`] = `
     </button>
   </div>
   <button
+    aria-label="Close"
     class="ant-alert-close-icon"
     type="button"
   >
