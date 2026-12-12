@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Pokaż',
     hide: 'Ukryj',
     sortable: 'sortowalne',
+    clear: 'Wyczyść',
   },
   Table: {
     filterTitle: 'Menu filtra',
@@ -162,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Przezroczysty',
     singleColor: 'Pojedynczy kolor',
     gradientColor: 'Kolor gradientowy',
+  },
+  Input: {
+    otpCell: 'Znak ${index} z ${total}',
   },
 };
 

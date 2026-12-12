@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Hiển thị',
     hide: 'Ẩn',
     sortable: 'có thể sắp xếp được',
+    clear: 'Xóa',
   },
   Table: {
     filterTitle: 'Bộ lọc',
@@ -162,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Trong suốt',
     singleColor: 'Màu đơn',
     gradientColor: 'Màu chuyển sắc',
+  },
+  Input: {
+    otpCell: 'Ký tự thứ ${index} trên ${total}',
   },
 };
 

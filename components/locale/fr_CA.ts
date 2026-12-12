@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Masquer',
     placeholder: 'Veuillez sélectionner',
     sortable: 'triable',
+    clear: 'Effacer',
   },
   Table: {
     filterTitle: 'Filtrer',
@@ -162,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparente',
     singleColor: 'Couleur unique',
     gradientColor: 'Couleur dégradée',
+  },
+  Input: {
+    otpCell: 'Caractère ${index} sur ${total}',
   },
 };
 

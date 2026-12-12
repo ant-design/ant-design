@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'نمایش',
     hide: 'مخفی کردن',
     sortable: 'قابل مرتب سازی',
+    clear: 'پاک کردن',
   },
   Table: {
     filterTitle: 'منوی فیلتر',
@@ -162,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'تک‌رنگ',
     gradientColor: 'گرادینت',
+  },
+  Input: {
+    otpCell: 'کاراکتر ${index} از ${total}',
   },
 };
 

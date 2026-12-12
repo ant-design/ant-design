@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'إظهار',
     hide: 'إخفاء',
     sortable: 'قابل للفرز',
+    clear: 'مسح',
   },
   Table: {
     filterTitle: 'الفلاتر',
@@ -162,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'لون واحد',
     gradientColor: 'تدرج لوني',
+  },
+  Input: {
+    otpCell: 'الحرف ${index} من ${total}',
   },
 };
 
