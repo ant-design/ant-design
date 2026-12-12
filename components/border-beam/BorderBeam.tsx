@@ -17,7 +17,10 @@ import type { BorderBeamColor } from './util';
 export type { BorderBeamColor, BorderBeamGradient } from './util';
 
 const getInset = (width: number | string) => {
-  return isString(width) ? `calc(-1 * ${width})` : `-${width}px`;
+  if (isString(width)) {
+    return `calc(-1 * ${width})`;
+  }
+  return width < 0 ? `${-width}px` : `-${width}px`;
 };
 
 export interface BorderBeamItem {
