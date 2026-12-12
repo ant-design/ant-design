@@ -177,26 +177,44 @@ describe('Progress', () => {
   });
 
   it.each(['circle', 'dashboard'] as const)(
-    'counts completed steps using the total percent for %s',
+    'distinguishes successful, active and remaining steps for %s',
     (type) => {
-      const renderProgress = (percent: number, success: number) => (
+      const { container, rerender } = render(
+        <Progress type={type} steps={10} percent={70} success={{ percent: 40 }} />,
+      );
+      const strokes = () =>
+        Array.from(container.querySelectorAll('svg.ant-progress-circle'), (svg) =>
+          Array.from(svg.querySelectorAll('circle'), (step) => step.style.stroke),
+        );
+      const colors = (count: number, color: string) => Array.from({ length: count }, () => color);
+      expect(strokes()).toEqual([
+        [...colors(7, ''), ...colors(3, 'var(--progress-circle-rail-color)')],
+        [...colors(4, '#52C41A'), ...colors(6, 'transparent')],
+      ]);
+
+      rerender(
         <Progress
           type={type}
-          steps={10}
-          percent={percent}
-          success={{ percent: success }}
+          steps={{ count: 10, gap: 4 }}
+          percent={70}
+          success={{ percent: 40, strokeColor: 'green' }}
           strokeColor="blue"
           railColor="gray"
-        />
+        />,
       );
-      const { container, rerender } = render(renderProgress(70, 40));
-      const filled = () =>
-        Array.from(container.querySelectorAll('circle')).filter(
-          (step) => step.style.stroke === 'blue',
-        );
-      expect(filled()).toHaveLength(7);
-      rerender(renderProgress(100, 100));
-      expect(filled()).toHaveLength(10);
+      expect(strokes()).toEqual([
+        [...colors(7, 'blue'), ...colors(3, 'gray')],
+        [...colors(4, 'green'), ...colors(6, 'transparent')],
+      ]);
+
+      rerender(<Progress type={type} steps={10} percent={100} success={{ percent: 100 }} />);
+      expect(strokes()[1]).toEqual(colors(10, '#52C41A'));
+
+      rerender(<Progress type={type} steps={10} percent={30} success={{ percent: 80 }} />);
+      expect(strokes()[1]).toEqual([...colors(3, '#52C41A'), ...colors(7, 'transparent')]);
+
+      rerender(<Progress type={type} steps={10} percent={0} />);
+      expect(strokes()).toEqual([colors(10, 'var(--progress-circle-rail-color)')]);
     },
   );
 
