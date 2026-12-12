@@ -430,6 +430,35 @@ describe('Form', () => {
     );
   });
 
+  it('input element should keep its own aria-describedby and append the help and extra id', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="test" help="This is a help" extra="This is a extra message">
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+    expect(container.querySelector('input')?.getAttribute('aria-describedby')).toBe(
+      'custom test_help test_extra',
+    );
+  });
+
+  it('input element should keep its own aria-describedby when there are errors', async () => {
+    const { container } = pureRender(
+      <Form>
+        <Form.Item name="test" rules={[{ len: 3 }, { type: 'number' }]}>
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+
+    await changeValue(0, 'Invalid number');
+
+    expect(container.querySelector('input')?.getAttribute('aria-describedby')).toBe(
+      'custom test_help',
+    );
+  });
+
   describe('scrollToField', () => {
     const test = (name: string, genForm: () => any) => {
       it(name, () => {

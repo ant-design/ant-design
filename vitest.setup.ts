@@ -158,17 +158,16 @@ export function fillWindowEnv(window: Window | DOMWindow) {
     win.dispatchEvent(new Event('resize'));
   };
   win.scrollTo = () => {};
-  if (!win.matchMedia) {
-    Object.defineProperty(win, 'matchMedia', {
-      writable: true,
-      configurable: true,
-      value: vi.fn((query: string) => ({
-        matches: query.includes('max-width'),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      })),
-    });
-  }
+  // 即使 jsdom 提供了 matchMedia，也保持测试默认使用 xs 断点。
+  Object.defineProperty(win, 'matchMedia', {
+    writable: true,
+    configurable: true,
+    value: vi.fn((query: string) => ({
+      matches: query.includes('max-width'),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })),
+  });
   win.AnimationEvent = win.AnimationEvent || (win.Event as any);
   win.TransitionEvent = win.TransitionEvent || (win.Event as any);
   Object.defineProperty(win, 'TextEncoder', { writable: true, value: util.TextEncoder });
