@@ -88,7 +88,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>((props, ref
         // 此处类型自动推导为 string
         return (
           <Radio
-            key={option.toString()}
+            key={`${typeof option}:${String(option)}`}
             prefixCls={prefixCls}
             disabled={disabled}
             value={option}
@@ -101,7 +101,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>((props, ref
       // 此处类型自动推导为 { label: string value: string }
       return (
         <Radio
-          key={`radio-group-value-options-${option.value}`}
+          key={`radio-group-value-options-${typeof option.value}:${String(option.value)}`}
           prefixCls={prefixCls}
           disabled={option.disabled || disabled}
           value={option.value}

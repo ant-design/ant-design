@@ -1,6 +1,6 @@
 {
   "name": "antd",
-  "version": "6.7.2",
+  "version": "6.7.3",
   "description": "An enterprise-class UI design language and React components implementation",
   "license": "MIT",
   "funding": {
@@ -158,8 +158,7 @@
     "@rc-component/util": "^1.14.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.11",
-    "scroll-into-view-if-needed": "^3.2.1",
-    "throttle-debounce": "^5.0.2"
+    "scroll-into-view-if-needed": "^3.2.1"
   },
   "devDependencies": {
     "@ant-design/compatible": "^5.1.4",
@@ -221,7 +220,6 @@
     "@types/react-highlight-words": "^0.20.1",
     "@types/semver": "^7.7.1",
     "@types/spinnies": "^0.5.3",
-    "@types/throttle-debounce": "^5.0.2",
     "adm-zip": "^0.6.0",
     "ajv": "^8.20.0",
     "ali-oss": "^6.23.0",

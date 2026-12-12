@@ -43,7 +43,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | styles | Customize inline style for each semantic structure inside the Statistic component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | suffix | The suffix node of value | ReactNode | - |  | × |
 | title | Display title | ReactNode | - |  | × |
-| value | Display value | string \| number | - |  | × |
+| value | Display value | string \| number | 0 |  | × |
 | ~~valueStyle~~ | Set value section style, please use `styles.content` instead | CSSProperties | - |  | × |
 
 #### Statistic.Countdown <Badge type="error">Deprecated</Badge>
