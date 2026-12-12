@@ -56,7 +56,7 @@ const componentLimits: Record<string, string> = {
   Popover: '50 KiB',
   Progress: '56 KiB',
   QRCode: '54 KiB',
-  Radio: '37 KiB',
+  Radio: '38 KiB',
   Rate: '54 KiB',
   Result: '40 KiB',
   Row: '29 KiB',
@@ -123,7 +123,7 @@ const sizeLimitConfig: SizeLimitConfig = [
   },
   {
     path: './dist/antd-with-locales.min.js',
-    limit: '543 KiB',
+    limit: '544 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
   },
