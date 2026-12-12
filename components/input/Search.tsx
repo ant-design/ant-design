@@ -4,7 +4,13 @@ import { composeRef, omit, pickAttrs } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import fallbackProp from '../_util/fallbackProp';
-import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import {
+  mergeClassNames,
+  mergeStyles,
+  resolveStyleOrClass,
+  useMergeSemantic,
+  useSemanticRootStyle,
+} from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { cloneElement } from '../_util/reactNode';
 import Button from '../button/Button';
@@ -55,6 +61,7 @@ export interface SearchProps extends InputProps {
   ) => void;
   searchIcon?: React.ReactNode;
   enterButton?: React.ReactNode;
+  enterButtonProps?: ButtonProps;
   loading?: boolean;
   onPressEnter?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   classNames?: InputSearchSemanticAllType['classNamesAndFn'];
@@ -70,6 +77,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
     size: customizeSize,
     style,
     enterButton = false,
+    enterButtonProps: customizeEnterButtonProps,
     searchIcon: customizeSearchIcon,
     addonAfter,
     loading,
@@ -180,6 +188,13 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
   const btnClassName = clsx(btnPrefixCls, {
     [`${btnPrefixCls}-${variant}`]: variant,
   });
+  const {
+    classNames: enterButtonClassNames,
+    styles: enterButtonStyles,
+    className: enterButtonClassName,
+    onClick: onEnterButtonClick,
+    ...restEnterButtonProps
+  } = customizeEnterButtonProps || {};
 
   let button: React.ReactNode;
   const enterButtonAsElement = (enterButton || {}) as React.ReactElement;
@@ -217,15 +232,27 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
   } else {
     button = (
       <Button
-        classNames={mergedClassNames.button}
-        styles={mergedStyles.button}
-        className={btnClassName}
+        {...restEnterButtonProps}
+        classNames={(info) =>
+          mergeClassNames(
+            {},
+            mergedClassNames.button,
+            resolveStyleOrClass(enterButtonClassNames, info),
+          )
+        }
+        styles={(info) =>
+          mergeStyles(mergedStyles.button, resolveStyleOrClass(enterButtonStyles, info))
+        }
+        className={clsx(btnClassName, enterButtonClassName)}
         color={enterButton ? 'primary' : 'default'}
         size={size}
         disabled={disabled}
         key="enterButton"
         onMouseDown={onMouseDown}
-        onClick={onSearch}
+        onClick={(e) => {
+          onEnterButtonClick?.(e);
+          onSearch(e);
+        }}
         loading={loading}
         icon={searchIcon}
         variant={
