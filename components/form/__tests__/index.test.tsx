@@ -1,7 +1,8 @@
 import type { ChangeEventHandler } from 'react';
 import React, { version as ReactVersion, useEffect, useRef, useState } from 'react';
-import { AlertFilled } from '@ant-design/icons';
+import { createPortal } from 'react-dom';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
+import { AlertFilled } from '@ant-design/icons';
 import { clsx } from 'clsx';
 import scrollIntoView from 'scroll-into-view-if-needed';
 
@@ -509,6 +510,258 @@ describe('Form', () => {
       formInstance.scrollToField('test');
       expect(scrollIntoView).toHaveBeenCalledWith(input, expect.any(Object));
     });
+
+    // https://github.com/ant-design/ant-design/issues/30048
+    const RefLessInput = ({ id }: { id?: string }) => <input type="text" id={id} />;
+
+    it.each([Input, RefLessInput])('should scroll to a field in an iframe', (Control) => {
+      const iframe = document.createElement('iframe');
+      document.body.appendChild(iframe);
+      const iframeDoc = iframe.contentDocument!;
+      const scroll = jest.fn();
+      iframeDoc.documentElement.scroll = scroll;
+
+      let formInstance: FormInstance;
+      const Demo = () => {
+        const [form] = Form.useForm();
+        formInstance = form;
+        return (
+          <>
+            <input id="frame_test" />
+            {createPortal(
+              <Form form={form} name="frame">
+                <Form.Item name="test">
+                  <Control />
+                </Form.Item>
+              </Form>,
+              iframeDoc.body,
+            )}
+          </>
+        );
+      };
+
+      const { unmount } = render(<Demo />);
+      try {
+        const field = iframeDoc.getElementById('frame_test')!;
+        jest.spyOn(field, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 900, 80, 20));
+
+        formInstance!.scrollToField('test', { block: 'start', behavior: 'smooth' });
+        expect(scrollIntoView).not.toHaveBeenCalled();
+        expect(scroll).toHaveBeenCalledWith({ top: 900, left: 0, behavior: 'smooth' });
+
+        formInstance!.focusField('test');
+        expect(iframeDoc.activeElement).toBe(field);
+      } finally {
+        unmount();
+        iframe.remove();
+      }
+    });
+
+    it('should honor a scroll boundary and custom behavior in an iframe', () => {
+      const iframe = document.createElement('iframe');
+      document.body.appendChild(iframe);
+      const iframeDoc = iframe.contentDocument!;
+      const viewportScroll = jest.fn();
+      iframeDoc.documentElement.scroll = viewportScroll;
+      const formRef = React.createRef<FormInstance>();
+      const { unmount } = render(
+        createPortal(
+          <Form ref={formRef} name="frame">
+            <div id="scroll-boundary" style={{ overflow: 'auto' }}>
+              <Form.Item name="test">
+                <Input />
+              </Form.Item>
+            </div>
+          </Form>,
+          iframeDoc.body,
+        ),
+      );
+
+      try {
+        const boundary = iframeDoc.getElementById('scroll-boundary')!;
+        const field = iframeDoc.getElementById('frame_test')!;
+        const boundaryScroll = jest.fn();
+        boundary.scroll = boundaryScroll;
+        Object.defineProperties(boundary, {
+          clientHeight: { value: 100 },
+          clientWidth: { value: 100 },
+          offsetHeight: { value: 100 },
+          offsetWidth: { value: 100 },
+          scrollHeight: { value: 500 },
+          scrollWidth: { value: 100 },
+        });
+        jest.spyOn(boundary, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 100));
+        const measureField = jest.spyOn(field, 'getBoundingClientRect');
+        measureField.mockReturnValue(new DOMRect(0, 200, 50, 20));
+        const behavior = jest.fn();
+        const shouldContinue = jest.fn((element: Element) => element !== boundary);
+
+        formRef.current!.scrollToField('test', { block: 'start', boundary, behavior });
+        expect(behavior).toHaveBeenLastCalledWith([{ el: boundary, top: 200, left: 0 }]);
+        formRef.current!.scrollToField('test', {
+          block: 'start',
+          boundary: shouldContinue,
+          behavior,
+        });
+        expect(shouldContinue).toHaveBeenLastCalledWith(boundary);
+        expect(behavior).toHaveBeenCalledTimes(2);
+        expect(behavior).toHaveBeenLastCalledWith([{ el: boundary, top: 200, left: 0 }]);
+        expect(boundaryScroll).not.toHaveBeenCalled();
+        expect(viewportScroll).not.toHaveBeenCalled();
+
+        formRef.current!.scrollToField('test', { block: 'start', boundary });
+        expect(boundaryScroll).toHaveBeenCalledWith({ top: 200, left: 0, behavior: undefined });
+        expect(viewportScroll).not.toHaveBeenCalled();
+
+        measureField.mockReturnValue(new DOMRect(0, 25, 50, 20));
+        formRef.current!.scrollToField('test', { block: 'start', boundary, behavior });
+        expect(behavior).toHaveBeenLastCalledWith([]);
+        formRef.current!.scrollToField('test', {
+          block: 'start',
+          boundary,
+          behavior,
+          scrollMode: 'always',
+        });
+        expect(behavior).toHaveBeenLastCalledWith([{ el: boundary, top: 25, left: 0 }]);
+      } finally {
+        unmount();
+        iframe.remove();
+      }
+    });
+
+    it.each(['container', 'viewport'])('should scroll left in an RTL iframe %s', (target) => {
+      const iframe = document.createElement('iframe');
+      document.body.appendChild(iframe);
+      const iframeDoc = iframe.contentDocument!;
+      const isViewport = target === 'viewport';
+      const root = iframeDoc.documentElement;
+      if (isViewport) {
+        root.style.direction = 'rtl';
+        Object.defineProperty(iframe.contentWindow, 'innerWidth', { value: 100 });
+      }
+      const formRef = React.createRef<FormInstance>();
+      const { unmount } = render(
+        createPortal(
+          <Form ref={formRef} name="frame">
+            <div id="scroll-container" style={{ direction: 'rtl', overflow: 'auto' }}>
+              <Form.Item name="test">
+                <Input />
+              </Form.Item>
+            </div>
+          </Form>,
+          iframeDoc.body,
+        ),
+      );
+
+      try {
+        const scroller = isViewport ? root : iframeDoc.getElementById('scroll-container')!;
+        const field = iframeDoc.getElementById('frame_test')!;
+        const scroll = jest.fn();
+        scroller.scroll = scroll;
+        Object.defineProperties(scroller, {
+          clientHeight: { value: 100 },
+          clientWidth: { value: 100 },
+          scrollWidth: { value: 300 },
+        });
+        jest.spyOn(scroller, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 100));
+        const measureField = jest.spyOn(field, 'getBoundingClientRect');
+        measureField.mockReturnValue(new DOMRect(-150, 20, 50, 20));
+        const behavior = jest.fn();
+
+        formRef.current!.scrollToField('test', { boundary: scroller, behavior });
+        expect(behavior).toHaveBeenCalledWith([{ el: scroller, top: 0, left: -150 }]);
+
+        measureField.mockReturnValue(new DOMRect(-250, 20, 50, 20));
+        formRef.current!.scrollToField('test', { boundary: scroller });
+        expect(scroll).toHaveBeenCalledWith({ top: 0, left: -200, behavior: undefined });
+      } finally {
+        unmount();
+        iframe.remove();
+      }
+    });
+
+    it.each([
+      {
+        scenario: 'an outer container clips a field visible in an inner container',
+        innerTop: 120,
+        fieldTop: 130,
+        outerScrollable: true,
+        expected: [{ container: 'outer', top: 50 }],
+      },
+      {
+        scenario: 'an inner scroll moves the field outside the viewport',
+        innerTop: 581,
+        fieldTop: 580,
+        outerScrollable: false,
+        expected: [
+          { container: 'inner', top: 399 },
+          { container: 'viewport', top: 1 },
+        ],
+      },
+      {
+        scenario: 'an inner scroll brings the field inside the viewport',
+        innerTop: 480,
+        fieldTop: 590,
+        outerScrollable: false,
+        expected: [{ container: 'inner', top: 430 }],
+      },
+    ])(
+      'should scroll only as needed when $scenario',
+      ({ innerTop, fieldTop, outerScrollable, expected }) => {
+        const iframe = document.createElement('iframe');
+        document.body.appendChild(iframe);
+        const iframeDoc = iframe.contentDocument!;
+        Object.defineProperty(iframe.contentWindow, 'innerHeight', { value: 600 });
+        const formRef = React.createRef<FormInstance>();
+        const { unmount } = render(
+          createPortal(
+            <Form ref={formRef} name="frame">
+              <div id="outer" style={{ overflow: outerScrollable ? 'auto' : 'visible' }}>
+                <div id="inner" style={{ overflow: 'auto' }}>
+                  <Form.Item name="test">
+                    <Input />
+                  </Form.Item>
+                </div>
+              </div>
+            </Form>,
+            iframeDoc.body,
+          ),
+        );
+
+        try {
+          const outer = iframeDoc.getElementById('outer')!;
+          const inner = iframeDoc.getElementById('inner')!;
+          const field = iframeDoc.getElementById('frame_test')!;
+          for (const [container, top] of [
+            [outer, 0],
+            [inner, innerTop],
+          ] as const) {
+            Object.defineProperties(container, {
+              clientHeight: { value: 100 },
+              clientWidth: { value: 100 },
+              scrollHeight: { value: 800 },
+            });
+            jest
+              .spyOn(container, 'getBoundingClientRect')
+              .mockReturnValue(new DOMRect(0, top, 100, 100));
+          }
+          inner.scrollTop = 400;
+          jest
+            .spyOn(field, 'getBoundingClientRect')
+            .mockReturnValue(new DOMRect(0, fieldTop, 50, 20));
+          const behavior = jest.fn((actions: { el: Element; top: number }[]) =>
+            actions.map(({ el, top }) => ({ container: el.id || 'viewport', top })),
+          );
+
+          formRef.current!.scrollToField('test', { behavior });
+
+          expect(behavior).toHaveReturnedWith(expected);
+        } finally {
+          unmount();
+          iframe.remove();
+        }
+      },
+    );
   });
 
   describe('scrollToField with focus', () => {

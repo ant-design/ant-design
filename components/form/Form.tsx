@@ -239,6 +239,13 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   );
 
   const nativeElementRef = React.useRef<FormRef>(null);
+  const setFormRef = React.useCallback(
+    (instance: FormRef | null) => {
+      nativeElementRef.current = instance;
+      __INTERNAL__.nativeElement = instance?.nativeElement;
+    },
+    [__INTERNAL__],
+  );
   React.useImperativeHandle(ref, () => ({
     ...wrapForm,
     nativeElement: nativeElementRef.current?.nativeElement,
@@ -287,7 +294,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
                   name={name}
                   onFinishFailed={onInternalFinishFailed}
                   form={wrapForm}
-                  ref={nativeElementRef}
+                  ref={setFormRef}
                   style={mergedStyles?.root}
                   className={formClassName}
                 />
