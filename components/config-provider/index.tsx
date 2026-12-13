@@ -173,16 +173,7 @@ export const configConsumerProps = [
 const PASSED_PROPS: Exclude<
   keyof ConfigConsumerProps,
   'rootPrefixCls' | 'getPrefixCls' | 'warning'
->[] = [
-  'getTargetContainer',
-  'getPopupContainer',
-  'renderEmpty',
-  'input',
-  'pagination',
-  'form',
-  'select',
-  'button',
-];
+>[] = ['getPopupContainer', 'renderEmpty', 'input', 'pagination', 'form', 'select', 'button'];
 
 export interface ConfigProviderProps {
   getTargetContainer?: () => HTMLElement | Window | ShadowRoot;
@@ -372,6 +363,7 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
   const {
     children,
     csp: customCsp,
+    getTargetContainer: customGetTargetContainer,
     autoInsertSpaceInButton,
     alert,
     affix,
@@ -496,6 +488,19 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
   const iconPrefixCls = customIconPrefixCls || parentContext.iconPrefixCls || defaultIconPrefixCls;
   const csp = customCsp || parentContext.csp;
 
+  const getTargetContainer = React.useMemo(() => {
+    if (!customGetTargetContainer) {
+      return undefined;
+    }
+
+    return () => {
+      const target = customGetTargetContainer();
+      return typeof ShadowRoot !== 'undefined' && target instanceof ShadowRoot
+        ? target.host
+        : target;
+    };
+  }, [customGetTargetContainer]);
+
   const mergedTheme = useTheme(theme, parentContext.theme, { prefixCls: getPrefixCls('') });
 
   if (process.env.NODE_ENV !== 'production') {
@@ -504,6 +509,7 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
 
   const baseConfig = {
     csp,
+    getTargetContainer,
     autoInsertSpaceInButton,
     alert,
     affix,
