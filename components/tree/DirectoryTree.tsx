@@ -8,7 +8,6 @@ import type { BasicDataNode, DataNode, EventDataNode } from '@rc-component/tree'
 import { useControlledState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { isHTMLElement } from '../_util/is';
 import { ConfigContext } from '../config-provider';
 import type { AntdTreeNodeAttribute, TreeProps } from './Tree';
 import Tree from './Tree';
@@ -88,7 +87,7 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
   );
 
   const rootRef = React.useRef<HTMLDivElement>(null);
-  const fileDropNodesRef = React.useRef(new WeakMap<HTMLElement, DataNode>());
+  const fileDropNodesRef = React.useRef(new WeakMap<Element, DataNode>());
   const [fileDropNode, setFileDropNode] = React.useState<DataNode | null>(null);
 
   const onExpand = (
@@ -189,7 +188,8 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
   );
 
   const getFileDropNode = (target: EventTarget | null) => {
-    let element = isHTMLElement(target) ? target : null;
+    // `target` may be an SVG element (e.g. an icon path) inside a custom title
+    let element = target instanceof Element ? target : null;
 
     while (element && element !== rootRef.current) {
       const node = fileDropNodesRef.current.get(element);
