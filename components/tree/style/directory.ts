@@ -1,4 +1,5 @@
 import type { CSSObject } from '@ant-design/cssinjs';
+
 import type { TreeToken } from '.';
 
 // ============================ Directory =============================
@@ -8,20 +9,12 @@ export const genDirectoryStyle = ({
   directoryNodeSelectedBg,
   directoryNodeSelectedColor,
   motionDurationMid,
-  motionDurationSlow,
   borderRadius,
   controlItemBgHover,
-  paddingXXS,
-  paddingXS,
 }: TreeToken): CSSObject => ({
-  [`${treeCls}-file-drop-target`]: {
-    padding: `${paddingXXS}px ${paddingXS}px`,
+  [`${treeCls}-file-drop-target-active`]: {
     borderRadius,
-    transition: `background ${motionDurationSlow}`,
-
-    '&-active': {
-      background: controlItemBgHover,
-    },
+    background: controlItemBgHover,
   },
 
   [`${treeCls}${treeCls}-directory ${treeNodeCls}`]: {

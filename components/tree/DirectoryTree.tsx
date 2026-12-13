@@ -16,7 +16,7 @@ import { calcRangeKeys, convertDirectoryKeysToNodes } from './utils/dictUtil';
 export type ExpandAction = false | 'click' | 'doubleClick';
 
 export interface DirectoryTreeFileDropInfo<T extends BasicDataNode = DataNode> {
-  event: React.DragEvent<HTMLDivElement>;
+  event: React.DragEvent<HTMLElement>;
   node: T;
   files: FileList;
 }
@@ -86,8 +86,6 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
     props.expandedKeys,
   );
 
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const fileDropNodesRef = React.useRef(new WeakMap<Element, DataNode>());
   const [fileDropNode, setFileDropNode] = React.useState<DataNode | null>(null);
 
   const onExpand = (
@@ -166,7 +164,7 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
   const { getPrefixCls, direction } = React.useContext(ConfigContext);
 
   const {
-    allowFileDrop = false,
+    allowFileDrop,
     prefixCls: customizePrefixCls,
     className,
     showIcon = true,
@@ -187,67 +185,36 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
     className,
   );
 
-  const getFileDropNode = (target: EventTarget | null) => {
-    // `target` may be an SVG element (e.g. an icon path) inside a custom title
-    let element = target instanceof Element ? target : null;
-
-    while (element && element !== rootRef.current) {
-      const node = fileDropNodesRef.current.get(element);
-      if (node) {
-        return node;
+  const getFileDropProps = (node: DataNode | null = null) => {
+    const handleDrag = (event: React.DragEvent<HTMLElement>) => {
+      const { dataTransfer } = event;
+      const { files, types } = dataTransfer;
+      if (!files.length && !types.includes('Files')) {
+        return;
       }
-      element = element.parentElement;
-    }
 
-    return null;
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (event.type === 'drop') {
+        setFileDropNode(null);
+        if (node && files.length) {
+          onFileDropCallback?.({ event, node, files });
+        }
+      } else {
+        dataTransfer.dropEffect = 'copy';
+        setFileDropNode(node);
+      }
+    };
+
+    return { onDragOver: handleDrag, onDrop: handleDrag };
   };
 
-  const isFileDrag = (event: React.DragEvent<HTMLDivElement>) =>
-    Array.from(event.dataTransfer.types).includes('Files') || event.dataTransfer.files.length > 0;
-
-  const onFileDragOver = (event: React.DragEvent<HTMLDivElement>) => {
-    if (!isFileDrag(event)) {
-      return;
-    }
-
-    event.preventDefault();
-    event.stopPropagation();
-    event.dataTransfer.dropEffect = 'copy';
-    setFileDropNode(getFileDropNode(event.target));
-  };
-
-  const onFileDragLeave = (event: React.DragEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-      setFileDropNode(null);
-    }
-  };
-
-  const onFileDrop = (event: React.DragEvent<HTMLDivElement>) => {
-    if (!isFileDrag(event)) {
-      return;
-    }
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    const node = getFileDropNode(event.target);
-    setFileDropNode(null);
-
-    if (node && event.dataTransfer.files.length > 0) {
-      onFileDropCallback?.({ event, node, files: event.dataTransfer.files });
-    }
-  };
-
+  const targetCls = `${prefixCls}-file-drop-target`;
   const renderFileDropTitle = (node: DataNode) => (
     <span
-      className={clsx(`${prefixCls}-file-drop-target`, {
-        [`${prefixCls}-file-drop-target-active`]: fileDropNode === node,
-      })}
-      ref={(element) => {
-        if (element) {
-          fileDropNodesRef.current.set(element, node);
-        }
-      }}
+      {...getFileDropProps(node)}
+      className={clsx(targetCls, fileDropNode === node && `${targetCls}-active`)}
     >
       {titleRender ? titleRender(node) : (Reflect.get(node, titleField) as React.ReactNode)}
     </span>
@@ -259,7 +226,7 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
       ref={ref}
       blockNode
       {...restProps}
-      draggable={allowFileDrop ? false : restProps.draggable}
+      draggable={!allowFileDrop && restProps.draggable}
       showIcon={showIcon}
       expandAction={expandAction}
       prefixCls={prefixCls}
@@ -276,11 +243,13 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
   if (allowFileDrop) {
     return (
       <div
-        ref={rootRef}
+        {...getFileDropProps()}
         className={`${prefixCls}-directory-file-drop`}
-        onDragOver={onFileDragOver}
-        onDragLeave={onFileDragLeave}
-        onDrop={onFileDrop}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setFileDropNode(null);
+          }
+        }}
       >
         {treeNode}
       </div>
