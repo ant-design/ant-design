@@ -96,6 +96,10 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*HdS6Q5vUCDcAAA
 | --- | --- | --- | --- | --- | --- |
 | hasSider | 表示子元素里有 Sider，一般不用指定。可用于服务端渲染时避免样式闪动 | boolean | - |  | × |
 
+### Layout.Header
+
+顶部布局。通过 `theme` 设置顶部主题颜色，可选 `light` 或 `dark`（默认 `dark`），与 Layout.Sider 的 `theme` 一致。`6.8.0` 起支持。
+
 ### Layout.Sider
 
 侧边栏。

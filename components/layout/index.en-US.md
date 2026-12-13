@@ -95,6 +95,10 @@ The wrapper.
 | --- | --- | --- | --- | --- | --- |
 | hasSider | Whether contain Sider in children, don't have to assign it normally. Useful in ssr avoid style flickering | boolean | - |  | × |
 
+### Layout.Header
+
+The top bar. Set `theme` to `light` or `dark` (default `dark`) to choose the color theme of the header, like `theme` of Layout.Sider. Supported since `6.8.0`.
+
 ### Layout.Sider
 
 The sidebar.
