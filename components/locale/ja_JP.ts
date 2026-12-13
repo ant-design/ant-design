@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: '表示',
     hide: '非表示',
     sortable: '並べ替え可能',
+    clear: 'クリア',
   },
   Table: {
     filterTitle: 'フィルター',
@@ -162,6 +163,9 @@ const localeValues: Locale = {
     transparent: '透明',
     singleColor: '単色',
     gradientColor: 'グラデーション',
+  },
+  Input: {
+    otpCell: '${total}文字中の${index}文字目',
   },
 };
 

@@ -15,6 +15,49 @@ tag: vVERSION
 
 ---
 
+## 6.7.3
+
+`2026-12-07`
+
+- Table
+  - 🐞 Fix Table header misalignment when scrolling horizontally to the end with a fixed header. [#59963](https://github.com/ant-design/ant-design/pull/59963) [@QDyanbing](https://github.com/QDyanbing)
+  - ⌨️ Fix keyboard focus landing on controls inside Table's hidden measurement row. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/table#1525](https://github.com/react-component/table/pull/1525) [@liliang-cn](https://github.com/liliang-cn)
+  - 🐞 Fix Table not rendering `summary` when it returns `0`. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/table#1511](https://github.com/react-component/table/pull/1511) [@QDyanbing](https://github.com/QDyanbing)
+- Steps
+  - 🐞 Fix Steps rendering and styling when `items[].icon` is `0`. [#59977](https://github.com/ant-design/ant-design/pull/59977) [react-component/steps#399](https://github.com/react-component/steps/pull/399) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 Fix Steps throwing an error when clicking an item with `onClick` while `onChange` is not provided. [#59977](https://github.com/ant-design/ant-design/pull/59977) [react-component/steps#400](https://github.com/react-component/steps/pull/400) [@feritcemkahraman](https://github.com/feritcemkahraman)
+  - ⌨️ Fix Steps intercepting Enter and Space keys from nested focusable elements inside a clickable step. [#59995](https://github.com/ant-design/ant-design/pull/59995) [react-component/steps#402](https://github.com/react-component/steps/pull/402) [@yoyo837](https://github.com/yoyo837)
+- FloatButton
+  - 🐞 Fix FloatButton.BackTop progress ring becoming thinner on hover or press when `showProgress` is enabled. [#60058](https://github.com/ant-design/ant-design/pull/60058) [@li-jia-nan](https://github.com/li-jia-nan)
+  - 🐞 Fix FloatButton.BackTop changing a target window's horizontal position when scrolling vertically. [#59482](https://github.com/ant-design/ant-design/pull/59482) [@cangen185-sudo](https://github.com/cangen185-sudo)
+- Form
+  - 🐞 Fix Form.Item labels not associating with controls that define an explicit `id`. [#59991](https://github.com/ant-design/ant-design/pull/59991) [@Aminark](https://github.com/Aminark)
+  - 🐞 Fix explicit empty `status` (`""`) on Form controls failing to override the validation status inherited from Form.Item context. [#60001](https://github.com/ant-design/ant-design/pull/60001) [@adityajai119](https://github.com/adityajai119)
+- Drawer
+  - 🐞 Fix Drawer skipping its exit animation when closed while the enter animation is still running. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/drawer#632](https://github.com/react-component/drawer/pull/632) [@Ye-YiChen](https://github.com/Ye-YiChen)
+  - 🐞 Fix Drawer coercing empty string `width` or `height` values to `0px`. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/drawer#631](https://github.com/react-component/drawer/pull/631) [@feritcemkahraman](https://github.com/feritcemkahraman)
+- Select
+  - 🐞 Fix Select keeping its option list locked from updating after a delayed blur close is canceled. [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/select#1262](https://github.com/react-component/select/pull/1262) [@clean99](https://github.com/clean99)
+  - 🐞 Fix Select not rendering `notFoundContent`, `menuItemSelectedIcon`, or option labels when their value is `0`. [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/select#1254](https://github.com/react-component/select/pull/1254) [@QDyanbing](https://github.com/QDyanbing)
+- Tour
+  - 🐞 Fix Tour generating invalid CSS selectors when extracting static CSS, which caused CSS minification to fail. [#60026](https://github.com/ant-design/ant-design/pull/60026) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 Fix Tour step-level `closeIcon` set to `0` failing to override root or `closeIcon={false}` configuration. [#59973](https://github.com/ant-design/ant-design/pull/59973) [react-component/tour#112](https://github.com/react-component/tour/pull/112) [@QDyanbing](https://github.com/QDyanbing)
+- ⚡️ Improve Design Token dark theme generation performance by reusing preset dark palettes for preset theme colors. [#59979](https://github.com/ant-design/ant-design/pull/59979) [@g4lb](https://github.com/g4lb)
+- 🐞 Fix Component Token deprecation fallback ignoring falsy values such as `0`, `""`, and `false`. [#60048](https://github.com/ant-design/ant-design/pull/60048) [ant-design/cssinjs-util#40](https://github.com/ant-design/cssinjs-util/pull/40) [@mokshupadhyay](https://github.com/mokshupadhyay)
+- 🤖 Fix a TypeScript error when using Alert.ErrorBoundary with React 18 types and `skipLibCheck: false`. [#60049](https://github.com/ant-design/ant-design/pull/60049) [@zherunliu](https://github.com/zherunliu)
+- 🐞 Fix Listy not forwarding native attributes such as `data-*` and `aria-*` to its root element. [#60057](https://github.com/ant-design/ant-design/pull/60057) [react-component/listy#68](https://github.com/react-component/listy/pull/68) [@aojunhao123](https://github.com/aojunhao123)
+- 🐞 Fix Checkbox.Group keeping removed options when a numeric value and a string value share the same text. [#60018](https://github.com/ant-design/ant-design/pull/60018) [@nrps9909](https://github.com/nrps9909)
+- 🐞 Fix Transfer row and select-all checkboxes leaking selections into an enclosing Checkbox.Group. [#59971](https://github.com/ant-design/ant-design/pull/59971) [@Aminark](https://github.com/Aminark)
+- 🐞 Fix Form.Item and FloatButton `tooltip` not displaying array content as the tooltip title. [#60000](https://github.com/ant-design/ant-design/pull/60000) [@adityajai119](https://github.com/adityajai119)
+- 🐞 Fix Badge scroll number animating in the wrong direction after a count update where a digit stays unchanged. [#59931](https://github.com/ant-design/ant-design/pull/59931) [@adityajai119](https://github.com/adityajai119)
+- ⌨️ Fix Dropdown keyboard focus when the menu is wrapped in a custom container. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/dropdown#268](https://github.com/react-component/dropdown/pull/268) [@nrps9909](https://github.com/nrps9909)
+- 🐞 Fix InputNumber still firing `onStep` when `readOnly` or `disabled`. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/input-number#764](https://github.com/react-component/input-number/pull/764) [@mokshupadhyay](https://github.com/mokshupadhyay)
+- 🐞 Fix Switch firing redundant `onChange` events when arrow keys request the current checked state. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/switch#183](https://github.com/react-component/switch/pull/183) [@feritcemkahraman](https://github.com/feritcemkahraman)
+- 🐞 Fix Menu not rendering `itemIcon` and `expandIcon` when set to `0`. [#59973](https://github.com/ant-design/ant-design/pull/59973) [react-component/menu#897](https://github.com/react-component/menu/pull/897) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 Fix Image preview and Slider drag logging browser intervention warnings by skipping `preventDefault()` on non-cancelable touch events. [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/image#539](https://github.com/react-component/image/pull/539) [react-component/slider#1101](https://github.com/react-component/slider/pull/1101) [@Pareder](https://github.com/Pareder)
+- 🇰🇷 Improve ConfigProvider Korean (`ko_KR`) translations by adding missing clear button and Input.OTP cell labels and fixing Form validation message word order and particles. [#59978](https://github.com/ant-design/ant-design/pull/59978) [#59982](https://github.com/ant-design/ant-design/pull/59982) [@wonjangcloud9](https://github.com/wonjangcloud9)
+- 🇧🇷 Improve ConfigProvider Brazilian Portuguese (`pt_BR`) translations by adding missing clear button and Input.OTP cell labels and fixing typos in Form and Transfer. [#60002](https://github.com/ant-design/ant-design/pull/60002) [@cgb102000](https://github.com/cgb102000)
+
 ## 6.7.2
 
 `2026-11-23`
