@@ -161,6 +161,9 @@ const localeValues: Locale = {
     singleColor: '單色',
     gradientColor: '漸變色',
   },
+  Input: {
+    otpCell: '第 ${index} 位，共 ${total} 位',
+  },
 };
 
 export default localeValues;
