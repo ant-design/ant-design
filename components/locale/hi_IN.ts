@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'दिखाएं',
     hide: 'छुपाएं',
     sortable: 'क्रमबद्ध',
+    clear: 'साफ़ करें',
   },
   Table: {
     filterTitle: 'फ़िल्टर मेनू',
