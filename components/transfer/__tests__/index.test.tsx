@@ -124,6 +124,38 @@ describe('Transfer', () => {
     expect(footers[1]).toHaveTextContent('right');
   });
 
+  it('should describe the source list as left and the target list as right in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Transfer
+          dataSource={[{ key: 'a' }, { key: 'b' }]}
+          targetKeys={['b']}
+          footer={(_, info) => info?.direction}
+        >
+          {({ direction, filteredItems }) => `${direction}: ${filteredItems[0].key}`}
+        </Transfer>
+      </ConfigProvider>,
+    );
+    const [source, target] = container.querySelectorAll('.ant-transfer-section');
+
+    expect(source).toHaveTextContent('left: a');
+    expect(source.querySelector('.ant-transfer-list-footer')).toHaveTextContent('left');
+    expect(target).toHaveTextContent('right: b');
+    expect(target.querySelector('.ant-transfer-list-footer')).toHaveTextContent('right');
+  });
+
+  it('should keep the order of notFoundContent in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Transfer dataSource={[]} locale={{ notFoundContent: ['No source', 'No target'] }} />
+      </ConfigProvider>,
+    );
+    const [source, target] = container.querySelectorAll('.ant-transfer-section');
+
+    expect(source).toHaveTextContent('No source');
+    expect(target).toHaveTextContent('No target');
+  });
+
   it('should only forward data and aria attributes to root element', () => {
     const { container } = render(
       <Transfer
@@ -230,6 +262,26 @@ describe('Transfer', () => {
     fireEvent.click(getByText('b'));
 
     expect(onSelectChange).not.toHaveBeenCalled();
+  });
+
+  it('should update both lists when render changes', () => {
+    const props = {
+      dataSource: listCommonProps.dataSource,
+      targetKeys: listCommonProps.targetKeys,
+    };
+    const { getByText, queryByText, rerender } = render(
+      <Transfer {...props} render={(item) => item.title} />,
+    );
+
+    expect(getByText('a')).toBeInTheDocument();
+    expect(getByText('b')).toBeInTheDocument();
+
+    rerender(<Transfer {...props} render={(item) => `updated-${item.title}`} />);
+
+    expect(getByText('updated-a')).toBeInTheDocument();
+    expect(getByText('updated-b')).toBeInTheDocument();
+    expect(queryByText('a')).not.toBeInTheDocument();
+    expect(queryByText('b')).not.toBeInTheDocument();
   });
 
   it('multiple select/deselect by hold down the shift key', () => {
@@ -1001,6 +1053,28 @@ describe('Transfer', () => {
     expect(getByText('Checkbox Label')).toBeTruthy();
   });
 
+  it('keeps Transfer selection independent of an enclosing Checkbox.Group', () => {
+    const onChange = jest.fn();
+    const { container, getByLabelText } = render(
+      <Checkbox.Group onChange={onChange}>
+        <Checkbox value="alerts">Alerts</Checkbox>
+        <Transfer dataSource={[{ key: 'a' }, { key: 'b' }]} render={(item) => item.key} />
+      </Checkbox.Group>,
+    );
+    const items = container.querySelectorAll('.ant-transfer-list-content input');
+    fireEvent.click(items[0]);
+    expect(items[0]).toBeChecked();
+    expect(items[1]).not.toBeChecked();
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(container.querySelector('.ant-transfer-list-header input')!);
+    expect(items[1]).toBeChecked();
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(getByLabelText('Alerts'));
+    expect(onChange).toHaveBeenCalledWith(['alerts']);
+  });
+
   it('should render correct checkbox label when checkboxLabel is a function', () => {
     const selectAllLabels: SelectAllLabel[] = [
       ({ selectedCount, totalCount }) => (
@@ -1014,6 +1088,31 @@ describe('Transfer', () => {
     );
 
     expect(getByText('1 of 2')).toBeTruthy();
+  });
+
+  it.each<[string, SelectAllLabel, string[]]>([
+    ['numeric zero', 0, ['0', '0']],
+    ['string zero', '0', ['0', '0']],
+    ['callback returning zero', () => 0, ['0', '0']],
+    ['undefined', undefined, ['1 item', '0 item']],
+    ['null', null, ['1 item', '0 item']],
+    ['false', false, ['1 item', '0 item']],
+    ['empty string', '', ['1 item', '0 item']],
+  ])('should render selectAllLabels with %s', (_, label, expected) => {
+    const { container } = render(
+      <Transfer
+        dataSource={[{ key: 'a', title: 'a' }]}
+        selectAllLabels={[label, label]}
+        render={(item) => item.title}
+      />,
+    );
+
+    expect(
+      Array.from(
+        container.querySelectorAll('.ant-transfer-list-header-selected'),
+        (element) => element.textContent,
+      ),
+    ).toEqual(expected);
   });
 
   it('should disable transfer operation button when some items are set to selected but also disabled', () => {

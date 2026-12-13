@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'إظهار',
     hide: 'إخفاء',
     sortable: 'قابل للفرز',
+    clear: 'مسح',
   },
   Table: {
     filterTitle: 'الفلاتر',
@@ -27,9 +28,14 @@ const localeValues: Locale = {
     selectAll: 'اختيار الكل',
     selectInvert: 'إلغاء الاختيار',
     selectionAll: 'حدد جميع البيانات',
+    selectRow: 'تحديد الصف',
+    selectedRow: 'تم تحديد الصف',
+    selectionMenu: 'قائمة التحديد',
     sortTitle: 'رتب',
     expand: 'توسيع الصف',
     collapse: 'طي الصف',
+    expandAll: 'توسيع كل الصفوف',
+    collapseAll: 'طي كل الصفوف',
     triggerDesc: 'ترتيب تنازلي',
     triggerAsc: 'ترتيب تصاعدي',
     cancelSort: 'إلغاء الترتيب',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'تأكيد',
     cancelText: 'إلغاء',
+  },
+  Splitter: {
+    toggleStartPanel: 'تبديل لوحة البداية',
+    toggleEndPanel: 'تبديل لوحة النهاية',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'لون واحد',
     gradientColor: 'تدرج لوني',
+  },
+  Input: {
+    otpCell: 'الحرف ${index} من ${total}',
   },
 };
 
