@@ -169,6 +169,26 @@ describe('Steps', () => {
     expect(svg.getAttribute('aria-valuenow')).toBe('60');
   });
 
+  it.each([
+    [-20, 0],
+    [150, 100],
+    [33.5, 33.5],
+  ])('should clamp progress icon percent %s into 0-100', (percent, expected) => {
+    const { container } = render(
+      <Steps
+        current={1}
+        percent={percent}
+        items={[{ title: 'Finished' }, { title: 'In Progress' }, { title: 'Waiting' }]}
+      />,
+    );
+    const svg = container.querySelector<SVGSVGElement>('.ant-steps-item-progress-icon-svg')!;
+    expect(svg.getAttribute('aria-valuenow')).toBe(String(expected));
+    const ptg = svg.querySelector('.ant-steps-item-progress-icon-circle-ptg')!;
+    expect(ptg.getAttribute('stroke-dasharray')).toContain(
+      `* 2 * ${(Math.PI * expected) / 100}) 9999`,
+    );
+  });
+
   it('should not give the progressbar a hardcoded English name', () => {
     const { container } = render(
       <ConfigProvider locale={zhTW}>
