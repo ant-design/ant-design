@@ -241,13 +241,15 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   const getItemRef = useItemRef();
 
   // ======================== Render ========================
+  const skipLayout = noStyle && !hidden;
+
   function renderLayout(
     baseChildren: React.ReactNode,
     fieldId?: string,
     isRequired?: boolean,
     controlId?: string,
   ): React.ReactNode {
-    if (noStyle && !hidden) {
+    if (skipLayout) {
       return (
         <StatusProvider
           prefixCls={prefixCls}
@@ -396,7 +398,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
             : mergedErrors.length > 0 || mergedWarnings.length > 0;
           const hasExtra = isReactRenderable(props.extra);
 
-          if (hasHelp || hasExtra) {
+          if (!skipLayout && (hasHelp || hasExtra)) {
             const describedbyArr: string[] = [];
             // The control's own `aria-describedby` comes first, Form.Item only appends to it.
             if (childProps['aria-describedby']) {

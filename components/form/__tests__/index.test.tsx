@@ -390,6 +390,20 @@ describe('Form', () => {
     expect(container.querySelector('.ant-form-item-extra')?.id).toBe('test_extra');
   });
 
+  it('keeps only the control description when noStyle omits the description elements', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="test" noStyle help={0} extra="More">
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('#test_help')).toBeNull();
+    expect(container.querySelector('#test_extra')).toBeNull();
+    expect(container.querySelector('input')).toHaveAttribute('aria-describedby', 'custom');
+  });
+
   it('links numeric help to the control alongside its own description and extra', () => {
     const { container } = render(
       <Form>
