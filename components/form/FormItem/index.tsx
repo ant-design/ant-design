@@ -394,6 +394,10 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
 
           if (help || mergedErrors.length > 0 || mergedWarnings.length > 0 || hasExtra) {
             const describedbyArr: string[] = [];
+            // The control's own `aria-describedby` comes first, Form.Item only appends to it.
+            if (childProps['aria-describedby']) {
+              describedbyArr.push(childProps['aria-describedby']);
+            }
             if (help || mergedErrors.length > 0 || mergedWarnings.length > 0) {
               describedbyArr.push(`${fieldId}_help`);
             }
