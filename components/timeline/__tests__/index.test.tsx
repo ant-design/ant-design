@@ -20,6 +20,7 @@ const renderFactory = (timeLineProps: TimelineProps) =>
 
 describe('TimeLine', () => {
   mountTest(TimeLine);
+  mountTest(TimeLine.Item);
   rtlTest(TimeLine);
 
   beforeEach(() => {

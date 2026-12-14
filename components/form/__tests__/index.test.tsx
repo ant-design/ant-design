@@ -514,7 +514,7 @@ describe('Form', () => {
       };
     });
 
-    it('scrolls to and focuses the field by id in the correct form', () => {
+    it('scrolls to the field in the correct form and only moves focus when requested', () => {
       const MyComponent = ({ id }: { id?: string }) => <input type="text" id={id} />;
 
       let formInstance!: FormInstance;
@@ -542,9 +542,17 @@ describe('Form', () => {
 
       expect(first.id).toBe('first_test');
       expect(second.id).toBe('second_test');
+      first.focus();
+      formInstance.scrollToField('test');
+      expect(scrollIntoView).toHaveBeenCalledWith(second, {
+        block: 'nearest',
+        scrollMode: 'if-needed',
+      });
+      expect(first).toHaveFocus();
+
       formInstance.scrollToField('test', { focus: true });
-      expect(scrollIntoView).toHaveBeenCalledTimes(1);
-      expect(scrollIntoView).toHaveBeenCalledWith(second, expect.any(Object));
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+      expect(scrollIntoView).toHaveBeenLastCalledWith(second, expect.any(Object));
       expect(second).toHaveFocus();
     });
   });
