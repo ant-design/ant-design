@@ -237,7 +237,10 @@ describe('Select', () => {
     const normalOffset = clearAndReadOffset();
     rerender(withFeedback('error'));
     expect(container.querySelector('.ant-form-item-feedback-icon-error')).toBeInTheDocument();
-    expect(clearAndReadOffset()).not.toBe(normalOffset);
+    // Reserve the feedback icon's width plus the gap from the clear button.
+    expect(clearAndReadOffset()).toBe(
+      `calc(${normalOffset} + var(--ant-font-size) + var(--ant-padding-xs))`,
+    );
 
     rerender(withFeedback(''));
     expect(container.querySelector('.ant-form-item-feedback-icon-error')).toBeNull();

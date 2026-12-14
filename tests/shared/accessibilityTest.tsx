@@ -8,44 +8,16 @@ import { isFunction } from '../../components/_util/is';
 
 expect.extend(toHaveNoViolations);
 
-class AxeQueueManager {
-  private queue: Promise<any> = Promise.resolve();
-  private isProcessing = false;
+let axeQueue = Promise.resolve();
 
-  async enqueue<T>(task: () => Promise<T>): Promise<T> {
-    const currentQueue = this.queue;
-
-    const newTask = async () => {
-      try {
-        await currentQueue;
-        this.isProcessing = true;
-        return await task();
-      } finally {
-        this.isProcessing = false;
-      }
-    };
-
-    this.queue = this.queue.then(newTask, newTask);
-
-    return this.queue;
-  }
-
-  isRunning(): boolean {
-    return this.isProcessing;
-  }
-}
-
-const axeQueueManager = new AxeQueueManager();
-
-const runAxe = async (...args: Parameters<typeof axe>): Promise<ReturnType<typeof axe>> => {
-  return axeQueueManager.enqueue(async () => {
-    try {
-      return await axe(...args);
-    } catch (error) {
-      console.error('Axe test failed:', error);
-      throw error;
-    }
-  });
+// eslint-disable-next-line jest/no-export
+export const expectNoViolations = (...args: Parameters<typeof axe>) => {
+  // Axe scans must run one at a time, even after a previous scan rejected.
+  const scan = async () => {
+    expect(await axe(...args)).toHaveNoViolations();
+  };
+  axeQueue = axeQueue.then(scan, scan);
+  return axeQueue;
 };
 
 type Rules = {
@@ -153,8 +125,7 @@ export const accessibilityTest = (Component: React.ComponentType, disabledRules?
 
         const rules = convertRulesToAxeFormat(disabledRules || []);
 
-        const results = await runAxe(container, { rules });
-        expect(results).toHaveNoViolations();
+        await expectNoViolations(container, { rules });
       } finally {
         if (restoreFakeTimers) {
           jest.useFakeTimers();

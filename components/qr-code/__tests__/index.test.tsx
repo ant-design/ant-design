@@ -22,12 +22,15 @@ describe('QRCode test', () => {
     expect(container).toMatchSnapshot();
   });
 
-  it('should render `null` and console Error when value not exist', () => {
+  it.each(['', undefined])('warns and renders nothing for value %p', (value) => {
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    const { container } = render(<QRCode value={undefined as unknown as string} />);
-    expect(container.firstChild).toBe(null);
-    expect(errSpy).toHaveBeenCalledWith('Warning: [antd: QRCode] need to receive `value` props');
-    errSpy.mockRestore();
+    try {
+      const { container } = render(<QRCode value={value as string} />);
+      expect(container).toBeEmptyDOMElement();
+      expect(errSpy).toHaveBeenCalledWith('Warning: [antd: QRCode] need to receive `value` props');
+    } finally {
+      errSpy.mockRestore();
+    }
   });
 
   it('support custom icon', () => {

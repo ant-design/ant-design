@@ -616,10 +616,12 @@ describe('ConfigProvider', () => {
 
       rerender(renderTable('medium'));
       expect(container.querySelector('.config-table')).toHaveClass('config-table-medium');
-      expect(container.querySelector('.config-spin')).not.toHaveClass('config-spin-sm');
+      expect(container.querySelector('.config-spin')).not.toHaveClass(/^config-spin-(sm|lg)$/);
 
       rerender(renderTable('large'));
-      expect(container.querySelector('.config-table')).not.toHaveClass('config-table-medium');
+      expect(container.querySelector('.config-table')).not.toHaveClass(
+        /^config-table-(small|medium)$/,
+      );
       expect(container.querySelector('.config-spin')).toHaveClass('config-spin-lg');
     });
 

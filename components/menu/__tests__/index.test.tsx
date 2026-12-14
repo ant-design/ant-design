@@ -46,14 +46,14 @@ describe('Menu', () => {
   const getSubMenuTitle = (container: HTMLElement) =>
     container.querySelector('.ant-menu-submenu-title')!;
 
-  const expectSubMenuOpen = (container: HTMLElement, open: boolean) => {
+  const expectSubMenuOpen = (container: HTMLElement, mode: MenuProps['mode'], open: boolean) => {
     triggerAllTimer();
     const title = getSubMenuTitle(container);
     expect(title).toHaveTextContent('submenu1');
     expect(title).toHaveAttribute('aria-expanded', String(open));
 
     const subMenu = container.querySelector(
-      '.ant-menu-submenu-popup, ul.ant-menu-sub.ant-menu-inline',
+      mode === 'inline' ? 'ul.ant-menu-sub.ant-menu-inline' : '.ant-menu-submenu-popup',
     );
     const hidden = /-(?:hidden|leave)$/;
     if (open) {
@@ -162,12 +162,12 @@ describe('Menu', () => {
   describe.each(['horizontal', 'inline', 'vertical'] as const)('submenu in %s mode', (mode) => {
     it('opens with defaultOpenKeys', () => {
       const { container } = render(<SubMenuDemo mode={mode} defaultOpenKeys={['1']} />);
-      expectSubMenuOpen(container, true);
+      expectSubMenuOpen(container, mode, true);
     });
 
     it('opens with initial openKeys', () => {
       const { container } = render(<SubMenuDemo mode={mode} openKeys={['1']} />);
-      expectSubMenuOpen(container, true);
+      expectSubMenuOpen(container, mode, true);
     });
 
     it('opens and closes when openKeys changes', () => {
@@ -175,9 +175,9 @@ describe('Menu', () => {
       expect(container.querySelector('ul.ant-menu-sub')).toBeNull();
 
       rerender(<SubMenuDemo mode={mode} openKeys={['1']} />);
-      expectSubMenuOpen(container, true);
+      expectSubMenuOpen(container, mode, true);
       rerender(<SubMenuDemo mode={mode} openKeys={[]} />);
-      expectSubMenuOpen(container, false);
+      expectSubMenuOpen(container, mode, false);
     });
   });
 
@@ -505,9 +505,9 @@ describe('Menu', () => {
       expect(container.querySelector('ul.ant-menu-sub')).toBeNull();
 
       fireEvent[action === 'click' ? 'click' : 'mouseEnter'](getSubMenuTitle(container));
-      expectSubMenuOpen(container, true);
+      expectSubMenuOpen(container, mode, true);
       fireEvent[action === 'click' ? 'click' : 'mouseLeave'](getSubMenuTitle(container));
-      expectSubMenuOpen(container, false);
+      expectSubMenuOpen(container, mode, false);
     });
 
     it('inline menu collapseMotion should be triggered', async () => {
