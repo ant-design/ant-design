@@ -347,27 +347,22 @@ describe('Table.rowSelection', () => {
     expect(getIndeterminateSelection(container)).toEqual([2]);
   });
 
-  it('works with pagination', () => {
+  it('selects only the current page and restores its selection when navigating back', () => {
     const { container } = render(createTable({ pagination: { pageSize: 2 } }));
+    const getSelectAll = () => container.querySelector('thead input[type="checkbox"]')!;
 
-    const pagers = container.querySelectorAll('.ant-pagination-item');
-    const checkboxAll = container.querySelector<HTMLInputElement>('input[type="checkbox"]');
+    fireEvent.click(getSelectAll());
+    expect(getSelectAll()).toMatchObject({ checked: true, indeterminate: false });
+    expect(getSelections(container)).toEqual([0, 1]);
 
-    const objectContaining: { checked?: boolean; indeterminate?: boolean } = {};
-    fireEvent.click(checkboxAll!);
-    objectContaining.checked = checkboxAll?.checked; // true
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // false
-    expect.objectContaining(objectContaining);
+    fireEvent.click(container.querySelector('.ant-pagination-item-2 > :is(a, button)')!);
+    expect(renderedNames(container)).toEqual(['Tom', 'Jerry']);
+    expect(getSelectAll()).toMatchObject({ checked: false, indeterminate: false });
+    expect(getSelections(container)).toEqual([]);
 
-    fireEvent.click(pagers[1]);
-    objectContaining.checked = checkboxAll?.checked; // false
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // false
-    expect.objectContaining(objectContaining);
-
-    fireEvent.click(pagers[0]);
-    objectContaining.checked = checkboxAll?.checked; // true
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // false
-    expect.objectContaining(objectContaining);
+    fireEvent.click(container.querySelector('.ant-pagination-item-1 > :is(a, button)')!);
+    expect(getSelectAll()).toMatchObject({ checked: true, indeterminate: false });
+    expect(getSelections(container)).toEqual([0, 1]);
   });
 
   // https://github.com/ant-design/ant-design/issues/4020
@@ -1444,17 +1439,17 @@ describe('Table.rowSelection', () => {
     const { container } = render(
       <Table columns={columns} dataSource={newData} childrenColumnName="test" rowSelection={{}} />,
     );
-    const checkboxes = container.querySelectorAll('input');
-    const objectContaining: { checked?: boolean; indeterminate?: boolean } = {};
-    fireEvent.click(checkboxes[1]);
-    objectContaining.checked = checkboxes[0].checked; // false
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // true
-    expect.objectContaining(objectContaining);
+    const getSelectAll = () => container.querySelector('thead input[type="checkbox"]')!;
+    const rows = container.querySelectorAll('tbody input[type="checkbox"]');
+    expect(rows).toHaveLength(2);
 
-    fireEvent.click(checkboxes[2]);
-    objectContaining.checked = checkboxes[0].checked; // true
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // false
-    expect.objectContaining(objectContaining);
+    fireEvent.click(rows[0]);
+    expect(getSelectAll()).toMatchObject({ checked: false, indeterminate: true });
+    expect(getSelections(container)).toEqual([1]);
+
+    fireEvent.click(rows[1]);
+    expect(getSelectAll()).toMatchObject({ checked: true, indeterminate: false });
+    expect(getSelections(container)).toEqual([1, 2]);
   });
 
   // https://github.com/ant-design/ant-design/issues/16614
