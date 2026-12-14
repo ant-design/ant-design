@@ -117,15 +117,22 @@ const componentNames = source.statements.flatMap((node) => {
 const sizeLimitConfig: SizeLimitConfig = [
   {
     path: './dist/antd.min.js',
-    limit: '450 KiB',
+    limit: '431 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
   },
   {
     path: './dist/antd-with-locales.min.js',
-    limit: '543 KiB',
+    limit: '524 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
+  },
+  {
+    name: 'Full ESM bundle',
+    path: './es/index.js',
+    import: '*',
+    limit: '467 KiB',
+    gzip: true,
   },
   ...componentNames.map((component) => {
     if (!componentLimits[component]) {
