@@ -15,9 +15,13 @@ function loadBundle() {
 describe('antd dist files', () => {
   // https://github.com/ant-design/ant-design/issues/1638
   // https://github.com/ant-design/ant-design/issues/1968
-  distTest('exports the same modules as the source entry', () => {
-    const source = jest.requireActual('../components');
-    expect(Object.keys(loadBundle()).sort()).toEqual(Object.keys(source).sort());
+  distTest('matches the named exports of the source entry', () => {
+    // The UMD bundle can also expose a default export.
+    const namedExports = (entry: object) =>
+      Object.keys(entry)
+        .filter((key) => key !== 'default')
+        .sort();
+    expect(namedExports(loadBundle())).toEqual(namedExports(jest.requireActual('../components')));
   });
 
   // https://github.com/ant-design/ant-design/issues/1970
