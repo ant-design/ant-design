@@ -112,7 +112,9 @@ describe('Listy', () => {
       };
 
       // A short list has no scrollbar, so the item keeps the full 430px.
+      // Rerender so the sticky header portal can mount into the root element.
       const short = render(renderVirtualListy(1));
+      short.rerender(renderVirtualListy(1));
       expect(short.container.querySelector('.ant-listy-scrollbar-vertical')).toBeFalsy();
       const shortItemStyle = expectMarginInlineEnd(
         short.container.querySelector('.ant-listy-item'),
@@ -125,6 +127,7 @@ describe('Listy', () => {
       // An overflowing list renders the 8px scrollbar, so the item and the
       // sticky group header reserve that width on the inline-end side.
       const overflowing = render(renderVirtualListy(40));
+      overflowing.rerender(renderVirtualListy(40));
       expect(overflowing.container.querySelector('.ant-listy-scrollbar-vertical')).toBeTruthy();
       const overflowingItemStyle = expectMarginInlineEnd(
         overflowing.container.querySelector('.ant-listy-item'),
