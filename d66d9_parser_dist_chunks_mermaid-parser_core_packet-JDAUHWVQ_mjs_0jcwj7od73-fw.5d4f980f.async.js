@@ -1,0 +1,1 @@
+(globalThis.utooChunk_antd||(globalThis.utooChunk_antd=[])).push(["object"==typeof document?document.currentScript:void 0,192056,a=>{"use strict";var b=a.i(830484);a.i(580658),a.S([b,"createPacketServices,q"],192056)}]);
