@@ -5,7 +5,7 @@ import { INTERNAL_COL_DEFINE } from '@rc-component/table';
 import type { FixedType } from '@rc-component/table';
 import { arrAdd, arrDel, conductCheck, convertDataToEntities } from '@rc-component/tree';
 import type { DataNode } from '@rc-component/tree';
-import { useControlledState } from '@rc-component/util';
+import { isNonNullable, useControlledState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useMultipleSelect } from '../../_util/hooks';
@@ -310,14 +310,12 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
   }, [!!rowSelection]);
 
   const setSelectedKeys = useCallback(
-    (keys: Key[], method: RowSelectMethod) => {
-      let availableKeys = keys;
+    (keys: Key[], method: RowSelectMethod, onSelectRows?: (rows: RecordType[]) => void) => {
+      // Keys outside the selection tree may still have records hidden by a filter.
+      const keepExtraKeys =
+        unloadedKeys.length > 0 && selectionType !== 'radio' && method !== 'none';
+      let availableKeys = keepExtraKeys ? [...unloadedKeys, ...keys] : keys;
       let records: RecordType[];
-
-      // Preserve unloaded keys without adding placeholders to selectedRows.
-      if (unloadedKeys.length && selectionType !== 'radio' && method !== 'none') {
-        availableKeys = [...unloadedKeys, ...keys];
-      }
 
       if (method === 'invert' && onSelectInvert) {
         warning.deprecated(false, 'onSelectInvert', 'onChange');
@@ -326,8 +324,13 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
 
       if (preserveSelectedRowKeys) {
         updatePreserveRecordsCache(availableKeys);
-        records = keys.map((key) => preserveRecordsRef.current.get(key)!);
+        records = availableKeys.map((key) => preserveRecordsRef.current.get(key)!);
+        if (keepExtraKeys) {
+          records = records.filter(isNonNullable);
+        }
+        onSelectRows?.(records.slice());
       } else {
+        onSelectRows?.(keys.map(getRecordByKey));
         // Filter key which not exist in the `dataSource`
         availableKeys = [];
         records = [];
@@ -361,14 +364,13 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
   // Trigger single `onSelect` event
   const triggerSingleSelection = useCallback(
     (key: Key, selected: boolean, keys: Key[], event: Event) => {
-      if (onSelect) {
-        const rows = keys.map<RecordType>(getSelectedRecord);
-        onSelect(getRecordByKey(key), selected, rows, event);
-      }
-
-      setSelectedKeys(keys, 'single');
+      setSelectedKeys(
+        keys,
+        'single',
+        onSelect && ((rows) => onSelect(getRecordByKey(key), selected, rows, event)),
+      );
     },
-    [onSelect, getRecordByKey, getSelectedRecord, setSelectedKeys],
+    [onSelect, getRecordByKey, setSelectedKeys],
   );
 
   const mergedSelections = useMemo<SelectionItem[] | null>(() => {
@@ -513,13 +515,12 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
 
         const keys = Array.from(keySet);
 
-        onSelectAll?.(
-          !checkedCurrentAll,
-          keys.map<RecordType>(getSelectedRecord),
-          changeKeys.map<RecordType>(getRecordByKey),
+        setSelectedKeys(
+          keys,
+          'all',
+          onSelectAll &&
+            ((rows) => onSelectAll(!checkedCurrentAll, rows, changeKeys.map(getRecordByKey))),
         );
-
-        setSelectedKeys(keys, 'all');
         updatePrevSelectedIndex(null);
       };
 

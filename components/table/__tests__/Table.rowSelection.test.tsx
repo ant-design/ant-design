@@ -2174,6 +2174,43 @@ describe('Table.rowSelection', () => {
       expect(onChange).toHaveBeenLastCalledWith([1], [data[1]], { type: 'single' });
     });
 
+    it.each(['single', 'all'] as const)(
+      'includes filtered records but skips unloaded records on %s selection',
+      (type) => {
+        const onChange = jest.fn();
+        const onSelect = jest.fn();
+        const onSelectAll = jest.fn();
+        const { container } = render(
+          createTable({
+            columns: [
+              {
+                dataIndex: 'name',
+                defaultFilteredValue: ['Lucy'],
+                onFilter: (value, record) => record.name === value,
+              },
+            ],
+            rowSelection: {
+              defaultSelectedRowKeys: [0, 99],
+              preserveSelectedRowKeys: true,
+              checkStrictly: false,
+              onChange,
+              onSelect,
+              onSelectAll,
+            },
+          }),
+        );
+
+        fireEvent.click(container.querySelector(type === 'single' ? 'tbody input' : 'th input')!);
+        const rows = [data[0], data[1]];
+        expect(onChange).toHaveBeenCalledWith([0, 99, 1], rows, { type });
+        if (type === 'single') {
+          expect(onSelect).toHaveBeenCalledWith(data[1], true, rows, expect.anything());
+        } else {
+          expect(onSelectAll).toHaveBeenCalledWith(true, rows, [data[1]]);
+        }
+      },
+    );
+
     it('cache with preserveSelectedRowKeys and checkStrictly false', () => {
       const onChange = jest.fn();
       const { container, rerender } = render(
