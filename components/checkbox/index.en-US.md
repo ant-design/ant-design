@@ -55,23 +55,24 @@ Common props ref：[Common props](/docs/react/common-props)
 | defaultValue | Default selected value | (string \| number \| boolean)\[] | \[] |  |
 | disabled | If disable all checkboxes | boolean | false |  |
 | name | The `name` property of all `input[type="checkbox"]` children | string | - |  |
-| options | Specifies options | string\[] \| number\[] \| Option\[] | \[] |  |
+| options | Specifies options | ([CheckboxOptionType](#option) \| string \| number)\[] | \[] |  |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-group), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-group), CSSProperties> | - | 6.7.0 |
 | value | Used for setting the currently selected value | (string \| number \| boolean)\[] | \[] |  |
-| title | title of the option | `string` | - |  |
-| className | className of the option | `string` | - | 5.25.0 |
-| style | styles of the option | `React.CSSProperties` | - |  |
 | onChange | The callback function that is triggered when the state changes | (checkedValue: T[]) => void | - |  |
 
-##### Option
+##### CheckboxOptionType {#option}
 
-```typescript
-interface Option {
-  label: React.ReactNode;
-  value: string | number | boolean;
-  disabled?: boolean;
-}
-```
+| Property | Description | Type | Default | Version |
+| --- | --- | --- | --- | --- |
+| className | The className of the Checkbox option | `string` | - | 5.25.0 |
+| disabled | Whether the Checkbox option is disabled. Follows the `disabled` of Checkbox.Group if not set | `boolean` | - | - |
+| id | The `id` attribute of the Checkbox option | `string` | - | - |
+| label | The content displayed for the Checkbox option | `React.ReactNode` | - | - |
+| required | Whether the Checkbox option is required | `boolean` | false | - |
+| style | The style of the Checkbox option | `React.CSSProperties` | - | - |
+| title | The `title` attribute of the Checkbox option | `string` | - | - |
+| value | The value of the Checkbox option | `string` \| `number` \| `boolean` | - | - |
+| onChange | Callback when the checked state of the Checkbox option changes | `(e: CheckboxChangeEvent) => void` | - | - |
 
 ### Methods
 
