@@ -15,8 +15,16 @@ import { calcRangeKeys, convertDirectoryKeysToNodes } from './utils/dictUtil';
 
 export type ExpandAction = false | 'click' | 'doubleClick';
 
+export interface DirectoryTreeFileDropInfo<T extends BasicDataNode = DataNode> {
+  event: React.DragEvent<HTMLElement>;
+  node: T;
+  files: FileList;
+}
+
 export interface DirectoryTreeProps<T extends BasicDataNode = DataNode> extends TreeProps<T> {
+  allowFileDrop?: boolean;
   expandAction?: ExpandAction;
+  onFileDrop?: (info: DirectoryTreeFileDropInfo<T>) => void;
 }
 
 type DirectoryTreeCompoundedComponent = (<T extends BasicDataNode | DataNode = DataNode>(
@@ -77,6 +85,8 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
     getInitExpandedKeys,
     props.expandedKeys,
   );
+
+  const [fileDropNode, setFileDropNode] = React.useState<DataNode | null>(null);
 
   const onExpand = (
     keys: React.Key[],
@@ -154,14 +164,18 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
   const { getPrefixCls, direction } = React.useContext(ConfigContext);
 
   const {
+    allowFileDrop,
     prefixCls: customizePrefixCls,
     className,
     showIcon = true,
     expandAction = 'click',
+    onFileDrop: onFileDropCallback,
+    titleRender,
     ...restProps
   } = props;
 
   const prefixCls = getPrefixCls('tree', customizePrefixCls);
+  const titleField = props.fieldNames?.title ?? 'title';
 
   const connectClassName = clsx(
     `${prefixCls}-directory`,
@@ -171,12 +185,48 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
     className,
   );
 
-  return (
+  const getFileDropProps = (node: DataNode | null = null) => {
+    const handleDrag = (event: React.DragEvent<HTMLElement>) => {
+      const { dataTransfer } = event;
+      const { files, types } = dataTransfer;
+      if (!files.length && !types.includes('Files')) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (event.type === 'drop') {
+        setFileDropNode(null);
+        if (node && files.length) {
+          onFileDropCallback?.({ event, node, files });
+        }
+      } else {
+        dataTransfer.dropEffect = 'copy';
+        setFileDropNode(node);
+      }
+    };
+
+    return { onDragOver: handleDrag, onDrop: handleDrag };
+  };
+
+  const targetCls = `${prefixCls}-file-drop-target`;
+  const renderFileDropTitle = (node: DataNode) => (
+    <span
+      {...getFileDropProps(node)}
+      className={clsx(targetCls, fileDropNode === node && `${targetCls}-active`)}
+    >
+      {titleRender ? titleRender(node) : (Reflect.get(node, titleField) as React.ReactNode)}
+    </span>
+  );
+
+  const treeNode = (
     <Tree
       icon={getIcon}
       ref={ref}
       blockNode
       {...restProps}
+      draggable={!allowFileDrop && restProps.draggable}
       showIcon={showIcon}
       expandAction={expandAction}
       prefixCls={prefixCls}
@@ -186,8 +236,27 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
       selectedKeys={selectedKeys}
       onSelect={onSelect}
       onExpand={onExpand}
+      titleRender={allowFileDrop ? renderFileDropTitle : titleRender}
     />
   );
+
+  if (allowFileDrop) {
+    return (
+      <div
+        {...getFileDropProps()}
+        className={`${prefixCls}-directory-file-drop`}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setFileDropNode(null);
+          }
+        }}
+      >
+        {treeNode}
+      </div>
+    );
+  }
+
+  return treeNode;
 }) as DirectoryTreeCompoundedComponent;
 
 if (process.env.NODE_ENV !== 'production') {
