@@ -13,6 +13,7 @@ const compileModules = [
   // jsdom 27+ pulls ESM dependencies that need transform
   'parse5',
   'entities',
+  'character-entities',
   '@exodus',
   'jsdom',
   '@csstools',
