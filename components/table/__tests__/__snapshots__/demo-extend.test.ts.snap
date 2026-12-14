@@ -9076,7 +9076,7 @@ exports[`renders components/table/demo/edit-row.tsx extend context correctly 1`]
                 aria-expanded="false"
                 aria-haspopup="listbox"
                 aria-label="Page Size"
-                autocomplete="new-password"
+                autocomplete="off"
                 class="ant-select-input"
                 id="test-id"
                 role="combobox"
@@ -9088,6 +9088,7 @@ exports[`renders components/table/demo/edit-row.tsx extend context correctly 1`]
               class="ant-select-suffix"
             >
               <span
+                aria-hidden="true"
                 aria-label="down"
                 class="anticon anticon-down"
                 role="img"
@@ -12887,7 +12888,8 @@ exports[`renders components/table/demo/fixed-header.tsx extend context correctly
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height: 0px;"
+                  inert=""
+                  style="height: 0px; visibility: hidden;"
                 >
                   <td
                     style="padding-top: 0px; padding-bottom: 0px; border-top: 0px; border-bottom: 0px; height: 0px;"
@@ -14032,7 +14034,7 @@ exports[`renders components/table/demo/fixed-header.tsx extend context correctly
                 aria-expanded="false"
                 aria-haspopup="listbox"
                 aria-label="Page Size"
-                autocomplete="new-password"
+                autocomplete="off"
                 class="ant-select-input"
                 id="test-id"
                 role="combobox"
@@ -14044,6 +14046,7 @@ exports[`renders components/table/demo/fixed-header.tsx extend context correctly
               class="ant-select-suffix"
             >
               <span
+                aria-hidden="true"
                 aria-label="down"
                 class="anticon anticon-down"
                 role="img"
@@ -14607,7 +14610,8 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height: 0px;"
+                  inert=""
+                  style="height: 0px; visibility: hidden;"
                 >
                   <td
                     style="padding-top: 0px; padding-bottom: 0px; border-top: 0px; border-bottom: 0px; height: 0px;"
@@ -15485,7 +15489,7 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
                 aria-expanded="false"
                 aria-haspopup="listbox"
                 aria-label="Page Size"
-                autocomplete="new-password"
+                autocomplete="off"
                 class="ant-select-input"
                 id="test-id"
                 role="combobox"
@@ -15497,6 +15501,7 @@ exports[`renders components/table/demo/grouping-columns.tsx extend context corre
               class="ant-select-suffix"
             >
               <span
+                aria-hidden="true"
                 aria-label="down"
                 class="anticon anticon-down"
                 role="img"
@@ -17916,7 +17921,8 @@ exports[`renders components/table/demo/measure-row-render.tsx extend context cor
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height: 0px;"
+                  inert=""
+                  style="height: 0px; visibility: hidden;"
                 >
                   <td
                     style="padding-top: 0px; padding-bottom: 0px; border-top: 0px; border-bottom: 0px; height: 0px;"
@@ -19307,7 +19313,7 @@ exports[`renders components/table/demo/narrow.tsx extend context correctly 1`] =
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-label="Page Size"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   role="combobox"
@@ -19319,6 +19325,7 @@ exports[`renders components/table/demo/narrow.tsx extend context correctly 1`] =
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"

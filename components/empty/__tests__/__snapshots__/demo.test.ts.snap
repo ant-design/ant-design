@@ -130,7 +130,7 @@ Array [
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -143,6 +143,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -188,7 +189,7 @@ Array [
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -201,6 +202,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -246,7 +248,7 @@ Array [
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -258,6 +260,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"

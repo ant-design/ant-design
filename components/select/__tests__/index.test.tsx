@@ -13,7 +13,6 @@ import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 import Form from '../../form';
 import Input from '../../input';
-import deDE from '../../locale/de_DE';
 import zhCN from '../../locale/zh_CN';
 import Space from '../../space';
 
@@ -41,6 +40,38 @@ describe('Select', () => {
   afterEach(() => {
     jest.useRealTimers();
   });
+
+  it.each([undefined, 'multiple', 'tags'] as const)(
+    'should support autoComplete configuration in %s mode',
+    (mode) => {
+      const { getByRole, rerender } = render(<Select mode={mode} />);
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'off');
+
+      rerender(
+        <ConfigProvider select={{ autoComplete: 'off' }}>
+          <Select mode={mode} />
+        </ConfigProvider>,
+      );
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'off');
+
+      rerender(
+        <ConfigProvider select={{ autoComplete: 'off' }}>
+          <Select mode={mode} autoComplete="on" />
+        </ConfigProvider>,
+      );
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'on');
+
+      rerender(
+        <ConfigProvider select={{ autoComplete: 'off' }}>
+          <Select mode={mode} autoComplete={undefined} />
+        </ConfigProvider>,
+      );
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'off');
+
+      rerender(<Select mode={mode} />);
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'off');
+    },
+  );
 
   it('should have default notFoundContent', () => {
     const { container } = render(<Select mode="multiple" />);
@@ -507,17 +538,6 @@ describe('Select', () => {
       );
     });
 
-    it('should fall back to English for locales that do not translate `clear`', () => {
-      expect(deDE.global).not.toHaveProperty('clear');
-
-      const { container } = render(
-        <ConfigProvider locale={deDE}>
-          <Select {...props} allowClear />
-        </ConfigProvider>,
-      );
-      expect(container.querySelector('.ant-select-clear')).toHaveAttribute('aria-label', 'Clear');
-    });
-
     it('should prefer a custom label from allowClear over the locale', () => {
       const { container } = render(
         <ConfigProvider locale={zhCN}>
@@ -774,6 +794,17 @@ describe('Select', () => {
         </ConfigProvider>,
       );
       expect(container.querySelector('.ant-select-suffix')!.textContent).toBe('bamboo');
+    });
+
+    it('should hide the default decorative icons from assistive technologies', () => {
+      const { container, rerender } = render(<Select />);
+      expect(container.querySelector('.anticon-down')).toHaveAttribute('aria-hidden', 'true');
+
+      rerender(<Select loading />);
+      expect(container.querySelector('.anticon-loading')).toHaveAttribute('aria-hidden', 'true');
+
+      rerender(<Select showSearch open />);
+      expect(container.querySelector('.anticon-search')).toHaveAttribute('aria-hidden', 'true');
     });
   });
 

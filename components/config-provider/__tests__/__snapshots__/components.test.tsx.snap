@@ -378,7 +378,7 @@ exports[`ConfigProvider components AutoComplete configProvider 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       role="combobox"
@@ -403,7 +403,7 @@ exports[`ConfigProvider components AutoComplete configProvider componentDisabled
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       disabled=""
       id="test-id"
@@ -429,7 +429,7 @@ exports[`ConfigProvider components AutoComplete configProvider componentSize lar
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       role="combobox"
@@ -454,7 +454,7 @@ exports[`ConfigProvider components AutoComplete configProvider componentSize med
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       role="combobox"
@@ -479,7 +479,7 @@ exports[`ConfigProvider components AutoComplete configProvider componentSize sma
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       role="combobox"
@@ -504,7 +504,7 @@ exports[`ConfigProvider components AutoComplete normal 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       role="combobox"
@@ -529,7 +529,7 @@ exports[`ConfigProvider components AutoComplete prefixCls 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="prefix-AutoComplete-input"
       id="test-id"
       role="combobox"
@@ -1116,6 +1116,7 @@ exports[`ConfigProvider components Badge prefixCls 1`] = `
 
 exports[`ConfigProvider components Breadcrumb configProvider 1`] = `
 <nav
+  aria-label="Breadcrumb"
   class="config-breadcrumb css-var-root"
 >
   <ol>
@@ -1149,6 +1150,7 @@ exports[`ConfigProvider components Breadcrumb configProvider 1`] = `
 
 exports[`ConfigProvider components Breadcrumb configProvider componentDisabled 1`] = `
 <nav
+  aria-label="Breadcrumb"
   class="config-breadcrumb css-var-root"
 >
   <ol>
@@ -1182,6 +1184,7 @@ exports[`ConfigProvider components Breadcrumb configProvider componentDisabled 1
 
 exports[`ConfigProvider components Breadcrumb configProvider componentSize large 1`] = `
 <nav
+  aria-label="Breadcrumb"
   class="config-breadcrumb css-var-root"
 >
   <ol>
@@ -1215,6 +1218,7 @@ exports[`ConfigProvider components Breadcrumb configProvider componentSize large
 
 exports[`ConfigProvider components Breadcrumb configProvider componentSize medium 1`] = `
 <nav
+  aria-label="Breadcrumb"
   class="config-breadcrumb css-var-root"
 >
   <ol>
@@ -1248,6 +1252,7 @@ exports[`ConfigProvider components Breadcrumb configProvider componentSize mediu
 
 exports[`ConfigProvider components Breadcrumb configProvider componentSize small 1`] = `
 <nav
+  aria-label="Breadcrumb"
   class="config-breadcrumb css-var-root"
 >
   <ol>
@@ -1281,6 +1286,7 @@ exports[`ConfigProvider components Breadcrumb configProvider componentSize small
 
 exports[`ConfigProvider components Breadcrumb normal 1`] = `
 <nav
+  aria-label="Breadcrumb"
   class="ant-breadcrumb css-var-root"
 >
   <ol>
@@ -1314,6 +1320,7 @@ exports[`ConfigProvider components Breadcrumb normal 1`] = `
 
 exports[`ConfigProvider components Breadcrumb prefixCls 1`] = `
 <nav
+  aria-label="Breadcrumb"
   class="prefix-Breadcrumb css-var-root"
 >
   <ol>
@@ -1599,7 +1606,7 @@ exports[`ConfigProvider components Calendar configProvider 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -1612,6 +1619,7 @@ exports[`ConfigProvider components Calendar configProvider 1`] = `
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -1644,7 +1652,7 @@ exports[`ConfigProvider components Calendar configProvider 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -1657,6 +1665,7 @@ exports[`ConfigProvider components Calendar configProvider 1`] = `
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -2511,7 +2520,7 @@ exports[`ConfigProvider components Calendar configProvider 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -2524,6 +2533,7 @@ exports[`ConfigProvider components Calendar configProvider 1`] = `
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -2844,7 +2854,7 @@ exports[`ConfigProvider components Calendar configProvider componentDisabled 1`]
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             disabled=""
             id="test-id"
@@ -2858,6 +2868,7 @@ exports[`ConfigProvider components Calendar configProvider componentDisabled 1`]
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -2890,7 +2901,7 @@ exports[`ConfigProvider components Calendar configProvider componentDisabled 1`]
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             disabled=""
             id="test-id"
@@ -2904,6 +2915,7 @@ exports[`ConfigProvider components Calendar configProvider componentDisabled 1`]
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -3760,7 +3772,7 @@ exports[`ConfigProvider components Calendar configProvider componentDisabled 1`]
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             disabled=""
             id="test-id"
@@ -3774,6 +3786,7 @@ exports[`ConfigProvider components Calendar configProvider componentDisabled 1`]
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -4096,7 +4109,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize large 1
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -4109,6 +4122,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize large 1
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -4141,7 +4155,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize large 1
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -4154,6 +4168,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize large 1
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -5008,7 +5023,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize large 1
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -5021,6 +5036,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize large 1
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -5341,7 +5357,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize medium 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -5354,6 +5370,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize medium 
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -5386,7 +5403,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize medium 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -5399,6 +5416,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize medium 
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -6253,7 +6271,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize medium 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -6266,6 +6284,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize medium 
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -6586,7 +6605,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize small 1
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -6599,6 +6618,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize small 1
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -6631,7 +6651,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize small 1
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -6644,6 +6664,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize small 1
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -7498,7 +7519,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize small 1
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             readonly=""
@@ -7511,6 +7532,7 @@ exports[`ConfigProvider components Calendar configProvider componentSize small 1
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -7831,7 +7853,7 @@ exports[`ConfigProvider components Calendar normal 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -7844,6 +7866,7 @@ exports[`ConfigProvider components Calendar normal 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -7876,7 +7899,7 @@ exports[`ConfigProvider components Calendar normal 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -7889,6 +7912,7 @@ exports[`ConfigProvider components Calendar normal 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -8743,7 +8767,7 @@ exports[`ConfigProvider components Calendar normal 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -8756,6 +8780,7 @@ exports[`ConfigProvider components Calendar normal 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -9076,7 +9101,7 @@ exports[`ConfigProvider components Calendar prefixCls 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -9089,6 +9114,7 @@ exports[`ConfigProvider components Calendar prefixCls 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -9121,7 +9147,7 @@ exports[`ConfigProvider components Calendar prefixCls 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -9134,6 +9160,7 @@ exports[`ConfigProvider components Calendar prefixCls 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -9988,7 +10015,7 @@ exports[`ConfigProvider components Calendar prefixCls 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -10001,6 +10028,7 @@ exports[`ConfigProvider components Calendar prefixCls 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -11225,7 +11253,7 @@ exports[`ConfigProvider components Cascader configProvider 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       role="combobox"
@@ -11237,6 +11265,7 @@ exports[`ConfigProvider components Cascader configProvider 1`] = `
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -11273,7 +11302,7 @@ exports[`ConfigProvider components Cascader configProvider componentDisabled 1`]
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       disabled=""
       id="test-id"
@@ -11286,6 +11315,7 @@ exports[`ConfigProvider components Cascader configProvider componentDisabled 1`]
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -11322,7 +11352,7 @@ exports[`ConfigProvider components Cascader configProvider componentSize large 1
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       role="combobox"
@@ -11334,6 +11364,7 @@ exports[`ConfigProvider components Cascader configProvider componentSize large 1
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -11370,7 +11401,7 @@ exports[`ConfigProvider components Cascader configProvider componentSize medium 
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       role="combobox"
@@ -11382,6 +11413,7 @@ exports[`ConfigProvider components Cascader configProvider componentSize medium 
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -11418,7 +11450,7 @@ exports[`ConfigProvider components Cascader configProvider componentSize small 1
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       role="combobox"
@@ -11430,6 +11462,7 @@ exports[`ConfigProvider components Cascader configProvider componentSize small 1
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -11466,7 +11499,7 @@ exports[`ConfigProvider components Cascader normal 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       role="combobox"
@@ -11478,6 +11511,7 @@ exports[`ConfigProvider components Cascader normal 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -11514,7 +11548,7 @@ exports[`ConfigProvider components Cascader prefixCls 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="prefix-Cascader-input"
       id="test-id"
       role="combobox"
@@ -11526,6 +11560,7 @@ exports[`ConfigProvider components Cascader prefixCls 1`] = `
     class="prefix-Cascader-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -16688,13 +16723,13 @@ exports[`ConfigProvider components Layout prefixCls 1`] = `
     class="prefix-Layout css-var-root"
   >
     <header
-      class="prefix-header css-var-root"
+      class="prefix-header prefix-header-header css-var-root"
     />
     <main
-      class="prefix-content css-var-root"
+      class="prefix-content prefix-content-content css-var-root"
     />
     <footer
-      class="prefix-footer css-var-root"
+      class="prefix-footer prefix-footer-footer css-var-root"
     />
   </div>
 </div>
@@ -18308,7 +18343,7 @@ exports[`ConfigProvider components Pagination configProvider 1`] = `
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             role="combobox"
@@ -18320,6 +18355,7 @@ exports[`ConfigProvider components Pagination configProvider 1`] = `
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -18441,7 +18477,7 @@ exports[`ConfigProvider components Pagination configProvider 1`] = `
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             role="combobox"
@@ -18453,6 +18489,7 @@ exports[`ConfigProvider components Pagination configProvider 1`] = `
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -18579,7 +18616,7 @@ exports[`ConfigProvider components Pagination configProvider componentDisabled 1
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             disabled=""
             id="test-id"
@@ -18592,6 +18629,7 @@ exports[`ConfigProvider components Pagination configProvider componentDisabled 1
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -18713,7 +18751,7 @@ exports[`ConfigProvider components Pagination configProvider componentDisabled 1
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             disabled=""
             id="test-id"
@@ -18726,6 +18764,7 @@ exports[`ConfigProvider components Pagination configProvider componentDisabled 1
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -18852,7 +18891,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize large
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             role="combobox"
@@ -18864,6 +18903,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize large
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -18985,7 +19025,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize large
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             role="combobox"
@@ -18997,6 +19037,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize large
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -19123,7 +19164,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize mediu
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             role="combobox"
@@ -19135,6 +19176,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize mediu
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -19256,7 +19298,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize mediu
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             role="combobox"
@@ -19268,6 +19310,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize mediu
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -19394,7 +19437,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize small
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             role="combobox"
@@ -19406,6 +19449,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize small
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -19527,7 +19571,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize small
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="config-select-input"
             id="test-id"
             role="combobox"
@@ -19539,6 +19583,7 @@ exports[`ConfigProvider components Pagination configProvider componentSize small
           class="config-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -19665,7 +19710,7 @@ exports[`ConfigProvider components Pagination normal 1`] = `
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -19677,6 +19722,7 @@ exports[`ConfigProvider components Pagination normal 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -19798,7 +19844,7 @@ exports[`ConfigProvider components Pagination normal 1`] = `
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -19810,6 +19856,7 @@ exports[`ConfigProvider components Pagination normal 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -19936,7 +19983,7 @@ exports[`ConfigProvider components Pagination prefixCls 1`] = `
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -19948,6 +19995,7 @@ exports[`ConfigProvider components Pagination prefixCls 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -20069,7 +20117,7 @@ exports[`ConfigProvider components Pagination prefixCls 1`] = `
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -20081,6 +20129,7 @@ exports[`ConfigProvider components Pagination prefixCls 1`] = `
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -23619,7 +23668,7 @@ exports[`ConfigProvider components Select configProvider 1`] = `
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       readonly=""
@@ -23632,6 +23681,7 @@ exports[`ConfigProvider components Select configProvider 1`] = `
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -23667,7 +23717,7 @@ exports[`ConfigProvider components Select configProvider componentDisabled 1`] =
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       disabled=""
       id="test-id"
@@ -23681,6 +23731,7 @@ exports[`ConfigProvider components Select configProvider componentDisabled 1`] =
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -23719,7 +23770,7 @@ exports[`ConfigProvider components Select configProvider componentSize large 1`]
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       readonly=""
@@ -23732,6 +23783,7 @@ exports[`ConfigProvider components Select configProvider componentSize large 1`]
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -23770,7 +23822,7 @@ exports[`ConfigProvider components Select configProvider componentSize medium 1`
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       readonly=""
@@ -23783,6 +23835,7 @@ exports[`ConfigProvider components Select configProvider componentSize medium 1`
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -23821,7 +23874,7 @@ exports[`ConfigProvider components Select configProvider componentSize small 1`]
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       readonly=""
@@ -23834,6 +23887,7 @@ exports[`ConfigProvider components Select configProvider componentSize small 1`]
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -23872,7 +23926,7 @@ exports[`ConfigProvider components Select normal 1`] = `
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -23885,6 +23939,7 @@ exports[`ConfigProvider components Select normal 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -23923,7 +23978,7 @@ exports[`ConfigProvider components Select prefixCls 1`] = `
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="prefix-Select-input"
       id="test-id"
       readonly=""
@@ -23936,6 +23991,7 @@ exports[`ConfigProvider components Select prefixCls 1`] = `
     class="prefix-Select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -30464,32 +30520,24 @@ Array [
           <div
             class="config-picker-footer"
           >
-            <ul
+            <div
               class="config-picker-ranges"
             >
-              <li
+              <button
                 class="config-picker-now"
+                type="button"
               >
-                <a
-                  aria-disabled="false"
-                  class="config-picker-now-btn"
-                >
-                  Now
-                </a>
-              </li>
-              <li
-                class="config-picker-ok"
+                Now
+              </button>
+              <button
+                class="config-btn css-var-root config-btn-primary config-btn-color-primary config-btn-variant-solid config-btn-sm config-picker-ok"
+                type="button"
               >
-                <button
-                  class="config-btn css-var-root config-btn-primary config-btn-color-primary config-btn-variant-solid config-btn-sm"
-                  type="button"
-                >
-                  <span>
-                    OK
-                  </span>
-                </button>
-              </li>
-            </ul>
+                <span>
+                  OK
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -32800,32 +32848,24 @@ Array [
           <div
             class="config-picker-footer"
           >
-            <ul
+            <div
               class="config-picker-ranges"
             >
-              <li
+              <button
                 class="config-picker-now"
+                type="button"
               >
-                <a
-                  aria-disabled="false"
-                  class="config-picker-now-btn"
-                >
-                  Now
-                </a>
-              </li>
-              <li
-                class="config-picker-ok"
+                Now
+              </button>
+              <button
+                class="config-btn css-var-root config-btn-primary config-btn-color-primary config-btn-variant-solid config-btn-sm config-picker-ok"
+                type="button"
               >
-                <button
-                  class="config-btn css-var-root config-btn-primary config-btn-color-primary config-btn-variant-solid config-btn-sm"
-                  type="button"
-                >
-                  <span>
-                    OK
-                  </span>
-                </button>
-              </li>
-            </ul>
+                <span>
+                  OK
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -35088,32 +35128,24 @@ Array [
           <div
             class="config-picker-footer"
           >
-            <ul
+            <div
               class="config-picker-ranges"
             >
-              <li
+              <button
                 class="config-picker-now"
+                type="button"
               >
-                <a
-                  aria-disabled="false"
-                  class="config-picker-now-btn"
-                >
-                  Now
-                </a>
-              </li>
-              <li
-                class="config-picker-ok"
+                Now
+              </button>
+              <button
+                class="config-btn css-var-root config-btn-primary config-btn-color-primary config-btn-variant-solid config-btn-sm config-picker-ok"
+                type="button"
               >
-                <button
-                  class="config-btn css-var-root config-btn-primary config-btn-color-primary config-btn-variant-solid config-btn-sm"
-                  type="button"
-                >
-                  <span>
-                    OK
-                  </span>
-                </button>
-              </li>
-            </ul>
+                <span>
+                  OK
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -37376,32 +37408,24 @@ Array [
           <div
             class="config-picker-footer"
           >
-            <ul
+            <div
               class="config-picker-ranges"
             >
-              <li
+              <button
                 class="config-picker-now"
+                type="button"
               >
-                <a
-                  aria-disabled="false"
-                  class="config-picker-now-btn"
-                >
-                  Now
-                </a>
-              </li>
-              <li
-                class="config-picker-ok"
+                Now
+              </button>
+              <button
+                class="config-btn css-var-root config-btn-primary config-btn-color-primary config-btn-variant-solid config-btn-sm config-picker-ok"
+                type="button"
               >
-                <button
-                  class="config-btn css-var-root config-btn-primary config-btn-color-primary config-btn-variant-solid config-btn-sm"
-                  type="button"
-                >
-                  <span>
-                    OK
-                  </span>
-                </button>
-              </li>
-            </ul>
+                <span>
+                  OK
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -39664,32 +39688,24 @@ Array [
           <div
             class="ant-picker-footer"
           >
-            <ul
+            <div
               class="ant-picker-ranges"
             >
-              <li
+              <button
                 class="ant-picker-now"
+                type="button"
               >
-                <a
-                  aria-disabled="false"
-                  class="ant-picker-now-btn"
-                >
-                  Now
-                </a>
-              </li>
-              <li
-                class="ant-picker-ok"
+                Now
+              </button>
+              <button
+                class="ant-btn css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
+                type="button"
               >
-                <button
-                  class="ant-btn css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                  type="button"
-                >
-                  <span>
-                    OK
-                  </span>
-                </button>
-              </li>
-            </ul>
+                <span>
+                  OK
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -41952,32 +41968,24 @@ Array [
           <div
             class="prefix-TimePicker-footer"
           >
-            <ul
+            <div
               class="prefix-TimePicker-ranges"
             >
-              <li
+              <button
                 class="prefix-TimePicker-now"
+                type="button"
               >
-                <a
-                  aria-disabled="false"
-                  class="prefix-TimePicker-now-btn"
-                >
-                  Now
-                </a>
-              </li>
-              <li
-                class="prefix-TimePicker-ok"
+                Now
+              </button>
+              <button
+                class="ant-btn css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm prefix-TimePicker-ok"
+                type="button"
               >
-                <button
-                  class="ant-btn css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                  type="button"
-                >
-                  <span>
-                    OK
-                  </span>
-                </button>
-              </li>
-            </ul>
+                <span>
+                  OK
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -45438,7 +45446,7 @@ exports[`ConfigProvider components TreeSelect configProvider 1`] = `
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       readonly=""
@@ -45451,6 +45459,7 @@ exports[`ConfigProvider components TreeSelect configProvider 1`] = `
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -45487,7 +45496,7 @@ exports[`ConfigProvider components TreeSelect configProvider componentDisabled 1
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       disabled=""
       id="test-id"
@@ -45501,6 +45510,7 @@ exports[`ConfigProvider components TreeSelect configProvider componentDisabled 1
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -45539,7 +45549,7 @@ exports[`ConfigProvider components TreeSelect configProvider componentSize large
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       readonly=""
@@ -45552,6 +45562,7 @@ exports[`ConfigProvider components TreeSelect configProvider componentSize large
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -45590,7 +45601,7 @@ exports[`ConfigProvider components TreeSelect configProvider componentSize mediu
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       readonly=""
@@ -45603,6 +45614,7 @@ exports[`ConfigProvider components TreeSelect configProvider componentSize mediu
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -45641,7 +45653,7 @@ exports[`ConfigProvider components TreeSelect configProvider componentSize small
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="config-select-input"
       id="test-id"
       readonly=""
@@ -45654,6 +45666,7 @@ exports[`ConfigProvider components TreeSelect configProvider componentSize small
     class="config-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -45692,7 +45705,7 @@ exports[`ConfigProvider components TreeSelect normal 1`] = `
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -45705,6 +45718,7 @@ exports[`ConfigProvider components TreeSelect normal 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -45743,7 +45757,7 @@ exports[`ConfigProvider components TreeSelect prefixCls 1`] = `
       aria-expanded="true"
       aria-haspopup="listbox"
       aria-owns="test-id_list"
-      autocomplete="new-password"
+      autocomplete="off"
       class="prefix-TreeSelect-input"
       id="test-id"
       readonly=""
@@ -45756,6 +45770,7 @@ exports[`ConfigProvider components TreeSelect prefixCls 1`] = `
     class="prefix-TreeSelect-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"

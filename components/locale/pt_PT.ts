@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Mostrar',
     hide: 'Ocultar',
     sortable: 'classificável',
+    clear: 'Limpar',
   },
   Table: {
     filterTitle: 'Filtro',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Expandir',
     collapse: 'Colapsar',
   },
+  Breadcrumb: {
+    label: 'Caminho de navegação',
+  },
   Carousel: {
     prevSlide: 'Diapositivo anterior',
     nextSlide: 'Diapositivo seguinte',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparente',
     singleColor: 'Simples',
     gradientColor: 'Gradiente',
+  },
+  Input: {
+    otpCell: 'Carácter ${index} de ${total}',
   },
 };
 

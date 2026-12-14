@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'إظهار',
     hide: 'إخفاء',
     sortable: 'قابل للفرز',
+    clear: 'مسح',
   },
   Table: {
     filterTitle: 'الفلاتر',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'وسع',
     collapse: 'طي',
   },
+  Breadcrumb: {
+    label: 'مسار التنقل',
+  },
   Carousel: {
     prevSlide: 'الشريحة السابقة',
     nextSlide: 'الشريحة التالية',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'لون واحد',
     gradientColor: 'تدرج لوني',
+  },
+  Input: {
+    otpCell: 'الحرف ${index} من ${total}',
   },
 };
 

@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Εμφάνιση',
     hide: 'Απόκρυψη',
     sortable: 'διαλογήσιμος',
+    clear: 'Εκκαθάριση',
   },
   Table: {
     filterTitle: 'Μενού φίλτρων',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Ανάπτυξη',
     collapse: 'Σύμπτυξη',
   },
+  Breadcrumb: {
+    label: 'Διαδρομή πλοήγησης',
+  },
   Carousel: {
     prevSlide: 'Προηγούμενη διαφάνεια',
     nextSlide: 'Επόμενη διαφάνεια',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Διαφανές',
     singleColor: 'Μονόχρωμο',
     gradientColor: 'Διαβάθμιση χρώματος',
+  },
+  Input: {
+    otpCell: 'Χαρακτήρας ${index} από ${total}',
   },
 };
 

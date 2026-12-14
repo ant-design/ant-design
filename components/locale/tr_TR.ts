@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Göster',
     hide: 'Gizle',
     sortable: 'sıralanabilir',
+    clear: 'Temizle',
   },
   Table: {
     filterTitle: 'Filtre menüsü',
@@ -94,6 +95,9 @@ const localeValues: Locale = {
     copied: 'Kopyalandı',
     expand: 'Genişlet',
     collapse: 'Daralt',
+  },
+  Breadcrumb: {
+    label: 'Gezinti yolu',
   },
   Carousel: {
     prevSlide: 'Önceki slayt',

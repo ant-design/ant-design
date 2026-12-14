@@ -16,6 +16,7 @@ const localeValues: Locale = {
   global: {
     placeholder: 'Bitte auswählen',
     close: 'Schließen',
+    clear: 'Löschen',
     show: 'Anzeigen',
     hide: 'Ausblenden',
     sortable: 'sortierbar',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Erweitern',
     collapse: 'Zusammenbruch',
   },
+  Breadcrumb: {
+    label: 'Brotkrümelnavigation',
+  },
   Carousel: {
     prevSlide: 'Vorherige Folie',
     nextSlide: 'Nächste Folie',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Einfarbig',
     gradientColor: 'Farbverlauf',
+  },
+  Input: {
+    otpCell: 'Zeichen ${index} von ${total}',
   },
 };
 

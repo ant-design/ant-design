@@ -6,8 +6,7 @@ import { isFunction, isPlainObject } from '../_util/is';
 import { responsiveArray } from '../_util/responsiveObserver';
 import type { Breakpoint } from '../_util/responsiveObserver';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import useSize from '../config-provider/hooks/useSize';
 import { Row } from '../grid';
@@ -240,15 +239,11 @@ const InternalList = <T,>(props: ListProps<T>, ref: React.ForwardedRef<HTMLDivEl
     </div>
   );
 
-  let splitDataSource = [...dataSource];
-  if (pagination) {
-    if (dataSource.length > (paginationProps.current - 1) * paginationProps.pageSize) {
-      splitDataSource = [...dataSource].splice(
-        (paginationProps.current - 1) * paginationProps.pageSize,
-        paginationProps.pageSize,
-      );
-    }
-  }
+  const pageStart = (paginationProps.current - 1) * paginationProps.pageSize;
+  const splitDataSource =
+    pagination && dataSource.length > pageStart
+      ? dataSource.slice(pageStart, pageStart + paginationProps.pageSize)
+      : dataSource;
 
   const needResponsive = Object.keys(grid || {}).some((key) =>
     responsiveArray.includes(key as Breakpoint),

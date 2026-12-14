@@ -22,9 +22,8 @@ import genPurePanel from '../_util/PurePanel';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
 import type { Variant } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
@@ -33,7 +32,7 @@ import type { SizeType } from '../config-provider/SizeContext';
 import { FormItemInputContext } from '../form/context';
 import useVariants from '../form/hooks/useVariants';
 import { useLocale } from '../locale';
-import { useCompactItemContext } from '../space/Compact';
+import { useCompactItemContext } from '../space/CompactContext';
 import { useToken } from '../theme/internal';
 import mergedBuiltinPlacements from './mergedBuiltinPlacements';
 import useStyle from './style';
@@ -217,6 +216,7 @@ const InternalSelect = <
     clearIcon,
     showArrow,
     showSearch,
+    autoComplete: customAutoComplete,
     ...rest
   } = props;
 
@@ -234,6 +234,7 @@ const InternalSelect = <
   const [locale] = useLocale('global');
 
   const {
+    autoComplete: contextAutoComplete,
     showSearch: contextShowSearch,
     allowClear: contextAllowClear,
     style: contextStyle,
@@ -314,7 +315,6 @@ const InternalSelect = <
     itemIcon,
     removeIcon,
   } = useIcons({
-    componentName: 'Select',
     ...rest,
     suffix: mergedCustomSuffix,
     multiple: isMultiple,
@@ -470,6 +470,7 @@ const InternalSelect = <
       classNames={mergedClassNames}
       styles={mergedStyles}
       showSearch={mergedShowSearch}
+      autoComplete={customAutoComplete ?? contextAutoComplete}
       {...selectProps}
       style={mergedStyles.root}
       popupMatchSelectWidth={mergedPopupMatchSelectWidth}

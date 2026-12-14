@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Masquer',
     placeholder: 'Veuillez sélectionner',
     sortable: 'triable',
+    clear: 'Effacer',
   },
   Table: {
     filterTitle: 'Filtrer',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Développer',
     collapse: 'Réduire',
   },
+  Breadcrumb: {
+    label: "Fil d'Ariane",
+  },
   Carousel: {
     prevSlide: 'Diapositive précédente',
     nextSlide: 'Diapositive suivante',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparente',
     singleColor: 'Couleur unique',
     gradientColor: 'Couleur dégradée',
+  },
+  Input: {
+    otpCell: 'Caractère ${index} sur ${total}',
   },
 };
 

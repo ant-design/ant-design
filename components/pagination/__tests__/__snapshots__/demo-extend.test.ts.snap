@@ -636,7 +636,7 @@ exports[`renders components/pagination/demo/all.tsx extend context correctly 1`]
           aria-expanded="false"
           aria-haspopup="listbox"
           aria-label="Page Size"
-          autocomplete="new-password"
+          autocomplete="off"
           class="ant-select-input"
           id="test-id"
           role="combobox"
@@ -648,6 +648,7 @@ exports[`renders components/pagination/demo/all.tsx extend context correctly 1`]
         class="ant-select-suffix"
       >
         <span
+          aria-hidden="true"
           aria-label="down"
           class="anticon anticon-down"
           role="img"
@@ -1149,7 +1150,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -1161,6 +1162,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -1518,7 +1520,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             disabled=""
             id="test-id"
@@ -1531,6 +1533,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -1848,7 +1851,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -1860,6 +1863,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -2228,7 +2232,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             disabled=""
             id="test-id"
@@ -2241,6 +2245,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -2974,7 +2979,7 @@ exports[`renders components/pagination/demo/itemRender.tsx extend context correc
           aria-expanded="false"
           aria-haspopup="listbox"
           aria-label="Page Size"
-          autocomplete="new-password"
+          autocomplete="off"
           class="ant-select-input"
           id="test-id"
           role="combobox"
@@ -2986,6 +2991,7 @@ exports[`renders components/pagination/demo/itemRender.tsx extend context correc
         class="ant-select-suffix"
       >
         <span
+          aria-hidden="true"
           aria-label="down"
           class="anticon anticon-down"
           role="img"
@@ -3337,7 +3343,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -3349,6 +3355,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -3717,7 +3724,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             disabled=""
             id="test-id"
@@ -3730,6 +3737,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -4178,7 +4186,7 @@ exports[`renders components/pagination/demo/mini.tsx extend context correctly 1`
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -4190,6 +4198,7 @@ exports[`renders components/pagination/demo/mini.tsx extend context correctly 1`
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -4629,7 +4638,7 @@ exports[`renders components/pagination/demo/mini.tsx extend context correctly 1`
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             disabled=""
             id="test-id"
@@ -4642,6 +4651,7 @@ exports[`renders components/pagination/demo/mini.tsx extend context correctly 1`
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -5081,7 +5091,7 @@ exports[`renders components/pagination/demo/mini.tsx extend context correctly 1`
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -5093,6 +5103,7 @@ exports[`renders components/pagination/demo/mini.tsx extend context correctly 1`
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -5532,7 +5543,7 @@ exports[`renders components/pagination/demo/mini.tsx extend context correctly 1`
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             disabled=""
             id="test-id"
@@ -5545,6 +5556,7 @@ exports[`renders components/pagination/demo/mini.tsx extend context correctly 1`
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -5952,7 +5964,7 @@ exports[`renders components/pagination/demo/more.tsx extend context correctly 1`
           aria-expanded="false"
           aria-haspopup="listbox"
           aria-label="Page Size"
-          autocomplete="new-password"
+          autocomplete="off"
           class="ant-select-input"
           id="test-id"
           role="combobox"
@@ -5964,6 +5976,7 @@ exports[`renders components/pagination/demo/more.tsx extend context correctly 1`
         class="ant-select-suffix"
       >
         <span
+          aria-hidden="true"
           aria-label="down"
           class="anticon anticon-down"
           role="img"
@@ -6585,7 +6598,7 @@ exports[`renders components/pagination/demo/style-class.tsx extend context corre
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -6597,6 +6610,7 @@ exports[`renders components/pagination/demo/style-class.tsx extend context corre
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -6952,7 +6966,7 @@ exports[`renders components/pagination/demo/style-class.tsx extend context corre
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -6964,6 +6978,7 @@ exports[`renders components/pagination/demo/style-class.tsx extend context corre
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -7253,7 +7268,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -7265,6 +7280,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -7548,7 +7564,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -7560,6 +7576,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -8885,7 +8902,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -8897,6 +8914,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -9254,7 +9272,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             disabled=""
             id="test-id"
@@ -9267,6 +9285,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -9615,7 +9634,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -9627,6 +9646,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -9984,7 +10004,7 @@ Array [
             aria-expanded="false"
             aria-haspopup="listbox"
             aria-label="Page Size"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             disabled=""
             id="test-id"
@@ -9997,6 +10017,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
