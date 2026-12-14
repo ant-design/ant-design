@@ -349,6 +349,21 @@ describe('Segmented', () => {
     expect(container.querySelector(`.${prefixCls}-item-label`)?.textContent).toBe('0Map');
   });
 
+  it('should keep the title of a string label when an icon is configured', () => {
+    const { container } = render(
+      <Segmented
+        options={[
+          { icon: 0, label: 'Map', value: 'map' },
+          { icon: <AppstoreOutlined />, label: 'List', value: 'list', title: 'List view' },
+        ]}
+      />,
+    );
+    const labels = container.querySelectorAll(`.${prefixCls}-item-label`);
+    expect(labels[0]).toHaveAttribute('title', 'Map');
+    // An explicit `title` wins.
+    expect(labels[1]).toHaveAttribute('title', 'List view');
+  });
+
   it('all children should have a name property', () => {
     const GROUP_NAME = 'GROUP_NAME';
     const { container } = render(
