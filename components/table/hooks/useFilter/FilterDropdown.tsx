@@ -298,9 +298,15 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   const onReset = (
     { confirm, closeDropdown }: FilterResetProps = { confirm: false, closeDropdown: false },
   ) => {
-    const resetKeys = filterResetToDefaultFilteredValue
-      ? (defaultFilteredValue || []).map<string>(String)
-      : [];
+    // Only the built-in menu works with string keys. A custom `filterDropdown` gets the
+    // default values as they are, the same as a controlled `filteredValue`.
+    let resetKeys: string[] = [];
+    if (filterResetToDefaultFilteredValue) {
+      resetKeys =
+        column.filterDropdown === undefined
+          ? (defaultFilteredValue || []).map<string>(String)
+          : wrapStringListType(defaultFilteredValue as FilterKey);
+    }
 
     if (confirm) {
       internalTriggerFilter(resetKeys);
