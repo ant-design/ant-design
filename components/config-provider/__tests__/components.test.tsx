@@ -601,8 +601,27 @@ describe('ConfigProvider', () => {
 
         return <Table columns={columns} {...props} />;
       },
-      allSizes,
+      { sizes: [] },
     );
+
+    it('updates Table and its loading indicator when the size changes', () => {
+      const renderTable = (size: ConfigProviderProps['componentSize']) => (
+        <ConfigProvider componentSize={size} prefixCls="config">
+          <Table columns={[{ dataIndex: 'name' }]} />
+        </ConfigProvider>
+      );
+      const { container, rerender } = render(renderTable('small'));
+      expect(container.querySelector('.config-table')).toHaveClass('config-table-small');
+      expect(container.querySelector('.config-spin')).toHaveClass('config-spin-sm');
+
+      rerender(renderTable('medium'));
+      expect(container.querySelector('.config-table')).toHaveClass('config-table-medium');
+      expect(container.querySelector('.config-spin')).not.toHaveClass('config-spin-sm');
+
+      rerender(renderTable('large'));
+      expect(container.querySelector('.config-table')).not.toHaveClass('config-table-medium');
+      expect(container.querySelector('.config-spin')).toHaveClass('config-spin-lg');
+    });
 
     // Tabs
     testPair('Tabs', (props) => (
