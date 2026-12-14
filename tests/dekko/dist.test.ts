@@ -21,6 +21,8 @@ $('dist')
 
 // The UMD proxy uses require(), so a new named import missing from its fallback
 // would otherwise fail only at runtime. Check transitive imports in the bundle too.
+// Use the minified map for its flat sourcesContent array. Utoopack splits the
+// unminified map into sections, each with its own source indices.
 const { sources, sourcesContent } = JSON.parse(fs.readFileSync('dist/antd.min.js.map', 'utf8'));
 sourcesContent.forEach((source: string | null, index: number) => {
   if (!source?.includes('@ant-design/cssinjs')) {
