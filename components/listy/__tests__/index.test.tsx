@@ -92,7 +92,7 @@ describe('Listy', () => {
       const domSpy = spyElementPrototypes(HTMLElement, {
         offsetHeight: {
           get() {
-            return this.classList.contains('ant-listy-holder') ? 180 : 46;
+            return (this as HTMLElement).classList.contains('ant-listy-holder') ? 180 : 46;
           },
         },
         offsetWidth: {
@@ -100,11 +100,11 @@ describe('Listy', () => {
         },
         clientHeight: {
           get() {
-            return this.classList.contains('ant-listy-holder') ? 180 : 46;
+            return (this as HTMLElement).classList.contains('ant-listy-holder') ? 180 : 46;
           },
         },
         getBoundingClientRect() {
-          const height = this.classList.contains('ant-listy-holder') ? 180 : 46;
+          const height = (this as HTMLElement).classList.contains('ant-listy-holder') ? 180 : 46;
           return {
             top: 0,
             bottom: height,
