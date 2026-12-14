@@ -270,6 +270,16 @@ describe('useSizes', () => {
     expect(result.current[2]).toEqual([0, 1]);
   });
 
+  it('preserves the allocation order when all maximums are nonzero', () => {
+    expect(autoPtgSizes([undefined, undefined, undefined], [0, 0, 0], [0.2, 1, 1])).toEqual([
+      0.2, 0.8, 0,
+    ]);
+  });
+
+  it('preserves equal proportions for all-zero defaults without a zero maximum', () => {
+    expect(autoPtgSizes([0, 0], [0, 0], [0.2, 1])).toEqual([0.5, 0.5]);
+  });
+
   it('keeps the other panels growing when one panel has a zero maximum', () => {
     expect(autoPtgSizes([undefined, undefined, undefined], [0, 0, 0], [1, 0, 1])).toEqual([
       0.5, 0, 0.5,
