@@ -627,20 +627,37 @@ describe('Table.filter', () => {
 
     rerender(getTable([{ text: 'Zero', value: 0 }]));
     expect(renderedNames(container)).toEqual(['Jack', 'Lucy']);
+
+    // The boolean option is still missing when the user adds a string filter.
+    rerender(
+      getTable([
+        { text: 'Zero', value: 0 },
+        { text: 'String', value: '0' },
+      ]),
+    );
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    fireEvent.click(container.querySelectorAll('.ant-dropdown-menu-item')[1]);
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom']);
   });
 
-  it('does not report a matching string for a numeric default filter', () => {
+  it('distinguishes numeric and string filters when sorting and changing the selection', () => {
     const onChange = jest.fn();
     const { container } = render(
       createTable({
+        dataSource: [
+          { key: 0, name: 'Jack', status: 0 },
+          { key: 1, name: 'Lucy', status: '0' },
+        ],
         columns: [
           {
             dataIndex: 'name',
             filters: [
-              { text: 'Number', value: 0 },
               { text: 'String', value: '0' },
+              { text: 'Number', value: 0 },
             ],
             defaultFilteredValue: [0],
+            onFilter: (value, record) => value === record.status,
             sorter: true,
           },
         ],
@@ -650,6 +667,46 @@ describe('Table.filter', () => {
 
     fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
     expect(onChange.mock.calls[0][1]).toEqual({ name: [0] });
+    expect(renderedNames(container)).toEqual(['Jack']);
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    const items = container.querySelectorAll('.ant-dropdown-menu-item');
+    expect(items[0].querySelector('input')!.checked).toBe(false);
+    expect(items[1].querySelector('input')!.checked).toBe(true);
+    fireEvent.click(items[0]);
+    fireEvent.click(items[1]);
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+
+    expect(renderedNames(container)).toEqual(['Lucy']);
+    expect(onChange.mock.calls[1][1]).toEqual({ name: ['0'] });
+  });
+
+  it('keeps a controlled boolean distinct from its string in tree filters', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      createTable({
+        columns: [
+          {
+            dataIndex: 'name',
+            filters: [
+              { text: 'String', value: 'false' },
+              { text: 'Boolean', value: false },
+            ],
+            filteredValue: [false],
+            filterMode: 'tree',
+          },
+        ],
+        onChange,
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    const items = container.querySelectorAll('.ant-tree-checkbox');
+    expect(items[0]).not.toHaveClass('ant-tree-checkbox-checked');
+    expect(items[1]).toHaveClass('ant-tree-checkbox-checked');
+    fireEvent.click(items[0]);
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ name: ['false', false] });
   });
 
   it('can read defaults from defaultFilteredValue', () => {
