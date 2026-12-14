@@ -68,7 +68,7 @@ const searchValueMatched = (normalizedSearchValue: string, text: React.ReactNode
 interface RenderFilterItemsOptions {
   filters: ColumnFilterItem[];
   prefixCls: string;
-  filteredKeys: Key[];
+  filteredKeys: ReadonlySet<string>;
   filterMultiple: boolean;
   searchValue: string;
   normalizedSearchValue: string;
@@ -112,7 +112,7 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
       key: filter.value !== undefined ? key : index,
       label: (
         <>
-          <Component checked={filteredKeys.includes(key)} />
+          <Component checked={filteredKeys.has(key)} />
           <span>{filter.text}</span>
         </>
       ),
@@ -390,7 +390,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   } else if (column.filterDropdown) {
     dropdownContent = column.filterDropdown;
   } else {
-    const selectedKeys = getFilteredKeysSync() || [];
+    const selectedKeys = (getFilteredKeysSync() || []).map(String);
     const getFilterComponent = () => {
       const empty = renderEmpty?.('Table.filter') ?? (
         <Empty
@@ -468,7 +468,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
         filters: column.filters || [],
         filterSearch,
         prefixCls,
-        filteredKeys: getFilteredKeysSync(),
+        filteredKeys: new Set(selectedKeys),
         filterMultiple,
         searchValue,
         normalizedSearchValue,

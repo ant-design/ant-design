@@ -605,6 +605,53 @@ describe('Table.filter', () => {
     expect(container.querySelectorAll('.ant-dropdown-menu-item-selected')).toHaveLength(2);
   });
 
+  it('keeps default filter types while options are loading or incomplete', () => {
+    const getTable = (filters: ColumnFilterItem[]) =>
+      createTable({
+        columns: [
+          {
+            dataIndex: 'name',
+            filters,
+            defaultFilteredValue: [0, false],
+            onFilter: (value, record) => value === record.status,
+          },
+        ],
+        dataSource: [
+          { key: 0, name: 'Jack', status: 0 },
+          { key: 1, name: 'Lucy', status: false },
+          { key: 2, name: 'Tom', status: '0' },
+        ],
+      });
+    const { container, rerender } = render(getTable([]));
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy']);
+
+    rerender(getTable([{ text: 'Zero', value: 0 }]));
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy']);
+  });
+
+  it('does not report a matching string for a numeric default filter', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      createTable({
+        columns: [
+          {
+            dataIndex: 'name',
+            filters: [
+              { text: 'Number', value: 0 },
+              { text: 'String', value: '0' },
+            ],
+            defaultFilteredValue: [0],
+            sorter: true,
+          },
+        ],
+        onChange,
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ name: [0] });
+  });
+
   it('can read defaults from defaultFilteredValue', () => {
     const { container, rerender } = render(
       createTable({

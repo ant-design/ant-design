@@ -39,7 +39,7 @@ const collectFilterStates = <RecordType extends AnyObject = AnyObject>(
       const controlled = 'filteredValue' in column;
       const defaultValue = init ? (column.defaultFilteredValue ?? undefined) : undefined;
       let filteredValues = controlled ? column.filteredValue : defaultValue;
-      if (!filterDropdownIsDefined && (controlled || column.filters)) {
+      if (controlled && !filterDropdownIsDefined) {
         filteredValues = filteredValues?.map(String) ?? filteredValues;
       }
       filterStates.push({
@@ -141,9 +141,10 @@ const generateFilterInfo = <RecordType extends AnyObject = AnyObject>(
     if (filterDropdown) {
       currentFilters[keyAsString] = filteredKeys || null;
     } else if (Array.isArray(filteredKeys)) {
-      const keys = flattenKeys(filters);
-      currentFilters[keyAsString] = keys.filter((originKey) =>
-        filteredKeys.includes(String(originKey)),
+      // Defaults keep their original types, while the built-in dropdown emits string keys.
+      const selectedKeys = new Set<FilterValue[number]>(filteredKeys);
+      currentFilters[keyAsString] = flattenKeys(filters).filter(
+        (originKey) => selectedKeys.has(originKey) || selectedKeys.has(String(originKey)),
       );
     } else {
       currentFilters[keyAsString] = null;
