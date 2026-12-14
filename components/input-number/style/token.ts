@@ -1,10 +1,14 @@
 import { FastColor } from '@ant-design/fast-color';
 
-import type { SharedComponentToken, SharedInputToken } from '../../input/style/token';
+import type {
+  ClearIconToken,
+  SharedComponentToken,
+  SharedInputToken,
+} from '../../input/style/token';
 import { initComponentToken } from '../../input/style/token';
 import type { FullToken, GetDefaultToken } from '../../theme/internal';
 
-export interface ComponentToken extends SharedComponentToken {
+export interface ComponentToken extends SharedComponentToken, ClearIconToken {
   /**
    * @desc 输入框宽度
    * @descEN Width of input
@@ -69,6 +73,7 @@ export const prepareComponentToken: GetDefaultToken<'InputNumber'> = (token) => 
 
   return {
     ...initComponentToken(token),
+    clearIconColor: token.colorTextQuaternary,
     controlWidth: 90,
     handleWidth,
     handleFontSize: token.fontSize / 2,

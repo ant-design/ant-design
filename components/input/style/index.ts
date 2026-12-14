@@ -5,8 +5,8 @@ import { clearFix, genFocusOutline, resetComponent } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 import type { GenerateStyle } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
-import type { ComponentToken, InputToken } from './token';
-import { initComponentToken, initInputToken } from './token';
+import type { ClearIconToken, ComponentToken, InputToken } from './token';
+import { initComponentToken, initInputToken, prepareComponentToken } from './token';
 import {
   genBorderlessStyle,
   genFilledGroupStyle,
@@ -373,7 +373,9 @@ export const genInputStyle: GenerateStyle<InputToken, CSSObject> = (token) => {
   };
 };
 
-export const genAllowClearStyle: GenerateStyle<InputToken, CSSObject> = (token) => {
+export const genAllowClearStyle: GenerateStyle<InputToken & ClearIconToken, CSSObject> = (
+  token,
+) => {
   const { componentCls } = token;
   return {
     // ========================= Input =========================
@@ -381,7 +383,7 @@ export const genAllowClearStyle: GenerateStyle<InputToken, CSSObject> = (token) 
       margin: 0,
       padding: 0,
       lineHeight: 0,
-      color: token.colorTextQuaternary,
+      color: token.clearIconColor,
       fontSize: token.fontSizeIcon,
       verticalAlign: -1,
       // https://github.com/ant-design/ant-design/pull/18151
@@ -416,7 +418,7 @@ export const genAllowClearStyle: GenerateStyle<InputToken, CSSObject> = (token) 
   };
 };
 
-export const genAffixStyle: GenerateStyle<InputToken, CSSObject> = (token) => {
+export const genAffixStyle: GenerateStyle<InputToken & ClearIconToken, CSSObject> = (token) => {
   const {
     componentCls,
     inputAffixPadding,
@@ -636,11 +638,11 @@ const genRangeStyle: GenerateStyle<InputToken, CSSObject> = (token) => {
 export const useSharedStyle = genStyleHooks(
   ['Input', 'Shared'],
   (token) => {
-    const inputToken = mergeToken<InputToken>(token, initInputToken(token));
+    const inputToken = mergeToken<InputToken & ClearIconToken>(token, initInputToken(token));
 
     return [genInputStyle(inputToken), genAffixStyle(inputToken)];
   },
-  initComponentToken,
+  prepareComponentToken,
   {
     resetFont: false,
   },
@@ -663,7 +665,7 @@ export default genStyleHooks(
       }),
     ];
   },
-  initComponentToken,
+  prepareComponentToken,
   {
     resetFont: false,
   },

@@ -5,7 +5,7 @@ import type { GenerateStyle } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
 import { genCssVar } from '../../theme/util/genStyleUtils';
 import type { InputToken } from './token';
-import { initComponentToken, initInputToken } from './token';
+import { initInputToken, prepareComponentToken } from './token';
 
 const genSearchStyle: GenerateStyle<InputToken, CSSObject> = (token) => {
   const { componentCls, antCls, calc, max } = token;
@@ -79,5 +79,5 @@ export default genStyleHooks(
     const inputToken = mergeToken<InputToken>(token, initInputToken(token));
     return genSearchStyle(inputToken);
   },
-  initComponentToken,
+  prepareComponentToken,
 );
