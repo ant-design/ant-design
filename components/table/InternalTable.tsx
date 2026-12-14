@@ -354,8 +354,10 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     // Use the same width as `style/selection.ts`, or it will be squeezed by other columns.
     // https://github.com/ant-design/ant-design/issues/56681
     if (virtual && columnWidth === undefined) {
-      const { selections, type } = customizeRowSelection;
-      const dropdownWidth = selections && type === 'checkbox' ? fontSizeIcon + padding / 4 : 0;
+      // Same condition as the selections dropdown rendered in `useSelection` title.
+      const { selections, type, hideSelectAll, columnTitle } = customizeRowSelection;
+      const hasDropdown = !!selections && type !== 'radio' && !hideSelectAll && !columnTitle;
+      const dropdownWidth = hasDropdown ? fontSizeIcon + padding / 4 : 0;
       const borderedWidth = bordered ? paddingXS * 2 : 0;
       columnWidth = controlHeight + dropdownWidth + borderedWidth;
     }

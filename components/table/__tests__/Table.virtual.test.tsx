@@ -199,17 +199,58 @@ describe('Table.Virtual', () => {
       expect(getSelectionCell(container)).toHaveStyle({ width: '32px' });
     });
 
-    it('should include the selections dropdown width', () => {
+    const getSelectionHeaderCol = (container: HTMLElement) =>
+      container.querySelector<HTMLElement>('.ant-table-header .ant-table-selection-col');
+
+    it.each([
+      ['default type', { selections: true }],
+      ['checkbox type', { type: 'checkbox' as const, selections: true }],
+    ])('should include the selections dropdown width with %s', (_, rowSelection) => {
       const { container } = render(
         <Table
           columns={columns}
           dataSource={dataSource}
           virtual
           scroll={{ x: 300, y: 100 }}
-          rowSelection={{ type: 'checkbox', selections: true }}
+          rowSelection={rowSelection}
         />,
       );
+      expect(container.querySelector('.ant-table-selection-extra')).toBeTruthy();
       expect(getSelectionCell(container)).toHaveStyle({ width: '48px' });
+      expect(getSelectionHeaderCol(container)).toHaveStyle({ width: '48px' });
+    });
+
+    it.each([
+      ['hideSelectAll', { selections: true, hideSelectAll: true }],
+      ['radio type', { type: 'radio' as const, selections: true }],
+      ['custom columnTitle', { selections: true, columnTitle: 'Select' }],
+    ])('should not reserve dropdown width with %s', (_, rowSelection) => {
+      const { container } = render(
+        <Table
+          columns={columns}
+          dataSource={dataSource}
+          virtual
+          scroll={{ x: 300, y: 100 }}
+          rowSelection={rowSelection}
+        />,
+      );
+      expect(container.querySelector('.ant-table-selection-extra')).toBeFalsy();
+      expect(getSelectionCell(container)).toHaveStyle({ width: '32px' });
+      expect(getSelectionHeaderCol(container)).toHaveStyle({ width: '32px' });
+    });
+
+    it('should keep custom columnWidth with selections', () => {
+      const { container } = render(
+        <Table
+          columns={columns}
+          dataSource={dataSource}
+          virtual
+          scroll={{ x: 300, y: 100 }}
+          rowSelection={{ selections: true, columnWidth: 60 }}
+        />,
+      );
+      expect(getSelectionCell(container)).toHaveStyle({ width: '60px' });
+      expect(getSelectionHeaderCol(container)).toHaveStyle({ width: '60px' });
     });
 
     it('should include the bordered padding', () => {
