@@ -1,0 +1,29 @@
+CHANGELOG.zh-CN.md
+  s_f92510223cc3f8::t_ba8e6572ee1efb 18-38
+CHANGELOG.en-US.md
+  s_f92510223cc3f8::t_ba8e6572ee1efb 18-38
+package.json
+  s_f92510223cc3f8::t_ba8e6572ee1efb 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "815ba647b2156f05f626a36fc67e543881bb1ea9",
+  "prompts": {},
+  "sessions": {
+    "s_f92510223cc3f8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27298-480b-77c1-9456-42981cd442cf",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zoomdong <1344492820@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_42a0ecc2278587": 1,
+    "t_74fd18ad89b911": 1,
+    "t_b486f2f6f586b2": 1,
+    "t_ba8e6572ee1efb": 1
+  }
+}
