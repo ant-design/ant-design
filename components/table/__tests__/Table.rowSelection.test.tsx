@@ -863,6 +863,35 @@ describe('Table.rowSelection', () => {
       ).toBe(false);
     });
 
+    it('preserves unloaded keys on invert but drops them on explicit clear', () => {
+      jest.useFakeTimers();
+      const onChange = jest.fn();
+      const onSelectInvert = jest.fn();
+      const rowSelection = {
+        selectedRowKeys: [0],
+        preserveSelectedRowKeys: true,
+        checkStrictly: false,
+        selections: [Table.SELECTION_INVERT, Table.SELECTION_NONE],
+        onSelectInvert,
+        onChange,
+      };
+      const { container } = render(createTable({ dataSource: [data[1]], rowSelection }));
+      const select = (index: number) => {
+        fireEvent.mouseEnter(container.querySelector('.ant-dropdown-trigger')!);
+        act(() => {
+          jest.runAllTimers();
+        });
+        fireEvent.click(container.querySelectorAll('li.ant-dropdown-menu-item')[index]);
+      };
+
+      select(0);
+      expect(onSelectInvert).toHaveBeenCalledWith([0, 1]);
+      expect(onChange).toHaveBeenLastCalledWith([0, 1], [data[1]], { type: 'invert' });
+      select(1);
+      expect(onChange).toHaveBeenLastCalledWith([], [], { type: 'none' });
+      jest.useRealTimers();
+    });
+
     it('SELECTION_INVERT', () => {
       jest.useFakeTimers();
       const onChange = jest.fn();
@@ -2125,6 +2154,25 @@ describe('Table.rowSelection', () => {
         expect(onChange).not.toHaveBeenCalled();
       },
     );
+
+    it('keeps unloaded keys when selecting a row without emitting missing records', () => {
+      const onChange = jest.fn();
+      const rowSelection = {
+        defaultSelectedRowKeys: [0],
+        preserveSelectedRowKeys: true,
+        checkStrictly: false,
+        onChange,
+      };
+      const { container, rerender } = render(createTable({ dataSource: [], rowSelection }));
+      rerender(createTable({ dataSource: [data[1]], rowSelection }));
+      fireEvent.click(container.querySelector('tbody input')!);
+      expect(onChange).toHaveBeenLastCalledWith([0, 1], [data[1]], { type: 'single' });
+
+      rerender(createTable({ rowSelection }));
+      expect(getSelections(container)).toEqual([0, 1]);
+      fireEvent.click(container.querySelector('tbody input')!);
+      expect(onChange).toHaveBeenLastCalledWith([1], [data[1]], { type: 'single' });
+    });
 
     it('cache with preserveSelectedRowKeys and checkStrictly false', () => {
       const onChange = jest.fn();

@@ -260,18 +260,37 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
     [checkboxPropsMap, getRowKey],
   );
 
-  const [derivedSelectedKeys, derivedHalfSelectedKeys] = useMemo(() => {
+  const [derivedSelectedKeys, derivedHalfSelectedKeys, unloadedKeys] = useMemo(() => {
     if (checkStrictly) {
-      return [mergedSelectedKeyList, []];
+      return [mergedSelectedKeyList, [], EMPTY_LIST];
+    }
+    // Only loaded records can participate in parent/child selection.
+    const unloaded: Key[] = [];
+    let treeKeys = mergedSelectedKeyList;
+    if (preserveSelectedRowKeys) {
+      treeKeys = [];
+      mergedSelectedKeyList.forEach((key) => {
+        if (Object.prototype.hasOwnProperty.call(keyEntities, String(key))) {
+          treeKeys.push(key);
+        } else {
+          unloaded.push(key);
+        }
+      });
     }
     const { checkedKeys, halfCheckedKeys } = conductCheck(
-      mergedSelectedKeyList,
+      treeKeys,
       true,
       keyEntities as any,
       isCheckboxDisabled as any,
     );
-    return [checkedKeys || [], halfCheckedKeys];
-  }, [mergedSelectedKeyList, checkStrictly, keyEntities, isCheckboxDisabled]);
+    return [checkedKeys || [], halfCheckedKeys, unloaded];
+  }, [
+    mergedSelectedKeyList,
+    checkStrictly,
+    keyEntities,
+    isCheckboxDisabled,
+    preserveSelectedRowKeys,
+  ]);
 
   const derivedSelectedKeySet = useMemo<Set<Key>>(() => {
     const keys = selectionType === 'radio' ? derivedSelectedKeys.slice(0, 1) : derivedSelectedKeys;
@@ -292,13 +311,21 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
 
   const setSelectedKeys = useCallback(
     (keys: Key[], method: RowSelectMethod) => {
-      let availableKeys: Key[];
+      let availableKeys = keys;
       let records: RecordType[];
 
-      updatePreserveRecordsCache(keys);
+      // Preserve unloaded keys without adding placeholders to selectedRows.
+      if (unloadedKeys.length && selectionType !== 'radio' && method !== 'none') {
+        availableKeys = [...unloadedKeys, ...keys];
+      }
+
+      if (method === 'invert' && onSelectInvert) {
+        warning.deprecated(false, 'onSelectInvert', 'onChange');
+        onSelectInvert(availableKeys);
+      }
 
       if (preserveSelectedRowKeys) {
-        availableKeys = keys;
+        updatePreserveRecordsCache(availableKeys);
         records = keys.map((key) => preserveRecordsRef.current.get(key)!);
       } else {
         // Filter key which not exist in the `dataSource`
@@ -318,7 +345,16 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
 
       onSelectionChange?.(availableKeys, records, { type: method });
     },
-    [setMergedSelectedKeys, getRecordByKey, onSelectionChange, preserveSelectedRowKeys],
+    [
+      unloadedKeys,
+      selectionType,
+      onSelectInvert,
+      preserveSelectedRowKeys,
+      updatePreserveRecordsCache,
+      getRecordByKey,
+      setMergedSelectedKeys,
+      onSelectionChange,
+    ],
   );
 
   // ====================== Selections ======================
@@ -382,13 +418,7 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
               }
             });
 
-            const keys = Array.from(keySet);
-            if (onSelectInvert) {
-              warning.deprecated(false, 'onSelectInvert', 'onChange');
-              onSelectInvert(keys);
-            }
-
-            setSelectedKeys(keys, 'invert');
+            setSelectedKeys(Array.from(keySet), 'invert');
           },
         };
       } else if (selection === SELECTION_NONE) {
@@ -432,7 +462,6 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
     flattedData,
     getRowKey,
     getSelectedRecord,
-    onSelectInvert,
     setSelectedKeys,
   ]);
 
