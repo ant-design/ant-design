@@ -20,6 +20,10 @@ export interface TransferListBodyProps<RecordType> extends PartialTransferListPr
   selectedKeys: TransferKey[];
 }
 
+interface DefaultListBodyProps<RecordType> extends TransferListBodyProps<RecordType> {
+  selectedKeysSet?: ReadonlySet<TransferKey>;
+}
+
 const parsePagination = (pagination?: ExistPagination) => {
   const defaultPagination: PaginationType = {
     simple: true,
@@ -33,11 +37,8 @@ export interface ListBodyRef<RecordType extends KeyWiseTransferItem> {
   items?: RenderedItem<RecordType>[];
 }
 
-const TransferListBody: React.ForwardRefRenderFunction<
-  ListBodyRef<KeyWiseTransferItem>,
-  TransferListBodyProps<KeyWiseTransferItem>
-> = <RecordType extends KeyWiseTransferItem>(
-  props: TransferListBodyProps<RecordType>,
+const TransferListBody = <RecordType extends KeyWiseTransferItem>(
+  props: DefaultListBodyProps<RecordType>,
   ref: React.ForwardedRef<ListBodyRef<RecordType>>,
 ) => {
   const {
@@ -47,6 +48,7 @@ const TransferListBody: React.ForwardRefRenderFunction<
     filteredItems,
     filteredRenderItems,
     selectedKeys,
+    selectedKeysSet = new Set(selectedKeys),
     disabled: globalDisabled,
     showRemove,
     pagination,
@@ -56,7 +58,6 @@ const TransferListBody: React.ForwardRefRenderFunction<
     remove,
   } = props;
   const [current, setCurrent] = React.useState<number>(1);
-  const selectedKeysSet = React.useMemo(() => new Set(selectedKeys), [selectedKeys]);
 
   const mergedPagination = React.useMemo(() => {
     if (!pagination) {
@@ -155,7 +156,6 @@ if (process.env.NODE_ENV !== 'production') {
   TransferListBody.displayName = 'TransferListBody';
 }
 
-export default React.forwardRef<
-  ListBodyRef<KeyWiseTransferItem>,
-  TransferListBodyProps<KeyWiseTransferItem>
->(TransferListBody);
+export default React.forwardRef(TransferListBody) as <RecordType extends KeyWiseTransferItem>(
+  props: DefaultListBodyProps<RecordType> & React.RefAttributes<ListBodyRef<RecordType>>,
+) => ReturnType<typeof TransferListBody>;

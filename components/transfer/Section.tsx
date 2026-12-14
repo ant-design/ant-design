@@ -186,6 +186,8 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     return text.includes(filterValue);
   };
 
+  const checkedKeysSet = useMemo(() => new Set(checkedKeys), [checkedKeys]);
+
   const customRenderListBody = (listProps: TransferListBodyProps<RecordType>) => {
     let bodyContent: React.ReactNode = renderList
       ? renderList({
@@ -195,8 +197,14 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
       : null;
     const customize: boolean = !!bodyContent;
     if (!customize) {
-      // @ts-ignore
-      bodyContent = <DefaultListBody ref={listBodyRef} {...listProps} prefixCls={listPrefixCls} />;
+      bodyContent = (
+        <DefaultListBody
+          ref={listBodyRef}
+          {...listProps}
+          prefixCls={listPrefixCls}
+          selectedKeysSet={checkedKeysSet}
+        />
+      );
     }
     return { customize, bodyContent };
   };
@@ -237,8 +245,6 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     });
     return [filterItems, filterRenderItems] as const;
   }, [dataSource, filterValue, filterOption, direction, render]);
-
-  const checkedKeysSet = useMemo(() => new Set(checkedKeys), [checkedKeys]);
 
   const checkedActiveItems = useMemo<RecordType[]>(() => {
     return filteredItems.filter((item) => checkedKeysSet.has(item.key) && !item.disabled);
