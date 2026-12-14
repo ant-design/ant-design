@@ -49,11 +49,13 @@ export interface BaseButtonProps {
   styles?: { icon: React.CSSProperties };
 }
 
+// Omit 'className'/'disabled': React declares them as `T | undefined`, which is
+// not identical to BaseButtonProps under exactOptionalPropertyTypes (#59881).
 type MergedHTMLAttributes = Omit<
   React.HTMLAttributes<HTMLElement> &
     React.ButtonHTMLAttributes<HTMLElement> &
     React.AnchorHTMLAttributes<HTMLElement>,
-  'type' | 'color'
+  'type' | 'color' | 'className' | 'disabled'
 >;
 
 export interface ButtonProps extends BaseButtonProps, MergedHTMLAttributes {
