@@ -117,9 +117,8 @@ export interface ShimmerConfig {
   duration?: number | [motionTime: number, waitTime: number];
 }
 
-export interface BlockProps<
-  C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements,
-> extends TypographyProps<C> {
+export interface BlockProps<C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements>
+  extends TypographyProps<C> {
   /**
    * @since 6.4.0
    */
@@ -447,6 +446,9 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   }
 
   // >>>>>>>>>>> Typography
+  // Interactive actions must not inherit aria-disabled from a disabled link or shimmer.
+  const actionAriaDisabled = disabled && (component === 'a' || enableShimmer) ? false : undefined;
+
   // Expand
   const renderExpand = () => {
     const { expandable, symbol } = ellipsisConfig;
@@ -461,6 +463,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
         style={mergedStyles.action}
         onClick={(e) => onExpandClick(e!, { expanded: !expanded })}
         aria-label={expanded ? textLocale.collapse : textLocale?.expand}
+        aria-disabled={actionAriaDisabled}
       >
         {isFunction(symbol) ? symbol(expanded) : symbol}
       </button>
@@ -487,6 +490,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
           style={mergedStyles.action}
           onClick={onEditClick}
           aria-label={ariaLabel}
+          aria-disabled={actionAriaDisabled}
           tabIndex={tabIndex}
         >
           {icon || <EditOutlined />}
@@ -505,6 +509,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       <CopyBtn
         key="copy"
         {...copyConfig}
+        aria-disabled={actionAriaDisabled}
         prefixCls={prefixCls}
         copied={copied}
         locale={textLocale}
@@ -627,6 +632,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
                 copyLoading,
                 enableEdit,
                 enableCopy,
+                actionAriaDisabled,
                 placement,
                 textLocale,
                 ...DECORATION_PROPS.map((key) => props[key as keyof BlockProps]),

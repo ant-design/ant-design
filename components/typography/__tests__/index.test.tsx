@@ -132,6 +132,29 @@ describe('Typography', () => {
       expect(onClick).not.toHaveBeenCalled();
     });
 
+    it.each([
+      { copyable: true, editable: false },
+      { copyable: false, editable: true },
+      { copyable: true, editable: true },
+    ])('should expose enabled actions on a disabled link with %o', (actions) => {
+      const renderLink = (disabled: boolean) => (
+        <Link href="#target" disabled={disabled} tabIndex={0} {...actions}>
+          Destination
+        </Link>
+      );
+      const { getByRole, getAllByRole, rerender } = render(renderLink(true));
+
+      expect(getByRole('link')).toHaveAttribute('aria-disabled', 'true');
+      getAllByRole('button').forEach((button) => {
+        expect(button).toHaveAttribute('aria-disabled', 'false');
+      });
+
+      rerender(renderLink(false));
+      getAllByRole('button').forEach((button) => {
+        expect(button).not.toHaveAttribute('aria-disabled');
+      });
+    });
+
     it('should keep copy and edit actions working on a disabled link', async () => {
       const onCopy = jest.fn();
       const onStart = jest.fn();
