@@ -266,6 +266,21 @@ describe('Progress', () => {
     );
   });
 
+  it('should use default size if pass null into `size` in type circle and dashboard', () => {
+    const { container } = render(
+      <>
+        <Progress size={null as any} type="circle" />
+        <Progress size={null as any} type="dashboard" />
+      </>,
+    );
+    container.querySelectorAll('.ant-progress-body').forEach((body) => {
+      expect(body).toHaveStyle({
+        width: '120px',
+        height: '120px',
+      });
+    });
+  });
+
   it('should update the percentage based on the value of percent', () => {
     const Content: React.FC = () => {
       const [percent, setPercent] = useState(0);
