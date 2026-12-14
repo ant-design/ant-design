@@ -66,7 +66,7 @@ export interface DescriptionsProps extends Omit<React.HTMLAttributes<HTMLDivElem
   rootClassName?: string;
   bordered?: boolean;
   /**
-   * Note: `default` is deprecated and will be removed in v7, please use `medium` instead.
+   * Note: `default` is deprecated and will be removed in v7, please use `large` instead.
    */
   size?: SizeType | 'default';
   /**
