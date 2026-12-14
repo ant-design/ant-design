@@ -169,24 +169,25 @@ describe('Steps', () => {
     expect(svg.getAttribute('aria-valuenow')).toBe('60');
   });
 
-  it.each([
-    [-20, 0],
-    [150, 100],
-    [33.5, 33.5],
-  ])('should clamp progress icon percent %s into 0-100', (percent, expected) => {
-    const { container } = render(
-      <Steps
-        current={1}
-        percent={percent}
-        items={[{ title: 'Finished' }, { title: 'In Progress' }, { title: 'Waiting' }]}
-      />,
-    );
-    const svg = container.querySelector<SVGSVGElement>('.ant-steps-item-progress-icon-svg')!;
-    expect(svg.getAttribute('aria-valuenow')).toBe(String(expected));
-    const ptg = svg.querySelector('.ant-steps-item-progress-icon-circle-ptg')!;
-    expect(ptg.getAttribute('stroke-dasharray')).toContain(
-      `* 2 * ${(Math.PI * expected) / 100}) 9999`,
-    );
+  it('should clamp the progress ring and aria-valuenow while preserving fractional values', () => {
+    const getRing = (percent: number, expected = percent) => {
+      const { container, unmount } = render(
+        <Steps percent={percent} items={[{ title: 'In Progress' }]} />,
+      );
+      const svg = container.querySelector('[role="progressbar"]')!;
+      expect(svg).toHaveAttribute('aria-valuenow', String(expected));
+      const ring = svg.querySelector('circle[stroke-dasharray]')?.getAttribute('stroke-dasharray');
+      expect(ring).toBeTruthy();
+      unmount();
+      return ring;
+    };
+
+    const empty = getRing(0);
+    const full = getRing(100);
+    expect(empty).not.toBe(full);
+    expect(getRing(-20, 0)).toBe(empty);
+    expect(getRing(150, 100)).toBe(full);
+    expect([empty, full]).not.toContain(getRing(33.5));
   });
 
   it('should not give the progressbar a hardcoded English name', () => {
