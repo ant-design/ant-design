@@ -178,7 +178,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
     devDependencies: {
       ...runtimeDevDependencies,
       '@types/node': '^24.0.0',
-      typescript: '^5.0.2',
+      typescript: '^6.0.3',
     },
     scripts: {
       start: 'react-scripts start',

@@ -42,10 +42,12 @@ demo:
 通用属性参考：[通用属性](/docs/react/common-props)
 
 ```jsx
+import { TimePicker } from 'antd';
 import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat'
+import customParseFormat from 'dayjs/plugin/customParseFormat';
 
-dayjs.extend(customParseFormat)
+dayjs.extend(customParseFormat);
+
 <TimePicker defaultValue={dayjs('13:30:56', 'HH:mm:ss')} />;
 ```
 

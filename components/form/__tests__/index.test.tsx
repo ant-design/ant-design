@@ -430,6 +430,35 @@ describe('Form', () => {
     );
   });
 
+  it('input element should keep its own aria-describedby and append the help and extra id', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="test" help="This is a help" extra="This is a extra message">
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+    expect(container.querySelector('input')?.getAttribute('aria-describedby')).toBe(
+      'custom test_help test_extra',
+    );
+  });
+
+  it('input element should keep its own aria-describedby when there are errors', async () => {
+    const { container } = pureRender(
+      <Form>
+        <Form.Item name="test" rules={[{ len: 3 }, { type: 'number' }]}>
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+
+    await changeValue(0, 'Invalid number');
+
+    expect(container.querySelector('input')?.getAttribute('aria-describedby')).toBe(
+      'custom test_help',
+    );
+  });
+
   describe('scrollToField', () => {
     const test = (name: string, genForm: () => any) => {
       it(name, () => {
@@ -1167,6 +1196,32 @@ describe('Form', () => {
     );
   });
 
+  // https://github.com/ant-design/ant-design/issues/59678
+  it('`name` support template when it is a Form.List index', async () => {
+    const { container } = render(
+      // eslint-disable-next-line no-template-curly-in-string
+      <Form validateMessages={{ required: '${label} is good!' }} initialValues={{ list: ['', ''] }}>
+        <Form.List name="list">
+          {(fields) =>
+            fields.map((field) => (
+              <Form.Item key={field.key} name={field.name} rules={[{ required: true }]}>
+                <input />
+              </Form.Item>
+            ))
+          }
+        </Form.List>
+      </Form>,
+    );
+
+    fireEvent.submit(container.querySelector('form')!);
+    await waitFakeTimer();
+
+    const errors = Array.from(container.querySelectorAll('.ant-form-item-explain-error')).map(
+      (error) => error.textContent,
+    );
+    expect(errors).toEqual(['0 is good!', '1 is good!']);
+  });
+
   it('`messageVariables` support validate', async () => {
     const { container } = render(
       // eslint-disable-next-line no-template-curly-in-string
@@ -1310,6 +1365,78 @@ describe('Form', () => {
       </Form>,
     );
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it('should associate label with the explicit id of the control', () => {
+    const { container, getByLabelText } = render(
+      <Form>
+        <Form.Item name="account" label="Account" extra="Account identifier">
+          <Input id="custom-account" />
+        </Form.Item>
+      </Form>,
+    );
+
+    const input = container.querySelector('input')!;
+    // Label should follow the id the control actually renders with
+    expect(container.querySelector('label')).toHaveAttribute('for', 'custom-account');
+    expect(getByLabelText('Account')).toBe(input);
+
+    // `help` / `extra` still use the generated field id and stay reachable
+    expect(input).toHaveAttribute('aria-describedby', 'account_extra');
+    expect(document.getElementById('account_extra')).toHaveTextContent('Account identifier');
+  });
+
+  it('should keep generated field id for label when control has no explicit id', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="account" label="Account">
+          <Input />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('input')).toHaveAttribute('id', 'account');
+    expect(container.querySelector('label')).toHaveAttribute('for', 'account');
+  });
+
+  it('should let explicit htmlFor override the control id', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="account" label="Account" htmlFor="custom-html-for">
+          <Input id="custom-account" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('label')).toHaveAttribute('for', 'custom-html-for');
+  });
+
+  it('should keep htmlFor null as the way to disable label association', () => {
+    // `htmlFor={null}` is the documented way to disable label association,
+    // see https://github.com/ant-design/ant-design/pull/52950
+    const nullHtmlFor = { htmlFor: null } as unknown as FormItemProps;
+
+    const { container } = render(
+      <Form>
+        <Form.Item name="switch" label="Switch" {...nullHtmlFor}>
+          <Switch />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('label')).not.toHaveAttribute('for');
+  });
+
+  it('should fall back to the control id when htmlFor is explicitly undefined', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="account" label="Account" htmlFor={undefined}>
+          <Input id="custom-account" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('label')).toHaveAttribute('for', 'custom-account');
   });
 
   it('should customize id when pass with id', () => {
