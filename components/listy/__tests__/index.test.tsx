@@ -9,6 +9,11 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { act, render, triggerResize } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
+// The global Jest mock forces `virtual: false` in @rc-component/virtual-list,
+// so no scrollbar is ever rendered. This suite needs the real virtual list
+// to verify scrollbar-width reservation.
+jest.unmock('@rc-component/virtual-list');
+
 interface DataItem {
   id: number;
   title: string;
