@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { warning } from '@rc-component/util';
-import scrollIntoView from 'scroll-into-view-if-needed';
 
 import Anchor from '..';
 import mountTest from '../../../tests/shared/mountTest';
@@ -22,7 +21,6 @@ function createDiv() {
 let idCounter = 0;
 const getHashUrl = () => `Anchor-API-${idCounter++}`;
 
-jest.mock('scroll-into-view-if-needed', () => jest.fn());
 describe('Anchor Render', () => {
   const originalMatchMedia = window.matchMedia;
   mountTest(Anchor);
@@ -32,7 +30,6 @@ describe('Anchor Render', () => {
     'getBoundingClientRect',
   );
   const getClientRectsMock = jest.spyOn(HTMLHeadingElement.prototype, 'getClientRects');
-  const scrollIntoViewMock = jest.createMockFromModule<any>('scroll-into-view-if-needed');
 
   beforeAll(() => {
     jest.useFakeTimers();
@@ -46,7 +43,6 @@ describe('Anchor Render', () => {
 
   beforeEach(() => {
     jest.useFakeTimers();
-    scrollIntoViewMock.mockReset();
   });
 
   afterEach(() => {
@@ -859,6 +855,7 @@ describe('Anchor Render', () => {
       it('targetOffset horizontal', async () => {
         const hash = getHashUrl();
         const scrollToSpy = jest.spyOn(window, 'scrollTo');
+        const scrollIntoViewSpy = jest.spyOn(HTMLElement.prototype, 'scrollIntoView');
         const root = createDiv();
         render(<h1 id={hash}>Hello</h1>, { container: root });
         const { container, rerender } = render(
@@ -890,7 +887,7 @@ describe('Anchor Render', () => {
         fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
         await waitFakeTimer();
 
-        expect(scrollIntoView).toHaveBeenCalled();
+        expect(scrollIntoViewSpy).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
         expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
 
         setProps({ offsetTop: 100 });
@@ -903,6 +900,8 @@ describe('Anchor Render', () => {
         fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
         await waitFakeTimer();
         expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
+
+        scrollIntoViewSpy.mockRestore();
       });
     });
 
