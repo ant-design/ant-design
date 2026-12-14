@@ -2,7 +2,7 @@ import React from 'react';
 import type { Theme } from '@ant-design/cssinjs';
 import { useCacheToken } from '@ant-design/cssinjs';
 
-import { ConfigContext } from '../config-provider/context';
+import { ConfigContext, defaultPrefixCls } from '../config-provider/context';
 import version from '../version';
 import type { DesignTokenProviderProps } from './context';
 import { defaultTheme, DesignTokenContext } from './context';
@@ -59,6 +59,9 @@ const preserve: {
   screenXXXL: true,
   screenXXXLMin: true,
 };
+
+// cssinjs caches the flattened CSS variable config by object identity.
+const defaultCssVar = { prefix: defaultPrefixCls, key: 'css-var-root', unitless, ignore, preserve };
 
 export const getComputedToken = (
   originToken: SeedToken,
@@ -125,7 +128,7 @@ export default function useToken(): [
 
   const cssVar = {
     prefix: ctxCssVar?.prefix ?? getPrefixCls(),
-    key: ctxCssVar?.key ?? 'css-var-root',
+    key: ctxCssVar?.key ?? defaultCssVar.key,
   };
 
   const salt = `${version}-${hashed || ''}`;
@@ -139,12 +142,10 @@ export default function useToken(): [
       salt,
       override,
       getComputedToken,
-      cssVar: {
-        ...cssVar,
-        unitless,
-        ignore,
-        preserve,
-      },
+      cssVar:
+        cssVar.prefix === defaultCssVar.prefix && cssVar.key === defaultCssVar.key
+          ? defaultCssVar
+          : { ...cssVar, unitless, ignore, preserve },
       nonce: csp?.nonce,
     },
   );
