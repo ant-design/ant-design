@@ -16,9 +16,6 @@ import Input from '../../input';
 import zhCN from '../../locale/zh_CN';
 import Space from '../../space';
 
-// `userEvent.setup()` redefines `HTMLElement.prototype.focus`/`blur` as getter-only accessors.
-// It has to run before `focusTest` spies on those methods: a spy installed on a plain method
-// restores itself by assignment, which throws once user-event has replaced it with a getter.
 const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
 describe('Select', () => {
@@ -215,50 +212,36 @@ describe('Select', () => {
     });
   });
 
-  describe('clear icon position', () => {
-    it('normal', () => {
-      const { container } = render(
-        <Select allowClear options={[{ value: '1', label: '1' }]} value="1" />,
-      );
-      const ele = container.querySelector<HTMLElement>('.ant-select-clear');
-      if (ele) {
-        expect(getComputedStyle(ele).insetInlineEnd).toBe(
-          'calc(var(--ant-padding-sm) - var(--ant-line-width))',
-        );
-      }
-    });
+  it('offsets the clear button only when a feedback icon is present', () => {
+    const onClear = jest.fn();
+    const select = <Select allowClear options={[{ value: '1' }]} value="1" onClear={onClear} />;
+    const withFeedback = (status: 'error' | '') => (
+      <Form>
+        <Form.Item hasFeedback validateStatus={status}>
+          {select}
+        </Form.Item>
+      </Form>
+    );
 
-    it('hasFeedback, has validateStatus', () => {
-      const { container } = render(
-        <Form>
-          <Form.Item hasFeedback validateStatus="error">
-            <Select allowClear options={[{ value: '1', label: '1' }]} value="1" />,
-          </Form.Item>
-        </Form>,
-      );
-      const ele = container.querySelector<HTMLElement>('.ant-select-clear');
-      if (ele) {
-        expect(getComputedStyle(ele).insetInlineEnd).toBe(
-          'calc(calc(var(--ant-padding-sm) - var(--ant-line-width)) + var(--ant-font-size) + var(--ant-padding-xs))',
-        );
-      }
-    });
+    const { container, getByRole, rerender } = render(select);
+    const clearAndReadOffset = () => {
+      const button = getByRole('button', { name: 'Clear' });
+      const offset = getComputedStyle(button).insetInlineEnd;
+      expect(offset).toBeTruthy();
+      fireEvent.click(button);
+      expect(onClear).toHaveBeenCalledTimes(1);
+      onClear.mockClear();
+      return offset;
+    };
 
-    it('hasFeedback, no validateStatus', () => {
-      const { container } = render(
-        <Form>
-          <Form.Item hasFeedback validateStatus="">
-            <Select allowClear options={[{ value: '1', label: '1' }]} value="1" />,
-          </Form.Item>
-        </Form>,
-      );
-      const ele = container.querySelector<HTMLElement>('.ant-select-clear');
-      if (ele) {
-        expect(getComputedStyle(ele).insetInlineEnd).toBe(
-          'calc(var(--ant-padding-sm) - var(--ant-line-width))',
-        );
-      }
-    });
+    const normalOffset = clearAndReadOffset();
+    rerender(withFeedback('error'));
+    expect(container.querySelector('.ant-form-item-feedback-icon-error')).toBeInTheDocument();
+    expect(clearAndReadOffset()).not.toBe(normalOffset);
+
+    rerender(withFeedback(''));
+    expect(container.querySelector('.ant-form-item-feedback-icon-error')).toBeNull();
+    expect(clearAndReadOffset()).toBe(normalOffset);
   });
 
   describe('Deprecated', () => {

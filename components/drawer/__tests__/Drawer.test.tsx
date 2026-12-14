@@ -2,10 +2,9 @@ import React from 'react';
 
 import type { DrawerProps } from '..';
 import Drawer from '..';
-import type { MaskType } from '../../_util/hooks';
 import { resetWarned } from '../../_util/warning';
+import maskTest from '../../../tests/shared/maskTest';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { act, fireEvent, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
@@ -19,7 +18,17 @@ const DrawerTest: React.FC<DrawerProps> = ({ getContainer }) => (
 
 describe('Drawer', () => {
   mountTest(Drawer);
-  rtlTest(Drawer);
+
+  it('applies RTL to the open dialog', () => {
+    const { getByRole } = render(
+      <ConfigProvider direction="rtl">
+        <Drawer open>Content</Drawer>
+      </ConfigProvider>,
+    );
+    const dialog = getByRole('dialog');
+    expect(dialog).toHaveTextContent('Content');
+    expect(dialog.closest('.ant-drawer')).toHaveClass('ant-drawer-rtl');
+  });
 
   beforeEach(() => {
     jest.useFakeTimers();
@@ -607,49 +616,12 @@ describe('Drawer', () => {
   });
 
   describe('Drawer mask blur className', () => {
-    const testCases: [
-      mask?: MaskType,
-      contextMask?: MaskType,
-      expectedBlurClass?: boolean,
-      openMask?: boolean,
-    ][] = [
-      // Format: [modalMask, configMask,  expectedBlurClass, openMask]
-      [undefined, true, false, true],
-      [true, undefined, false, true],
-      [undefined, undefined, false, true],
-      [false, true, false, false],
-      [true, false, false, true],
-      [{ enabled: false }, { blur: true }, true, false],
-      [{ enabled: true }, { blur: false }, false, true],
-      [{ blur: true }, { enabled: false }, true, false],
-      [{ blur: false }, { enabled: true, blur: true }, false, true],
-      [{ blur: true, enabled: false }, { enabled: true, blur: false }, true, false],
-    ];
+    maskTest('ant-drawer', (mask, contextMask) => (
+      <ConfigProvider drawer={{ mask: contextMask }}>
+        <Drawer open mask={mask} />
+      </ConfigProvider>
+    ));
 
-    it.each(testCases)(
-      'drawerMask = %s configMask = %s ,mask blur = %s',
-      (modalMask, configMask, expectedBlurClass, openMask) => {
-        render(
-          <ConfigProvider drawer={{ mask: configMask }}>
-            <Drawer open mask={modalMask} />
-          </ConfigProvider>,
-        );
-
-        const maskElement = document.querySelector('.ant-drawer-mask');
-
-        if (!openMask) {
-          expect(maskElement).toBeNull();
-          return;
-        }
-
-        expect(maskElement).toBeInTheDocument();
-        if (expectedBlurClass) {
-          expect(maskElement!.className).toContain('ant-drawer-mask-blur');
-        } else {
-          expect(maskElement!.className).not.toContain('ant-drawer-mask-blur');
-        }
-      },
-    );
     it('should support closable placement with start', () => {
       const { container } = render(
         <Drawer open closable={{ placement: 'start' }} getContainer={false}>

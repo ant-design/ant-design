@@ -20,7 +20,6 @@ import ColorPicker from '../../color-picker';
 import ConfigProvider from '../../config-provider';
 import DatePicker from '../../date-picker';
 import Drawer from '../../drawer';
-import type { ColProps } from '../../grid';
 import Input from '../../input';
 import type { InputProps } from '../../input';
 import InputNumber from '../../input-number';
@@ -515,39 +514,49 @@ describe('Form', () => {
       };
     });
 
-    it('should work with id', () => {
+    it('scrolls to and focuses the field by id in the correct form', () => {
       const MyComponent = ({ id }: { id?: string }) => <input type="text" id={id} />;
 
-      let formInstance: any;
+      let formInstance!: FormInstance;
       const Demo = () => {
         const [form] = Form.useForm();
         formInstance = form;
         return (
-          <Form>
-            <Form.Item name="test">
-              <MyComponent />
-            </Form.Item>
-          </Form>
+          <>
+            <Form name="first">
+              <Form.Item name="test">
+                <MyComponent />
+              </Form.Item>
+            </Form>
+            <Form name="second" form={form}>
+              <Form.Item name="test">
+                <MyComponent />
+              </Form.Item>
+            </Form>
+          </>
         );
       };
 
-      const { getByRole } = render(<Demo />);
-      const input = getByRole('textbox');
+      const { getAllByRole } = render(<Demo />);
+      const [first, second] = getAllByRole('textbox');
 
-      expect(input.id).toBe('test');
-      formInstance.scrollToField('test');
-      expect(scrollIntoView).toHaveBeenCalledWith(input, expect.any(Object));
+      expect(first.id).toBe('first_test');
+      expect(second.id).toBe('second_test');
+      formInstance.scrollToField('test', { focus: true });
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(second, expect.any(Object));
+      expect(second).toHaveFocus();
     });
   });
 
   describe('scrollToField with focus', () => {
     it('focusField should work', () => {
-      let formInstance: any;
+      let formInstance!: FormInstance;
       const Demo = () => {
         const [form] = Form.useForm();
         formInstance = form;
         return (
-          <Form>
+          <Form form={form} name="focus">
             <Form.Item name="test">
               <input type="text" />
             </Form.Item>
@@ -2245,33 +2254,36 @@ describe('Form', () => {
   it('should not affect Popup children style', () => {
     const Demo: React.FC = () => (
       <Form>
-        <Form.Item labelCol={4 as ColProps} validateStatus="error">
+        <Form.Item labelCol={{ span: 4 }} validateStatus="error">
+          <Select className="inline-select" />
           <Modal open>
             <Select className="modal-select" />
           </Modal>
-        </Form.Item>
-        <Form.Item validateStatus="error">
           <Drawer open>
             <Select className="drawer-select" />
           </Drawer>
-        </Form.Item>
-        <Form.Item validateStatus="error">
           <Popover open content={<Input className="custom-popup-input" />}>
             <span>issue#56615</span>
           </Popover>
         </Form.Item>
       </Form>
     );
-    const { container } = render(<Demo />, { container: document.body });
-    expect(container.querySelector('.modal-select')).not.toHaveClass('in-form-item');
-    expect(container.querySelector('.modal-select')).not.toHaveClass('status-error');
-    expect(container.querySelector('.drawer-select')).not.toHaveClass('in-form-item');
-    expect(container.querySelector('.drawer-select')).not.toHaveClass('status-error');
+    const { baseElement } = render(<Demo />);
+    expect(baseElement.querySelector('.inline-select')).toHaveClass(
+      'ant-select-in-form-item',
+      'ant-select-status-error',
+    );
+    for (const selector of ['.modal-select', '.drawer-select']) {
+      const select = baseElement.querySelector(selector);
+      expect(select).toBeInTheDocument();
+      expect(select).not.toHaveClass('ant-select-in-form-item');
+      expect(select).not.toHaveClass('ant-select-status-error');
+    }
 
     // https://github.com/ant-design/ant-design/issues/56615
-    expect(container.querySelector('.custom-popup-input')).not.toHaveClass(
-      'ant-input-status-error',
-    );
+    const input = baseElement.querySelector('.custom-popup-input');
+    expect(input).toBeInTheDocument();
+    expect(input).not.toHaveClass('ant-input-status-error');
   });
 
   // https://github.com/ant-design/ant-design/issues/52581

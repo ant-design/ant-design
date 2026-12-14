@@ -87,32 +87,17 @@ describe('ConfigProvider', () => {
           expect(isArray ? container.children : container.firstChild).toMatchSnapshot();
         });
 
-        it('configProvider componentSize large', () => {
-          const { container } = render(
-            <ConfigProvider componentSize="large" prefixCls="config">
-              {renderComponent({})}
-            </ConfigProvider>,
-          );
-          expect(isArray ? container.children : container.firstChild).toMatchSnapshot();
-        });
-
-        it('configProvider componentSize medium', () => {
-          const { container } = render(
-            <ConfigProvider componentSize="medium" prefixCls="config">
-              {renderComponent({})}
-            </ConfigProvider>,
-          );
-          expect(isArray ? container.children : container.firstChild).toMatchSnapshot();
-        });
-
-        it('configProvider componentSize small', () => {
-          const { container } = render(
-            <ConfigProvider componentSize="small" prefixCls="config">
-              {renderComponent({})}
-            </ConfigProvider>,
-          );
-          expect(isArray ? container.children : container.firstChild).toMatchSnapshot();
-        });
+        it.each(['large', 'medium', 'small'] as const)(
+          'configProvider componentSize %s',
+          (size) => {
+            const { container } = render(
+              <ConfigProvider componentSize={size} prefixCls="config">
+                {renderComponent({})}
+              </ConfigProvider>,
+            );
+            expect(isArray ? container.children : container.firstChild).toMatchSnapshot();
+          },
+        );
 
         it('configProvider componentDisabled', () => {
           const { container } = render(

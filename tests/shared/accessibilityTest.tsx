@@ -2,9 +2,11 @@ import path from 'node:path';
 import React from 'react';
 import { render } from '@testing-library/react';
 import { globSync } from 'glob';
-import { axe } from 'jest-axe';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { isFunction } from '../../components/_util/is';
+
+expect.extend(toHaveNoViolations);
 
 class AxeQueueManager {
   private queue: Promise<any> = Promise.resolve();
