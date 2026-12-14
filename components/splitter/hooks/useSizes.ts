@@ -57,7 +57,7 @@ export default function useSizes(items: PanelProps[], containerSize?: number) {
         if (item.max === 0) {
           return 0;
         }
-        return (item.max ?? mergedContainerSize) / mergedContainerSize;
+        return (item.max || mergedContainerSize) / mergedContainerSize;
       }),
     [items, mergedContainerSize],
   );

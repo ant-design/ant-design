@@ -270,6 +270,18 @@ describe('useSizes', () => {
     expect(result.current[2]).toEqual([0, 1]);
   });
 
+  it('falls back to the container size for a NaN maximum', () => {
+    const { result } = renderHook(() =>
+      useSizes([{ defaultSize: 300, max: NaN }, { defaultSize: 500 }], 1000),
+    );
+    expect(result.current[2]).toEqual([0.375, 0.625]);
+  });
+
+  it('falls back to the container size for an empty string maximum', () => {
+    const { result } = renderHook(() => useSizes([{ max: '' }, {}], 1000));
+    expect(result.current[2]).toEqual([0.5, 0.5]);
+  });
+
   it('preserves the allocation order when all maximums are nonzero', () => {
     expect(autoPtgSizes([undefined, undefined, undefined], [0, 0, 0], [0.2, 1, 1])).toEqual([
       0.2, 0.8, 0,
