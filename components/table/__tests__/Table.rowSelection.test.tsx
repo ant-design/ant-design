@@ -1495,6 +1495,15 @@ describe('Table.rowSelection', () => {
     });
   });
 
+  it('selects all rows when rowSelection is enabled without changing the data', () => {
+    const { container, rerender } = render(createTable({ rowSelection: undefined }));
+
+    rerender(createTable());
+    fireEvent.click(container.querySelector('thead input')!);
+
+    expect(getSelections(container)).toEqual([0, 1, 2, 3]);
+  });
+
   it('clear selection className when remove `rowSelection`', () => {
     const dataSource = [
       { id: 1, name: 'Hello', age: 10 },
