@@ -5,7 +5,11 @@ import { clsx } from 'clsx';
 
 import convertToTooltipProps from '../_util/convertToTooltipProps';
 import { useZIndex } from '../_util/hooks';
-import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import {
+  resolveStyleOrClass,
+  useMergeSemantic,
+  useSemanticRootStyle,
+} from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { devUseWarning } from '../_util/warning';
 import Badge from '../badge';
@@ -75,6 +79,22 @@ export interface FloatButtonProps extends React.DOMAttributes<FloatButtonElement
 
 export const floatButtonPrefixCls = 'float-btn';
 
+// Group positions its buttons and the hover area together.
+const positionKeys = [
+  'position',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'inset',
+  'insetBlock',
+  'insetBlockStart',
+  'insetBlockEnd',
+  'insetInline',
+  'insetInlineStart',
+  'insetInlineEnd',
+] as const;
+
 const InternalFloatButton = React.forwardRef<FloatButtonElement, FloatButtonProps>((props, ref) => {
   const {
     prefixCls: customizePrefixCls,
@@ -131,12 +151,16 @@ const InternalFloatButton = React.forwardRef<FloatButtonElement, FloatButtonProp
     [prefixCls],
   );
 
-  const contextStyleRoot = useSemanticRootStyle(contextStyle);
+  let providerStyles = resolveStyleOrClass(contextStyles, { props: mergedProps });
+  if (contextStyle || (groupContext && providerStyles?.root)) {
+    const root = { ...providerStyles?.root, ...contextStyle };
+    providerStyles = { ...providerStyles, root: groupContext ? omit(root, positionKeys) : root };
+  }
   const styleRoot = useSemanticRootStyle(style);
 
   const [mergedClassNames, mergedStyles] = useMergeSemantic(
     [floatButtonClassNames, contextClassNames, groupClassNames, classNames],
-    [contextStyles, contextStyleRoot, groupStyles, styles, styleRoot],
+    [providerStyles, groupStyles, styles, styleRoot],
     {
       props: mergedProps,
     },

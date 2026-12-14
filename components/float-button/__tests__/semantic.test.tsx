@@ -282,6 +282,35 @@ describe('FloatButton.Semantic', () => {
     });
   });
 
+  it('should keep hover group buttons aligned when standalone buttons have global offsets', () => {
+    const { container } = render(
+      <ConfigProvider
+        floatButton={{
+          style: { position: 'fixed', right: 120 },
+          styles: () => ({ root: { bottom: 99, insetInlineEnd: 20 } }),
+        }}
+      >
+        <FloatButton.Group trigger="hover" open style={{ right: 48 }}>
+          <FloatButton />
+          <FloatButton style={{ right: 8 }} />
+        </FloatButton.Group>
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-float-btn-group')).toHaveStyle({ right: '48px' });
+    const trigger = container.querySelector<HTMLElement>('.ant-float-btn-group-trigger')!;
+    const items = container.querySelectorAll<HTMLElement>(
+      '.ant-float-btn-group-list .ant-float-btn',
+    );
+    [trigger, items[0]].forEach(({ style }) => {
+      expect(style.position).toBe('');
+      expect(style.right).toBe('');
+      expect(style.bottom).toBe('');
+      expect(style.insetInlineEnd).toBe('');
+    });
+    expect(items[1]).toHaveStyle({ right: '8px' });
+  });
+
   it('should apply className and styles from ConfigProvider to BackTop', () => {
     const { container } = render(
       <ConfigProvider
