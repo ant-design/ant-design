@@ -6,7 +6,7 @@ import Listy from '..';
 import type { ListyRef } from '..';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { act, render } from '../../../tests/utils';
+import { act, render, triggerResize } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 interface DataItem {
@@ -91,7 +91,31 @@ describe('Listy', () => {
       // (fontHeight 22 + itemPaddingBlock 12 * 2), like a real browser.
       const domSpy = spyElementPrototypes(HTMLElement, {
         offsetHeight: {
-          get: () => 46,
+          get() {
+            return this.classList.contains('ant-listy-holder') ? 180 : 46;
+          },
+        },
+        offsetWidth: {
+          get: () => 430,
+        },
+        clientHeight: {
+          get() {
+            return this.classList.contains('ant-listy-holder') ? 180 : 46;
+          },
+        },
+        getBoundingClientRect() {
+          const height = this.classList.contains('ant-listy-holder') ? 180 : 46;
+          return {
+            top: 0,
+            bottom: height,
+            left: 0,
+            right: 430,
+            width: 430,
+            height,
+            x: 0,
+            y: 0,
+            toJSON: () => {},
+          };
         },
         offsetParent: {
           get: () => document.body,
@@ -133,6 +157,7 @@ describe('Listy', () => {
         // Rerender so the sticky header portal can mount into the root element.
         const short = render(renderVirtualListy(1));
         short.rerender(renderVirtualListy(1));
+        triggerResize(short.container.querySelector('.ant-listy-holder')!);
         await act(async () => {
           await Promise.resolve();
         });
@@ -149,6 +174,7 @@ describe('Listy', () => {
         // sticky group header reserve that width on the inline-end side.
         const overflowing = render(renderVirtualListy(40));
         overflowing.rerender(renderVirtualListy(40));
+        triggerResize(overflowing.container.querySelector('.ant-listy-holder')!);
         await act(async () => {
           await Promise.resolve();
         });
