@@ -2,7 +2,15 @@ import React from 'react';
 import { LikeOutlined, SmileOutlined } from '@ant-design/icons';
 
 import * as copyObj from '../../_util/copy';
-import { fireEvent, render, renderHook, sleep, waitFakeTimer, waitFor } from '../../../tests/utils';
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  sleep,
+  waitFakeTimer,
+  waitFor,
+} from '../../../tests/utils';
 import Base from '../Base';
 import useCopyClick from '../hooks/useCopyClick';
 
@@ -334,6 +342,44 @@ describe('Typography copy', () => {
         expect(container.querySelector('.anticon-check')).not.toBeNull();
       },
     );
+
+    it('keeps the latest copy feedback when an earlier write fails late', async () => {
+      let finishFirst!: (success: boolean) => void;
+      const firstWrite = new Promise<boolean>((resolve) => {
+        finishFirst = resolve;
+      });
+      jest.mocked(copyObj.default).mockReturnValueOnce(firstWrite);
+      const onCopy = jest.fn();
+      const { getByRole } = render(
+        <Base component="p" copyable={{ onCopy }}>
+          Text to copy
+        </Base>,
+      );
+      const button = getByRole('button', { name: 'Copy' });
+      fireEvent.click(button);
+      fireEvent.click(button);
+      await waitFor(() => expect(button).toHaveAccessibleName('Copied'));
+
+      await act(async () => finishFirst(false));
+      expect(button).toHaveAccessibleName('Copied');
+      expect(onCopy).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not overwrite the clipboard with stale async text', async () => {
+      let resolveFirst!: (text: string) => void;
+      const firstText = new Promise<string>((resolve) => {
+        resolveFirst = resolve;
+      });
+      const text = jest.fn().mockReturnValueOnce(firstText).mockResolvedValueOnce('latest');
+      const { getByRole } = render(<Base component="p" copyable={{ text }} />);
+      const button = getByRole('button', { name: 'Copy' });
+      fireEvent.click(button);
+      fireEvent.click(button);
+      await waitFor(() => expect(button).toHaveAccessibleName('Copied'));
+
+      await act(async () => resolveFirst('stale'));
+      expect(jest.mocked(copyObj.default).mock.calls.map(([value]) => value)).toEqual(['latest']);
+    });
 
     it('useCopyClick error', async () => {
       const { result } = renderHook(() =>
