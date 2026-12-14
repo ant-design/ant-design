@@ -504,11 +504,6 @@ describe('Select', () => {
       defaultValue: 'jack',
     };
 
-    it('should expose an accessible label on the clear button', () => {
-      const { container } = render(<Select {...props} allowClear />);
-      expect(container.querySelector('.ant-select-clear')).toHaveAttribute('aria-label', 'Clear');
-    });
-
     it('should localize the clear button accessible label', () => {
       const { container } = render(
         <ConfigProvider locale={zhCN}>

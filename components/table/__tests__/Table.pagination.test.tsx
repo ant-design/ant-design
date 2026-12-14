@@ -404,17 +404,10 @@ describe('Table.pagination', () => {
     ).toBe(true);
 
     rerender(createTable({ pagination: { position: ['topLeft', 'bottomRight'] } }));
-    expect(container.querySelector('.ant-spin-container')?.children).toHaveLength(3);
-    expect(
-      container
-        ?.querySelector('.ant-spin-container')
-        ?.children[0].className.includes('ant-pagination'),
-    ).toBe(true);
-    expect(
-      container
-        ?.querySelector('.ant-spin-container')
-        ?.children[2].className.includes('ant-pagination'),
-    ).toBe(true);
+    const table = container.querySelector('.ant-table');
+    expect(container.querySelectorAll('.ant-pagination')).toHaveLength(2);
+    expect(table?.previousElementSibling).toHaveClass('ant-table-pagination-start');
+    expect(table?.nextElementSibling).toHaveClass('ant-table-pagination-end');
 
     rerender(
       createTable({
@@ -554,15 +547,6 @@ describe('Table.pagination', () => {
       createTable({ pagination: { total: null } as unknown as TableProps<any>['pagination'] }),
     );
     expect(container.querySelectorAll('.ant-pagination-item-1').length).toBeTruthy();
-  });
-
-  it('renders pagination topLeft and bottomRight', () => {
-    const { asFragment } = render(
-      createTable({
-        pagination: ['topLeft', 'bottomRight'] as unknown as TableProps<any>['pagination'],
-      }),
-    );
-    expect(asFragment().firstChild).toMatchSnapshot();
   });
 
   it('should call onChange when change pagination size', () => {

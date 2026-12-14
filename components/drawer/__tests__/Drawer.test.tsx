@@ -271,25 +271,17 @@ describe('Drawer', () => {
   });
 
   describe('Drawer loading', () => {
-    it('have a spinner', () => {
-      const { container: wrapper } = render(
+    it('shows a skeleton instead of the drawer content', () => {
+      const { container } = render(
         <Drawer open loading getContainer={false}>
           Here is content of Drawer
         </Drawer>,
       );
 
       triggerMotion();
-      expect(wrapper.firstChild).toMatchSnapshot();
-    });
-    it('have a custom loading', () => {
-      const { container } = render(
-        <Drawer open loading getContainer={false}>
-          Here is content of Drawer
-        </Drawer>,
-      );
-      triggerMotion();
-      const wrapper = container.querySelector<HTMLDivElement>('.ant-skeleton');
-      expect(wrapper).toBeTruthy();
+      expect(container.querySelector('.ant-skeleton')).toBeInTheDocument();
+      expect(container).not.toHaveTextContent('Here is content of Drawer');
+      expect(container.firstChild).toMatchSnapshot();
     });
   });
 
