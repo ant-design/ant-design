@@ -70,15 +70,9 @@ exports[`renders components/table/demo/basic.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -140,15 +134,9 @@ exports[`renders components/table/demo/basic.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Jim Green
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Jim Green
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -205,15 +193,9 @@ exports[`renders components/table/demo/basic.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Joe Black
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Joe Black
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -426,15 +408,9 @@ exports[`renders components/table/demo/bordered.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell column-money"
@@ -455,15 +431,9 @@ exports[`renders components/table/demo/bordered.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Jim Green
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Jim Green
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell column-money"
@@ -484,15 +454,9 @@ exports[`renders components/table/demo/bordered.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Joe Black
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Joe Black
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell column-money"
@@ -4698,41 +4662,35 @@ exports[`renders components/table/demo/drag-sorting-handler.tsx correctly 1`] = 
                     class="ant-table-cell"
                     style="text-align:center"
                   >
-                    <div
-                      data-table-tree-cell=""
+                    <button
+                      class="ant-btn css-var-test-id ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only"
+                      style="cursor:move"
+                      type="button"
                     >
-                      <div>
-                        <button
-                          class="ant-btn css-var-test-id ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only"
-                          style="cursor:move"
-                          type="button"
+                      <span
+                        class="ant-btn-icon"
+                      >
+                        <span
+                          aria-label="holder"
+                          class="anticon anticon-holder"
+                          role="img"
                         >
-                          <span
-                            class="ant-btn-icon"
+                          <svg
+                            aria-hidden="true"
+                            data-icon="holder"
+                            fill="currentColor"
+                            focusable="false"
+                            height="1em"
+                            viewBox="64 64 896 896"
+                            width="1em"
                           >
-                            <span
-                              aria-label="holder"
-                              class="anticon anticon-holder"
-                              role="img"
-                            >
-                              <svg
-                                aria-hidden="true"
-                                data-icon="holder"
-                                fill="currentColor"
-                                focusable="false"
-                                height="1em"
-                                viewBox="64 64 896 896"
-                                width="1em"
-                              >
-                                <path
-                                  d="M300 276.5a56 56 0 1056-97 56 56 0 00-56 97zm0 284a56 56 0 1056-97 56 56 0 00-56 97zM640 228a56 56 0 10112 0 56 56 0 00-112 0zm0 284a56 56 0 10112 0 56 56 0 00-112 0zM300 844.5a56 56 0 1056-97 56 56 0 00-56 97zM640 796a56 56 0 10112 0 56 56 0 00-112 0z"
-                                />
-                              </svg>
-                            </span>
-                          </span>
-                        </button>
-                      </div>
-                    </div>
+                            <path
+                              d="M300 276.5a56 56 0 1056-97 56 56 0 00-56 97zm0 284a56 56 0 1056-97 56 56 0 00-56 97zM640 228a56 56 0 10112 0 56 56 0 00-112 0zm0 284a56 56 0 10112 0 56 56 0 00-112 0zM300 844.5a56 56 0 1056-97 56 56 0 00-56 97zM640 796a56 56 0 10112 0 56 56 0 00-112 0z"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -4763,41 +4721,35 @@ exports[`renders components/table/demo/drag-sorting-handler.tsx correctly 1`] = 
                     class="ant-table-cell"
                     style="text-align:center"
                   >
-                    <div
-                      data-table-tree-cell=""
+                    <button
+                      class="ant-btn css-var-test-id ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only"
+                      style="cursor:move"
+                      type="button"
                     >
-                      <div>
-                        <button
-                          class="ant-btn css-var-test-id ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only"
-                          style="cursor:move"
-                          type="button"
+                      <span
+                        class="ant-btn-icon"
+                      >
+                        <span
+                          aria-label="holder"
+                          class="anticon anticon-holder"
+                          role="img"
                         >
-                          <span
-                            class="ant-btn-icon"
+                          <svg
+                            aria-hidden="true"
+                            data-icon="holder"
+                            fill="currentColor"
+                            focusable="false"
+                            height="1em"
+                            viewBox="64 64 896 896"
+                            width="1em"
                           >
-                            <span
-                              aria-label="holder"
-                              class="anticon anticon-holder"
-                              role="img"
-                            >
-                              <svg
-                                aria-hidden="true"
-                                data-icon="holder"
-                                fill="currentColor"
-                                focusable="false"
-                                height="1em"
-                                viewBox="64 64 896 896"
-                                width="1em"
-                              >
-                                <path
-                                  d="M300 276.5a56 56 0 1056-97 56 56 0 00-56 97zm0 284a56 56 0 1056-97 56 56 0 00-56 97zM640 228a56 56 0 10112 0 56 56 0 00-112 0zm0 284a56 56 0 10112 0 56 56 0 00-112 0zM300 844.5a56 56 0 1056-97 56 56 0 00-56 97zM640 796a56 56 0 10112 0 56 56 0 00-112 0z"
-                                />
-                              </svg>
-                            </span>
-                          </span>
-                        </button>
-                      </div>
-                    </div>
+                            <path
+                              d="M300 276.5a56 56 0 1056-97 56 56 0 00-56 97zm0 284a56 56 0 1056-97 56 56 0 00-56 97zM640 228a56 56 0 10112 0 56 56 0 00-112 0zm0 284a56 56 0 10112 0 56 56 0 00-112 0zM300 844.5a56 56 0 1056-97 56 56 0 00-56 97zM640 796a56 56 0 10112 0 56 56 0 00-112 0z"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -4828,41 +4780,35 @@ exports[`renders components/table/demo/drag-sorting-handler.tsx correctly 1`] = 
                     class="ant-table-cell"
                     style="text-align:center"
                   >
-                    <div
-                      data-table-tree-cell=""
+                    <button
+                      class="ant-btn css-var-test-id ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only"
+                      style="cursor:move"
+                      type="button"
                     >
-                      <div>
-                        <button
-                          class="ant-btn css-var-test-id ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only"
-                          style="cursor:move"
-                          type="button"
+                      <span
+                        class="ant-btn-icon"
+                      >
+                        <span
+                          aria-label="holder"
+                          class="anticon anticon-holder"
+                          role="img"
                         >
-                          <span
-                            class="ant-btn-icon"
+                          <svg
+                            aria-hidden="true"
+                            data-icon="holder"
+                            fill="currentColor"
+                            focusable="false"
+                            height="1em"
+                            viewBox="64 64 896 896"
+                            width="1em"
                           >
-                            <span
-                              aria-label="holder"
-                              class="anticon anticon-holder"
-                              role="img"
-                            >
-                              <svg
-                                aria-hidden="true"
-                                data-icon="holder"
-                                fill="currentColor"
-                                focusable="false"
-                                height="1em"
-                                viewBox="64 64 896 896"
-                                width="1em"
-                              >
-                                <path
-                                  d="M300 276.5a56 56 0 1056-97 56 56 0 00-56 97zm0 284a56 56 0 1056-97 56 56 0 00-56 97zM640 228a56 56 0 10112 0 56 56 0 00-112 0zm0 284a56 56 0 10112 0 56 56 0 00-112 0zM300 844.5a56 56 0 1056-97 56 56 0 00-56 97zM640 796a56 56 0 10112 0 56 56 0 00-112 0z"
-                                />
-                              </svg>
-                            </span>
-                          </span>
-                        </button>
-                      </div>
-                    </div>
+                            <path
+                              d="M300 276.5a56 56 0 1056-97 56 56 0 00-56 97zm0 284a56 56 0 1056-97 56 56 0 00-56 97zM640 228a56 56 0 10112 0 56 56 0 00-112 0zm0 284a56 56 0 10112 0 56 56 0 00-112 0zM300 844.5a56 56 0 1056-97 56 56 0 00-56 97zM640 796a56 56 0 10112 0 56 56 0 00-112 0z"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -8243,15 +8189,9 @@ exports[`renders components/table/demo/ellipsis.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -8290,15 +8230,9 @@ exports[`renders components/table/demo/ellipsis.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Jim Green
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Jim Green
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -8337,15 +8271,9 @@ exports[`renders components/table/demo/ellipsis.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Joe Black
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Joe Black
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -8559,15 +8487,9 @@ exports[`renders components/table/demo/ellipsis-custom-tooltip.tsx correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -8610,15 +8532,9 @@ exports[`renders components/table/demo/ellipsis-custom-tooltip.tsx correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Jim Green
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Jim Green
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -8661,15 +8577,9 @@ exports[`renders components/table/demo/ellipsis-custom-tooltip.tsx correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Joe Black
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Joe Black
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -21983,15 +21893,9 @@ exports[`renders components/table/demo/pagination.tsx correctly 1`] = `
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            John Brown
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        John Brown
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -22053,15 +21957,9 @@ exports[`renders components/table/demo/pagination.tsx correctly 1`] = `
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Jim Green
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Jim Green
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -22118,15 +22016,9 @@ exports[`renders components/table/demo/pagination.tsx correctly 1`] = `
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Joe Black
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Joe Black
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -22845,15 +22737,9 @@ exports[`renders components/table/demo/responsive.tsx correctly 1`] = `
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                 </tr>
               </tbody>
@@ -23102,15 +22988,9 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            John Brown
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        John Brown
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -23148,15 +23028,9 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Jim Green
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Jim Green
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -23194,15 +23068,9 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Joe Black
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Joe Black
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -23241,15 +23109,9 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Disabled User
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Disabled User
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"

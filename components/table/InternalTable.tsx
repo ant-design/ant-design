@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { convertChildrenToColumns, INTERNAL_HOOKS } from '@rc-component/table';
 import type { Reference as RcReference, TableProps as RcTableProps } from '@rc-component/table';
-import { isNonNullable, omit, pickAttrs } from '@rc-component/util';
+import { omit, pickAttrs } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useProxyImperativeHandle, useReducedMotion } from '../_util/hooks';
@@ -34,6 +34,7 @@ import type { SpinProps } from '../spin';
 import Spin from '../spin';
 import { useToken } from '../theme/internal';
 import useExpandIcon from './ExpandIcon';
+import useColumnTitleProps from './hooks/useColumnTitleProps';
 import useContainerWidth from './hooks/useContainerWidth';
 import useFilledColumns from './hooks/useFilledColumns';
 import type { FilterConfig, FilterState } from './hooks/useFilter';
@@ -44,6 +45,7 @@ import useSelection from './hooks/useSelection';
 import type { SortState } from './hooks/useSorter';
 import useSorter, { getSortData } from './hooks/useSorter';
 import useSpinProps from './hooks/useSpinProps';
+import useTitleColumns from './hooks/useTitleColumns';
 import type {
   ColumnsType,
   ColumnType,
@@ -66,7 +68,7 @@ import RcTable from './RcTable';
 import RcVirtualTable from './RcTable/VirtualTable';
 import useStyle from './style';
 import TableMeasureRowContext from './TableMeasureRowContext';
-import { getPaginationSize, normalizePlacement, renderColumnTitle } from './util';
+import { getPaginationSize, normalizePlacement } from './util';
 
 export type { ColumnsType, TablePaginationConfig };
 
@@ -503,6 +505,11 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   changeEventInfo.filters = filters;
   changeEventInfo.filterStates = filterStates;
 
+  // ============================ Column ============================
+  const columnTitleProps = useColumnTitleProps(sorterTitleProps, filters);
+
+  const [transformTitleColumns] = useTitleColumns(columnTitleProps);
+
   // ========================== Pagination ==========================
   const onPaginationChange = (current: number, pageSize: number) => {
     triggerOnChange(
@@ -660,42 +667,40 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
 
   // ============================ Render ============================
   const treeColumnIndex =
-    customBody || expandType === 'row'
-      ? -1
-      : (mergedExpandable.expandIconColumnIndex ?? (mergedRowSelection ? 1 : 0));
+    !customBody && expandType === 'nest' ? (mergedExpandable.expandIconColumnIndex ?? 0) : -1;
   const transformColumns = React.useCallback(
     (innerColumns: ColumnsType<RecordType>): ColumnsType<RecordType> => {
-      const titleFilters: Record<string, FilterValue> = {};
-      for (const [key, value] of Object.entries(filters)) {
-        if (isNonNullable(value)) {
-          titleFilters[key] = value;
-        }
+      const columns = transformTitleColumns(
+        transformSelectionColumns(transformFilterColumns(transformSorterColumns(innerColumns))),
+      );
+      if (treeColumnIndex < 0) {
+        return columns;
       }
-      const columnTitleProps = { ...sorterTitleProps, filters: titleFilters };
-
       let leafIndex = 0;
-      const fillTitle = (column: ColumnsType<RecordType>[number]) => {
-        const cloneColumn = { ...column, title: renderColumnTitle(column.title, columnTitleProps) };
-        if ('children' in cloneColumn && cloneColumn.children.length) {
-          cloneColumn.children = cloneColumn.children.map(fillTitle);
-        } else if (leafIndex++ === treeColumnIndex && !column.ellipsis) {
-          cloneColumn.onCell = (record, index) => ({
+      const markTreeCell = (
+        column: ColumnsType<RecordType>[number],
+      ): ColumnsType<RecordType>[number] => {
+        if ('children' in column && column.children.length) {
+          return { ...column, children: column.children.map(markTreeCell) };
+        }
+        if (leafIndex++ !== treeColumnIndex || column.ellipsis) {
+          return column;
+        }
+        return {
+          ...column,
+          onCell: (record, index) => ({
             ...column.onCell?.(record, index),
             'data-table-tree-cell': true,
-          });
-        }
-        return cloneColumn;
+          }),
+        };
       };
-      return transformSelectionColumns(
-        transformFilterColumns(transformSorterColumns(innerColumns)),
-      ).map(fillTitle);
+      return columns.map(markTreeCell);
     },
     [
-      sorterTitleProps,
-      filters,
       transformSorterColumns,
       transformFilterColumns,
       transformSelectionColumns,
+      transformTitleColumns,
       treeColumnIndex,
     ],
   );

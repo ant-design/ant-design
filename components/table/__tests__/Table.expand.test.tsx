@@ -77,7 +77,7 @@ describe('Table.expand', () => {
   });
 
   it.each([false, true])(
-    'preserves input value and focus in the expand column with row selection %s',
+    'keeps a flat expand-column input native, then seats it beside the control when nested (selection %s)',
     (withSelection) => {
       const rowSelection = withSelection ? {} : undefined;
       const editableColumns: TableProps<typeof John>['columns'] = [
@@ -87,17 +87,22 @@ describe('Table.expand', () => {
         <Table columns={editableColumns} dataSource={[John]} rowSelection={rowSelection} />,
       );
       const input = getByRole('textbox', { name: 'Name' });
+      expect(input.parentElement).toBe(input.closest('td'));
+      expect(input.closest('[data-table-tree-cell]')).toBeNull();
       input.focus();
       fireEvent.change(input, { target: { value: 'Edited name' } });
+      expect(input).toHaveValue('Edited name');
+      expect(input).toHaveFocus();
 
       rerender(<Table columns={editableColumns} dataSource={data} rowSelection={rowSelection} />);
 
-      const existingInput = getByRole('textbox', { name: 'Name' });
-      expect(existingInput.closest('td')).toContainElement(
-        getByRole('button', { name: 'Expand row' }),
+      const nestedInput = getByRole('textbox', { name: 'Name' });
+      const layout = nestedInput.closest('td')?.querySelector('[data-table-tree-cell]');
+      expect(layout).toContainElement(getByRole('button', { name: 'Expand row' }));
+      expect(nestedInput.parentElement).toBe(layout?.lastElementChild);
+      expect(getByRole('button', { name: 'Expand row' }).parentElement).not.toBe(
+        nestedInput.parentElement,
       );
-      expect(existingInput).toHaveValue('Edited name');
-      expect(existingInput).toHaveFocus();
     },
   );
 
@@ -136,6 +141,52 @@ describe('Table.expand', () => {
     expect(cell).toHaveAttribute('title', 'John');
     expect(cell).toHaveClass('ant-table-cell-ellipsis');
     expect(cell.querySelector('[data-table-tree-cell]')).toBeNull();
+  });
+
+  it('places a nested React label beside the tree expand control', () => {
+    const label = 'A long tree label with enough words to wrap across multiple lines';
+    const { getByRole } = render(
+      <Table
+        columns={[
+          {
+            dataIndex: 'name',
+            render: (name: string) => <span className="tree-label">{name}</span>,
+          },
+        ]}
+        dataSource={[{ key: 'parent', name: label, children: [{ key: 'child', name: 'Child' }] }]}
+        pagination={false}
+      />,
+    );
+
+    const cell = getByRole('cell', { name: label });
+    const layout = cell.querySelector('[data-table-tree-cell]');
+    const text = cell.querySelector('.tree-label');
+    expect(layout).toContainElement(getByRole('button', { name: 'Expand row' }));
+    expect(text?.parentElement).toBe(layout?.lastElementChild);
+    expect(getByRole('button', { name: 'Expand row' }).parentElement).not.toBe(text?.parentElement);
+    expect(text).toHaveTextContent(label);
+  });
+
+  it('keeps a flat editable cell on the native cell and focused while typing', () => {
+    const columns: TableProps['columns'] = [
+      { dataIndex: 'name', render: () => <input aria-label="Name" /> },
+    ];
+    const dataSource = [{ key: '1', name: 'Ada' }];
+    const { getByRole, rerender } = render(
+      <Table columns={columns} dataSource={dataSource} pagination={false} />,
+    );
+    const input = getByRole('textbox', { name: 'Name' });
+    expect(input.parentElement).toBe(input.closest('td'));
+    expect(input.closest('td')?.querySelector('[data-table-tree-cell]')).toBeNull();
+
+    input.focus();
+    fireEvent.change(input, { target: { value: 'Ada Lovelace' } });
+    rerender(<Table columns={columns} dataSource={dataSource} pagination={false} />);
+
+    const typed = getByRole('textbox', { name: 'Name' });
+    expect(typed.parentElement).toBe(typed.closest('td'));
+    expect(typed).toHaveValue('Ada Lovelace');
+    expect(typed).toHaveFocus();
   });
 
   it('renders a custom scroll body with tree data', () => {

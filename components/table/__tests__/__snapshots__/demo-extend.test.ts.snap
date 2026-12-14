@@ -70,15 +70,9 @@ exports[`renders components/table/demo/basic.tsx extend context correctly 1`] = 
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -138,15 +132,9 @@ exports[`renders components/table/demo/basic.tsx extend context correctly 1`] = 
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Jim Green
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Jim Green
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -201,15 +189,9 @@ exports[`renders components/table/demo/basic.tsx extend context correctly 1`] = 
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Joe Black
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Joe Black
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -422,15 +404,9 @@ exports[`renders components/table/demo/bordered.tsx extend context correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell column-money"
@@ -451,15 +427,9 @@ exports[`renders components/table/demo/bordered.tsx extend context correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Jim Green
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Jim Green
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell column-money"
@@ -480,15 +450,9 @@ exports[`renders components/table/demo/bordered.tsx extend context correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Joe Black
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Joe Black
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell column-money"
@@ -9348,15 +9312,9 @@ exports[`renders components/table/demo/ellipsis.tsx extend context correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -9395,15 +9353,9 @@ exports[`renders components/table/demo/ellipsis.tsx extend context correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Jim Green
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Jim Green
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -9442,15 +9394,9 @@ exports[`renders components/table/demo/ellipsis.tsx extend context correctly 1`]
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Joe Black
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Joe Black
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -9666,15 +9612,9 @@ exports[`renders components/table/demo/ellipsis-custom-tooltip.tsx extend contex
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -9805,15 +9745,9 @@ exports[`renders components/table/demo/ellipsis-custom-tooltip.tsx extend contex
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Jim Green
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Jim Green
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -9944,15 +9878,9 @@ exports[`renders components/table/demo/ellipsis-custom-tooltip.tsx extend contex
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          Joe Black
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      Joe Black
+                    </a>
                   </td>
                   <td
                     class="ant-table-cell"
@@ -23637,15 +23565,9 @@ exports[`renders components/table/demo/pagination.tsx extend context correctly 1
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            John Brown
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        John Brown
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -23705,15 +23627,9 @@ exports[`renders components/table/demo/pagination.tsx extend context correctly 1
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Jim Green
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Jim Green
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -23768,15 +23684,9 @@ exports[`renders components/table/demo/pagination.tsx extend context correctly 1
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Joe Black
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Joe Black
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -24824,15 +24734,9 @@ exports[`renders components/table/demo/responsive.tsx extend context correctly 1
                   <td
                     class="ant-table-cell"
                   >
-                    <div
-                      data-table-tree-cell=""
-                    >
-                      <div>
-                        <a>
-                          John Brown
-                        </a>
-                      </div>
-                    </div>
+                    <a>
+                      John Brown
+                    </a>
                   </td>
                 </tr>
               </tbody>
@@ -25083,15 +24987,9 @@ exports[`renders components/table/demo/row-selection.tsx extend context correctl
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            John Brown
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        John Brown
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -25129,15 +25027,9 @@ exports[`renders components/table/demo/row-selection.tsx extend context correctl
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Jim Green
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Jim Green
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -25175,15 +25067,9 @@ exports[`renders components/table/demo/row-selection.tsx extend context correctl
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Joe Black
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Joe Black
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
@@ -25222,15 +25108,9 @@ exports[`renders components/table/demo/row-selection.tsx extend context correctl
                     <td
                       class="ant-table-cell"
                     >
-                      <div
-                        data-table-tree-cell=""
-                      >
-                        <div>
-                          <a>
-                            Disabled User
-                          </a>
-                        </div>
-                      </div>
+                      <a>
+                        Disabled User
+                      </a>
                     </td>
                     <td
                       class="ant-table-cell"
