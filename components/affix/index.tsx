@@ -3,7 +3,8 @@ import ResizeObserver from '@rc-component/resize-observer';
 import { clsx } from 'clsx';
 
 import throttleByAnimationFrame from '../_util/throttleByAnimationFrame';
-import { ConfigContext, useComponentConfig } from '../config-provider/context';
+import { useComponentConfig } from '../config-provider/context';
+import useTargetContainer from '../config-provider/hooks/useTargetContainer';
 import useStyle from './style';
 import { getFixedBottom, getFixedTop, getTargetRect } from './utils';
 
@@ -72,7 +73,7 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
     className: contextClassName,
     style: contextStyle,
   } = useComponentConfig('affix');
-  const { getTargetContainer } = React.useContext(ConfigContext);
+  const getTargetContainer = useTargetContainer();
 
   const affixPrefixCls = getPrefixCls('affix', prefixCls);
 
