@@ -37,6 +37,7 @@ ant-design/
 
 - 判断数据类型时，优先使用 `@rc-component/util` 中的 `isNonNullable`、`isReactRenderable`，或 `components/_util/is.ts` 中已有的方法，例如 `isNumber`、`isString`、`isPlainObject`、`isFunction`、`isThenable`、`isPrimitive`。
 - 仅当 `components/_util/is.ts` 中没有合适方法，或当前场景需要更严格、更特殊的判断逻辑时，再使用内联 `typeof`、`instanceof` 等判断方式。
+- CSS-in-JS 样式覆盖使用类选择器。没有父选择器时，拼接组件类名应写完整选择器（如 `` `${componentCls}-placement-left` ``）。`&-suffix` 仅用于父选择器以可拼接的类名结尾的嵌套规则。
 
 ## 样式优先级规范
 
@@ -61,6 +62,10 @@ ant-design/
 - 测试文件应优先从当前组件目录、相邻内部模块或共享测试工具目录通过相对路径引用，例如：`..`、`../index`、`../xxx`、`../../_util/*`、`../../../tests/shared/*`。
 - 禁止在 `__tests__` 目录下使用 `antd`、`antd/es/*`、`antd/lib/*`、`antd/locale/*`、`.dumi/*`、`@@/*` 这类绝对路径或别名路径去引用仓库内代码。
 - 如需引用仓库外第三方依赖，仍按依赖包名正常导入，例如 `react`、`@testing-library/react`、`dayjs`。
+
+## 站点代码测试规范 {#site-tests}
+
+- 在 `.dumi/` 目录下新增或修改站点代码时，无需新增任何测试用例。
 
 ---
 
