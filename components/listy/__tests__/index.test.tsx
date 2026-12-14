@@ -81,22 +81,71 @@ describe('Listy', () => {
   });
 
   // https://github.com/ant-design/ant-design/issues/59641
-  it('reserves virtual scrollbar width in item padding', () => {
-    const cache = createCache();
-    const { container } = render(
-      <StyleProvider cache={cache}>{renderListy({ virtual: true })}</StyleProvider>,
-    );
+  it.each(['ltr', 'rtl'] as const)(
+    'only reserves virtual scrollbar width when overflowing in %s',
+    (direction) => {
+      const renderVirtualListy = (count: number) => (
+        <ConfigProvider direction={direction}>
+          <Listy<DataItem, string>
+            virtual
+            sticky
+            height={180}
+            style={{ width: 430 }}
+            items={Array.from({ length: count }, (_, index) => ({
+              id: index,
+              title: `Item ${index}`,
+            }))}
+            rowKey="id"
+            group={{ key: () => 'Group', title: (groupKey) => groupKey }}
+            itemRender={(item) => item.title}
+          />
+        </ConfigProvider>
+      );
 
-    expect(container.querySelector('.ant-listy-holder-inner')).toBeTruthy();
+      const expectMarginInlineEnd = (element: Element | null, value: string) => {
+        expect(element).toBeTruthy();
+        const style = window.getComputedStyle(element!);
+        expect(style.marginInlineEnd).toBe(value);
+        expect(direction === 'rtl' ? style.marginLeft : style.marginRight).toBe(value);
+        expect(direction === 'rtl' ? style.marginRight : style.marginLeft).toBe('0px');
+        return style;
+      };
 
-    const styleText = extractStyle(cache, { plain: true });
+      // A short list has no scrollbar, so the item keeps the full 430px.
+      const short = render(renderVirtualListy(1));
+      expect(short.container.querySelector('.ant-listy-scrollbar-vertical')).toBeFalsy();
+      const shortItemStyle = expectMarginInlineEnd(
+        short.container.querySelector('.ant-listy-item'),
+        '0px',
+      );
+      expect(430 - Number.parseFloat(shortItemStyle.marginInlineEnd)).toBe(430);
+      expectMarginInlineEnd(short.container.querySelector('.ant-listy-group-header'), '0px');
+      short.unmount();
 
-    expect(styleText).toContain('margin-inline-end:8px');
-  });
+      // An overflowing list renders the 8px scrollbar, so the item and the
+      // sticky group header reserve that width on the inline-end side.
+      const overflowing = render(renderVirtualListy(40));
+      expect(overflowing.container.querySelector('.ant-listy-scrollbar-vertical')).toBeTruthy();
+      const overflowingItemStyle = expectMarginInlineEnd(
+        overflowing.container.querySelector('.ant-listy-item'),
+        '8px',
+      );
+      expect(430 - Number.parseFloat(overflowingItemStyle.marginInlineEnd)).toBe(422);
+      expectMarginInlineEnd(
+        overflowing.container.querySelector('.ant-listy-group-header'),
+        '8px',
+      );
+      expectMarginInlineEnd(
+        overflowing.container.querySelector('.ant-listy-group-header-holder'),
+        '8px',
+      );
+    },
+  );
 
   it('does not reserve scrollbar width for non-virtual Listy', () => {
     const { container } = render(renderListy({ virtual: false }));
 
     expect(container.querySelector('.ant-listy-holder-inner')).toBeFalsy();
+    expect(container.querySelector('.ant-listy-scrollbar-vertical')).toBeFalsy();
   });
 });

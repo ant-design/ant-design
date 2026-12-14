@@ -73,17 +73,14 @@ const InternalListy = <T, K extends React.Key = React.Key>(
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
   const styleRoot = useSemanticRootStyle(style);
+
   const [mergedClassNames, mergedStyles] = useMergeSemantic<
     ListySemanticAllType['classNames'],
     ListySemanticAllType['styles'],
     ListyProps
-  >(
-    [contextClassNames, classNames],
-    [contextStyles, contextStyleRoot, styles, styleRoot],
-    {
-      props: props as unknown as ListyProps,
-    },
-  );
+  >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
+    props: props as unknown as ListyProps,
+  });
 
   const rootClassNames = clsx(
     contextClassName,
@@ -98,13 +95,15 @@ const InternalListy = <T, K extends React.Key = React.Key>(
     rootCls,
   );
 
+  const mergedVirtual = virtual ?? contextVirtual ?? false;
+
   return (
     <RcListy<T, K>
       {...restProps}
       ref={ref}
       prefixCls={prefixCls}
       direction={direction}
-      virtual={virtual ?? contextVirtual ?? false}
+      virtual={mergedVirtual}
       itemHeight={itemHeight}
       classNames={{ ...mergedClassNames, root: rootClassNames }}
       styles={mergedStyles}

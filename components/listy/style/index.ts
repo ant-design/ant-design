@@ -25,24 +25,28 @@ export interface ComponentToken {
 type ListyToken = FullToken<'Listy'>;
 
 const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
-  const { componentCls, itemPaddingBlock, itemPaddingInline, colorSplit, colorFillAlter } = token;
+  const { componentCls, itemPaddingBlock, itemPaddingInline } = token;
 
   return {
     [componentCls]: {
       ...resetComponent(token),
       position: 'relative',
       // fix https://github.com/ant-design/ant-design/issues/59633
-      ['--rc-virtual-list-scrollbar-bg' as const]: colorSplit,
+      ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
+      color: token.colorText,
+      fontSize: token.fontSize,
+      lineHeight: token.lineHeight,
 
       // ======================== Item ========================
       [`${componentCls}-item`]: {
         padding: `${unit(itemPaddingBlock)} ${unit(itemPaddingInline)}`,
-        borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${colorSplit}`,
+        borderBottom: `${unit(token.lineWidth)} ${token.lineType} ${token.colorSplit}`,
       },
 
       [`&${componentCls}-hoverable`]: {
         [`${componentCls}-item`]: {
           transition: `background-color ${token.motionDurationMid} ${token.motionEaseInOut}`,
+
           '&:hover': {
             backgroundColor: token.controlItemBgHover,
           },
@@ -51,11 +55,12 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
 
       // ==================== Group header ====================
       [`${componentCls}-group-header`]: {
+        boxSizing: 'border-box',
         padding: `${unit(token.paddingXS)} ${unit(itemPaddingInline)}`,
         color: token.colorTextDescription,
         fontWeight: token.fontWeightStrong,
         backgroundColor: token.colorBgContainer,
-        backgroundImage: `linear-gradient(${colorFillAlter}, ${colorFillAlter})`,
+        backgroundImage: `linear-gradient(${token.colorFillAlter}, ${token.colorFillAlter})`,
 
         '&-sticky': {
           position: 'sticky',
@@ -68,6 +73,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
           position: 'absolute',
           top: 0,
           insetInline: 0,
+          transform: 'translateY(0)',
           pointerEvents: 'auto',
         },
 
@@ -76,13 +82,21 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
           inset: 0,
           overflow: 'hidden',
           pointerEvents: 'none',
-          // Keep the sticky header clear of the virtual scrollbar.
-          marginInlineEnd: 8,
         },
       },
 
-      [`${componentCls}-holder-inner>*`]: {
-        marginInlineEnd: 8,
+      // The virtual scrollbar is 8px wide and overlays the inline-end edge.
+      // Reserve its width only when it is rendered, which is only when the
+      // content overflows the holder, so a short list keeps the full width.
+      // https://github.com/ant-design/ant-design/issues/59641
+      [`&:has(> ${componentCls}-scrollbar-vertical)`]: {
+        [`${componentCls}-holder-inner > *`]: {
+          marginInlineEnd: 8,
+        },
+
+        [`${componentCls}-group-header-holder`]: {
+          marginInlineEnd: 8,
+        },
       },
 
       [`${componentCls}-group-section`]: {
