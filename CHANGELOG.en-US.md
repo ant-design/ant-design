@@ -15,6 +15,27 @@ tag: vVERSION
 
 ---
 
+## 6.7.4
+
+`2026-12-14`
+
+- ⚡️ Improve List pagination performance for large datasets by reading only the current page. [#59989](https://github.com/ant-design/ant-design/pull/59989) [@Aminark](https://github.com/Aminark)
+- 📦 Reduce the bundle size when importing Spin on its own. [#60093](https://github.com/ant-design/ant-design/pull/60093) [@ug-one](https://github.com/ug-one)
+- 🌐 Localization
+  - ♿ Add missing screen reader labels for clear buttons and Input.OTP cells across 41 locales. [#60059](https://github.com/ant-design/ant-design/pull/60059) [#60100](https://github.com/ant-design/ant-design/pull/60100) [@pengzh1](https://github.com/pengzh1) [@hasan2733](https://github.com/hasan2733)
+  - 🇮🇳 Correct Hindi (`hi_IN`) translations, including the confirmation buttons in Modal, Popconfirm, and Table filters. [#60115](https://github.com/ant-design/ant-design/pull/60115) [@karn-cyber](https://github.com/karn-cyber)
+  - 🇲🇾 Fix missing field names in Form minimum and maximum validation messages and correct the ColorPicker “Transparent” label in Malay (`ms_MY`). [#60114](https://github.com/ant-design/ant-design/pull/60114) [@karn-cyber](https://github.com/karn-cyber)
+  - 🇮🇩 Improve Indonesian (`id_ID`) translations for resetting Table filters, collapsing Table rows and Typography text, and displaying Form validation messages. [#60084](https://github.com/ant-design/ant-design/pull/60084) [@rasidi3112](https://github.com/rasidi3112)
+- ConfigProvider
+  - 🐞 Fix ConfigProvider injecting icon reset styles at runtime when `theme.zeroRuntime` is enabled. [#60040](https://github.com/ant-design/ant-design/pull/60040) [@semanym](https://github.com/semanym)
+  - 🤖 Fix the ConfigProvider `popupMatchSelectWidth` type to accept numeric widths. [#60110](https://github.com/ant-design/ant-design/pull/60110) [@ug-one](https://github.com/ug-one)
+- 🐞 Fix Radio.Group and Tag.CheckableTagGroup still showing removed options when `options` contain both numeric and string values such as `1` and `'1'`. [#60035](https://github.com/ant-design/ant-design/pull/60035) [#60032](https://github.com/ant-design/ant-design/pull/60032) [@mokshupadhyay](https://github.com/mokshupadhyay) [@aslanmuradov](https://github.com/aslanmuradov)
+- 🐞 Fix Upload losing the relative path and original modification time of `info.file` in `onChange` during manual directory uploads. [#60034](https://github.com/ant-design/ant-design/pull/60034) [@Aminark](https://github.com/Aminark)
+- ♿ Fix Form.Item overriding the child control’s `aria-describedby` when displaying `help`, `extra`, or validation messages. [#60096](https://github.com/ant-design/ant-design/pull/60096) [@kami-ay1](https://github.com/kami-ay1)
+- 🐞 Fix Transfer swapping the source and target lists’ `direction` values and `locale.notFoundContent` entries in RTL mode. [#60085](https://github.com/ant-design/ant-design/pull/60085) [@burrows99](https://github.com/burrows99)
+- 🐞 Fix missing TreeSelect dropdown tree styles, including the dark theme scrollbar color, when using a custom `prefixCls`. [#60027](https://github.com/ant-design/ant-design/pull/60027) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 Fix Layout.Sider failing to collapse below `1920px` when `breakpoint="xxxl"` is set. [#60092](https://github.com/ant-design/ant-design/pull/60092) [@ug-one](https://github.com/ug-one)
+
 ## 6.7.3
 
 `2026-12-07`
