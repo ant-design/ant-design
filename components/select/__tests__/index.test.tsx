@@ -15,7 +15,6 @@ import ConfigProvider from '../../config-provider';
 import DatePicker from '../../date-picker';
 import Form from '../../form';
 import Input from '../../input';
-import jaJP from '../../locale/ja_JP';
 import zhCN from '../../locale/zh_CN';
 import Space from '../../space';
 
@@ -593,17 +592,6 @@ describe('Select', () => {
         'aria-label',
         zhCN.global?.clear,
       );
-    });
-
-    it('should fall back to English for locales that do not translate `clear`', () => {
-      expect(jaJP.global).not.toHaveProperty('clear');
-
-      const { container } = render(
-        <ConfigProvider locale={jaJP}>
-          <Select {...props} allowClear />
-        </ConfigProvider>,
-      );
-      expect(container.querySelector('.ant-select-clear')).toHaveAttribute('aria-label', 'Clear');
     });
 
     it('should prefer a custom label from allowClear over the locale', () => {

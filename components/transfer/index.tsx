@@ -665,7 +665,7 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         footer={footer as any}
         onScroll={handleLeftScroll}
         disabled={mergedDisabled}
-        direction={isRtl ? 'right' : 'left'}
+        direction="left"
         showSelectAll={showSelectAll}
         selectAllLabel={selectAllLabels[0]}
         pagination={mergedPagination}
@@ -707,7 +707,7 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         footer={footer as any}
         onScroll={handleRightScroll}
         disabled={mergedDisabled}
-        direction={isRtl ? 'left' : 'right'}
+        direction="right"
         showSelectAll={showSelectAll}
         selectAllLabel={selectAllLabels[1]}
         showRemove={oneWay}
