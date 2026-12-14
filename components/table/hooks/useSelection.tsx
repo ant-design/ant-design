@@ -5,7 +5,7 @@ import { INTERNAL_COL_DEFINE } from '@rc-component/table';
 import type { FixedType } from '@rc-component/table';
 import { arrAdd, arrDel, conductCheck, convertDataToEntities } from '@rc-component/tree';
 import type { DataNode } from '@rc-component/tree';
-import { useControlledState } from '@rc-component/util';
+import { isNonNullable, useControlledState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useMultipleSelect } from '../../_util/hooks';
@@ -217,7 +217,8 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
       const keysSet = new Set(flattedData.map(getRowKey));
       // remove preserveRecords that duplicate data
       const preserveRecords = Array.from(preserveRecordsRef.current).reduce<RecordType[]>(
-        (total, [key, value]) => (keysSet.has(key) ? total : total.concat(value)),
+        (total, [key, value]) =>
+          keysSet.has(key) || value === undefined ? total : total.concat(value),
         [],
       );
       convertData = [...convertData, ...preserveRecords];
@@ -259,18 +260,37 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
     [checkboxPropsMap, getRowKey],
   );
 
-  const [derivedSelectedKeys, derivedHalfSelectedKeys] = useMemo(() => {
+  const [derivedSelectedKeys, derivedHalfSelectedKeys, unloadedKeys] = useMemo(() => {
     if (checkStrictly) {
-      return [mergedSelectedKeyList, []];
+      return [mergedSelectedKeyList, [], EMPTY_LIST];
+    }
+    // Only loaded records can participate in parent/child selection.
+    const unloaded: Key[] = [];
+    let treeKeys = mergedSelectedKeyList;
+    if (preserveSelectedRowKeys) {
+      treeKeys = [];
+      mergedSelectedKeyList.forEach((key) => {
+        if (Object.prototype.hasOwnProperty.call(keyEntities, String(key))) {
+          treeKeys.push(key);
+        } else {
+          unloaded.push(key);
+        }
+      });
     }
     const { checkedKeys, halfCheckedKeys } = conductCheck(
-      mergedSelectedKeyList,
+      treeKeys,
       true,
       keyEntities as any,
       isCheckboxDisabled as any,
     );
-    return [checkedKeys || [], halfCheckedKeys];
-  }, [mergedSelectedKeyList, checkStrictly, keyEntities, isCheckboxDisabled]);
+    return [checkedKeys || [], halfCheckedKeys, unloaded];
+  }, [
+    mergedSelectedKeyList,
+    checkStrictly,
+    keyEntities,
+    isCheckboxDisabled,
+    preserveSelectedRowKeys,
+  ]);
 
   const derivedSelectedKeySet = useMemo<Set<Key>>(() => {
     const keys = selectionType === 'radio' ? derivedSelectedKeys.slice(0, 1) : derivedSelectedKeys;
@@ -290,16 +310,27 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
   }, [!!rowSelection]);
 
   const setSelectedKeys = useCallback(
-    (keys: Key[], method: RowSelectMethod) => {
-      let availableKeys: Key[];
+    (keys: Key[], method: RowSelectMethod, onSelectRows?: (rows: RecordType[]) => void) => {
+      // Keys outside the selection tree may still have records hidden by a filter.
+      const keepExtraKeys =
+        unloadedKeys.length > 0 && selectionType !== 'radio' && method !== 'none';
+      let availableKeys = keepExtraKeys ? [...unloadedKeys, ...keys] : keys;
       let records: RecordType[];
 
-      updatePreserveRecordsCache(keys);
+      if (method === 'invert' && onSelectInvert) {
+        warning.deprecated(false, 'onSelectInvert', 'onChange');
+        onSelectInvert(availableKeys);
+      }
 
       if (preserveSelectedRowKeys) {
-        availableKeys = keys;
-        records = keys.map((key) => preserveRecordsRef.current.get(key)!);
+        updatePreserveRecordsCache(availableKeys);
+        records = availableKeys.map((key) => preserveRecordsRef.current.get(key)!);
+        if (keepExtraKeys) {
+          records = records.filter(isNonNullable);
+        }
+        onSelectRows?.(records.slice());
       } else {
+        onSelectRows?.(keys.map(getRecordByKey));
         // Filter key which not exist in the `dataSource`
         availableKeys = [];
         records = [];
@@ -317,21 +348,29 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
 
       onSelectionChange?.(availableKeys, records, { type: method });
     },
-    [setMergedSelectedKeys, getRecordByKey, onSelectionChange, preserveSelectedRowKeys],
+    [
+      unloadedKeys,
+      selectionType,
+      onSelectInvert,
+      preserveSelectedRowKeys,
+      updatePreserveRecordsCache,
+      getRecordByKey,
+      setMergedSelectedKeys,
+      onSelectionChange,
+    ],
   );
 
   // ====================== Selections ======================
   // Trigger single `onSelect` event
   const triggerSingleSelection = useCallback(
     (key: Key, selected: boolean, keys: Key[], event: Event) => {
-      if (onSelect) {
-        const rows = keys.map<RecordType>(getSelectedRecord);
-        onSelect(getRecordByKey(key), selected, rows, event);
-      }
-
-      setSelectedKeys(keys, 'single');
+      setSelectedKeys(
+        keys,
+        'single',
+        onSelect && ((rows) => onSelect(getRecordByKey(key), selected, rows, event)),
+      );
     },
-    [onSelect, getRecordByKey, getSelectedRecord, setSelectedKeys],
+    [onSelect, getRecordByKey, setSelectedKeys],
   );
 
   const mergedSelections = useMemo<SelectionItem[] | null>(() => {
@@ -381,13 +420,7 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
               }
             });
 
-            const keys = Array.from(keySet);
-            if (onSelectInvert) {
-              warning.deprecated(false, 'onSelectInvert', 'onChange');
-              onSelectInvert(keys);
-            }
-
-            setSelectedKeys(keys, 'invert');
+            setSelectedKeys(Array.from(keySet), 'invert');
           },
         };
       } else if (selection === SELECTION_NONE) {
@@ -431,7 +464,6 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
     flattedData,
     getRowKey,
     getSelectedRecord,
-    onSelectInvert,
     setSelectedKeys,
   ]);
 
@@ -483,13 +515,12 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
 
         const keys = Array.from(keySet);
 
-        onSelectAll?.(
-          !checkedCurrentAll,
-          keys.map<RecordType>(getSelectedRecord),
-          changeKeys.map<RecordType>(getRecordByKey),
+        setSelectedKeys(
+          keys,
+          'all',
+          onSelectAll &&
+            ((rows) => onSelectAll(!checkedCurrentAll, rows, changeKeys.map(getRecordByKey))),
         );
-
-        setSelectedKeys(keys, 'all');
         updatePrevSelectedIndex(null);
       };
 
