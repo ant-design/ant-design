@@ -29,7 +29,7 @@ export interface PushState {
 // Drawer diff props: 'open' | 'motion' | 'maskMotion' | 'wrapperClassName'
 export interface DrawerProps
   extends Omit<RcDrawerProps, 'maskStyle' | 'destroyOnClose'>,
-    Omit<DrawerPanelProps, 'prefixCls' | 'ariaId'> {
+    Omit<DrawerPanelProps, 'prefixCls' | 'ariaId' | 'onClose'> {
   size?: sizeType;
 
   open?: boolean;

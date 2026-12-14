@@ -38,9 +38,7 @@ export interface DrawerPanelProps {
         placement?: 'start' | 'end';
       });
   closeIcon?: React.ReactNode;
-  // NonNullable: the indexed access includes `undefined`, which breaks
-  // exactOptionalPropertyTypes when DrawerProps extends this interface.
-  onClose?: NonNullable<RCDrawerProps['onClose']>;
+  onClose?: RCDrawerProps['onClose'];
 
   children?: React.ReactNode;
   classNames?: DrawerClassNames;
