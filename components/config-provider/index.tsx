@@ -773,37 +773,46 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
   return <ConfigContext.Provider value={memoedConfig}>{childNode}</ConfigContext.Provider>;
 };
 
-const ConfigProvider: React.FC<ConfigProviderProps> & {
+type ConfigProviderType = React.FC<ConfigProviderProps> & {
   /** @private internal Usage. do not use in your production */
   ConfigContext: typeof ConfigContext;
   /** @deprecated Please use `ConfigProvider.useConfig().componentSize` instead */
   SizeContext: typeof SizeContext;
   config: typeof setGlobalConfig;
   useConfig: typeof useConfig;
-} = (props) => {
-  const context = React.useContext<ConfigConsumerProps>(ConfigContext);
-  const antLocale = React.useContext<LocaleContextProps | undefined>(LocaleContext);
-  return <ProviderChildren parentContext={context} legacyLocale={antLocale!} {...props} />;
 };
 
-ConfigProvider.ConfigContext = ConfigContext;
-ConfigProvider.SizeContext = SizeContext;
-ConfigProvider.config = setGlobalConfig;
-ConfigProvider.useConfig = useConfig;
+// Let bundlers drop the component and its static properties when only ConfigContext is used.
+function createConfigProvider() {
+  const ConfigProvider: ConfigProviderType = (props) => {
+    const context = React.useContext<ConfigConsumerProps>(ConfigContext);
+    const antLocale = React.useContext<LocaleContextProps | undefined>(LocaleContext);
+    return <ProviderChildren parentContext={context} legacyLocale={antLocale!} {...props} />;
+  };
 
-Object.defineProperty(ConfigProvider, 'SizeContext', {
-  get: () => {
-    warning(
-      false,
-      'ConfigProvider',
-      'ConfigProvider.SizeContext is deprecated. Please use `ConfigProvider.useConfig().componentSize` instead.',
-    );
-    return SizeContext;
-  },
-});
+  ConfigProvider.ConfigContext = ConfigContext;
+  ConfigProvider.SizeContext = SizeContext;
+  ConfigProvider.config = setGlobalConfig;
+  ConfigProvider.useConfig = useConfig;
 
-if (process.env.NODE_ENV !== 'production') {
-  ConfigProvider.displayName = 'ConfigProvider';
+  Object.defineProperty(ConfigProvider, 'SizeContext', {
+    get: () => {
+      warning(
+        false,
+        'ConfigProvider',
+        'ConfigProvider.SizeContext is deprecated. Please use `ConfigProvider.useConfig().componentSize` instead.',
+      );
+      return SizeContext;
+    },
+  });
+
+  if (process.env.NODE_ENV !== 'production') {
+    ConfigProvider.displayName = 'ConfigProvider';
+  }
+
+  return ConfigProvider;
 }
+
+const ConfigProvider = /* @__PURE__ */ createConfigProvider();
 
 export default ConfigProvider;

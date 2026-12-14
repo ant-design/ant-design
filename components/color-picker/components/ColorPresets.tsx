@@ -1,8 +1,9 @@
 import type { FC } from 'react';
 import React, { useMemo } from 'react';
-import { ColorBlock, Color as RcColor } from '@rc-component/color-picker';
+import { ColorBlock } from '@rc-component/color-picker';
 import { clsx } from 'clsx';
 
+import { isBright as isColorBright } from '../../_util/colors';
 import type { CollapseProps } from '../../collapse';
 import Collapse from '../../collapse';
 import { useLocale } from '../../locale';
@@ -24,15 +25,7 @@ const genPresetColor = (list: PresetsItem[]) =>
     colors: value.colors.map(generateColor),
   }));
 
-export const isBright = (value: AggregationColor, bgColorToken: string) => {
-  const { r, g, b, a } = value.toRgb();
-  const hsv = new RcColor(value.toRgbString()).onBackground(bgColorToken).toHsv();
-  if (a <= 0.5) {
-    // Adapted to dark mode
-    return hsv.v > 0.5;
-  }
-  return r * 0.299 + g * 0.587 + b * 0.114 > 192;
-};
+export const isBright: (value: AggregationColor, bgColorToken: string) => boolean = isColorBright;
 
 const genCollapsePanelKey = (preset: PresetsItem, index: number) => {
   const mergedKey = preset.key ?? index;

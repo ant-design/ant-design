@@ -2,8 +2,7 @@ import type { CSSProperties } from 'react';
 import type { CSSObject } from '@ant-design/cssinjs';
 import { unit } from '@ant-design/cssinjs';
 
-import { AggregationColor } from '../../color-picker/color';
-import { isBright } from '../../color-picker/components/ColorPresets';
+import { getSolidTextColor } from '../../_util/colors';
 import { PresetColors } from '../../theme/interface';
 import type { FullToken, GenStyleFn, GetDefaultToken, PresetColorKey } from '../../theme/internal';
 import { getLineHeight, mergeToken } from '../../theme/internal';
@@ -303,9 +302,7 @@ export const prepareComponentToken: GetDefaultToken<'Button'> = (token) => {
   const contentLineHeight = token.contentLineHeight ?? getLineHeight(contentFontSize);
   const contentLineHeightSM = token.contentLineHeightSM ?? getLineHeight(contentFontSizeSM);
   const contentLineHeightLG = token.contentLineHeightLG ?? getLineHeight(contentFontSizeLG);
-  const solidTextColor = isBright(new AggregationColor(token.colorBgSolid), '#fff')
-    ? '#000'
-    : '#fff';
+  const solidTextColor = getSolidTextColor(token.colorBgSolid);
 
   const shadowColorTokens = PresetColors.reduce<CSSObject>(
     (prev, colorKey) => ({

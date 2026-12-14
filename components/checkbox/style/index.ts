@@ -263,4 +263,6 @@ export function getStyle(prefixCls: string, token: FullToken<'Checkbox'>) {
   return genCheckboxStyle(checkboxToken);
 }
 
-export default genStyleHooks('Checkbox', (token, { prefixCls }) => [getStyle(prefixCls, token)]);
+export default /* @__PURE__ */ genStyleHooks('Checkbox', (token, { prefixCls }) => [
+  getStyle(prefixCls, token),
+]);

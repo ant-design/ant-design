@@ -3,8 +3,7 @@ import { unit } from '@ant-design/cssinjs';
 import type { CSSInterpolation } from '@ant-design/cssinjs';
 import { FastColor } from '@ant-design/fast-color';
 
-import { AggregationColor } from '../../color-picker/color';
-import { isBright } from '../../color-picker/components/ColorPresets';
+import { getSolidTextColor } from '../../_util/colors';
 import { resetComponent } from '../../style';
 import type { FullToken, GenerateStyle, GenStyleFn, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
@@ -237,9 +236,7 @@ export const prepareToken = (token: Parameters<GenStyleFn<'Tag'>>[0]) => {
 };
 
 export const prepareComponentToken: GetDefaultToken<'Tag'> = (token) => {
-  const solidTextColor = isBright(new AggregationColor(token.colorBgSolid), '#fff')
-    ? '#000'
-    : '#fff';
+  const solidTextColor = getSolidTextColor(token.colorBgSolid);
 
   return {
     defaultBg: new FastColor(token.colorFillTertiary)

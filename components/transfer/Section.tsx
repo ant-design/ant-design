@@ -6,7 +6,7 @@ import { clsx } from 'clsx';
 import { isFunction, isNumber, isPlainObject, isString } from '../_util/is';
 import { groupKeysMap } from '../_util/transKeys';
 import Checkbox from '../checkbox';
-import Dropdown from '../dropdown';
+import Dropdown from '../dropdown/dropdown';
 import type { MenuProps } from '../menu';
 import type {
   KeyWiseTransferItem,

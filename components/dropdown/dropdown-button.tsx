@@ -7,8 +7,7 @@ import Button from '../button';
 import type { ButtonHTMLType, ButtonProps } from '../button';
 import type { ButtonGroupProps } from '../button/ButtonGroup';
 import { ConfigContext } from '../config-provider';
-import Space from '../space';
-import { useCompactItemContext } from '../space/Compact';
+import Compact, { useCompactItemContext } from '../space/Compact';
 import Dropdown from './dropdown';
 import type { DropdownProps } from './dropdown';
 
@@ -141,10 +140,10 @@ const DropdownButton: CompoundedComponent = (props) => {
   const [leftButtonToRender, rightButtonToRender] = buttonsRender([leftButton, rightButton]);
 
   return (
-    <Space.Compact className={classes} size={compactSize} block {...restProps}>
+    <Compact className={classes} size={compactSize} block {...restProps}>
       {leftButtonToRender}
       <Dropdown {...dropdownProps}>{rightButtonToRender}</Dropdown>
-    </Space.Compact>
+    </Compact>
   );
 };
 

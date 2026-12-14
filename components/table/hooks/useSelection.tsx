@@ -14,7 +14,7 @@ import type { AnyObject } from '../../_util/type';
 import { devUseWarning } from '../../_util/warning';
 import type { CheckboxProps } from '../../checkbox';
 import Checkbox from '../../checkbox';
-import Dropdown from '../../dropdown';
+import Dropdown from '../../dropdown/dropdown';
 import type { RadioProps } from '../../radio';
 import Radio from '../../radio';
 import type {
@@ -87,10 +87,7 @@ interface UseSelectionConfig<RecordType = AnyObject> {
 }
 
 export type INTERNAL_SELECTION_ITEM =
-  | SelectionItem
-  | typeof SELECTION_ALL
-  | typeof SELECTION_INVERT
-  | typeof SELECTION_NONE;
+  SelectionItem | typeof SELECTION_ALL | typeof SELECTION_INVERT | typeof SELECTION_NONE;
 
 const flattenData = <RecordType extends AnyObject = AnyObject>(
   childrenColumnName: keyof RecordType,

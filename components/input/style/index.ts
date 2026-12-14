@@ -633,7 +633,7 @@ const genRangeStyle: GenerateStyle<InputToken, CSSObject> = (token) => {
 };
 
 // ============================== Export ==============================
-export const useSharedStyle = genStyleHooks(
+export const useSharedStyle = /* @__PURE__ */ genStyleHooks(
   ['Input', 'Shared'],
   (token) => {
     const inputToken = mergeToken<InputToken>(token, initInputToken(token));
@@ -646,7 +646,7 @@ export const useSharedStyle = genStyleHooks(
   },
 );
 
-export default genStyleHooks(
+export default /* @__PURE__ */ genStyleHooks(
   ['Input', 'Component'],
   (token) => {
     const inputToken = mergeToken<InputToken>(token, initInputToken(token));
