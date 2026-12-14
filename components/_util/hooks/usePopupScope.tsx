@@ -16,6 +16,7 @@ export interface UsePopupScopeOptions<T extends [React.ReactElement, ...unknown[
   popupRender?: RenderFunction<T>;
   getPopupContainer?: (triggerNode: HTMLElement) => HTMLElement;
   open?: boolean;
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 }
 
@@ -40,7 +41,7 @@ export const usePopupScope = <T extends [React.ReactElement, ...unknown[]]>(
   const removePortalTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const checkAndCloseTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [internalOpen, setInternalOpen] = React.useState(false);
+  const [internalOpen, setInternalOpen] = React.useState(options.defaultOpen ?? false);
   const mergedOpen = propsOpen !== undefined ? propsOpen : internalOpen;
   const mergedOpenRef = React.useRef(mergedOpen);
   mergedOpenRef.current = mergedOpen; // Deferred callbacks (setTimeout) read latest open state

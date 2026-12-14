@@ -428,6 +428,18 @@ describe('Select', () => {
     expect(input!.className.includes('compact')).toBeFalsy();
   });
 
+  it('should respect defaultOpen with popupRender', () => {
+    const { getByRole } = render(<Select defaultOpen popupRender={(menu) => menu} />);
+
+    expect(getByRole('combobox')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('should prioritize open={false} over defaultOpen with popupRender', () => {
+    const { getByRole } = render(<Select defaultOpen open={false} popupRender={(menu) => menu} />);
+
+    expect(getByRole('combobox')).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('should keep the Select open when interacting with a child popup', async () => {
     jest.useRealTimers();
     const user = userEvent.setup();

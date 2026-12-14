@@ -259,6 +259,7 @@ const InternalSelect = <
     popupRender: popupRender || dropdownRender,
     getPopupContainer: getPopupContainer || getContextPopupContainer,
     open: propsOpen,
+    defaultOpen: rest.defaultOpen,
     onOpenChange: onOpenChange || onDropdownVisibleChange,
   });
 
