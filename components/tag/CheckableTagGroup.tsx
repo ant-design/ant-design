@@ -84,6 +84,7 @@ const CheckableTagGroup = React.forwardRef<
     prefixCls: customizePrefixCls,
     rootClassName,
     className,
+    role = 'group',
     style,
     classNames,
     styles,
@@ -178,6 +179,7 @@ const CheckableTagGroup = React.forwardRef<
   return (
     <div
       {...ariaProps}
+      role={role}
       className={clsx(
         groupPrefixCls,
         contextClassName,
