@@ -194,6 +194,49 @@ describe('Statistic', () => {
       );
     });
 
+    it('resets silently when an updated deadline expires before the effect runs', () => {
+      const now = Date.now();
+      const onChange = jest.fn();
+      const onFinish = jest.fn();
+
+      const Demo = ({ value }: { value: number }) => {
+        React.useLayoutEffect(() => {
+          if (value === now + 7) {
+            jest.setSystemTime(now + 8);
+          }
+        }, [value]);
+
+        return (
+          <Statistic.Timer
+            type="countdown"
+            format="SSS"
+            value={value}
+            onChange={onChange}
+            onFinish={onFinish}
+          />
+        );
+      };
+
+      const { container, rerender } = render(<Demo value={now + 900} />);
+      expect(container.textContent).toBe('900');
+
+      rerender(<Demo value={now + 7} />);
+      expect(container.textContent).toBe('000');
+      act(() => {
+        jest.advanceTimersByTime(500);
+      });
+      expect(container.textContent).toBe('000');
+      expect(onChange).not.toHaveBeenCalled();
+      expect(onFinish).not.toHaveBeenCalled();
+
+      rerender(<Demo value={Date.now() + 100} />);
+      act(() => {
+        jest.advanceTimersByTime(200);
+      });
+      expect(onChange).toHaveBeenCalled();
+      expect(onFinish).toHaveBeenCalledTimes(1);
+    });
+
     it('countup', async () => {
       const onChange = jest.fn();
       const onFinish = jest.fn();
