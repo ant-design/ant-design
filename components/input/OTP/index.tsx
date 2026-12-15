@@ -1,3 +1,5 @@
+/// <reference lib="es2022.intl" />
+
 import * as React from 'react';
 import { isReactRenderable, pickAttrs, useEvent } from '@rc-component/util';
 import { clsx } from 'clsx';
@@ -5,7 +7,7 @@ import { clsx } from 'clsx';
 import { useMergeSemantic, useSemanticRootStyle } from '../../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../../_util/hooks/useMergeSemantic/semanticType';
 import { useSyncState } from '../../_util/hooks';
-import { isFunction } from '../../_util/is';
+import { isFunction, isString } from '../../_util/is';
 import { getMergedStatus } from '../../_util/statusUtils';
 import type { InputStatus } from '../../_util/statusUtils';
 import { devUseWarning } from '../../_util/warning';
@@ -79,7 +81,7 @@ export interface OTPProps
 }
 
 function strToArr(str: string) {
-  return (str || '').split('');
+  return Array.from(str || '');
 }
 
 interface SeparatorProps {
@@ -133,11 +135,13 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
 
   if (process.env.NODE_ENV !== 'production') {
     const warning = devUseWarning('Input.OTP');
-    warning(
-      !(typeof mask === 'string' && mask.length > 1),
-      'usage',
-      '`mask` prop should be a single character.',
-    );
+    if (isString(mask) && mask.length > 1) {
+      const singleCharacter =
+        typeof Intl.Segmenter === 'function'
+          ? new Intl.Segmenter().segment(mask).containing(0)?.segment === mask
+          : strToArr(mask).length === 1;
+      warning(singleCharacter, 'usage', '`mask` prop should be a single character.');
+    }
   }
 
   const {
@@ -250,7 +254,7 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
     }
   });
 
-  const patchValue = useEvent((index: number, txt: string) => {
+  const patchValue = useEvent((index: number, chars: string[]) => {
     let nextCells = [...valueCells];
 
     // Fill cells till index
@@ -260,10 +264,10 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
       }
     }
 
-    if (txt.length <= 1) {
-      nextCells[index] = txt;
+    if (chars.length <= 1) {
+      nextCells[index] = chars[0] ?? '';
     } else {
-      nextCells = nextCells.slice(0, index).concat(strToArr(txt));
+      nextCells = nextCells.slice(0, index).concat(chars);
     }
 
     // Clean the last empty cell
@@ -288,9 +292,10 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
 
   // ======================== Change ========================
   const onInputChange: OTPInputProps['onChange'] = (index, txt) => {
-    const nextCells = patchValue(index, txt);
+    const chars = strToArr(txt);
+    const nextCells = patchValue(index, chars);
 
-    const nextIndex = Math.min(index + txt.length, length - 1);
+    const nextIndex = Math.min(index + chars.length, length - 1);
 
     // Update cells before moving focus so that the focus guard reads fresh values.
     triggerValueCellsChange(nextCells);
