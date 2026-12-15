@@ -136,7 +136,8 @@ describe('Divider', () => {
       const divider = container.querySelector('.ant-divider');
 
       if (expected === 'solid') {
-        expect(divider).not.toHaveClass('ant-divider-dashed', 'ant-divider-dotted');
+        expect(divider).not.toHaveClass('ant-divider-dashed');
+        expect(divider).not.toHaveClass('ant-divider-dotted');
       } else {
         expect(divider).toHaveClass(`ant-divider-${expected}`);
         expect(divider).toHaveStyle({ borderStyle: expected });
@@ -175,14 +176,12 @@ describe('Divider', () => {
 
         expect(divider).toHaveClass(`custom-${expected}`);
         expect(divider).toHaveStyle({ opacity: expected === 'solid' ? 1 : 0.5 });
-        expect(divider).not.toHaveClass(
-          'ant-divider-filled',
-          'ant-divider-outlined',
-          'ant-divider-borderless',
-          'ant-divider-underlined',
-        );
+        for (const name of ['filled', 'outlined', 'borderless', 'underlined']) {
+          expect(divider).not.toHaveClass(`ant-divider-${name}`);
+        }
         if (expected === 'solid') {
-          expect(divider).not.toHaveClass('ant-divider-dashed', 'ant-divider-dotted');
+          expect(divider).not.toHaveClass('ant-divider-dashed');
+          expect(divider).not.toHaveClass('ant-divider-dotted');
         } else {
           expect(divider).toHaveClass(`ant-divider-${expected}`);
           expect(divider).toHaveStyle({ borderStyle: expected });
@@ -218,7 +217,8 @@ describe('Divider', () => {
 
       expect(divider).toHaveClass(`custom-${expected}`);
       if (expected === 'solid') {
-        expect(divider).not.toHaveClass('ant-divider-dashed', 'ant-divider-dotted');
+        expect(divider).not.toHaveClass('ant-divider-dashed');
+        expect(divider).not.toHaveClass('ant-divider-dotted');
       } else {
         expect(divider).toHaveClass(`ant-divider-${expected}`);
       }
