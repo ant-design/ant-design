@@ -501,11 +501,14 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
     if (targetSelectedKeys.length > 0) {
       handleSelectChange('right', []);
     }
-    onChange?.(
-      targetKeys.filter((key) => !keys.includes(key)),
-      'left',
-      [...keys],
-    );
+    if (onChange) {
+      const removedKeys = new Set(keys);
+      onChange(
+        targetKeys.filter((key) => !removedKeys.has(key)),
+        'left',
+        [...keys],
+      );
+    }
   };
 
   const handleListStyle = (direction: TransferDirection): CSSProperties => {

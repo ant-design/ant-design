@@ -15,6 +15,27 @@ tag: vVERSION
 
 ---
 
+## 6.7.4
+
+`2026-12-14`
+
+- ⚡️ 优化 List 的本地分页性能，渲染时仅读取当前页的数据。[#59989](https://github.com/ant-design/ant-design/pull/59989) [@Aminark](https://github.com/Aminark)
+- 📦 减小单独引入 Spin 时的打包体积。[#60093](https://github.com/ant-design/ant-design/pull/60093) [@ug-one](https://github.com/ug-one)
+- 🌐 国际化
+  - ♿ 补充 41 个语言环境中缺失的清除按钮和 Input.OTP 单元格无障碍标签。[#60059](https://github.com/ant-design/ant-design/pull/60059) [#60100](https://github.com/ant-design/ant-design/pull/60100) [@pengzh1](https://github.com/pengzh1) [@hasan2733](https://github.com/hasan2733)
+  - 🇮🇳 修正印地语（`hi_IN`）的多处翻译，包括 Modal、Popconfirm 和 Table 筛选菜单中的确认按钮文案。[#60115](https://github.com/ant-design/ant-design/pull/60115) [@karn-cyber](https://github.com/karn-cyber)
+  - 🇲🇾 修复马来语（`ms_MY`）下 Form 最小值和最大值校验提示缺少字段名、ColorPicker 的“透明”文案翻译有误的问题。[#60114](https://github.com/ant-design/ant-design/pull/60114) [@karn-cyber](https://github.com/karn-cyber)
+  - 🇮🇩 优化印尼语（`id_ID`）下 Table 的筛选重置和行折叠文案、Typography 的收起文案及 Form 校验提示。[#60084](https://github.com/ant-design/ant-design/pull/60084) [@rasidi3112](https://github.com/rasidi3112)
+- ConfigProvider
+  - 🐞 修复 ConfigProvider 开启 `theme.zeroRuntime` 后仍在运行时注入图标重置样式的问题。[#60040](https://github.com/ant-design/ant-design/pull/60040) [@semanym](https://github.com/semanym)
+  - 🤖 修复 ConfigProvider 的 `popupMatchSelectWidth` 类型不支持数字宽度的问题。[#60110](https://github.com/ant-design/ant-design/pull/60110) [@ug-one](https://github.com/ug-one)
+- 🐞 修复 Radio.Group 和 Tag.CheckableTagGroup 混用 `1` 和 `'1'` 这类选项值时，更新 `options` 后仍显示已移除选项的问题。[#60035](https://github.com/ant-design/ant-design/pull/60035) [#60032](https://github.com/ant-design/ant-design/pull/60032) [@mokshupadhyay](https://github.com/mokshupadhyay) [@aslanmuradov](https://github.com/aslanmuradov)
+- 🐞 修复 Upload 手动上传文件夹时，`onChange` 中的 `info.file` 丢失相对路径和原始修改时间的问题。[#60034](https://github.com/ant-design/ant-design/pull/60034) [@Aminark](https://github.com/Aminark)
+- ♿ 修复 Form.Item 显示 `help`、`extra` 或校验信息时覆盖子控件 `aria-describedby` 的问题。[#60096](https://github.com/ant-design/ant-design/pull/60096) [@kami-ay1](https://github.com/kami-ay1)
+- 🐞 修复 Transfer 在 RTL 模式下源列表和目标列表的 `direction` 及 `locale.notFoundContent` 内容颠倒的问题。[#60085](https://github.com/ant-design/ant-design/pull/60085) [@burrows99](https://github.com/burrows99)
+- 🐞 修复 TreeSelect 自定义 `prefixCls` 时下拉树的滚动条颜色等样式失效的问题。[#60027](https://github.com/ant-design/ant-design/pull/60027) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 修复 Layout.Sider 设置 `breakpoint="xxxl"` 后，视口宽度降至 `1920px` 以下时未按预期折叠的问题。[#60092](https://github.com/ant-design/ant-design/pull/60092) [@ug-one](https://github.com/ug-one)
+
 ## 6.7.3
 
 `2026-12-07`
