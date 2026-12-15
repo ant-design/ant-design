@@ -8,8 +8,6 @@ exports[`Input > rtl render > component should be rendered correctly in RTL dire
 />
 `;
 
-exports[`Input > rtl render > component should be rendered correctly in RTL direction 2`] = `null`;
-
 exports[`Input > should support maxLength 1`] = `
 <input
   class="ant-input ant-input-outlined css-var-root ant-input-css-var"

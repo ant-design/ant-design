@@ -1220,52 +1220,59 @@ describe('Upload', () => {
     );
   });
 
-  it('prevent auto batch in control mode', async () => {
-    const mockFile1 = new File(['bamboo'], 'bamboo.png', { type: 'image/png' });
-    const mockFile2 = new File(['light'], 'light.png', { type: 'image/png' });
+  it.each(['Upload', 'ConfigProvider'] as const)(
+    'keeps both controlled uploads in sync with customRequest from %s',
+    async (source) => {
+      const customRequest = jest.fn(async (options) => {
+        // Let the controlled fileList reach Upload before reporting progress.
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        options.onProgress({ percent: 0 });
+        options.onProgress({ percent: 100 });
+        options.onSuccess({}, { ...options.file, url: Promise.resolve('https://ant.design') });
+      });
 
-    const customRequest = jest.fn(async (options) => {
-      // stop here to make sure new fileList has been set and passed to Upload
-
-      await new Promise((resolve) => setTimeout(resolve, 0));
-      options.onProgress({ percent: 0 });
-      const url = Promise.resolve<string>('https://ant.design');
-      options.onProgress({ percent: 100 });
-      options.onSuccess({}, { ...options.file, url });
-    });
-
-    let fileListOut: UploadProps['fileList'] = [];
-
-    const Demo: React.FC = () => {
-      const [fileList, setFileList] = React.useState<UploadFile[]>([]);
-
-      const onChange: UploadProps['onChange'] = async (e) => {
-        const newFileList = Array.isArray(e) ? e : e.fileList;
-        setFileList(newFileList);
-
-        fileListOut = newFileList;
+      let fileListOut: UploadFile[] = [];
+      const Demo: React.FC = () => {
+        const [fileList, setFileList] = React.useState<UploadFile[]>([]);
+        const onChange: UploadProps['onChange'] = (info) => {
+          fileListOut = info.fileList;
+          setFileList(info.fileList);
+        };
+        const upload = (
+          <Upload
+            multiple
+            customRequest={source === 'Upload' ? customRequest : undefined}
+            onChange={onChange}
+            fileList={fileList}
+          >
+            <button type="button">Upload</button>
+          </Upload>
+        );
+        return source === 'Upload' ? (
+          upload
+        ) : (
+          <ConfigProvider upload={{ customRequest }}>{upload}</ConfigProvider>
+        );
       };
 
-      return (
-        <Upload customRequest={customRequest} onChange={onChange} fileList={fileList}>
-          <button type="button">Upload</button>
-        </Upload>
-      );
-    };
+      const { container } = render(<Demo />);
+      fireEvent.change(container.querySelector('input')!, {
+        target: {
+          files: [
+            new File(['bamboo'], 'bamboo.png', { type: 'image/png' }),
+            new File(['light'], 'light.png', { type: 'image/png' }),
+          ],
+        },
+      });
+      await waitFakeTimer();
 
-    const { container } = render(<Demo />);
-
-    fireEvent.change(container.querySelector<HTMLInputElement>('input')!, {
-      target: { files: [mockFile1, mockFile2] },
-    });
-
-    // React 18 is async now
-    await waitFakeTimer();
-
-    fileListOut.forEach((file) => {
-      expect(file.status).toBe('done');
-    });
-  });
+      expect(customRequest).toHaveBeenCalledTimes(2);
+      expect(fileListOut).toMatchObject([
+        { name: 'bamboo.png', status: 'done' },
+        { name: 'light.png', status: 'done' },
+      ]);
+    },
+  );
 
   it('container ref', () => {
     const ref = React.createRef<UploadRef<any>>();
@@ -1340,55 +1347,6 @@ describe('Upload', () => {
     const draggerEl = draggerContainer.querySelector('.ant-upload-drag');
     expect(draggerEl).toBeTruthy();
     expect(draggerEl).toHaveStyle({ background: 'rgb(255, 255, 0)' });
-  });
-
-  it('supports ConfigProvider customRequest', async () => {
-    const mockFile1 = new File(['bamboo'], 'bamboo.png', { type: 'image/png' });
-    const mockFile2 = new File(['light'], 'light.png', { type: 'image/png' });
-
-    const customRequest = jest.fn(async (options) => {
-      // stop here to make sure new fileList has been set and passed to Upload
-
-      await new Promise((resolve) => setTimeout(resolve, 0));
-      options.onProgress({ percent: 0 });
-      const url = Promise.resolve<string>('https://ant.design');
-      options.onProgress({ percent: 100 });
-      options.onSuccess({}, { ...options.file, url });
-    });
-
-    let fileListOut: UploadProps['fileList'] = [];
-
-    const Demo: React.FC = () => {
-      const [fileList, setFileList] = React.useState<UploadFile[]>([]);
-
-      const onChange: UploadProps['onChange'] = async (e) => {
-        const newFileList = Array.isArray(e) ? e : e.fileList;
-        setFileList(newFileList);
-
-        fileListOut = newFileList;
-      };
-
-      return (
-        <ConfigProvider upload={{ customRequest }}>
-          <Upload onChange={onChange} fileList={fileList}>
-            <button type="button">Upload</button>
-          </Upload>
-        </ConfigProvider>
-      );
-    };
-
-    const { container } = render(<Demo />);
-
-    fireEvent.change(container.querySelector<HTMLInputElement>('input')!, {
-      target: { files: [mockFile1, mockFile2] },
-    });
-
-    // React 18 is async now
-    await waitFakeTimer();
-
-    fileListOut.forEach((file) => {
-      expect(file.status).toBe('done');
-    });
   });
 
   describe('ConfigProvider progress', () => {

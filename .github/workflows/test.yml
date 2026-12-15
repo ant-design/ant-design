@@ -57,7 +57,7 @@ jobs:
     strategy:
       matrix:
         react: ['18']
-        shard: [1/2, 2/2]
+        shard: [1/3, 2/3, 3/3]
     env:
       REACT: ${{ matrix.react }}
       SKIP_SEMANTIC: '1'
@@ -71,7 +71,7 @@ jobs:
         run: ut ut-install-react-18
       # dom test
       - name: dom test
-        run: ut test -- --maxWorkers=2 --shard=${{matrix.shard}} --coverage
+        run: ut test -- --maxWorkers=2 --shard=${{matrix.shard}} --testSequencer=./tests/domSequencer.mjs
 
   test-node:
     name: test-node
@@ -87,7 +87,7 @@ jobs:
     strategy:
       matrix:
         module: [dom]
-        shard: [1/2, 2/2]
+        shard: [1/3, 2/3, 3/3]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -96,7 +96,7 @@ jobs:
 
       # dom test
       - name: dom test
-        run: ut test -- --maxWorkers=2 --shard=${{matrix.shard}} --coverage
+        run: ut test -- --maxWorkers=2 --shard=${{matrix.shard}} --testSequencer=./tests/domSequencer.mjs --coverage
 
       - name: persist coverages
         run: |
