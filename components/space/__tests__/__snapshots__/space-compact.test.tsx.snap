@@ -1,8 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`Space.Compact rtl render component should be rendered correctly in RTL direction 1`] = `null`;
-
-exports[`Space.Compact rtl render component should be rendered correctly in RTL direction 2`] = `
+exports[`Space.Compact rtl render component should be rendered correctly in RTL direction 1`] = `
 <div
   class="ant-space-compact ant-space-compact-rtl"
 >
