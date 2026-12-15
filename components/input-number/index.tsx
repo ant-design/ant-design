@@ -9,6 +9,7 @@ import type {
   InputNumberRef as RcInputNumberRef,
   ValueType,
 } from '@rc-component/input-number';
+import { isReactRenderable } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import ContextIsolator from '../_util/ContextIsolator';
@@ -237,6 +238,11 @@ const InternalInputNumber = React.forwardRef<RcInputNumberRef, InternalInputNumb
             [`${prefixCls}-rtl`]: direction === 'rtl',
             [`${prefixCls}-in-form-item`]: isFormItemInput,
             [`${prefixCls}-without-controls`]: !mergedControls,
+            [`${prefixCls}-auto-width`]:
+              mode !== 'spinner' &&
+              mergedStyles.root?.width === undefined &&
+              isReactRenderable(prefix) &&
+              isReactRenderable(suffix),
           },
         )}
         style={mergedStyles.root}
