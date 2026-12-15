@@ -6,7 +6,6 @@ import scrollIntoView from 'scroll-into-view-if-needed';
 import { isFunction } from '../../_util/is';
 import type { InternalNamePath, NamePath, ScrollOptions } from '../interface';
 import { getFieldId, toArray } from '../util';
-import scrollInFrame from './scrollInFrame';
 
 export interface FormInstance<Values = any> extends RcFormInstance<Values> {
   scrollToField: (name: NamePath, options?: ScrollOptions) => void;
@@ -72,21 +71,11 @@ export default function useForm<Values = any>(form?: FormInstance<Values>): [For
           const node = getFieldDOMNode(name, wrapForm);
 
           if (node) {
-            const scrollOptions: ScrollOptions = {
+            scrollIntoView(node, {
               scrollMode: 'if-needed',
               block: 'nearest',
               ...restOpt,
-            };
-            const nodeWindow = node.ownerDocument?.defaultView;
-
-            // The existing helper checks connectivity against the global document.
-            if (nodeWindow && nodeWindow !== window) {
-              if (node.isConnected) {
-                scrollInFrame(node, nodeWindow, scrollOptions);
-              }
-            } else {
-              scrollIntoView(node, scrollOptions as any);
-            }
+            } as any);
 
             // Focus if scroll success
             if (focus) {
