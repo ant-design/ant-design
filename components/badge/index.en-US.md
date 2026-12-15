@@ -46,7 +46,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | count | Number to show in badge | ReactNode | - |  | × |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.7.0 |
 | dot | Whether to display a red dot instead of `count` | boolean | false |  | × |
-| offset | Set offset of the badge dot | \[number, number] | - |  | × |
+| offset | Set offset of the badge dot | \[number \| string, number \| string] | - |  | × |
 | overflowCount | Max count to show | number | 99 |  | × |
 | showZero | Whether to show badge when `count` is zero | boolean | false |  | × |
 | size | If `count` is set, `size` sets the size of badge | `medium` \| `small` | `medium` | - | × |

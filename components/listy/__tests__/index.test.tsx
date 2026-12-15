@@ -8,6 +8,9 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
+// The shared mock forces virtual=false and renders every row.
+jest.unmock('@rc-component/virtual-list');
+
 interface DataItem {
   id: number;
   title: string;
@@ -37,24 +40,36 @@ describe('Listy', () => {
     expect(container.querySelector('.ant-listy')).toBeTruthy();
   });
 
-  it('exposes scrollTo via ref', () => {
+  it('scrolls the row matching the key to the top', () => {
     const ref = React.createRef<ListyRef>();
-    render(renderListy({ ref }));
-    expect(typeof ref.current?.scrollTo).toBe('function');
-    expect(() => ref.current?.scrollTo({ key: 5, align: 'top' })).not.toThrow();
+    // Reverse the rows so the key differs from the row index.
+    const { getByText } = render(renderListy({ ref, items: [...items].reverse() }));
+    const scrollIntoView = jest.spyOn(getByText('Item 5'), 'scrollIntoView');
+
+    try {
+      ref.current!.scrollTo({ key: 5, align: 'top' });
+      expect(scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'start' }));
+    } finally {
+      scrollIntoView.mockRestore();
+    }
   });
 
-  it('disables virtual scrolling when ConfigProvider virtual is false', () => {
-    const { container } = render(<ConfigProvider virtual={false}>{renderListy()}</ConfigProvider>);
-    expect(container.querySelector('.ant-listy-holder')).toBeFalsy();
-    expect(container.querySelectorAll('.ant-listy-item')).toHaveLength(items.length);
-  });
-
-  it('lets component virtual override ConfigProvider virtual', () => {
+  it.each([
+    { provider: false, local: undefined, virtual: false },
+    { provider: true, local: undefined, virtual: true },
+    { provider: false, local: true, virtual: true },
+    { provider: true, local: false, virtual: false },
+  ])('virtual with ConfigProvider=$provider and Listy=$local', ({ provider, local, virtual }) => {
     const { container } = render(
-      <ConfigProvider virtual={false}>{renderListy({ virtual: true })}</ConfigProvider>,
+      <ConfigProvider virtual={provider}>{renderListy({ virtual: local })}</ConfigProvider>,
     );
-    expect(container.querySelector('.ant-listy-holder')).toBeTruthy();
+    const rows = container.querySelectorAll('.ant-listy-item');
+    expect(rows[0]).toHaveTextContent(items[0].title);
+    if (virtual) {
+      expect(rows.length).toBeLessThan(items.length);
+    } else {
+      expect(rows).toHaveLength(items.length);
+    }
   });
 
   it('applies semantic classNames and styles', () => {

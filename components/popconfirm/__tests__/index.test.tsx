@@ -220,25 +220,70 @@ describe('Popconfirm', () => {
     expect(onOpenChange).toHaveBeenLastCalledWith(false);
   });
 
-  it('should support onConfirm to return Promise', async () => {
-    const confirm = () =>
-      new Promise((res) => {
-        setTimeout(res, 300);
-      });
+  it('should allow retry after onConfirm throws synchronously', async () => {
+    const error = new Error('Confirm failed');
+    const onConfirm = jest.fn().mockImplementationOnce(() => {
+      throw error;
+    });
     const onOpenChange = jest.fn();
-    const popconfirm = render(
-      <Popconfirm title="code" onConfirm={confirm} onOpenChange={onOpenChange}>
-        <span>show me your code</span>
+    const onError = jest.fn((event: ErrorEvent) => event.preventDefault());
+    window.addEventListener('error', onError);
+
+    try {
+      const { container } = render(
+        <Popconfirm title="Confirm" defaultOpen onConfirm={onConfirm} onOpenChange={onOpenChange}>
+          <span>Delete</span>
+        </Popconfirm>,
+      );
+      const okButton = container.querySelector('.ant-btn-primary')!;
+
+      fireEvent.click(okButton);
+
+      expect(onError).toHaveBeenCalled();
+      expect(onError.mock.calls[0][0].error).toBe(error);
+      expect(onOpenChange).not.toHaveBeenCalled();
+
+      fireEvent.click(okButton);
+
+      expect(onConfirm).toHaveBeenCalledTimes(2);
+      expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    } finally {
+      window.removeEventListener('error', onError);
+    }
+  });
+
+  it('closes only after the onConfirm promise resolves', async () => {
+    let resolveConfirm!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      resolveConfirm = resolve;
+    });
+    const onConfirm = jest.fn(() => pending);
+    const onOpenChange = jest.fn();
+    const { getByText, getByRole } = render(
+      <Popconfirm
+        title="Are you sure?"
+        okText="Confirm"
+        onConfirm={onConfirm}
+        onOpenChange={onOpenChange}
+      >
+        <span>Delete</span>
       </Popconfirm>,
     );
 
-    const triggerNode = popconfirm.container.querySelectorAll('span')[0];
-    fireEvent.click(triggerNode);
-    expect(onOpenChange).toHaveBeenCalledTimes(1);
-
-    fireEvent.click(popconfirm.container.querySelectorAll('.ant-btn')[0]);
+    fireEvent.click(getByText('Delete'));
     await waitFakeTimer();
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+
+    fireEvent.click(getByRole('button', { name: 'Confirm' }));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    await waitFakeTimer(1, 1);
+    expect(onOpenChange).not.toHaveBeenCalledWith(false);
+
+    await act(async () => {
+      resolveConfirm();
+      await pending;
+    });
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
   });
 
   it('should support customize icon', () => {
@@ -350,8 +395,9 @@ describe('Popconfirm', () => {
     fireEvent.click(container.querySelector('.ant-btn-primary')!);
 
     await waitFakeTimer(500);
-    // expect(container.textContent).toEqual('Unmounted');
+    expect(container).toHaveTextContent('Unmounted');
     expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it('should trigger onPopupClick', async () => {

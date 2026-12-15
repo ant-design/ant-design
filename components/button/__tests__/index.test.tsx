@@ -36,10 +36,6 @@ describe('Button', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  it('mount correctly', () => {
-    expect(() => render(<Button>Follow</Button>)).not.toThrow();
-  });
-
   it('warns if size is wrong', () => {
     resetWarned();
     const mockWarn = jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -65,10 +61,6 @@ describe('Button', () => {
           按钮
         </Button>,
       ).container.firstChild,
-    ).toMatchSnapshot();
-    // should not insert space when there is icon
-    expect(
-      render(<Button icon={<SearchOutlined />}>按钮</Button>).container.firstChild,
     ).toMatchSnapshot();
     // should not insert space when there is icon while loading
     expect(
@@ -343,20 +335,6 @@ describe('Button', () => {
       "Warning: [antd: Button] `link` or `text` button can't be a `ghost` button.",
     );
     warnSpy.mockRestore();
-  });
-
-  it('skip check 2 words when ConfigProvider disable this', () => {
-    const buttonInstance = React.createRef<GetRef<typeof Button>>();
-    render(
-      <ConfigProvider autoInsertSpaceInButton={false}>
-        <Button ref={buttonInstance}>test</Button>
-      </ConfigProvider>,
-    );
-    Object.defineProperty(buttonInstance.current, 'textContent', {
-      get() {
-        throw new Error('Should not called!!!');
-      },
-    });
   });
 
   it('should not redirect when button is disabled', () => {

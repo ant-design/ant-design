@@ -347,27 +347,22 @@ describe('Table.rowSelection', () => {
     expect(getIndeterminateSelection(container)).toEqual([2]);
   });
 
-  it('works with pagination', () => {
+  it('selects only the current page and restores its selection when navigating back', () => {
     const { container } = render(createTable({ pagination: { pageSize: 2 } }));
+    const getSelectAll = () => container.querySelector('thead input[type="checkbox"]')!;
 
-    const pagers = container.querySelectorAll('.ant-pagination-item');
-    const checkboxAll = container.querySelector<HTMLInputElement>('input[type="checkbox"]');
+    fireEvent.click(getSelectAll());
+    expect(getSelectAll()).toMatchObject({ checked: true, indeterminate: false });
+    expect(getSelections(container)).toEqual([0, 1]);
 
-    const objectContaining: { checked?: boolean; indeterminate?: boolean } = {};
-    fireEvent.click(checkboxAll!);
-    objectContaining.checked = checkboxAll?.checked; // true
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // false
-    expect.objectContaining(objectContaining);
+    fireEvent.click(container.querySelector('.ant-pagination-item-2 > :is(a, button)')!);
+    expect(renderedNames(container)).toEqual(['Tom', 'Jerry']);
+    expect(getSelectAll()).toMatchObject({ checked: false, indeterminate: false });
+    expect(getSelections(container)).toEqual([]);
 
-    fireEvent.click(pagers[1]);
-    objectContaining.checked = checkboxAll?.checked; // false
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // false
-    expect.objectContaining(objectContaining);
-
-    fireEvent.click(pagers[0]);
-    objectContaining.checked = checkboxAll?.checked; // true
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // false
-    expect.objectContaining(objectContaining);
+    fireEvent.click(container.querySelector('.ant-pagination-item-1 > :is(a, button)')!);
+    expect(getSelectAll()).toMatchObject({ checked: true, indeterminate: false });
+    expect(getSelections(container)).toEqual([0, 1]);
   });
 
   // https://github.com/ant-design/ant-design/issues/4020
@@ -421,6 +416,23 @@ describe('Table.rowSelection', () => {
     expect(handleSelect.mock.calls[0][2]).toEqual([{ key: 3, name: 'Jerry' }]);
     expect(handleSelect.mock.calls[0][3].type).toBe('click');
     expect(order).toEqual(['onSelect', 'onChange']);
+  });
+
+  it('reports a partially selected range as selected when its endpoint was already checked', () => {
+    const onSelectMultiple = jest.fn();
+    const { container } = render(
+      createTable({ rowSelection: { defaultSelectedRowKeys: [2], onSelectMultiple } }),
+    );
+    const inputs = container.querySelectorAll('tbody input[type="checkbox"]');
+    fireEvent.click(inputs[0]);
+    fireEvent.click(inputs[2], { shiftKey: true });
+
+    expect(getSelections(container)).toEqual([0, 1, 2]);
+    expect(onSelectMultiple).toHaveBeenCalledWith(
+      true,
+      expect.arrayContaining([data[0], data[1], data[2]]),
+      [data[1]],
+    );
   });
 
   it('fires selectMulti event', () => {
@@ -861,6 +873,35 @@ describe('Table.rowSelection', () => {
           'tbody tr[data-row-key="3"] input[type="checkbox"]',
         )?.checked,
       ).toBe(false);
+    });
+
+    it('preserves unloaded keys on invert but drops them on explicit clear', () => {
+      jest.useFakeTimers();
+      const onChange = jest.fn();
+      const onSelectInvert = jest.fn();
+      const rowSelection = {
+        selectedRowKeys: [0],
+        preserveSelectedRowKeys: true,
+        checkStrictly: false,
+        selections: [Table.SELECTION_INVERT, Table.SELECTION_NONE],
+        onSelectInvert,
+        onChange,
+      };
+      const { container } = render(createTable({ dataSource: [data[1]], rowSelection }));
+      const select = (index: number) => {
+        fireEvent.mouseEnter(container.querySelector('.ant-dropdown-trigger')!);
+        act(() => {
+          jest.runAllTimers();
+        });
+        fireEvent.click(container.querySelectorAll('li.ant-dropdown-menu-item')[index]);
+      };
+
+      select(0);
+      expect(onSelectInvert).toHaveBeenCalledWith([0, 1]);
+      expect(onChange).toHaveBeenLastCalledWith([0, 1], [data[1]], { type: 'invert' });
+      select(1);
+      expect(onChange).toHaveBeenLastCalledWith([], [], { type: 'none' });
+      jest.useRealTimers();
     });
 
     it('SELECTION_INVERT', () => {
@@ -1398,17 +1439,17 @@ describe('Table.rowSelection', () => {
     const { container } = render(
       <Table columns={columns} dataSource={newData} childrenColumnName="test" rowSelection={{}} />,
     );
-    const checkboxes = container.querySelectorAll('input');
-    const objectContaining: { checked?: boolean; indeterminate?: boolean } = {};
-    fireEvent.click(checkboxes[1]);
-    objectContaining.checked = checkboxes[0].checked; // false
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // true
-    expect.objectContaining(objectContaining);
+    const getSelectAll = () => container.querySelector('thead input[type="checkbox"]')!;
+    const rows = container.querySelectorAll('tbody input[type="checkbox"]');
+    expect(rows).toHaveLength(2);
 
-    fireEvent.click(checkboxes[2]);
-    objectContaining.checked = checkboxes[0].checked; // true
-    objectContaining.indeterminate = getIndeterminateSelection(container).length > 0; // false
-    expect.objectContaining(objectContaining);
+    fireEvent.click(rows[0]);
+    expect(getSelectAll()).toMatchObject({ checked: false, indeterminate: true });
+    expect(getSelections(container)).toEqual([1]);
+
+    fireEvent.click(rows[1]);
+    expect(getSelectAll()).toMatchObject({ checked: true, indeterminate: false });
+    expect(getSelections(container)).toEqual([1, 2]);
   });
 
   // https://github.com/ant-design/ant-design/issues/16614
@@ -1447,6 +1488,15 @@ describe('Table.rowSelection', () => {
     expect(onChange).toHaveBeenLastCalledWith([11, 1], [newData[0].list[0], item0], {
       type: 'single',
     });
+  });
+
+  it('selects all rows when rowSelection is enabled without changing the data', () => {
+    const { container, rerender } = render(createTable({ rowSelection: undefined }));
+
+    rerender(createTable());
+    fireEvent.click(container.querySelector('thead input')!);
+
+    expect(getSelections(container)).toEqual([0, 1, 2, 3]);
   });
 
   it('clear selection className when remove `rowSelection`', () => {
@@ -2097,6 +2147,90 @@ describe('Table.rowSelection', () => {
         [{ name: 'bamboo' }, { name: 'moon' }],
       );
     });
+
+    it.each(['selectedRowKeys', 'defaultSelectedRowKeys'] as const)(
+      'does not add unloaded %s records to the selection tree',
+      (selectionProp) => {
+        const onChange = jest.fn();
+        const rowSelection = {
+          [selectionProp]: ['unloaded'],
+          preserveSelectedRowKeys: true,
+          checkStrictly: false,
+          onChange,
+        };
+        const { container, rerender } = render(
+          <Table dataSource={[]} rowSelection={rowSelection} />,
+        );
+
+        rerender(<Table dataSource={[{ key: 'loaded' }]} rowSelection={rowSelection} />);
+        expect(container.querySelector('tbody input')).not.toBeChecked();
+
+        rerender(
+          <Table
+            dataSource={[{ key: 'loaded' }, { key: 'unloaded' }]}
+            rowSelection={rowSelection}
+          />,
+        );
+        expect(container.querySelector('[data-row-key="unloaded"] input')).toBeChecked();
+        expect(onChange).not.toHaveBeenCalled();
+      },
+    );
+
+    it('keeps unloaded keys when selecting a row without emitting missing records', () => {
+      const onChange = jest.fn();
+      const rowSelection = {
+        defaultSelectedRowKeys: [0],
+        preserveSelectedRowKeys: true,
+        checkStrictly: false,
+        onChange,
+      };
+      const { container, rerender } = render(createTable({ dataSource: [], rowSelection }));
+      rerender(createTable({ dataSource: [data[1]], rowSelection }));
+      fireEvent.click(container.querySelector('tbody input')!);
+      expect(onChange).toHaveBeenLastCalledWith([0, 1], [data[1]], { type: 'single' });
+
+      rerender(createTable({ rowSelection }));
+      expect(getSelections(container)).toEqual([0, 1]);
+      fireEvent.click(container.querySelector('tbody input')!);
+      expect(onChange).toHaveBeenLastCalledWith([1], [data[1]], { type: 'single' });
+    });
+
+    it.each(['single', 'all'] as const)(
+      'includes filtered records but skips unloaded records on %s selection',
+      (type) => {
+        const onChange = jest.fn();
+        const onSelect = jest.fn();
+        const onSelectAll = jest.fn();
+        const { container } = render(
+          createTable({
+            columns: [
+              {
+                dataIndex: 'name',
+                defaultFilteredValue: ['Lucy'],
+                onFilter: (value, record) => record.name === value,
+              },
+            ],
+            rowSelection: {
+              defaultSelectedRowKeys: [0, 99],
+              preserveSelectedRowKeys: true,
+              checkStrictly: false,
+              onChange,
+              onSelect,
+              onSelectAll,
+            },
+          }),
+        );
+
+        fireEvent.click(container.querySelector(type === 'single' ? 'tbody input' : 'th input')!);
+        const rows = [data[0], data[1]];
+        expect(onChange).toHaveBeenCalledWith([0, 99, 1], rows, { type });
+        if (type === 'single') {
+          expect(onSelect).toHaveBeenCalledWith(data[1], true, rows, expect.anything());
+        } else {
+          expect(onSelectAll).toHaveBeenCalledWith(true, rows, [data[1]]);
+        }
+      },
+    );
 
     it('cache with preserveSelectedRowKeys and checkStrictly false', () => {
       const onChange = jest.fn();
