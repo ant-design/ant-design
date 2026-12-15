@@ -293,7 +293,7 @@ const genNotificationListStyle = <Token extends NotificationToken>(
 // ============================== Export ==============================
 
 /** Register the PurePanel sub-style component for Notification. */
-export const PurePanelStyle = genSubStyleComponent(
+export const PurePanelStyle = /* @__PURE__ */ genSubStyleComponent(
   ['Notification', 'PurePanel'],
   (token) => genPurePanelStyle(prepareNotificationToken(token)),
   prepareComponentToken,
@@ -314,7 +314,7 @@ export const sharedGenerateStyle = <Token extends NotificationToken>(
 };
 
 /** Register the main style hook for Notification. */
-export default genStyleHooks(
+export default /* @__PURE__ */ genStyleHooks(
   'Notification',
   (token) => {
     const notificationToken = prepareNotificationToken(token);

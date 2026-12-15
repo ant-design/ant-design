@@ -1,14 +1,13 @@
 import type { PropsWithChildren, ReactNode } from 'react';
 import * as React from 'react';
-import { FormProvider as RcFormProvider } from '@rc-component/form';
 import type { Meta, FormProviderProps as RcFormProviderProps } from '@rc-component/form';
-import { omit } from '@rc-component/util';
 
 import type { Variant } from '../config-provider';
 import type { ColProps } from '../grid/col';
 import type { FormInstance, FormLayout, FormSemanticAllType, RequiredMark } from './Form';
 import type { FeedbackIcons, ValidateStatus } from './FormItem';
 import type { FormTooltipProps } from './FormItemLabel';
+import InternalFormProvider from './FormProvider';
 import type { FormLabelAlign, NamePath } from './interface';
 
 /** Form Context. Set top form style and pass to Form Item usage. */
@@ -44,10 +43,8 @@ export interface FormProviderProps extends Omit<RcFormProviderProps, 'validateMe
   prefixCls?: string;
 }
 
-export const FormProvider: React.FC<FormProviderProps> = (props) => {
-  const providerProps = omit(props, ['prefixCls']);
-  return <RcFormProvider {...providerProps} />;
-};
+// Keep the form runtime out of bundles that only consume the contexts.
+export const FormProvider: React.FC<FormProviderProps> = InternalFormProvider;
 
 /** Used for ErrorList only */
 export interface FormItemPrefixContextProps {

@@ -185,7 +185,11 @@ export const prepareRowComponentToken: GetDefaultToken<'Grid'> = () => ({});
 export const prepareColComponentToken: GetDefaultToken<'Grid'> = () => ({});
 
 // ============================== Export ==============================
-export const useRowStyle = genStyleHooks('Grid', genGridRowStyle, prepareRowComponentToken);
+export const useRowStyle = /* @__PURE__ */ genStyleHooks(
+  'Grid',
+  genGridRowStyle,
+  prepareRowComponentToken,
+);
 
 export const getMediaSize = (token: AliasToken) => {
   const mediaSizesMap = {
@@ -201,7 +205,7 @@ export const getMediaSize = (token: AliasToken) => {
   return mediaSizesMap;
 };
 
-export const useColStyle = genStyleHooks(
+export const useColStyle = /* @__PURE__ */ genStyleHooks(
   'Grid',
   (token) => {
     const gridToken: GridColToken = mergeToken<GridColToken>(token, {

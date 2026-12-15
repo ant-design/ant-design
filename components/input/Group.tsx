@@ -6,7 +6,7 @@ import { devUseWarning } from '../_util/warning';
 import { ConfigContext } from '../config-provider';
 import type { FormItemStatusContextProps } from '../form/context';
 import { FormItemInputContext } from '../form/context';
-import Space from '../space';
+import Compact from '../space/Compact';
 import useStyle from './style';
 
 /** @deprecated Please use `GetProps<typeof Input.Group>` instead. */
@@ -63,7 +63,7 @@ const Group: React.FC<InputGroupProps> = (props) => {
 
   return (
     <FormItemInputContext.Provider value={groupFormItemContext}>
-      <Space.Compact
+      <Compact
         className={cls}
         style={props.style}
         onMouseEnter={props.onMouseEnter}
@@ -72,7 +72,7 @@ const Group: React.FC<InputGroupProps> = (props) => {
         onBlur={props.onBlur}
       >
         {props.children}
-      </Space.Compact>
+      </Compact>
     </FormItemInputContext.Provider>
   );
 };

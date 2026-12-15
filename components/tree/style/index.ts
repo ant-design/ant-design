@@ -537,7 +537,7 @@ export const prepareComponentToken: GetDefaultToken<'Tree'> = (token) => {
   };
 };
 
-export default genStyleHooks(
+export default /* @__PURE__ */ genStyleHooks(
   'Tree',
   (token, { prefixCls }) => [
     {

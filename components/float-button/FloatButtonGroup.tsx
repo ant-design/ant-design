@@ -13,7 +13,7 @@ import { useComponentConfig } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import Flex from '../flex';
-import Space from '../space';
+import Compact from '../space/Compact';
 import { GroupContext } from './context';
 import type { GroupContextProps } from './context';
 import FloatButton, { floatButtonPrefixCls } from './FloatButton';
@@ -276,9 +276,9 @@ const InternalFloatButtonGroup = (
       );
     } else {
       listNode = (
-        <Space.Compact vertical={vertical} {...sharedProps}>
+        <Compact vertical={vertical} {...sharedProps}>
           {children}
-        </Space.Compact>
+        </Compact>
       );
     }
 

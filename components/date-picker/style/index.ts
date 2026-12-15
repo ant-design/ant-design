@@ -534,7 +534,7 @@ const genPickerStyle: GenerateStyle<PickerToken> = (token) => {
 };
 
 // ============================== Export ==============================
-export default genStyleHooks(
+export default /* @__PURE__ */ genStyleHooks(
   'DatePicker',
   (token) => {
     const pickerToken = mergeToken<PickerToken>(
