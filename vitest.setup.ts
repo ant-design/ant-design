@@ -6,7 +6,6 @@ import { MessagePort } from 'node:worker_threads';
 import '@testing-library/jest-dom/vitest';
 
 import React from 'react';
-import { toHaveNoViolations } from 'jest-axe';
 import type { DOMWindow } from 'jsdom';
 import format, { plugins } from 'pretty-format';
 import { afterAll, expect, vi } from 'vitest';
@@ -285,7 +284,7 @@ if (global.HTMLElement) {
 
 /* -------------------------------------------------------------------------- */
 /* setupAfterEnv：snapshot serializer（来自 setupAfterEnv.ts）                  */
-/* jest-dom / axe / defaultConfig 已在文件顶部 import。                         */
+/* jest-dom / defaultConfig 已在文件顶部 import。                               */
 /* -------------------------------------------------------------------------- */
 
 type SnapshotTarget = HTMLElement | DocumentFragment | HTMLCollection | NodeList | Node[];
@@ -343,5 +342,3 @@ expect.addSnapshotSerializer({
     return formatHTML((children.length > 1 ? children : children[0]) as SnapshotTarget);
   },
 });
-
-expect.extend(toHaveNoViolations as any);
