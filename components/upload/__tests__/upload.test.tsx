@@ -1390,6 +1390,63 @@ describe('Upload', () => {
         expect(file.status).toBe('done');
       });
     });
+
+    it('should preserve callback order with controlled fileList and sync customRequest', async () => {
+      const calls: Array<{
+        name: string;
+        status?: UploadFile['status'];
+        statuses: Array<UploadFile['status']>;
+      }> = [];
+      const files = createFiles(3);
+
+      const Demo: React.FC = () => {
+        const [fileList, setFileList] = React.useState<UploadFile[]>([]);
+        return (
+          <Upload
+            fileList={fileList}
+            customRequest={({ onSuccess }) => onSuccess?.('ok')}
+            onChange={(info) => {
+              calls.push({
+                name: info.file.name,
+                status: info.file.status,
+                statuses: info.fileList.map((item) => item.status),
+              });
+              setFileList(info.fileList);
+            }}
+          />
+        );
+      };
+
+      const { container } = render(<Demo />);
+
+      fireEvent.change(container.querySelector('input')!, {
+        target: { files },
+      });
+
+      await waitFakeTimer();
+
+      expect(calls).toEqual([
+        {
+          name: 'file-0.png',
+          status: 'uploading',
+          statuses: ['uploading', 'uploading', 'uploading'],
+        },
+        {
+          name: 'file-1.png',
+          status: 'uploading',
+          statuses: ['uploading', 'uploading', 'uploading'],
+        },
+        {
+          name: 'file-2.png',
+          status: 'uploading',
+          statuses: ['uploading', 'uploading', 'uploading'],
+        },
+        { name: 'file-0.png', status: 'done', statuses: ['done', 'uploading', 'uploading'] },
+        { name: 'file-1.png', status: 'done', statuses: ['done', 'done', 'uploading'] },
+        { name: 'file-2.png', status: 'done', statuses: ['done', 'done', 'done'] },
+      ]);
+      expect(container.querySelectorAll('.ant-upload-list-item-done')).toHaveLength(3);
+    });
   });
 
   it('container ref', () => {

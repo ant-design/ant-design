@@ -117,17 +117,8 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     });
   }, [fileList]);
 
-  const onInternalChange = (
-    file: UploadFile,
-    changedFileList: UploadFile[],
-    event?: { percent: number },
-    // Whether to flush update synchronously. `onBatchStart` will flush the whole batch at once.
-    sync = true,
-  ) => {
-    const flush = sync ? flushSync : (fn: () => void) => fn();
-
+  const getNextFileList = (changedFileList: UploadFile[]) => {
     let cloneList = [...changedFileList];
-
     const exceedMaxCount = !!maxCount && cloneList.length > maxCount;
 
     // Cut to match count
@@ -137,12 +128,22 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
       cloneList = cloneList.slice(0, maxCount);
     }
 
-    // Prevent React18 auto batch since input[upload] trigger process at same time
-    // which makes fileList closure problem
-    flush(() => {
-      setMergedFileList(cloneList);
-    });
+    return {
+      cloneList,
+      exceedMaxCount,
+    };
+  };
 
+  const triggerChange = (
+    file: UploadFile,
+    cloneList: UploadFile[],
+    exceedMaxCount: boolean,
+    options: {
+      event?: { percent: number };
+      validUidSet?: Set<string>;
+    } = {},
+  ) => {
+    const { event, validUidSet } = options;
     const changeInfo: UploadChangeParam<UploadFile> = {
       file: file as UploadFile,
       fileList: cloneList,
@@ -156,12 +157,30 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
       !exceedMaxCount ||
       file.status === 'removed' ||
       // We should ignore event if current file is exceed `maxCount`
-      cloneList.some((f) => f.uid === file.uid)
+      (validUidSet ? validUidSet.has(file.uid) : cloneList.some((f) => f.uid === file.uid))
     ) {
-      flush(() => {
-        onChange?.(changeInfo);
-      });
+      onChange?.(changeInfo);
     }
+  };
+
+  const onInternalChange = (
+    file: UploadFile,
+    changedFileList: UploadFile[],
+    event?: { percent: number },
+  ) => {
+    const { cloneList, exceedMaxCount } = getNextFileList(changedFileList);
+
+    // Prevent React18 auto batch since input[upload] trigger process at same time
+    // which makes fileList closure problem
+    // eslint-disable-next-line react-dom/no-flush-sync
+    flushSync(() => {
+      setMergedFileList(cloneList);
+    });
+
+    // eslint-disable-next-line react-dom/no-flush-sync
+    flushSync(() => {
+      triggerChange(file, cloneList, exceedMaxCount, { event });
+    });
   };
 
   const mergedBeforeUpload = async (file: RcFile, fileListArgs: RcFile[]) => {
@@ -206,9 +225,20 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     // Concat new files with prev files
     let newFileList = [...mergedFileList];
 
-    objectFileList.forEach((fileObj) => {
+    objectFileList.forEach((fileObj, index) => {
+      if (filteredFileInfoList[index].parsedFile) {
+        // Inject `uploading` status
+        fileObj.status = 'uploading';
+      }
       // Replace file if exist
       newFileList = updateFileList(fileObj, newFileList);
+    });
+
+    const { cloneList, exceedMaxCount } = getNextFileList(newFileList);
+    const validUidSet = exceedMaxCount ? new Set(cloneList.map((f) => f.uid)) : undefined;
+    // eslint-disable-next-line react-dom/no-flush-sync
+    flushSync(() => {
+      setMergedFileList(cloneList);
     });
 
     // eslint-disable-next-line react-dom/no-flush-sync
@@ -243,15 +273,9 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
           }
           clone.uid = fileObj.uid;
           triggerFileObj = clone;
-        } else {
-          // Inject `uploading` status
-          fileObj.status = 'uploading';
         }
 
-        // Every file of the batch ends up with the same list. Only the first one commits it
-        // synchronously, so the following `onChange` can already read the latest list.
-        // The rest are flushed together by the outer `flushSync` to avoid rendering N times.
-        onInternalChange(triggerFileObj, newFileList, undefined, index === 0);
+        triggerChange(triggerFileObj, cloneList, exceedMaxCount, { validUidSet });
       });
     });
   };
