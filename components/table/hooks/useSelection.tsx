@@ -202,9 +202,10 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
   );
 
   // Get flatten data
+  const hasSelection = !!rowSelection;
   const flattedData = useMemo(
-    () => flattenData(childrenColumnName, pageData),
-    [childrenColumnName, pageData],
+    () => (hasSelection ? flattenData(childrenColumnName, pageData) : []),
+    [childrenColumnName, pageData, hasSelection],
   );
 
   const { keyEntities } = useMemo(() => {
@@ -304,10 +305,10 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
 
   // Reset if rowSelection reset
   React.useEffect(() => {
-    if (!rowSelection) {
+    if (!hasSelection) {
       setMergedSelectedKeys(EMPTY_LIST);
     }
-  }, [!!rowSelection]);
+  }, [hasSelection]);
 
   const setSelectedKeys = useCallback(
     (keys: Key[], method: RowSelectMethod, onSelectRows?: (rows: RecordType[]) => void) => {
@@ -556,7 +557,8 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
           );
         }
 
-        const allDisabledData = flattedData.reduce<
+        // Disabled rows only affect the header checkbox when no rows are selectable.
+        const allDisabledData = (recordKeys.length ? [] : flattedData).reduce<
           Array<Partial<CheckboxProps> & { checked?: boolean }>
         >((list, record, index) => {
           const key = getRowKey(record, index);
