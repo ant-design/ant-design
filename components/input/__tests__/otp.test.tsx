@@ -424,12 +424,10 @@ describe('Input.OTP', () => {
   });
 
   it('accepts a single supplementary mask without Intl.Segmenter', () => {
-    const fallback = Object.create(Intl, {
-      Segmenter: { value: undefined },
-    });
-    const intl = jest.replaceProperty(globalThis, 'Intl', fallback);
+    const descriptor = Object.getOwnPropertyDescriptor(Intl, 'Segmenter');
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     try {
+      Object.defineProperty(Intl, 'Segmenter', { configurable: true, value: undefined });
       const { rerender } = render(<OTP mask="🔒" />);
       expect(errSpy).not.toHaveBeenCalled();
       rerender(<OTP mask="AB" />);
@@ -437,8 +435,15 @@ describe('Input.OTP', () => {
         'Warning: [antd: Input.OTP] `mask` prop should be a single character.',
       );
     } finally {
-      errSpy.mockRestore();
-      intl.restore();
+      try {
+        if (descriptor) {
+          Object.defineProperty(Intl, 'Segmenter', descriptor);
+        } else {
+          Reflect.deleteProperty(Intl, 'Segmenter');
+        }
+      } finally {
+        errSpy.mockRestore();
+      }
     }
   });
 

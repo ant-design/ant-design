@@ -1,5 +1,3 @@
-/// <reference lib="es2022.intl" />
-
 import * as React from 'react';
 import { isReactRenderable, pickAttrs, useEvent } from '@rc-component/util';
 import { clsx } from 'clsx';
@@ -136,9 +134,16 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   if (process.env.NODE_ENV !== 'production') {
     const warning = devUseWarning('Input.OTP');
     if (isString(mask) && mask.length > 1) {
+      const { Segmenter } = Intl as typeof Intl & {
+        Segmenter?: new () => {
+          segment: (input: string) => {
+            containing: (index: number) => { segment: string } | undefined;
+          };
+        };
+      };
       const singleCharacter =
-        typeof Intl.Segmenter === 'function'
-          ? new Intl.Segmenter().segment(mask).containing(0)?.segment === mask
+        typeof Segmenter === 'function'
+          ? new Segmenter().segment(mask).containing(0)?.segment === mask
           : strToArr(mask).length === 1;
       warning(singleCharacter, 'usage', '`mask` prop should be a single character.');
     }
