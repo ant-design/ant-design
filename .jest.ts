@@ -39,10 +39,10 @@ const transformIgnorePatterns = [
 ];
 
 const getTestRegex = (libDir = '') => {
-  if (libDir === 'dist') {
+  if (libDir === 'dist' || libDir === 'dist-min') {
     return '(demo|dist)\\.test\\.(j|t)sx?$';
   }
-  if (['lib', 'es', 'dist-min'].includes(libDir)) {
+  if (['lib', 'es'].includes(libDir)) {
     return 'demo\\.test\\.(j|t)sx?$';
   }
   return '.*\\.test\\.(j|t)sx?$';
@@ -58,7 +58,7 @@ const config: Config = {
   setupFiles: ['./tests/setup.ts', 'jest-canvas-mock'],
   setupFilesAfterEnv: ['./tests/setupAfterEnv.ts'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'md'],
-  modulePathIgnorePatterns: ['/_site/', '/__snapshots__/vitest/'],
+  modulePathIgnorePatterns: ['<rootDir>/[.]worktrees/', '/_site/', '/__snapshots__/vitest/'],
   moduleNameMapper: {
     '/\\.(css|less)$/': 'identity-obj-proxy',
     '^antd$': '<rootDir>/components/index',

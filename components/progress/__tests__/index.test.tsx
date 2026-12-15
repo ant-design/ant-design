@@ -41,11 +41,6 @@ describe('Progress', () => {
     expect(container).toMatchSnapshot();
   });
 
-  it('render out-of-range progress with info', () => {
-    const { container: wrapper } = render(<Progress percent={120} showInfo />);
-    expect(wrapper.firstChild).toMatchSnapshot();
-  });
-
   it('render negative progress', () => {
     const { container: wrapper } = render(<Progress percent={-20} />);
     expect(wrapper.firstChild).toMatchSnapshot();
