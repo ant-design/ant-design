@@ -429,21 +429,41 @@ describe('Breadcrumb', () => {
     expect(container.querySelector('a')).toHaveTextContent('B/A/A/$&');
   });
 
+  it('should replace params immediately followed by Chinese text', () => {
+    const { container } = render(
+      <Breadcrumb params={{ year: '2026' }} items={[{ path: ':year年', title: ':year年' }]} />,
+    );
+
+    expect(container.querySelector('a')?.getAttribute('href')).toBe('#/2026年');
+    expect(container.querySelector('a')).toHaveTextContent('2026年');
+  });
+
   it('should preserve unmatched params when building nested paths', () => {
     const { container } = render(
       <Breadcrumb
         params={{ id: 'A' }}
         items={[
-          { path: ':id', title: 'First' },
-          { path: ':id2', title: 'Second' },
-          { path: ':idé', title: 'Third' },
+          { path: ':id', title: ':id' },
+          { path: ':id2', title: ':id2' },
+          { path: ':identifier', title: ':identifier' },
+          { path: ':id_extra', title: ':id_extra' },
         ]}
       />,
     );
 
-    expect(
-      Array.from(container.querySelectorAll('a')).map((link) => link.getAttribute('href')),
-    ).toEqual(['#/A', '#/A/:id2', '#/A/:id2/:idé']);
+    const links = Array.from(container.querySelectorAll('a'));
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '#/A',
+      '#/A/:id2',
+      '#/A/:id2/:identifier',
+      '#/A/:id2/:identifier/:id_extra',
+    ]);
+    expect(links.map((link) => link.textContent)).toEqual([
+      'A',
+      ':id2',
+      ':identifier',
+      ':id_extra',
+    ]);
   });
 
   it('should preserve params with nullish values', () => {
