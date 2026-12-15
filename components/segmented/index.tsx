@@ -62,11 +62,6 @@ function isSegmentedLabeledOptionWithIcon(
   );
 }
 
-// The label that `RcSegmented` reads the native `title` from.
-function isText(node: React.ReactNode): node is string | number {
-  return typeof node === 'string' || typeof node === 'number';
-}
-
 export type SegmentedLabeledOption<ValueType = RcSegmentedValue> =
   | SegmentedLabeledOptionWithIcon<ValueType>
   | SegmentedLabeledOptionWithoutIcon<ValueType>;
@@ -152,10 +147,11 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
           const { icon, label, title, ...restOption } = option;
           return {
             ...restOption,
-            // `RcSegmented` only reads the native `title` from a string `label`, and the one below
-            // is not a string. Pass the string on so the `title` does not depend on the icon. An
-            // explicit `title` still wins.
-            title: title ?? (isText(label) ? String(label) : undefined),
+            // `RcSegmented` reads the native `title` from a `label` that is not an object, and
+            // the one below is a fragment. Pass the label on with the same rule, so the `title`
+            // does not depend on the icon. An explicit `title` still wins.
+            title:
+              title ?? (label != null && typeof label !== 'object' ? String(label) : undefined),
             label: (
               <>
                 <span
