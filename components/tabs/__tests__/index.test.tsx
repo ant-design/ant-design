@@ -22,6 +22,30 @@ describe('Tabs', () => {
     </Tabs>
   ));
 
+  it.each([undefined, true])('switches tabs with destroyOnHidden=%s', (destroyOnHidden) => {
+    const { getByRole } = render(
+      <Tabs
+        animated={false}
+        destroyOnHidden={destroyOnHidden}
+        items={[
+          { key: 'edit', label: 'Edit', children: <input aria-label="Note" /> },
+          { key: 'preview', label: 'Preview', children: 'Preview content' },
+        ]}
+      />,
+    );
+    const input = getByRole('textbox');
+    fireEvent.change(input, { target: { value: 'draft' } });
+    expect(input).toHaveValue('draft');
+
+    const preview = getByRole('tab', { name: 'Preview' });
+    fireEvent.click(preview);
+    expect(preview).toHaveAttribute('aria-selected', 'true');
+    expect(input.isConnected).toBe(!destroyOnHidden);
+
+    fireEvent.click(getByRole('tab', { name: 'Edit' }));
+    expect(getByRole('textbox')).toHaveValue(destroyOnHidden ? '' : 'draft');
+  });
+
   describe('editable-card', () => {
     let handleEdit: jest.Mock;
     let wrapper: ReturnType<typeof render>['container'];
@@ -169,6 +193,30 @@ describe('Tabs', () => {
     );
     errorSpy.mockRestore();
   });
+
+  it('support deprecated visible props in more', () => {
+    resetWarned();
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const onVisibleChange = jest.fn();
+    const { container } = render(
+      <Tabs
+        items={[{ key: '1', label: 'Tab' }]}
+        more={{ visible: true, onVisibleChange, trigger: ['click'] }}
+      />,
+    );
+
+    expect(document.querySelector('.ant-tabs-dropdown')).toBeTruthy();
+    fireEvent.click(container.querySelector('.ant-tabs-nav-more')!);
+    expect(onVisibleChange).toHaveBeenCalledWith(false);
+    expect(errorSpy).toHaveBeenCalledWith(
+      'Warning: [antd: Tabs] `more.visible` is deprecated. Please use `more.open` instead.',
+    );
+    expect(errorSpy).toHaveBeenCalledWith(
+      'Warning: [antd: Tabs] `more.onVisibleChange` is deprecated. Please use `more.onOpenChange` instead.',
+    );
+    errorSpy.mockRestore();
+  });
+
   it('support classnames and styles', () => {
     const customClassnames = {
       root: 'test-class',
@@ -254,7 +302,7 @@ describe('Tabs', () => {
       ['legacy right (with warning)', { tabPosition: 'right' }, 'ltr', '.ant-tabs-right', true],
       [
         'placement priority',
-        { tabPlacement: 'end', tabPosition: 'left' },
+        { tabPlacement: 'end', tabPosition: 'right' },
         'rtl',
         '.ant-tabs-left',
         true,

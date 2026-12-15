@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Arată',
     hide: 'Ascunde',
     sortable: 'sortabil',
+    clear: 'Șterge',
   },
   Table: {
     filterTitle: 'Filtrează',
@@ -30,9 +31,14 @@ const localeValues: Locale = {
     selectInvert: 'Inversează pagina curentă',
     selectNone: 'Șterge selecția',
     selectionAll: 'Selectează toate datele',
+    selectRow: 'Selectează rândul',
+    selectedRow: 'Rând selectat',
+    selectionMenu: 'Meniu de selecție',
     sortTitle: 'Ordonează',
     expand: 'Extinde rândul',
     collapse: 'Restrânge rândul',
+    expandAll: 'Extinde toate rândurile',
+    collapseAll: 'Restrânge toate rândurile',
     triggerDesc: 'Apasă pentru ordonare descrescătoare',
     triggerAsc: 'Apasă pentru ordonare crescătoare',
     cancelSort: 'Apasă pentru a anula ordonarea',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Anulare',
+  },
+  Splitter: {
+    toggleStartPanel: 'Comută panoul de început',
+    toggleEndPanel: 'Comută panoul de sfârșit',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'O singură culoare',
     gradientColor: 'Culoare gradient',
+  },
+  Input: {
+    otpCell: 'Caracterul ${index} din ${total}',
   },
 };
 

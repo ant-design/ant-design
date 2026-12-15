@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Показать',
     hide: 'Скрыть',
     sortable: 'сортируемый',
+    clear: 'Очистить',
   },
   Table: {
     filterTitle: 'Фильтр',
@@ -32,9 +33,14 @@ const localeValues: Locale = {
     selectInvert: 'Инвертировать выбор',
     selectNone: 'Очистить все данные',
     selectionAll: 'Выбрать все данные',
+    selectRow: 'Выбрать строку',
+    selectedRow: 'Строка выбрана',
+    selectionMenu: 'Меню выбора',
     sortTitle: 'Сортировка',
     expand: 'Развернуть строку',
     collapse: 'Свернуть строку',
+    expandAll: 'Развернуть все строки',
+    collapseAll: 'Свернуть все строки',
     triggerDesc: 'Нажмите для сортировки по убыванию',
     triggerAsc: 'Нажмите для сортировки по возрастанию',
     cancelSort: 'Нажмите, чтобы отменить сортировку',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Отмена',
+  },
+  Splitter: {
+    toggleStartPanel: 'Переключить начальную панель',
+    toggleEndPanel: 'Переключить конечную панель',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Прозрачный',
     singleColor: 'Один цвет',
     gradientColor: 'Градиент',
+  },
+  Input: {
+    otpCell: 'Символ ${index} из ${total}',
   },
 };
 

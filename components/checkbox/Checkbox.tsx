@@ -143,7 +143,13 @@ const InternalCheckbox: React.ForwardRefRenderFunction<CheckboxRef, CheckboxProp
   const [innerChecked, setInnerChecked] = useControlledState(defaultChecked, checked);
   let mergedChecked = innerChecked;
 
+  const checkboxRef = React.useRef<CheckboxRef>(null);
+
   const onInternalChange = useEvent((event) => {
+    // Native checkbox activation clears indeterminate before firing change.
+    if (checkboxRef.current?.input) {
+      checkboxRef.current.input.indeterminate = indeterminate;
+    }
     setInnerChecked(event.target.checked);
     onChange?.(event);
 
@@ -157,7 +163,6 @@ const InternalCheckbox: React.ForwardRefRenderFunction<CheckboxRef, CheckboxProp
     mergedChecked = checkboxGroup.value.includes(value);
   }
 
-  const checkboxRef = React.useRef<CheckboxRef>(null);
   const mergedRef = useComposeRef(ref, checkboxRef);
 
   React.useEffect(() => {
@@ -199,9 +204,19 @@ const InternalCheckbox: React.ForwardRefRenderFunction<CheckboxRef, CheckboxProp
     CheckboxSemanticAllType['classNames'],
     CheckboxSemanticAllType['styles'],
     CheckboxProps
-  >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
-    props: mergedProps,
-  });
+  >(
+    [contextClassNames, skipGroup ? undefined : checkboxGroup?.classNames, classNames],
+    [
+      contextStyles,
+      contextStyleRoot,
+      skipGroup ? undefined : checkboxGroup?.styles,
+      styles,
+      styleRoot,
+    ],
+    {
+      props: mergedProps,
+    },
+  );
 
   const classString = clsx(
     `${prefixCls}-wrapper`,

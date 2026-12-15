@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { clsx } from 'clsx';
 
+import { validProgress } from '../progress/utils';
 import { genCssVar } from '../theme/util/genStyleUtils';
 
 export interface ProgressIconProps {
@@ -10,7 +11,8 @@ export interface ProgressIconProps {
 }
 
 const ProgressIcon: React.FC<React.PropsWithChildren<ProgressIconProps>> = (props) => {
-  const { prefixCls, rootPrefixCls, children, percent } = props;
+  const { prefixCls, rootPrefixCls, children } = props;
+  const percent = validProgress(props.percent);
 
   const progressCls = `${prefixCls}-item-progress-icon`;
   const circleCls = `${progressCls}-circle`;
