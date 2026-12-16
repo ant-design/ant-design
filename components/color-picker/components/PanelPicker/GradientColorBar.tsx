@@ -48,6 +48,19 @@ const GradientColorBar = (props: GradientColorBarProps) => {
 
   // ============================== Drag ==============================
   const colorsRef = React.useRef(colorList);
+  const pendingColorRef = React.useRef<AggregationColor | null>(null);
+
+  const triggerChange = (nextColor: AggregationColor, fromDrag?: boolean) => {
+    pendingColorRef.current = nextColor;
+    onChange(nextColor, fromDrag);
+  };
+
+  const triggerComplete = () => {
+    const nextColor = pendingColorRef.current ?? new AggregationColor(colorList);
+    pendingColorRef.current = null;
+    onChangeComplete(nextColor);
+    return nextColor;
+  };
 
   // Record current colors
   const onDragStart: GetProp<typeof UnstableContext, 'onDragStart'> = ({
@@ -77,7 +90,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
     }
 
     onGradientDragging(true);
-    onChange(new AggregationColor(sortColors(colorsRef.current)), true);
+    triggerChange(new AggregationColor(sortColors(colorsRef.current)), true);
   };
 
   // Adjust color when dragging
@@ -99,7 +112,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
       nextColors = sortColors(nextColors);
     }
 
-    onChange(new AggregationColor(nextColors), true);
+    triggerChange(new AggregationColor(nextColors), true);
   };
 
   // ============================== Key ===============================
@@ -117,17 +130,18 @@ const GradientColorBar = (props: GradientColorBarProps) => {
 
     const nextColor = new AggregationColor(nextColors);
 
-    onChange(nextColor);
-    onChangeComplete(nextColor);
+    triggerChange(nextColor);
+    triggerComplete();
   };
 
   // ============================= Change =============================
-  const onInternalChangeComplete = (nextValues: number[]) => {
-    onChangeComplete(new AggregationColor(colorList));
+  const onInternalChangeComplete = () => {
+    const nextColor = triggerComplete();
+    const colorCount = nextColor.getColors().length;
 
     // Reset `activeIndex` if out of range
-    if (activeIndex >= nextValues.length) {
-      onActive(nextValues.length - 1);
+    if (activeIndex >= colorCount) {
+      onActive(colorCount - 1);
     }
 
     onGradientDragging(false);
