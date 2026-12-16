@@ -130,20 +130,21 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
     return {
       cloneList,
-      exceedMaxCount,
+      validUidSet: exceedMaxCount ? new Set(cloneList.map((f) => f.uid)) : undefined,
     };
   };
 
   const triggerChange = (
     file: UploadFile,
     cloneList: UploadFile[],
-    exceedMaxCount: boolean,
-    options: {
+    {
+      event,
+      validUidSet,
+    }: {
       event?: { percent: number };
       validUidSet?: Set<string>;
-    } = {},
+    },
   ) => {
-    const { event, validUidSet } = options;
     const changeInfo: UploadChangeParam<UploadFile> = {
       file: file as UploadFile,
       fileList: cloneList,
@@ -154,10 +155,10 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     }
 
     if (
-      !exceedMaxCount ||
+      !validUidSet ||
       file.status === 'removed' ||
       // We should ignore event if current file is exceed `maxCount`
-      (validUidSet ? validUidSet.has(file.uid) : cloneList.some((f) => f.uid === file.uid))
+      validUidSet.has(file.uid)
     ) {
       onChange?.(changeInfo);
     }
@@ -168,7 +169,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     changedFileList: UploadFile[],
     event?: { percent: number },
   ) => {
-    const { cloneList, exceedMaxCount } = getNextFileList(changedFileList);
+    const { cloneList, validUidSet } = getNextFileList(changedFileList);
 
     // Prevent React18 auto batch since input[upload] trigger process at same time
     // which makes fileList closure problem
@@ -179,7 +180,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
     // eslint-disable-next-line react-dom/no-flush-sync
     flushSync(() => {
-      triggerChange(file, cloneList, exceedMaxCount, { event });
+      triggerChange(file, cloneList, { event, validUidSet });
     });
   };
 
@@ -234,8 +235,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
       newFileList = updateFileList(fileObj, newFileList);
     });
 
-    const { cloneList, exceedMaxCount } = getNextFileList(newFileList);
-    const validUidSet = exceedMaxCount ? new Set(cloneList.map((f) => f.uid)) : undefined;
+    const { cloneList, validUidSet } = getNextFileList(newFileList);
     // eslint-disable-next-line react-dom/no-flush-sync
     flushSync(() => {
       setMergedFileList(cloneList);
@@ -275,7 +275,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
           triggerFileObj = clone;
         }
 
-        triggerChange(triggerFileObj, cloneList, exceedMaxCount, { validUidSet });
+        triggerChange(triggerFileObj, cloneList, { validUidSet });
       });
     });
   };
