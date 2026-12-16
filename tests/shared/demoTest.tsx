@@ -20,6 +20,8 @@ const mockNow = Date.parse('2016-11-22');
 
 export type Options = {
   skip?: boolean | string[];
+  /** Inject component styles for extended demos that measure computed styles. */
+  injectStyles?: boolean;
   testingLib?: boolean;
   testRootProps?: false | object;
   /**
@@ -73,10 +75,11 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
           );
         }
 
-        // Extended snapshots check popup markup without injecting component styles into jsdom.
+        // Most extended demos only snapshot popup markup.
+        const mock = doInject && !options.injectStyles ? 'server' : undefined;
         Demo = (
           <ConfigProvider theme={{ hashed: false }}>
-            <StyleProvider cache={createCache()} mock={doInject ? 'server' : undefined}>
+            <StyleProvider cache={createCache()} mock={mock}>
               {Demo}
             </StyleProvider>
           </ConfigProvider>
