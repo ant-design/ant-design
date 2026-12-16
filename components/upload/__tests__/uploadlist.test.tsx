@@ -2114,5 +2114,76 @@ describe('Upload List', () => {
 
       unmount();
     });
+
+    it('should keep error status when underlying upload does not support retry', async () => {
+      const onChange = jest.fn();
+      const onRetry = jest.fn();
+      const file: UploadFile = {
+        status: 'error',
+        uid: 'file',
+        name: 'test.png',
+        originFileObj: new File([], 'test.png'),
+      };
+      const uploadRef = React.createRef<any>();
+      const { container, unmount } = render(
+        <Upload
+          ref={uploadRef}
+          fileList={[file]}
+          showUploadList={{ showRetryIcon: true }}
+          onChange={onChange}
+          onRetry={onRetry}
+        >
+          <button type="button">upload</button>
+        </Upload>,
+      );
+
+      // Simulate an underlying upload instance without retry support (e.g. an
+      // older rc-upload or a custom control).
+      uploadRef.current.upload.retry = undefined;
+
+      fireEvent.click(container.querySelector('.anticon-redo')!);
+      await waitFakeTimer();
+
+      // Item stays in error status, and no uploading change event is fired.
+      expect(onChange).not.toHaveBeenCalled();
+      expect(onRetry).not.toHaveBeenCalled();
+      expect(
+        container.querySelector('.ant-upload-list-item')?.className,
+      ).not.toContain('ant-upload-list-item-uploading');
+
+      unmount();
+    });
+
+    it('should keep error status when originFileObj is missing', async () => {
+      const onChange = jest.fn();
+      const file: UploadFile = {
+        status: 'error',
+        uid: 'file',
+        name: 'test.png',
+      };
+      // Trigger retry through itemRender action, since the built-in retry icon
+      // is hidden without originFileObj.
+      let retry: () => void = () => {};
+      const { unmount } = render(
+        <Upload
+          fileList={[file]}
+          onChange={onChange}
+          itemRender={(item, _file, _currFileList, actions) => {
+            retry = actions.retry;
+            return <span className="custom-retry-trigger">{item.name}</span>;
+          }}
+        >
+          <button type="button">upload</button>
+        </Upload>,
+      );
+
+      retry();
+      await waitFakeTimer();
+
+      expect(onChange).not.toHaveBeenCalled();
+      expect(file.status).toBe('error');
+
+      unmount();
+    });
   });
 });
