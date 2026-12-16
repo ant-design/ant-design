@@ -523,7 +523,14 @@ form.getFieldsValue([
 To filter certain field values, `meta` will provide information related to the fields. For example, it can be used to retrieve values that have only been modified by the user, and so on.
 
 ```tsx
-type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
+type FilterFunc = (meta: {
+  touched: boolean;
+  validating: boolean;
+  errors: string[];
+  warnings: string[];
+  name: NamePath;
+  validated: boolean;
+} | null) => boolean;
 ```
 
 ### FieldData
