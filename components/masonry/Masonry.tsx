@@ -119,12 +119,6 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
   // ======================= Item =======================
   const mergedItems = React.useMemo(() => items || [], [items]);
 
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // ==================== Breakpoint ====================
   const screens = useBreakpoint();
   const gutters = useGutter(gutter, screens);
@@ -171,6 +165,8 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
 
   // ================== Items Position ==================
   const [itemHeights, setItemHeights] = React.useState<ItemHeightData[]>([]);
+  // `false` in SSR and until the first measurement, when the items have no position yet
+  const [measured, setMeasured] = React.useState(false);
 
   const collectItemSize = useDelay(() => {
     const nextItemsHeight = mergedItems.map<ItemHeightData>((item, index) => {
@@ -183,6 +179,7 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
     setItemHeights((prevItemsHeight) =>
       isEqual(prevItemsHeight, nextItemsHeight) ? prevItemsHeight : nextItemsHeight,
     );
+    setMeasured(true);
   });
 
   const [itemPositions, totalHeight] = usePositions(
@@ -234,6 +231,16 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
   }, [itemColumns]);
 
   // ====================== Render ======================
+  // Show the items in a grid until they are measured, so they don't overlap
+  const layoutStyle: CSSProperties = measured
+    ? { height: totalHeight }
+    : {
+        display: 'grid',
+        gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
+        alignItems: 'start',
+        gap: `${verticalGutter}px ${horizontalGutter}px`,
+      };
+
   return (
     <ResizeObserver onResize={collectItemSize}>
       <div
@@ -248,7 +255,7 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
           cssVarCls,
           { [`${prefixCls}-rtl`]: direction === 'rtl' },
         )}
-        style={{ height: totalHeight, ...mergedStyles.root }}
+        style={{ ...layoutStyle, ...mergedStyles.root }}
         // Listen for image events
         onLoad={collectItemSize}
         onError={collectItemSize}
@@ -258,7 +265,7 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
           component={false}
           // Motion config
           // Keep the initial render consistent with SSR before enabling item animations.
-          motionAppear={mounted}
+          motionAppear={measured}
           motionLeave
           motionName={`${prefixCls}-item-fade`}
         >
@@ -275,13 +282,19 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
             } = motionInfo;
             const { column: columnIndex = 0 } = position;
 
-            const itemStyle: CSSProperties = {
-              [varName('item-width')]: `calc((100% + ${horizontalGutter}px) / ${columnCount})`,
-              insetInlineStart: `calc(${varRef('item-width')} * ${columnIndex})`,
-              width: `calc(${varRef('item-width')} - ${horizontalGutter}px)`,
-              top: position.top,
-              position: 'absolute',
-            };
+            const itemStyle: CSSProperties = measured
+              ? {
+                  [varName('item-width')]: `calc((100% + ${horizontalGutter}px) / ${columnCount})`,
+                  insetInlineStart: `calc(${varRef('item-width')} * ${columnIndex})`,
+                  width: `calc(${varRef('item-width')} - ${horizontalGutter}px)`,
+                  top: position.top,
+                  position: 'absolute',
+                }
+              : {
+                  gridColumn: isNumber(item.column)
+                    ? Math.min(item.column, columnCount - 1) + 1
+                    : undefined,
+                };
 
             return (
               <MasonryItem

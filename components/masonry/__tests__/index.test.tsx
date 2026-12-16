@@ -172,6 +172,10 @@ describe('Masonry', () => {
       expect(item).toBe(serverItems[index]);
     });
     expect(container.querySelector('.ant-masonry')).toHaveStyle({ height: '480px' });
+    expect(container.querySelector('.ant-masonry')).not.toHaveStyle({ display: 'grid' });
+    hydratedItems.forEach((item) => {
+      expect(item).toHaveStyle({ position: 'absolute' });
+    });
     expect(onLayoutChange).toHaveBeenCalled();
     // React 18 warns about layout effects in `renderToString`, React 19 no longer does
     const errors = errorSpy.mock.calls.filter(

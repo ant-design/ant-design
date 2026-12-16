@@ -3,11 +3,10 @@
 exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
 <div
   class="ant-masonry css-var-test-id"
-  style="height:0"
+  style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:start;gap:16px 16px"
 >
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -22,7 +21,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -37,7 +35,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -52,7 +49,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -67,7 +63,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -106,7 +101,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -121,7 +115,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -136,7 +129,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -151,7 +143,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -166,7 +157,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -181,7 +171,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -196,7 +185,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -211,7 +199,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -226,7 +213,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -241,7 +227,6 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -260,11 +245,10 @@ exports[`renders components/masonry/demo/basic.tsx correctly 1`] = `
 exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
 <div
   class="ant-masonry css-var-test-id"
-  style="height:0"
+  style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:start;gap:16px 16px"
 >
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -281,7 +265,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -298,7 +281,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -315,7 +297,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -332,7 +313,7 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+    style="grid-column:1"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -349,7 +330,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -366,7 +346,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -383,7 +362,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -400,7 +378,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -417,7 +394,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -434,7 +410,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -451,7 +426,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -468,7 +442,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -485,7 +458,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -502,7 +474,6 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -523,11 +494,10 @@ exports[`renders components/masonry/demo/fresh.tsx correctly 1`] = `
 exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
 <div
   class="ant-masonry css-var-test-id"
-  style="height:0"
+  style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:start;gap:16px 16px"
 >
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -537,7 +507,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -547,7 +516,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -557,7 +525,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -567,7 +534,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -577,7 +543,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -587,7 +552,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -597,7 +561,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -607,7 +570,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -617,7 +579,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -627,7 +588,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -637,7 +597,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -647,7 +606,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -657,7 +615,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -667,7 +624,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -677,7 +633,6 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
   >
     <img
       alt="sample"
@@ -691,11 +646,10 @@ exports[`renders components/masonry/demo/image.tsx correctly 1`] = `
 exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
 <div
   class="ant-masonry css-var-test-id"
-  style="height:0"
+  style="display:grid;grid-template-columns:repeat(1, minmax(0, 1fr));align-items:start;gap:0px 0px"
 >
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -710,7 +664,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -725,7 +678,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -740,7 +692,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -755,7 +706,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -770,7 +720,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -785,7 +734,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -800,7 +748,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -815,7 +762,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -830,7 +776,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -845,7 +790,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -860,7 +804,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -875,7 +818,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -890,7 +832,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -905,7 +846,6 @@ exports[`renders components/masonry/demo/responsive.tsx correctly 1`] = `
   </div>
   <div
     class="ant-masonry-item"
-    style="--ant-masonry-item-width:calc((100% + 0px) / 1);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 0px);position:absolute"
   >
     <div
       class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -934,11 +874,11 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
     </h4>
     <div
       class="ant-masonry acss-fuabzt css-var-test-id"
-      style="height:260px;border-radius:12px;padding:20px;background-color:rgba(250,250,250,0.5)"
+      style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:start;gap:16px 16px;border-radius:12px;padding:20px;height:260px;background-color:rgba(250,250,250,0.5)"
     >
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc;--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -953,7 +893,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc;--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -968,7 +908,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc;--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -983,7 +923,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc;--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -998,7 +938,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc;--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1013,7 +953,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc;--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1028,7 +968,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc;--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1043,7 +983,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc;--ant-masonry-item-width:calc((100% + 16px) / 4);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 16px);position:absolute"
+        style="transform:scale(0.98);transition:transform 0.2s ease;border:1px solid #ccc"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1070,11 +1010,11 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
     </h4>
     <div
       class="ant-masonry acss-fuabzt css-var-test-id"
-      style="height:280px;border:2px solid #1890ff;padding:20px;background-color:rgba(240,248,255,.6)"
+      style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));align-items:start;gap:12px 12px;border:2px solid #1890ff;padding:20px;height:280px;background-color:rgba(240,248,255,.6)"
     >
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff;--ant-masonry-item-width:calc((100% + 12px) / 3);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 12px);position:absolute"
+        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1089,7 +1029,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff;--ant-masonry-item-width:calc((100% + 12px) / 3);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 12px);position:absolute"
+        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1104,7 +1044,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff;--ant-masonry-item-width:calc((100% + 12px) / 3);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 12px);position:absolute"
+        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1119,7 +1059,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff;--ant-masonry-item-width:calc((100% + 12px) / 3);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 12px);position:absolute"
+        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1134,7 +1074,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff;--ant-masonry-item-width:calc((100% + 12px) / 3);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 12px);position:absolute"
+        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -1149,7 +1089,7 @@ exports[`renders components/masonry/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-masonry-item acss-w4ipoa"
-        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff;--ant-masonry-item-width:calc((100% + 12px) / 3);inset-inline-start:calc(var(--ant-masonry-item-width) * 0);width:calc(var(--ant-masonry-item-width) - 12px);position:absolute"
+        style="box-shadow:0 2px 8px rgba(0,0,0,0.1);border:1px solid #1890ff"
       >
         <div
           class="ant-card ant-card-bordered ant-card-small css-var-test-id"
