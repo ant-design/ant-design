@@ -210,7 +210,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   const typographyRef = React.useRef<HTMLElement>(null);
   const editIconRef = React.useRef<HTMLButtonElement>(null);
   const editClickEventRef = React.useRef<React.MouseEvent | null>(null);
-  const expandIconRef = React.useRef<HTMLButtonElement>(null);
+  const expandClickEventRef = React.useRef<React.MouseEvent | null>(null);
 
   const [mergedClassNames, mergedStyles, prefixCls, direction, rootPrefixCls] =
     useTypographySemantic(customizePrefixCls, classNames, styles, typographyDirection, props);
@@ -353,6 +353,9 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   // >>>>> Expand
   const onExpandClick: EllipsisConfig['onExpand'] = (e, info) => {
+    // Mark the event as handled by the expand icon, since the icon may be unmounted
+    // by a flushSync in onExpand before the root onClick handler runs.
+    expandClickEventRef.current = e;
     setExpanded(info.expanded);
     ellipsisConfig.onExpand?.(e, info);
   };
@@ -455,7 +458,6 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       <button
         type="button"
         key="expand"
-        ref={expandIconRef}
         className={clsx(
           `${prefixCls}-${expanded ? 'collapse' : 'expand'}`,
           mergedClassNames.action,
@@ -603,13 +605,13 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
             ref={composeRef(resizeRef, typographyRef, ref)}
             direction={direction}
             onClick={(e) => {
-              // Skip if the click event is already marked as handled by the edit icon
-              if (triggerType.includes('text') && editClickEventRef.current !== e) {
-                // Skip if click on the expand/collapse icon
-                const fromExpandIcon = !!expandIconRef.current?.contains(e.target as Node);
-                if (!fromExpandIcon) {
-                  onEditClick(e);
-                }
+              // Skip if the click event is already marked as handled by the edit or expand icon
+              if (
+                triggerType.includes('text') &&
+                editClickEventRef.current !== e &&
+                expandClickEventRef.current !== e
+              ) {
+                onEditClick(e);
               }
               onClick?.(e);
             }}
