@@ -392,6 +392,56 @@ describe('Form', () => {
   });
 
   // https://github.com/ant-design/ant-design/issues/59702
+  it('noStyle input should keep its own aria-describedby and only append the help of its parent', async () => {
+    const { container } = pureRender(
+      <Form>
+        <span id="hint">Use the official name</span>
+        <Form.Item label="Address">
+          <Form.Item
+            name="city"
+            noStyle
+            extra="Not rendered"
+            rules={[{ required: true, message: 'City is required' }]}
+          >
+            <input aria-describedby="hint" />
+          </Form.Item>
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('input')).toHaveAttribute('aria-describedby', 'hint');
+
+    await changeValue(0, 'Shanghai');
+    await changeValue(0, '');
+
+    const describedBy = container.querySelector('input')!.getAttribute('aria-describedby')!;
+    // Every id should point to a rendered element
+    expect(describedBy.split(' ').map((id) => document.getElementById(id)?.textContent)).toEqual([
+      'Use the official name',
+      'City is required',
+    ]);
+  });
+
+  // https://github.com/ant-design/ant-design/issues/59702
+  it('noStyle input should not be described by the help of its parent when it is hidden', async () => {
+    const { container } = pureRender(
+      <Form>
+        <Form.Item label="Address" help={false}>
+          <Form.Item name="city" noStyle rules={[{ required: true, message: 'City is required' }]}>
+            <input />
+          </Form.Item>
+        </Form.Item>
+      </Form>,
+    );
+
+    await changeValue(0, 'Shanghai');
+    await changeValue(0, '');
+
+    expect(container.querySelector('input')).toHaveAttribute('aria-invalid', 'true');
+    expect(container.querySelector('input')).not.toHaveAttribute('aria-describedby');
+  });
+
+  // https://github.com/ant-design/ant-design/issues/59702
   it('noStyle input without parent should not be described by a missing help', async () => {
     const { container } = pureRender(
       <Form>

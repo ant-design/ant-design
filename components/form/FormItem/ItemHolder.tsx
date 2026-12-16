@@ -1,6 +1,13 @@
 import * as React from 'react';
 import type { Meta } from '@rc-component/form';
-import { isNonNullable, isVisible, omit, useId, useLayoutEffect } from '@rc-component/util';
+import {
+  isNonNullable,
+  isReactRenderable,
+  isVisible,
+  omit,
+  useId,
+  useLayoutEffect,
+} from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { FormItemProps } from '.';
@@ -84,6 +91,8 @@ export default function ItemHolder(props: ItemHolderProps) {
   // `noStyle` items are described by this help, so it needs an id even without `name`
   const mergedFieldId = useId(fieldId);
   const helpFieldId = errors.length || warnings.length ? mergedFieldId : fieldId;
+  // An explicit `help` replaces the messages, and is empty when it can't be rendered
+  const helpId = hasHelp && !isReactRenderable(help) ? undefined : `${mergedFieldId}_help`;
 
   // ======================== Status ========================
 
@@ -172,7 +181,7 @@ export default function ItemHolder(props: ItemHolderProps) {
           onErrorVisibleChanged={onErrorVisibleChanged}
         >
           <NoStyleItemContext.Provider value={onSubItemMetaChange}>
-            <NoStyleItemHelpIdContext.Provider value={`${mergedFieldId}_help`}>
+            <NoStyleItemHelpIdContext.Provider value={helpId}>
               <StatusProvider
                 prefixCls={prefixCls}
                 meta={meta}
