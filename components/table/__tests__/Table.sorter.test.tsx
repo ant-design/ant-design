@@ -236,6 +236,28 @@ describe('Table.sorter', () => {
     expect(ariaSorts).toEqual(['ascending', null]);
   });
 
+  it.each<[string, ColumnType<any>]>([
+    ['with key', { key: 'name' }],
+    ['without key or dataIndex', {}],
+  ])('passes the original column to onChange and title for a column %s', (_, columnProps) => {
+    const onChange = jest.fn();
+    let sortedColumn: ColumnType<any> | undefined;
+    const column: ColumnType<any> = {
+      title: ({ sortColumns }) => {
+        sortedColumn = sortColumns?.[0]?.column ?? sortedColumn;
+        return 'Name';
+      },
+      sorter: sorterFn,
+      ...columnProps,
+    };
+    const { container } = render(createTable({ columns: [column], onChange }));
+
+    fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
+
+    expect(onChange.mock.calls[0][2].column).toBe(column);
+    expect(sortedColumn).toBe(column);
+  });
+
   it('sort will work when column with children', () => {
     const onChange = jest.fn();
     const tableData = [

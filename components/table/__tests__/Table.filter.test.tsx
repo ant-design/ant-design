@@ -554,6 +554,28 @@ describe('Table.filter', () => {
     expect(onChange.mock.calls[0][1]).toEqual({ [columnKey]: ['Jack'] });
   });
 
+  it('keeps separate filter states for a column object used twice', () => {
+    const onChange = jest.fn();
+    const column: ColumnType<any> = {
+      title: 'Name',
+      filters: [{ text: 'Jack', value: 'Jack' }],
+      onFilter: filterFn,
+      render: (_, record) => record.name,
+    };
+    const { container } = render(createTable({ columns: [column, column], onChange }));
+
+    fireEvent.click(container.querySelectorAll('.ant-dropdown-trigger')[1]);
+    fireEvent.click(container.querySelector('.ant-dropdown-menu-item')!);
+    fireEvent.click(
+      container.querySelector(
+        '.ant-table-filter-dropdown-btns .ant-btn-color-primary.ant-btn-variant-solid',
+      )!,
+    );
+
+    expect(renderedNames(container)).toEqual(['Jack']);
+    expect(onChange.mock.calls[0][1]).toEqual({ '0': null, '1': ['Jack'] });
+  });
+
   it('keeps the filter state of a column without key or dataIndex across responsive changes', () => {
     const resizeScreen = mockScreenWidth(375);
     const { container } = render(

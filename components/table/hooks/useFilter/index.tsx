@@ -13,8 +13,7 @@ import type {
   TableLocale,
   TransformColumns,
 } from '../../interface';
-import type { ColumnPosNode } from '../../util';
-import { getColumnKey, getColumnPos, getColumnPosTree, renderColumnTitle } from '../../util';
+import { getColumnKey, getColumnPos, renderColumnTitle } from '../../util';
 import FilterDropdown, { flattenKeys, getFilterOptions } from './FilterDropdown';
 
 export interface FilterState<RecordType = AnyObject> {
@@ -23,6 +22,10 @@ export interface FilterState<RecordType = AnyObject> {
   filteredKeys?: FilterValue | null;
   forceFiltered?: boolean;
 }
+
+const isFilterColumn = <RecordType extends AnyObject = AnyObject>(
+  column: ColumnsType<RecordType>[number],
+) => !!column.filters || column.filterDropdown !== undefined || 'onFilter' in column;
 
 const collectFilterStates = <RecordType extends AnyObject = AnyObject>(
   columns: ColumnsType<RecordType>,
@@ -33,9 +36,8 @@ const collectFilterStates = <RecordType extends AnyObject = AnyObject>(
 
   (columns || []).forEach((column, index) => {
     const columnPos = getColumnPos(index, pos);
-    const filterDropdownIsDefined = column.filterDropdown !== undefined;
 
-    if (column.filters || filterDropdownIsDefined || 'onFilter' in column) {
+    if (isFilterColumn(column)) {
       const defaultValue = init ? (column.defaultFilteredValue ?? undefined) : undefined;
       filterStates.push({
         column,
@@ -63,11 +65,9 @@ function injectFilter<RecordType extends AnyObject = AnyObject>(
   getPopupContainer?: GetPopupContainer,
   pos?: string,
   rootClassName?: string,
-  columnPosTree?: (ColumnPosNode | undefined)[],
 ): ColumnsType<RecordType> {
   return columns.map((column, index) => {
-    const columnPosNode = columnPosTree?.[index];
-    const columnPos = columnPosNode?.pos ?? getColumnPos(index, pos);
+    const columnPos = getColumnPos(index, pos);
     const {
       filterOnClose = true,
       filterMultiple = true,
@@ -119,7 +119,6 @@ function injectFilter<RecordType extends AnyObject = AnyObject>(
           getPopupContainer,
           columnPos,
           rootClassName,
-          columnPosNode?.children,
         ),
       };
     }
@@ -215,26 +214,15 @@ export interface FilterConfig<RecordType = AnyObject> {
   rootClassName?: string;
 }
 
-const getColumnKeyMap = <RecordType extends AnyObject = AnyObject>(
-  columns: ColumnsType<RecordType>,
-  pos?: string,
-  keyMap = new Map<Key, ColumnsType<RecordType>[number]>(),
-) => {
-  (columns || []).forEach((column, index) => {
-    const columnPos = getColumnPos(index, pos);
-    const key = getColumnKey(column, columnPos);
-    // Only filter columns can keep a filter state, as in `collectFilterStates`
-    const isFilterColumn =
-      column.filters || column.filterDropdown !== undefined || 'onFilter' in column;
-    if (isFilterColumn && !keyMap.has(key)) {
-      keyMap.set(key, column);
-    }
+const getMergedColumns = <RecordType extends AnyObject = AnyObject>(
+  rawMergedColumns: ColumnsType<RecordType>,
+): ColumnsType<RecordType> =>
+  rawMergedColumns.flatMap((column) => {
     if ('children' in column) {
-      getColumnKeyMap(column.children, columnPos, keyMap);
+      return [column, ...getMergedColumns<RecordType>(column.children || [])];
     }
+    return [column];
   });
-  return keyMap;
-};
 
 const useFilter = <RecordType extends AnyObject = AnyObject>(
   props: FilterConfig<RecordType>,
@@ -246,7 +234,7 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
   const {
     prefixCls,
     dropdownPrefixCls,
-    mergedColumns,
+    mergedColumns: rawMergedColumns,
     baseColumns,
     onFilterChange,
     getPopupContainer,
@@ -255,14 +243,17 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
   } = props;
   const warning = devUseWarning('Table');
 
-  const collectColumns = baseColumns ?? mergedColumns;
+  const mergedColumns = React.useMemo(
+    () => getMergedColumns<RecordType>(baseColumns ?? rawMergedColumns ?? []),
+    [baseColumns, rawMergedColumns],
+  );
 
   const [filterStates, setFilterStates] = React.useState<FilterState<RecordType>[]>(() =>
-    collectFilterStates(collectColumns, true),
+    collectFilterStates(mergedColumns, true),
   );
 
   const mergedFilterStates = React.useMemo(() => {
-    const collectedStates = collectFilterStates(collectColumns, false);
+    const collectedStates = collectFilterStates(mergedColumns, false);
     if (collectedStates.length === 0) {
       return collectedStates;
     }
@@ -279,7 +270,14 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
     // Return if not controlled
     if (filteredKeysIsAllNotControlled) {
       // Filter column may have been removed
-      const columnKeyMap = getColumnKeyMap(collectColumns);
+      const columnKeyMap = new Map<Key, ColumnsType<RecordType>[number]>();
+      mergedColumns.forEach((column, index) => {
+        const key = getColumnKey(column, getColumnPos(index));
+        // Only filter columns can keep a filter state
+        if (isFilterColumn(column) && !columnKeyMap.has(key)) {
+          columnKeyMap.set(key, column);
+        }
+      });
       return filterStates.reduce<FilterState<RecordType>[]>((list, item) => {
         const col = columnKeyMap.get(item.key);
         if (col) {
@@ -303,7 +301,7 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
     );
 
     return collectedStates;
-  }, [collectColumns, filterStates]);
+  }, [mergedColumns, filterStates]);
 
   const filters = React.useMemo(
     () => generateFilterInfo<RecordType>(mergedFilterStates),
@@ -328,7 +326,6 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
       getPopupContainer,
       undefined,
       rootClassName,
-      getColumnPosTree(innerColumns, collectColumns, mergedColumns),
     );
 
   return [transformColumns, mergedFilterStates, filters] as const;

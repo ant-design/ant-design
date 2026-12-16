@@ -23,11 +23,10 @@ import type {
   TableLocale,
   TransformColumns,
 } from '../interface';
-import type { ColumnPosNode } from '../util';
 import {
   getColumnKey,
   getColumnPos,
-  getColumnPosTree,
+  getOriginColumn,
   renderColumnTitle,
   safeColumnTitle,
 } from '../util';
@@ -132,11 +131,9 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
   tableShowSorterTooltip?: boolean | SorterTooltipProps,
   pos?: string,
   a11yLocale?: Locale['global'],
-  columnPosTree?: (ColumnPosNode | undefined)[],
 ): ColumnsType<RecordType> => {
   const finalColumns = (columns || []).map((column, index) => {
-    const columnPosNode = columnPosTree?.[index];
-    const columnPos = columnPosNode?.pos ?? getColumnPos(index, pos);
+    const columnPos = getColumnPos(index, pos);
     let newColumn: ColumnsType<RecordType>[number] = column;
     if (newColumn.sorter) {
       const sortDirections: SortOrder[] = newColumn.sortDirections || defaultSortDirections;
@@ -283,7 +280,6 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
           tableShowSorterTooltip,
           columnPos,
           a11yLocale,
-          columnPosNode?.children,
         ),
       };
     }
@@ -298,7 +294,7 @@ const stateToInfo = <RecordType extends AnyObject = AnyObject>(
 ): SorterResult<RecordType> => {
   const { column, sortOrder } = sorterState;
   return {
-    column,
+    column: getOriginColumn(column),
     order: sortOrder,
     field: column.dataIndex as SorterResult<RecordType>['field'],
     columnKey: column.key,
@@ -519,7 +515,7 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
   // Get render columns title required props
   const columnTitleSorterProps = React.useMemo<ColumnTitleProps<RecordType>>(() => {
     const sortColumns = mergedSorterStates.map(({ column, sortOrder }) => ({
-      column,
+      column: getOriginColumn(column),
       order: sortOrder,
     }));
 
@@ -561,7 +557,6 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
       showSorterTooltip,
       undefined,
       globalLocale,
-      getColumnPosTree(innerColumns, collectColumns, mergedColumns),
     );
 
   const getSorters = () => generateSorterInfo(mergedSorterStates);
