@@ -149,7 +149,7 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
-| autoSize | `autoSize` attribute of textarea | boolean \| { minRows: number, maxRows: number } | - | 4.4.0 |
+| autoSize | `autoSize` attribute of textarea | boolean \| { minRows: number, maxRows: number } | true | 4.4.0 |
 | editing | Whether to be editable | boolean | false |  |
 | enterIcon | Custom "enter" icon in the edit field (passing `null` removes the icon) | ReactNode | `<EnterOutlined />` | 4.17.0 |
 | icon | Custom editable icon | ReactNode | &lt;EditOutlined /> | 4.6.0 |
@@ -189,7 +189,7 @@ interface EllipsisConfig {
 | defaultExpanded | Default expand or collapse | boolean |  | 5.16.0 |
 | expandable | Whether to be expandable | boolean \| 'collapsible' | - | `collapsible`: 5.16.0 |
 | expanded | Expand or Collapse | boolean |  | 5.16.0 |
-| rows | Max rows of content | number | - |  |
+| rows | Max rows of content | number | 1 |  |
 | suffix | Suffix of ellipsis content | string | - |  |
 | symbol | Custom description of ellipsis | ReactNode \| ((expanded: boolean) => ReactNode) | `Expand` `Collapse` |  |
 | tooltip | Show tooltip when ellipsis | ReactNode \| [TooltipProps](/components/tooltip/#api) | - | 4.11.0 |

@@ -242,12 +242,15 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   const getItemRef = useItemRef();
 
   // ======================== Render ========================
+  const skipLayout = noStyle && !hidden;
+
   function renderLayout(
     baseChildren: React.ReactNode,
     fieldId?: string,
     isRequired?: boolean,
+    controlId?: string,
   ): React.ReactNode {
-    if (noStyle && !hidden) {
+    if (skipLayout) {
       return (
         <StatusProvider
           prefixCls={prefixCls}
@@ -264,10 +267,17 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
       );
     }
 
+    // The label should point at the id the control actually renders with, which is
+    // `controlId` when children provide their own `id` and the generated `fieldId` otherwise.
+    // A user provided `htmlFor` always takes precedence, including the documented
+    // `htmlFor={null}` used to turn the association off, so only `undefined` falls back.
+    const mergedHtmlFor = props.htmlFor === undefined ? (controlId ?? fieldId) : props.htmlFor;
+
     return (
       <ItemHolder
         key="row"
         {...props}
+        htmlFor={mergedHtmlFor}
         className={clsx(className, cssVarCls, rootCls, hashId)}
         prefixCls={prefixCls}
         fieldId={fieldId}
@@ -291,7 +301,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   let variables: Record<string, string> = {};
   if (typeof label === 'string') {
     variables.label = label;
-  } else if (name) {
+  } else if (hasName) {
     variables.label = String(name);
   }
   if (messageVariables) {
@@ -335,6 +345,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
         };
 
         let childNode: React.ReactNode = null;
+        let controlId: string | undefined;
 
         warning(
           !(shouldUpdate && dependencies),
@@ -380,22 +391,31 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           if (!childProps.id) {
             childProps.id = fieldId;
           }
-
-          const hasExtra = isReactRenderable(props.extra);
+          controlId = childProps.id;
 
           const hasMessages = mergedErrors.length > 0 || mergedWarnings.length > 0;
+          // Explicit help replaces validation messages in ErrorList, even when hidden.
+          const hasHelp = isNonNullable(help) ? isReactRenderable(help) : hasMessages;
+          const hasExtra = isReactRenderable(props.extra);
+
+          // The control's own `aria-describedby` comes first, Form.Item only appends to it.
           const describedbyArr: string[] = [];
-          if (noStyle && !hidden) {
-            // `noStyle` items report their messages to the help of the parent Form.Item,
-            // unless `help` is `false`. Their own `help` is not rendered.
+          if (childProps['aria-describedby']) {
+            describedbyArr.push(childProps['aria-describedby']);
+          }
+          if (skipLayout) {
+            // Nothing is rendered here: the messages are shown by the help of the parent Form.Item,
+            // unless `help` is `false`.
             if (parentHelpId && help !== false && hasMessages) {
               describedbyArr.push(parentHelpId);
             }
-          } else if (help || hasMessages) {
-            describedbyArr.push(`${fieldId}_help`);
-          }
-          if (hasExtra) {
-            describedbyArr.push(`${fieldId}_extra`);
+          } else {
+            if (hasHelp) {
+              describedbyArr.push(`${fieldId}_help`);
+            }
+            if (hasExtra) {
+              describedbyArr.push(`${fieldId}_extra`);
+            }
           }
           if (describedbyArr.length) {
             childProps['aria-describedby'] = describedbyArr.join(' ');
@@ -453,7 +473,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           childNode = mergedChildren as React.ReactNode;
         }
 
-        return renderLayout(childNode, fieldId, isRequired);
+        return renderLayout(childNode, fieldId, isRequired, controlId);
       }}
     </Field>
   );
