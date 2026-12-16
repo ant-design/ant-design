@@ -10,8 +10,10 @@ import SliderInternalContext from '../../slider/Context';
 import type { SliderInternalContextProps } from '../../slider/Context';
 import { getGradientPercentColor } from '../util';
 
-export interface GradientColorSliderProps
-  extends Omit<BaseSliderProps, 'value' | 'onChange' | 'onChangeComplete' | 'type'> {
+export interface GradientColorSliderProps extends Omit<
+  BaseSliderProps,
+  'value' | 'onChange' | 'onChangeComplete' | 'type'
+> {
   value: number[];
   onChange?: (value: number[]) => void;
   onChangeComplete: (value: number[]) => void;
@@ -43,6 +45,7 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
     onDragStart,
     onDragChange,
     onKeyDelete,
+    onChangeComplete,
 
     ...restProps
   } = props;
@@ -71,9 +74,11 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
   }, [color, type]);
 
   // ======================= Context: Slider ========================
-  const onInternalDragStart: GetProp<typeof UnstableContext, 'onDragStart'> = useEvent(
-    onDragStart!,
-  );
+  const gradientPointerActiveRef = React.useRef(false);
+  const onInternalDragStart: GetProp<typeof UnstableContext, 'onDragStart'> = useEvent((info) => {
+    gradientPointerActiveRef.current = type === 'gradient';
+    onDragStart?.(info);
+  });
 
   const onInternalDragChange: GetProp<typeof UnstableContext, 'onDragChange'> = useEvent(
     onDragChange!,
@@ -87,10 +92,15 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
     [],
   );
 
+  const onInternalChangeComplete = (nextValues: number[]) => {
+    gradientPointerActiveRef.current = false;
+    onChangeComplete(nextValues);
+  };
+
   // ======================= Context: Render ========================
   const handleRender: GetProp<SliderInternalContextProps, 'handleRender'> = useEvent(
     (ori, info) => {
-      const { onFocus, style, className: handleCls, onKeyDown } = ori.props;
+      const { onFocus, style, className: handleCls, onKeyDown, onKeyUp } = ori.props;
 
       // Point Color
       const mergedStyle = { ...style };
@@ -108,11 +118,19 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
           [`${prefixCls}-slider-handle-active`]: activeIndex === info.index,
         }),
         onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => {
+          if (gradientPointerActiveRef.current && (e.key === 'Delete' || e.key === 'Backspace')) {
+            return;
+          }
           if ((e.key === 'Delete' || e.key === 'Backspace') && onKeyDelete) {
             onKeyDelete(info.index);
           }
 
           onKeyDown?.(e);
+        },
+        onKeyUp: (e: React.KeyboardEvent<HTMLDivElement>) => {
+          if (!gradientPointerActiveRef.current) {
+            onKeyUp?.(e);
+          }
         },
       });
     },
@@ -132,6 +150,7 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
       <UnstableContext.Provider value={unstableContext}>
         <Slider
           {...sliderProps}
+          onChangeComplete={onInternalChangeComplete}
           className={clsx(className, `${prefixCls}-slider`)}
           tooltip={{ open: false }}
           range={{

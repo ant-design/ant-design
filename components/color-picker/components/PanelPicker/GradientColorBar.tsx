@@ -180,7 +180,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
   // ============================= Change =============================
   const onInternalChangeComplete = () => {
     const nextColor = triggerComplete();
-    const colorCount = nextColor.getColors().length;
+    const colorCount = nextColor.cleared ? 2 : nextColor.getColors().length;
 
     // Reset `activeIndex` if out of range
     if (activeIndex >= colorCount) {

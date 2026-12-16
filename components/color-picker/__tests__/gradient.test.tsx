@@ -699,6 +699,106 @@ describe('ColorPicker.gradient', () => {
       expect(completed.getColors().map(({ percent }) => percent)).toEqual([10, 90]);
     });
 
+    it('keeps mouse dragging pending when an arrow key is released', () => {
+      const { container, onChange, onChangeComplete } = renderCompleteControlled();
+      const handle = container.querySelectorAll<HTMLElement>(
+        '.ant-color-picker-gradient-slider [role="slider"]',
+      )[1];
+      doMouseDown(container, 50, handle, true);
+      doMouseMove(65);
+      fireEvent.keyUp(handle, { key: 'ArrowRight', keyCode: 39 });
+      const prematureCompletions = [...onChangeComplete.mock.calls];
+      doMouseMove(80);
+      const changed = onChange.mock.lastCall![0] as AggregationColor;
+      expect(changed.getColors().map(({ percent }) => percent)).toEqual([0, 80, 100]);
+
+      fireEvent.mouseUp(handle);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.toCssString()).toBe(changed.toCssString());
+      expect(prematureCompletions).toHaveLength(0);
+      expect(onChangeComplete).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the second visible stop active after an external null clear', () => {
+      const initial = [
+        { color: '#ff0000', percent: 10 },
+        { color: '#0000ff', percent: 90 },
+      ];
+      const { container, onChangeComplete, getByRole } = renderCompleteControlled(initial, null);
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[1];
+      doMouseDown(container, 90, handle, true);
+      fireEvent.click(getByRole('button', { name: 'Set external gradient' }));
+      expect(container.querySelectorAll(selector)).toHaveLength(2);
+      onChangeComplete.mockClear();
+
+      fireEvent.mouseUp(handle);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.cleared).toBe(true);
+      expect(container.querySelectorAll(selector)[1]).toHaveClass(
+        'ant-color-picker-slider-handle-active',
+      );
+    });
+
+    it('keeps mouse dragging pending when Delete is pressed and permits later deletion', () => {
+      const { container, onChange, onChangeComplete } = renderCompleteControlled();
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[1];
+      doMouseDown(container, 50, handle, true);
+      doMouseMove(65);
+      fireEvent.keyDown(handle, { key: 'Delete', keyCode: 46 });
+      const prematureCompletions = [...onChangeComplete.mock.calls];
+      doMouseMove(80);
+      const changed = onChange.mock.lastCall![0] as AggregationColor;
+      expect(changed.getColors().map(({ percent }) => percent)).toEqual([0, 80, 100]);
+
+      fireEvent.mouseUp(handle);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.toCssString()).toBe(changed.toCssString());
+      expect(prematureCompletions).toHaveLength(0);
+      const middleHandle = container.querySelectorAll(selector)[1];
+      fireEvent.keyDown(middleHandle, { key: 'Delete', keyCode: 46 });
+      expect(onChangeComplete.mock.lastCall![0].getColors()).toHaveLength(2);
+      expect(container.querySelectorAll(selector)).toHaveLength(2);
+    });
+
+    it('bounds the active stop by cleared placeholders rather than retained stops', () => {
+      const initial = [
+        { color: '#ff0000', percent: 0 },
+        { color: '#00ff00', percent: 40 },
+        { color: '#0000ff', percent: 80 },
+      ];
+      const external = new AggregationColor([
+        { color: '#ffff00', percent: 10 },
+        { color: '#ff00ff', percent: 30 },
+        { color: '#00ffff', percent: 90 },
+      ]);
+      external.cleared = true;
+      const { container, onChange, onChangeComplete, getByRole } = renderCompleteControlled(
+        initial,
+        external,
+      );
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[2];
+      doMouseDown(container, 80, handle, true);
+      fireEvent.click(getByRole('button', { name: 'Set external gradient' }));
+      onChangeComplete.mockClear();
+
+      fireEvent.mouseUp(document);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.cleared).toBe(true);
+      expect(completed.toCssString()).toBe(external.toCssString());
+      expect(container.querySelectorAll(selector)).toHaveLength(2);
+      expect(container.querySelectorAll(selector)[1]).toHaveClass(
+        'ant-color-picker-slider-handle-active',
+      );
+      fireEvent.change(container.querySelector('.ant-color-picker-hex-input input')!, {
+        target: { value: 'ffffff' },
+      });
+      const edited = onChange.mock.lastCall![0] as AggregationColor;
+      expect(edited.getColors().map(({ percent }) => percent)).toEqual([0, 100]);
+    });
+
     it('uses externally updated colors for a later keyboard completion', () => {
       const external = [
         { color: 'rgba(255,255,0,0.2)', percent: 10 },
