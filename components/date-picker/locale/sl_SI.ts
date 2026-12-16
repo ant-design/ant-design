@@ -1,9 +1,12 @@
+import CalendarLocale from '@rc-component/picker/locale/sl_SI';
+
 import TimePickerLocale from '../../time-picker/locale/sl_SI';
 import type { PickerLocale } from '../generatePicker';
 
 // Merge into a locale object
 const locale: PickerLocale = {
   lang: {
+    ...CalendarLocale,
     locale: 'sl',
     placeholder: 'Izberite datum',
     yearPlaceholder: 'Izberite leto',

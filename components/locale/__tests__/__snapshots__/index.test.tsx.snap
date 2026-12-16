@@ -348855,6 +348855,7 @@ exports[`Locale Provider should display the text as sl 1`] = `
                 class="ant-picker-content"
               >
                 <ul
+                  aria-label="Select an hour"
                   class="ant-picker-time-panel-column"
                   data-type="hour"
                   role="listbox"
@@ -349221,6 +349222,7 @@ exports[`Locale Provider should display the text as sl 1`] = `
                   </li>
                 </ul>
                 <ul
+                  aria-label="Select a minute"
                   class="ant-picker-time-panel-column"
                   data-type="minute"
                   role="listbox"
@@ -350127,6 +350129,7 @@ exports[`Locale Provider should display the text as sl 1`] = `
                   </li>
                 </ul>
                 <ul
+                  aria-label="Select a second"
                   class="ant-picker-time-panel-column"
                   data-type="second"
                   role="listbox"
@@ -354818,6 +354821,7 @@ exports[`Locale Provider should display the text as sq 1`] = `
                 class="ant-picker-content"
               >
                 <ul
+                  aria-label="Select an hour"
                   class="ant-picker-time-panel-column"
                   data-type="hour"
                   role="listbox"
@@ -355184,6 +355188,7 @@ exports[`Locale Provider should display the text as sq 1`] = `
                   </li>
                 </ul>
                 <ul
+                  aria-label="Select a minute"
                   class="ant-picker-time-panel-column"
                   data-type="minute"
                   role="listbox"
@@ -356090,6 +356095,7 @@ exports[`Locale Provider should display the text as sq 1`] = `
                   </li>
                 </ul>
                 <ul
+                  aria-label="Select a second"
                   class="ant-picker-time-panel-column"
                   data-type="second"
                   role="listbox"
