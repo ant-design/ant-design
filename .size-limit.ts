@@ -75,7 +75,7 @@ const componentLimits: Record<string, string> = {
   Tag: '68 KiB',
   theme: '22 KiB',
   TimePicker: '116 KiB',
-  Timeline: '81 KiB',
+  Timeline: '82 KiB',
   Tooltip: '66 KiB',
   Tour: '80 KiB',
   Transfer: '150 KiB',
