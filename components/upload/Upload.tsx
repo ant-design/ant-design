@@ -327,27 +327,28 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
   };
 
   const handleRetry = (file: UploadFile) => {
+    const { originFileObj } = file;
+    // Retry is only meaningful when the underlying upload instance supports it
+    // and the raw file is still available. Otherwise the item would be stuck
+    // in `uploading` without any request being sent.
+    if (!uploadRef.current?.retry || !originFileObj) {
+      return;
+    }
+
+    const retryFile = originFileObj as RcFile;
+    retryFile.uid = file.uid;
+
     const retryItem: UploadFile = {
       ...file,
       status: 'uploading',
       percent: 0,
     };
-
-    // Update file status to uploading first
     const nextFileList = updateFileList(retryItem, mergedFileList);
     onInternalChange(retryItem, nextFileList);
 
-    // Call the retry method from rc-component/upload
-    if (uploadRef.current?.retry && file.originFileObj) {
-      const retryFile = file.originFileObj as RcFile;
-      retryFile.uid = file.uid;
-      uploadRef.current.retry(retryFile);
-    }
+    uploadRef.current.retry(retryFile);
 
-    // Call user's onRetry callback if provided
-    if (onRetry) {
-      onRetry(retryItem);
-    }
+    onRetry?.(retryItem);
   };
 
   const onFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
