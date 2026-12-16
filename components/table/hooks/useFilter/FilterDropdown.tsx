@@ -25,7 +25,6 @@ import Tree from '../../../tree';
 import type {
   ColumnFilterItem,
   ColumnType,
-  FilterKey,
   FilterSearchType,
   FilterValue,
   GetPopupContainer,
@@ -54,6 +53,31 @@ export function flattenKeys(filters?: ColumnFilterItem[]) {
   return keys;
 }
 
+type FilterItemValue = ColumnFilterItem['value'];
+
+export function getFilterOptions(filters?: ColumnFilterItem[]) {
+  const values = flattenKeys(filters);
+  const byKey = new Map<string, FilterItemValue>();
+  values.forEach((value) => {
+    byKey.set(String(value), value);
+  });
+
+  // Menu and Tree use string keys. Only disambiguate columns where string conversion loses type.
+  if (byKey.size === values.length) {
+    return { values, getKey: String, byKey };
+  }
+
+  const typedKey = (value: FilterItemValue) => `${typeof value}:${value}`;
+  const typedValues = new Map(values.map((value) => [typedKey(value), value]));
+  const getKey = (value: FilterItemValue) => {
+    const key = typedKey(value);
+    // Keep supporting string keys for options without an exact string match.
+    return typedValues.has(key) ? key : typedKey(byKey.get(String(value)) ?? value);
+  };
+
+  return { values, getKey, byKey: typedValues };
+}
+
 function hasSubMenu(filters: ColumnFilterItem[]) {
   return filters.some(({ children }) => children);
 }
@@ -76,7 +100,8 @@ const searchValueMatched = (normalizedSearchValue: string, text: React.ReactNode
 interface RenderFilterItemsOptions {
   filters: ColumnFilterItem[];
   prefixCls: string;
-  filteredKeys: Key[];
+  filteredKeys: ReadonlySet<string>;
+  getKey: (value: FilterItemValue) => string;
   filterMultiple: boolean;
   searchValue: string;
   normalizedSearchValue: string;
@@ -88,18 +113,15 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
     filters,
     prefixCls,
     filteredKeys,
+    getKey,
     filterMultiple,
     searchValue,
     normalizedSearchValue,
     filterSearch,
   } = options;
 
-  // Menu item keys are strings, but defaultFilteredValue may keep raw numbers.
-  // Compare as strings without rewriting the stored keys.
-  const filteredKeySet = new Set(filteredKeys.map(String));
-
   return filters.map((filter, index) => {
-    const key = String(filter.value);
+    const key = getKey(filter.value);
 
     if (filter.children) {
       return {
@@ -107,25 +129,20 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
         label: filter.text,
         popupClassName: `${prefixCls}-dropdown-submenu`,
         children: renderFilterItems({
+          ...options,
           filters: filter.children,
-          prefixCls,
-          filteredKeys,
-          filterMultiple,
-          searchValue,
-          normalizedSearchValue,
-          filterSearch,
         }),
       };
     }
 
     const Component = filterMultiple ? Checkbox : Radio;
-    const checked = filteredKeySet.has(key);
+    const checked = filteredKeys.has(key);
 
     const item = {
       key: filter.value !== undefined ? key : index,
       label: (
         <>
-          <Component checked={checked} ref={setIndicatorInert} />
+          <Component checked={filteredKeys.has(key)} ref={setIndicatorInert} />
           <span>{filter.text}</span>
         </>
       ),
@@ -161,10 +178,6 @@ export interface FilterDropdownProps<RecordType = AnyObject> {
   getPopupContainer?: GetPopupContainer;
   filterResetToDefaultFilteredValue?: boolean;
   rootClassName?: string;
-}
-
-function wrapStringListType(keys?: FilterKey) {
-  return (keys as string[]) || [];
 }
 
 const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
@@ -236,12 +249,18 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
 
   // ===================== Select Keys =====================
   const propFilteredKeys = filterState?.filteredKeys;
-  const [getFilteredKeysSync, setFilteredKeysSync] = useSyncState(
-    wrapStringListType(propFilteredKeys),
+  const [getFilteredKeysSync, setFilteredKeysSync] = useSyncState<FilterValue>(
+    propFilteredKeys ?? [],
+  );
+  const { values, getKey, byKey } = React.useMemo(
+    () => getFilterOptions(column.filters),
+    [column.filters],
   );
 
   const onSelectKeys = ({ selectedKeys }: { selectedKeys: string[] }) => {
-    setFilteredKeysSync(selectedKeys);
+    // Selected values can outlive their options while filters are loading.
+    const previous = new Map(getFilteredKeysSync().map((value) => [getKey(value), value]));
+    setFilteredKeysSync(selectedKeys.map((key) => previous.get(key) ?? byKey.get(key) ?? key));
   };
 
   const onCheck = (
@@ -259,7 +278,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
     if (!mergedVisible) {
       return;
     }
-    onSelectKeys({ selectedKeys: wrapStringListType(propFilteredKeys) });
+    setFilteredKeysSync(propFilteredKeys ?? []);
   }, [propFilteredKeys, mergedVisible]);
 
   // ====================== Open Keys ======================
@@ -288,7 +307,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   }, [mergedVisible]);
 
   // ======================= Submit ========================
-  const internalTriggerFilter = (keys?: string[]) => {
+  const internalTriggerFilter = (keys?: FilterValue) => {
     const mergedKeys = keys?.length ? keys : null;
     if (mergedKeys === null && (!filterState || !filterState.filteredKeys)) {
       return null;
@@ -323,7 +342,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
     setSearchValue('');
 
     if (filterResetToDefaultFilteredValue) {
-      setFilteredKeysSync((defaultFilteredValue || []).map<string>(String));
+      setFilteredKeysSync(defaultFilteredValue ?? []);
     } else {
       setFilteredKeysSync([]);
     }
@@ -340,7 +359,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
     if (info.source === 'trigger') {
       if (nextOpen && propFilteredKeys !== undefined) {
         // Sync filteredKeys on appear in controlled mode (propFilteredKeys !== undefined)
-        setFilteredKeysSync(wrapStringListType(propFilteredKeys));
+        setFilteredKeysSync(propFilteredKeys ?? []);
       }
 
       if (!nextOpen && !column.filterDropdown && filterOnClose) {
@@ -357,17 +376,12 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   });
 
   const onCheckAll = (e: CheckboxChangeEvent) => {
-    if (e.target.checked) {
-      const allFilterKeys = flattenKeys(column?.filters).map<string>(String);
-      setFilteredKeysSync(allFilterKeys);
-    } else {
-      setFilteredKeysSync([]);
-    }
+    setFilteredKeysSync(e.target.checked ? values : []);
   };
 
   const getTreeData = ({ filters }: { filters?: ColumnFilterItem[] }) =>
     (filters || []).map((filter, index) => {
-      const key = String(filter.value);
+      const key = getKey(filter.value);
       const item: FilterTreeDataNode = {
         title: filter.text,
         key: filter.value !== undefined ? key : String(index),
@@ -378,12 +392,16 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
       return item;
     });
 
-  const getFilterData = (node: FilterTreeDataNode): TreeColumnFilterItem => ({
-    ...node,
-    text: node.title,
-    value: node.key,
-    children: node.children?.map<TreeColumnFilterItem>(getFilterData) || [],
-  });
+  const getFilterData = (node: FilterTreeDataNode): TreeColumnFilterItem => {
+    const key = String(byKey.get(node.key) ?? node.key);
+    return {
+      ...node,
+      key,
+      text: node.title,
+      value: key,
+      children: node.children?.map<TreeColumnFilterItem>(getFilterData) || [],
+    };
+  };
 
   let dropdownContent: React.ReactNode;
 
@@ -392,8 +410,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   if (isFunction(column.filterDropdown)) {
     dropdownContent = column.filterDropdown({
       prefixCls: `${dropdownPrefixCls}-custom`,
-      setSelectedKeys: (selectedKeys) => onSelectKeys({ selectedKeys: selectedKeys as string[] }),
-      selectedKeys: getFilteredKeysSync(),
+      setSelectedKeys: setFilteredKeysSync,
+      selectedKeys: getFilteredKeysSync() as Key[],
       confirm: doFilter,
       clearFilters: onReset,
       filters: column.filters,
@@ -405,8 +423,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   } else if (column.filterDropdown) {
     dropdownContent = column.filterDropdown;
   } else {
-    const selectedKeys = getFilteredKeysSync() || [];
-    const menuSelectedKeys = selectedKeys.map(String);
+    const selectedKeys = getFilteredKeysSync().map(getKey);
     const getFilterComponent = () => {
       const empty = renderEmpty?.('Table.filter') ?? (
         <Empty
@@ -439,11 +456,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
             <div className={`${tablePrefixCls}-filter-dropdown-tree`}>
               {filterMultiple ? (
                 <Checkbox
-                  checked={selectedKeys.length === flattenKeys(column.filters).length}
-                  indeterminate={
-                    selectedKeys.length > 0 &&
-                    selectedKeys.length < flattenKeys(column.filters).length
-                  }
+                  checked={selectedKeys.length === values.length}
+                  indeterminate={selectedKeys.length > 0 && selectedKeys.length < values.length}
                   className={`${tablePrefixCls}-filter-dropdown-checkall`}
                   onChange={onCheckAll}
                 >
@@ -458,8 +472,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
                 checkStrictly={!filterMultiple}
                 className={`${dropdownPrefixCls}-menu`}
                 onCheck={onCheck as any}
-                checkedKeys={menuSelectedKeys}
-                selectedKeys={menuSelectedKeys}
+                checkedKeys={selectedKeys}
+                selectedKeys={selectedKeys}
                 showIcon={false}
                 treeData={getTreeData({ filters: column.filters })}
                 autoExpandParent
@@ -484,7 +498,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
         filters: column.filters || [],
         filterSearch,
         prefixCls,
-        filteredKeys: getFilteredKeysSync(),
+        filteredKeys: new Set(selectedKeys),
+        getKey,
         filterMultiple,
         searchValue,
         normalizedSearchValue,
@@ -511,7 +526,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
               className={dropdownMenuClass}
               onSelect={onSelectKeys}
               onDeselect={onSelectKeys}
-              selectedKeys={menuSelectedKeys}
+              selectedKeys={selectedKeys}
               getPopupContainer={getPopupContainer}
               openKeys={openKeys}
               onOpenChange={onOpenChange}
@@ -524,7 +539,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
 
     const getResetDisabled = () => {
       if (filterResetToDefaultFilteredValue) {
-        return isEqual((defaultFilteredValue || []).map<string>(String), selectedKeys, true);
+        return isEqual((defaultFilteredValue ?? []).map(getKey), selectedKeys, true);
       }
       return selectedKeys.length === 0;
     };

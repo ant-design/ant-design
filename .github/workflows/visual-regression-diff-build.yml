@@ -51,6 +51,8 @@ jobs:
     needs: visual-diff-snapshot
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
       - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
       - run: ut
 
@@ -66,8 +68,9 @@ jobs:
         env:
           EVENT_NUMBER: ${{ github.event.number }}
           BASE_REF: ${{ github.base_ref }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          # The event's base SHA can lag behind the merge commit used for the screenshots.
+          BASE_SHA=$(git rev-parse --verify HEAD^1)
           ut test:visual-regression -- --pr-id=$EVENT_NUMBER --base-ref=$BASE_REF --base-sha=$BASE_SHA --max-workers=2
 
       # Upload report in `visualRegressionReport`

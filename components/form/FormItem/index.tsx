@@ -241,13 +241,15 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   const getItemRef = useItemRef();
 
   // ======================== Render ========================
+  const skipLayout = noStyle && !hidden;
+
   function renderLayout(
     baseChildren: React.ReactNode,
     fieldId?: string,
     isRequired?: boolean,
     controlId?: string,
   ): React.ReactNode {
-    if (noStyle && !hidden) {
+    if (skipLayout) {
       return (
         <StatusProvider
           prefixCls={prefixCls}
@@ -390,11 +392,19 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           }
           controlId = childProps.id;
 
+          // Explicit help replaces validation messages in ErrorList, even when hidden.
+          const hasHelp = isNonNullable(help)
+            ? isReactRenderable(help)
+            : mergedErrors.length > 0 || mergedWarnings.length > 0;
           const hasExtra = isReactRenderable(props.extra);
 
-          if (help || mergedErrors.length > 0 || mergedWarnings.length > 0 || hasExtra) {
+          if (!skipLayout && (hasHelp || hasExtra)) {
             const describedbyArr: string[] = [];
-            if (help || mergedErrors.length > 0 || mergedWarnings.length > 0) {
+            // The control's own `aria-describedby` comes first, Form.Item only appends to it.
+            if (childProps['aria-describedby']) {
+              describedbyArr.push(childProps['aria-describedby']);
+            }
+            if (hasHelp) {
               describedbyArr.push(`${fieldId}_help`);
             }
             if (hasExtra) {
