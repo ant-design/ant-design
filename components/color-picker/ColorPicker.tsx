@@ -14,7 +14,7 @@ import useSize from '../config-provider/hooks/useSize';
 import { FormItemInputContext } from '../form/context';
 import type { PopoverProps } from '../popover';
 import Popover from '../popover';
-import { useCompactItemContext } from '../space/Compact';
+import { useCompactItemContext } from '../space/CompactContext';
 import useMergedArrow from '../tooltip/hook/useMergedArrow';
 import { AggregationColor } from './color';
 import type { ColorPickerPanelProps } from './ColorPickerPanel';
@@ -81,6 +81,7 @@ const ColorPicker: CompoundedComponent = (props) => {
     classNames: contextClassNames,
     styles: contextStyles,
     arrow: contextArrow,
+    destroyOnHidden: contextDestroyOnHidden,
   } = useComponentConfig('colorPicker');
 
   const contextDisabled = useContext(DisabledContext);
@@ -277,7 +278,7 @@ const ColorPicker: CompoundedComponent = (props) => {
     rootClassName,
     getPopupContainer,
     autoAdjustOverflow,
-    destroyOnHidden: destroyOnHidden ?? !!destroyTooltipOnHide,
+    destroyOnHidden: destroyOnHidden ?? !!(destroyTooltipOnHide ?? contextDestroyOnHidden),
   };
 
   // ============================ zIndex ============================

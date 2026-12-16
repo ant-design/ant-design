@@ -8,7 +8,7 @@ import { clsx } from 'clsx';
 
 import { isFunction, isString } from '../../_util/is';
 import { devUseWarning } from '../../_util/warning';
-import { ConfigContext } from '../../config-provider';
+import { ConfigContext } from '../../config-provider/context';
 import Progress from '../../progress';
 import Tooltip from '../../tooltip';
 import type {

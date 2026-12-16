@@ -96,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Perluas',
     collapse: 'Ciutkan',
   },
+  Breadcrumb: {
+    label: 'Jalur navigasi',
+  },
   Carousel: {
     prevSlide: 'Slide sebelumnya',
     nextSlide: 'Slide berikutnya',

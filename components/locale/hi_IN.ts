@@ -96,6 +96,9 @@ const localeValues: Locale = {
     expand: 'विस्तार करें',
     collapse: 'संक्षिप्त करें',
   },
+  Breadcrumb: {
+    label: 'नेविगेशन पथ',
+  },
   Carousel: {
     prevSlide: 'पिछली स्लाइड',
     nextSlide: 'अगली स्लाइड',
