@@ -47,10 +47,10 @@ The whole of the step bar.
 | --- | --- | --- | --- | --- | --- |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | current | To set the current step, counting from 0. You can overwrite this state by using `status` of `Step` | number | 0 |  | × |
-| ~~direction~~ | To specify the direction of the step bar, `horizontal` or `vertical` | string | `horizontal` |  | × |
+| ~~direction~~ | To specify the direction of the step bar, `horizontal` or `vertical`, please use `orientation` instead | string | `horizontal` |  | × |
 | iconRender | Custom render icon, please use `items.icon` first | (oriNode, info: { index, active, item }) => ReactNode | - |  | × |
 | initial | Set the initial step, counting from 0 | number | 0 |  | × |
-| ~~labelPlacement~~ | Place title and content with `horizontal` or `vertical` direction | string | `horizontal` |  | × |
+| ~~labelPlacement~~ | Place title and content with `horizontal` or `vertical` direction, please use `titlePlacement` instead | string | `horizontal` |  | × |
 | maxCount | Maximum number of step items to display (`>= 3`). Hidden ranges are collapsed into disabled ellipsis steps. | number | - |  | × |
 | orientation | To specify the orientation of the step bar, `horizontal` or `vertical` | string | `horizontal` |  | × |
 | percent | Progress circle percentage of current step in `process` status (only works on basic Steps) | number | - | 4.5.0 | × |
