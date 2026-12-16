@@ -13,6 +13,7 @@ module.exports = {
       options.instrument,
       process.env.NODE_ENV,
       process.env.BABEL_ENV,
+      process.env.BROWSERSLIST,
       browserslist,
       dependencies['@babel/runtime'],
     ]);
