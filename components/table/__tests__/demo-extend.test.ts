@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { extendTest } from '../../../tests/shared/demoTest';
-import { fireEvent, render, waitFakeTimer, within } from '../../../tests/utils';
+import { act, fireEvent, render, within } from '../../../tests/utils';
 import NestedTable from '../demo/nested-table';
 
 extendTest('table', {
@@ -22,7 +22,7 @@ extendTest('table', {
   ],
 });
 
-it('opens only the hovered row menu in the nested table demo', async () => {
+it('opens only the hovered row menu in the nested table demo', () => {
   jest.useFakeTimers();
   const errorSpy = jest.spyOn(console, 'error');
   try {
@@ -30,7 +30,9 @@ it('opens only the hovered row menu in the nested table demo', async () => {
     expect(queryByRole('menu')).toBeNull();
 
     fireEvent.mouseEnter(getAllByText('More')[0]);
-    await waitFakeTimer();
+    act(() => {
+      jest.runOnlyPendingTimers();
+    });
 
     const items = within(getByRole('menu')).getAllByRole('menuitem');
     expect(items.map((item) => item.textContent)).toEqual(['Action 1', 'Action 2']);
