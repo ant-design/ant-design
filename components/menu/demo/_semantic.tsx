@@ -27,6 +27,8 @@ const locales = {
     'subMenu.itemContent': '子菜单条目内容元素，包含子菜单内容的布局和排版',
     'subMenu.subItem': '嵌套层子菜单自身容器元素，包含嵌套子菜单 `<li>` 的样式和布局',
     'subMenu.subItemTitle': '嵌套层子菜单标题元素，包含嵌套子菜单标题文字的样式和布局',
+    'subMenu.subItemContent':
+      '嵌套层子菜单标题内容元素，与 `itemContent` 同级，包含标题文字的布局和排版',
   },
   en: {
     root: 'Root element with basic menu container styles and layout',

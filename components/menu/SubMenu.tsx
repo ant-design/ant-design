@@ -65,7 +65,12 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
           style: { ...oriProps.style, ...styles?.itemIcon },
         }))}
         {titleIsSpan ? (
-          title
+          // Merge semantic config onto the caller-provided span, keeping their
+          // className and style.
+          cloneElement(title, (oriProps) => ({
+            className: clsx(`${prefixCls}-title-content`, subItemContentClassName, oriProps.className),
+            style: { ...subItemContentStyle, ...oriProps.style },
+          }))
         ) : (
           <span
             className={clsx(`${prefixCls}-title-content`, subItemContentClassName)}
