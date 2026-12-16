@@ -50,7 +50,7 @@ const App: React.FC = () => {
       semantics={[
         { name: 'root', desc: locale.root, version: '6.0.0' },
         { name: 'mask', desc: locale.mask, version: '5.13.0' },
-        { name: 'wrapper', desc: locale.wrapper, version: '6.0.0' },
+        { name: 'wrapper', desc: locale.wrapper, version: '5.17.0' },
         { name: 'section', desc: locale.section, version: '6.0.0' },
         { name: 'header', desc: locale.header, version: '5.13.0' },
         { name: 'title', desc: locale.title, version: '6.0.0' },
