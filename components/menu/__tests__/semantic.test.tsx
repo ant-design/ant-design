@@ -138,6 +138,73 @@ describe('Menu.Semantic', () => {
     expect(nestedSubItemContent).toHaveStyle(testStyles.subMenu.subItemContent);
   });
 
+  it('span title with icon should keep subItemContent config and caller className/style', () => {
+    const items = [
+      {
+        key: 'SubMenu',
+        icon: <MailOutlined />,
+        label: (
+          <span className="top-title" style={{ color: 'rgb(1, 2, 3)' }}>
+            Top SubMenu
+          </span>
+        ),
+        children: [
+          {
+            key: 'NestedSubMenu',
+            icon: <MailOutlined />,
+            label: (
+              <span className="nested-title" style={{ color: 'rgb(4, 5, 6)' }}>
+                Nested SubMenu
+              </span>
+            ),
+            children: [{ key: 'nested-1', label: 'Nested Option 1' }],
+          },
+        ],
+      },
+    ];
+    const testClassNames = {
+      subItemContent: 'test-sub-item-content',
+      subMenu: {
+        subItemContent: 'test-sub-menu-sub-item-content',
+      },
+    };
+    const testStyles = {
+      subItemContent: { textTransform: 'uppercase' },
+      subMenu: {
+        subItemContent: { textTransform: 'lowercase' },
+      },
+    };
+    const { container } = render(
+      <Menu
+        mode="inline"
+        items={items}
+        openKeys={['SubMenu', 'NestedSubMenu']}
+        classNames={testClassNames}
+        styles={testStyles}
+      />,
+    );
+
+    // Top-level SubMenu: semantic class merged onto the caller span,
+    // caller className/style preserved.
+    const topContent = container.querySelector('.top-title');
+    expect(topContent).toHaveClass('ant-menu-title-content', testClassNames.subItemContent);
+    expect(topContent).toHaveStyle({
+      color: 'rgb(1, 2, 3)',
+      textTransform: 'uppercase',
+    });
+
+    // Nested SubMenu uses `subMenu.subItemContent`.
+    const nestedContent = container.querySelector('.nested-title');
+    expect(nestedContent).toHaveClass(
+      'ant-menu-title-content',
+      testClassNames.subMenu.subItemContent,
+    );
+    expect(nestedContent).toHaveStyle({
+      color: 'rgb(4, 5, 6)',
+      textTransform: 'lowercase',
+    });
+  });
+
   it('nested SubMenu subItem/subItemTitle do not fall back to subMenu.item/itemTitle', () => {
     const items = [
       {
