@@ -433,6 +433,7 @@ describe('ColorPicker.gradient', () => {
     function renderCompleteControlled(
       initialValue: React.ComponentProps<typeof ColorPicker>['value'] = controlledStops,
       externalValue?: React.ComponentProps<typeof ColorPicker>['value'],
+      echoOnChange = false,
     ) {
       const onChange = jest.fn();
       const onChangeComplete = jest.fn();
@@ -446,7 +447,12 @@ describe('ColorPicker.gradient', () => {
               open
               allowClear
               value={color}
-              onChange={onChange}
+              onChange={(nextColor, css) => {
+                onChange(nextColor, css);
+                if (echoOnChange) {
+                  setColor(new AggregationColor(nextColor));
+                }
+              }}
               onChangeComplete={(nextColor) => {
                 onChangeComplete(nextColor);
                 setColor(nextColor);
@@ -454,6 +460,9 @@ describe('ColorPicker.gradient', () => {
             />
             <button type="button" onClick={() => setColor(externalValue)}>
               Set external gradient
+            </button>
+            <button type="button" onClick={() => setColor(initialValue)}>
+              Restore initial gradient
             </button>
           </>
         );
@@ -535,6 +544,159 @@ describe('ColorPicker.gradient', () => {
       const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
       expect(completed.toCssString()).toBe(changed.toCssString());
       expect(completed.getColors().map(({ color }) => color.toRgb().a)).toEqual([0, 0.4, 1]);
+    });
+
+    it.each([false, true])('keeps an external replacement before release (moved: %s)', (moved) => {
+      const external = [
+        { color: 'rgba(255,255,0,0.2)', percent: 10 },
+        { color: 'rgba(0,255,255,0.9)', percent: 90 },
+      ];
+      const { container, onChangeComplete, getByRole } = renderCompleteControlled(
+        controlledStops,
+        external,
+      );
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[1];
+      doMouseDown(container, 50, handle, true);
+      if (moved) {
+        doMouseMove(80);
+      }
+      fireEvent.click(getByRole('button', { name: 'Set external gradient' }));
+      expect(container.querySelectorAll(selector)).toHaveLength(2);
+      expect(container.querySelector(selector)).toHaveAttribute('aria-valuenow', '10');
+      onChangeComplete.mockClear();
+
+      fireEvent.mouseUp(handle);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.toCssString()).toBe(new AggregationColor(external).toCssString());
+      expect(container.querySelectorAll(selector)).toHaveLength(2);
+    });
+
+    it('retains a cloned onChange echo during a cleared gesture', () => {
+      const { container, onChange, onChangeComplete } = renderCompleteControlled(
+        controlledStops,
+        undefined,
+        true,
+      );
+      fireEvent.click(container.querySelector('.ant-color-picker-clear')!);
+      onChange.mockClear();
+      onChangeComplete.mockClear();
+      const handle = container.querySelector<HTMLElement>(
+        '.ant-color-picker-gradient-slider [role="slider"]',
+      )!;
+      doMouseDown(container, 0, handle, true);
+      doMouseMove(30);
+      const changed = onChange.mock.lastCall![0] as AggregationColor;
+      expect(changed.getColors().map(({ percent }) => percent)).toEqual([30, 100]);
+      expect(changed.getColors().map(({ color }) => color.toRgb().a)).toEqual([1, 1]);
+
+      fireEvent.mouseUp(handle);
+      expect(onChangeComplete.mock.lastCall![0].toCssString()).toBe(changed.toCssString());
+    });
+
+    it('retains the latest result after an earlier emitted value is echoed', () => {
+      const earlier = [
+        controlledStops[0],
+        { ...controlledStops[1], percent: 65 },
+        controlledStops[2],
+      ];
+      const { container, onChange, onChangeComplete, getByRole } = renderCompleteControlled(
+        controlledStops,
+        earlier,
+      );
+      const handle = container.querySelectorAll<HTMLElement>(
+        '.ant-color-picker-gradient-slider [role="slider"]',
+      )[1];
+      doMouseDown(container, 50, handle, true);
+      doMouseMove(65);
+      expect(onChange.mock.lastCall![0].toCssString()).toBe(
+        new AggregationColor(earlier).toCssString(),
+      );
+      doMouseMove(80);
+      const latest = onChange.mock.lastCall![0] as AggregationColor;
+      expect(latest.getColors().map(({ percent }) => percent)).toEqual([0, 80, 100]);
+      fireEvent.click(getByRole('button', { name: 'Set external gradient' }));
+
+      fireEvent.mouseUp(handle);
+      expect(onChangeComplete.mock.lastCall![0].toCssString()).toBe(latest.toCssString());
+    });
+
+    it('preserves an external cleared value before release', () => {
+      const { container, onChangeComplete, getByRole } = renderCompleteControlled(
+        controlledStops,
+        null,
+      );
+      const handle = container.querySelector<HTMLElement>(
+        '.ant-color-picker-gradient-slider [role="slider"]',
+      )!;
+      doMouseDown(container, 0, handle, true);
+      fireEvent.click(getByRole('button', { name: 'Set external gradient' }));
+      onChangeComplete.mockClear();
+
+      fireEvent.mouseUp(handle);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.cleared).toBe(true);
+      expect(completed.toCssString()).toBe(new AggregationColor('').toCssString());
+    });
+
+    it('keeps a gesture invalidated after an external replacement returns to its origin', () => {
+      const external = [
+        { color: '#ffff00', percent: 10 },
+        { color: '#00ffff', percent: 90 },
+      ];
+      const { container, onChange, onChangeComplete, getByRole } = renderCompleteControlled(
+        controlledStops,
+        external,
+      );
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[1];
+      doMouseDown(container, 50, handle, true);
+      doMouseMove(80);
+      const beforeExternal = onChange.mock.lastCall![0] as AggregationColor;
+      expect(beforeExternal.getColors().map(({ percent }) => percent)).toEqual([0, 80, 100]);
+      fireEvent.click(getByRole('button', { name: 'Set external gradient' }));
+      expect(container.querySelectorAll(selector)).toHaveLength(2);
+      fireEvent.click(getByRole('button', { name: 'Restore initial gradient' }));
+      expect(container.querySelectorAll(selector)).toHaveLength(3);
+      onChangeComplete.mockClear();
+
+      fireEvent.mouseUp(handle);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.toCssString()).toBe(new AggregationColor(controlledStops).toCssString());
+    });
+
+    it('distinguishes cleared external gradients with different retained stops', () => {
+      const firstColor = 'rgba(255,0,0,0)';
+      const origin = new AggregationColor([
+        { color: firstColor, percent: 0 },
+        { color: 'rgba(0,255,0,0.4)', percent: 50 },
+        { color: 'rgb(0,0,255)', percent: 100 },
+      ]);
+      origin.cleared = true;
+      const external = new AggregationColor([
+        { color: firstColor, percent: 10 },
+        { color: 'rgba(255,0,255,0.7)', percent: 90 },
+      ]);
+      external.cleared = true;
+      const { container, onChange, onChangeComplete, getByRole } = renderCompleteControlled(
+        origin,
+        external,
+      );
+      const handle = container.querySelector<HTMLElement>(
+        '.ant-color-picker-gradient-slider [role="slider"]',
+      )!;
+      doMouseDown(container, 0, handle, true);
+      const changed = onChange.mock.lastCall![0] as AggregationColor;
+      expect(changed.cleared).toBe(false);
+      expect(changed.getColors().map(({ color }) => color.toRgb().a)).toEqual([1, 1]);
+      fireEvent.click(getByRole('button', { name: 'Set external gradient' }));
+      onChangeComplete.mockClear();
+
+      fireEvent.mouseUp(handle);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.cleared).toBe(true);
+      expect(completed.toCssString()).toBe(external.toCssString());
+      expect(completed.getColors().map(({ percent }) => percent)).toEqual([10, 90]);
     });
 
     it('uses externally updated colors for a later keyboard completion', () => {
