@@ -101,6 +101,16 @@ describe('Typography.Editable', () => {
     expect(getAllByRole('button')).toHaveLength(1);
   });
 
+  it('names the edit button from the locale when the tooltip is not a string', () => {
+    const { container } = render(
+      <Base component="p" editable={{ tooltip: <span>Click to edit</span> }}>
+        test
+      </Base>,
+    );
+
+    expect(container.querySelector('.ant-typography-edit')).toHaveAttribute('aria-label', 'Edit');
+  });
+
   it('tabIndex of edit button', () => {
     const { container, rerender } = render(<Base component="p">test</Base>);
     expect(container.querySelector('.ant-typography-edit')).toBeFalsy();
