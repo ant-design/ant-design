@@ -75,8 +75,8 @@ const config: Config = {
     ...(shouldIgnoreSemantic ? ['demo-semantic.test'] : []),
   ],
   transform: {
-    '\\.tsx?$': './node_modules/@ant-design/tools/lib/jest/codePreprocessor',
-    '\\.(m?)js(m)?$': './node_modules/@ant-design/tools/lib/jest/codePreprocessor',
+    '\\.tsx?$': './tests/codePreprocessor.cjs',
+    '\\.(m?)js(m)?$': './tests/codePreprocessor.cjs',
     '\\.md$': './node_modules/@ant-design/tools/lib/jest/demoPreprocessor',
     '\\.(jpg|png|gif|svg)$': './node_modules/@ant-design/tools/lib/jest/imagePreprocessor',
   },
