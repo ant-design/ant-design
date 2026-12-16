@@ -190,6 +190,14 @@ const GradientColorBar = (props: GradientColorBarProps) => {
     onGradientDragging(false);
   };
 
+  const onDragCancel = () => {
+    pendingColorRef.current = null;
+    if (activeIndex >= colors.length) {
+      onActive(colors.length - 1);
+    }
+    onGradientDragging(false);
+  };
+
   // ============================= Render =============================
   if (!isGradient) {
     return null;
@@ -214,6 +222,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
       // Drag
       onDragStart={onDragStart}
       onDragChange={onDragChange}
+      onDragCancel={onDragCancel}
       onKeyDelete={onKeyDelete}
     />
   );

@@ -26,6 +26,7 @@ export interface GradientColorSliderProps extends Omit<
   // Drag events
   onDragStart?: GetProp<typeof UnstableContext, 'onDragStart'>;
   onDragChange?: GetProp<typeof UnstableContext, 'onDragChange'>;
+  onDragCancel?: VoidFunction;
 
   // Key event
   onKeyDelete?: (index: number) => void;
@@ -44,6 +45,7 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
 
     onDragStart,
     onDragChange,
+    onDragCancel,
     onKeyDelete,
     onChangeComplete,
 
@@ -75,14 +77,39 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
 
   // ======================= Context: Slider ========================
   const gradientPointerActiveRef = React.useRef(false);
+  const touchCancelListenerRef = React.useRef<{
+    target: HTMLElement;
+    listener: EventListener;
+  } | null>(null);
+  const [sliderKey, setSliderKey] = React.useState(0);
+  const clearTouchCancelListener = useEvent(() => {
+    const saved = touchCancelListenerRef.current;
+    if (saved) {
+      saved.target.removeEventListener('touchcancel', saved.listener);
+      touchCancelListenerRef.current = null;
+    }
+  });
+  const cancelGradientDrag = useEvent(() => {
+    clearTouchCancelListener();
+    if (!gradientPointerActiveRef.current) {
+      return;
+    }
+    gradientPointerActiveRef.current = false;
+    onDragCancel?.();
+    setSliderKey((key) => key + 1);
+  });
+  React.useEffect(() => clearTouchCancelListener, [clearTouchCancelListener]);
   const onInternalDragStart: GetProp<typeof UnstableContext, 'onDragStart'> = useEvent((info) => {
+    clearTouchCancelListener();
     gradientPointerActiveRef.current = type === 'gradient';
     onDragStart?.(info);
   });
 
-  const onInternalDragChange: GetProp<typeof UnstableContext, 'onDragChange'> = useEvent(
-    onDragChange!,
-  );
+  const onInternalDragChange: GetProp<typeof UnstableContext, 'onDragChange'> = useEvent((info) => {
+    if (type !== 'gradient' || gradientPointerActiveRef.current) {
+      onDragChange?.(info);
+    }
+  });
 
   const unstableContext = React.useMemo(
     () => ({
@@ -93,6 +120,7 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
   );
 
   const onInternalChangeComplete = (nextValues: number[]) => {
+    clearTouchCancelListener();
     gradientPointerActiveRef.current = false;
     onChangeComplete(nextValues);
   };
@@ -100,7 +128,7 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
   // ======================= Context: Render ========================
   const handleRender: GetProp<SliderInternalContextProps, 'handleRender'> = useEvent(
     (ori, info) => {
-      const { onFocus, style, className: handleCls, onKeyDown, onKeyUp } = ori.props;
+      const { onFocus, style, className: handleCls, onKeyDown, onKeyUp, onTouchStart } = ori.props;
 
       // Point Color
       const mergedStyle = { ...style };
@@ -132,6 +160,15 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
             onKeyUp?.(e);
           }
         },
+        onTouchStart: (e: React.TouchEvent<HTMLDivElement>) => {
+          const target = e.currentTarget;
+          onTouchStart?.(e);
+          if (onTouchStart && gradientPointerActiveRef.current) {
+            const listener = () => cancelGradientDrag();
+            target.addEventListener('touchcancel', listener);
+            touchCancelListenerRef.current = { target, listener };
+          }
+        },
       });
     },
   );
@@ -149,6 +186,7 @@ export const GradientColorSlider = (props: GradientColorSliderProps) => {
     <SliderInternalContext.Provider value={sliderContext}>
       <UnstableContext.Provider value={unstableContext}>
         <Slider
+          key={sliderKey}
           {...sliderProps}
           onChangeComplete={onInternalChangeComplete}
           className={clsx(className, `${prefixCls}-slider`)}

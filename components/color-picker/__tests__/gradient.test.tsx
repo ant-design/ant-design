@@ -818,6 +818,140 @@ describe('ColorPicker.gradient', () => {
       const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
       expect(completed.toCssString()).toBe(new AggregationColor(external).toCssString());
     });
+
+    function touchPoint(handle: HTMLElement, x: number) {
+      return { identifier: 1, target: handle, pageX: x, pageY: 50, clientX: x, clientY: 50 };
+    }
+
+    function startTouch(handle: HTMLElement, x: number) {
+      const point = touchPoint(handle, x);
+      fireEvent.touchStart(handle, {
+        touches: [point],
+        targetTouches: [point],
+        changedTouches: [point],
+      });
+      fireEvent.focus(handle);
+    }
+
+    function moveTouch(handle: HTMLElement, x: number) {
+      const point = touchPoint(handle, x);
+      fireEvent.touchMove(handle, {
+        touches: [point],
+        targetTouches: [point],
+        changedTouches: [point],
+      });
+    }
+
+    function cancelTouch(handle: HTMLElement, x: number) {
+      fireEvent.touchCancel(handle, {
+        touches: [],
+        targetTouches: [],
+        changedTouches: [touchPoint(handle, x)],
+      });
+    }
+
+    function endTouch(handle: HTMLElement, x: number) {
+      fireEvent.touchEnd(handle, {
+        touches: [],
+        targetTouches: [],
+        changedTouches: [touchPoint(handle, x)],
+      });
+    }
+
+    it('discards cancelled touch data before ordinary keyboard completion', () => {
+      const { container, onChange, onChangeComplete } = renderCompleteControlled();
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[1];
+      startTouch(handle, 50);
+      moveTouch(handle, 65);
+      const changed = onChange.mock.lastCall![0] as AggregationColor;
+      expect(changed.getColors().map(({ percent }) => percent)).toEqual([0, 65, 100]);
+      cancelTouch(handle, 65);
+      expect(onChangeComplete).not.toHaveBeenCalled();
+
+      const keyboardHandle = container.querySelectorAll(selector)[1];
+      fireEvent.focus(keyboardHandle);
+      fireEvent.keyUp(keyboardHandle, { key: 'ArrowRight', keyCode: 39 });
+      expect(onChangeComplete).toHaveBeenCalledTimes(1);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.toCssString()).toBe(new AggregationColor(controlledStops).toCssString());
+    });
+
+    it('permits keyboard deletion after touch cancellation', () => {
+      const { container, onChangeComplete } = renderCompleteControlled();
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[1];
+      startTouch(handle, 50);
+      moveTouch(handle, 65);
+      cancelTouch(handle, 65);
+      const keyboardHandle = container.querySelectorAll(selector)[0];
+      fireEvent.focus(keyboardHandle);
+      fireEvent.keyDown(keyboardHandle, { key: 'Delete', keyCode: 46 });
+      expect(onChangeComplete).toHaveBeenCalled();
+      expect(container.querySelectorAll(selector)).toHaveLength(2);
+      const completed = onChangeComplete.mock.lastCall![0] as AggregationColor;
+      expect(completed.getColors().map(({ percent }) => percent)).toEqual([50, 100]);
+    });
+
+    it('starts a fresh touch gesture after cancellation without duplicate completion', () => {
+      const { container, onChange, onChangeComplete } = renderCompleteControlled();
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[1];
+      startTouch(handle, 50);
+      moveTouch(handle, 65);
+      cancelTouch(handle, 65);
+      expect(onChangeComplete).not.toHaveBeenCalled();
+      const freshHandle = container.querySelectorAll<HTMLElement>(selector)[1];
+      startTouch(freshHandle, 50);
+      moveTouch(freshHandle, 80);
+      const changed = onChange.mock.lastCall![0] as AggregationColor;
+      expect(changed.getColors().map(({ percent }) => percent)).toEqual([0, 80, 100]);
+      endTouch(freshHandle, 80);
+      expect(onChangeComplete).toHaveBeenCalledTimes(1);
+      expect(onChangeComplete.mock.lastCall![0].toCssString()).toBe(changed.toCssString());
+    });
+
+    it('keeps normal touch dragging guarded until its real end', () => {
+      const { container, onChange, onChangeComplete } = renderCompleteControlled();
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[1];
+      startTouch(handle, 50);
+      moveTouch(handle, 65);
+      fireEvent.keyUp(handle, { key: 'ArrowRight', keyCode: 39 });
+      fireEvent.keyDown(handle, { key: 'Delete', keyCode: 46 });
+      expect(onChangeComplete).not.toHaveBeenCalled();
+      moveTouch(handle, 80);
+      const changed = onChange.mock.lastCall![0] as AggregationColor;
+      endTouch(handle, 80);
+      expect(onChangeComplete).toHaveBeenCalledTimes(1);
+      expect(onChangeComplete.mock.lastCall![0].toCssString()).toBe(changed.toCssString());
+      fireEvent.keyDown(container.querySelectorAll(selector)[1], { key: 'Delete', keyCode: 46 });
+      expect(container.querySelectorAll(selector)).toHaveLength(2);
+    });
+
+    it('handles cancellation on a touch target removed by an external clear', () => {
+      const { container, onChangeComplete, getByRole } = renderCompleteControlled(
+        controlledStops,
+        null,
+      );
+      const selector = '.ant-color-picker-gradient-slider [role="slider"]';
+      const handle = container.querySelectorAll<HTMLElement>(selector)[2];
+      startTouch(handle, 100);
+      moveTouch(handle, 85);
+      fireEvent.click(getByRole('button', { name: 'Set external gradient' }));
+      expect(handle.isConnected).toBe(false);
+      cancelTouch(handle, 85);
+      expect(onChangeComplete).not.toHaveBeenCalled();
+
+      const keyboardHandle = container.querySelectorAll(selector)[1];
+      fireEvent.focus(keyboardHandle);
+      fireEvent.keyUp(keyboardHandle, { key: 'ArrowRight', keyCode: 39 });
+      expect(onChangeComplete).toHaveBeenCalledTimes(1);
+      expect(onChangeComplete.mock.lastCall![0].cleared).toBe(true);
+      expect(container.querySelectorAll(selector)[1]).toHaveClass(
+        'ant-color-picker-slider-handle-active',
+      );
+    });
   });
 
   it('preset color', () => {
