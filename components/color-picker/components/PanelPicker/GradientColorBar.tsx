@@ -5,7 +5,7 @@ import type { GetProp } from '../../../_util/type';
 import { AggregationColor } from '../../color';
 import type { GradientColor } from '../../color';
 import type { PanelPickerContextProps } from '../../context';
-import { getGradientPercentColor } from '../../util';
+import { genAlphaColor, getGradientPercentColor } from '../../util';
 import { GradientColorSlider } from '../ColorSlider';
 
 function sortColors(colors: { percent: number; color: string }[]) {
@@ -28,6 +28,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
     onActive,
     activeIndex,
     onGradientDragging,
+    value,
     colors,
   } = props;
 
@@ -54,10 +55,17 @@ const GradientColorBar = (props: GradientColorBarProps) => {
     draggingIndex,
     draggingValue,
   }) => {
-    if (rawValues.length > colorList.length) {
+    const dragColors = value.cleared
+      ? colorList.map((info) => ({
+          ...info,
+          color: genAlphaColor(new AggregationColor(info.color)).toRgbString(),
+        }))
+      : colorList;
+
+    if (rawValues.length > dragColors.length) {
       // Add new node
-      const newPointColor = getGradientPercentColor(colorList, draggingValue);
-      const nextColors = [...colorList];
+      const newPointColor = getGradientPercentColor(dragColors, draggingValue);
+      const nextColors = [...dragColors];
       nextColors.splice(draggingIndex, 0, {
         percent: draggingValue,
         color: newPointColor,
@@ -65,7 +73,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
 
       colorsRef.current = nextColors;
     } else {
-      colorsRef.current = colorList;
+      colorsRef.current = dragColors;
     }
 
     onGradientDragging(true);

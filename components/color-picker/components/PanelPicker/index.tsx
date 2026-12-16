@@ -124,7 +124,12 @@ const PanelPicker: FC = () => {
       return submitColor;
     }
 
-    const nextColors = [...colors];
+    const nextColors = value.cleared
+      ? colors.map((info) => ({
+          ...info,
+          color: genAlphaColor(info.color),
+        }))
+      : [...colors];
     nextColors[activeIndex] = {
       ...nextColors[activeIndex],
       color: submitColor,

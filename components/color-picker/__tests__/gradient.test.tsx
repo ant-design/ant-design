@@ -341,6 +341,88 @@ describe('ColorPicker.gradient', () => {
     });
   });
 
+  describe.each(['keyboard', 'pointer'] as const)('clear and edit via %s', (selection) => {
+    it.each([
+      [0, 1],
+      [1, 0],
+    ])('restores opacity when editing stop %s followed by stop %s', (first, second) => {
+      const onChange = jest.fn();
+      const onChangeComplete = jest.fn();
+      const { container } = render(
+        <ColorPicker
+          mode="gradient"
+          format="hsb"
+          allowClear
+          open
+          defaultValue={[
+            { color: '#ff0000', percent: 0 },
+            { color: '#0000ff', percent: 100 },
+          ]}
+          onChange={onChange}
+          onChangeComplete={onChangeComplete}
+        />,
+      );
+
+      fireEvent.click(container.querySelector('.ant-color-picker-clear')!);
+      expect(onChange.mock.lastCall![0].cleared).toBe(true);
+
+      const editStop = (index: number, brightness: number) => {
+        const handle = container.querySelectorAll<HTMLElement>(
+          '.ant-color-picker-gradient-slider [role="slider"]',
+        )[index];
+        if (selection === 'pointer') {
+          doDrag(container, index * 100, index * 100, handle, true);
+        } else {
+          fireEvent.focus(handle);
+        }
+
+        fireEvent.change(container.querySelectorAll('.ant-color-picker-hsb-input input')[2], {
+          target: { value: String(brightness) },
+        });
+        expect(onChange.mock.lastCall![0].getColors()[index].color.toRgb().a).toBe(1);
+        expect(onChangeComplete.mock.lastCall![0].getColors()[index].color.toRgb().a).toBe(1);
+      };
+
+      editStop(first, 85);
+      editStop(second, 65);
+      const result = onChange.mock.lastCall![0] as AggregationColor;
+      expect(result.getColors().map(({ color }) => color.toRgb().a)).toEqual([1, 1]);
+    });
+  });
+
+  it.each([0, 0.4])('preserves an explicitly selected opacity of %s', (alpha) => {
+    const onChange = jest.fn();
+    const color = `rgba(255,0,0,${alpha})`;
+    const { container } = render(
+      <ColorPicker
+        mode="gradient"
+        format="hsb"
+        open
+        defaultValue={[
+          { color, percent: 0 },
+          { color, percent: 100 },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    doDrag(
+      container,
+      0,
+      0,
+      container.querySelector<HTMLElement>('.ant-color-picker-gradient-slider [role="slider"]')!,
+      true,
+    );
+    const dragColor = onChange.mock.lastCall![0] as AggregationColor;
+    expect(dragColor.getColors().map(({ color }) => color.toRgb().a)).toEqual([alpha, alpha]);
+
+    fireEvent.change(container.querySelectorAll('.ant-color-picker-hsb-input input')[2], {
+      target: { value: '85' },
+    });
+    const result = onChange.mock.lastCall![0] as AggregationColor;
+    expect(result.getColors().map(({ color }) => color.toRgb().a)).toEqual([alpha, alpha]);
+  });
+
   it('preset color', () => {
     const onChange = jest.fn();
 
@@ -376,9 +458,7 @@ describe('ColorPicker.gradient', () => {
       document.querySelector('.ant-color-picker-presets .ant-color-picker-color-block-inner')!,
     );
     const color = onChange.mock.calls[0][0];
-    expect(color.toCssString()).toBe(
-      'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)',
-    );
+    expect(color.toCssString()).toBe('linear-gradient(90deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)');
     expect(document.querySelector('.ant-color-picker-presets-color-checked')).toBeTruthy();
   });
 });
