@@ -292,6 +292,16 @@ describe('Locale Provider', () => {
     MockDate.reset();
   });
 
+  it('uses Taiwan terminology for picker controls', () => {
+    expect(zhTW.DatePicker?.lang.ok).toBe('確定');
+    expect(zhTW.ColorPicker?.gradientColor).toBe('漸層色');
+  });
+
+  it('should define Pagination page_size in every locale', () => {
+    const missing = locales.filter((locale) => !locale.Pagination?.page_size);
+    expect(missing.map((locale) => locale.locale)).toEqual([]);
+  });
+
   locales.forEach((locale) => {
     it(`should display the text as ${locale.locale}`, () => {
       const { container } = render(
@@ -300,20 +310,10 @@ describe('Locale Provider', () => {
         </LocaleProvider>,
       );
       expect(container.firstChild).toMatchSnapshot();
-    });
-  });
 
-  it('should change locale of Modal.xxx', () => {
-    locales.forEach((locale) => {
-      const { container } = render(
-        <LocaleProvider locale={locale}>
-          <Modal title="Locale Modal" open getContainer={false}>
-            Modal
-          </Modal>
-        </LocaleProvider>,
-      );
-      let cancelButtonText = container?.querySelector('button.ant-btn-default span')?.innerHTML;
-      let okButtonText = container?.querySelector('button.ant-btn-primary span')?.innerHTML;
+      const footer = container.querySelector('.ant-modal-footer');
+      let cancelButtonText = footer?.querySelector('.ant-btn-default')?.textContent;
+      let okButtonText = footer?.querySelector('.ant-btn-primary')?.textContent;
       if (locale.locale.includes('zh-')) {
         cancelButtonText = cancelButtonText?.replace(' ', '');
         okButtonText = okButtonText?.replace(' ', '');

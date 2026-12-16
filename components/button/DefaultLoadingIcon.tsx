@@ -9,17 +9,16 @@ type InnerLoadingIconProps = {
   prefixCls: string;
   className?: string;
   style?: React.CSSProperties;
-  iconClassName?: string;
 };
 
 const InnerLoadingIcon = forwardRef<HTMLSpanElement, InnerLoadingIconProps>((props, ref) => {
-  const { prefixCls, className, style, iconClassName } = props;
+  const { prefixCls, className, style } = props;
 
   const mergedIconCls = clsx(`${prefixCls}-loading-icon`, className);
 
   return (
     <IconWrapper prefixCls={prefixCls} className={mergedIconCls} style={style} ref={ref}>
-      <LoadingOutlined className={iconClassName} />
+      <LoadingOutlined />
     </IconWrapper>
   );
 });

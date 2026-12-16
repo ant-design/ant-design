@@ -1,12 +1,11 @@
 import * as React from 'react';
-import { useControlledState } from '@rc-component/util';
+import { isReactRenderable, useControlledState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { RenderFunction } from '../_util/getRenderPropValue';
 import { getRenderPropValue } from '../_util/getRenderPropValue';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
-import { isReactRenderable } from '../_util/is';
 import { getTransitionName } from '../_util/motion';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
@@ -38,7 +37,12 @@ export interface PopoverProps extends AbstractTooltipProps {
   styles?: PopoverSemanticAllType['stylesAndFn'];
 }
 
-const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) => {
+interface InternalPopoverProps extends PopoverProps {
+  /** @internal Skip the Popover default when used by Popconfirm. */
+  'data-popover-inject'?: boolean;
+}
+
+const InternalPopover = React.forwardRef<TooltipRef, InternalPopoverProps>((props, ref) => {
   const {
     prefixCls: customizePrefixCls,
     title,
@@ -67,7 +71,15 @@ const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) 
     trigger: contextTrigger,
     mouseEnterDelay: contextMouseEnterDelay,
     mouseLeaveDelay: contextMouseLeaveDelay,
+    destroyOnHidden: contextDestroyOnHidden,
   } = useComponentConfig('popover');
+
+  const mergedDestroyOnHidden =
+    props.destroyOnHidden ??
+    !!(
+      props.destroyTooltipOnHide ??
+      (props['data-popover-inject'] ? undefined : contextDestroyOnHidden)
+    );
 
   const mergedMouseEnterDelay = mouseEnterDelay ?? contextMouseEnterDelay ?? 0.1;
   const mergedMouseLeaveDelay = mouseLeaveDelay ?? contextMouseLeaveDelay ?? 0.1;
@@ -94,6 +106,7 @@ const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) 
     ...props,
     placement,
     trigger: mergedTrigger,
+    destroyOnHidden: mergedDestroyOnHidden,
     mouseEnterDelay: mergedMouseEnterDelay,
     mouseLeaveDelay: mergedMouseLeaveDelay,
     overlayStyle,
@@ -122,9 +135,9 @@ const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) 
 
   const [open, setOpen] = useControlledState(props.defaultOpen ?? false, props.open);
 
-  const settingOpen = (value: boolean) => {
-    setOpen(value);
-    onOpenChange?.(value);
+  const settingOpen = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    onOpenChange?.(nextOpen);
   };
 
   const titleNode = getRenderPropValue(title);
@@ -139,6 +152,7 @@ const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) 
       mouseEnterDelay={mergedMouseEnterDelay}
       mouseLeaveDelay={mergedMouseLeaveDelay}
       {...restProps}
+      destroyOnHidden={mergedDestroyOnHidden}
       prefixCls={prefixCls}
       classNames={{
         root: rootClassNames,

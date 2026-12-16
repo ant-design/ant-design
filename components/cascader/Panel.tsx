@@ -18,10 +18,7 @@ import useIcons from './hooks/useIcons';
 type RcPanelProps = React.ComponentProps<typeof Panel>;
 type RcPanelPickType = Extract<keyof RcPanelProps, keyof RcCascaderProps>;
 
-export type PanelPickType =
-  | Exclude<RcPanelPickType, 'checkable' | 'checkStrictly'>
-  | 'multiple'
-  | 'rootClassName';
+export type PanelPickType = Exclude<RcPanelPickType, 'checkable'> | 'multiple' | 'rootClassName';
 
 export type CascaderPanelProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
@@ -47,6 +44,7 @@ function CascaderPanel<
     prefixCls: customizePrefixCls,
     className,
     multiple,
+    checkStrictly: topCheckStrictly,
     rootClassName,
     notFoundContent,
     direction,
@@ -90,7 +88,9 @@ function CascaderPanel<
   // =================== Multiple ====================
   const multipleObj = isPlainObject(multiple) ? (multiple as MultipleObject) : undefined;
   const mergedMultiple = !!multiple;
-  const checkStrictly = multipleObj?.checkStrictly ?? false;
+  // Explicit `multiple.checkStrictly` takes priority (including `false`),
+  // falling back to the legacy top-level `checkStrictly` for compatibility.
+  const checkStrictly = multipleObj?.checkStrictly ?? topCheckStrictly;
 
   const checkable = useCheckable(cascaderPrefixCls, mergedMultiple);
 

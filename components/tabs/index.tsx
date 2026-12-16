@@ -5,7 +5,7 @@ import PlusOutlined from '@ant-design/icons/PlusOutlined';
 import type {
   EditableConfig,
   GetIndicatorSize,
-  MoreProps,
+  MoreProps as RcMoreProps,
   TabsProps as RcTabsProps,
   Tab,
 } from '@rc-component/tabs';
@@ -15,8 +15,7 @@ import { clsx } from 'clsx';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import useSize from '../config-provider/hooks/useSize';
 import type { SizeType } from '../config-provider/SizeContext';
@@ -63,6 +62,13 @@ export interface CompatibilityProps {
   /** @deprecated Please use `destroyOnHidden` instead */
   destroyInactiveTabPane?: boolean;
 }
+
+type MoreProps = RcMoreProps & {
+  /** @deprecated Please use `open` instead */
+  visible?: boolean;
+  /** @deprecated Please use `onOpenChange` instead */
+  onVisibleChange?: (open: boolean) => void;
+};
 
 export interface TabsRef {
   nativeElement: React.ComponentRef<typeof RcTabs> | null;
@@ -138,6 +144,7 @@ const InternalTabs = React.forwardRef<TabsRef, TabsProps>((props, ref) => {
     style: contextStyle,
     classNames: contextClassNames,
     styles: contextStyles,
+    destroyOnHidden: contextDestroyOnHidden,
   } = useComponentConfig('tabs');
 
   const { tabs } = React.useContext(ConfigContext);
@@ -191,17 +198,42 @@ const InternalTabs = React.forwardRef<TabsRef, TabsProps>((props, ref) => {
       'destroyInactiveTabPane',
       'destroyOnHidden',
     );
+
+    if (more) {
+      [
+        ['visible', 'open'],
+        ['onVisibleChange', 'onOpenChange'],
+      ].forEach(([deprecatedName, newName]) => {
+        warning.deprecated(!(deprecatedName in more), `more.${deprecatedName}`, `more.${newName}`);
+      });
+    }
   }
 
   const size = useSize(customSize);
 
-  const mergedItems = useLegacyItems(items, children);
+  const mergedItems = useLegacyItems(items, children, contextDestroyOnHidden);
 
   const mergedAnimated = useAnimateConfig(prefixCls, animated);
 
   const mergedIndicator: TabsProps['indicator'] = {
     align: indicator?.align ?? tabs?.indicator?.align,
     size: indicator?.size ?? indicatorSize ?? tabs?.indicator?.size ?? tabs?.indicatorSize,
+  };
+
+  const {
+    visible: moreVisible,
+    onVisibleChange: moreOnVisibleChange,
+    ...restMoreProps
+  } = more ?? {};
+
+  const mergedMoreProps: RcMoreProps = {
+    icon: moreIcon ?? tabs?.more?.icon ?? tabs?.moreIcon ?? <EllipsisOutlined />,
+    transitionName: `${rootPrefixCls}-slide-up`,
+    ...restMoreProps,
+    ...(more && !('open' in more) && 'visible' in more ? { open: moreVisible } : {}),
+    ...(more && !('onOpenChange' in more) && 'onVisibleChange' in more
+      ? { onOpenChange: moreOnVisibleChange }
+      : {}),
   };
 
   const mergedPlacement: TabPosition | undefined = React.useMemo(() => {
@@ -273,14 +305,11 @@ const InternalTabs = React.forwardRef<TabsRef, TabsProps>((props, ref) => {
         ...mergedClassNames,
         popup: clsx(popupClassName, hashId, cssVarCls, rootCls, mergedClassNames.popup?.root),
       }}
-      styles={mergedStyles}
+      // `popup` is nested as `{ root }` in antd but flat in rc-tabs, same as `classNames` above
+      styles={{ ...mergedStyles, popup: mergedStyles.popup?.root }}
       style={mergedStyles.root}
       editable={editable}
-      more={{
-        icon: tabs?.more?.icon ?? tabs?.moreIcon ?? moreIcon ?? <EllipsisOutlined />,
-        transitionName: `${rootPrefixCls}-slide-up`,
-        ...more,
-      }}
+      more={mergedMoreProps}
       prefixCls={prefixCls}
       animated={mergedAnimated}
       indicator={mergedIndicator}

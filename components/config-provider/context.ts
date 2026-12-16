@@ -1,4 +1,5 @@
-import * as React from 'react';
+import React from 'react';
+import type { MoreProps } from '@rc-component/tabs';
 
 import type { MaskType } from '../_util/hooks';
 import type { AnyObject } from '../_util/type';
@@ -6,6 +7,7 @@ import type { WarningContextProps } from '../_util/warning';
 import type { ShowWaveEffect } from '../_util/wave/interface';
 import type { AlertProps } from '../alert';
 import type { AnchorProps } from '../anchor';
+import type { AutoCompleteProps } from '../auto-complete';
 import type { BadgeProps } from '../badge';
 import type { RibbonProps } from '../badge/Ribbon';
 import type { BreadcrumbProps } from '../breadcrumb';
@@ -57,7 +59,6 @@ import type { StepsProps } from '../steps';
 import type { SwitchProps } from '../switch';
 import type { TableProps } from '../table';
 import type { TabsProps } from '../tabs';
-import type { MoreProps } from '@rc-component/tabs';
 import type { TagProps } from '../tag';
 import type { AliasToken, MappingAlgorithm, OverrideToken } from '../theme/interface';
 import type { TimePickerProps } from '../time-picker';
@@ -188,7 +189,7 @@ export type ImageConfig = ComponentStyleConfig &
   };
 
 export type CollapseConfig = ComponentStyleConfig &
-  Pick<CollapseProps, 'expandIcon' | 'classNames' | 'styles'>;
+  Pick<CollapseProps, 'expandIcon' | 'classNames' | 'styles' | 'destroyOnHidden'>;
 
 export type CheckboxConfig = ComponentStyleConfig & Pick<CheckboxProps, 'classNames' | 'styles'>;
 
@@ -220,6 +221,7 @@ export type ModalConfig = ComponentStyleConfig &
     | 'cancelButtonProps'
     | 'mask'
     | 'focusable'
+    | 'destroyOnHidden'
   > & {
     infoIcon?: React.ReactNode;
     successIcon?: React.ReactNode;
@@ -230,7 +232,14 @@ export type ModalConfig = ComponentStyleConfig &
 export type TabsConfig = ComponentStyleConfig &
   Pick<
     TabsProps,
-    'indicator' | 'indicatorSize' | 'moreIcon' | 'addIcon' | 'removeIcon' | 'classNames' | 'styles'
+    | 'indicator'
+    | 'indicatorSize'
+    | 'moreIcon'
+    | 'addIcon'
+    | 'removeIcon'
+    | 'classNames'
+    | 'styles'
+    | 'destroyOnHidden'
   > & {
     more?: Omit<MoreProps, 'popupRender'>;
   };
@@ -238,7 +247,11 @@ export type TabsConfig = ComponentStyleConfig &
 export type AnchorStyleConfig = ComponentStyleConfig & Pick<AnchorProps, 'classNames' | 'styles'>;
 
 export type AlertConfig = ComponentStyleConfig &
-  Pick<AlertProps, 'variant' | 'closable' | 'closeIcon' | 'classNames' | 'styles'> & {
+  Pick<AlertProps, 'variant' | 'closeIcon' | 'classNames' | 'styles'> & {
+    closable?:
+      | boolean
+      | (Pick<Exclude<NonNullable<AlertProps['closable']>, boolean>, 'closeIcon'> &
+          React.AriaAttributes);
     successIcon?: React.ReactNode;
     infoIcon?: React.ReactNode;
     warningIcon?: React.ReactNode;
@@ -257,6 +270,8 @@ export type BreadcrumbConfig = ComponentStyleConfig &
 
 export type InputConfig = ComponentStyleConfig &
   Pick<InputProps, 'autoComplete' | 'classNames' | 'styles' | 'allowClear' | 'variant'>;
+
+export type AutoCompleteConfig = Pick<AutoCompleteProps, 'allowClear'>;
 
 export type InputPasswordConfig = ComponentStyleConfig &
   Pick<PasswordProps, 'classNames' | 'styles' | 'iconRender' | 'variant'>;
@@ -286,7 +301,7 @@ export type CardConfig = ComponentStyleConfig &
   Pick<CardProps, 'classNames' | 'styles' | 'variant'>;
 
 export type ColorPickerConfig = ComponentStyleConfig &
-  Pick<ColorPickerProps, 'classNames' | 'styles' | 'arrow'>;
+  Pick<ColorPickerProps, 'classNames' | 'styles' | 'arrow' | 'destroyOnHidden'>;
 
 export type CalendarConfig = ComponentStyleConfig &
   Pick<CalendarProps<AnyObject>, 'classNames' | 'styles'>;
@@ -294,11 +309,16 @@ export type CalendarConfig = ComponentStyleConfig &
 export type CardMetaConfig = ComponentStyleConfig & Pick<CardMetaProps, 'classNames' | 'styles'>;
 
 export type DrawerConfig = ComponentStyleConfig &
-  Pick<DrawerProps, 'classNames' | 'styles' | 'closeIcon' | 'closable' | 'mask' | 'focusable'>;
+  Pick<
+    DrawerProps,
+    'classNames' | 'styles' | 'closeIcon' | 'closable' | 'mask' | 'focusable' | 'destroyOnHidden'
+  >;
 
-export type DividerConfig = ComponentStyleConfig & Pick<DividerProps, 'classNames' | 'styles'>;
+export type DividerConfig = ComponentStyleConfig &
+  Pick<DividerProps, 'classNames' | 'styles' | 'variant'>;
 
-export type DropdownConfig = ComponentStyleConfig & Pick<DropdownProps, 'classNames' | 'styles'>;
+export type DropdownConfig = ComponentStyleConfig &
+  Pick<DropdownProps, 'classNames' | 'styles' | 'destroyOnHidden'>;
 
 export type FlexConfig = ComponentStyleConfig & Pick<FlexProps, 'vertical'>;
 
@@ -339,6 +359,7 @@ export type ProgressConfig = ComponentStyleConfig & Pick<ProgressProps, 'classNa
 export type SelectConfig = ComponentStyleConfig &
   Pick<
     SelectProps,
+    | 'autoComplete'
     | 'showSearch'
     | 'variant'
     | 'classNames'
@@ -348,6 +369,7 @@ export type SelectConfig = ComponentStyleConfig &
     | 'loadingIcon'
     | 'menuItemSelectedIcon'
     | 'removeIcon'
+    | 'suffix'
     | 'suffixIcon'
   >;
 
@@ -363,6 +385,7 @@ export type TooltipConfig = Pick<
   | 'trigger'
   | 'mouseEnterDelay'
   | 'mouseLeaveDelay'
+  | 'destroyOnHidden'
 > & {
   /**
    * @descCN 是否开启 Tooltip 流畅过渡动画
@@ -382,6 +405,7 @@ export type PopoverConfig = Pick<
   | 'trigger'
   | 'mouseEnterDelay'
   | 'mouseLeaveDelay'
+  | 'destroyOnHidden'
 >;
 
 export type PopconfirmConfig = Pick<
@@ -394,6 +418,7 @@ export type PopconfirmConfig = Pick<
   | 'trigger'
   | 'mouseEnterDelay'
   | 'mouseLeaveDelay'
+  | 'destroyOnHidden'
 >;
 
 export type QRcodeConfig = ComponentStyleConfig & Pick<QRCodeProps, 'classNames' | 'styles'>;
@@ -402,11 +427,13 @@ export type SliderConfig = ComponentStyleConfig & Pick<SliderProps, 'styles' | '
 
 export type SkeletonConfig = ComponentStyleConfig & Pick<SkeletonProps, 'styles' | 'classNames'>;
 
-export type SplitterConfig = ComponentStyleConfig & Pick<SplitterProps, 'classNames' | 'styles'>;
+export type SplitterConfig = ComponentStyleConfig &
+  Pick<SplitterProps, 'classNames' | 'styles' | 'destroyOnHidden'>;
 
 export type SegmentedConfig = ComponentStyleConfig & Pick<SegmentedProps, 'classNames' | 'styles'>;
 
-export type StepsConfig = ComponentStyleConfig & Pick<StepsProps, 'classNames' | 'styles'>;
+export type StepsConfig = ComponentStyleConfig &
+  Pick<StepsProps, 'classNames' | 'styles' | 'variant'>;
 
 export type SpinConfig = ComponentStyleConfig &
   Pick<SpinProps, 'indicator' | 'classNames' | 'styles'>;
@@ -420,23 +447,31 @@ export type ResultConfig = ComponentStyleConfig & Pick<ResultProps, 'classNames'
 export type RadioConfig = ComponentStyleConfig & Pick<RadioProps, 'classNames' | 'styles'>;
 
 export type InputNumberConfig = ComponentStyleConfig &
-  Pick<InputNumberProps, 'variant' | 'classNames' | 'styles'>;
+  Pick<InputNumberProps, 'variant' | 'classNames' | 'styles' | 'allowClear'>;
 
 export type CascaderConfig = ComponentStyleConfig &
   Pick<
     CascaderProps,
-    'variant' | 'styles' | 'classNames' | 'expandIcon' | 'loadingIcon' | 'removeIcon' | 'suffixIcon'
+    | 'allowClear'
+    | 'variant'
+    | 'styles'
+    | 'classNames'
+    | 'expandIcon'
+    | 'loadingIcon'
+    | 'removeIcon'
+    | 'suffix'
+    | 'suffixIcon'
   > & { clearIcon?: React.ReactNode; searchIcon?: React.ReactNode };
 
 export type TreeSelectConfig = ComponentStyleConfig &
-  Pick<TreeSelectProps, 'variant' | 'classNames' | 'styles' | 'switcherIcon'>;
+  Pick<TreeSelectProps, 'allowClear' | 'variant' | 'classNames' | 'styles' | 'switcherIcon'>;
 
 export type TreeConfig = ComponentStyleConfig & Pick<TreeProps, 'classNames' | 'styles'>;
 
 export type DatePickerConfig = ComponentStyleConfig &
   Pick<
     DatePickerProps,
-    'variant' | 'classNames' | 'styles' | 'suffixIcon' | 'allowClear' | 'clearIcon'
+    'variant' | 'classNames' | 'styles' | 'suffix' | 'suffixIcon' | 'allowClear' | 'clearIcon'
   >;
 
 export type RangePickerConfig = ComponentStyleConfig &
@@ -445,10 +480,11 @@ export type RangePickerConfig = ComponentStyleConfig &
 export type TimePickerConfig = ComponentStyleConfig &
   Pick<
     TimePickerProps,
-    'variant' | 'classNames' | 'styles' | 'suffixIcon' | 'allowClear' | 'clearIcon'
+    'variant' | 'classNames' | 'styles' | 'suffix' | 'suffixIcon' | 'allowClear' | 'clearIcon'
   >;
 
-export type TimelineConfig = ComponentStyleConfig & Pick<TimelineProps, 'classNames' | 'styles'>;
+export type TimelineConfig = ComponentStyleConfig &
+  Pick<TimelineProps, 'classNames' | 'styles' | 'variant'>;
 
 export type MentionsConfig = ComponentStyleConfig &
   Pick<MentionsProps, 'variant' | 'classNames' | 'styles' | 'allowClear'>;
@@ -491,6 +527,7 @@ export interface WaveConfig {
 }
 
 export interface ConfigComponentProps {
+  autoComplete?: AutoCompleteConfig;
   input?: InputConfig;
   inputPassword?: InputPasswordConfig;
   inputSearch?: InputSearchConfig;
@@ -588,7 +625,7 @@ export interface ConfigConsumerProps extends ConfigComponentProps {
   virtual?: boolean;
   locale?: Locale;
   direction?: DirectionType;
-  popupMatchSelectWidth?: boolean;
+  popupMatchSelectWidth?: boolean | number;
   popupOverflow?: PopupOverflow;
   theme?: ThemeConfig;
   warning?: WarningContextProps;

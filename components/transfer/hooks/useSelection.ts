@@ -11,7 +11,7 @@ function filterKeys(keys: TransferKey[], dataKeys: Set<TransferKey>) {
 }
 
 function flattenKeys(keys: Set<TransferKey>) {
-  return Array.from(keys).join(';');
+  return JSON.stringify(Array.from(keys, (key) => [typeof key, String(key)]));
 }
 
 function useSelection<T extends { key: TransferKey }>(
@@ -48,13 +48,15 @@ function useSelection<T extends { key: TransferKey }>(
     [mergedSelectedKeys, rightKeys],
   );
 
-  // // Reset when data changed
+  // Reset only when the keys change, even if the data arrays are recreated.
+  const [leftKeyString, rightKeyString] = React.useMemo(
+    () => [flattenKeys(leftKeys), flattenKeys(rightKeys)],
+    [leftKeys, rightKeys],
+  );
+
   React.useEffect(() => {
-    setMergedSelectedKeys([
-      ...filterKeys(mergedSelectedKeys, leftKeys),
-      ...filterKeys(mergedSelectedKeys, rightKeys),
-    ]);
-  }, [flattenKeys(leftKeys), flattenKeys(rightKeys)]);
+    setMergedSelectedKeys([...sourceSelectedKeys, ...targetSelectedKeys]);
+  }, [leftKeyString, rightKeyString]);
 
   // Update keys
   const setSourceSelectedKeys = useEvent((nextSrcKeys: TransferKey[]) => {

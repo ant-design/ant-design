@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'แสดง',
     hide: 'ซ่อน',
     sortable: 'จัดเรียงได้',
+    clear: 'ล้าง',
   },
   Table: {
     filterTitle: 'ตัวกรอง',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'เรียง',
     expand: 'แสดงแถวข้อมูล',
     collapse: 'ย่อแถวข้อมูล',
+    expandAll: 'ขยายแถวทั้งหมด',
+    collapseAll: 'ย่อแถวทั้งหมด',
     triggerDesc: 'คลิกเรียงจากมากไปน้อย',
     triggerAsc: 'คลิกเรียงจากน้อยไปมาก',
     cancelSort: 'คลิกเพื่อยกเลิกการเรียง',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'คัดลอกแล้ว',
     expand: 'ขยาย',
     collapse: 'ย่อ',
+  },
+  Breadcrumb: {
+    label: 'เส้นทางนำทาง',
+  },
+  Carousel: {
+    prevSlide: 'สไลด์ก่อนหน้า',
+    nextSlide: 'สไลด์ถัดไป',
   },
   Form: {
     optional: '(ไม่จำเป็น)',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'โปร่งใส',
     singleColor: 'สีเดียว',
     gradientColor: 'สีไล่ระดับ',
+  },
+  Input: {
+    otpCell: 'อักขระที่ ${index} จาก ${total}',
   },
 };
 

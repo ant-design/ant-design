@@ -8,8 +8,6 @@ exports[`Input > rtl render > component should be rendered correctly in RTL dire
 />
 `;
 
-exports[`Input > rtl render > component should be rendered correctly in RTL direction 2`] = `null`;
-
 exports[`Input > should support maxLength 1`] = `
 <input
   class="ant-input ant-input-outlined css-var-root ant-input-css-var"
@@ -174,6 +172,7 @@ exports[`Input allowClear > should change type when click 1`] = `
     class="ant-input-suffix"
   >
     <button
+      aria-label="Clear"
       class="ant-input-clear-icon"
       type="button"
     >
@@ -215,6 +214,7 @@ exports[`Input allowClear > should change type when click 2`] = `
     class="ant-input-suffix"
   >
     <button
+      aria-label="Clear"
       class="ant-input-clear-icon ant-input-clear-icon-hidden"
       type="button"
     >
@@ -256,6 +256,7 @@ exports[`Input allowClear > should not show icon if defaultValue is undefined, n
     class="ant-input-suffix"
   >
     <button
+      aria-label="Clear"
       class="ant-input-clear-icon ant-input-clear-icon-hidden"
       type="button"
     >
@@ -297,6 +298,7 @@ exports[`Input allowClear > should not show icon if defaultValue is undefined, n
     class="ant-input-suffix"
   >
     <button
+      aria-label="Clear"
       class="ant-input-clear-icon ant-input-clear-icon-hidden"
       type="button"
     >
@@ -338,6 +340,7 @@ exports[`Input allowClear > should not show icon if defaultValue is undefined, n
     class="ant-input-suffix"
   >
     <button
+      aria-label="Clear"
       class="ant-input-clear-icon ant-input-clear-icon-hidden"
       type="button"
     >
@@ -379,6 +382,7 @@ exports[`Input allowClear > should not show icon if value is undefined, null or 
     class="ant-input-suffix"
   >
     <button
+      aria-label="Clear"
       class="ant-input-clear-icon ant-input-clear-icon-hidden"
       type="button"
     >
@@ -420,6 +424,7 @@ exports[`Input allowClear > should not show icon if value is undefined, null or 
     class="ant-input-suffix"
   >
     <button
+      aria-label="Clear"
       class="ant-input-clear-icon ant-input-clear-icon-hidden"
       type="button"
     >
@@ -461,6 +466,7 @@ exports[`Input allowClear > should not show icon if value is undefined, null or 
     class="ant-input-suffix"
   >
     <button
+      aria-label="Clear"
       class="ant-input-clear-icon ant-input-clear-icon-hidden"
       type="button"
     >

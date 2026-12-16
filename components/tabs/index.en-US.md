@@ -7,7 +7,7 @@ cover: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*72NDQqXkyOEAAAAAAA
 coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*8HMoTZUoSGoAAAAAAAAAAAAADrJ8AQ/original
 ---
 
-### When To Use
+## When To Use
 
 Ant Design has 3 types of Tabs for different situations.
 
@@ -69,7 +69,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | tabPlacement | Placement of tabs | `top` \| `end` \| `bottom` \| `start` | `top` |  | × |
 | ~~tabPosition~~ | Position of tabs, please use `tabPlacement` instead | `top` \| `right` \| `bottom` \| `left` | `top` |  | × |
 | ~~destroyInactiveTabPane~~ | Whether destroy inactive TabPane when change tab, use `destroyOnHidden` instead | boolean | false |  | × |
-| destroyOnHidden | Whether destroy inactive TabPane when change tab | boolean | false | 5.25.0 | × |
+| destroyOnHidden | Whether destroy inactive TabPane when change tab | boolean | false | 5.25.0 | 6.8.0 |
 | type | Basic style of tabs | `line` \| `card` \| `editable-card` | `line` |  | × |
 | onChange | Callback executed when active tab is changed | (activeKey: string) => void | - |  | × |
 | onEdit | Callback executed when tab is added or removed. Only works while `type="editable-card"` | (action === 'add' ? event : targetKey, action) => void | - |  | × |
@@ -99,7 +99,9 @@ More option at [@rc-component/tabs](https://github.com/react-component/tabs#tabs
 | --- | --- | --- | --- | --- |
 | icon | The custom icon | ReactNode | - |  |
 | popupRender | Customize the dropdown menu render | (menu: ReactElement, info: { restTabs: Tab[], onClose: () => void }) => ReactElement | - | 6.6.0 |
+| ~~visible~~ | Whether the dropdown menu is open, use `open` instead | boolean | - |  |
 | [DropdownProps](/components/dropdown#api) | Support other Dropdown props |  |  |  |
+| ~~onVisibleChange~~ | Called when the dropdown open state changes, use `onOpenChange` instead | (open: boolean) => void | - |  |
 
 ## Semantic DOM
 

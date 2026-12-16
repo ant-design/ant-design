@@ -39,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: '排序',
     expand: '展開列',
     collapse: '收合列',
+    expandAll: '展開所有列',
+    collapseAll: '收合所有列',
     triggerDesc: '點擊以遞減排序',
     triggerAsc: '點擊以遞增排序',
     cancelSort: '點擊以取消排序',
@@ -93,6 +95,13 @@ const localeValues: Locale = {
     copied: '複製成功',
     expand: '展開',
     collapse: '收合',
+  },
+  Breadcrumb: {
+    label: '麵包屑導覽',
+  },
+  Carousel: {
+    prevSlide: '上一張投影片',
+    nextSlide: '下一張投影片',
   },
   Form: {
     optional: '（選填）',
@@ -153,7 +162,10 @@ const localeValues: Locale = {
     presetEmpty: '暫無',
     transparent: '透明',
     singleColor: '單色',
-    gradientColor: '漸變色',
+    gradientColor: '漸層色',
+  },
+  Input: {
+    otpCell: '第 ${index} 位，共 ${total} 位',
   },
 };
 

@@ -204,6 +204,41 @@ describe('Radio Group', () => {
       expect(container.querySelectorAll('.ant-radio-wrapper-checked').length).toBe(1);
     });
 
+    it('should update value when `value` is undefined', () => {
+      const onChange = jest.fn();
+      const { container } = render(
+        <Radio.Group defaultValue="A" value={undefined} onChange={onChange}>
+          <Radio value="A">A</Radio>
+          <Radio value="B">B</Radio>
+        </Radio.Group>,
+      );
+      const radios = container.querySelectorAll('input');
+
+      expect(radios[0]).toBeChecked();
+      fireEvent.click(radios[1]);
+      expect(radios[0]).not.toBeChecked();
+      expect(radios[1]).toBeChecked();
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange.mock.calls[0][0].target.value).toBe('B');
+    });
+
+    it('should remain controlled when `value` is null', () => {
+      const onChange = jest.fn();
+      const { container } = render(
+        <Radio.Group value={null} onChange={onChange}>
+          <Radio value="A">A</Radio>
+          <Radio value="B">B</Radio>
+        </Radio.Group>,
+      );
+      const radios = container.querySelectorAll('input');
+
+      fireEvent.click(radios[1]);
+      expect(radios[0]).not.toBeChecked();
+      expect(radios[1]).not.toBeChecked();
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange.mock.calls[0][0].target.value).toBe('B');
+    });
+
     [undefined, null].forEach((newValue) => {
       it(`should set value back when value change back to ${newValue}`, () => {
         const options = [{ label: 'Bamboo', value: 'bamboo' }];
@@ -421,5 +456,40 @@ describe('Radio Group', () => {
       );
       expect(container.firstChild).toHaveAttribute('role', 'radio');
     });
+  });
+
+  it('should remove options whose number and string values share the same text', () => {
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const onChange = jest.fn();
+
+    const { container, rerender } = render(
+      <Radio.Group
+        options={[
+          { label: 'Number 1', value: 1 },
+          { label: 'String 1', value: '1' },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    rerender(<Radio.Group options={[{ label: 'Two', value: 2 }]} onChange={onChange} />);
+
+    expect(
+      Array.from(container.querySelectorAll('.ant-radio-label')).map((node) => node.textContent),
+    ).toEqual(['Two']);
+
+    fireEvent.click(container.querySelector('input')!);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0][0].target.value).toBe(2);
+
+    rerender(<Radio.Group options={[1, '1']} onChange={onChange} />);
+    rerender(<Radio.Group options={[2]} onChange={onChange} />);
+
+    expect(
+      Array.from(container.querySelectorAll('.ant-radio-label')).map((node) => node.textContent),
+    ).toEqual(['2']);
+
+    expect(errorSpy).not.toHaveBeenCalled();
+    errorSpy.mockRestore();
   });
 });

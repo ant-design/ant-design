@@ -1,10 +1,9 @@
 import * as React from 'react';
 import type { Meta } from '@rc-component/form';
-import { isVisible, omit, useLayoutEffect } from '@rc-component/util';
+import { isNonNullable, isVisible, omit, useLayoutEffect } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { FormItemProps } from '.';
-import { isNonNullable } from '../../_util/is';
 import { Row } from '../../grid';
 import type { ReportMetaChange } from '../context';
 import { FormContext, NoStyleItemContext } from '../context';
@@ -83,14 +82,14 @@ export default function ItemHolder(props: ItemHolderProps) {
 
   // ======================== Status ========================
 
-  const getValidateState = (isDebounce = false) => {
-    const _errors = isDebounce ? debounceErrors : meta.errors;
-    const _warnings = isDebounce ? debounceWarnings : meta.warnings;
-
-    return getStatus(_errors, _warnings, meta, '', !!hasFeedback, validateStatus);
-  };
-
-  const mergedValidateStatus = getValidateState();
+  const mergedValidateStatus = getStatus(
+    meta.errors,
+    meta.warnings,
+    meta,
+    '',
+    !!hasFeedback,
+    validateStatus,
+  );
 
   // ======================== Render ========================
   const itemClassName = clsx(itemPrefixCls, className, rootClassName, {

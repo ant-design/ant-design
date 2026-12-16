@@ -5,6 +5,7 @@ import type { AutoSizeType } from '@rc-component/input';
 import ResizeObserver from '@rc-component/resize-observer';
 import {
   composeRef,
+  isReactRenderable,
   omit,
   toArray,
   useControlledState,
@@ -14,7 +15,7 @@ import {
 import { clsx } from 'clsx';
 
 import type { GenerateSemantic } from '../../_util/hooks/useMergeSemantic/semanticType';
-import { isFunction, isReactRenderable } from '../../_util/is';
+import { isFunction } from '../../_util/is';
 import { isStyleSupport } from '../../_util/styleChecker';
 import type { DirectionType } from '../../config-provider';
 import useLocale from '../../locale/useLocale';
@@ -116,8 +117,9 @@ export interface ShimmerConfig {
   duration?: number | [motionTime: number, waitTime: number];
 }
 
-export interface BlockProps<C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements>
-  extends TypographyProps<C> {
+export interface BlockProps<
+  C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements,
+> extends TypographyProps<C> {
   /**
    * @since 6.4.0
    */
@@ -167,6 +169,7 @@ function wrapperDecorations(
 const ELLIPSIS_STR = '...';
 
 const DEFAULT_SHIMMER_DURATION = 1;
+
 const DEFAULT_SHIMMER_CONFIG: ShimmerConfig = { duration: DEFAULT_SHIMMER_DURATION };
 
 const DECORATION_PROPS = [
@@ -197,6 +200,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     actions,
     component,
     title,
+    onClick,
     onMouseEnter,
     onMouseLeave,
     ...restProps
@@ -205,6 +209,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   const typographyRef = React.useRef<HTMLElement>(null);
   const editIconRef = React.useRef<HTMLButtonElement>(null);
+  const editClickEventRef = React.useRef<React.MouseEvent | null>(null);
 
   const [mergedClassNames, mergedStyles, prefixCls, direction, rootPrefixCls] =
     useTypographySemantic(customizePrefixCls, classNames, styles, typographyDirection, props);
@@ -235,6 +240,11 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   const onEditClick = (e?: React.MouseEvent<HTMLElement>) => {
     e?.preventDefault();
+    // Mark the event as handled by the edit icon, since the icon may be rendered in a portal
+    // or unmounted by a flushSync in onStart before the root onClick handler runs.
+    if (e) {
+      editClickEventRef.current = e;
+    }
     triggerEdit(true);
   };
 
@@ -479,7 +489,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
           aria-label={ariaLabel}
           tabIndex={tabIndex}
         >
-          {icon || <EditOutlined role="button" />}
+          {icon || <EditOutlined />}
         </button>
       </Tooltip>
     ) : null;
@@ -590,7 +600,13 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
             component={component}
             ref={composeRef(resizeRef, typographyRef, ref)}
             direction={direction}
-            onClick={triggerType.includes('text') ? onEditClick : undefined}
+            onClick={(e) => {
+              // Skip if the click event is already marked as handled by the edit icon
+              if (triggerType.includes('text') && editClickEventRef.current !== e) {
+                onEditClick(e);
+              }
+              onClick?.(e);
+            }}
             aria-label={topAriaLabel?.toString()}
             title={title}
             aria-busy={enableShimmer ? !disabled : undefined}

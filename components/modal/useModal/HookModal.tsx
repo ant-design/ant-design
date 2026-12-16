@@ -1,7 +1,8 @@
 import * as React from 'react';
 
+import fallbackProp from '../../_util/fallbackProp';
 import { isFunction } from '../../_util/is';
-import { ConfigContext } from '../../config-provider';
+import { ConfigContext } from '../../config-provider/context';
 import defaultLocale from '../../locale/en_US';
 import useLocale from '../../locale/useLocale';
 import type { ConfigUpdate } from '../confirm';
@@ -68,11 +69,12 @@ const HookModal = React.forwardRef<HookModalRef, HookModalProps>((props, ref) =>
       close={close}
       open={open}
       afterClose={afterClose}
-      okText={
-        innerConfig.okText || (mergedOkCancel ? contextLocale?.okText : contextLocale?.justOkText)
-      }
+      okText={fallbackProp(
+        innerConfig.okText,
+        mergedOkCancel ? contextLocale?.okText : contextLocale?.justOkText,
+      )}
       direction={innerConfig.direction || direction}
-      cancelText={innerConfig.cancelText || contextLocale?.cancelText}
+      cancelText={fallbackProp(innerConfig.cancelText, contextLocale?.cancelText)}
       {...restProps}
     />
   );

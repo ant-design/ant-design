@@ -1,6 +1,6 @@
 import React from 'react';
 import FileTextOutlined from '@ant-design/icons/FileTextOutlined';
-import { omit } from '@rc-component/util';
+import { isReactRenderable, omit } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import convertToTooltipProps from '../_util/convertToTooltipProps';
@@ -13,7 +13,7 @@ import type { BadgeProps } from '../badge';
 import type { ButtonSemanticType } from '../button/Button';
 import Button from '../button/Button';
 import type { ButtonHTMLType } from '../button/buttonHelpers';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import Tooltip from '../tooltip';
 import type { TooltipProps } from '../tooltip';
@@ -133,7 +133,7 @@ const InternalFloatButton = React.forwardRef<FloatButtonElement, FloatButtonProp
   );
 
   // ============================= Icon =============================
-  const mergedIcon = !mergedContent && !icon ? <FileTextOutlined /> : icon;
+  const mergedIcon = !isReactRenderable(mergedContent) && !icon ? <FileTextOutlined /> : icon;
 
   // ============================ zIndex ============================
 
@@ -162,7 +162,7 @@ const InternalFloatButton = React.forwardRef<FloatButtonElement, FloatButtonProp
     const warning = devUseWarning('FloatButton');
 
     warning(
-      !(mergedShape === 'circle' && mergedContent),
+      !(mergedShape === 'circle' && isReactRenderable(mergedContent)),
       'usage',
       'supported only when `shape` is `square`. Due to narrow space for text, short sentence is recommended.',
     );
@@ -188,7 +188,7 @@ const InternalFloatButton = React.forwardRef<FloatButtonElement, FloatButtonProp
         {
           [`${prefixCls}-rtl`]: direction === 'rtl',
           [`${prefixCls}-individual`]: mergedIndividual,
-          [`${prefixCls}-icon-only`]: !mergedContent,
+          [`${prefixCls}-icon-only`]: !isReactRenderable(mergedContent),
         },
       )}
       classNames={mergedClassNames}

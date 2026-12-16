@@ -8,6 +8,7 @@ import type {
   NotificationAPI,
   NotificationConfig as RcNotificationConfig,
 } from '@rc-component/notification';
+import { isReactRenderable } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { computeClosable, pickClosable } from '../_util/hooks';
@@ -16,10 +17,9 @@ import {
   useMergeSemantic,
   useSemanticRootStyle,
 } from '../_util/hooks/useMergeSemantic';
-import { isNumber, isPlainObject, isReactRenderable } from '../_util/is';
+import { isNumber, isPlainObject } from '../_util/is';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import type { NotificationConfig as CPNotificationConfig } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import { useLocale } from '../locale';
@@ -155,7 +155,6 @@ export function useInternalNotification(
 ): readonly [NotificationInstance, React.ReactElement] {
   const holderRef = React.useRef<HolderRef>(null);
   const warning = devUseWarning('Notification');
-  const { notification: notificationContext } = React.useContext(ConfigContext);
   // ================================ API ================================
   const wrapAPI = React.useMemo<NotificationInstance>(() => {
     // Wrap with notification content
@@ -210,7 +209,7 @@ export function useInternalNotification(
       );
       const [rawClosable, mergedCloseIcon, , ariaProps] = computeClosable(
         pickClosable({ ...(notificationConfig || {}), ...config }),
-        pickClosable(notificationContext),
+        pickClosable(notification),
         {
           closable: true,
           closeIcon: realCloseIcon,
@@ -228,8 +227,9 @@ export function useInternalNotification(
 
       const semanticClassNames = resolveStyleOrClass(configClassNames, { props: config });
       const semanticStyles = resolveStyleOrClass(styles, { props: config });
-      const iconNode = icon || (type ? TypeIcon[type] : null);
-      const typeIconCls = !icon && type ? `${noticePrefixCls}-icon-${type}` : undefined;
+      const isCustomIcon = isReactRenderable(icon);
+      const iconNode = isCustomIcon ? icon : type ? TypeIcon[type] : null;
+      const typeIconCls = !isCustomIcon && type ? `${noticePrefixCls}-icon-${type}` : undefined;
 
       return originOpen({
         // use placement from props instead of hard-coding "topRight"
@@ -268,7 +268,7 @@ export function useInternalNotification(
     });
 
     return clone;
-  }, [notificationConfig, notificationContext]);
+  }, [notificationConfig]);
 
   // ============================== Return ===============================
   return [

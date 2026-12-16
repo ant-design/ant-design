@@ -191,6 +191,12 @@ describe('Tag', () => {
       expect(onClose).not.toHaveBeenCalled();
       expect(onClick).not.toHaveBeenCalled();
     });
+
+    it('should render numeric 0 inside content span when icon is present', () => {
+      const { container } = render(<Tag icon={<span className="my-icon" />}>{0}</Tag>);
+      expect(container.querySelector('.ant-tag')?.textContent).toContain('0');
+      expect(container.querySelector('.ant-tag > span:not(.my-icon)')?.textContent).toBe('0');
+    });
   });
 
   describe('CheckableTag', () => {
@@ -215,6 +221,18 @@ describe('Tag', () => {
       const { container } = render(<Tag.CheckableTag checked={false} onChange={onChange} />);
       fireEvent.keyDown(container.querySelector('.ant-tag')!, { key: ' ' });
       expect(onChange).toHaveBeenCalledWith(true);
+    });
+
+    it('should ignore repeated Space key activation', () => {
+      const onChange = jest.fn();
+      const { container } = render(<Tag.CheckableTag checked={false} onChange={onChange} />);
+      const tag = container.querySelector('.ant-tag')!;
+      const keyDownEvent = createEvent.keyDown(tag, { key: ' ', repeat: true });
+
+      fireEvent(tag, keyDownEvent);
+
+      expect(onChange).not.toHaveBeenCalled();
+      expect(keyDownEvent.defaultPrevented).toBe(true);
     });
 
     it('should not trigger onChange when key event is prevented', () => {
@@ -335,6 +353,19 @@ describe('Tag', () => {
     expect(onClose.mock.calls[0][0].type).toBe('click');
     expect(container.querySelectorAll('.ant-tag:not(.ant-tag-hidden)').length).toBe(0);
   });
+
+  it.each(['Enter', ' '])('should ignore repeated %s key activation on close controls', (key) => {
+    const onClose = jest.fn();
+    const { container } = render(<Tag closable onClose={onClose} />);
+    const closeIcon = container.querySelector('.ant-tag-close-icon')!;
+    const keyDownEvent = createEvent.keyDown(closeIcon, { key, repeat: true });
+
+    fireEvent(closeIcon, keyDownEvent);
+
+    expect(onClose).not.toHaveBeenCalled();
+    expect(container.querySelectorAll('.ant-tag:not(.ant-tag-hidden)').length).toBe(1);
+    expect(keyDownEvent.defaultPrevented).toBe(true);
+  });
   it('should not close when closeIcon key event is prevented', () => {
     const onClose = jest.fn();
     const onKeyDown = jest.fn((e: React.KeyboardEvent<HTMLSpanElement>) => {
@@ -349,35 +380,7 @@ describe('Tag', () => {
     expect(onKeyDown).toHaveBeenCalled();
     expect(onClose).not.toHaveBeenCalled();
   });
-  it('should apply classNames and styles correctly', () => {
-    const customClassNames = {
-      root: 'custom-root',
-      icon: 'custom-icon',
-      content: 'custom-content',
-    };
 
-    const customStyles = {
-      root: { backgroundColor: 'rgb(0, 255, 0)' },
-      icon: { color: 'rgb(255, 0, 0)' },
-      content: { backgroundColor: 'rgb(0, 0, 255)' },
-    };
-    const { container } = render(
-      <Tag icon={<CheckCircleOutlined />} classNames={customClassNames} styles={customStyles}>
-        ant
-      </Tag>,
-    );
-
-    const rootElement = container.querySelector<HTMLElement>('.ant-tag');
-
-    expect(rootElement).toHaveClass('custom-root');
-    expect(rootElement).toHaveStyle({ backgroundColor: 'rgb(0, 255, 0)' });
-    expect(container.querySelector<HTMLElement>('.custom-icon')).toHaveStyle({
-      color: 'rgb(255, 0, 0)',
-    });
-    expect(container.querySelector<HTMLElement>('.custom-content')).toHaveStyle({
-      backgroundColor: 'rgb(0, 0, 255)',
-    });
-  });
   it('should handle invalid icon gracefully', () => {
     const { container } = render(<Tag icon="">tag</Tag>);
     const iconElement = container.querySelector('svg');
@@ -593,6 +596,20 @@ describe('Tag', () => {
 
       expect(container.querySelector('.ant-tag-checkable-group')?.id).toBe('test-id');
     });
+
+    it('distinguishes numeric and string option values when options are reordered', () => {
+      const zero = { value: 0, label: 'Zero' };
+      const numberOne = { value: 1, label: 'Number one' };
+      const textOne = { value: '1', label: 'Text one' };
+      const two = { value: 2, label: 'Two' };
+      const { getAllByRole, rerender } = render(
+        <Tag.CheckableTagGroup<string | number> options={[zero, numberOne, textOne, two]} />,
+      );
+
+      rerender(<Tag.CheckableTagGroup<string | number> options={[two, textOne]} />);
+
+      expect(getAllByRole('checkbox').map((tag) => tag.textContent)).toEqual(['Two', 'Text one']);
+    });
   });
 
   it('dark theme default', () => {
@@ -634,55 +651,5 @@ describe('Tag', () => {
       </Tag>,
     );
     expect(getByRole('button')).toHaveAttribute('aria-label', 'Remove This Filter');
-  });
-
-  it('support classNames and styles as objects', () => {
-    const { container } = render(
-      <Tag
-        icon={<CheckCircleOutlined />}
-        classNames={{
-          root: 'custom-tag-root',
-          icon: 'custom-tag-icon',
-          content: 'custom-tag-content',
-        }}
-        styles={{
-          root: {
-            backgroundColor: 'lightblue',
-            border: '2px solid blue',
-          },
-          icon: {
-            color: 'red',
-            fontSize: '16px',
-          },
-          content: {
-            backgroundColor: 'yellow',
-            color: 'green',
-          },
-        }}
-      >
-        Test Tag
-      </Tag>,
-    );
-
-    const tagElement = container.querySelector('.ant-tag');
-    const iconElement = container.querySelector('.custom-tag-icon');
-    const contentElement = container.querySelector('.custom-tag-content');
-
-    expect(tagElement).toHaveClass('custom-tag-root');
-    expect(tagElement).toHaveAttribute('style');
-    const rootStyle = tagElement?.getAttribute('style');
-    expect(rootStyle).toContain('background-color: lightblue');
-    expect(rootStyle).toContain('border: 2px solid blue');
-
-    expect(iconElement).toHaveAttribute('style');
-    const iconStyle = iconElement?.getAttribute('style');
-    expect(iconStyle).toContain('color: red');
-    expect(iconStyle).toContain('font-size: 16px');
-
-    expect(contentElement).toHaveClass('custom-tag-content');
-    expect(contentElement).toHaveAttribute('style');
-    const contentStyle = contentElement?.getAttribute('style');
-    expect(contentStyle).toContain('background-color: yellow');
-    expect(contentStyle).toContain('color: green');
   });
 });

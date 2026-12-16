@@ -49,8 +49,8 @@ describe('Cascader.typescript', () => {
     expect(result).toBeTruthy();
   });
 
-  it('suffixIcon', () => {
-    const { container } = render(<Cascader suffixIcon={<span />} />);
+  it('suffix', () => {
+    const { container } = render(<Cascader suffix={<span />} />);
     expect(
       container.querySelector('.ant-select-arrow')?.querySelector('span')?.className,
     ).toBeFalsy();
@@ -114,6 +114,7 @@ describe('Cascader.typescript', () => {
     const list: { props?: CascaderAutoProps }[] = [
       { props: { multiple: true, onChange: (value) => value } },
       { props: { multiple: false, onChange: (value) => value } },
+      { props: { multiple: true, checkStrictly: true, onChange: (value) => value } },
       {
         props: {
           multiple: { checkStrictly: true },
@@ -126,6 +127,7 @@ describe('Cascader.typescript', () => {
     const list2: { props?: CascaderPanelAutoProps }[] = [
       { props: { multiple: true, onChange: (value) => value } },
       { props: { multiple: false, onChange: (value) => value } },
+      { props: { multiple: true, checkStrictly: true, onChange: (value) => value } },
       {
         props: {
           multiple: { checkStrictly: true },

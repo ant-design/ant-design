@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Εμφάνιση',
     hide: 'Απόκρυψη',
     sortable: 'διαλογήσιμος',
+    clear: 'Εκκαθάριση',
   },
   Table: {
     filterTitle: 'Μενού φίλτρων',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Ταξινόμηση',
     expand: 'Ανάπτυξη σειράς',
     collapse: 'Σύμπτυξη σειράς',
+    expandAll: 'Ανάπτυξη όλων των σειρών',
+    collapseAll: 'Σύμπτυξη όλων των σειρών',
     triggerDesc: 'Κλικ για φθίνουσα ταξινόμηση',
     triggerAsc: 'Κλικ για αύξουσα ταξινόμηση',
     cancelSort: 'Κλικ για ακύρωση ταξινόμησης',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'Αντιγράφηκε',
     expand: 'Ανάπτυξη',
     collapse: 'Σύμπτυξη',
+  },
+  Breadcrumb: {
+    label: 'Διαδρομή πλοήγησης',
+  },
+  Carousel: {
+    prevSlide: 'Προηγούμενη διαφάνεια',
+    nextSlide: 'Επόμενη διαφάνεια',
   },
   Form: {
     optional: '(προαιρετικό)',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Διαφανές',
     singleColor: 'Μονόχρωμο',
     gradientColor: 'Διαβάθμιση χρώματος',
+  },
+  Input: {
+    otpCell: 'Χαρακτήρας ${index} από ${total}',
   },
 };
 

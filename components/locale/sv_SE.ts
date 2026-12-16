@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Visa',
     hide: 'Dölj',
     sortable: 'sorterbar',
+    clear: 'Rensa',
   },
   Table: {
     filterTitle: 'Filtermeny',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Sortera',
     expand: 'Expandera rad',
     collapse: 'Komprimera rad',
+    expandAll: 'Expandera alla rader',
+    collapseAll: 'Komprimera alla rader',
     triggerDesc: 'Klicka för att sortera i fallande ordning',
     triggerAsc: 'Klicka för att sortera i stigande ordning',
     cancelSort: 'Klicka för att avbryta sortering',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'Kopierad',
     expand: 'Expandera',
     collapse: 'Kollapsa',
+  },
+  Breadcrumb: {
+    label: 'Brödsmulor',
+  },
+  Carousel: {
+    prevSlide: 'Föregående bild',
+    nextSlide: 'Nästa bild',
   },
   Form: {
     optional: '(valfritt)',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Enfärgad',
     gradientColor: 'Gradient färg',
+  },
+  Input: {
+    otpCell: 'Tecken ${index} av ${total}',
   },
 };
 
