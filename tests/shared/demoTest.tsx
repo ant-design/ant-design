@@ -73,10 +73,12 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
           );
         }
 
-        // Inject cssinjs cache to avoid create <style /> element
+        // Extended snapshots check popup markup without injecting component styles into jsdom.
         Demo = (
           <ConfigProvider theme={{ hashed: false }}>
-            <StyleProvider cache={createCache()}>{Demo}</StyleProvider>
+            <StyleProvider cache={createCache()} mock={doInject ? 'server' : undefined}>
+              {Demo}
+            </StyleProvider>
           </ConfigProvider>
         );
 
