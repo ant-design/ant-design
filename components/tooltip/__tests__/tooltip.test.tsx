@@ -3,6 +3,7 @@ import { spyElementPrototype, warning } from '@rc-component/util';
 
 import type { TooltipPlacement } from '..';
 import Tooltip from '..';
+import getReactVersion from '../../_util/getReactVersionCanDelMe';
 import getPlacements from '../../_util/placements';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
@@ -19,6 +20,7 @@ import { parseColor } from '../util';
 import { isTooltipOpen } from './util';
 
 const { resetWarned } = warning;
+const supportsBigIntRendering = getReactVersion()[0] >= 19;
 
 describe('Tooltip', () => {
   mountTest(Tooltip);
@@ -274,11 +276,15 @@ describe('Tooltip', () => {
   });
 
   it.each([
-    { name: 'zero bigint', title: BigInt(0), expected: '0' },
+    ...(supportsBigIntRendering ? [{ name: 'zero bigint', title: BigInt(0), expected: '0' }] : []),
     { name: 'numeric zero', title: 0, expected: '0' },
     { name: 'string zero', title: '0', expected: '0' },
-    { name: 'nonzero bigint', title: BigInt(1), expected: '1' },
-    { name: 'a function returning zero bigint', title: () => BigInt(0), expected: '0' },
+    ...(supportsBigIntRendering
+      ? [
+          { name: 'nonzero bigint', title: BigInt(1), expected: '1' },
+          { name: 'a function returning zero bigint', title: () => BigInt(0), expected: '0' },
+        ]
+      : []),
   ])('should display $name when uncontrolled', ({ title, expected }) => {
     const { container } = render(
       <Tooltip title={title} defaultOpen>
@@ -288,44 +294,46 @@ describe('Tooltip', () => {
     expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe(expected);
   });
 
-  it('should display zero bigint when controlled', () => {
-    const { container } = render(
-      <Tooltip title={BigInt(0)} open>
-        <div />
-      </Tooltip>,
-    );
-    expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe('0');
-  });
+  if (supportsBigIntRendering) {
+    it('should display zero bigint when controlled', () => {
+      const { container } = render(
+        <Tooltip title={BigInt(0)} open>
+          <div />
+        </Tooltip>,
+      );
+      expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe('0');
+    });
 
-  it('should open and close with zero bigint on hover', async () => {
-    const onOpenChange = jest.fn();
-    const { container } = render(
-      <Tooltip
-        title={BigInt(0)}
-        mouseEnterDelay={0}
-        mouseLeaveDelay={0}
-        onOpenChange={onOpenChange}
-      >
-        <button type="button">Trigger</button>
-      </Tooltip>,
-    );
-    const button = container.querySelector('button')!;
+    it('should open and close with zero bigint on hover', async () => {
+      const onOpenChange = jest.fn();
+      const { container } = render(
+        <Tooltip
+          title={BigInt(0)}
+          mouseEnterDelay={0}
+          mouseLeaveDelay={0}
+          onOpenChange={onOpenChange}
+        >
+          <button type="button">Trigger</button>
+        </Tooltip>,
+      );
+      const button = container.querySelector('button')!;
 
-    fireEvent.mouseEnter(button);
-    await waitFakeTimer();
-    expect(onOpenChange).toHaveBeenLastCalledWith(true);
-    expect(isTooltipOpen()).toBeTruthy();
-    expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe('0');
+      fireEvent.mouseEnter(button);
+      await waitFakeTimer();
+      expect(onOpenChange).toHaveBeenLastCalledWith(true);
+      expect(isTooltipOpen()).toBeTruthy();
+      expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe('0');
 
-    fireEvent.mouseLeave(button);
-    await waitFakeTimer();
-    expect(onOpenChange).toHaveBeenLastCalledWith(false);
-    expect(isTooltipOpen()).toBeFalsy();
-  });
+      fireEvent.mouseLeave(button);
+      await waitFakeTimer();
+      expect(onOpenChange).toHaveBeenLastCalledWith(false);
+      expect(isTooltipOpen()).toBeFalsy();
+    });
+  }
 
   it.each([
     { name: 'numeric zero', title: 0, expected: '0' },
-    { name: 'zero bigint', title: BigInt(0), expected: '0' },
+    ...(supportsBigIntRendering ? [{ name: 'zero bigint', title: BigInt(0), expected: '0' }] : []),
     { name: 'nonzero bigint', title: BigInt(1), expected: 'Overlay' },
     { name: 'a title function', title: () => BigInt(0), expected: 'Overlay' },
   ])('should keep overlay precedence for $name', ({ title, expected }) => {
