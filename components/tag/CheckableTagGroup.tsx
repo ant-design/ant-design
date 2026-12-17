@@ -214,7 +214,7 @@ const CheckableTagGroup = React.forwardRef<
     >
       {parsedOptions.map((option) => (
         <CheckableTag
-          key={option.value}
+          key={`${typeof option.value}:${option.value}`}
           className={clsx(`${groupPrefixCls}-item`, mergedClassNames.item, option.className)}
           style={{ ...mergedStyles.item, ...option.style }}
           checked={multiple ? valueList.includes(option.value) : valueList[0] === option.value}
