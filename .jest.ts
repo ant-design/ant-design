@@ -78,7 +78,7 @@ const config: Config = {
   ],
   transform: {
     // Keep Babel for TypeScript demo imports and exports mocked with jest.spyOn.
-    '\\.tsx?$': './node_modules/@ant-design/tools/lib/jest/codePreprocessor',
+    '\\.tsx?$': './tests/codePreprocessor.cjs',
     '\\.(m?)js(m)?$': '@swc/jest',
     '\\.md$': './node_modules/@ant-design/tools/lib/jest/demoPreprocessor',
     '\\.(jpg|png|gif|svg)$': './node_modules/@ant-design/tools/lib/jest/imagePreprocessor',
