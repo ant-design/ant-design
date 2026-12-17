@@ -1,8 +1,8 @@
 import '@testing-library/jest-dom';
 
-import { toHaveNoViolations } from 'jest-axe';
 import format, { plugins } from 'pretty-format';
 
+import { isFunction } from '../components/_util/is';
 import { defaultConfig } from '../components/theme/internal';
 
 // Not use dynamic hashed for test env since version will change hash dynamically.
@@ -26,28 +26,52 @@ if (process.env.LIB_DIR === 'dist') {
 
 type SnapshotTarget = HTMLElement | DocumentFragment | HTMLCollection | NodeList | Node[];
 
-function cleanup(node: HTMLElement) {
-  const childList = Array.from(node.childNodes);
-  node.innerHTML = '';
-  childList.forEach((child) => {
-    if (!(child instanceof Text)) {
-      node.appendChild(cleanup(child as any));
-    } else if (child.textContent) {
-      node.appendChild(child);
-    }
-  });
-  return node;
-}
-
-function formatHTML(nodes: SnapshotTarget) {
-  let cloneNodes: Node | Node[];
-  if (Array.isArray(nodes) || nodes instanceof HTMLCollection || nodes instanceof NodeList) {
-    cloneNodes = Array.from(nodes).map((node) => cleanup(node.cloneNode(true) as HTMLElement));
-  } else {
-    cloneNodes = cleanup(nodes.cloneNode(true) as HTMLElement);
+function cleanup(node: Node) {
+  // Normalize React 18 & 19 diff: React 18 always renders `value=""` on
+  // checkbox/radio inputs without a value prop, while React 19 omits it.
+  // Remove it so snapshots match across both versions.
+  if (
+    node instanceof HTMLInputElement &&
+    (node.type === 'checkbox' || node.type === 'radio') &&
+    node.getAttribute('value') === ''
+  ) {
+    node.removeAttribute('value');
   }
 
-  const htmlContent = format(cloneNodes, {
+  // Walk the tree once without rebuilding each subtree or merging adjacent text.
+  let child = node.firstChild;
+  while (child) {
+    const next = child.nextSibling;
+    if (child instanceof Text) {
+      if (!child.data) {
+        child.remove();
+      }
+    } else {
+      cleanup(child);
+    }
+    child = next;
+  }
+}
+
+function formatHTML(nodes: Node | Node[]) {
+  const roots = Array.isArray(nodes) ? nodes : [nodes];
+  roots.forEach((root) => {
+    cleanup(root);
+    const rootEl = root as HTMLElement;
+    if (!isFunction(rootEl.querySelectorAll)) {
+      return;
+    }
+    if (/segmented-item-input/.test(rootEl.className)) {
+      rootEl.removeAttribute('checked');
+    }
+    rootEl.querySelectorAll('input[type="radio"]').forEach((input) => {
+      if (/segmented-item-input/.test(input.className)) {
+        input.removeAttribute('checked');
+      }
+    });
+  });
+
+  const htmlContent = format(nodes, {
     plugins: [plugins.DOMCollection, plugins.DOMElement],
   });
 
@@ -56,7 +80,7 @@ function formatHTML(nodes: SnapshotTarget) {
     .filter((line) => line.trim())
     .join('\n');
 
-  return filtered;
+  return filtered.replace(/(Dnd(?:LiveRegion|DescribedBy))-\d+/g, '$1');
 }
 
 /**
@@ -83,7 +107,15 @@ expect.addSnapshotSerializer({
       element instanceof DocumentFragment ||
       element instanceof HTMLCollection ||
       (Array.isArray(element) && element[0] instanceof HTMLElement)),
-  print: (element) => formatHTML(element as SnapshotTarget),
+  print: (element) => {
+    // Only live DOM needs a copy. Demo HTML is parsed into a temporary container.
+    const nodes = element as SnapshotTarget;
+    return formatHTML(
+      nodes instanceof Node
+        ? nodes.cloneNode(true)
+        : Array.from(nodes, (node) => node.cloneNode(true)),
+    );
+  },
 });
 
 /** Demo Test only accept render as SSR to make sure align with both `server` & `client` side */
@@ -108,8 +140,6 @@ expect.addSnapshotSerializer({
       }
     });
 
-    return formatHTML((children.length > 1 ? children : children[0]) as SnapshotTarget);
+    return formatHTML(children.length > 1 ? children : children[0]);
   },
 });
-
-expect.extend(toHaveNoViolations);

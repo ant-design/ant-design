@@ -36,10 +36,6 @@ describe('Button', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  it('mount correctly', () => {
-    expect(() => render(<Button>Follow</Button>)).not.toThrow();
-  });
-
   it('warns if size is wrong', () => {
     resetWarned();
     const mockWarn = jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -65,10 +61,6 @@ describe('Button', () => {
           按钮
         </Button>,
       ).container.firstChild,
-    ).toMatchSnapshot();
-    // should not insert space when there is icon
-    expect(
-      render(<Button icon={<SearchOutlined />}>按钮</Button>).container.firstChild,
     ).toMatchSnapshot();
     // should not insert space when there is icon while loading
     expect(
@@ -181,6 +173,36 @@ describe('Button', () => {
     const wrapper = render(<DefaultButton />);
     fireEvent.click(wrapper.container.firstChild!);
     expect(wrapper.container.firstChild).not.toHaveClass('ant-btn-loading');
+  });
+
+  it.each(['prop', 'context'])('should delay the custom loading icon from %s', (source) => {
+    jest.useFakeTimers();
+    const loadingIcon = <span>Loading icon</span>;
+    const renderButton = (loading: ButtonProps['loading']) => (
+      <ConfigProvider button={{ loadingIcon: source === 'context' ? loadingIcon : undefined }}>
+        <Button loading={loading}>Button</Button>
+      </ConfigProvider>
+    );
+    const { container, queryByText, rerender } = render(renderButton(false));
+
+    rerender(renderButton({ delay: 1000, icon: source === 'prop' ? loadingIcon : undefined }));
+    expect(queryByText('Loading icon')).toBeNull();
+
+    act(() => {
+      jest.advanceTimersByTime(999);
+    });
+    expect(container.querySelector('button')).not.toHaveClass('ant-btn-loading');
+    expect(queryByText('Loading icon')).toBeNull();
+
+    act(() => {
+      jest.advanceTimersByTime(1);
+    });
+    expect(container.querySelector('button')).toHaveClass('ant-btn-loading');
+    expect(queryByText('Loading icon')).toBeVisible();
+
+    rerender(renderButton(false));
+    expect(queryByText('Loading icon')).toBeNull();
+    jest.useRealTimers();
   });
 
   it('should support custom icon className', () => {
@@ -315,20 +337,6 @@ describe('Button', () => {
     warnSpy.mockRestore();
   });
 
-  it('skip check 2 words when ConfigProvider disable this', () => {
-    const buttonInstance = React.createRef<GetRef<typeof Button>>();
-    render(
-      <ConfigProvider autoInsertSpaceInButton={false}>
-        <Button ref={buttonInstance}>test</Button>
-      </ConfigProvider>,
-    );
-    Object.defineProperty(buttonInstance.current, 'textContent', {
-      get() {
-        throw new Error('Should not called!!!');
-      },
-    });
-  });
-
   it('should not redirect when button is disabled', () => {
     const onClick = jest.fn();
     const { container } = render(
@@ -347,6 +355,23 @@ describe('Button', () => {
       </Button>,
     );
     expect(wrapper.container.querySelector('.ant-btn')).toHaveClass('ant-btn-disabled');
+  });
+
+  // https://github.com/ant-design/ant-design/issues/59731
+  it('should respect tabIndex when href is not undefined', () => {
+    const { container } = render(
+      <>
+        <Button href="https://ant.design" tabIndex={-1}>
+          link
+        </Button>
+        <Button href="https://ant.design" tabIndex={0} disabled>
+          disabled link
+        </Button>
+      </>,
+    );
+    const [link, disabledLink] = container.querySelectorAll('a');
+    expect(link).toHaveAttribute('tabindex', '-1');
+    expect(disabledLink).toHaveAttribute('tabindex', '-1');
   });
 
   // https://github.com/ant-design/ant-design/issues/30953

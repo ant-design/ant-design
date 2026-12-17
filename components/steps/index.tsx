@@ -3,6 +3,7 @@ import CheckOutlined from '@ant-design/icons/CheckOutlined';
 import CloseOutlined from '@ant-design/icons/CloseOutlined';
 import type { StepsProps as RcStepsProps } from '@rc-component/steps';
 import RcSteps from '@rc-component/steps';
+import { isReactRenderable } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
@@ -15,6 +16,7 @@ import { TARGET_CLS } from '../_util/wave/interface';
 import { useComponentConfig } from '../config-provider/context';
 import useSize from '../config-provider/hooks/useSize';
 import type { SizeType } from '../config-provider/SizeContext';
+import useVariant from '../form/hooks/useVariants';
 import useBreakpoint from '../grid/hooks/useBreakpoint';
 import { genCssVar } from '../theme/util/genStyleUtils';
 import Tooltip from '../tooltip';
@@ -153,7 +155,7 @@ const Steps = (props: StepsProps) => {
     className,
     rootClassName,
     style,
-    variant = 'filled',
+    variant: customVariant,
     type,
     classNames,
     styles,
@@ -187,21 +189,29 @@ const Steps = (props: StepsProps) => {
 
   const contextContent = useComponentConfig('steps');
 
-  const {
-    getPrefixCls,
-    direction: rtlDirection,
-    className: contextClassName,
-    style: contextStyle,
-  } = contextContent;
+  const { getPrefixCls, direction: rtlDirection } = contextContent;
+
+  const [variant] = useVariant('steps', customVariant, {
+    variants: ['filled', 'outlined'],
+    defaultVariant: 'filled',
+  });
 
   let contextClassNames: StepsProps['classNames'];
   let contextStyles: StepsProps['styles'];
+  let contextClassName: string | undefined;
+  let contextStyle: React.CSSProperties | undefined;
   let components: RcStepsProps['components'] = {};
 
+  // Timeline renders Steps internally and applies its own ConfigProvider config
   if (internalContent) {
     components = { root: internalContent.rootComponent, item: internalContent.itemComponent };
   } else {
-    ({ classNames: contextClassNames, styles: contextStyles } = contextContent);
+    ({
+      className: contextClassName,
+      style: contextStyle,
+      classNames: contextClassNames,
+      styles: contextStyles,
+    } = contextContent);
   }
 
   const rootPrefixCls = getPrefixCls();
@@ -325,7 +335,7 @@ const Steps = (props: StepsProps) => {
 
     let iconContent: React.ReactNode = null;
 
-    if (isDot || icon) {
+    if (isDot || isReactRenderable(icon)) {
       iconContent = icon;
     } else {
       switch (status) {

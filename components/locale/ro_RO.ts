@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Arată',
     hide: 'Ascunde',
     sortable: 'sortabil',
+    clear: 'Șterge',
   },
   Table: {
     filterTitle: 'Filtrează',
@@ -30,13 +31,18 @@ const localeValues: Locale = {
     selectInvert: 'Inversează pagina curentă',
     selectNone: 'Șterge selecția',
     selectionAll: 'Selectează toate datele',
+    selectRow: 'Selectează rândul',
+    selectedRow: 'Rând selectat',
+    selectionMenu: 'Meniu de selecție',
     sortTitle: 'Ordonează',
     expand: 'Extinde rândul',
-    collapse: 'Micșorează rândul',
+    collapse: 'Restrânge rândul',
+    expandAll: 'Extinde toate rândurile',
+    collapseAll: 'Restrânge toate rândurile',
     triggerDesc: 'Apasă pentru ordonare descrescătoare',
     triggerAsc: 'Apasă pentru ordonare crescătoare',
     cancelSort: 'Apasă pentru a anula ordonarea',
-    filterCheckAll: 'Selectați toate elementele',
+    filterCheckAll: 'Selectează toate elementele',
     filterSearchPlaceholder: 'Caută în filtre',
   },
   Tour: {
@@ -53,6 +59,10 @@ const localeValues: Locale = {
     okText: 'OK',
     cancelText: 'Anulare',
   },
+  Splitter: {
+    toggleStartPanel: 'Comută panoul de început',
+    toggleEndPanel: 'Comută panoul de sfârșit',
+  },
   Transfer: {
     titles: ['', ''],
     searchPlaceholder: 'Căutare',
@@ -64,12 +74,12 @@ const localeValues: Locale = {
     selectAll: 'Selectează toate datele',
     removeAll: 'Șterge toate datele',
     selectInvert: 'Inversează pagina curentă',
-    deselectAll: 'Deselectați toate datele',
+    deselectAll: 'Deselectează toate datele',
   },
   Upload: {
     uploading: 'Se transferă...',
     removeFile: 'Înlătură fișierul',
-    uploadError: 'Eroare la upload',
+    uploadError: 'Eroare la încărcare',
     previewFile: 'Previzualizare fișier',
     downloadFile: 'Descărcare fișier',
   },
@@ -80,11 +90,11 @@ const localeValues: Locale = {
     icon: 'icon',
   },
   Text: {
-    edit: 'editează',
-    copy: 'copiază',
-    copied: 'copiat',
-    expand: 'extinde',
-    collapse: 'Colaps',
+    edit: 'Editează',
+    copy: 'Copiază',
+    copied: 'Copiat',
+    expand: 'Extinde',
+    collapse: 'Restrânge',
   },
   Carousel: {
     prevSlide: 'Diapozitivul anterior',
@@ -124,7 +134,7 @@ const localeValues: Locale = {
         range: '${label} trebuie să conțină între ${min}-${max} caractere',
       },
       number: {
-        len: '${label} trebuie să conțină ${len} cifre',
+        len: '${label} trebuie să fie egal cu ${len}',
         min: '${label} trebuie să fie minim ${min}',
         max: '${label} trebuie să fie maxim ${max}',
         range: '${label} trebuie să fie între ${min}-${max}',
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'O singură culoare',
     gradientColor: 'Culoare gradient',
+  },
+  Input: {
+    otpCell: 'Caracterul ${index} din ${total}',
   },
 };
 

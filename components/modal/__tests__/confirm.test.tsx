@@ -141,6 +141,36 @@ describe('Modal.confirm triggers callbacks correctly', () => {
     await waitFakeTimer();
   }
 
+  it('applies body typography to static and hook confirmation content', async () => {
+    const Demo = () => {
+      const [modal, contextHolder] = Modal.useModal();
+      return (
+        <>
+          <button type="button" onClick={() => modal.confirm({ content: 'Hook content' })}>
+            Open
+          </button>
+          {contextHolder}
+        </>
+      );
+    };
+    const { getByText } = render(<Demo />);
+    fireEvent.click(getByText('Open'));
+
+    (['info', 'success', 'error', 'warning', 'confirm'] as const).forEach((type) => {
+      Modal[type]({ content: `${type} content` });
+    });
+    await waitFakeTimer();
+
+    const contents = $$('.ant-modal-confirm-content');
+    expect(contents).toHaveLength(6);
+    contents.forEach((content) => {
+      const style = getComputedStyle(content);
+      expect(style.color).toBe('var(--ant-color-text)');
+      expect(style.fontSize).toBe('var(--ant-font-size)');
+      expect(style.lineHeight).toBe('var(--ant-line-height)');
+    });
+  });
+
   it('should not render title when title not defined', async () => {
     confirm({
       content: 'some descriptions',
@@ -163,6 +193,37 @@ describe('Modal.confirm triggers callbacks correctly', () => {
     expect(onOk.mock.calls.length).toBe(0);
   });
 
+  it.each(['onOk', 'onCancel'] as const)(
+    'should allow retry after %s throws synchronously',
+    async (callback) => {
+      const error = new Error('Action failed');
+      const action = jest.fn().mockImplementationOnce(() => {
+        throw error;
+      });
+      const onError = jest.fn((event: ErrorEvent) => event.preventDefault());
+      window.addEventListener('error', onError);
+
+      try {
+        await open({ [callback]: action });
+        const button = $$(callback === 'onOk' ? '.ant-btn-primary' : '.ant-btn-default')[0];
+
+        fireEvent.click(button);
+
+        expect(onError).toHaveBeenCalled();
+        expect(onError.mock.calls[0][0].error).toBe(error);
+        expect($$('.ant-modal-confirm')).toHaveLength(1);
+
+        fireEvent.click(button);
+        await waitFakeTimer();
+
+        expect(action).toHaveBeenCalledTimes(2);
+        expect($$('.ant-modal-confirm')).toHaveLength(0);
+      } finally {
+        window.removeEventListener('error', onError);
+      }
+    },
+  );
+
   it('trigger onOk once when click on ok button', async () => {
     const onCancel = jest.fn();
     const onOk = jest.fn();
@@ -174,6 +235,19 @@ describe('Modal.confirm triggers callbacks correctly', () => {
     $$('.ant-btn-primary')[0].click();
     expect(onCancel.mock.calls.length).toBe(0);
     expect(onOk.mock.calls.length).toBe(1);
+  });
+
+  it('trigger both onOk and okButtonProps.onClick once when click on ok button', async () => {
+    const onOk = jest.fn();
+    const onClick = jest.fn();
+    await open({
+      onOk,
+      okButtonProps: { onClick },
+    });
+
+    $$('.ant-btn-primary')[0].click();
+    expect(onOk).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 
   it('support falsy button text', async () => {
@@ -1192,157 +1266,61 @@ describe('Modal.confirm triggers callbacks correctly', () => {
     );
   });
 
-  it('should support cancelButtonProps global config', () => {
-    const Confirm = () => {
-      const { modal } = App.useApp();
-      React.useEffect(() => {
-        modal.confirm({ onCancel: () => undefined });
-      }, []);
-      return null;
+  describe.each([
+    { prop: 'cancelButtonProps', selector: '.ant-btn-default', callback: 'onCancel' },
+    { prop: 'okButtonProps', selector: '.ant-btn-primary', callback: 'onOk' },
+  ] as const)('$prop', ({ prop, selector, callback }) => {
+    const renderConfirm = (size: 'small' | 'large', overrides: ModalFuncProps = {}) => {
+      const Confirm = () => {
+        const { modal } = App.useApp();
+        React.useEffect(() => {
+          modal.confirm({ [callback]: () => undefined, ...overrides });
+        }, [modal]);
+        return null;
+      };
+
+      render(
+        <ConfigProvider modal={{ [prop]: { size } }}>
+          <App>
+            <Confirm />
+          </App>
+        </ConfigProvider>,
+      );
+
+      return document.querySelector(`.ant-modal-confirm-btns ${selector}`);
     };
 
-    render(
-      <ConfigProvider modal={{ cancelButtonProps: { size: 'small' } }}>
-        <App>
-          <Confirm />
-        </App>
-      </ConfigProvider>,
-    );
+    it('uses the global button size', () => {
+      expect(renderConfirm('small')).toHaveClass('ant-btn-sm');
+    });
 
-    expect(
-      document.querySelector('.ant-modal-confirm-btns .ant-btn-default.ant-btn-sm'),
-    ).toBeTruthy();
+    it('prefers the local button size', () => {
+      expect(renderConfirm('large', { [prop]: { size: 'small' } })).toHaveClass('ant-btn-sm');
+    });
   });
 
-  it('should prefer cancelButtonProps prop over cancelButtonProps global config', () => {
+  it.each([
+    { method: 'info', icon: 'infoIcon' },
+    { method: 'success', icon: 'successIcon' },
+    { method: 'error', icon: 'errorIcon' },
+    { method: 'warning', icon: 'warningIcon' },
+  ] as const)('should be able to config $method icon', ({ method, icon }) => {
     const Confirm = () => {
       const { modal } = App.useApp();
       React.useEffect(() => {
-        modal.confirm({
-          cancelButtonProps: { size: 'small' },
-          onCancel: () => undefined,
-        });
-      }, []);
+        modal[method]({});
+      }, [modal]);
       return null;
     };
 
     render(
-      <ConfigProvider modal={{ cancelButtonProps: { size: 'large' } }}>
+      <ConfigProvider modal={{ [icon]: <span className="custom-icon">foobar</span> }}>
         <App>
           <Confirm />
         </App>
       </ConfigProvider>,
     );
-
-    expect(
-      document.querySelector('.ant-modal-confirm-btns .ant-btn-default.ant-btn-sm'),
-    ).toBeTruthy();
-  });
-
-  it('should support okButtonProps global config', () => {
-    const Confirm = () => {
-      const { modal } = App.useApp();
-      React.useEffect(() => {
-        modal.confirm({
-          onOk: () => undefined,
-        });
-      }, []);
-      return null;
-    };
-
-    render(
-      <ConfigProvider modal={{ okButtonProps: { size: 'small' } }}>
-        <App>
-          <Confirm />
-        </App>
-      </ConfigProvider>,
-    );
-
-    expect(
-      document.querySelector('.ant-modal-confirm-btns .ant-btn-primary.ant-btn-sm'),
-    ).toBeTruthy();
-  });
-
-  it('should prefer okButtonProps prop over okButtonProps global config', () => {
-    const Confirm = () => {
-      const { modal } = App.useApp();
-      React.useEffect(() => {
-        modal.confirm({
-          okButtonProps: { size: 'small' },
-          onOk: () => undefined,
-        });
-      }, []);
-      return null;
-    };
-
-    render(
-      <ConfigProvider modal={{ okButtonProps: { size: 'large' } }}>
-        <App>
-          <Confirm />
-        </App>
-      </ConfigProvider>,
-    );
-
-    expect(
-      document.querySelector('.ant-modal-confirm-btns .ant-btn-primary.ant-btn-sm'),
-    ).toBeTruthy();
-  });
-
-  it('should be able to config info icon', async () => {
-    const Confirm = () => {
-      const { modal } = App.useApp();
-      React.useEffect(() => {
-        modal.info({});
-      }, []);
-      return null;
-    };
-
-    render(
-      <ConfigProvider modal={{ infoIcon: <span className="custom-info-icon">foobar</span> }}>
-        <App>
-          <Confirm />
-        </App>
-      </ConfigProvider>,
-    );
-    expect(document.querySelector('.custom-info-icon')).toBeTruthy();
-  });
-
-  it('should be able to config success icon', async () => {
-    const Confirm = () => {
-      const { modal } = App.useApp();
-      React.useEffect(() => {
-        modal.success({});
-      }, []);
-      return null;
-    };
-
-    render(
-      <ConfigProvider modal={{ successIcon: <span className="custom-success-icon">foobar</span> }}>
-        <App>
-          <Confirm />
-        </App>
-      </ConfigProvider>,
-    );
-    expect(document.querySelector('.custom-success-icon')).toBeTruthy();
-  });
-
-  it('should be able to config error icon', async () => {
-    const Confirm = () => {
-      const { modal } = App.useApp();
-      React.useEffect(() => {
-        modal.error({});
-      }, []);
-      return null;
-    };
-
-    render(
-      <ConfigProvider modal={{ errorIcon: <span className="custom-error-icon">foobar</span> }}>
-        <App>
-          <Confirm />
-        </App>
-      </ConfigProvider>,
-    );
-    expect(document.querySelector('.custom-error-icon')).toBeTruthy();
+    expect(document.querySelector('.ant-modal-confirm .custom-icon')).toBeTruthy();
   });
 
   it('should not mutate the mask config object', async () => {
@@ -1365,24 +1343,5 @@ describe('Modal.confirm triggers callbacks correctly', () => {
     fireEvent.mouseDown(wrap);
     fireEvent.click(wrap);
     expect(onCancel).toHaveBeenCalled();
-  });
-
-  it('should be able to config warning icon', async () => {
-    const Confirm = () => {
-      const { modal } = App.useApp();
-      React.useEffect(() => {
-        modal.warning({});
-      }, []);
-      return null;
-    };
-
-    render(
-      <ConfigProvider modal={{ warningIcon: <span className="custom-warning-icon">foobar</span> }}>
-        <App>
-          <Confirm />
-        </App>
-      </ConfigProvider>,
-    );
-    expect(document.querySelector('.custom-warning-icon')).toBeTruthy();
   });
 });
