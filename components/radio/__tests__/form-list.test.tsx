@@ -122,3 +122,40 @@ it('preserves an explicit native submission key inside Form.List', () => {
   fireEvent.click(inputs[1]);
   expect(new FormData(container.querySelector('form')!).get('billing-method')).toBe('cash');
 });
+
+it('keeps custom control id label association and isolated FormData keys inside Form.List', () => {
+  const { container, getByText } = render(
+    <Form initialValues={{ billing: [{ method: 'card' }], shipping: [{ method: 'card' }] }}>
+      {['billing', 'shipping'].map((list) => (
+        <Form.List key={list} name={list}>
+          {(fields) =>
+            fields.map((field) => (
+              <Form.Item key={field.key} label={`${list} method`} name={[field.name, 'method']}>
+                <Radio.Group id={`custom-${list}-${field.name}`} options={['card', 'cash']} />
+              </Form.Item>
+            ))
+          }
+        </Form.List>
+      ))}
+    </Form>,
+  );
+
+  expect(getByText('billing method')).toHaveAttribute('for', 'custom-billing-0');
+  expect(getByText('shipping method')).toHaveAttribute('for', 'custom-shipping-0');
+
+  const groups = container.querySelectorAll('[role="radiogroup"]');
+  expect(groups[0]).toHaveAttribute('id', 'custom-billing-0');
+  expect(groups[1]).toHaveAttribute('id', 'custom-shipping-0');
+
+  const inputs = container.querySelectorAll('input');
+  fireEvent.click(inputs[3]);
+
+  expect(inputs[0]).toBeChecked();
+  expect(inputs[3]).toBeChecked();
+
+  const formData = new FormData(container.querySelector('form')!);
+  expect(Array.from(formData.entries())).toEqual([
+    ['["billing",0,"method"]', 'card'],
+    ['["shipping",0,"method"]', 'cash'],
+  ]);
+});
