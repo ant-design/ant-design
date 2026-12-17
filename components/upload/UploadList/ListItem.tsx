@@ -27,7 +27,7 @@ export interface ListItemProps {
   styles?: UploadSemanticAllType['styles'];
   locale: UploadLocale;
   file: UploadFile;
-  originalFile: UploadFile;
+  thumbUrl?: string;
   items: UploadFile[];
   listType?: UploadListType;
   isImgUrl?: (file: UploadFile) => boolean;
@@ -65,7 +65,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       locale,
       listType,
       file,
-      originalFile,
+      thumbUrl = file.thumbUrl,
       items,
       progress: progressProps,
       iconRender,
@@ -104,7 +104,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     const iconNode = iconRender(file);
     let icon = <div className={`${prefixCls}-icon`}>{iconNode}</div>;
     if (listType === 'picture' || listType === 'picture-card' || listType === 'picture-circle') {
-      if (mergedStatus === 'uploading' || (!file.thumbUrl && !file.url)) {
+      if (mergedStatus === 'uploading' || (!thumbUrl && !file.url)) {
         const uploadingClassName = clsx(`${prefixCls}-list-item-thumbnail`, {
           [`${prefixCls}-list-item-file`]: mergedStatus !== 'uploading',
         });
@@ -112,7 +112,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       } else {
         const thumbnail = isImgUrl?.(file) ? (
           <img
-            src={file.thumbUrl || file.url}
+            src={thumbUrl || file.url}
             alt={file.name}
             className={`${prefixCls}-list-item-image`}
             crossOrigin={file.crossOrigin}
@@ -127,7 +127,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
           <a
             className={aClassName}
             onClick={(e) => onPreview(file, e)}
-            href={file.url || file.thumbUrl}
+            href={file.url || thumbUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -145,9 +145,9 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     const linkProps =
       typeof file.linkProps === 'string' ? JSON.parse(file.linkProps) : file.linkProps;
 
-    const removeIcon = (isFunction(showRemoveIcon) ? showRemoveIcon(originalFile) : showRemoveIcon)
+    const removeIcon = (isFunction(showRemoveIcon) ? showRemoveIcon(file) : showRemoveIcon)
       ? actionIconRender(
-          (isFunction(customRemoveIcon) ? customRemoveIcon(originalFile) : customRemoveIcon) || (
+          (isFunction(customRemoveIcon) ? customRemoveIcon(file) : customRemoveIcon) || (
             <DeleteOutlined />
           ),
           () => onClose(file),
@@ -160,12 +160,12 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       : null;
 
     const downloadIcon =
-      (isFunction(showDownloadIcon) ? showDownloadIcon(originalFile) : showDownloadIcon) &&
+      (isFunction(showDownloadIcon) ? showDownloadIcon(file) : showDownloadIcon) &&
       mergedStatus === 'done'
         ? actionIconRender(
-            (isFunction(customDownloadIcon)
-              ? customDownloadIcon(originalFile)
-              : customDownloadIcon) || <DownloadOutlined />,
+            (isFunction(customDownloadIcon) ? customDownloadIcon(file) : customDownloadIcon) || (
+              <DownloadOutlined />
+            ),
             () => onDownload(file),
             prefixCls,
             locale.downloadFile,
@@ -181,7 +181,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       </span>
     );
 
-    const extraContent = isFunction(customExtra) ? customExtra(originalFile) : customExtra;
+    const extraContent = isFunction(customExtra) ? customExtra(file) : customExtra;
     const extra = isReactRenderable(extraContent) && (
       <span className={`${prefixCls}-list-item-extra`}>{extraContent}</span>
     );
@@ -228,10 +228,10 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     );
 
     const previewIcon =
-      (isFunction(showPreviewIcon) ? showPreviewIcon(originalFile) : showPreviewIcon) &&
-      (file.url || file.thumbUrl) ? (
+      (isFunction(showPreviewIcon) ? showPreviewIcon(file) : showPreviewIcon) &&
+      (file.url || thumbUrl) ? (
         <a
-          href={file.url || file.thumbUrl}
+          href={file.url || thumbUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => onPreview(file, e)}
@@ -239,7 +239,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
           aria-label={locale.previewFile || undefined}
         >
           {isFunction(customPreviewIcon)
-            ? customPreviewIcon(originalFile)
+            ? customPreviewIcon(file)
             : customPreviewIcon || <EyeOutlined />}
         </a>
       ) : null;
@@ -308,7 +308,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     return (
       <div className={clsx(`${prefixCls}-list-item-container`, className)} style={style} ref={ref}>
         {itemRender
-          ? itemRender(item, originalFile, items, {
+          ? itemRender(item, file, items, {
               download: onDownload.bind(null, file),
               preview: onPreview.bind(null, file) as any,
               remove: onClose.bind(null, file),

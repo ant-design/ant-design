@@ -38,7 +38,7 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
     iconRender,
     isImageUrl: customIsImageUrl,
     prefixCls: customizePrefixCls,
-    items: originalItems = [],
+    items = [],
     showPreviewIcon = true,
     showRemoveIcon = true,
     showDownloadIcon = false,
@@ -55,36 +55,21 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
     styles,
   } = props;
 
-  const frozenFiles = React.useRef(new WeakMap<UploadFile, UploadFile>());
-  const originalFiles = React.useRef(new WeakMap<UploadFile, UploadFile>());
-  const items = React.useMemo(
-    () =>
-      originalItems.map((file) => {
-        if (!Object.isFrozen(file)) {
-          return file;
-        }
-        let cachedFile = frozenFiles.current.get(file);
-        if (!cachedFile) {
-          cachedFile = {
-            ...file,
-            // Native File metadata is exposed through prototype accessors.
-            lastModified: file.lastModified,
-            lastModifiedDate: file.lastModifiedDate,
-            name: file.name,
-            size: file.size,
-            type: file.type,
-          };
-          frozenFiles.current.set(file, cachedFile);
-          originalFiles.current.set(cachedFile, file);
-        }
-        return cachedFile;
-      }),
-    [originalItems],
-  );
+  const frozenThumbUrls = React.useRef(new WeakMap<UploadFile, string>());
 
-  const getOriginalFile = (file: UploadFile) => originalFiles.current.get(file) ?? file;
+  const getThumbUrl = (file: UploadFile) =>
+    file.thumbUrl !== undefined ? file.thumbUrl : frozenThumbUrls.current.get(file);
+
+  const setThumbUrl = (file: UploadFile, thumbUrl: string) => {
+    if (Object.isFrozen(file)) {
+      frozenThumbUrls.current.set(file, thumbUrl);
+    } else {
+      file.thumbUrl = thumbUrl;
+    }
+  };
+
   const isImgUrl = (file: UploadFile) =>
-    customIsImageUrl ? customIsImageUrl(getOriginalFile(file)) : isImageUrl(file);
+    customIsImageUrl ? customIsImageUrl(file) : isImageUrl(file, getThumbUrl(file));
 
   const [, forceUpdate] = useForceUpdate();
   const [motionAppear, setMotionAppear] = React.useState(false);
@@ -98,14 +83,14 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
     (items || []).forEach((file) => {
       if (
         !(file.originFileObj instanceof File || (file.originFileObj as any) instanceof Blob) ||
-        file.thumbUrl !== undefined
+        getThumbUrl(file) !== undefined
       ) {
         return;
       }
-      file.thumbUrl = '';
+      setThumbUrl(file, '');
       previewFile?.(file.originFileObj as File).then((previewDataUrl: string) => {
         // Need append '' to avoid dead loop
-        file.thumbUrl = previewDataUrl || '';
+        setThumbUrl(file, previewDataUrl || '');
         forceUpdate();
       });
     });
@@ -121,24 +106,24 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
       return;
     }
     e?.preventDefault();
-    return onPreview(getOriginalFile(file));
+    return onPreview(file);
   };
 
   const onInternalDownload = (file: UploadFile) => {
     if (isFunction(onDownload)) {
-      onDownload(getOriginalFile(file));
+      onDownload(file);
     } else if (file.url) {
       window.open(file.url, '_blank', 'noopener');
     }
   };
 
   const onInternalClose = (file: UploadFile) => {
-    onRemove?.(getOriginalFile(file));
+    onRemove?.(file);
   };
 
   const internalIconRender = (file: UploadFile) => {
     if (iconRender) {
-      return iconRender(getOriginalFile(file), listType);
+      return iconRender(file, listType);
     }
     const isLoading = file.status === 'uploading';
     if (listType.startsWith('picture')) {
@@ -227,8 +212,8 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
             classNames={uploadListClassNames}
             styles={styles}
             file={file}
-            originalFile={getOriginalFile(file)}
-            items={originalItems}
+            thumbUrl={getThumbUrl(file)}
+            items={items}
             progress={progress}
             listType={listType}
             isImgUrl={isImgUrl}
