@@ -69,7 +69,8 @@ const GlobalLayout: React.FC = () => {
   const colorTheme = useColorPreference();
 
   // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
-  const resolvedTheme = useTheme(theme.find(isThemePreference) ?? colorTheme);
+  const activeColor = theme.find(isThemePreference);
+  const resolvedTheme = useTheme(activeColor ?? colorTheme);
 
   const isDark = resolvedTheme === 'dark';
 
@@ -114,7 +115,11 @@ const GlobalLayout: React.FC = () => {
   // 设置 data-prefers-color 属性，在绘制前执行以避免闪烁
   useLayoutEffect(() => {
     document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
-  }, [resolvedTheme]);
+    // Hydration 首次渲染仍使用服务端的亮色快照，等颜色偏好同步后再移除首屏样式。
+    if (activeColor) {
+      document.documentElement.removeAttribute('data-antd-initial-dark');
+    }
+  }, [resolvedTheme, activeColor]);
 
   // 主题初始化
   useEffect(() => {
