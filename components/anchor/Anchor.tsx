@@ -156,6 +156,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
   }
 
   const [links, setLinks] = React.useState<string[]>([]);
+  const [linkRegistrationVersion, setLinkRegistrationVersion] = React.useState(0);
   const [activeLink, setActiveLink] = React.useState<string | null>(null);
   const activeLinkRef = React.useRef<string | null>(activeLink);
   const rawActiveLinkRef = React.useRef<string | null>(activeLink);
@@ -204,6 +205,9 @@ const Anchor: React.FC<AnchorProps> = (props) => {
     if (newTargetOffset !== undefined) {
       linkTargetOffsetRef.current[link] = newTargetOffset;
     }
+    if (registrations.size > 1) {
+      setLinkRegistrationVersion((prev) => prev + 1);
+    }
 
     return () => {
       registrations.delete(registration);
@@ -219,6 +223,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
         } else {
           linkTargetOffsetRef.current[link] = remainingTargetOffset;
         }
+        setLinkRegistrationVersion((prev) => prev + 1);
       } else {
         linkRegistrationsRef.current.delete(link);
         setLinks((prev) => prev.filter((item) => item !== link));
@@ -416,7 +421,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
     return () => {
       scrollContainer?.removeEventListener('scroll', handleScroll);
     };
-  }, [dependencyListItem, getCurrentContainer, handleScroll]);
+  }, [dependencyListItem, getCurrentContainer, handleScroll, linkRegistrationVersion]);
 
   React.useEffect(() => {
     if (isFunction(getCurrentAnchor)) {
@@ -426,7 +431,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
 
   React.useEffect(() => {
     updateInk();
-  }, [anchorDirection, getCurrentAnchor, dependencyListItem, activeLink]);
+  }, [anchorDirection, getCurrentAnchor, dependencyListItem, activeLink, linkRegistrationVersion]);
 
   const memoizedContextValue = React.useMemo<AntAnchor>(
     () => ({
