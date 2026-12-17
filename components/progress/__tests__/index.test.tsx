@@ -242,7 +242,13 @@ describe('Progress', () => {
       });
 
       rerender(
-        <Progress type={type} steps={10} percent={70} success={{ percent: 40 }} gapDegree={75} />,
+        <Progress
+          type={type}
+          steps={{ count: 10 }}
+          percent={70}
+          success={{ percent: 40 }}
+          gapDegree={75}
+        />,
       );
       expect(container.querySelectorAll('svg.ant-progress-circle')).toHaveLength(1);
       container.querySelectorAll('svg.ant-progress-circle circle').forEach((step) => {

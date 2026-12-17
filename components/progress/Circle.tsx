@@ -42,11 +42,11 @@ interface SteppedCircleProps {
   strokeWidth: number;
   gapDegree?: number;
   gapPosition?: GapPosition;
-  successColor?: string;
+  successColor: string;
   activeColor?: string;
   railColor?: string;
-  classNames?: RcProgressProps['classNames'];
-  styles?: RcProgressProps['styles'];
+  classNames: NonNullable<RcProgressProps['classNames']>;
+  styles: NonNullable<RcProgressProps['styles']>;
 }
 
 // Render each step once with its final color because @rc-component/progress
@@ -70,28 +70,22 @@ const SteppedCircle: React.FC<SteppedCircleProps> = ({
   const perimeter = Math.PI * 2 * radius;
   const rotateDeg = gapDegree > 0 ? 90 + gapDegree / 2 : -90;
   const perimeterWithoutGap = perimeter * ((360 - gapDegree) / 360);
-  const positionDeg = gapDegree === 0 ? 0 : (GAP_POSITION_DEGREE[gapPosition] ?? 0);
+  const positionDeg = gapDegree === 0 ? 0 : GAP_POSITION_DEGREE[gapPosition];
 
   const activeSteps = Math.round(stepCount * (percent / 100));
   const successSteps = Math.round(stepCount * (successPercent / 100));
   const stepPtg = 100 / stepCount;
   const strokeDashoffset = ((100 - stepPtg) / 100) * perimeterWithoutGap + stepGap;
 
-  let stackPtg = 0;
-
   return (
     <svg
-      className={clsx(`${prefixCls}-circle`, classNames?.root)}
+      className={clsx(`${prefixCls}-circle`, classNames.root)}
       viewBox={`0 0 ${VIEW_BOX_SIZE} ${VIEW_BOX_SIZE}`}
-      style={styles?.root}
+      style={styles.root}
       role="presentation"
     >
       {Array.from({ length: stepCount }, (_, index) => {
-        const offsetDeg = (stackPtg / 100) * 360 * ((360 - gapDegree) / 360);
-        stackPtg +=
-          perimeterWithoutGap > 0
-            ? ((perimeterWithoutGap - strokeDashoffset + stepGap) * 100) / perimeterWithoutGap
-            : stepPtg;
+        const offsetDeg = ((index * stepPtg) / 100) * 360 * ((360 - gapDegree) / 360);
 
         let color: string | undefined;
         if (index < successSteps) {
@@ -115,7 +109,7 @@ const SteppedCircle: React.FC<SteppedCircleProps> = ({
         return (
           <circle
             key={index}
-            className={clsx(`${prefixCls}-circle-path`, classNames?.track)}
+            className={clsx(`${prefixCls}-circle-path`, classNames.track)}
             r={radius}
             cx={HALF_VIEW_BOX_SIZE}
             cy={HALF_VIEW_BOX_SIZE}
@@ -123,7 +117,7 @@ const SteppedCircle: React.FC<SteppedCircleProps> = ({
             opacity={1}
             style={{
               ...stepStyle,
-              ...styles?.track,
+              ...styles.track,
             }}
           />
         );
@@ -237,7 +231,7 @@ const Circle: React.FC<CircleProps> = (props) => {
           strokeWidth={strokeWidth}
           gapDegree={realGapDegree}
           gapPosition={gapPos}
-          successColor={typeof strokeColor[0] === 'string' ? strokeColor[0] : undefined}
+          successColor={strokeColor[0] as string}
           activeColor={typeof strokeColor[1] === 'string' ? strokeColor[1] : undefined}
           railColor={mergedRailColor}
           classNames={circleClassNames}
