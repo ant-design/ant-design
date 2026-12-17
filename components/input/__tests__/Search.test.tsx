@@ -164,6 +164,48 @@ describe('Input.Search', () => {
     expect(onSearch).toHaveBeenCalledWith('search text', expect.anything(), { source: 'input' });
   });
 
+  it('should support enterButtonProps for internal button', () => {
+    const onSearch = jest.fn();
+    const onButtonClick = jest.fn();
+    const { container } = render(
+      <Search
+        defaultValue="search text"
+        enterButton
+        enterButtonProps={{ 'aria-label': 'SearchButton', onClick: onButtonClick }}
+        onSearch={onSearch}
+      />,
+    );
+
+    const button = container.querySelector('button');
+
+    expect(button).toHaveAttribute('aria-label', 'SearchButton');
+
+    fireEvent.click(button!);
+
+    expect(onButtonClick).toHaveBeenCalledTimes(1);
+    expect(onSearch).toHaveBeenCalledTimes(1);
+    expect(onSearch).toHaveBeenCalledWith('search text', expect.anything(), { source: 'input' });
+  });
+
+  it('should merge function classNames and styles from enterButtonProps', () => {
+    const { getByRole } = render(
+      <Search
+        enterButton
+        variant="filled"
+        classNames={{ button: { root: 'search-button' } }}
+        styles={{ button: { root: { opacity: 0.8, paddingLeft: 12 } } }}
+        enterButtonProps={{
+          classNames: ({ props }) => ({ root: `button-${props.variant}` }),
+          styles: ({ props }) => ({ root: { opacity: props.variant === 'text' ? 0.5 : 1 } }),
+        }}
+      />,
+    );
+
+    const button = getByRole('button');
+    expect(button).toHaveClass('search-button', 'button-text');
+    expect(button).toHaveStyle({ opacity: 0.5, paddingLeft: '12px' });
+  });
+
   it('should trigger onSearch when click search button with customize button', () => {
     const onSearch = jest.fn();
     const { container } = render(
