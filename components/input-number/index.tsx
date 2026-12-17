@@ -40,6 +40,7 @@ export type InputNumberSemanticType = {
     suffix?: string;
     input?: string;
     actions?: string;
+    action?: string;
     clear?: string;
   };
   styles?: {
@@ -48,6 +49,7 @@ export type InputNumberSemanticType = {
     suffix?: React.CSSProperties;
     input?: React.CSSProperties;
     actions?: React.CSSProperties;
+    action?: React.CSSProperties;
     clear?: React.CSSProperties;
   };
 };

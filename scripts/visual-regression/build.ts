@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Readable } from 'node:stream';
-import { finished } from 'node:stream/promises';
+import { finished, pipeline } from 'node:stream/promises';
 import { diff } from '@blazediff/core';
 import chalk from 'chalk';
 import fse from 'fs-extra';
@@ -30,8 +30,16 @@ const compareScreenshots = async (
   currentImgPath: string,
   diffImagePath: string,
 ): Promise<number> => {
-  const baseImgBuf = await sharp(baseImgPath).toBuffer();
-  const currentImgBuf = await sharp(currentImgPath).toBuffer();
+  const [baseFile, currentFile] = await Promise.all([
+    fse.readFile(baseImgPath),
+    fse.readFile(currentImgPath),
+  ]);
+  if (baseFile.equals(currentFile)) {
+    return 0;
+  }
+
+  const baseImgBuf = await sharp(baseFile).toBuffer();
+  const currentImgBuf = await sharp(currentFile).toBuffer();
 
   const basePng = PNG.sync.read(baseImgBuf);
   const currentPng = PNG.sync.read(currentImgBuf);
@@ -70,7 +78,7 @@ const compareScreenshots = async (
 
   // if mismatched then write diff image
   if (result.count) {
-    diffPng.pack().pipe(fs.createWriteStream(diffImagePath));
+    await pipeline(diffPng.pack(), fs.createWriteStream(diffImagePath));
   }
 
   return result.count / (targetWidth * targetHeight);

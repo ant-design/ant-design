@@ -28,7 +28,7 @@ export const getColumnKey = <RecordType extends AnyObject = AnyObject>(
   if ('key' in column && isNonNullable(column.key)) {
     return column.key;
   }
-  if (column.dataIndex) {
+  if (isNonNullable(column.dataIndex) && column.dataIndex !== '') {
     return Array.isArray(column.dataIndex) ? column.dataIndex.join('.') : (column.dataIndex as Key);
   }
   return getColumnOriginPos(column) ?? defaultKey;
