@@ -21,5 +21,6 @@ beforeAll(() => {
 });
 
 extendTest('input', {
+  injectStyles: true, // TextArea autoSize measures padding and borders.
   skip: ['component-token.tsx'],
 });
