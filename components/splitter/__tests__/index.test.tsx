@@ -1142,6 +1142,41 @@ describe('Splitter', () => {
       },
     );
 
+    it.each([false, true] as const)(
+      'should keep previous layout when expanding panel bounds cannot be satisfied with reversed=%s',
+      async (reversed) => {
+        const onResize = jest.fn();
+        const onResizeEnd = jest.fn();
+        const onCollapse = jest.fn();
+        const items: PanelProps[] = [
+          { defaultSize: 0, min: 120, collapsible: true },
+          { defaultSize: 100, collapsible: true },
+        ];
+        const expectedSizes = reversed ? [100, 0] : [0, 100];
+        const expectedCollapsed = reversed ? [false, true] : [true, false];
+        const { container } = render(
+          <SplitterDemo
+            items={reversed ? [...items].reverse() : items}
+            onResize={onResize}
+            onResizeEnd={onResizeEnd}
+            onCollapse={onCollapse}
+          />,
+        );
+
+        await resizeSplitter();
+        fireEvent.click(
+          container.querySelector(`.ant-splitter-bar-collapse-${reversed ? 'start' : 'end'}`)!,
+        );
+
+        expect(onResize).toHaveBeenCalledWith(expectedSizes);
+        expect(onResizeEnd).toHaveBeenCalledWith(expectedSizes);
+        expect(onCollapse).toHaveBeenCalledWith(expectedCollapsed, expectedSizes);
+        container.querySelectorAll('.ant-splitter-panel').forEach((panel, index) => {
+          expect(panel).toHaveStyle({ flexBasis: `${expectedSizes[index]}px` });
+        });
+      },
+    );
+
     it('collapsible with min', async () => {
       const onResize = jest.fn();
       const onResizeEnd = jest.fn();
