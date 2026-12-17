@@ -1225,6 +1225,26 @@ describe('Splitter', () => {
       expect(onCollapse).toHaveBeenCalledWith([false, false], [50, 50]);
     });
 
+    it('should keep a collapsed panel inert until it is expanded', async () => {
+      const { getByRole } = render(
+        <SplitterDemo items={[{ collapsible: true, children: <input /> }, {}]} />,
+      );
+      await resizeSplitter();
+
+      const input = getByRole('textbox');
+      fireEvent.change(input, { target: { value: 'draft' } });
+
+      fireEvent.keyDown(getByRole('button', { name: 'Toggle start panel' }), { key: 'Enter' });
+      expect(input).toBeInTheDocument();
+      expect(input.closest('[inert]')).not.toBeNull();
+
+      const expand = getByRole('button', { name: 'Toggle end panel' });
+      expect(expand.closest('[inert]')).toBeNull();
+      fireEvent.keyDown(expand, { key: 'Enter' });
+      expect(input.closest('[inert]')).toBeNull();
+      expect(getByRole('textbox')).toHaveValue('draft');
+    });
+
     it('should apply transition when motion is true', async () => {
       const { container } = render(
         <SplitterDemo
