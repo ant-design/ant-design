@@ -102,6 +102,10 @@ export default function confirm(config: ModalFuncProps) {
   };
 
   const scheduleRender = (props: ConfirmDialogProps) => {
+    if (renderState === 'cancelled') {
+      return;
+    }
+
     clearTimeout(timeoutId);
 
     /**
