@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClockCircleOutlined } from '@ant-design/icons';
 import { ConfigProvider, Divider, Flex, Steps } from 'antd';
 import type { StepsProps } from 'antd';
 
@@ -30,6 +31,17 @@ const App: React.FC = () => {
     items,
   };
 
+  const customDotProps: StepsProps = {
+    ...sharedProps,
+    variant: 'filled',
+    items: [
+      { title: 'Start' },
+      { title: 'Review', icon: <ClockCircleOutlined /> },
+      { title: 'Done' },
+    ],
+    iconRender: (node) => <div>{node}</div>,
+  };
+
   const sharedPercentProps: StepsProps = {
     current,
     variant: 'outlined',
@@ -55,6 +67,11 @@ const App: React.FC = () => {
         <Steps {...sharedProps} orientation="vertical" size="small" />
       </Flex>
       <Steps {...sharedProps} type="dot" size="small" />
+      <Steps {...customDotProps} type="dot" />
+      <Flex wrap gap="large">
+        <Steps {...customDotProps} type="inline" />
+        <Steps {...customDotProps} type="inline" variant="outlined" />
+      </Flex>
       <Flex gap="medium">
         <Steps {...sharedProps} type="dot" size="small" orientation="vertical" />
         <Steps {...sharedProps} type="navigation" size="small" orientation="vertical" />
