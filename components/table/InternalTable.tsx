@@ -13,7 +13,7 @@ import {
   useSemanticRootStyle,
 } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
-import { isFunction, isNumber, isPlainObject } from '../_util/is';
+import { isFunction, isNumber, isPlainObject, isPrimitive } from '../_util/is';
 import type { Breakpoint } from '../_util/responsiveObserver';
 import scrollTo from '../_util/scrollTo';
 import type { AnyObject } from '../_util/type';
@@ -263,13 +263,6 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   const components = tableProps.components as RcTableProps<RecordType>['components'];
   const ariaProps = pickAttrs(tableProps, { aria: true }) as React.AriaAttributes;
   const hasAriaProps = Object.keys(ariaProps).length > 0;
-  const headerTableContext = React.useMemo<HeaderTableContextValue>(
-    () => ({
-      ariaProps,
-      component: components?.header?.table as React.ElementType | undefined,
-    }),
-    [ariaProps, components?.header?.table],
-  );
 
   const { locale: contextLocale, table } = React.useContext<ConfigConsumerProps>(ConfigContext);
 
@@ -636,32 +629,80 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   }
 
   // ========================== Components ==========================
-  const mergedComponents = React.useMemo<RcTableProps<RecordType>['components']>(() => {
-    let nextComponents = components;
+  const body = components?.body;
+  const customBody = isFunction(body);
+  const bodyCell = customBody ? undefined : body?.cell;
+  const WrappedCell = React.useMemo(
+    () =>
+      React.forwardRef<
+        HTMLElement,
+        React.ComponentPropsWithoutRef<'td'> & { 'data-table-tree-cell'?: boolean }
+      >(({ children, 'data-table-tree-cell': treeCell, ...props }, ref) => {
+        const Cell = bodyCell || (virtual ? 'div' : props.scope ? 'th' : 'td');
+        if (treeCell) {
+          const [controls, content] = children as [React.ReactNode, React.ReactNode];
+          if (controls || !isPrimitive(content)) {
+            children = (
+              <div data-table-tree-cell="">
+                {controls && <div>{controls}</div>}
+                <div>{content}</div>
+              </div>
+            );
+          }
+        }
+        return React.createElement(Cell, { ...props, ref }, children);
+      }),
+    [bodyCell, virtual],
+  );
 
-    if (hasAriaProps) {
-      nextComponents = {
-        ...nextComponents,
-        header: {
-          ...nextComponents?.header,
-          table: HeaderTable,
-        },
-      };
-    }
-
-    return {
-      ...nextComponents,
+  const mergedComponents = React.useMemo<RcTableProps<RecordType>['components']>(
+    () => ({
+      ...components,
+      ...(hasAriaProps && { header: { ...components?.header, table: HeaderTable } }),
+      body: customBody ? body : { ...body, cell: WrappedCell },
       ExpandIcon: MergedExpandIcon,
-    };
-  }, [components, hasAriaProps, MergedExpandIcon]);
+    }),
+    [components, hasAriaProps, customBody, body, WrappedCell, MergedExpandIcon],
+  );
 
   // ============================ Render ============================
+  const treeColumnIndex =
+    !customBody && expandType === 'nest' ? (mergedExpandable.expandIconColumnIndex ?? 0) : -1;
   const transformColumns = React.useCallback(
-    (innerColumns: ColumnsType<RecordType>): ColumnsType<RecordType> =>
-      transformTitleColumns(
+    (innerColumns: ColumnsType<RecordType>): ColumnsType<RecordType> => {
+      const columns = transformTitleColumns(
         transformSelectionColumns(transformFilterColumns(transformSorterColumns(innerColumns))),
-      ),
-    [transformSorterColumns, transformFilterColumns, transformSelectionColumns],
+      );
+      if (treeColumnIndex < 0) {
+        return columns;
+      }
+      let leafIndex = 0;
+      const markTreeCell = (
+        column: ColumnsType<RecordType>[number],
+      ): ColumnsType<RecordType>[number] => {
+        if ('children' in column && column.children.length) {
+          return { ...column, children: column.children.map(markTreeCell) };
+        }
+        if (leafIndex++ !== treeColumnIndex || column.ellipsis) {
+          return column;
+        }
+        return {
+          ...column,
+          onCell: (record, index) => ({
+            ...column.onCell?.(record, index),
+            'data-table-tree-cell': true,
+          }),
+        };
+      };
+      return columns.map(markTreeCell);
+    },
+    [
+      transformSorterColumns,
+      transformFilterColumns,
+      transformSelectionColumns,
+      transformTitleColumns,
+      treeColumnIndex,
+    ],
   );
 
   let topPaginationNode: React.ReactNode;
@@ -771,7 +812,7 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     <div ref={rootRef} className={wrappercls} style={mergedStyles.root}>
       <Spin spinning={false} {...spinProps}>
         {topPaginationNode}
-        <HeaderTableContext.Provider value={headerTableContext}>
+        <HeaderTableContext.Provider value={{ ariaProps, component: components?.header?.table }}>
           <TableComponent
             {...virtualProps}
             {...tableProps}
