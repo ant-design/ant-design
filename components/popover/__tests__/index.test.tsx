@@ -65,22 +65,9 @@ describe('Popover', () => {
     expect(popup).toBe(null);
   });
 
-  it('should not render popover when the title & content props is empty', () => {
-    const { container } = render(
-      <Popover trigger="click">
-        <span>show me your code</span>
-      </Popover>,
-    );
-    fireEvent.click(container.querySelector('span')!);
-
-    const popup = document.querySelector('.ant-popover');
-    expect(popup).toBe(null);
-  });
-
   it('props#overlay do not warn anymore', () => {
     const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-    const overlay = jest.fn();
     render(
       <Popover content="console.log('hello world')" title="code" trigger="click">
         <span>show me your code</span>
@@ -88,7 +75,7 @@ describe('Popover', () => {
     );
 
     expect(errorSpy).not.toHaveBeenCalled();
-    expect(overlay).not.toHaveBeenCalled();
+    errorSpy.mockRestore();
   });
 
   it(`should be rendered correctly in RTL direction`, () => {

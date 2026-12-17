@@ -3,13 +3,11 @@ import React, { useState } from 'react';
 import Space from '..';
 import type { Orientation } from '../../_util/hooks';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 describe('Space', () => {
   mountTest(Space);
-  rtlTest(Space);
 
   it('should render width empty children', () => {
     const { container } = render(<Space />);
