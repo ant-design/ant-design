@@ -273,6 +273,70 @@ describe('Tooltip', () => {
     expect(container.querySelector('.ant-tooltip-container')?.innerHTML).toBe('0');
   });
 
+  it.each([
+    { name: 'zero bigint', title: BigInt(0), expected: '0' },
+    { name: 'numeric zero', title: 0, expected: '0' },
+    { name: 'string zero', title: '0', expected: '0' },
+    { name: 'nonzero bigint', title: BigInt(1), expected: '1' },
+    { name: 'a function returning zero bigint', title: () => BigInt(0), expected: '0' },
+  ])('should display $name when uncontrolled', ({ title, expected }) => {
+    const { container } = render(
+      <Tooltip title={title} defaultOpen>
+        <div />
+      </Tooltip>,
+    );
+    expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe(expected);
+  });
+
+  it('should display zero bigint when controlled', () => {
+    const { container } = render(
+      <Tooltip title={BigInt(0)} open>
+        <div />
+      </Tooltip>,
+    );
+    expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe('0');
+  });
+
+  it('should open and close with zero bigint on hover', async () => {
+    const onOpenChange = jest.fn();
+    const { container } = render(
+      <Tooltip
+        title={BigInt(0)}
+        mouseEnterDelay={0}
+        mouseLeaveDelay={0}
+        onOpenChange={onOpenChange}
+      >
+        <button type="button">Trigger</button>
+      </Tooltip>,
+    );
+    const button = container.querySelector('button')!;
+
+    fireEvent.mouseEnter(button);
+    await waitFakeTimer();
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    expect(isTooltipOpen()).toBeTruthy();
+    expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe('0');
+
+    fireEvent.mouseLeave(button);
+    await waitFakeTimer();
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(isTooltipOpen()).toBeFalsy();
+  });
+
+  it.each([
+    { name: 'numeric zero', title: 0, expected: '0' },
+    { name: 'zero bigint', title: BigInt(0), expected: '0' },
+    { name: 'nonzero bigint', title: BigInt(1), expected: 'Overlay' },
+    { name: 'a title function', title: () => BigInt(0), expected: 'Overlay' },
+  ])('should keep overlay precedence for $name', ({ title, expected }) => {
+    const { container } = render(
+      <Tooltip title={title} overlay="Overlay" open>
+        <div />
+      </Tooltip>,
+    );
+    expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe(expected);
+  });
+
   it('autoAdjustOverflow should be object or undefined', () => {
     expect(() => {
       render(

@@ -262,7 +262,8 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
   // ============================== Open ==============================
   const [open, setOpen] = useControlledState(props.defaultOpen ?? false, props.open);
 
-  const noTitle = !title && !overlay && title !== 0; // overlay for old version compatibility
+  const isZeroTitle = title === 0 || (typeof title === 'bigint' && String(title) === '0');
+  const noTitle = !title && !overlay && !isZeroTitle; // overlay for old version compatibility
 
   const onInternalOpenChange = (nextOpen: boolean) => {
     setOpen(noTitle ? false : nextOpen);
@@ -286,11 +287,11 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
   }, [mergedArrow, builtinPlacements, token, mergedShowArrow, autoAdjustOverflow]);
 
   const memoOverlay = React.useMemo<TooltipProps['overlay']>(() => {
-    if (title === 0) {
+    if (isZeroTitle) {
       return title;
     }
     return overlay || title || '';
-  }, [overlay, title]);
+  }, [isZeroTitle, overlay, title]);
 
   const memoOverlayWrapper = (
     <ContextIsolator space form>
