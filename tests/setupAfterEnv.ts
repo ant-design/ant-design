@@ -29,7 +29,7 @@ type SnapshotTarget = HTMLElement | DocumentFragment | HTMLCollection | NodeList
 function cleanup(node: Node) {
   // Normalize React 18 & 19 diff: React 18 always renders `value=""` on
   // checkbox/radio inputs without a value prop, while React 19 omits it.
-  // Remove it from the clone so snapshots match across both versions.
+  // Remove it so snapshots match across both versions.
   if (
     node instanceof HTMLInputElement &&
     (node.type === 'checkbox' || node.type === 'radio') &&
@@ -38,7 +38,7 @@ function cleanup(node: Node) {
     node.removeAttribute('value');
   }
 
-  // Walk the clone once without rebuilding each subtree or merging adjacent text.
+  // Walk the tree once without rebuilding each subtree or merging adjacent text.
   let child = node.firstChild;
   while (child) {
     const next = child.nextSibling;
@@ -51,12 +51,12 @@ function cleanup(node: Node) {
     }
     child = next;
   }
-  return node;
 }
 
-function normalizeSegmentedChecked(node: Node | Node[]) {
-  const roots: Node[] = Array.isArray(node) ? node : [node];
+function formatHTML(nodes: Node | Node[]) {
+  const roots = Array.isArray(nodes) ? nodes : [nodes];
   roots.forEach((root) => {
+    cleanup(root);
     const rootEl = root as HTMLElement;
     if (!isFunction(rootEl.querySelectorAll)) {
       return;
@@ -70,19 +70,8 @@ function normalizeSegmentedChecked(node: Node | Node[]) {
       }
     });
   });
-}
 
-function formatHTML(nodes: SnapshotTarget) {
-  let cloneNodes: Node | Node[];
-  if (Array.isArray(nodes) || nodes instanceof HTMLCollection || nodes instanceof NodeList) {
-    cloneNodes = Array.from(nodes).map((node) => cleanup(node.cloneNode(true)));
-  } else {
-    cloneNodes = cleanup(nodes.cloneNode(true));
-  }
-
-  normalizeSegmentedChecked(cloneNodes);
-
-  const htmlContent = format(cloneNodes, {
+  const htmlContent = format(nodes, {
     plugins: [plugins.DOMCollection, plugins.DOMElement],
   });
 
@@ -118,7 +107,15 @@ expect.addSnapshotSerializer({
       element instanceof DocumentFragment ||
       element instanceof HTMLCollection ||
       (Array.isArray(element) && element[0] instanceof HTMLElement)),
-  print: (element) => formatHTML(element as SnapshotTarget),
+  print: (element) => {
+    // Only live DOM needs a copy. Demo HTML is parsed into a temporary container.
+    const nodes = element as SnapshotTarget;
+    return formatHTML(
+      nodes instanceof Node
+        ? nodes.cloneNode(true)
+        : Array.from(nodes, (node) => node.cloneNode(true)),
+    );
+  },
 });
 
 /** Demo Test only accept render as SSR to make sure align with both `server` & `client` side */
@@ -143,6 +140,6 @@ expect.addSnapshotSerializer({
       }
     });
 
-    return formatHTML((children.length > 1 ? children : children[0]) as SnapshotTarget);
+    return formatHTML(children.length > 1 ? children : children[0]);
   },
 });
