@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect } from 'react';
 import {
   createCache,
   extractStyle,
@@ -18,10 +18,9 @@ import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
 import useLayoutState from '../../hooks/useLayoutState';
 import useLocalStorage from '../../hooks/useLocalStorage';
-import useTheme from '../../hooks/useTheme';
-import type { Theme, ThemePreference } from '../../hooks/useTheme';
+import useTheme, { isThemePreference, useColorPreference } from '../../hooks/useTheme';
+import type { Theme } from '../../hooks/useTheme';
 import { getBannerData } from '../../pages/index/components/util';
-import { ANT_DESIGN_SITE_THEME } from '../common/ThemeSwitch';
 import type { ThemeName } from '../common/ThemeSwitch';
 import SiteThemeProvider from '../SiteThemeProvider';
 import type { SimpleComponentClassNames, SiteContextProps, SiteState } from '../slots/SiteContext';
@@ -39,26 +38,17 @@ if (typeof window !== 'undefined') {
   }
 }
 
-const isColorTheme = (value?: string): value is ThemePreference => {
-  return value === 'light' || value === 'dark' || value === 'auto';
+// 暗色算法由 resolvedTheme 决定，已包含 auto 跟随系统的情况。
+const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
+  const algorithms: MappingAlgorithm[] = [];
+  if (themes.includes('compact')) {
+    algorithms.push(antdTheme.compactAlgorithm);
+  }
+  if (resolvedTheme === 'dark') {
+    algorithms.push(antdTheme.darkAlgorithm);
+  }
+  return algorithms;
 };
-
-const getAlgorithm = (themes: ThemeName[] = [], resolvedTheme: Theme) =>
-  themes
-    .map((theme) => {
-      // auto 模式下根据系统主题切换
-      if (theme === 'auto' && resolvedTheme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'compact') {
-        return antdTheme.compactAlgorithm;
-      }
-      return null as unknown as MappingAlgorithm;
-    })
-    .filter(Boolean);
 
 const GlobalLayout: React.FC = () => {
   const outlet = useOutlet();
@@ -72,20 +62,14 @@ const GlobalLayout: React.FC = () => {
       dynamicTheme: undefined,
     });
 
-  const [storedTheme] = useLocalStorage<ThemeName | undefined>(ANT_DESIGN_SITE_THEME, {
-    initialValue: undefined,
-  });
-
   const [bannerLastTime] = useLocalStorage<string | undefined>(ANT_DESIGN_NOT_SHOW_BANNER, {
     initialValue: undefined,
   });
 
-  // 颜色模式优先级：URL Query > Local Storage > auto。
-  const urlColor = searchParams.getAll('theme').find((t) => t === 'light' || t === 'dark');
+  const colorTheme = useColorPreference();
 
-  const colorTheme = urlColor || (isColorTheme(storedTheme) ? storedTheme : 'auto');
-
-  const resolvedTheme = useTheme(theme.find(isColorTheme) ?? 'light');
+  // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
+  const resolvedTheme = useTheme(theme.find(isThemePreference) ?? colorTheme);
 
   const isDark = resolvedTheme === 'dark';
 
@@ -127,8 +111,8 @@ const GlobalLayout: React.FC = () => {
     [searchParams, setSearchParams],
   );
 
-  // 设置 data-prefers-color 属性
-  useEffect(() => {
+  // 设置 data-prefers-color 属性，在绘制前执行以避免闪烁
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
   }, [resolvedTheme]);
 
