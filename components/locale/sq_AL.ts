@@ -163,7 +163,6 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Një ngjyrë',
     gradientColor: 'Ngjyrë gradient',
-    clear: 'Pastro ngjyrën',
   },
   Input: {
     otpCell: 'Karakteri ${index} nga ${total}',

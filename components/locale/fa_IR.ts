@@ -163,7 +163,6 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'تک‌رنگ',
     gradientColor: 'گرادینت',
-    clear: 'پاک کردن رنگ',
   },
   Input: {
     otpCell: 'کاراکتر ${index} از ${total}',

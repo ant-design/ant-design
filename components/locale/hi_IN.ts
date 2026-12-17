@@ -163,7 +163,6 @@ const localeValues: Locale = {
     transparent: 'पारदर्शी',
     singleColor: 'एकल रंग',
     gradientColor: 'ग्रेडिएंट रंग',
-    clear: 'रंग साफ़ करें',
   },
 };
 

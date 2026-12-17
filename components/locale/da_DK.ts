@@ -163,7 +163,6 @@ const localeValues: Locale = {
     transparent: 'Gennemsigtig',
     singleColor: 'Enkelt farve',
     gradientColor: 'Gradient farve',
-    clear: 'Ryd farve',
   },
   Input: {
     otpCell: 'Tegn ${index} af ${total}',

@@ -164,7 +164,6 @@ const localeValues: Locale = {
     transparent: 'Lut sinar',
     singleColor: 'Warna tunggal',
     gradientColor: 'Warna gradien',
-    clear: 'Kosongkan warna',
   },
   Input: {
     otpCell: 'Aksara ${index} daripada ${total}',

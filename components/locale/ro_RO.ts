@@ -163,7 +163,6 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'O singură culoare',
     gradientColor: 'Culoare gradient',
-    clear: 'Șterge culoarea',
   },
   Input: {
     otpCell: 'Caracterul ${index} din ${total}',

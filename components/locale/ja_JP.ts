@@ -163,7 +163,6 @@ const localeValues: Locale = {
     transparent: '透明',
     singleColor: '単色',
     gradientColor: 'グラデーション',
-    clear: '色をクリア',
   },
   Input: {
     otpCell: '${total}文字中の${index}文字目',

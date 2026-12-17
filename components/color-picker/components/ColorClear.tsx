@@ -50,7 +50,7 @@ const ColorClear: FC<ColorClearProps> = ({
   return (
     <div
       role="button"
-      aria-label={locale.clear}
+      aria-label={locale.clear ?? 'Clear color'}
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : 0}
       className={clsx(`${prefixCls}-clear`, className, {

@@ -163,7 +163,6 @@ const localeValues: Locale = {
     transparent: 'Прозрачный',
     singleColor: 'Один цвет',
     gradientColor: 'Градиент',
-    clear: 'Очистить цвет',
   },
   Input: {
     otpCell: 'Символ ${index} из ${total}',
