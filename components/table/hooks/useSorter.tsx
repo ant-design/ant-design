@@ -488,14 +488,12 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
       if (multipleMode === null) {
         patchStates(state);
 
-        if (state.sortOrder) {
-          if (state.multiplePriority === false) {
-            validate = false;
-          } else {
-            multipleMode = true;
-          }
+        if (state.multiplePriority === false) {
+          validate = false;
+        } else {
+          multipleMode = true;
         }
-      } else if (multipleMode && state.multiplePriority !== false) {
+      } else if (state.multiplePriority !== false) {
         patchStates(state);
       } else {
         validate = false;

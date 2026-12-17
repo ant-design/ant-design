@@ -951,38 +951,29 @@ describe('ConfigProvider support style and className props', () => {
     expect(element).toHaveStyle({ backgroundColor: 'rgb(255, 0, 0)' });
   });
 
-  it('Should Alert className works', () => {
-    const { container, rerender } = render(
+  it('applies Alert className and the close button label with either closeIcon source', () => {
+    const closeIcon = <span>cp-test-icon</span>;
+    const { container, getByRole, rerender } = render(
       <ConfigProvider
-        alert={{
-          className: 'test-class',
-          closeIcon: <span className="cp-test-icon">cp-test-icon</span>,
-          closable: { 'aria-label': 'close' },
-        }}
+        alert={{ className: 'test-class', closeIcon, closable: { 'aria-label': 'close' } }}
       >
         <Alert title="Test Message" />
       </ConfigProvider>,
     );
-    expect(container.querySelector<HTMLDivElement>('.ant-alert')).toHaveClass('test-class');
-    expect(container.querySelector<HTMLSpanElement>('.ant-alert .cp-test-icon')).toBeTruthy();
-    expect(container.querySelectorAll('*[aria-label="close"]')).toBeTruthy();
+    const checkCloseButton = (name: string) => {
+      expect(container.querySelector('.ant-alert')).toHaveClass('test-class');
+      expect(getByRole('button', { name })).toHaveTextContent('cp-test-icon');
+    };
+    checkCloseButton('close');
+
     rerender(
       <ConfigProvider
-        alert={{
-          className: 'test-class',
-          closable: {
-            'aria-label': 'close',
-            closeIcon: <span className="cp-test-icon">cp-test-icon</span>,
-          },
-        }}
+        alert={{ className: 'test-class', closable: { 'aria-label': 'dismiss', closeIcon } }}
       >
         <Alert title="Test Message" />
       </ConfigProvider>,
     );
-
-    expect(container.querySelector<HTMLDivElement>('.ant-alert')).toHaveClass('test-class');
-    expect(container.querySelector<HTMLSpanElement>('.ant-alert .cp-test-icon')).toBeTruthy();
-    expect(container.querySelectorAll('*[aria-label="close"]')).toBeTruthy();
+    checkCloseButton('dismiss');
   });
 
   it('Should Alert style works', () => {
@@ -1619,6 +1610,21 @@ describe('ConfigProvider support style and className props', () => {
     expect(container.querySelector('.ant-timeline')).toHaveStyle(
       'color: rgb(255, 0, 0); font-size: 16px;',
     );
+  });
+
+  // https://github.com/ant-design/ant-design/issues/59733
+  it('Should not apply Steps className & style to Timeline', () => {
+    const { container } = render(
+      <ConfigProvider
+        steps={{ className: 'config-provider-steps', style: { color: 'rgb(255, 0, 0)' } }}
+      >
+        <Timeline items={[{ children: 'test item' }]} />
+      </ConfigProvider>,
+    );
+
+    const timeline = container.querySelector('.ant-timeline');
+    expect(timeline).not.toHaveClass('config-provider-steps');
+    expect(timeline).not.toHaveStyle({ color: 'rgb(255, 0, 0)' });
   });
 
   it('Should Transfer className works', () => {

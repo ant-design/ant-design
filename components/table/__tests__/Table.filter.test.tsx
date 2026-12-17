@@ -304,39 +304,15 @@ describe('Table.filter', () => {
     expect(renderSelectedKeys).toEqual([43]);
   });
 
-  describe('filterDropdownOpen & filterDropdownVisible', () => {
-    function test(propName: string) {
-      it(`can be controlled by ${propName}`, () => {
-        const { container, rerender } = render(
-          createTable({
-            columns: [
-              {
-                ...column,
-                filterDropdownOpen: true,
-              },
-            ],
-          }),
-        );
+  it('can be controlled by filterDropdownOpen', () => {
+    const getTable = (filterDropdownOpen: boolean) =>
+      createTable({ columns: [{ ...column, filterDropdownOpen }] });
 
-        expect(container.querySelector('.ant-dropdown-open')).toBeTruthy();
+    const { container, rerender } = render(getTable(true));
+    expect(container.querySelector('.ant-dropdown-open')).toBeTruthy();
 
-        rerender(
-          createTable({
-            columns: [
-              {
-                ...column,
-                filterDropdownOpen: false,
-              },
-            ],
-          }),
-        );
-
-        expect(container.querySelector('.ant-dropdown-open')).toBeFalsy();
-      });
-    }
-
-    test('filterDropdownOpen');
-    test('filterDropdownVisible');
+    rerender(getTable(false));
+    expect(container.querySelector('.ant-dropdown-open')).toBeFalsy();
   });
 
   it('if the filter is visible it should ignore the selectedKeys changes', () => {
@@ -358,19 +334,9 @@ describe('Table.filter', () => {
 
     const { container, rerender } = render(createTable(tableProps));
 
-    const checkboxList = container
-      ?.querySelector('.ant-table-filter-dropdown')
-      ?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
-    expect(checkboxList?.length).toBeTruthy();
-    checkboxList?.forEach((checkbox) => {
-      expect((checkbox as any)?.checkbox).toBeFalsy();
-    });
-
-    fireEvent.click(
-      container
-        .querySelector('.ant-table-filter-dropdown')
-        ?.querySelector('input[type="checkbox"]')!,
-    );
+    const checkbox = container.querySelector('.ant-table-filter-dropdown input[type="checkbox"]')!;
+    expect(checkbox).not.toBeChecked();
+    fireEvent.click(checkbox);
     fireEvent.click(
       container
         ?.querySelector('.ant-table-filter-dropdown')
@@ -576,6 +542,165 @@ describe('Table.filter', () => {
         ?.querySelector('.ant-table-filter-dropdown')
         ?.querySelectorAll<HTMLInputElement>('.ant-checkbox-input')[0]?.checked,
     ).toBe(false);
+  });
+
+  it('keeps numeric and boolean default filters when sorting', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <Table
+        dataSource={[{ key: 1, name: 'Lucy' }]}
+        columns={[
+          {
+            key: 'status',
+            filters: [
+              { text: 'Zero', value: 0 },
+              { text: 'False', value: false },
+            ],
+            defaultFilteredValue: [0, false],
+          },
+          { dataIndex: 'name', sorter: true },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ status: [0, false] });
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    expect(container.querySelectorAll('.ant-dropdown-menu-item-selected')).toHaveLength(2);
+  });
+
+  it('keeps default filter types while options are loading or incomplete', () => {
+    const getTable = (filters: ColumnFilterItem[]) =>
+      createTable({
+        columns: [
+          {
+            dataIndex: 'name',
+            filters,
+            defaultFilteredValue: [0, false],
+            onFilter: (value, record) => value === record.status,
+          },
+        ],
+        dataSource: [
+          { key: 0, name: 'Jack', status: 0 },
+          { key: 1, name: 'Lucy', status: false },
+          { key: 2, name: 'Tom', status: '0' },
+        ],
+      });
+    const { container, rerender } = render(getTable([]));
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy']);
+
+    rerender(getTable([{ text: 'Zero', value: 0 }]));
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy']);
+
+    // The boolean option is still missing when the user adds a string filter.
+    rerender(
+      getTable([
+        { text: 'Zero', value: 0 },
+        { text: 'String', value: '0' },
+      ]),
+    );
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    fireEvent.click(container.querySelectorAll('.ant-dropdown-menu-item')[1]);
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom']);
+  });
+
+  it('distinguishes numeric and string filters when sorting and changing the selection', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      createTable({
+        dataSource: [
+          { key: 0, name: 'Jack', status: 0 },
+          { key: 1, name: 'Lucy', status: '0' },
+        ],
+        columns: [
+          {
+            dataIndex: 'name',
+            filters: [
+              { text: 'String', value: '0' },
+              { text: 'Number', value: 0 },
+            ],
+            defaultFilteredValue: [0],
+            onFilter: (value, record) => value === record.status,
+            sorter: true,
+          },
+        ],
+        onChange,
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ name: [0] });
+    expect(renderedNames(container)).toEqual(['Jack']);
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    const items = container.querySelectorAll('.ant-dropdown-menu-item');
+    expect(items[0].querySelector('input')!.checked).toBe(false);
+    expect(items[1].querySelector('input')!.checked).toBe(true);
+    fireEvent.click(items[0]);
+    fireEvent.click(items[1]);
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+
+    expect(renderedNames(container)).toEqual(['Lucy']);
+    expect(onChange.mock.calls[1][1]).toEqual({ name: ['0'] });
+  });
+
+  it('keeps a controlled boolean distinct from its string in tree filters', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      createTable({
+        columns: [
+          {
+            dataIndex: 'name',
+            filters: [
+              { text: 'String', value: 'false' },
+              { text: 'Boolean', value: false },
+            ],
+            filteredValue: [false],
+            filterMode: 'tree',
+          },
+        ],
+        onChange,
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    const items = container.querySelectorAll('.ant-tree-checkbox');
+    expect(items[0]).not.toHaveClass('ant-tree-checkbox-checked');
+    expect(items[1]).toHaveClass('ant-tree-checkbox-checked');
+    fireEvent.click(items[0]);
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ name: ['false', false] });
+  });
+
+  it('keeps filtering and sorting when a column with dataIndex 0 moves', () => {
+    const onChange = jest.fn();
+    const name: ColumnType<string[]> = {
+      dataIndex: 0,
+      filters: [{ text: 'Starts with J', value: 'J' }],
+      defaultFilteredValue: ['J'],
+      onFilter: (value, row) => row[0].startsWith(String(value)),
+      sorter: (a, b) => a[0].localeCompare(b[0]),
+    };
+    const city = { dataIndex: 1 };
+    const props = {
+      dataSource: [
+        ['Jerry', 'Paris'],
+        ['Lucy', 'Tokyo'],
+        ['Jack', 'London'],
+      ],
+      rowKey: (row: string[]) => row[0],
+      onChange,
+    };
+    const { container, rerender } = render(createTable({ ...props, columns: [city, name] }));
+
+    fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ 0: ['J'] });
+
+    rerender(createTable({ ...props, columns: [name, city] }));
+    expect(renderedNames(container)).toEqual(['Jack', 'Jerry']);
   });
 
   it('can read defaults from defaultFilteredValue', () => {
@@ -1972,17 +2097,13 @@ describe('Table.filter', () => {
 
     const { container } = render(<App />);
 
-    expect(container.querySelector('.ant-table-tbody .ant-table-cell')?.textContent).toBe(
-      `${32}`,
-    );
+    expect(container.querySelector('.ant-table-tbody .ant-table-cell')?.textContent).toBe(`${32}`);
     fireEvent.click(container.querySelector('.ant-dropdown-trigger.ant-table-filter-trigger')!);
     fireEvent.click(container.querySelector('.ant-dropdown-menu-item')!);
     fireEvent.click(
       container.querySelector('.ant-btn.ant-btn-color-primary.ant-btn-variant-solid.ant-btn-sm')!,
     );
-    expect(container.querySelector('.ant-table-tbody .ant-table-cell')?.textContent).toBe(
-      `${66}`,
-    );
+    expect(container.querySelector('.ant-table-tbody .ant-table-cell')?.textContent).toBe(`${66}`);
   });
 
   it('Columns with filters should filter correctly after reset it.', () => {
@@ -3048,47 +3169,41 @@ describe('Table.filter', () => {
     expect(renderedNames(container)).toEqual(['Jack']);
   });
 
-  it('changes to table data should not reset the filter dropdown state being changed by a user', () => {
+  it('keeps unconfirmed filters when table data changes while the dropdown is open', () => {
+    const onChange = jest.fn();
     const tableProps = {
-      key: 'stabletable',
+      onChange,
       rowKey: 'name',
       dataSource: [],
       columns: [
         {
           title: 'Name',
           dataIndex: 'name',
-          filteredValue: [], // User is controlling filteredValue. It begins with no items checked.
+          filteredValue: [],
           filters: [{ text: 'J', value: 'J' }],
-          onFilter: (value: any, record: any) => record.name.includes(value),
+          onFilter: filterFn,
         },
       ],
     };
 
     const { container, rerender } = render(createTable(tableProps));
+    const getCheckbox = () =>
+      container.querySelector('.ant-table-filter-dropdown input[type="checkbox"]')!;
 
-    // User opens filter Dropdown.
-    fireEvent.click(container.querySelector('.ant-dropdown-trigger.ant-table-filter-trigger')!);
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    expect(getCheckbox()).not.toBeChecked();
+    fireEvent.click(getCheckbox());
+    expect(getCheckbox()).toBeChecked();
 
-    // There is one checkbox and it begins unchecked.
-    expect(container.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).toBe(
-      false,
-    );
-
-    // User checks it.
-    fireEvent.click(container.querySelector('input[type="checkbox"]')!);
-
-    // The checkbox is now checked.
-    expect(container.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).toBe(
-      true,
-    );
-    fireEvent.click(container.querySelector('.ant-btn-primary')!);
-    // Table data changes while the dropdown is open and a user is setting filters.
     rerender(createTable({ ...tableProps, dataSource: [{ name: 'Foo' }] }));
+    expect(renderedNames(container)).toEqual(['Foo']);
+    expect(container.querySelector('.ant-table-filter-trigger')).toHaveClass('ant-dropdown-open');
+    expect(getCheckbox()).toBeChecked();
+    expect(onChange).not.toHaveBeenCalled();
 
-    // The checkbox is still checked.
-    expect(container.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).toBe(
-      true,
-    );
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0][1]).toEqual({ name: ['J'] });
   });
 
   it('should not crash when filterDropdown is boolean', () => {
@@ -3285,13 +3400,17 @@ describe('Table.filter', () => {
       const { container, rerender } = render(getTable(['boy']));
 
       await waitFor(() => {
-        expect(container.querySelectorAll<HTMLInputElement>('input[type="radio"]')[0]).toBeChecked();
+        expect(
+          container.querySelectorAll<HTMLInputElement>('input[type="radio"]')[0],
+        ).toBeChecked();
       });
 
       rerender(getTable(['girl']));
 
       await waitFor(() => {
-        expect(container.querySelectorAll<HTMLInputElement>('input[type="radio"]')[1]).toBeChecked();
+        expect(
+          container.querySelectorAll<HTMLInputElement>('input[type="radio"]')[1],
+        ).toBeChecked();
       });
     });
 
