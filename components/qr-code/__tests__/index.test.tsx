@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 
 import QRCode from '..';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import type { QRCodeProps } from '../interface';
 
 describe('QRCode test', () => {
-  mountTest(() => <QRCode value="" />);
-  rtlTest(() => <QRCode value="" />);
+  mountTest(() => <QRCode value="test" />);
 
   it('should support nativeElement ref', () => {
     const ref = React.createRef<React.ComponentRef<typeof QRCode>>();
@@ -23,13 +22,15 @@ describe('QRCode test', () => {
     expect(container).toMatchSnapshot();
   });
 
-  it('should render `null` and console Error when value not exist', () => {
+  it.each(['', undefined])('warns and renders nothing for value %p', (value) => {
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    const { container } = render(<QRCode value={undefined as unknown as string} />);
-    expect(container.firstChild).toBe(null);
-    expect(container.firstChild).toMatchSnapshot();
-    expect(errSpy).toHaveBeenCalledWith('Warning: [antd: QRCode] need to receive `value` props');
-    errSpy.mockRestore();
+    try {
+      const { container } = render(<QRCode value={value as string} />);
+      expect(container).toBeEmptyDOMElement();
+      expect(errSpy).toHaveBeenCalledWith('Warning: [antd: QRCode] need to receive `value` props');
+    } finally {
+      errSpy.mockRestore();
+    }
   });
 
   it('support custom icon', () => {
@@ -44,13 +45,17 @@ describe('QRCode test', () => {
     expect(canvas.height).toBe(100);
   });
 
-  it('support refresh', () => {
+  it('supports refreshing an expired code in RTL', () => {
     const refresh = jest.fn();
-    const { container } = render(<QRCode value="test" status="expired" onRefresh={refresh} />);
-    fireEvent.click(
-      container?.querySelector<HTMLButtonElement>('.ant-qrcode button.ant-btn-link')!,
+    const { getByRole } = render(
+      <ConfigProvider direction="rtl">
+        <QRCode value="test" status="expired" onRefresh={refresh} />
+      </ConfigProvider>,
     );
-    expect(refresh).toHaveBeenCalled();
+    const button = getByRole('button');
+    expect(button).toHaveClass('ant-btn-link', 'ant-btn-rtl');
+    fireEvent.click(button);
+    expect(refresh).toHaveBeenCalledTimes(1);
   });
 
   it('support click', () => {
@@ -163,39 +168,18 @@ describe('QRCode test', () => {
     expect(container).toMatchSnapshot();
   });
 
-  it('should pass aria and data props to qrcode element', () => {
-    const { container } = render(<QRCode value="test" aria-label="Test QR Code" />);
-    const qrcodeElement = container.querySelector('.ant-qrcode canvas');
-    expect(qrcodeElement).toHaveAttribute('aria-label', 'Test QR Code');
-  });
-
-  it('should not pass other props to qrcode element', () => {
-    const { container } = render(
-      <QRCode
-        value="test"
-        aria-label="Test QR Code"
-        title="qr-title" // This prop should not be passed to canvas
-      />,
-    );
-
-    const qrcodeElement = container.querySelector('.ant-qrcode canvas');
-    expect(qrcodeElement).toHaveAttribute('aria-label', 'Test QR Code');
-    expect(qrcodeElement).not.toHaveAttribute('title', 'qr-title');
-  });
-
-  it('should work with both canvas and svg type', () => {
-    const ariaLabel = 'Test QR Code';
-    // test canvas type
-    const { container: canvasContainer } = render(
-      <QRCode value="test" type="canvas" aria-label={ariaLabel} />,
-    );
-    expect(canvasContainer.querySelector('canvas')).toHaveAttribute('aria-label', ariaLabel);
-    // test svg type
-    const { container: svgContainer } = render(
-      <QRCode value="test" type="svg" aria-label={ariaLabel} />,
-    );
-    expect(svgContainer.querySelector('svg')).toHaveAttribute('aria-label', ariaLabel);
-  });
+  it.each(['canvas', 'svg'] as const)(
+    'passes aria-label to %s and keeps title on the wrapper',
+    (type) => {
+      const { container } = render(
+        <QRCode value="test" type={type} aria-label="Test QR Code" title="qr-title" />,
+      );
+      const element = container.querySelector(type);
+      expect(element).toHaveAttribute('aria-label', 'Test QR Code');
+      expect(element).not.toHaveAttribute('title');
+      expect(container.firstChild).toHaveAttribute('title', 'qr-title');
+    },
+  );
 
   it('should respect custom marginSize for SVG', () => {
     const { container: base } = render(<QRCode value="ant-design" type="svg" />);

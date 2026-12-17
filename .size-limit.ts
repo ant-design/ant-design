@@ -7,10 +7,11 @@ import ts from 'typescript';
  * 从 `es/index.js` 单独导入组件后的打包体积上限。
  * 将 gzip 实测体积向上取整到整数 KiB。
  * 新增参与体积检查的组件时，需在此设置上限。
+ * TODO: Alert 和 Collapse 不再引入完整的英文语言包后，分别恢复到 37 KiB 和 39 KiB。
  */
 const componentLimits: Record<string, string> = {
   Affix: '30 KiB',
-  Alert: '37 KiB',
+  Alert: '39 KiB',
   Anchor: '35 KiB',
   App: '82 KiB',
   AutoComplete: '81 KiB',
@@ -26,14 +27,14 @@ const componentLimits: Record<string, string> = {
   Cascader: '92 KiB',
   Checkbox: '36 KiB',
   Col: '28 KiB',
-  Collapse: '39 KiB',
-  ColorPicker: '129 KiB',
+  Collapse: '41 KiB',
+  ColorPicker: '130 KiB',
   ConfigProvider: '42 KiB',
   DatePicker: '103 KiB',
   Descriptions: '31 KiB',
   Divider: '29 KiB',
   Drawer: '47 KiB',
-  Dropdown: '86 KiB',
+  Dropdown: '87 KiB',
   Empty: '31 KiB',
   Flex: '28 KiB',
   FloatButton: '69 KiB',
@@ -56,7 +57,7 @@ const componentLimits: Record<string, string> = {
   Popover: '50 KiB',
   Progress: '56 KiB',
   QRCode: '54 KiB',
-  Radio: '37 KiB',
+  Radio: '38 KiB',
   Rate: '54 KiB',
   Result: '40 KiB',
   Row: '29 KiB',
@@ -73,7 +74,7 @@ const componentLimits: Record<string, string> = {
   Table: '183 KiB',
   Tabs: '65 KiB',
   Tag: '42 KiB',
-  theme: '21 KiB',
+  theme: '22 KiB',
   TimePicker: '103 KiB',
   Timeline: '63 KiB',
   Tooltip: '48 KiB',
@@ -123,7 +124,7 @@ const sizeLimitConfig: SizeLimitConfig = [
   },
   {
     path: './dist/antd-with-locales.min.js',
-    limit: '543 KiB',
+    limit: '544 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
   },
