@@ -34,6 +34,8 @@ const transformIgnorePatterns = [
   // Ignore modules without es dir.
   // Update: @babel/runtime should also be transformed
   `[/\\\\]node_modules[/\\\\](?!${ignoreList.join('|')})[^/\\\\]+?[/\\\\](?!(es)[/\\\\])`,
+  // The CommonJS icon builds can run directly in Jest.
+  '[/\\\\]node_modules[/\\\\]@ant-design[/\\\\]icons(-svg)?[/\\\\]lib[/\\\\]',
   // Ignore antd umd js file
   '[/\\\\]dist[/\\\\]antd.*\\.js$',
 ];
@@ -75,8 +77,9 @@ const config: Config = {
     ...(shouldIgnoreSemantic ? ['demo-semantic.test'] : []),
   ],
   transform: {
+    // Keep Babel for TypeScript demo imports and exports mocked with jest.spyOn.
     '\\.tsx?$': './tests/codePreprocessor.cjs',
-    '\\.(m?)js(m)?$': './tests/codePreprocessor.cjs',
+    '\\.(m?)js(m)?$': '@swc/jest',
     '\\.md$': './node_modules/@ant-design/tools/lib/jest/demoPreprocessor',
     '\\.(jpg|png|gif|svg)$': './node_modules/@ant-design/tools/lib/jest/imagePreprocessor',
   },
