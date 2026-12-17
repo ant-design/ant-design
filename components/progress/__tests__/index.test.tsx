@@ -5,6 +5,7 @@ import Progress from '..';
 import { resetWarned } from '../../_util/warning';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { fireEvent, render } from '../../../tests/utils';
 import Tooltip from '../../tooltip';
 import { handleGradient, sortGradient } from '../Line';
@@ -569,4 +570,26 @@ describe('Progress', () => {
     );
     expect(container.firstChild).toMatchSnapshot();
   });
+  it('vertical line without size keeps sizing and animation rules', () => {
+    // https://github.com/ant-design/ant-design/pull/58899
+    // Duplicated `&${componentCls}-line-vertical` keys dropped the root
+    // sizing rules, leaving a zero-height rail when no `size` was set.
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Progress percent={50} orientation="vertical" showInfo={false} />
+      </StyleProvider>,
+    );
+    const styleText = extractStyle(cache, { plain: true });
+
+    // Root sizing rules for vertical line
+    expect(styleText).toContain(
+      '.ant-progress-line.ant-progress-line-vertical{width:auto;height:100%;',
+    );
+    // Vertical active animation overrides the horizontal one
+    expect(styleText).toContain(
+      '.ant-progress-line.ant-progress-line-vertical.ant-progress-status-active .ant-progress-track:after{animation-name:antProgressLTRActiveVertical;',
+    );
+  });
+
 });

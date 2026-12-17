@@ -145,10 +145,14 @@ const genLineStyle: GenerateStyle<ProgressToken, CSSObject> = (token) => {
         gap: token.marginXS,
       },
 
-      // Vertical mode - override width
+      // Vertical mode - override width, and use the vertical active animation
       [`&${componentCls}-line-vertical`]: {
         width: 'auto',
         height: '100%',
+
+        [`&${componentCls}-status-active ${componentCls}-track:after`]: {
+          animationName: genAntProgressActive(false, true),
+        },
       },
 
       [`${componentCls}-rail`]: {
@@ -172,13 +176,6 @@ const genLineStyle: GenerateStyle<ProgressToken, CSSObject> = (token) => {
           animationDuration: token.progressActiveMotionDuration,
           animationTimingFunction: token.motionEaseOutQuint,
           animationIterationCount: 'infinite',
-        },
-      },
-
-      // Vertical mode animation
-      [`&${componentCls}-line-vertical`]: {
-        [`&${componentCls}-status-active ${componentCls}-track:after`]: {
-          animationName: genAntProgressActive(false, true),
         },
       },
 
