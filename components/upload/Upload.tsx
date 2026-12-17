@@ -246,7 +246,18 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
   const getFileForUpdate = (file: RcFile) => {
     const currentFile = getFileItem(file, mergedFileList);
     if (currentFile) {
-      return { ...omit(currentFile, ['error', 'response', 'xhr']), ...file2Obj(file) };
+      const targetItem: UploadFile = omit({ ...currentFile, ...file2Obj(file) }, [
+        'error',
+        'response',
+        'xhr',
+      ]);
+      if (currentFile.url !== undefined) {
+        targetItem.url = currentFile.url;
+      }
+      if (currentFile.thumbUrl !== undefined) {
+        targetItem.thumbUrl = currentFile.thumbUrl;
+      }
+      return targetItem;
     }
   };
 
