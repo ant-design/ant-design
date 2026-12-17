@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'แสดง',
     hide: 'ซ่อน',
     sortable: 'จัดเรียงได้',
+    clear: 'ล้าง',
   },
   Table: {
     filterTitle: 'ตัวกรอง',
@@ -162,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'โปร่งใส',
     singleColor: 'สีเดียว',
     gradientColor: 'สีไล่ระดับ',
+  },
+  Input: {
+    otpCell: 'อักขระที่ ${index} จาก ${total}',
   },
 };
 
