@@ -44,7 +44,7 @@ demo:
 | styles | 用于自定义 Statistic 组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom) , CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom) , CSSProperties> | - |  | 6.0.0 |
 | suffix | 设置数值的后缀 | ReactNode | - |  | × |
 | title | 数值的标题 | ReactNode | - |  | × |
-| value | 数值内容 | string \| number | - |  | × |
+| value | 数值内容 | string \| number | 0 |  | × |
 | ~~valueStyle~~ | 设置数值区域的样式，请使用 `styles.content` 替代 | CSSProperties | - |  | × |
 
 #### Statistic.Countdown <Badge type="error">Deprecated</Badge>

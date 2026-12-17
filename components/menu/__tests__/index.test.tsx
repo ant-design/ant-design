@@ -10,7 +10,6 @@ import {
 import type { MenuProps, MenuRef } from '..';
 import Menu from '..';
 import initCollapseMotion from '../../_util/motion';
-import { noop } from '../../_util/warning';
 import { TriggerMockContext } from '../../../tests/shared/demoTestContext';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
@@ -23,8 +22,6 @@ Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', {
   value: true,
 });
 
-type MouseEvent = 'click' | 'mouseEnter' | 'mouseLeave';
-
 const { SubMenu } = Menu;
 
 describe('Menu', () => {
@@ -36,52 +33,35 @@ describe('Menu', () => {
     }
   };
 
-  const expectSubMenuBehavior = (
-    defaultTestProps: MenuProps,
-    instance: ReturnType<typeof render>,
-    enter = noop,
-    leave = noop,
-  ) => {
-    const { container } = instance;
+  const SubMenuDemo: React.FC<MenuProps> = (props) => (
+    <Menu {...props}>
+      <SubMenu key="1" title="submenu1">
+        <Menu.Item key="submenu1">Option 1</Menu.Item>
+        <Menu.Item key="submenu2">Option 2</Menu.Item>
+      </SubMenu>
+      <Menu.Item key="2">menu2</Menu.Item>
+    </Menu>
+  );
 
-    expect(container.querySelectorAll('ul.ant-menu-sub')).toHaveLength(0);
-    const animationClassNames = {
-      horizontal: 'ant-slide-up-leave',
-      inline: 'ant-motion-collapse-leave',
-      vertical: 'ant-zoom-big-leave',
-    };
+  const getSubMenuTitle = (container: HTMLElement) =>
+    container.querySelector('.ant-menu-submenu-title')!;
 
-    const mode = defaultTestProps.mode || 'horizontal';
-
-    act(() => {
-      enter();
-    });
-
-    // React concurrent may delay creating this
+  const expectSubMenuOpen = (container: HTMLElement, mode: MenuProps['mode'], open: boolean) => {
     triggerAllTimer();
+    const title = getSubMenuTitle(container);
+    expect(title).toHaveTextContent('submenu1');
+    expect(title).toHaveAttribute('aria-expanded', String(open));
 
-    const getSubMenu = () =>
-      container.querySelector<HTMLElement>(
-        mode === 'inline' ? 'ul.ant-menu-sub.ant-menu-inline' : 'div.ant-menu-submenu-popup',
-      );
-
-    if (getSubMenu()) {
-      expect(getSubMenu()).not.toHaveClass(
-        new RegExp(`(${['ant-menu-hidden', animationClassNames[mode]].join('|')})`),
-      );
-    }
-
-    act(() => {
-      leave();
-    });
-
-    // React concurrent may delay creating this
-    triggerAllTimer();
-
-    if (getSubMenu()) {
-      expect(getSubMenu()).toHaveClass(
-        new RegExp(`(${['ant-menu-hidden', animationClassNames[mode]].join('|')})`),
-      );
+    const subMenu = container.querySelector(
+      mode === 'inline' ? 'ul.ant-menu-sub.ant-menu-inline' : '.ant-menu-submenu-popup',
+    );
+    const hidden = /-(?:hidden|leave)$/;
+    if (open) {
+      expect(subMenu).toHaveTextContent('Option 1');
+      expect(subMenu).not.toHaveClass(hidden);
+    } else if (subMenu) {
+      // The popup can stay mounted during and after its leave motion.
+      expect(subMenu).toHaveClass(hidden);
     }
   };
 
@@ -179,162 +159,26 @@ describe('Menu', () => {
     expect(container.querySelector('.bamboo')).toBeTruthy();
   });
 
-  it('should accept defaultOpenKeys in mode horizontal', () => {
-    const { container } = render(
-      <Menu defaultOpenKeys={['1']} mode="horizontal">
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>,
-    );
+  describe.each(['horizontal', 'inline', 'vertical'] as const)('submenu in %s mode', (mode) => {
+    it('opens with defaultOpenKeys', () => {
+      const { container } = render(<SubMenuDemo mode={mode} defaultOpenKeys={['1']} />);
+      expectSubMenuOpen(container, mode, true);
+    });
 
-    expect(
-      container.querySelector('.ant-menu-submenu-open')?.querySelector('.ant-menu-submenu-title')
-        ?.textContent,
-    ).toBe('submenu1');
-  });
+    it('opens with initial openKeys', () => {
+      const { container } = render(<SubMenuDemo mode={mode} openKeys={['1']} />);
+      expectSubMenuOpen(container, mode, true);
+    });
 
-  it('should accept defaultOpenKeys in mode inline', () => {
-    const { container } = render(
-      <Menu defaultOpenKeys={['1']} mode="inline">
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>,
-    );
+    it('opens and closes when openKeys changes', () => {
+      const { container, rerender } = render(<SubMenuDemo mode={mode} />);
+      expect(container.querySelector('ul.ant-menu-sub')).toBeNull();
 
-    expect(
-      container.querySelector('.ant-menu-submenu-open')?.querySelector('.ant-menu-submenu-title')
-        ?.textContent,
-    ).toBe('submenu1');
-  });
-
-  it('should accept defaultOpenKeys in mode vertical', () => {
-    const { container } = render(
-      <Menu defaultOpenKeys={['1']} mode="vertical">
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>,
-    );
-    expect(container.querySelector('.ant-menu-sub')).toBeFalsy();
-  });
-
-  it('should accept openKeys in mode horizontal', () => {
-    const { container } = render(
-      <Menu openKeys={['1']} mode="horizontal">
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>,
-    );
-    triggerAllTimer();
-    expect(container.querySelector('div.ant-menu-submenu-popup')).not.toHaveClass(
-      'ant-menu-submenu-hidden',
-    );
-  });
-
-  it('should accept openKeys in mode inline', () => {
-    const { container } = render(
-      <Menu openKeys={['1']} mode="inline">
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>,
-    );
-    expect(container.querySelector('ul.ant-menu-sub')).not.toHaveClass('ant-menu-hidden');
-  });
-
-  it('should accept openKeys in mode vertical', () => {
-    const { container } = render(
-      <Menu openKeys={['1']} mode="vertical">
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>,
-    );
-    triggerAllTimer();
-    expect(container.querySelector('div.ant-menu-submenu-popup')).not.toHaveClass(
-      'ant-menu-submenu-hidden',
-    );
-  });
-
-  it('test submenu in mode horizontal', async () => {
-    const defaultTestProps: MenuProps = { mode: 'horizontal' };
-
-    const Demo: React.FC<MenuProps> = (props) => (
-      <Menu {...defaultTestProps} {...props}>
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>
-    );
-
-    const instance = render(<Demo />);
-
-    expectSubMenuBehavior(
-      defaultTestProps,
-      instance,
-      () => instance.rerender(<Demo openKeys={['1']} />),
-      () => instance.rerender(<Demo openKeys={[]} />),
-    );
-
-    instance.rerender(<Demo openKeys={['1']} />);
-  });
-
-  it('test submenu in mode inline', () => {
-    const defaultTestProps: MenuProps = { mode: 'inline' };
-    const Demo: React.FC<MenuProps> = (props) => (
-      <Menu {...defaultTestProps} {...props}>
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>
-    );
-    const instance = render(<Demo />);
-    expectSubMenuBehavior(
-      defaultTestProps,
-      instance,
-      () => instance.rerender(<Demo openKeys={['1']} />),
-      () => instance.rerender(<Demo openKeys={[]} />),
-    );
-  });
-
-  it('test submenu in mode vertical', () => {
-    const defaultTestProps: MenuProps = { mode: 'vertical' };
-    const Demo: React.FC<MenuProps> = (props) => (
-      <Menu {...defaultTestProps} {...props}>
-        <SubMenu key="1" title="submenu1">
-          <Menu.Item key="submenu1">Option 1</Menu.Item>
-          <Menu.Item key="submenu2">Option 2</Menu.Item>
-        </SubMenu>
-        <Menu.Item key="2">menu2</Menu.Item>
-      </Menu>
-    );
-
-    const instance = render(<Demo />);
-    expectSubMenuBehavior(
-      defaultTestProps,
-      instance,
-      () => instance.rerender(<Demo openKeys={['1']} />),
-      () => instance.rerender(<Demo openKeys={[]} />),
-    );
+      rerender(<SubMenuDemo mode={mode} openKeys={['1']} />);
+      expectSubMenuOpen(container, mode, true);
+      rerender(<SubMenuDemo mode={mode} openKeys={[]} />);
+      expectSubMenuOpen(container, mode, false);
+    });
   });
 
   describe('allows the overriding of theme at the popup submenu level', () => {
@@ -644,36 +488,26 @@ describe('Menu', () => {
     ).toBeFalsy();
   });
 
-  describe('open submenu when click submenu title', () => {
-    const toggleMenu = (
-      instance: ReturnType<typeof render>,
-      index: number,
-      event: MouseEvent,
-    ): void => {
-      fireEvent[event](instance.container.querySelectorAll('.ant-menu-submenu-title')[index]);
-      triggerAllTimer();
-    };
-
-    it('inline', () => {
-      const defaultTestProps: MenuProps = { mode: 'inline' };
-      const Demo: React.FC<MenuProps> = (props) => (
-        <Menu {...defaultTestProps} {...props}>
-          <SubMenu key="1" title="submenu1">
-            <Menu.Item key="submenu1">Option 1</Menu.Item>
-            <Menu.Item key="submenu2">Option 2</Menu.Item>
-          </SubMenu>
-          <Menu.Item key="2">menu2</Menu.Item>
-        </Menu>
+  describe('submenu title interactions', () => {
+    it.each([
+      { mode: 'inline', action: 'click' },
+      { mode: 'vertical', action: 'hover' },
+      { mode: 'vertical', action: 'click' },
+      { mode: 'horizontal', action: 'hover' },
+      { mode: 'horizontal', action: 'click' },
+    ] as const)('opens and closes on $action in $mode mode', ({ mode, action }) => {
+      const { container } = render(
+        <SubMenuDemo
+          mode={mode}
+          triggerSubMenuAction={mode !== 'inline' && action === 'click' ? 'click' : undefined}
+        />,
       );
+      expect(container.querySelector('ul.ant-menu-sub')).toBeNull();
 
-      const instance = render(<Demo />);
-
-      expectSubMenuBehavior(
-        defaultTestProps,
-        instance,
-        () => toggleMenu(instance, 0, 'click'),
-        () => toggleMenu(instance, 0, 'click'),
-      );
+      fireEvent[action === 'click' ? 'click' : 'mouseEnter'](getSubMenuTitle(container));
+      expectSubMenuOpen(container, mode, true);
+      fireEvent[action === 'click' ? 'click' : 'mouseLeave'](getSubMenuTitle(container));
+      expectSubMenuOpen(container, mode, false);
     });
 
     it('inline menu collapseMotion should be triggered', async () => {
@@ -701,94 +535,6 @@ describe('Menu', () => {
 
       expect(onOpenChange).toHaveBeenCalled();
       expect(onEnterEnd).toHaveBeenCalledTimes(1);
-    });
-
-    it('vertical with hover(default)', () => {
-      const defaultTestProps: MenuProps = { mode: 'vertical' };
-      const Demo: React.FC = () => (
-        <Menu {...defaultTestProps}>
-          <SubMenu key="1" title="submenu1">
-            <Menu.Item key="submenu1">Option 1</Menu.Item>
-            <Menu.Item key="submenu2">Option 2</Menu.Item>
-          </SubMenu>
-          <Menu.Item key="2">menu2</Menu.Item>
-        </Menu>
-      );
-
-      const instance = render(<Demo />);
-
-      expectSubMenuBehavior(
-        defaultTestProps,
-        instance,
-        () => toggleMenu(instance, 0, 'mouseEnter'),
-        () => toggleMenu(instance, 0, 'mouseLeave'),
-      );
-    });
-
-    it('vertical with click', () => {
-      const defaultTestProps: MenuProps = { mode: 'vertical', triggerSubMenuAction: 'click' };
-      const Demo: React.FC = () => (
-        <Menu {...defaultTestProps}>
-          <SubMenu key="1" title="submenu1">
-            <Menu.Item key="submenu1">Option 1</Menu.Item>
-            <Menu.Item key="submenu2">Option 2</Menu.Item>
-          </SubMenu>
-          <Menu.Item key="2">menu2</Menu.Item>
-        </Menu>
-      );
-
-      const instance = render(<Demo />);
-
-      expectSubMenuBehavior(
-        defaultTestProps,
-        instance,
-        () => toggleMenu(instance, 0, 'click'),
-        () => toggleMenu(instance, 0, 'click'),
-      );
-    });
-
-    it('horizontal with hover(default)', () => {
-      const defaultTestProps: MenuProps = { mode: 'horizontal' };
-      const Demo: React.FC = () => (
-        <Menu {...defaultTestProps}>
-          <SubMenu key="1" title="submenu1">
-            <Menu.Item key="submenu1">Option 1</Menu.Item>
-            <Menu.Item key="submenu2">Option 2</Menu.Item>
-          </SubMenu>
-          <Menu.Item key="2">menu2</Menu.Item>
-        </Menu>
-      );
-
-      const instance = render(<Demo />);
-
-      expectSubMenuBehavior(
-        defaultTestProps,
-        instance,
-        () => toggleMenu(instance, 0, 'mouseEnter'),
-        () => toggleMenu(instance, 0, 'mouseLeave'),
-      );
-    });
-
-    it('horizontal with click', () => {
-      const defaultTestProps: MenuProps = { mode: 'horizontal', triggerSubMenuAction: 'click' };
-      const Demo: React.FC = () => (
-        <Menu {...defaultTestProps}>
-          <SubMenu key="1" title="submenu1">
-            <Menu.Item key="submenu1">Option 1</Menu.Item>
-            <Menu.Item key="submenu2">Option 2</Menu.Item>
-          </SubMenu>
-          <Menu.Item key="2">menu2</Menu.Item>
-        </Menu>
-      );
-
-      const instance = render(<Demo />);
-
-      expectSubMenuBehavior(
-        defaultTestProps,
-        instance,
-        () => toggleMenu(instance, 0, 'click'),
-        () => toggleMenu(instance, 0, 'click'),
-      );
     });
   });
 
