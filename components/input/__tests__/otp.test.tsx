@@ -323,6 +323,27 @@ describe('Input.OTP', () => {
     expect(onInput).not.toHaveBeenCalled();
   });
 
+  it('restores edited cells when controlled value changes to a raw value with the same formatted result', () => {
+    const format = (text: string) => text.replace(/\D/g, '');
+    const { container, rerender } = render(<OTP value="123456" formatter={format} />);
+    const getCellValues = () =>
+      Array.from(container.querySelectorAll<HTMLInputElement>('input')).map((input) => input.value);
+
+    expect(getCellValues()).toEqual(['1', '2', '3', '4', '5', '6']);
+
+    const inputs = container.querySelectorAll('input');
+    inputs[5].focus();
+    fireEvent.keyDown(inputs[5], { key: 'Backspace' });
+    fireEvent.input(inputs[5], { target: { value: '' } });
+    fireEvent.keyUp(inputs[5], { key: 'Backspace' });
+
+    expect(getCellValues()).toEqual(['1', '2', '3', '4', '5', '']);
+
+    rerender(<OTP value="123456-" formatter={format} />);
+
+    expect(getCellValues()).toEqual(['1', '2', '3', '4', '5', '6']);
+  });
+
   it('renders the formatted controlled OTP before hydration', () => {
     const wrapper = document.createElement('div');
     wrapper.innerHTML = renderToString(

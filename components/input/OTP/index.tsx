@@ -227,10 +227,10 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   const valueCells = getValueCells();
 
   React.useEffect(() => {
-    if (formattedControlledValue !== undefined) {
-      setValueCells(strToArr(formattedControlledValue));
+    if (value !== undefined) {
+      setValueCells(strToArr(formattedControlledValue!));
     }
-  }, [formattedControlledValue]);
+  }, [value, formattedControlledValue]);
 
   const triggerValueCellsChange = useEvent((nextValueCells: string[]) => {
     const prevCells = getValueCells();
