@@ -454,7 +454,7 @@ exports[`renders components/collapse/demo/collapsible.tsx extend context correct
             tabindex="0"
           >
             <span
-              aria-label="expanded"
+              aria-label="Collapse"
               class="anticon anticon-right ant-collapse-arrow"
               role="img"
             >
@@ -523,7 +523,7 @@ exports[`renders components/collapse/demo/collapsible.tsx extend context correct
             tabindex="0"
           >
             <span
-              aria-label="expanded"
+              aria-label="Collapse"
               class="anticon anticon-right ant-collapse-arrow"
               role="img"
             >
@@ -1135,7 +1135,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""

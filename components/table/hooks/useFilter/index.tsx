@@ -6,7 +6,6 @@ import type {
   ColumnsType,
   ColumnTitleProps,
   ColumnType,
-  FilterKey,
   FilterValue,
   GetPopupContainer,
   Key,
@@ -15,12 +14,12 @@ import type {
   TransformColumns,
 } from '../../interface';
 import { getColumnKey, getColumnPos, renderColumnTitle } from '../../util';
-import FilterDropdown, { flattenKeys } from './FilterDropdown';
+import FilterDropdown, { flattenKeys, getFilterOptions } from './FilterDropdown';
 
 export interface FilterState<RecordType = AnyObject> {
   column: ColumnType<RecordType>;
   key: Key;
-  filteredKeys?: FilterKey;
+  filteredKeys?: FilterValue | null;
   forceFiltered?: boolean;
 }
 
@@ -36,29 +35,13 @@ const collectFilterStates = <RecordType extends AnyObject = AnyObject>(
     const filterDropdownIsDefined = column.filterDropdown !== undefined;
 
     if (column.filters || filterDropdownIsDefined || 'onFilter' in column) {
-      if ('filteredValue' in column) {
-        // Controlled
-        let filteredValues = column.filteredValue;
-        if (!filterDropdownIsDefined) {
-          filteredValues = filteredValues?.map(String) ?? filteredValues;
-        }
-        filterStates.push({
-          column,
-          key: getColumnKey(column, columnPos),
-          filteredKeys: filteredValues as FilterKey,
-          forceFiltered: column.filtered,
-        });
-      } else {
-        // Uncontrolled
-        filterStates.push({
-          column,
-          key: getColumnKey(column, columnPos),
-          filteredKeys: (init && column.defaultFilteredValue
-            ? column.defaultFilteredValue!
-            : undefined) as FilterKey,
-          forceFiltered: column.filtered,
-        });
-      }
+      const defaultValue = init ? (column.defaultFilteredValue ?? undefined) : undefined;
+      filterStates.push({
+        column,
+        key: getColumnKey(column, columnPos),
+        filteredKeys: 'filteredValue' in column ? column.filteredValue : defaultValue,
+        forceFiltered: column.filtered,
+      });
     }
 
     if ('children' in column) {
@@ -152,10 +135,9 @@ const generateFilterInfo = <RecordType extends AnyObject = AnyObject>(
     if (filterDropdown) {
       currentFilters[keyAsString] = filteredKeys || null;
     } else if (Array.isArray(filteredKeys)) {
-      const keys = flattenKeys(filters);
-      currentFilters[keyAsString] = keys.filter((originKey) =>
-        filteredKeys.includes(String(originKey)),
-      );
+      const { values, getKey } = getFilterOptions(filters);
+      const selectedKeys = new Set(filteredKeys.map(getKey));
+      currentFilters[keyAsString] = values.filter((value) => selectedKeys.has(getKey(value)));
     } else {
       currentFilters[keyAsString] = null;
     }
@@ -172,26 +154,17 @@ export const getFilterData = <RecordType extends AnyObject = AnyObject>(
   let childrenFiltered = false;
   const filterDatas = filterStates.reduce<RecordType[]>((currentData, filterState) => {
     const {
-      column: { onFilter, filters },
+      column: { onFilter, filters, filteredValue, filterDropdown },
       filteredKeys,
     } = filterState;
 
     if (onFilter && filteredKeys && filteredKeys.length) {
-      // Preprocess the keys corresponding to the filter tree,
-      // use Map to improve lookup performance to O(1).
-      const flatKeys = flattenKeys(filters);
-      const keyMap = new Map<string, FilterValue[number]>();
-      flatKeys.forEach((k) => {
-        const strKey = String(k);
-        if (!keyMap.has(strKey)) {
-          keyMap.set(strKey, k);
-        }
-      });
-
-      const realKeys = filteredKeys.map((key) => {
-        const strKey = String(key);
-        return keyMap.get(strKey) ?? key;
-      });
+      const { getKey, byKey } = getFilterOptions(filters);
+      // Unmatched controlled keys in the built-in dropdown historically reach onFilter as strings.
+      const stringifyMissing = filteredValue !== undefined && filterDropdown === undefined;
+      const realKeys = filteredKeys.map(
+        (key) => byKey.get(getKey(key)) ?? (stringifyMissing ? String(key) : key),
+      );
 
       const internalFilter = (subset: RecordType[]): RecordType[] =>
         subset.reduce<RecordType[]>((acc, record) => {

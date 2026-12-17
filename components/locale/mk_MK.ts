@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Прикажи',
     hide: 'Сокриј',
     sortable: 'подредливи',
+    clear: 'Избриши',
   },
   Table: {
     filterTitle: 'Мени за филтрирање',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Зголеми',
     collapse: 'Колапс',
   },
+  Breadcrumb: {
+    label: 'Навигациска патека',
+  },
   Carousel: {
     prevSlide: 'Претходен слајд',
     nextSlide: 'Следен слајд',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Транспарентен',
     singleColor: 'Еднобојна',
     gradientColor: 'Боја на градиент',
+  },
+  Input: {
+    otpCell: 'Знак ${index} од ${total}',
   },
 };
 

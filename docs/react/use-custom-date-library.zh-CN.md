@@ -37,7 +37,7 @@ export default MyDatePicker;
 
 ```tsx
 import * as React from 'react';
-import type { PickerTimeProps } from 'antd/es/date-picker/generatePicker';
+import type { PickerTimeProps } from 'antd/es/time-picker';
 import type { Moment } from 'moment';
 
 import DatePicker from './DatePicker';
