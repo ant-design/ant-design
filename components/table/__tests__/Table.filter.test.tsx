@@ -469,6 +469,83 @@ describe('Table.filter', () => {
     expect(renderedNames(container)).toEqual(['Alice', 'Carol']);
   });
 
+  it('preserves filter state ownership across responsive filtering in grouped columns without key or dataIndex', () => {
+    const query = '(min-width: 1600px)';
+    const xxl = Object.assign(new EventTarget(), { matches: true, media: query });
+    const matchMedia = window.matchMedia;
+    window.matchMedia = (value) => (value === query ? (xxl as MediaQueryList) : matchMedia(value));
+
+    const setXxl = (matches: boolean) => {
+      act(() => {
+        xxl.matches = matches;
+        xxl.dispatchEvent(Object.assign(new Event('change'), { matches }));
+      });
+    };
+
+    try {
+      const dataSource = [
+        { key: '1', status: 'enabled', role: 'admin' },
+        { key: '2', status: 'disabled', role: 'user' },
+      ];
+      const { container } = render(
+        <Table
+          pagination={false}
+          dataSource={dataSource}
+          columns={[
+            {
+              title: 'Details',
+              children: [
+                {
+                  title: 'Status',
+                  responsive: ['xxl'],
+                  filteredValue: ['enabled'],
+                  filters: [
+                    { text: 'Enabled', value: 'enabled' },
+                    { text: 'Disabled', value: 'disabled' },
+                  ],
+                  onFilter: (value, record) => record.status === value,
+                  render: (_, record) => record.status,
+                },
+                {
+                  title: 'Role',
+                  filteredValue: null,
+                  filters: [
+                    { text: 'Admin', value: 'admin' },
+                    { text: 'User', value: 'user' },
+                  ],
+                  onFilter: (value, record) => record.role === value,
+                  render: (_, record) => record.role,
+                },
+              ],
+            },
+          ]}
+        />,
+      );
+
+      // Wide viewport: Status filter trigger is active, Role is not.
+      const wideTriggers = container.querySelectorAll('.ant-table-filter-trigger');
+      expect(wideTriggers).toHaveLength(2);
+      expect(wideTriggers[0]).toHaveClass('active');
+      expect(wideTriggers[1]).not.toHaveClass('active');
+
+      // Narrow viewport: Status is hidden, Role must not inherit active filter state.
+      setXxl(false);
+      const narrowTriggers = container.querySelectorAll('.ant-table-filter-trigger');
+      expect(narrowTriggers).toHaveLength(1);
+      expect(narrowTriggers[0]).not.toHaveClass('active');
+      expect(renderedNames(container)).toEqual(['admin']);
+
+      // Widen back: Status owns active filter state again, Role remains inactive.
+      setXxl(true);
+      const restoredTriggers = container.querySelectorAll('.ant-table-filter-trigger');
+      expect(restoredTriggers).toHaveLength(2);
+      expect(restoredTriggers[0]).toHaveClass('active');
+      expect(restoredTriggers[1]).not.toHaveClass('active');
+    } finally {
+      window.matchMedia = matchMedia;
+    }
+  });
+
   it('should handle filteredValue and non-array filterValue as expected', () => {
     let filterKeys = new Set();
 

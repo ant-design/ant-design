@@ -23,7 +23,13 @@ import type {
   TableLocale,
   TransformColumns,
 } from '../interface';
-import { getColumnKey, getColumnPos, renderColumnTitle, safeColumnTitle } from '../util';
+import {
+  getColumnKey,
+  getColumnOriginPos,
+  getColumnPos,
+  renderColumnTitle,
+  safeColumnTitle,
+} from '../util';
 
 const ASCEND = 'ascend';
 const DESCEND = 'descend';
@@ -84,7 +90,7 @@ const collectSortStates = <RecordType extends AnyObject = AnyObject>(
   };
 
   (columns || []).forEach((column, index) => {
-    const columnPos = getColumnPos(index, pos);
+    const columnPos = getColumnOriginPos(column) ?? getColumnPos(index, pos);
     if ((column as ColumnGroupType<RecordType>).children) {
       if ('sortOrder' in column) {
         // Controlled
@@ -125,9 +131,11 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
   tableShowSorterTooltip?: boolean | SorterTooltipProps,
   pos?: string,
   a11yLocale?: Locale['global'],
+  originColumnMap?: Map<string, ColumnsType<RecordType>[number]>,
 ): ColumnsType<RecordType> => {
   const finalColumns = (columns || []).map((column, index) => {
-    const columnPos = getColumnPos(index, pos);
+    const originPos = getColumnOriginPos(column);
+    const columnPos = originPos ?? getColumnPos(index, pos);
     let newColumn: ColumnsType<RecordType>[number] = column;
     if (newColumn.sorter) {
       const sortDirections: SortOrder[] = newColumn.sortDirections || defaultSortDirections;
@@ -140,6 +148,7 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
       const sorterState = sorterStates.find(({ key }) => key === columnKey);
       const sortOrder = sorterState ? sorterState.sortOrder : null;
       const nextSortOrder = nextSortDirection(sortDirections, sortOrder);
+      const triggerColumn = (originPos ? originColumnMap?.get(originPos) : undefined) ?? column;
 
       let sorter: React.ReactNode;
       if (column.sortIcon) {
@@ -222,20 +231,20 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
           const originOKeyDown = cell.onKeyDown;
           cell.onClick = (event: React.MouseEvent<HTMLElement>) => {
             triggerSorter({
-              column,
+              column: triggerColumn,
               key: columnKey,
               sortOrder: nextSortOrder,
-              multiplePriority: getMultiplePriority<RecordType>(column),
+              multiplePriority: getMultiplePriority<RecordType>(triggerColumn),
             });
             originOnClick?.(event);
           };
           cell.onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
             if (event.keyCode === KeyCode.ENTER) {
               triggerSorter({
-                column,
+                column: triggerColumn,
                 key: columnKey,
                 sortOrder: nextSortOrder,
-                multiplePriority: getMultiplePriority<RecordType>(column),
+                multiplePriority: getMultiplePriority<RecordType>(triggerColumn),
               });
             }
             originOKeyDown?.(event);
@@ -274,6 +283,7 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
           tableShowSorterTooltip,
           columnPos,
           a11yLocale,
+          originColumnMap,
         ),
       };
     }
@@ -429,13 +439,28 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
     collectSortStates<RecordType>(collectColumns, true),
   );
 
+  const originColumnMap = React.useMemo(() => {
+    const map = new Map<string, ColumnsType<RecordType>[number]>();
+    const collect = (columns: ColumnsType<RecordType>, pos?: string) => {
+      (columns || []).forEach((item, index) => {
+        const columnPos = getColumnOriginPos(item) ?? getColumnPos(index, pos);
+        map.set(columnPos, item);
+        if ((item as ColumnGroupType<RecordType>).children) {
+          collect((item as ColumnGroupType<RecordType>).children, columnPos);
+        }
+      });
+    };
+    collect(collectColumns);
+    return map;
+  }, [collectColumns]);
+
   const getColumnMap = (
     columns: ColumnsType<RecordType>,
     pos?: string,
     columnMap = new Map<Key, ColumnsType<RecordType>[number]>(),
   ) => {
     columns.forEach((item, index) => {
-      const columnPos = getColumnPos(index, pos);
+      const columnPos = getColumnOriginPos(item) ?? getColumnPos(index, pos);
       if (item.sorter) {
         const key = getColumnKey<RecordType>(item, columnPos);
         if (!columnMap.has(key)) {
@@ -551,6 +576,7 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
       showSorterTooltip,
       undefined,
       globalLocale,
+      originColumnMap,
     );
 
   const getSorters = () => generateSorterInfo(mergedSorterStates);

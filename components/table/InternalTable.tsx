@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { convertChildrenToColumns, INTERNAL_HOOKS } from '@rc-component/table';
+import { convertChildrenToColumns, EXPAND_COLUMN, INTERNAL_HOOKS } from '@rc-component/table';
 import type { Reference as RcReference, TableProps as RcTableProps } from '@rc-component/table';
 import { omit, pickAttrs } from '@rc-component/util';
 import { clsx } from 'clsx';
@@ -40,7 +40,7 @@ import type { FilterConfig, FilterState } from './hooks/useFilter';
 import useFilter, { getFilterData } from './hooks/useFilter';
 import useLazyKVMap from './hooks/useLazyKVMap';
 import usePagination, { DEFAULT_PAGE_SIZE, getPaginationParam } from './hooks/usePagination';
-import useSelection from './hooks/useSelection';
+import useSelection, { SELECTION_COLUMN } from './hooks/useSelection';
 import type { SortState } from './hooks/useSorter';
 import useSorter, { getSortData } from './hooks/useSorter';
 import useSpinProps from './hooks/useSpinProps';
@@ -67,7 +67,7 @@ import RcTable from './RcTable';
 import RcVirtualTable from './RcTable/VirtualTable';
 import useStyle from './style';
 import TableMeasureRowContext from './TableMeasureRowContext';
-import { getPaginationSize, normalizePlacement } from './util';
+import { getColumnPos, getPaginationSize, normalizePlacement, setColumnPos } from './util';
 
 export type { ColumnsType, TablePaginationConfig };
 
@@ -252,16 +252,20 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
       return baseColumns;
     }
 
-    const filterColumns = (cols: ColumnsType<RecordType>): ColumnsType<RecordType> =>
-      cols.flatMap((col): ColumnsType<RecordType> => {
+    const filterColumns = (cols: ColumnsType<RecordType>, pos?: string): ColumnsType<RecordType> =>
+      cols.flatMap((col, index): ColumnsType<RecordType> => {
+        if (col === SELECTION_COLUMN || col === EXPAND_COLUMN) {
+          return [col];
+        }
+        const columnPos = getColumnPos(index, pos);
         if (col.responsive && !col.responsive.some((breakpoint) => screens[breakpoint])) {
           return [];
         }
         if ('children' in col && col.children?.length) {
-          const children = filterColumns(col.children);
-          return children.length ? [{ ...col, children }] : [];
+          const children = filterColumns(col.children, columnPos);
+          return children.length ? [setColumnPos({ ...col, children }, columnPos)] : [];
         }
-        return [col];
+        return [setColumnPos(col, columnPos)];
       });
 
     return filterColumns(baseColumns);
