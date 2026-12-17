@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect } from 'react';
 import {
   createCache,
   extractStyle,
@@ -18,10 +18,9 @@ import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
 import useLayoutState from '../../hooks/useLayoutState';
 import useLocalStorage from '../../hooks/useLocalStorage';
-import useTheme from '../../hooks/useTheme';
+import useTheme, { useColorPreference } from '../../hooks/useTheme';
 import type { Theme, ThemePreference } from '../../hooks/useTheme';
 import { getBannerData } from '../../pages/index/components/util';
-import { ANT_DESIGN_SITE_THEME } from '../common/ThemeSwitch';
 import type { ThemeName } from '../common/ThemeSwitch';
 import SiteThemeProvider from '../SiteThemeProvider';
 import type { SimpleComponentClassNames, SiteContextProps, SiteState } from '../slots/SiteContext';
@@ -72,20 +71,16 @@ const GlobalLayout: React.FC = () => {
       dynamicTheme: undefined,
     });
 
-  const [storedTheme] = useLocalStorage<ThemeName | undefined>(ANT_DESIGN_SITE_THEME, {
-    initialValue: undefined,
-  });
-
   const [bannerLastTime] = useLocalStorage<string | undefined>(ANT_DESIGN_NOT_SHOW_BANNER, {
     initialValue: undefined,
   });
 
-  // 颜色模式优先级：URL Query > Local Storage > auto。
-  const urlColor = searchParams.getAll('theme').find((t) => t === 'light' || t === 'dark');
+  const colorTheme = useColorPreference();
 
-  const colorTheme = urlColor || (isColorTheme(storedTheme) ? storedTheme : 'auto');
+  // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
+  const colorPreference = theme.find(isColorTheme) ?? colorTheme;
 
-  const resolvedTheme = useTheme(theme.find(isColorTheme) ?? 'light');
+  const resolvedTheme = useTheme(colorPreference);
 
   const isDark = resolvedTheme === 'dark';
 
@@ -127,8 +122,8 @@ const GlobalLayout: React.FC = () => {
     [searchParams, setSearchParams],
   );
 
-  // 设置 data-prefers-color 属性
-  useEffect(() => {
+  // 设置 data-prefers-color 属性，在绘制前执行以避免闪烁
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
   }, [resolvedTheme]);
 
@@ -187,7 +182,7 @@ const GlobalLayout: React.FC = () => {
   const [themeConfig, componentsClassNames] = React.useMemo<
     [ThemeConfig, SimpleComponentClassNames]
   >(() => {
-    const mergedTheme = theme;
+    const mergedTheme = theme.some(isColorTheme) ? theme : [...theme, colorPreference];
 
     // Ignore `algorithm` from AI-generated theme to preserve user's dark/light preference
     const {
@@ -216,7 +211,7 @@ const GlobalLayout: React.FC = () => {
       },
       nextComponentsClassNames,
     ];
-  }, [theme, dynamicTheme, resolvedTheme]);
+  }, [theme, colorPreference, dynamicTheme, resolvedTheme]);
 
   const styleCache = React.useMemo(() => createCache(), []);
 

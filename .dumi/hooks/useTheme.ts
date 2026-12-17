@@ -1,9 +1,29 @@
 import React from 'react';
 import { canUseDom } from '@rc-component/util';
+import { useSearchParams } from 'dumi';
+
+import useLocalStorage from './useLocalStorage';
 
 export type Theme = 'light' | 'dark';
 
 export type ThemePreference = Theme | 'auto';
+
+export const ANT_DESIGN_SITE_THEME = 'ant-design-site-theme';
+
+const isThemePreference = (value?: string): value is ThemePreference =>
+  value === 'light' || value === 'dark' || value === 'auto';
+
+// 颜色模式优先级：URL Query > Local Storage > auto。
+export const useColorPreference = (): ThemePreference => {
+  const [searchParams] = useSearchParams();
+  const [storedTheme] = useLocalStorage<string | undefined>(ANT_DESIGN_SITE_THEME, {
+    initialValue: undefined,
+  });
+  const urlColor = searchParams
+    .getAll('theme')
+    .find((t): t is Theme => t === 'light' || t === 'dark');
+  return urlColor || (isThemePreference(storedTheme) ? storedTheme : 'auto');
+};
 
 const getMediaQuery = () => {
   return canUseDom() ? window.matchMedia?.('(prefers-color-scheme: dark)') : undefined;
