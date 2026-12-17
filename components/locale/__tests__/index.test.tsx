@@ -59,6 +59,7 @@ import 'dayjs/locale/sv';
 import 'dayjs/locale/ta';
 import 'dayjs/locale/th';
 import 'dayjs/locale/tk';
+import 'dayjs/locale/tl-ph';
 import 'dayjs/locale/tr';
 import 'dayjs/locale/uk';
 import 'dayjs/locale/ur';
@@ -153,6 +154,7 @@ import svSE from '../../locale/sv_SE';
 import taIN from '../../locale/ta_IN';
 import thTH from '../../locale/th_TH';
 import tkTK from '../../locale/tk_TK';
+import tlPH from '../../locale/tl_PH';
 import trTR from '../../locale/tr_TR';
 import ukUA from '../../locale/uk_UA';
 import urPK from '../../locale/ur_PK';
@@ -228,6 +230,7 @@ const locales = [
   thTH,
   trTR,
   tkTK,
+  tlPH,
   ukUA,
   viVN,
   idID,
