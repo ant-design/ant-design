@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import type { SandpackSetup } from '@codesandbox/sandpack-react';
 import { Skeleton } from 'antd';
+import { isString } from 'antd/lib/_util/is';
 import { createStaticStyles } from 'antd-style';
 import { useSearchParams } from 'dumi';
 
@@ -64,7 +65,7 @@ const Sandpack: React.FC<React.PropsWithChildren<SandpackProps>> = (props) => {
     devDependencies: {
       '@types/react': '^19.0.0',
       '@types/react-dom': '^19.0.0',
-      typescript: '^5',
+      typescript: '^6.0.3',
     },
     entry: 'index.tsx',
   };
@@ -82,7 +83,6 @@ const Sandpack: React.FC<React.PropsWithChildren<SandpackProps>> = (props) => {
       <OriginSandpack
         theme={searchParams.getAll('theme').includes('dark') ? 'dark' : undefined}
         customSetup={setup}
-        template="vite-react-ts"
         options={options}
         files={{
           'index.tsx': indexContent,
@@ -95,7 +95,7 @@ const Sandpack: React.FC<React.PropsWithChildren<SandpackProps>> = (props) => {
 #root {
   padding: 24px;
 }`,
-          'app.tsx': children,
+          'app.tsx': isString(children) ? children : '',
         }}
       />
     </Suspense>

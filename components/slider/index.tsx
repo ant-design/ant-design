@@ -29,6 +29,8 @@ export type SliderSemanticType = {
     track?: string;
     rail?: string;
     handle?: string;
+    marks?: string;
+    mark?: string;
   };
   styles?: {
     root?: React.CSSProperties;
@@ -36,6 +38,8 @@ export type SliderSemanticType = {
     track?: React.CSSProperties;
     rail?: React.CSSProperties;
     handle?: React.CSSProperties;
+    marks?: React.CSSProperties;
+    mark?: React.CSSProperties;
   };
 };
 
