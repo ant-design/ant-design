@@ -75,8 +75,9 @@ const config: Config = {
     ...(shouldIgnoreSemantic ? ['demo-semantic.test'] : []),
   ],
   transform: {
+    // Keep Babel for TypeScript demo imports and exports mocked with jest.spyOn.
     '\\.tsx?$': './node_modules/@ant-design/tools/lib/jest/codePreprocessor',
-    '\\.(m?)js(m)?$': './node_modules/@ant-design/tools/lib/jest/codePreprocessor',
+    '\\.(m?)js(m)?$': '@swc/jest',
     '\\.md$': './node_modules/@ant-design/tools/lib/jest/demoPreprocessor',
     '\\.(jpg|png|gif|svg)$': './node_modules/@ant-design/tools/lib/jest/imagePreprocessor',
   },
