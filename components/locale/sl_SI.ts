@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Skrij',
     placeholder: 'Prosim izberite',
     sortable: 'razvrstljiv',
+    clear: 'Počisti',
   },
   Table: {
     filterTitle: 'Filter',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Razširi',
     collapse: 'Strni',
   },
+  Breadcrumb: {
+    label: 'Drobtinice',
+  },
   Carousel: {
     prevSlide: 'Prejšnja prosojnica',
     nextSlide: 'Naslednja prosojnica',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparentna',
     singleColor: 'Enobarvna',
     gradientColor: 'Prelivna barva',
+  },
+  Input: {
+    otpCell: 'Znak ${index} od ${total}',
   },
 };
 

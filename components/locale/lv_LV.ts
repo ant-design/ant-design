@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Slēpt',
     placeholder: 'Lūdzu, atlasiet',
     sortable: 'šķirojams',
+    clear: 'Notīrīt',
   },
   Table: {
     filterTitle: 'Filtrēšanas izvēlne',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Izvērst',
     collapse: 'Sakļaut',
   },
+  Breadcrumb: {
+    label: 'Navigācijas ceļš',
+  },
   Carousel: {
     prevSlide: 'Iepriekšējais slaids',
     nextSlide: 'Nākamais slaids',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Caurspīdīgs',
     singleColor: 'Vienkrāsains',
     gradientColor: 'Gradienta krāsa',
+  },
+  Input: {
+    otpCell: 'Zīme ${index} no ${total}',
   },
 };
 

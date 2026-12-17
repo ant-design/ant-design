@@ -37,6 +37,7 @@ ant-design/
 
 - 判断数据类型时，优先使用 `@rc-component/util` 中的 `isNonNullable`、`isReactRenderable`，或 `components/_util/is.ts` 中已有的方法，例如 `isNumber`、`isString`、`isPlainObject`、`isFunction`、`isThenable`、`isPrimitive`。
 - 仅当 `components/_util/is.ts` 中没有合适方法，或当前场景需要更严格、更特殊的判断逻辑时，再使用内联 `typeof`、`instanceof` 等判断方式。
+- CSS-in-JS 样式覆盖使用类选择器。没有父选择器时，拼接组件类名应写完整选择器（如 `` `${componentCls}-placement-left` ``）。`&-suffix` 仅用于父选择器以可拼接的类名结尾的嵌套规则。
 
 ## 样式优先级规范
 

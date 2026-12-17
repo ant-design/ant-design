@@ -44,12 +44,13 @@ Common props ref：[Common props](/docs/react/common-props)
 | keyboard | Support using keyboard to move handlers | boolean | true | 5.2.0+ | × |
 | dots | Whether the thumb can only be dragged to tick marks | boolean | false |  | × |
 | included | Takes effect when `marks` is not null. True means containment and false means coordinative | boolean | true |  | × |
-| marks | Tick marks of Slider. The type of key must be `number`, and must be in closed interval \[min, max]. Each mark can declare its own style | object | { number: ReactNode } \| { number: { style: CSSProperties, label: ReactNode } } |  | × |
+| marks | Tick marks of Slider. The type of key must be `number`, and must be in closed interval \[min, max]. Each mark can declare its own style. Since 6.8.0, use the `marks` and `mark` keys in `classNames` and `styles` to customize the container and its labels, respectively. | object | { number: ReactNode } \| { number: { style: CSSProperties, label: ReactNode } } |  | × |
 | max | The maximum value the slider can slide to | number | 100 |  | × |
 | min | The minimum value the slider can slide to | number | 0 |  | × |
 | orientation | Orientation | `horizontal` \| `vertical` | `horizontal` |  | × |
 | range | Enable dual thumb mode for range selection | boolean \| [range](#range) | false |  | × |
 | reverse | Reverse the component | boolean | false |  | × |
+| startPoint | Starting value of the filled track in single-handle mode | number | `min` | - | × |
 | step | The granularity the slider can step through values. Must be greater than 0, and be divisible by (max - min). When `step` is `null` and `marks` exist, valid points will only be marks, `min` and `max` | number \| null | 1 |  | × |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.23.0 |
 | tooltip | The tooltip related props | [tooltip](#tooltip) | - | 4.23.0 | × |
