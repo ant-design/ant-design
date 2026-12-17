@@ -18,8 +18,8 @@ import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
 import useLayoutState from '../../hooks/useLayoutState';
 import useLocalStorage from '../../hooks/useLocalStorage';
-import useTheme, { useColorPreference } from '../../hooks/useTheme';
-import type { Theme, ThemePreference } from '../../hooks/useTheme';
+import useTheme, { isThemePreference, useColorPreference } from '../../hooks/useTheme';
+import type { Theme } from '../../hooks/useTheme';
 import { getBannerData } from '../../pages/index/components/util';
 import type { ThemeName } from '../common/ThemeSwitch';
 import SiteThemeProvider from '../SiteThemeProvider';
@@ -38,26 +38,17 @@ if (typeof window !== 'undefined') {
   }
 }
 
-const isColorTheme = (value?: string): value is ThemePreference => {
-  return value === 'light' || value === 'dark' || value === 'auto';
+// 暗色算法由 resolvedTheme 决定，已包含 auto 跟随系统的情况。
+const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
+  const algorithms: MappingAlgorithm[] = [];
+  if (themes.includes('compact')) {
+    algorithms.push(antdTheme.compactAlgorithm);
+  }
+  if (resolvedTheme === 'dark') {
+    algorithms.push(antdTheme.darkAlgorithm);
+  }
+  return algorithms;
 };
-
-const getAlgorithm = (themes: ThemeName[] = [], resolvedTheme: Theme) =>
-  themes
-    .map((theme) => {
-      // auto 模式下根据系统主题切换
-      if (theme === 'auto' && resolvedTheme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'compact') {
-        return antdTheme.compactAlgorithm;
-      }
-      return null as unknown as MappingAlgorithm;
-    })
-    .filter(Boolean);
 
 const GlobalLayout: React.FC = () => {
   const outlet = useOutlet();
@@ -78,9 +69,7 @@ const GlobalLayout: React.FC = () => {
   const colorTheme = useColorPreference();
 
   // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
-  const colorPreference = theme.find(isColorTheme) ?? colorTheme;
-
-  const resolvedTheme = useTheme(colorPreference);
+  const resolvedTheme = useTheme(theme.find(isThemePreference) ?? colorTheme);
 
   const isDark = resolvedTheme === 'dark';
 
@@ -182,7 +171,7 @@ const GlobalLayout: React.FC = () => {
   const [themeConfig, componentsClassNames] = React.useMemo<
     [ThemeConfig, SimpleComponentClassNames]
   >(() => {
-    const mergedTheme = theme.some(isColorTheme) ? theme : [...theme, colorPreference];
+    const mergedTheme = theme;
 
     // Ignore `algorithm` from AI-generated theme to preserve user's dark/light preference
     const {
@@ -211,7 +200,7 @@ const GlobalLayout: React.FC = () => {
       },
       nextComponentsClassNames,
     ];
-  }, [theme, colorPreference, dynamicTheme, resolvedTheme]);
+  }, [theme, dynamicTheme, resolvedTheme]);
 
   const styleCache = React.useMemo(() => createCache(), []);
 

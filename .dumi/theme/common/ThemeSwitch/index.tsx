@@ -24,8 +24,6 @@ import ThemeIcon from './ThemeIcon';
 
 export type ThemeName = 'light' | 'dark' | 'auto' | 'compact' | 'motion-off' | 'happy-work';
 
-export { ANT_DESIGN_SITE_THEME };
-
 export interface ThemeSwitchProps {
   value?: ThemeName[];
 }
