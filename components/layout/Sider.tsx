@@ -132,7 +132,10 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
 
   // ========================= Responsive =========================
   const [, token] = useToken();
-  const validatedToken = validateBreakpoints(token);
+  // Only check & compute breakpoint widths when the responsive collapse is
+  // enabled, so Siders without `breakpoint` are unaffected by unrelated
+  // breakpoint token mis-configurations.
+  const validatedToken = breakpoint ? validateBreakpoints(token) : undefined;
   const breakpointWidth = breakpoint
     ? (validatedToken as unknown as Record<string, number>)[`screen${breakpoint.toUpperCase()}`]
     : undefined;

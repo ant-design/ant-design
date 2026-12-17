@@ -89,3 +89,25 @@ it('Sider breakpoint follows the ConfigProvider breakpoint token and stays in sy
 
   jest.restoreAllMocks();
 });
+
+it('Sider without breakpoint renders fine with out-of-order breakpoint tokens', () => {
+  // `screenSM: 100` breaks the `screenXSMax <= screenSMMin` order constraint.
+  // It should only be validated when the responsive collapse is used.
+  const { container } = render(
+    <ConfigProvider theme={{ token: { screenSM: 100 } }}>
+      <Sider>Sider Content</Sider>
+    </ConfigProvider>,
+  );
+
+  expect(container.querySelector('.ant-layout-sider')).toBeTruthy();
+});
+
+it('Sider with breakpoint still validates out-of-order breakpoint tokens', () => {
+  expect(() =>
+    render(
+      <ConfigProvider theme={{ token: { screenSM: 100 } }}>
+        <Sider breakpoint="sm">Sider Content</Sider>
+      </ConfigProvider>,
+    ),
+  ).toThrow();
+});
