@@ -422,6 +422,143 @@ describe('Anchor Render', () => {
     expect(onChange).toHaveBeenLastCalledWith(`#${hash2}`);
   });
 
+  describe('same-href item registrations', () => {
+    let headingTop = 0;
+
+    const navigation = (
+      hash: string,
+      entries: { key: string; targetOffset?: number }[],
+      onChange?: (href: string) => void,
+      targetOffset = 0,
+    ) => (
+      <>
+        <h1 id={hash}>Shared section</h1>
+        <Anchor
+          affix={false}
+          targetOffset={targetOffset}
+          onChange={onChange}
+          items={entries.map((entry) => ({ ...entry, href: `#${hash}`, title: entry.key }))}
+        />
+      </>
+    );
+
+    beforeEach(() => {
+      headingTop = 0;
+      getBoundingClientRectMock.mockImplementation(() => new DOMRect(0, headingTop, 100, 20));
+    });
+
+    afterEach(() => {
+      getBoundingClientRectMock.mockReturnValue(new DOMRect(0, 1000, 100, 100));
+    });
+
+    it('keeps a remaining item active after its matching item unmounts', () => {
+      const hash = getHashUrl();
+      const onChange = jest.fn();
+      const view = render(navigation(hash, [{ key: 'First' }, { key: 'Second' }], onChange));
+      expect(view.getByRole('link', { name: 'Second' })).toHaveClass(
+        'ant-anchor-link-title-active',
+      );
+      onChange.mockClear();
+
+      view.rerender(navigation(hash, [{ key: 'Second' }], onChange));
+      fireEvent.scroll(window);
+      expect(view.getByRole('link', { name: 'Second' })).toHaveClass(
+        'ant-anchor-link-title-active',
+      );
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('keeps the last defined offset supplied by a remaining item', () => {
+      const hash = getHashUrl();
+      headingTop = 100;
+      const view = render(
+        navigation(hash, [
+          { key: 'First', targetOffset: 120 },
+          { key: 'Second', targetOffset: 150 },
+          { key: 'Default' },
+        ]),
+      );
+
+      view.rerender(navigation(hash, [{ key: 'First', targetOffset: 120 }, { key: 'Default' }]));
+      fireEvent.scroll(window);
+      expect(view.getByRole('link', { name: 'First' })).toHaveClass('ant-anchor-link-title-active');
+    });
+
+    it('removes the owning registration when other items share its offset', () => {
+      const hash = getHashUrl();
+      headingTop = 130;
+      const view = render(
+        navigation(hash, [
+          { key: 'First', targetOffset: 120 },
+          { key: 'Second', targetOffset: 150 },
+          { key: 'Third', targetOffset: 120 },
+        ]),
+      );
+
+      view.rerender(
+        navigation(hash, [
+          { key: 'Second', targetOffset: 150 },
+          { key: 'Third', targetOffset: 120 },
+        ]),
+      );
+      fireEvent.scroll(window);
+      expect(view.getByRole('link', { name: 'Third' })).not.toHaveClass(
+        'ant-anchor-link-title-active',
+      );
+      headingTop = 120;
+      fireEvent.scroll(window);
+      expect(view.getByRole('link', { name: 'Third' })).toHaveClass('ant-anchor-link-title-active');
+    });
+
+    it('uses the global offset when only a default-offset item remains', () => {
+      const hash = getHashUrl();
+      headingTop = 100;
+      const view = render(
+        navigation(hash, [{ key: 'First', targetOffset: 150 }, { key: 'Default' }], undefined, 20),
+      );
+      expect(view.getByRole('link', { name: 'Default' })).toHaveClass(
+        'ant-anchor-link-title-active',
+      );
+
+      view.rerender(navigation(hash, [{ key: 'Default' }], undefined, 20));
+      fireEvent.scroll(window);
+      expect(view.getByRole('link', { name: 'Default' })).not.toHaveClass(
+        'ant-anchor-link-title-active',
+      );
+      headingTop = 20;
+      fireEvent.scroll(window);
+      expect(view.getByRole('link', { name: 'Default' })).toHaveClass(
+        'ant-anchor-link-title-active',
+      );
+    });
+
+    it('uses a default-offset item after an owning offset changes', () => {
+      const hash = getHashUrl();
+      headingTop = 100;
+      const view = render(
+        navigation(hash, [{ key: 'First', targetOffset: 150 }, { key: 'Default' }]),
+      );
+
+      view.rerender(navigation(hash, [{ key: 'First', targetOffset: 120 }, { key: 'Default' }]));
+      fireEvent.scroll(window);
+      expect(view.getByRole('link', { name: 'Default' })).toHaveClass(
+        'ant-anchor-link-title-active',
+      );
+    });
+
+    it('unregisters a target when its last item unmounts', () => {
+      const hash = getHashUrl();
+      const onChange = jest.fn();
+      const view = render(navigation(hash, [{ key: 'First' }, { key: 'Second' }], onChange));
+      onChange.mockClear();
+
+      view.rerender(navigation(hash, [], onChange));
+      fireEvent.scroll(window);
+      expect(view.queryAllByRole('link')).toHaveLength(0);
+      expect(onChange).toHaveBeenLastCalledWith('');
+    });
+  });
+
   it('onClick event', () => {
     const hash = getHashUrl();
     let event;

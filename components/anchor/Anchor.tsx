@@ -105,8 +105,7 @@ export interface AnchorProps {
 export type AnchorDirection = 'vertical' | 'horizontal';
 
 export interface AntAnchor {
-  registerLink: (link: string, targetOffset?: number) => void;
-  unregisterLink: (link: string) => void;
+  registerLink: (link: string, targetOffset?: number) => VoidFunction;
   activeLink: string | null;
   scrollTo: (link: string, targetOffset?: number) => void;
   onClick?: (
@@ -166,6 +165,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
   const animatingRef = React.useRef<boolean>(false);
   const scrollRequestIdRef = React.useRef<(() => void) | null>(null);
   const linkTargetOffsetRef = React.useRef<Record<string, number>>({});
+  const linkRegistrationsRef = React.useRef(new Map<string, Set<{ targetOffset?: number }>>());
 
   const {
     direction,
@@ -188,6 +188,12 @@ const Anchor: React.FC<AnchorProps> = (props) => {
   const dependencyListItem: React.DependencyList[number] = JSON.stringify(links);
 
   const registerLink: AntAnchor['registerLink'] = (link, newTargetOffset) => {
+    const registrations =
+      linkRegistrationsRef.current.get(link) ?? new Set<{ targetOffset?: number }>();
+    const registration = { targetOffset: newTargetOffset };
+    registrations.add(registration);
+    linkRegistrationsRef.current.set(link, registrations);
+
     setLinks((prev) => {
       if (!prev.includes(link)) {
         return [...prev, link];
@@ -198,12 +204,27 @@ const Anchor: React.FC<AnchorProps> = (props) => {
     if (newTargetOffset !== undefined) {
       linkTargetOffsetRef.current[link] = newTargetOffset;
     }
-  };
 
-  const unregisterLink: AntAnchor['unregisterLink'] = (link) => {
-    setLinks((prev) => prev.filter((i) => i !== link));
-    // Clean up targetOffset when unregistering
-    delete linkTargetOffsetRef.current[link];
+    return () => {
+      registrations.delete(registration);
+      if (registrations.size > 0) {
+        let remainingTargetOffset: number | undefined;
+        registrations.forEach((entry) => {
+          if (entry.targetOffset !== undefined) {
+            remainingTargetOffset = entry.targetOffset;
+          }
+        });
+        if (remainingTargetOffset === undefined) {
+          delete linkTargetOffsetRef.current[link];
+        } else {
+          linkTargetOffsetRef.current[link] = remainingTargetOffset;
+        }
+      } else {
+        linkRegistrationsRef.current.delete(link);
+        setLinks((prev) => prev.filter((item) => item !== link));
+        delete linkTargetOffsetRef.current[link];
+      }
+    };
   };
 
   const updateInk = () => {
@@ -410,7 +431,6 @@ const Anchor: React.FC<AnchorProps> = (props) => {
   const memoizedContextValue = React.useMemo<AntAnchor>(
     () => ({
       registerLink,
-      unregisterLink,
       scrollTo: handleScrollTo,
       activeLink,
       onClick,
