@@ -173,10 +173,10 @@ describe('Dropdown', () => {
     expect(triggerProps.builtinPlacements).toEqual(
       expect.objectContaining({
         bottomLeft: expect.objectContaining({
-          overflow: expect.objectContaining({
+          overflow: {
             adjustX: true,
             adjustY: true,
-          }),
+          },
         }),
       }),
     );

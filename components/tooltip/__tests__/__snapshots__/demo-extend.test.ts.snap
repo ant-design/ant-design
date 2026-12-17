@@ -1,5 +1,150 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`renders components/tooltip/demo/angular-placement-shift.tsx extend context correctly 1`] = `
+<div
+  class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-vertical"
+  style="gap: 16px;"
+>
+  <div
+    class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-vertical"
+    style="gap: 8px;"
+  >
+    <span
+      class="ant-typography css-var-test-id"
+    >
+      <strong>
+        Default (flip only, the convention for angular placements)
+      </strong>
+    </span>
+    <div
+      style="position: relative; width: 320px; height: 140px; border: 1px dashed rgb(153, 153, 153); overflow: hidden;"
+    >
+      <div
+        style="position: absolute; right: 8px; top: 56px;"
+      >
+        <span
+          aria-describedby="test-id"
+        >
+          Hover me
+        </span>
+        <div
+          class="ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-prepare ant-zoom-big-fast ant-tooltip-css-var css-var-test-id ant-tooltip-placement-topLeft"
+          style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
+        >
+          <div
+            class="ant-tooltip-arrow"
+            style="position: absolute;"
+          >
+            <span
+              class="ant-tooltip-arrow-content"
+            />
+          </div>
+          <div
+            class="ant-tooltip-container"
+            id="test-id"
+            role="tooltip"
+          >
+            A long tooltip text that overflows the narrow container edge
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-vertical"
+    style="gap: 8px;"
+  >
+    <span
+      class="ant-typography css-var-test-id"
+    >
+      <strong>
+        Opt-in slide via autoAdjustOverflow={{ shiftX: true }}
+      </strong>
+    </span>
+    <div
+      style="position: relative; width: 320px; height: 140px; border: 1px dashed rgb(153, 153, 153); overflow: hidden;"
+    >
+      <div
+        style="position: absolute; right: 8px; top: 56px;"
+      >
+        <span
+          aria-describedby="test-id"
+        >
+          Hover me
+        </span>
+        <div
+          class="ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-prepare ant-zoom-big-fast ant-tooltip-css-var css-var-test-id ant-tooltip-placement-topLeft"
+          style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
+        >
+          <div
+            class="ant-tooltip-arrow"
+            style="position: absolute;"
+          >
+            <span
+              class="ant-tooltip-arrow-content"
+            />
+          </div>
+          <div
+            class="ant-tooltip-container"
+            id="test-id"
+            role="tooltip"
+          >
+            A long tooltip text that overflows the narrow container edge
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-vertical"
+    style="gap: 8px;"
+  >
+    <span
+      class="ant-typography css-var-test-id"
+    >
+      <strong>
+        autoAdjustOverflow={false}
+      </strong>
+    </span>
+    <div
+      style="position: relative; width: 320px; height: 140px; border: 1px dashed rgb(153, 153, 153); overflow: hidden;"
+    >
+      <div
+        style="position: absolute; right: 8px; top: 56px;"
+      >
+        <span
+          aria-describedby="test-id"
+        >
+          Hover me
+        </span>
+        <div
+          class="ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-prepare ant-zoom-big-fast ant-tooltip-css-var css-var-test-id ant-tooltip-placement-topLeft"
+          style="--arrow-x: 0px; --arrow-y: 0px; left: -1000vw; top: -1000vh; right: auto; bottom: auto; box-sizing: border-box;"
+        >
+          <div
+            class="ant-tooltip-arrow"
+            style="position: absolute;"
+          >
+            <span
+              class="ant-tooltip-arrow-content"
+            />
+          </div>
+          <div
+            class="ant-tooltip-container"
+            id="test-id"
+            role="tooltip"
+          >
+            A long tooltip text that overflows the narrow container edge
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`renders components/tooltip/demo/angular-placement-shift.tsx extend context correctly 2`] = `[]`;
+
 exports[`renders components/tooltip/demo/arrow.tsx extend context correctly 1`] = `
 Array [
   <div
@@ -1577,7 +1722,7 @@ exports[`renders components/tooltip/demo/disabled-children.tsx extend context co
           aria-describedby="test-id"
           aria-expanded="false"
           aria-haspopup="listbox"
-          autocomplete="new-password"
+          autocomplete="off"
           class="ant-select-input"
           disabled=""
           id="test-id"
