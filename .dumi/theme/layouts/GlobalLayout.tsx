@@ -32,7 +32,7 @@ export const ANT_DESIGN_NOT_SHOW_BANNER = 'ANT_DESIGN_NOT_SHOW_BANNER';
 if (typeof window !== 'undefined') {
   const hashId = location.hash.slice(1);
   if (hashId.startsWith('components-')) {
-    if (!document.querySelector(`#${hashId}`)) {
+    if (!document.querySelector<HTMLElement>(`#${hashId}`)) {
       location.hash = `#${hashId.replace(/^components-/, '')}`;
     }
   }

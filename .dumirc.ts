@@ -136,7 +136,9 @@ export default defineConfig({
     // SSR 输出的是亮色 HTML，在浏览器首次绘制前应用与 useColorPreference 一致的偏好。
     `
     (function () {
-      const isColor = value => value === 'light' || value === 'dark';
+      const isColor = val => {
+        return val === 'light' || val === 'dark';
+      };
       let color = new URLSearchParams(location.search).getAll('theme').find(isColor);
       if (!color) {
         try {
