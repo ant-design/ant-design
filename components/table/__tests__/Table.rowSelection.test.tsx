@@ -446,6 +446,116 @@ describe('Table.rowSelection', () => {
     );
   });
 
+  it('keeps relocated children independent when a preserved parent is removed', () => {
+    const onChange = jest.fn();
+    const unrelated = { key: 'unrelated', name: 'Unrelated' };
+    const oldChild = { key: 'child', name: 'Old child' };
+    const parent = { key: 'parent', name: 'Parent', children: [oldChild] };
+    const movedChild = { key: 'child', name: 'Top-level child' };
+
+    const renderTable = (dataSource: any[]) =>
+      createTable({
+        dataSource,
+        rowSelection: {
+          checkStrictly: false,
+          preserveSelectedRowKeys: true,
+          defaultSelectedRowKeys: ['parent'],
+          onChange,
+        },
+      });
+
+    const { container, rerender } = render(renderTable([unrelated, parent]));
+    rerender(renderTable([unrelated, movedChild]));
+
+    expect(getSelections(container)).toEqual([]);
+
+    const checkboxes = container.querySelectorAll('tbody input[type="checkbox"]');
+    fireEvent.click(checkboxes[0]);
+    expect(onChange).toHaveBeenLastCalledWith(['parent', 'unrelated'], [parent, unrelated], {
+      type: 'single',
+    });
+
+    fireEvent.click(checkboxes[1]);
+    expect(onChange).toHaveBeenLastCalledWith(
+      ['parent', 'unrelated', 'child'],
+      [parent, unrelated, movedChild],
+      { type: 'single' },
+    );
+
+    fireEvent.click(checkboxes[1]);
+    expect(onChange).toHaveBeenLastCalledWith(['parent', 'unrelated'], [parent, unrelated], {
+      type: 'single',
+    });
+    expect(parent.children).toEqual([oldChild]);
+  });
+
+  it('keeps moved children independent from preserved parents after deselecting them', () => {
+    const onChange = jest.fn();
+    const unrelated = { key: 'unrelated', name: 'Unrelated' };
+    const oldChild = { key: 'child', name: 'Old child' };
+    const parent = { key: 'parent', name: 'Parent', children: [oldChild] };
+    const movedChild = { key: 'child', name: 'Top-level child' };
+
+    const renderTable = (dataSource: any[]) =>
+      createTable({
+        dataSource,
+        rowSelection: {
+          checkStrictly: false,
+          preserveSelectedRowKeys: true,
+          onChange,
+        },
+      });
+
+    const { container, rerender } = render(renderTable([unrelated, parent]));
+    fireEvent.click(container.querySelectorAll('tbody input[type="checkbox"]')[1]);
+    expect(onChange).toHaveBeenLastCalledWith(['parent', 'child'], [parent, oldChild], {
+      type: 'single',
+    });
+
+    rerender(renderTable([unrelated, movedChild]));
+    const checkboxes = container.querySelectorAll('tbody input[type="checkbox"]');
+    fireEvent.click(checkboxes[1]);
+    expect(onChange).toHaveBeenLastCalledWith(['parent'], [parent], { type: 'single' });
+
+    fireEvent.click(checkboxes[0]);
+    expect(onChange).toHaveBeenLastCalledWith(['parent', 'unrelated'], [parent, unrelated], {
+      type: 'single',
+    });
+  });
+
+  it('excludes relocated descendants across nested preserved subtrees and returns matching records', () => {
+    const onChange = jest.fn();
+    const unrelated = { key: 'unrelated', name: 'Unrelated' };
+    const oldChild = { key: 'child', name: 'Old child' };
+    const middle = { key: 'middle', name: 'Middle', children: [oldChild] };
+    const keptLeaf = { key: 'leaf', name: 'Kept leaf' };
+    const keptBranch = { key: 'branch', name: 'Kept branch', children: [keptLeaf] };
+    const parent = { key: 'parent', name: 'Parent', children: [middle, keptBranch] };
+    const movedChild = { key: 'child', name: 'Top-level child' };
+
+    const renderTable = (dataSource: any[]) =>
+      createTable({
+        dataSource,
+        rowSelection: {
+          checkStrictly: false,
+          preserveSelectedRowKeys: true,
+          defaultSelectedRowKeys: ['parent'],
+          onChange,
+        },
+      });
+
+    const { container, rerender } = render(renderTable([unrelated, parent]));
+    rerender(renderTable([unrelated, movedChild]));
+
+    expect(getSelections(container)).toEqual([]);
+
+    fireEvent.click(container.querySelectorAll('tbody input[type="checkbox"]')[0]);
+    const [keys, records] = onChange.mock.lastCall!;
+    expect(keys).toEqual(['parent', 'middle', 'branch', 'leaf', 'unrelated']);
+    expect(records).toEqual([parent, middle, keptBranch, keptLeaf, unrelated]);
+    expect(middle.children).toEqual([oldChild]);
+  });
+
   it('reports a partially selected range as selected when its endpoint was already checked', () => {
     const onSelectMultiple = jest.fn();
     const { container } = render(

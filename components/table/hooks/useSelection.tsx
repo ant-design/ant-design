@@ -106,6 +106,38 @@ const flattenData = <RecordType extends AnyObject = AnyObject>(
   return list;
 };
 
+const pruneCachedRecord = <RecordType extends AnyObject = AnyObject>(
+  record: RecordType,
+  childrenColumnName: keyof RecordType,
+  getRowKey: GetRowKey<RecordType>,
+  keysSet: Set<Key>,
+): RecordType | null => {
+  const key = getRowKey(record);
+  if (keysSet.has(key)) {
+    return null;
+  }
+  keysSet.add(key);
+
+  const children = record[childrenColumnName];
+  if (!Array.isArray(children)) {
+    return record;
+  }
+
+  let changed = false;
+  const nextChildren: RecordType[] = [];
+  (children as RecordType[]).forEach((child) => {
+    const nextChild = pruneCachedRecord(child, childrenColumnName, getRowKey, keysSet);
+    if (nextChild) {
+      nextChildren.push(nextChild);
+    }
+    if (nextChild !== child) {
+      changed = true;
+    }
+  });
+
+  return changed ? { ...record, [childrenColumnName]: nextChildren } : record;
+};
+
 const useSelection = <RecordType extends AnyObject = AnyObject>(
   config: UseSelectionConfig<RecordType>,
   rowSelection?: TableRowSelection<RecordType>,
@@ -170,6 +202,7 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
     (keys: Key[]) => {
       if (preserveSelectedRowKeys) {
         const newCache = new Map<Key, RecordType>();
+        let cachedDescendantMap: Map<Key, RecordType> | undefined;
         // Keep key if mark as preserveSelectedRowKeys
         keys.forEach((key) => {
           let record = getRecordByKey(key);
@@ -178,13 +211,23 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
             record = preserveRecordsRef.current.get(key)!;
           }
 
+          if (!record && preserveRecordsRef.current.size) {
+            cachedDescendantMap ??= new Map(
+              flattenData(
+                childrenColumnName,
+                Array.from(preserveRecordsRef.current.values()).filter(isNonNullable),
+              ).map((item) => [getRowKey(item), item]),
+            );
+            record = cachedDescendantMap.get(key)!;
+          }
+
           newCache.set(key, record);
         });
         // Refresh to new cache
         preserveRecordsRef.current = newCache;
       }
     },
-    [getRecordByKey, preserveSelectedRowKeys],
+    [childrenColumnName, getRecordByKey, getRowKey, preserveSelectedRowKeys],
   );
 
   // Update cache with selectedKeys
@@ -216,12 +259,16 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
     if (preserveSelectedRowKeys && preserveRecordsRef.current.size) {
       // Cached records should only fill gaps in the full tree, including off-page rows.
       const keysSet = new Set(flattenData(childrenColumnName, data).map(getRowKey));
-      // remove preserveRecords that duplicate data
-      const preserveRecords = Array.from(preserveRecordsRef.current).reduce<RecordType[]>(
-        (total, [key, value]) =>
-          keysSet.has(key) || value === undefined ? total : total.concat(value),
-        [],
-      );
+      // Exclude cached records and descendants already present in the current tree.
+      const preserveRecords: RecordType[] = [];
+      preserveRecordsRef.current.forEach((value) => {
+        if (value !== undefined) {
+          const record = pruneCachedRecord(value, childrenColumnName, getRowKey, keysSet);
+          if (record) {
+            preserveRecords.push(record);
+          }
+        }
+      });
       convertData = [...convertData, ...preserveRecords];
     }
     return convertDataToEntities(convertData as unknown as DataNode[], {
