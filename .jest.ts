@@ -34,6 +34,8 @@ const transformIgnorePatterns = [
   // Ignore modules without es dir.
   // Update: @babel/runtime should also be transformed
   `[/\\\\]node_modules[/\\\\](?!${ignoreList.join('|')})[^/\\\\]+?[/\\\\](?!(es)[/\\\\])`,
+  // The CommonJS icon builds can run directly in Jest.
+  '[/\\\\]node_modules[/\\\\]@ant-design[/\\\\]icons(-svg)?[/\\\\]lib[/\\\\]',
   // Ignore antd umd js file
   '[/\\\\]dist[/\\\\]antd.*\\.js$',
 ];
