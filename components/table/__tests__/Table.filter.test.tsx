@@ -678,6 +678,34 @@ describe('Table.filter', () => {
     expect(onChange.mock.calls[0][1]).toEqual({ name: ['false', false] });
   });
 
+  it('keeps filtering and sorting when a column with dataIndex 0 moves', () => {
+    const onChange = jest.fn();
+    const name: ColumnType<string[]> = {
+      dataIndex: 0,
+      filters: [{ text: 'Starts with J', value: 'J' }],
+      defaultFilteredValue: ['J'],
+      onFilter: (value, row) => row[0].startsWith(String(value)),
+      sorter: (a, b) => a[0].localeCompare(b[0]),
+    };
+    const city = { dataIndex: 1 };
+    const props = {
+      dataSource: [
+        ['Jerry', 'Paris'],
+        ['Lucy', 'Tokyo'],
+        ['Jack', 'London'],
+      ],
+      rowKey: (row: string[]) => row[0],
+      onChange,
+    };
+    const { container, rerender } = render(createTable({ ...props, columns: [city, name] }));
+
+    fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ 0: ['J'] });
+
+    rerender(createTable({ ...props, columns: [name, city] }));
+    expect(renderedNames(container)).toEqual(['Jack', 'Jerry']);
+  });
+
   it('can read defaults from defaultFilteredValue', () => {
     const { container, rerender } = render(
       createTable({
