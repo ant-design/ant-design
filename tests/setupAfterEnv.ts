@@ -1,6 +1,5 @@
 import '@testing-library/jest-dom';
 
-import { toHaveNoViolations } from 'jest-axe';
 import format, { plugins } from 'pretty-format';
 
 import { isFunction } from '../components/_util/is';
@@ -27,39 +26,37 @@ if (process.env.LIB_DIR === 'dist') {
 
 type SnapshotTarget = HTMLElement | DocumentFragment | HTMLCollection | NodeList | Node[];
 
-function cleanup(node: HTMLElement) {
+function cleanup(node: Node) {
   // Normalize React 18 & 19 diff: React 18 always renders `value=""` on
   // checkbox/radio inputs without a value prop, while React 19 omits it.
-  // Remove it from the clone so snapshots match across both versions.
-  node
-    .querySelectorAll?.('input[type="checkbox"][value=""], input[type="radio"][value=""]')
-    .forEach((input) => {
-      input.removeAttribute('value');
-    });
-  // querySelectorAll does not match the node itself
+  // Remove it so snapshots match across both versions.
   if (
-    node.tagName === 'INPUT' &&
-    ['checkbox', 'radio'].includes((node as HTMLInputElement).type) &&
+    node instanceof HTMLInputElement &&
+    (node.type === 'checkbox' || node.type === 'radio') &&
     node.getAttribute('value') === ''
   ) {
     node.removeAttribute('value');
   }
 
-  const childList = Array.from(node.childNodes);
-  node.innerHTML = '';
-  childList.forEach((child) => {
-    if (!(child instanceof Text)) {
-      node.appendChild(cleanup(child as any));
-    } else if (child.textContent) {
-      node.appendChild(child);
+  // Walk the tree once without rebuilding each subtree or merging adjacent text.
+  let child = node.firstChild;
+  while (child) {
+    const next = child.nextSibling;
+    if (child instanceof Text) {
+      if (!child.data) {
+        child.remove();
+      }
+    } else {
+      cleanup(child);
     }
-  });
-  return node;
+    child = next;
+  }
 }
 
-function normalizeSegmentedChecked(node: Node | Node[]) {
-  const roots: Node[] = Array.isArray(node) ? node : [node];
+function formatHTML(nodes: Node | Node[]) {
+  const roots = Array.isArray(nodes) ? nodes : [nodes];
   roots.forEach((root) => {
+    cleanup(root);
     const rootEl = root as HTMLElement;
     if (!isFunction(rootEl.querySelectorAll)) {
       return;
@@ -73,19 +70,8 @@ function normalizeSegmentedChecked(node: Node | Node[]) {
       }
     });
   });
-}
 
-function formatHTML(nodes: SnapshotTarget) {
-  let cloneNodes: Node | Node[];
-  if (Array.isArray(nodes) || nodes instanceof HTMLCollection || nodes instanceof NodeList) {
-    cloneNodes = Array.from(nodes).map((node) => cleanup(node.cloneNode(true) as HTMLElement));
-  } else {
-    cloneNodes = cleanup(nodes.cloneNode(true) as HTMLElement);
-  }
-
-  normalizeSegmentedChecked(cloneNodes);
-
-  const htmlContent = format(cloneNodes, {
+  const htmlContent = format(nodes, {
     plugins: [plugins.DOMCollection, plugins.DOMElement],
   });
 
@@ -121,7 +107,15 @@ expect.addSnapshotSerializer({
       element instanceof DocumentFragment ||
       element instanceof HTMLCollection ||
       (Array.isArray(element) && element[0] instanceof HTMLElement)),
-  print: (element) => formatHTML(element as SnapshotTarget),
+  print: (element) => {
+    // Only live DOM needs a copy. Demo HTML is parsed into a temporary container.
+    const nodes = element as SnapshotTarget;
+    return formatHTML(
+      nodes instanceof Node
+        ? nodes.cloneNode(true)
+        : Array.from(nodes, (node) => node.cloneNode(true)),
+    );
+  },
 });
 
 /** Demo Test only accept render as SSR to make sure align with both `server` & `client` side */
@@ -146,8 +140,6 @@ expect.addSnapshotSerializer({
       }
     });
 
-    return formatHTML((children.length > 1 ? children : children[0]) as SnapshotTarget);
+    return formatHTML(children.length > 1 ? children : children[0]);
   },
 });
-
-expect.extend(toHaveNoViolations);

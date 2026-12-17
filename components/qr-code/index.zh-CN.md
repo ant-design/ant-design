@@ -59,7 +59,7 @@ group:
 
 ```typescript
 type StatusRenderInfo = {
-  status: QRStatus;
+  status: Exclude<QRStatus, 'active'>;
   locale: Locale['QRCode'];
   onRefresh?: () => void;
 };

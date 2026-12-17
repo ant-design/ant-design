@@ -20,6 +20,7 @@
   "app.content.edit-page": "Edit this page on GitHub!",
   "app.content.edit-demo": "Edit this demo on GitHub!",
   "app.content.contributors": "Document Contributors",
+  "app.content.contributors.all": "All",
   "app.component.examples": "Examples",
   "app.component.examples.expand": "Expand all code",
   "app.component.examples.collapse": "Collapse all code",

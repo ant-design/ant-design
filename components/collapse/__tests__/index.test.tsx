@@ -99,6 +99,28 @@ describe('Collapse', () => {
     jest.useRealTimers();
   });
 
+  it.each([undefined, true])('reopens a panel with destroyOnHidden=%s', (destroyOnHidden) => {
+    const { getByRole } = render(
+      <Collapse
+        defaultActiveKey={['details']}
+        destroyOnHidden={destroyOnHidden}
+        openMotion={{}}
+        items={[{ key: 'details', label: 'Details', children: <input aria-label="Note" /> }]}
+      />,
+    );
+    const input = getByRole('textbox');
+    fireEvent.change(input, { target: { value: 'draft' } });
+    expect(input).toHaveValue('draft');
+
+    const header = getByRole('button', { name: 'Details' });
+    fireEvent.click(header);
+    expect(header).toHaveAttribute('aria-expanded', 'false');
+    expect(input.isConnected).toBe(!destroyOnHidden);
+
+    fireEvent.click(header);
+    expect(getByRole('textbox')).toHaveValue(destroyOnHidden ? '' : 'draft');
+  });
+
   it('could override default openMotion', () => {
     const { container, asFragment } = render(
       <Collapse openMotion={{}}>
