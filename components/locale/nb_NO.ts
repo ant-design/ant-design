@@ -19,6 +19,7 @@ const localeValues: Locale = {
     sortable: 'sorterbar',
     show: 'Vis',
     hide: 'Skjul',
+    clear: 'Tøm',
   },
   Table: {
     filterTitle: 'Filtermeny',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Utvid',
     collapse: 'Skjul',
   },
+  Breadcrumb: {
+    label: 'Brødsmulesti',
+  },
   Carousel: {
     prevSlide: 'Forrige lysbilde',
     nextSlide: 'Neste lysbilde',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Gjennomsiktig',
     singleColor: 'Ensfarget',
     gradientColor: 'Gradient',
+  },
+  Input: {
+    otpCell: 'Tegn ${index} av ${total}',
   },
 };
 

@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Rodyti',
     hide: 'Slėpti',
     sortable: 'rūšiuojami',
+    clear: 'Valyti',
   },
   Table: {
     filterTitle: 'Filtras',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Plačiau',
     collapse: 'Sutraukti',
   },
+  Breadcrumb: {
+    label: 'Naršymo kelias',
+  },
   Carousel: {
     prevSlide: 'Ankstesnė skaidrė',
     nextSlide: 'Kita skaidrė',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Permatomas',
     singleColor: 'Vieno spalvos',
     gradientColor: 'Gradientas',
+  },
+  Input: {
+    otpCell: 'Simbolis ${index} iš ${total}',
   },
 };
 

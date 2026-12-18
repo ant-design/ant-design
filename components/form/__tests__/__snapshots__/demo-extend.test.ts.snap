@@ -98,7 +98,7 @@ Array [
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-required="true"
-                        autocomplete="new-password"
+                        autocomplete="off"
                         class="ant-select-input"
                         id="advanced_search_field-1"
                         readonly=""
@@ -111,6 +111,7 @@ Array [
                       class="ant-select-suffix"
                     >
                       <span
+                        aria-hidden="true"
                         aria-label="down"
                         class="anticon anticon-down"
                         role="img"
@@ -352,7 +353,7 @@ Array [
                         aria-expanded="false"
                         aria-haspopup="listbox"
                         aria-required="true"
-                        autocomplete="new-password"
+                        autocomplete="off"
                         class="ant-select-input"
                         id="advanced_search_field-4"
                         readonly=""
@@ -365,6 +366,7 @@ Array [
                       class="ant-select-suffix"
                     >
                       <span
+                        aria-hidden="true"
                         aria-label="down"
                         class="anticon anticon-down"
                         role="img"
@@ -997,7 +999,7 @@ Array [
                       aria-autocomplete="list"
                       aria-expanded="false"
                       aria-haspopup="listbox"
-                      autocomplete="new-password"
+                      autocomplete="off"
                       class="ant-select-input"
                       id="col-24-debug_select"
                       role="combobox"
@@ -1011,6 +1013,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -1419,7 +1422,7 @@ Array [
                       aria-autocomplete="list"
                       aria-expanded="false"
                       aria-haspopup="listbox"
-                      autocomplete="new-password"
+                      autocomplete="off"
                       class="ant-select-input"
                       id="select"
                       role="combobox"
@@ -1433,6 +1436,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -1696,7 +1700,7 @@ exports[`renders components/form/demo/control-hooks.tsx extend context correctly
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-required="true"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="control-hooks_gender"
                   readonly=""
@@ -1709,6 +1713,7 @@ exports[`renders components/form/demo/control-hooks.tsx extend context correctly
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -2203,7 +2208,7 @@ exports[`renders components/form/demo/customized-form-controls.tsx extend contex
                     aria-autocomplete="list"
                     aria-expanded="false"
                     aria-haspopup="listbox"
-                    autocomplete="new-password"
+                    autocomplete="off"
                     class="ant-select-input"
                     id="test-id"
                     readonly=""
@@ -2216,6 +2221,7 @@ exports[`renders components/form/demo/customized-form-controls.tsx extend contex
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -2582,7 +2588,7 @@ Array [
                     aria-autocomplete="list"
                     aria-expanded="false"
                     aria-haspopup="listbox"
-                    autocomplete="new-password"
+                    autocomplete="off"
                     class="ant-select-input"
                     disabled=""
                     id="test-id"
@@ -2596,6 +2602,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -2716,7 +2723,7 @@ Array [
                     aria-autocomplete="list"
                     aria-expanded="false"
                     aria-haspopup="listbox"
-                    autocomplete="new-password"
+                    autocomplete="off"
                     class="ant-select-input"
                     disabled=""
                     id="test-id"
@@ -2730,6 +2737,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -2884,7 +2892,7 @@ Array [
                     aria-autocomplete="list"
                     aria-expanded="false"
                     aria-haspopup="listbox"
-                    autocomplete="new-password"
+                    autocomplete="off"
                     class="ant-select-input"
                     disabled=""
                     id="test-id"
@@ -2898,6 +2906,7 @@ Array [
                   class="ant-select-suffix"
                 >
                   <span
+                    aria-hidden="true"
                     aria-label="down"
                     class="anticon anticon-down"
                     role="img"
@@ -3596,20 +3605,16 @@ Array [
                       <div
                         class="ant-picker-footer"
                       >
-                        <ul
+                        <div
                           class="ant-picker-ranges"
                         >
-                          <li
+                          <button
                             class="ant-picker-now"
+                            type="button"
                           >
-                            <a
-                              aria-disabled="false"
-                              class="ant-picker-now-btn"
-                            >
-                              Today
-                            </a>
-                          </li>
-                        </ul>
+                            Today
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -5255,8 +5260,39 @@ Array [
                               >
                                 <div
                                   class="ant-color-picker-handler"
-                                  style="background-color: rgba(0, 0, 0, 0);"
-                                />
+                                  style="position: relative; background-color: rgba(0, 0, 0, 0);"
+                                >
+                                  <input
+                                    aria-hidden="false"
+                                    aria-label="Color picker"
+                                    aria-orientation="horizontal"
+                                    aria-roledescription="2D slider"
+                                    aria-valuetext="Saturation: 0%"
+                                    class="ant-color-picker-handler-range"
+                                    max="100"
+                                    min="0"
+                                    step="1"
+                                    style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                                    tabindex="0"
+                                    type="range"
+                                    value="0"
+                                  />
+                                  <input
+                                    aria-hidden="true"
+                                    aria-label="Color picker"
+                                    aria-orientation="vertical"
+                                    aria-roledescription="2D slider"
+                                    aria-valuetext="Brightness: 0%"
+                                    class="ant-color-picker-handler-range"
+                                    max="100"
+                                    min="0"
+                                    step="1"
+                                    style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                                    tabindex="-1"
+                                    type="range"
+                                    value="0"
+                                  />
+                                </div>
                               </div>
                               <div
                                 class="ant-color-picker-saturation"
@@ -5340,7 +5376,7 @@ Array [
                                 aria-autocomplete="list"
                                 aria-expanded="false"
                                 aria-haspopup="listbox"
-                                autocomplete="new-password"
+                                autocomplete="off"
                                 class="ant-select-input"
                                 disabled=""
                                 id="test-id"
@@ -5354,6 +5390,7 @@ Array [
                               class="ant-select-suffix"
                             >
                               <span
+                                aria-hidden="true"
                                 aria-label="down"
                                 class="anticon anticon-down"
                                 role="img"
@@ -8116,7 +8153,7 @@ exports[`renders components/form/demo/dynamic-form-items-drag-sorting.tsx extend
     </div>
   </div>
   <div
-    id="DndDescribedBy-0"
+    id="DndDescribedBy"
     style="display: none;"
   >
     To pick up a draggable item, press the space bar.
@@ -8126,7 +8163,7 @@ exports[`renders components/form/demo/dynamic-form-items-drag-sorting.tsx extend
   <div
     aria-atomic="true"
     aria-live="assertive"
-    id="DndLiveRegion-0"
+    id="DndLiveRegion"
     role="status"
     style="position: fixed; top: 0px; left: 0px; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip-path: inset(100%); white-space: nowrap;"
   />
@@ -9522,20 +9559,16 @@ exports[`renders components/form/demo/getValueProps-normalize.tsx extend context
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Today
-                          </a>
-                        </li>
-                      </ul>
+                          Today
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -10185,7 +10218,7 @@ exports[`renders components/form/demo/layout-can-wrap.tsx extend context correct
       class="ant-row ant-form-item-row css-var-test-id"
     >
       <div
-        class="ant-col ant-form-item-label ant-form-item-label-left ant-form-item-label-wrap css-var-test-id"
+        class="ant-col ant-form-item-label ant-form-item-label-start ant-form-item-label-left ant-form-item-label-wrap css-var-test-id"
         style="flex: 0 0 110px;"
       >
         <label
@@ -10225,7 +10258,7 @@ exports[`renders components/form/demo/layout-can-wrap.tsx extend context correct
       class="ant-row ant-form-item-row css-var-test-id"
     >
       <div
-        class="ant-col ant-form-item-label ant-form-item-label-left ant-form-item-label-wrap css-var-test-id"
+        class="ant-col ant-form-item-label ant-form-item-label-start ant-form-item-label-left ant-form-item-label-wrap css-var-test-id"
         style="flex: 0 0 110px;"
       >
         <label
@@ -10265,7 +10298,7 @@ exports[`renders components/form/demo/layout-can-wrap.tsx extend context correct
       class="ant-row ant-form-item-row css-var-test-id"
     >
       <div
-        class="ant-col ant-form-item-label ant-form-item-label-left ant-form-item-label-wrap css-var-test-id"
+        class="ant-col ant-form-item-label ant-form-item-label-start ant-form-item-label-left ant-form-item-label-wrap css-var-test-id"
         style="flex: 0 0 110px;"
       >
         <label
@@ -10304,7 +10337,7 @@ exports[`renders components/form/demo/layout-can-wrap.tsx extend context correct
       class="ant-row ant-form-item-row css-var-test-id"
     >
       <div
-        class="ant-col ant-form-item-label ant-form-item-label-left ant-form-item-label-wrap css-var-test-id"
+        class="ant-col ant-form-item-label ant-form-item-label-start ant-form-item-label-left ant-form-item-label-wrap css-var-test-id"
         style="flex: 0 0 110px;"
       >
         <label
@@ -11492,7 +11525,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-required="true"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="register_residence"
                   readonly=""
@@ -11505,6 +11538,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -11748,7 +11782,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                       aria-autocomplete="list"
                       aria-expanded="false"
                       aria-haspopup="listbox"
-                      autocomplete="new-password"
+                      autocomplete="off"
                       class="ant-select-input"
                       id="test-id"
                       readonly=""
@@ -11761,6 +11795,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -11993,7 +12028,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                       aria-autocomplete="list"
                       aria-expanded="false"
                       aria-haspopup="listbox"
-                      autocomplete="new-password"
+                      autocomplete="off"
                       class="ant-select-input"
                       id="test-id"
                       readonly=""
@@ -12006,6 +12041,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                     class="ant-select-suffix"
                   >
                     <span
+                      aria-hidden="true"
                       aria-label="down"
                       class="anticon anticon-down"
                       role="img"
@@ -12154,7 +12190,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-required="true"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-input ant-input-outlined ant-select-input css-var-test-id ant-input-css-var"
                   id="register_website"
                   placeholder="website"
@@ -12271,7 +12307,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-required="true"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="register_gender"
                   readonly=""
@@ -12284,6 +12320,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -13061,7 +13098,7 @@ exports[`renders components/form/demo/size.tsx extend context correctly 1`] = `
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -13074,6 +13111,7 @@ exports[`renders components/form/demo/size.tsx extend context correctly 1`] = `
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -13194,7 +13232,7 @@ exports[`renders components/form/demo/size.tsx extend context correctly 1`] = `
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -13207,6 +13245,7 @@ exports[`renders components/form/demo/size.tsx extend context correctly 1`] = `
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -13361,7 +13400,7 @@ exports[`renders components/form/demo/size.tsx extend context correctly 1`] = `
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -13374,6 +13413,7 @@ exports[`renders components/form/demo/size.tsx extend context correctly 1`] = `
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -14071,20 +14111,16 @@ exports[`renders components/form/demo/size.tsx extend context correctly 1`] = `
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Today
-                          </a>
-                        </li>
-                      </ul>
+                          Today
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -14547,7 +14583,7 @@ Array [
                   class="ant-space-item"
                 >
                   <button
-                    class="ant-btn css-var-test-id ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                    class="ant-btn css-var-test-id ant-btn-default ant-btn-color-default ant-btn-variant-filled"
                     type="reset"
                   >
                     <span>
@@ -15196,20 +15232,16 @@ exports[`renders components/form/demo/time-related-controls.tsx extend context c
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Today
-                          </a>
-                        </li>
-                      </ul>
+                          Today
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -18044,33 +18076,25 @@ exports[`renders components/form/demo/time-related-controls.tsx extend context c
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Now
-                          </a>
-                        </li>
-                        <li
-                          class="ant-picker-ok"
+                          Now
+                        </button>
+                        <button
+                          class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
+                          disabled=""
+                          type="button"
                         >
-                          <button
-                            class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                            disabled=""
-                            type="button"
-                          >
-                            <span>
-                              OK
-                            </span>
-                          </button>
-                        </li>
-                      </ul>
+                          <span>
+                            OK
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -22461,23 +22485,19 @@ exports[`renders components/form/demo/time-related-controls.tsx extend context c
                       <div
                         class="ant-picker-footer"
                       >
-                        <ul
+                        <div
                           class="ant-picker-ranges"
                         >
-                          <li
-                            class="ant-picker-ok"
+                          <button
+                            class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
+                            disabled=""
+                            type="button"
                           >
-                            <button
-                              class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                              disabled=""
-                              type="button"
-                            >
-                              <span>
-                                OK
-                              </span>
-                            </button>
-                          </li>
-                        </ul>
+                            <span>
+                              OK
+                            </span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -24769,33 +24789,25 @@ exports[`renders components/form/demo/time-related-controls.tsx extend context c
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Now
-                          </a>
-                        </li>
-                        <li
-                          class="ant-picker-ok"
+                          Now
+                        </button>
+                        <button
+                          class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
+                          disabled=""
+                          type="button"
                         >
-                          <button
-                            class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                            disabled=""
-                            type="button"
-                          >
-                            <span>
-                              OK
-                            </span>
-                          </button>
-                        </li>
-                      </ul>
+                          <span>
+                            OK
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -25218,7 +25230,7 @@ exports[`renders components/form/demo/validate-other.tsx extend context correctl
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-required="true"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="validate_other_select"
                   readonly=""
@@ -25231,6 +25243,7 @@ exports[`renders components/form/demo/validate-other.tsx extend context correctl
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -25391,7 +25404,7 @@ exports[`renders components/form/demo/validate-other.tsx extend context correctl
                     aria-expanded="false"
                     aria-haspopup="listbox"
                     aria-required="true"
-                    autocomplete="new-password"
+                    autocomplete="off"
                     class="ant-select-input"
                     id="validate_other_select-multiple"
                     role="combobox"
@@ -25405,6 +25418,7 @@ exports[`renders components/form/demo/validate-other.tsx extend context correctl
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -26781,8 +26795,39 @@ exports[`renders components/form/demo/validate-other.tsx extend context correctl
                             >
                               <div
                                 class="ant-color-picker-handler"
-                                style="background-color: rgba(0, 0, 0, 0);"
-                              />
+                                style="position: relative; background-color: rgba(0, 0, 0, 0);"
+                              >
+                                <input
+                                  aria-hidden="false"
+                                  aria-label="Color picker"
+                                  aria-orientation="horizontal"
+                                  aria-roledescription="2D slider"
+                                  aria-valuetext="Saturation: 0%"
+                                  class="ant-color-picker-handler-range"
+                                  max="100"
+                                  min="0"
+                                  step="1"
+                                  style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                                  tabindex="0"
+                                  type="range"
+                                  value="0"
+                                />
+                                <input
+                                  aria-hidden="true"
+                                  aria-label="Color picker"
+                                  aria-orientation="vertical"
+                                  aria-roledescription="2D slider"
+                                  aria-valuetext="Brightness: 0%"
+                                  class="ant-color-picker-handler-range"
+                                  max="100"
+                                  min="0"
+                                  step="1"
+                                  style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                                  tabindex="-1"
+                                  type="range"
+                                  value="0"
+                                />
+                              </div>
                             </div>
                             <div
                               class="ant-color-picker-saturation"
@@ -26866,7 +26911,7 @@ exports[`renders components/form/demo/validate-other.tsx extend context correctl
                               aria-autocomplete="list"
                               aria-expanded="false"
                               aria-haspopup="listbox"
-                              autocomplete="new-password"
+                              autocomplete="off"
                               class="ant-select-input"
                               id="test-id"
                               readonly=""
@@ -26879,6 +26924,7 @@ exports[`renders components/form/demo/validate-other.tsx extend context correctl
                             class="ant-select-suffix"
                           >
                             <span
+                              aria-hidden="true"
                               aria-label="down"
                               class="anticon anticon-down"
                               role="img"
@@ -27264,7 +27310,7 @@ exports[`renders components/form/demo/validate-scroll-to-field.tsx extend contex
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="occupation"
                   readonly=""
@@ -27277,6 +27323,7 @@ exports[`renders components/form/demo/validate-scroll-to-field.tsx extend contex
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -28586,20 +28633,16 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Today
-                          </a>
-                        </li>
-                      </ul>
+                          Today
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -30911,33 +30954,25 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Now
-                          </a>
-                        </li>
-                        <li
-                          class="ant-picker-ok"
+                          Now
+                        </button>
+                        <button
+                          class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
+                          disabled=""
+                          type="button"
                         >
-                          <button
-                            class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                            disabled=""
-                            type="button"
-                          >
-                            <span>
-                              OK
-                            </span>
-                          </button>
-                        </li>
-                      </ul>
+                          <span>
+                            OK
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -32237,7 +32272,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -32250,6 +32285,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -32466,7 +32502,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -32479,6 +32515,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -32611,7 +32648,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -32624,6 +32661,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -33393,20 +33431,16 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                               <div
                                 class="ant-picker-footer"
                               >
-                                <ul
+                                <div
                                   class="ant-picker-ranges"
                                 >
-                                  <li
+                                  <button
                                     class="ant-picker-now"
+                                    type="button"
                                   >
-                                    <a
-                                      aria-disabled="false"
-                                      class="ant-picker-now-btn"
-                                    >
-                                      Today
-                                    </a>
-                                  </li>
-                                </ul>
+                                    Today
+                                  </button>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -34047,20 +34081,16 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                               <div
                                 class="ant-picker-footer"
                               >
-                                <ul
+                                <div
                                   class="ant-picker-ranges"
                                 >
-                                  <li
+                                  <button
                                     class="ant-picker-now"
+                                    type="button"
                                   >
-                                    <a
-                                      aria-disabled="false"
-                                      class="ant-picker-now-btn"
-                                    >
-                                      Today
-                                    </a>
-                                  </li>
-                                </ul>
+                                    Today
+                                  </button>
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -34553,7 +34583,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 1"
+                  aria-label="Character 1 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34565,7 +34595,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 2"
+                  aria-label="Character 2 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34577,7 +34607,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 3"
+                  aria-label="Character 3 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34589,7 +34619,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 4"
+                  aria-label="Character 4 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34601,7 +34631,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 5"
+                  aria-label="Character 5 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34613,7 +34643,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 6"
+                  aria-label="Character 6 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34660,7 +34690,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 1"
+                  aria-label="Character 1 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34672,7 +34702,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 2"
+                  aria-label="Character 2 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34684,7 +34714,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 3"
+                  aria-label="Character 3 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34696,7 +34726,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 4"
+                  aria-label="Character 4 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34708,7 +34738,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 5"
+                  aria-label="Character 5 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34720,7 +34750,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 6"
+                  aria-label="Character 6 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34767,7 +34797,8 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 1"
+                  aria-invalid="true"
+                  aria-label="Character 1 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34779,7 +34810,8 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 2"
+                  aria-invalid="true"
+                  aria-label="Character 2 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34791,7 +34823,8 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 3"
+                  aria-invalid="true"
+                  aria-label="Character 3 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34803,7 +34836,8 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 4"
+                  aria-invalid="true"
+                  aria-label="Character 4 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34815,7 +34849,8 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 5"
+                  aria-invalid="true"
+                  aria-label="Character 5 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -34827,7 +34862,8 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                 role="presentation"
               >
                 <input
-                  aria-label="OTP Input 6"
+                  aria-invalid="true"
+                  aria-label="Character 6 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
                   type="text"
@@ -35249,7 +35285,6 @@ exports[`renders components/form/demo/variant.tsx extend context correctly 1`] =
                   class="ant-segmented-item ant-segmented-item-selected ant-segmented-item-selected-text"
                 >
                   <input
-                    checked=""
                     class="ant-segmented-item-input"
                     name="test-id"
                     type="radio"
@@ -35556,7 +35591,7 @@ exports[`renders components/form/demo/variant.tsx extend context correctly 1`] =
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-required="true"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="Select"
                   readonly=""
@@ -35569,6 +35604,7 @@ exports[`renders components/form/demo/variant.tsx extend context correctly 1`] =
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -35695,7 +35731,7 @@ exports[`renders components/form/demo/variant.tsx extend context correctly 1`] =
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-required="true"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="Cascader"
                   readonly=""
@@ -35708,6 +35744,7 @@ exports[`renders components/form/demo/variant.tsx extend context correctly 1`] =
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -35848,7 +35885,7 @@ exports[`renders components/form/demo/variant.tsx extend context correctly 1`] =
                   aria-expanded="false"
                   aria-haspopup="listbox"
                   aria-required="true"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="TreeSelect"
                   readonly=""
@@ -35861,6 +35898,7 @@ exports[`renders components/form/demo/variant.tsx extend context correctly 1`] =
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -36569,20 +36607,16 @@ exports[`renders components/form/demo/variant.tsx extend context correctly 1`] =
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Today
-                          </a>
-                        </li>
-                      </ul>
+                          Today
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>

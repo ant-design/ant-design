@@ -20,7 +20,8 @@ import type { SizeType } from '../config-provider/SizeContext';
 import SizeContext from '../config-provider/SizeContext';
 import type { ColProps } from '../grid/col';
 import type { FormContextProps } from './context';
-import { FormContext, FormProvider, NoFormStyle, VariantContext } from './context';
+import { FormContext, NoFormStyle, VariantContext } from './context';
+import { FormProvider } from './FormProvider';
 import type { FeedbackIcons } from './FormItem';
 import type { FormTooltipProps } from './FormItemLabel';
 import useForm from './hooks/useForm';
@@ -97,6 +98,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     tooltip: contextTooltip,
     labelAlign: contextLabelAlign,
     labelWrap: contextLabelWrap,
+    variant: contextVariant,
   } = useComponentConfig('form');
 
   const {
@@ -130,7 +132,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   const contextValidateMessages = React.useContext(ValidateMessagesContext);
 
   if (process.env.NODE_ENV !== 'production') {
-    useFormWarning(props);
+    useFormWarning({ name, labelAlign: labelAlign ?? contextLabelAlign });
   }
 
   const mergedRequiredMark = React.useMemo(() => {
@@ -151,6 +153,8 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
 
   const mergedLabelWrap = labelWrap ?? contextLabelWrap;
 
+  const mergedVariant = variant ?? contextVariant;
+
   const mergedTooltip = { ...contextTooltip, ...tooltip };
 
   const prefixCls = getPrefixCls('form', customizePrefixCls);
@@ -169,6 +173,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     requiredMark: mergedRequiredMark,
     labelAlign: mergedLabelAlign,
     labelWrap: mergedLabelWrap,
+    variant: mergedVariant,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -270,7 +275,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   };
 
   return (
-    <VariantContext.Provider value={variant}>
+    <VariantContext.Provider value={mergedVariant}>
       <DisabledContextProvider disabled={disabled}>
         <SizeContext.Provider value={mergedSize}>
           <FormProvider

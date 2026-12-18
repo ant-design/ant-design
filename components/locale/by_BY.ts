@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Паказаць',
     hide: 'Схаваць',
     sortable: 'сартавальны',
+    clear: 'Ачысціць',
   },
   Table: {
     filterTitle: 'Фільтр',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Разгарнуць',
     collapse: 'Згарнуць',
   },
+  Breadcrumb: {
+    label: 'Навігацыйны ланцужок',
+  },
   Carousel: {
     prevSlide: 'Папярэдні слайд',
     nextSlide: 'Наступны слайд',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Празрысты',
     singleColor: 'Аднакаляровы',
     gradientColor: 'Градыент колеру',
+  },
+  Input: {
+    otpCell: 'Сімвал ${index} з ${total}',
   },
 };
 

@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Arată',
     hide: 'Ascunde',
     sortable: 'sortabil',
+    clear: 'Șterge',
   },
   Table: {
     filterTitle: 'Filtrează',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Extinde',
     collapse: 'Restrânge',
   },
+  Breadcrumb: {
+    label: 'Cale de navigare',
+  },
   Carousel: {
     prevSlide: 'Diapozitivul anterior',
     nextSlide: 'Diapozitivul următor',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'O singură culoare',
     gradientColor: 'Culoare gradient',
+  },
+  Input: {
+    otpCell: 'Caracterul ${index} din ${total}',
   },
 };
 

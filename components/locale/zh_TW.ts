@@ -96,6 +96,9 @@ const localeValues: Locale = {
     expand: '展開',
     collapse: '收合',
   },
+  Breadcrumb: {
+    label: '麵包屑導覽',
+  },
   Carousel: {
     prevSlide: '上一張投影片',
     nextSlide: '下一張投影片',
@@ -160,6 +163,9 @@ const localeValues: Locale = {
     transparent: '透明',
     singleColor: '單色',
     gradientColor: '漸層色',
+  },
+  Input: {
+    otpCell: '第 ${index} 位，共 ${total} 位',
   },
 };
 

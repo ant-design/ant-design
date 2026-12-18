@@ -5,7 +5,7 @@ import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { clsx } from 'clsx';
 import scrollIntoView from 'scroll-into-view-if-needed';
 
-import type { FormInstance } from '..';
+import type { FormInstance, FormItemProps } from '..';
 import Form from '..';
 import { isNumber } from '../../_util/is';
 import { responsiveArrayReversed } from '../../_util/responsiveObserver';
@@ -20,7 +20,6 @@ import ColorPicker from '../../color-picker';
 import ConfigProvider from '../../config-provider';
 import DatePicker from '../../date-picker';
 import Drawer from '../../drawer';
-import type { ColProps } from '../../grid';
 import Input from '../../input';
 import type { InputProps } from '../../input';
 import InputNumber from '../../input-number';
@@ -430,6 +429,35 @@ describe('Form', () => {
     );
   });
 
+  it('input element should keep its own aria-describedby and append the help and extra id', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="test" help="This is a help" extra="This is a extra message">
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+    expect(container.querySelector('input')?.getAttribute('aria-describedby')).toBe(
+      'custom test_help test_extra',
+    );
+  });
+
+  it('input element should keep its own aria-describedby when there are errors', async () => {
+    const { container } = pureRender(
+      <Form>
+        <Form.Item name="test" rules={[{ len: 3 }, { type: 'number' }]}>
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+
+    await changeValue(0, 'Invalid number');
+
+    expect(container.querySelector('input')?.getAttribute('aria-describedby')).toBe(
+      'custom test_help',
+    );
+  });
+
   describe('scrollToField', () => {
     const test = (name: string, genForm: () => any) => {
       it(name, () => {
@@ -486,39 +514,57 @@ describe('Form', () => {
       };
     });
 
-    it('should work with id', () => {
+    it('scrolls to the field in the correct form and only moves focus when requested', () => {
       const MyComponent = ({ id }: { id?: string }) => <input type="text" id={id} />;
 
-      let formInstance: any;
+      let formInstance!: FormInstance;
       const Demo = () => {
         const [form] = Form.useForm();
         formInstance = form;
         return (
-          <Form>
-            <Form.Item name="test">
-              <MyComponent />
-            </Form.Item>
-          </Form>
+          <>
+            <Form name="first">
+              <Form.Item name="test">
+                <MyComponent />
+              </Form.Item>
+            </Form>
+            <Form name="second" form={form}>
+              <Form.Item name="test">
+                <MyComponent />
+              </Form.Item>
+            </Form>
+          </>
         );
       };
 
-      const { getByRole } = render(<Demo />);
-      const input = getByRole('textbox');
+      const { getAllByRole } = render(<Demo />);
+      const [first, second] = getAllByRole('textbox');
 
-      expect(input.id).toBe('test');
+      expect(first.id).toBe('first_test');
+      expect(second.id).toBe('second_test');
+      first.focus();
       formInstance.scrollToField('test');
-      expect(scrollIntoView).toHaveBeenCalledWith(input, expect.any(Object));
+      expect(scrollIntoView).toHaveBeenCalledWith(second, {
+        block: 'nearest',
+        scrollMode: 'if-needed',
+      });
+      expect(first).toHaveFocus();
+
+      formInstance.scrollToField('test', { focus: true });
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+      expect(scrollIntoView).toHaveBeenLastCalledWith(second, expect.any(Object));
+      expect(second).toHaveFocus();
     });
   });
 
   describe('scrollToField with focus', () => {
     it('focusField should work', () => {
-      let formInstance: any;
+      let formInstance!: FormInstance;
       const Demo = () => {
         const [form] = Form.useForm();
         formInstance = form;
         return (
-          <Form>
+          <Form form={form} name="focus">
             <Form.Item name="test">
               <input type="text" />
             </Form.Item>
@@ -1167,6 +1213,32 @@ describe('Form', () => {
     );
   });
 
+  // https://github.com/ant-design/ant-design/issues/59678
+  it('`name` support template when it is a Form.List index', async () => {
+    const { container } = render(
+      // eslint-disable-next-line no-template-curly-in-string
+      <Form validateMessages={{ required: '${label} is good!' }} initialValues={{ list: ['', ''] }}>
+        <Form.List name="list">
+          {(fields) =>
+            fields.map((field) => (
+              <Form.Item key={field.key} name={field.name} rules={[{ required: true }]}>
+                <input />
+              </Form.Item>
+            ))
+          }
+        </Form.List>
+      </Form>,
+    );
+
+    fireEvent.submit(container.querySelector('form')!);
+    await waitFakeTimer();
+
+    const errors = Array.from(container.querySelectorAll('.ant-form-item-explain-error')).map(
+      (error) => error.textContent,
+    );
+    expect(errors).toEqual(['0 is good!', '1 is good!']);
+  });
+
   it('`messageVariables` support validate', async () => {
     const { container } = render(
       // eslint-disable-next-line no-template-curly-in-string
@@ -1310,6 +1382,78 @@ describe('Form', () => {
       </Form>,
     );
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it('should associate label with the explicit id of the control', () => {
+    const { container, getByLabelText } = render(
+      <Form>
+        <Form.Item name="account" label="Account" extra="Account identifier">
+          <Input id="custom-account" />
+        </Form.Item>
+      </Form>,
+    );
+
+    const input = container.querySelector('input')!;
+    // Label should follow the id the control actually renders with
+    expect(container.querySelector('label')).toHaveAttribute('for', 'custom-account');
+    expect(getByLabelText('Account')).toBe(input);
+
+    // `help` / `extra` still use the generated field id and stay reachable
+    expect(input).toHaveAttribute('aria-describedby', 'account_extra');
+    expect(document.getElementById('account_extra')).toHaveTextContent('Account identifier');
+  });
+
+  it('should keep generated field id for label when control has no explicit id', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="account" label="Account">
+          <Input />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('input')).toHaveAttribute('id', 'account');
+    expect(container.querySelector('label')).toHaveAttribute('for', 'account');
+  });
+
+  it('should let explicit htmlFor override the control id', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="account" label="Account" htmlFor="custom-html-for">
+          <Input id="custom-account" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('label')).toHaveAttribute('for', 'custom-html-for');
+  });
+
+  it('should keep htmlFor null as the way to disable label association', () => {
+    // `htmlFor={null}` is the documented way to disable label association,
+    // see https://github.com/ant-design/ant-design/pull/52950
+    const nullHtmlFor = { htmlFor: null } as unknown as FormItemProps;
+
+    const { container } = render(
+      <Form>
+        <Form.Item name="switch" label="Switch" {...nullHtmlFor}>
+          <Switch />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('label')).not.toHaveAttribute('for');
+  });
+
+  it('should fall back to the control id when htmlFor is explicitly undefined', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="account" label="Account" htmlFor={undefined}>
+          <Input id="custom-account" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('label')).toHaveAttribute('for', 'custom-account');
   });
 
   it('should customize id when pass with id', () => {
@@ -2043,38 +2187,111 @@ describe('Form', () => {
       expect(container.querySelectorAll('input')[0]).toHaveClass('ant-input-status-error');
       expect(container.querySelectorAll('input')[1]).not.toHaveClass('ant-input-status-error');
     });
+
+    // https://github.com/ant-design/ant-design/issues/59706
+    it.each([
+      ['error', 'error', {}],
+      ['error with feedback', 'error', { hasFeedback: true }],
+      ['warning', 'warning', {}],
+      ['validating', 'validating', {}],
+    ] as const)(
+      'noStyle should keep the parent %s status after being touched',
+      async (_, status, feedbackProps) => {
+        const { container } = render(
+          <Form>
+            <Form.Item validateStatus={status} {...feedbackProps}>
+              <Form.Item name="phone" noStyle {...feedbackProps}>
+                <Input />
+              </Form.Item>
+            </Form.Item>
+          </Form>,
+        );
+
+        await changeValue(0, '123');
+
+        expect(container.querySelector(`.ant-input-status-${status}`)).toBeTruthy();
+        expect(container.querySelector('.ant-input-status-success')).toBeFalsy();
+        expect(container.querySelector('.ant-form-item-feedback-icon-success')).toBeFalsy();
+      },
+    );
+
+    // https://github.com/ant-design/ant-design/issues/59706
+    it('noStyle with hasFeedback should keep the parent success feedback after being touched', async () => {
+      const { container } = render(
+        <Form>
+          <Form.Item validateStatus="success" hasFeedback>
+            <Form.Item name="phone" noStyle hasFeedback>
+              <Input />
+            </Form.Item>
+          </Form.Item>
+        </Form>,
+      );
+
+      await changeValue(0, '123');
+
+      expect(container.querySelector('.ant-form-item-feedback-icon-success')).toBeTruthy();
+    });
+
+    // https://github.com/ant-design/ant-design/issues/59706
+    it.each<[string, FormItemProps['validateStatus'], FormItemProps['rules'], string]>([
+      ['error', 'warning', [{ required: true }], ''],
+      ['warning', 'error', [{ len: 3, warningOnly: true }], 'Nanjing'],
+      ['validating', 'error', [{ validator: () => new Promise<void>(() => {}) }], 'Nanjing'],
+    ])(
+      'noStyle should keep its own %s status over the parent %s status',
+      async (status, parentStatus, rules, value) => {
+        const { container } = render(
+          <Form>
+            <Form.Item validateStatus={parentStatus}>
+              <Form.Item name="phone" noStyle rules={rules}>
+                <Input />
+              </Form.Item>
+            </Form.Item>
+          </Form>,
+        );
+
+        await changeValue(0, 'Shanghai');
+        await changeValue(0, value);
+
+        expect(container.querySelector(`.ant-input-status-${status}`)).toBeTruthy();
+        expect(container.querySelector(`.ant-input-status-${parentStatus}`)).toBeFalsy();
+      },
+    );
   });
 
   it('should not affect Popup children style', () => {
     const Demo: React.FC = () => (
       <Form>
-        <Form.Item labelCol={4 as ColProps} validateStatus="error">
+        <Form.Item labelCol={{ span: 4 }} validateStatus="error">
+          <Select className="inline-select" />
           <Modal open>
             <Select className="modal-select" />
           </Modal>
-        </Form.Item>
-        <Form.Item validateStatus="error">
           <Drawer open>
             <Select className="drawer-select" />
           </Drawer>
-        </Form.Item>
-        <Form.Item validateStatus="error">
           <Popover open content={<Input className="custom-popup-input" />}>
             <span>issue#56615</span>
           </Popover>
         </Form.Item>
       </Form>
     );
-    const { container } = render(<Demo />, { container: document.body });
-    expect(container.querySelector('.modal-select')).not.toHaveClass('in-form-item');
-    expect(container.querySelector('.modal-select')).not.toHaveClass('status-error');
-    expect(container.querySelector('.drawer-select')).not.toHaveClass('in-form-item');
-    expect(container.querySelector('.drawer-select')).not.toHaveClass('status-error');
+    const { baseElement } = render(<Demo />);
+    expect(baseElement.querySelector('.inline-select')).toHaveClass(
+      'ant-select-in-form-item',
+      'ant-select-status-error',
+    );
+    for (const selector of ['.modal-select', '.drawer-select']) {
+      const select = baseElement.querySelector(selector);
+      expect(select).toBeInTheDocument();
+      expect(select).not.toHaveClass('ant-select-in-form-item');
+      expect(select).not.toHaveClass('ant-select-status-error');
+    }
 
     // https://github.com/ant-design/ant-design/issues/56615
-    expect(container.querySelector('.custom-popup-input')).not.toHaveClass(
-      'ant-input-status-error',
-    );
+    const input = baseElement.querySelector('.custom-popup-input');
+    expect(input).toBeInTheDocument();
+    expect(input).not.toHaveClass('ant-input-status-error');
   });
 
   // https://github.com/ant-design/ant-design/issues/52581

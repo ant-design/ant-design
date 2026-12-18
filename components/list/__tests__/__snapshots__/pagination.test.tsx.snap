@@ -339,7 +339,7 @@ exports[`List.pagination should default work 1`] = `
           aria-expanded="false"
           aria-haspopup="listbox"
           aria-label="Page Size"
-          autocomplete="new-password"
+          autocomplete="off"
           class="ant-select-input"
           id="test-id"
           role="combobox"
@@ -351,6 +351,7 @@ exports[`List.pagination should default work 1`] = `
         class="ant-select-suffix"
       >
         <span
+          aria-hidden="true"
           aria-label="down"
           class="anticon anticon-down"
           role="img"

@@ -141,7 +141,7 @@ const genPaginationDisabledStyle: GenerateStyle<PaginationToken, CSSObject> = (t
       '&, &:hover': {
         cursor: 'not-allowed',
 
-        [`${componentCls}-item-link`]: {
+        [`${componentCls}-item-link, a`]: {
           color: token.colorTextDisabled,
           cursor: 'not-allowed',
         },
@@ -150,7 +150,7 @@ const genPaginationDisabledStyle: GenerateStyle<PaginationToken, CSSObject> = (t
       '&:focus-visible': {
         cursor: 'not-allowed',
 
-        [`${componentCls}-item-link`]: {
+        [`${componentCls}-item-link, a`]: {
           color: token.colorTextDisabled,
           cursor: 'not-allowed',
         },
@@ -188,7 +188,7 @@ const genPaginationDisabledStyle: GenerateStyle<PaginationToken, CSSObject> = (t
         },
       },
 
-      [`${componentCls}-item-link`]: {
+      [`${componentCls}-item-link, a`]: {
         color: token.colorTextDisabled,
         cursor: 'not-allowed',
         '&:hover, &:active': {
@@ -663,6 +663,7 @@ const genPaginationStyle: GenerateStyle<PaginationToken, CSSObject> = (token) =>
       ...resetComponent(token),
       display: 'flex',
       alignItems: 'center',
+      userSelect: 'none',
 
       '&-start': {
         justifyContent: 'start',
@@ -697,6 +698,7 @@ const genPaginationStyle: GenerateStyle<PaginationToken, CSSObject> = (token) =>
         marginInlineEnd: varRef(`item-spacing-actual`),
         lineHeight: unit(token.calc(varRef(`item-size-actual`)).sub(2).equal()),
         verticalAlign: 'middle',
+        userSelect: 'text',
       },
 
       // item style
