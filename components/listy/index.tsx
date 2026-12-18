@@ -64,8 +64,8 @@ const InternalListy = <T, K extends React.Key = React.Key>(
 
   const prefixCls = getPrefixCls('listy', customizePrefixCls);
   const rootCls = useCSSVarCls(prefixCls);
-  const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
-  const [, token] = useToken();
+  const [, token, , , cssVar] = useToken();
+  const [hashId, cssVarCls] = useStyle(prefixCls, rootCls, cssVar?.prefix);
 
   const listyToken = { ...token, ...token.Listy };
   const itemHeight =

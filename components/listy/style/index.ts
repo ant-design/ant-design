@@ -2,7 +2,7 @@ import { unit } from '@ant-design/cssinjs';
 import type { CSSObject } from '@ant-design/cssinjs';
 
 import { resetComponent } from '../../style';
-import type { FullToken, GenerateStyle, GetDefaultToken } from '../../theme/internal';
+import type { FullToken, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks } from '../../theme/internal';
 import { genCssVar } from '../../theme/util/genStyleUtils';
 
@@ -30,17 +30,21 @@ export interface ComponentToken {
 
 type ListyToken = FullToken<'Listy'>;
 
-const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
+const genListyStyle = (token: ListyToken, cssVarPrefix?: string): CSSObject => {
   const { componentCls, itemPaddingBlock, itemPaddingInline } = token;
-  const [varName, varRef] = genCssVar(token.antCls, 'listy');
+  const [varName, varRef] = genCssVar(cssVarPrefix ?? token.antCls, 'listy');
 
   return {
     [componentCls]: {
       ...resetComponent(token),
       position: 'relative',
-      [varName('scroll-thumb-bg')]: token.scrollBarThumbBg,
+      [varName('scroll-bar-thumb-bg')]: 'initial',
+      [varName('virtual-scroll-thumb-bg')]: varRef(
+        'scroll-bar-thumb-bg',
+        'var(--rc-virtual-list-scrollbar-bg)',
+      ),
       // fix https://github.com/ant-design/ant-design/issues/59633
-      ['--rc-virtual-list-scrollbar-bg' as const]: varRef('scroll-thumb-bg', token.colorSplit),
+      ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
       color: token.colorText,
       fontSize: token.fontSize,
       lineHeight: token.lineHeight,
@@ -98,6 +102,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
       },
 
       [`${componentCls}-scrollbar`]: {
+        ['--rc-virtual-list-scrollbar-bg' as const]: varRef('virtual-scroll-thumb-bg'),
         zIndex: 1,
         cursor: 'pointer',
 
@@ -120,4 +125,11 @@ export const prepareComponentToken: GetDefaultToken<'Listy'> = (token) => ({
   scrollBarThumbBg: undefined,
 });
 
-export default genStyleHooks('Listy', genListyStyle, prepareComponentToken);
+export default function useStyle(prefixCls: string, rootCls: string, cssVarPrefix?: string) {
+  const useListyStyle = genStyleHooks(
+    'Listy',
+    (token) => genListyStyle(token, cssVarPrefix),
+    prepareComponentToken,
+  );
+  return useListyStyle(prefixCls, rootCls);
+}
