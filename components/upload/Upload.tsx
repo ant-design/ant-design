@@ -49,6 +49,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     fileList,
     defaultFileList,
     onRemove,
+    onRetry,
     showUploadList = true,
     listType = 'text',
     onPreview,
@@ -330,6 +331,31 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     });
   };
 
+  const handleRetry = (file: UploadFile) => {
+    const { originFileObj } = file;
+    // Retry is only meaningful when the underlying upload instance supports it
+    // and the raw file is still available. Otherwise the item would be stuck
+    // in `uploading` without any request being sent.
+    if (!uploadRef.current?.retry || !originFileObj) {
+      return;
+    }
+
+    const retryFile = originFileObj as RcFile;
+    retryFile.uid = file.uid;
+
+    const retryItem: UploadFile = {
+      ...file,
+      status: 'uploading',
+      percent: 0,
+    };
+    const nextFileList = updateFileList(retryItem, mergedFileList);
+    onInternalChange(retryItem, nextFileList);
+
+    uploadRef.current.retry(retryFile);
+
+    onRetry?.(retryItem);
+  };
+
   const onFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
     setDragState(e.type);
 
@@ -423,15 +449,20 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     showRemoveIcon,
     showPreviewIcon,
     showDownloadIcon,
+    showRetryIcon,
     removeIcon,
     previewIcon,
     downloadIcon,
+    retryIcon,
     extra,
   } = typeof showUploadList === 'boolean' ? ({} as ShowUploadListInterface) : showUploadList;
 
   // use showRemoveIcon if it is specified explicitly
   const realShowRemoveIcon =
     typeof showRemoveIcon === 'undefined' ? !mergedDisabled : showRemoveIcon;
+
+  // use showRetryIcon if it is specified explicitly (default to false)
+  const realShowRetryIcon = typeof showRetryIcon === 'undefined' ? false : showRetryIcon;
 
   const renderUploadList = (button?: React.ReactNode, buttonVisible?: boolean) => {
     if (!showUploadList) {
@@ -448,12 +479,15 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
         onPreview={onPreview}
         onDownload={onDownload}
         onRemove={handleRemove}
+        onRetry={handleRetry}
         showRemoveIcon={realShowRemoveIcon}
         showPreviewIcon={showPreviewIcon}
         showDownloadIcon={showDownloadIcon}
+        showRetryIcon={realShowRetryIcon}
         removeIcon={removeIcon}
         previewIcon={previewIcon}
         downloadIcon={downloadIcon}
+        retryIcon={retryIcon}
         iconRender={iconRender}
         extra={extra}
         locale={{ ...contextLocale, ...propLocale }}
