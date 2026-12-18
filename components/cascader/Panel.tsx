@@ -3,11 +3,12 @@ import type { CascaderProps as RcCascaderProps } from '@rc-component/cascader';
 import { Panel } from '@rc-component/cascader';
 import { clsx } from 'clsx';
 
-import type { CascaderProps, DefaultOptionType } from '.';
+import type { CascaderProps, DefaultOptionType, MultipleObject } from '.';
 import { useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
+import { isPlainObject } from '../_util/is';
 import useBase from './hooks/useBase';
 import useCheckable from './hooks/useCheckable';
 import useStyle from './style';
@@ -30,7 +31,10 @@ export type CascaderPanelAutoProps<
   ValueField extends keyof OptionType = keyof OptionType,
 > =
   | (CascaderPanelProps<OptionType, ValueField> & { multiple?: false })
-  | (CascaderPanelProps<OptionType, ValueField, true> & { multiple: true });
+  | (CascaderPanelProps<OptionType, ValueField, true> & { multiple: true })
+  | (Omit<CascaderPanelProps<OptionType, ValueField, true>, 'multiple'> & {
+      multiple: MultipleObject;
+    });
 
 function CascaderPanel<
   OptionType extends DefaultOptionType = DefaultOptionType,
@@ -40,6 +44,7 @@ function CascaderPanel<
     prefixCls: customizePrefixCls,
     className,
     multiple,
+    checkStrictly: topCheckStrictly,
     rootClassName,
     notFoundContent,
     direction,
@@ -81,7 +86,13 @@ function CascaderPanel<
       : renderEmpty?.('Cascader') || <DefaultRenderEmpty componentName="Cascader" />;
 
   // =================== Multiple ====================
-  const checkable = useCheckable(cascaderPrefixCls, multiple);
+  const multipleObj = isPlainObject(multiple) ? (multiple as MultipleObject) : undefined;
+  const mergedMultiple = !!multiple;
+  // Explicit `multiple.checkStrictly` takes priority (including `false`),
+  // falling back to the legacy top-level `checkStrictly` for compatibility.
+  const checkStrictly = multipleObj?.checkStrictly ?? topCheckStrictly;
+
+  const checkable = useCheckable(cascaderPrefixCls, mergedMultiple);
 
   // ==================== Render =====================
 
@@ -89,6 +100,7 @@ function CascaderPanel<
     <Panel
       {...(props as Pick<RcCascaderProps, RcPanelPickType>)}
       checkable={checkable}
+      checkStrictly={checkStrictly || undefined}
       prefixCls={cascaderPrefixCls}
       className={clsx(className, hashId, rootClassName, cssVarCls, rootCls)}
       notFoundContent={mergedNotFoundContent}
