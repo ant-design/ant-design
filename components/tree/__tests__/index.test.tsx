@@ -32,12 +32,17 @@ describe('Tree', () => {
       root.style.setProperty('--ant-color-split', '#ff1100');
       const thumb = getComputedStyle(root).getPropertyValue('--rc-virtual-list-scrollbar-bg');
       expect([
-        'var(--ant-tree-scroll-bar-thumb-bg, var(--ant-color-split))',
+        'var(--ant-tree-scroll-thumb-bg, var(--ant-color-split))',
         scrollBarThumbBg ?? '#ff1100',
       ]).toContain(thumb);
 
       const css = extractStyle(cache, { plain: true });
-      expect(css).toContain(`--ant-tree-scroll-bar-thumb-bg:${scrollBarThumbBg ?? 'initial'};`);
+      expect(css).toContain('--ant-tree-scroll-thumb-bg:var(--ant-tree-scroll-bar-thumb-bg);');
+      if (scrollBarThumbBg) {
+        expect(css).toContain(`--ant-tree-scroll-bar-thumb-bg:${scrollBarThumbBg};`);
+      } else {
+        expect(css).not.toContain('--ant-tree-scroll-bar-thumb-bg:');
+      }
     },
   );
 
