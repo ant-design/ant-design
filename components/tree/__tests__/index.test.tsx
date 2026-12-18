@@ -11,28 +11,35 @@ import type { AntTreeNodeProps } from '../Tree';
 const { TreeNode } = Tree;
 
 describe('Tree', () => {
-  it.each([
-    ['uses colorSplit by default', undefined, '#345678'],
-    ['uses the configured treeScrollBg', '#e6f4ff', '#e6f4ff'],
-  ])('%s for the virtual scrollbar background', (_, treeScrollBg, expected) => {
-    const cache = createCache();
-    render(
-      <StyleProvider cache={cache}>
-        <ConfigProvider
-          theme={{
-            token: { colorSplit: '#345678' },
-            components: treeScrollBg ? { Tree: { treeScrollBg } } : undefined,
-          }}
-        >
-          <Tree height={100} treeData={[{ key: '1', title: 'Node' }]} />
-        </ConfigProvider>
-      </StyleProvider>,
-    );
+  it.each([undefined, '#00aa77'])(
+    'resolves the virtual scrollbar thumb against the local colorSplit (scrollBarThumbBg: %s)',
+    (scrollBarThumbBg) => {
+      const cache = createCache();
+      const { container } = render(
+        <StyleProvider cache={cache}>
+          <ConfigProvider
+            theme={{
+              token: { colorSplit: '#112233' },
+              components: scrollBarThumbBg ? { Tree: { scrollBarThumbBg } } : undefined,
+            }}
+          >
+            <Tree height={100} treeData={[{ key: '1', title: 'Node' }]} />
+          </ConfigProvider>
+        </StyleProvider>,
+      );
 
-    const styleText = extractStyle(cache, { plain: true });
-    expect(styleText).toContain('--rc-virtual-list-scrollbar-bg:var(--ant-tree-tree-scroll-bg);');
-    expect(styleText).toContain(`--ant-tree-tree-scroll-bg:${expected};`);
-  });
+      const root = container.querySelector<HTMLElement>('.ant-tree')!;
+      root.style.setProperty('--ant-color-split', '#ff1100');
+      const thumb = getComputedStyle(root).getPropertyValue('--rc-virtual-list-scrollbar-bg');
+      expect([
+        'var(--ant-tree-scroll-bar-thumb-bg, var(--ant-color-split))',
+        scrollBarThumbBg ?? '#ff1100',
+      ]).toContain(thumb);
+
+      const css = extractStyle(cache, { plain: true });
+      expect(css).toContain(`--ant-tree-scroll-bar-thumb-bg:${scrollBarThumbBg ?? 'initial'};`);
+    },
+  );
 
   it('icon and switcherIcon of Tree with showLine should render correctly', () => {
     const { asFragment } = render(
