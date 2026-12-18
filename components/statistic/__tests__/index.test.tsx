@@ -220,7 +220,10 @@ describe('Statistic', () => {
       const { container, rerender } = render(<Demo value={now + 900} />);
       expect(container.textContent).toBe('900');
 
+      const setIntervalSpy = jest.spyOn(window, 'setInterval');
       rerender(<Demo value={now + 7} />);
+      expect(setIntervalSpy).not.toHaveBeenCalled();
+      setIntervalSpy.mockRestore();
       expect(container.textContent).toBe('000');
       act(() => {
         jest.advanceTimersByTime(500);
