@@ -68,11 +68,11 @@ const imageExtensions = [
   '.webp',
 ];
 
-export const isImageUrl = (file: UploadFile): boolean => {
-  if (file.type && !file.thumbUrl) {
+export const isImageUrl = (file: UploadFile, thumbUrl = file.thumbUrl): boolean => {
+  if (file.type && !thumbUrl) {
     return isImageFileType(file.type);
   }
-  const url = file.thumbUrl || file.url || '';
+  const url = thumbUrl || file.url || '';
   const extension = extname(url || file.name);
   if (/^data:image\//.test(url) || imageExtensions.includes(extension?.toLowerCase() || '')) {
     return true;

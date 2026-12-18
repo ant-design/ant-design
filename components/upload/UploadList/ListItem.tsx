@@ -28,6 +28,7 @@ export interface ListItemProps {
   styles?: UploadSemanticAllType['styles'];
   locale: UploadLocale;
   file: UploadFile;
+  thumbUrl?: string;
   items: UploadFile[];
   listType?: UploadListType;
   isImgUrl?: (file: UploadFile) => boolean;
@@ -65,6 +66,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       locale,
       listType,
       file,
+      thumbUrl = file.thumbUrl,
       items,
       progress: progressProps,
       iconRender,
@@ -103,7 +105,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     const iconNode = iconRender(file);
     let icon = <div className={`${prefixCls}-icon`}>{iconNode}</div>;
     if (listType === 'picture' || listType === 'picture-card' || listType === 'picture-circle') {
-      if (mergedStatus === 'uploading' || (!file.thumbUrl && !file.url)) {
+      if (mergedStatus === 'uploading' || (!thumbUrl && !file.url)) {
         const uploadingClassName = clsx(`${prefixCls}-list-item-thumbnail`, {
           [`${prefixCls}-list-item-file`]: mergedStatus !== 'uploading',
         });
@@ -111,7 +113,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       } else {
         const thumbnail = isImgUrl?.(file) ? (
           <img
-            src={file.thumbUrl || file.url}
+            src={thumbUrl || file.url}
             alt={file.name}
             className={`${prefixCls}-list-item-image`}
             crossOrigin={file.crossOrigin}
@@ -126,7 +128,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
           <a
             className={aClassName}
             onClick={(e) => onPreview(file, e)}
-            href={file.url || file.thumbUrl}
+            href={file.url || thumbUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -245,9 +247,9 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
 
     const previewIcon =
       (isFunction(showPreviewIcon) ? showPreviewIcon(file) : showPreviewIcon) &&
-      (file.url || file.thumbUrl) ? (
+      (file.url || thumbUrl) ? (
         <a
-          href={file.url || file.thumbUrl}
+          href={file.url || thumbUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => onPreview(file, e)}
