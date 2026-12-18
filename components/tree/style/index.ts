@@ -6,6 +6,7 @@ import { genFocusOutline, resetComponent } from '../../style';
 import { genCollapseMotion } from '../../style/motion';
 import type { AliasToken, CSSUtil, FullToken, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
+import { genCssVar } from '../../theme/util/genStyleUtils';
 import { genDirectoryStyle } from './directory';
 
 export interface TreeSharedToken {
@@ -57,6 +58,11 @@ export interface ComponentToken extends TreeSharedToken {
    * @descEN Background color of selected directory node
    */
   directoryNodeSelectedBg: string;
+  /**
+   * @desc 虚拟树滚动条滑块背景色，默认取 colorSplit
+   * @descEN Background of the virtual tree scrollbar thumb. Defaults to colorSplit.
+   */
+  scrollBarThumbBg?: string;
 }
 
 // ============================ Keyframes =============================
@@ -114,7 +120,11 @@ export type TreeToken = FullToken<'Tree'> & {
   treeNodePadding: number | string;
 };
 
-export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => {
+export const genBaseStyle = (
+  prefixCls: string,
+  token: TreeToken,
+  scrollBarThumbBg = token.colorSplit,
+): CSSObject => {
   const {
     treeCls,
     treeNodeCls,
@@ -128,9 +138,12 @@ export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => 
     colorTextQuaternary,
     controlItemBgActiveDisabled,
   } = token;
+  const [varName, varRef] = genCssVar(token.antCls, 'tree');
+
   return {
     [treeCls]: {
       ...resetComponent(token),
+      [varName('virtual-scroll-thumb-bg')]: scrollBarThumbBg,
       // fix https://github.com/ant-design/ant-design/issues/50316
       ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
       background: token.colorBgContainer,
@@ -157,6 +170,7 @@ export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => 
       },
 
       [`${treeCls}-list-scrollbar`]: {
+        ['--rc-virtual-list-scrollbar-bg' as const]: varRef('virtual-scroll-thumb-bg'),
         cursor: 'pointer',
 
         '&:hover': {
@@ -492,6 +506,7 @@ export const genTreeStyle = (
    * @default true
    */
   enableDirectory = true,
+  scrollBarThumbBg?: string,
 ): CSSInterpolation => {
   const treeCls = `.${prefixCls}`;
   const treeNodeCls = `${treeCls}-treenode`;
@@ -506,7 +521,7 @@ export const genTreeStyle = (
 
   return [
     // Basic
-    genBaseStyle(prefixCls, treeToken),
+    genBaseStyle(prefixCls, treeToken, scrollBarThumbBg),
     // Directory
     enableDirectory && genDirectoryStyle(treeToken),
   ].filter(Boolean);
@@ -534,17 +549,33 @@ export const prepareComponentToken: GetDefaultToken<'Tree'> = (token) => {
     ...initComponentToken(token),
     directoryNodeSelectedColor: colorTextLightSolid,
     directoryNodeSelectedBg: colorPrimary,
+    scrollBarThumbBg: undefined,
   };
 };
 
-export default genStyleHooks(
-  'Tree',
-  (token, { prefixCls }) => [
-    {
-      [token.componentCls]: getCheckboxStyle(`${prefixCls}-checkbox`, token),
+export default function useStyle(prefixCls: string, cssVarPrefix?: string) {
+  const useTreeStyle = genStyleHooks(
+    'Tree',
+    (token) => {
+      const [varName, varRef] = genCssVar(cssVarPrefix ?? token.antCls, 'tree');
+
+      return [
+        {
+          [token.componentCls]: [
+            getCheckboxStyle(`${prefixCls}-checkbox`, token),
+            { [varName('scroll-bar-thumb-bg')]: 'initial' },
+          ],
+        },
+        genTreeStyle(
+          prefixCls,
+          token,
+          true,
+          varRef('scroll-bar-thumb-bg', 'var(--rc-virtual-list-scrollbar-bg)'),
+        ),
+        genCollapseMotion(token),
+      ];
     },
-    genTreeStyle(prefixCls, token),
-    genCollapseMotion(token),
-  ],
-  prepareComponentToken,
-);
+    prepareComponentToken,
+  );
+  return useTreeStyle(prefixCls);
+}
