@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Празрысты',
     singleColor: 'Аднакаляровы',
     gradientColor: 'Градыент колеру',
+    gradientAngle: 'Вугал градыенту',
   },
   Input: {
     otpCell: 'Сімвал ${index} з ${total}',

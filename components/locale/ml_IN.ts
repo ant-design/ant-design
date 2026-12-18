@@ -162,6 +162,7 @@ const localeValues: Locale = {
     transparent: 'സുതാര്യം',
     singleColor: 'ഏക നിറം',
     gradientColor: 'ഗ്രേഡിയൻ്റ് നിറം',
+    gradientAngle: 'ഗ്രേഡിയന്റിന്റെ കോണം',
   },
 };
 
