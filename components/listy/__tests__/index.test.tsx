@@ -7,6 +7,7 @@ import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
+import Select from '../../select';
 
 // The shared mock forces virtual=false and renders every row.
 jest.unmock('@rc-component/virtual-list');
@@ -85,13 +86,74 @@ describe('Listy', () => {
     expect(container.querySelector('.custom-item')).toBeTruthy();
   });
 
+  const expectThumb = (thumb: Element, color: string) => {
+    // Older jsdom versions keep the CSS variable reference instead of resolving it.
+    expect(['var(--rc-virtual-list-scrollbar-bg, rgba(0, 0, 0, 0.5))', color]).toContain(
+      getComputedStyle(thumb).background,
+    );
+  };
+
   // https://github.com/ant-design/ant-design/issues/59633
-  it('uses colorSplit for the virtual scrollbar background', () => {
-    const cache = createCache();
-    render(<StyleProvider cache={cache}>{renderListy({ virtual: true })}</StyleProvider>);
+  it.each([undefined, '#00aa77'])(
+    'uses the local colorSplit unless scrollBarThumbBg is set (%s)',
+    (scrollBarThumbBg) => {
+      const cache = createCache();
+      const { baseElement } = render(
+        <StyleProvider cache={cache}>
+          <ConfigProvider
+            theme={{
+              token: { colorSplit: '#112233' },
+              components: scrollBarThumbBg ? { Listy: { scrollBarThumbBg } } : undefined,
+            }}
+          >
+            {renderListy({ virtual: true })}
+          </ConfigProvider>
+        </StyleProvider>,
+      );
+      const root = baseElement.querySelector<HTMLElement>('.ant-listy')!;
+      root.style.setProperty('--ant-color-split', '#ff1100');
+      const thumb = root.querySelector('.ant-listy-scrollbar-thumb')!;
+      expectThumb(thumb, scrollBarThumbBg ? 'rgb(0, 170, 119)' : 'rgb(255, 17, 0)');
+      expect(['var(--ant-color-split)', '#ff1100']).toContain(
+        getComputedStyle(root).getPropertyValue('--rc-virtual-list-scrollbar-bg'),
+      );
+      expect(extractStyle(cache, { plain: true })).toContain(
+        'border-bottom:var(--ant-line-width) var(--ant-line-type) var(--ant-color-split);',
+      );
+    },
+  );
 
-    const styleText = extractStyle(cache, { plain: true });
+  it('isolates nested themes and Select popups from the parent scrollbar color', () => {
+    const child = (
+      <div>
+        <ConfigProvider
+          theme={{ inherit: false, cssVar: { key: 'inner' }, token: { colorSplit: '#ff1100' } }}
+        >
+          {renderListy({ virtual: true })}
+        </ConfigProvider>
+        <Select
+          open
+          listHeight={80}
+          options={items.map(({ id, title }) => ({ value: id, label: title }))}
+          getPopupContainer={(trigger) => trigger.parentElement!}
+        />
+      </div>
+    );
+    const { baseElement } = render(
+      <ConfigProvider
+        theme={{
+          cssVar: { key: 'outer', prefix: 'palette' },
+          token: { colorSplit: '#112233' },
+          components: { Listy: { scrollBarThumbBg: '#00aa77' } },
+        }}
+      >
+        <Listy items={[{ id: 1 }]} rowKey="id" itemRender={() => child} />
+      </ConfigProvider>,
+    );
 
-    expect(styleText).toContain('--rc-virtual-list-scrollbar-bg:var(--ant-color-split);');
+    const innerThumb = baseElement.querySelector('.inner .ant-listy-scrollbar-thumb')!;
+    const selectThumb = baseElement.querySelector('.ant-select-dropdown-list-scrollbar-thumb')!;
+    expectThumb(innerThumb, 'rgb(255, 17, 0)');
+    expectThumb(selectThumb, 'rgb(17, 34, 51)');
   });
 });
