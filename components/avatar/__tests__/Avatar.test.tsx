@@ -23,7 +23,7 @@ describe('Avatar Render', () => {
         if (this.className === 'ant-avatar-string') {
           return 100;
         }
-        return 80;
+        return this.style.width ? Number.parseFloat(this.style.width) : 80;
       },
     });
   });
@@ -136,15 +136,61 @@ describe('Avatar Render', () => {
     expect(container.querySelector('img')).toHaveAttribute('srcset', `${LOAD_SUCCESS_SRC} 1x`);
   });
 
+  const getScaledTextWidth = (container: HTMLElement) => {
+    const text = container.querySelector<HTMLElement>('.ant-avatar-string')!;
+    const scale = Number(text.style.transform.match(/scale\(([^)]+)\)/)?.[1]);
+    return text.offsetWidth * scale;
+  };
+
+  it.each([
+    { size: 24, width: 16 },
+    { size: 8, width: 8 },
+    { size: 6, width: 6 },
+  ])('should fit text when numeric size decreases to $size', ({ size, width }) => {
+    const { container, rerender } = render(<Avatar size={64}>Ant Design</Avatar>);
+
+    rerender(<Avatar size={size}>Ant Design</Avatar>);
+
+    expect(getScaledTextWidth(container)).toBeCloseTo(width);
+  });
+
+  it.each([
+    { gap: 6, width: 12 },
+    { gap: 8, width: 8 },
+    { gap: 11.75, width: 0.5 },
+    { gap: 12, width: 16 },
+    { gap: 16, width: 16 },
+  ])('should fit text into $width px when gap changes to $gap', ({ gap, width }) => {
+    const { container, rerender } = render(<Avatar size={24}>Ant Design</Avatar>);
+
+    rerender(
+      <Avatar size={24} gap={gap}>
+        Ant Design
+      </Avatar>,
+    );
+
+    expect(getScaledTextWidth(container)).toBeCloseTo(width);
+  });
+
+  it('should keep short text at its natural width when the requested gap does not fit', () => {
+    const { container, rerender } = render(<Avatar size={24}>A</Avatar>);
+    const text = container.querySelector('.ant-avatar-string')!;
+    Object.defineProperty(text, 'offsetWidth', { value: 12 });
+
+    rerender(
+      <Avatar size={24} gap={12}>
+        A
+      </Avatar>,
+    );
+
+    expect(getScaledTextWidth(container)).toBe(12);
+  });
+
   it('should calculate scale of avatar children correctly', () => {
     const { container, rerender } = render(<Avatar>Avatar</Avatar>);
     expect(container.querySelector('.ant-avatar-string')).toMatchSnapshot();
 
-    Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
-      get() {
-        return this.className === 'ant-avatar-string' ? 100 : 40;
-      },
-    });
+    Object.defineProperty(container.firstChild!, 'offsetWidth', { value: 40 });
 
     rerender(<Avatar>xx</Avatar>);
     expect(container.querySelector('.ant-avatar-string')).toMatchSnapshot();
@@ -330,6 +376,8 @@ describe('Avatar Render', () => {
       3,
       'Warning: [antd: Avatar.Group] `maxPopoverPlacement` is deprecated. Please use `max={{ popover: PopoverProps }}` instead.',
     );
+    errSpy.mockRestore();
+    jest.useRealTimers();
   });
   it('Avatar.Group support max object props', () => {
     const { container } = render(
