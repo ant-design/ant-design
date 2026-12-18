@@ -96,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Expand',
     collapse: 'Collapse',
   },
+  Breadcrumb: {
+    label: 'Breadcrumb',
+  },
   Carousel: {
     prevSlide: 'Previous slide',
     nextSlide: 'Next slide',
@@ -160,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Single',
     gradientColor: 'Gradient',
+  },
+  Input: {
+    otpCell: 'Character ${index} of ${total}',
   },
 };
 

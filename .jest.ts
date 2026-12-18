@@ -1,3 +1,5 @@
+import type { Config } from 'jest';
+
 const compileModules = [
   'react-sticky-box',
   'rc-tween-one',
@@ -11,13 +13,19 @@ const compileModules = [
   // jsdom 27+ pulls ESM dependencies that need transform
   'parse5',
   'entities',
+  'character-entities',
   '@exodus',
   'jsdom',
   '@csstools',
+  // jsdom 31's CSS language selectors use bcp-47, bcp-47-match, and their ESM dependencies.
+  'bcp-47',
+  'is-alphabetical',
+  'is-alphanumerical',
+  'is-decimal',
 ];
 
 // cnpm use `_` as prefix
-const ignoreList = ['', '_'].reduce(
+const ignoreList = ['', '_'].reduce<string[]>(
   (acc, prefix) => [...acc, ...compileModules.map((module) => `${prefix}${module}`)],
   [],
 );
@@ -30,27 +38,27 @@ const transformIgnorePatterns = [
   '[/\\\\]dist[/\\\\]antd.*\\.js$',
 ];
 
-const getTestRegex = (libDir) => {
-  if (libDir === 'dist') {
+const getTestRegex = (libDir = '') => {
+  if (libDir === 'dist' || libDir === 'dist-min') {
     return '(demo|dist)\\.test\\.(j|t)sx?$';
   }
-  if (['lib', 'es', 'dist-min'].includes(libDir)) {
+  if (['lib', 'es'].includes(libDir)) {
     return 'demo\\.test\\.(j|t)sx?$';
   }
   return '.*\\.test\\.(j|t)sx?$';
 };
 
 const shouldIgnoreSemantic =
-  ['dist', 'lib', 'es', 'dist-min'].includes(process.env.LIB_DIR) ||
-  ['1', 'true'].includes(process.env.SKIP_SEMANTIC);
+  ['dist', 'lib', 'es', 'dist-min'].includes(process.env.LIB_DIR ?? '') ||
+  ['1', 'true'].includes(process.env.SKIP_SEMANTIC ?? '');
 
-module.exports = {
+const config: Config = {
   verbose: true,
   testEnvironment: 'jsdom',
   setupFiles: ['./tests/setup.ts', 'jest-canvas-mock'],
   setupFilesAfterEnv: ['./tests/setupAfterEnv.ts'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'md'],
-  modulePathIgnorePatterns: ['/_site/', '/__snapshots__/vitest/'],
+  modulePathIgnorePatterns: ['<rootDir>/[.]worktrees/', '/_site/', '/__snapshots__/vitest/'],
   moduleNameMapper: {
     '/\\.(css|less)$/': 'identity-obj-proxy',
     '^antd$': '<rootDir>/components/index',
@@ -97,4 +105,6 @@ module.exports = {
   },
   // bail: true,
   maxWorkers: '50%',
-};
+} satisfies Config;
+
+export default config;

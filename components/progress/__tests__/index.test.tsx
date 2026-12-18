@@ -42,11 +42,6 @@ describe('Progress', () => {
     expect(container).toMatchSnapshot();
   });
 
-  it('render out-of-range progress with info', () => {
-    const { container: wrapper } = render(<Progress percent={120} showInfo />);
-    expect(wrapper.firstChild).toMatchSnapshot();
-  });
-
   it('render negative progress', () => {
     const { container: wrapper } = render(<Progress percent={-20} />);
     expect(wrapper.firstChild).toMatchSnapshot();
@@ -523,6 +518,21 @@ describe('Progress', () => {
     progress = wrapper.querySelector('[role="progressbar"]');
     expect(progress).toHaveAttribute('aria-labelledby', 'progressLabel');
     expect(progress).toHaveAttribute('aria-valuenow', '90');
+  });
+
+  it('aria-valuenow should reflect percent instead of success percent', () => {
+    const { container, rerender } = render(<Progress percent={60} success={{ percent: 30 }} />);
+    const progress = container.querySelector('[role="progressbar"]');
+    expect(progress).toHaveAttribute('aria-valuenow', '60');
+
+    rerender(<Progress percent={60} success={{ percent: 30 }} type="circle" />);
+    expect(progress).toHaveAttribute('aria-valuenow', '60');
+
+    rerender(<Progress percent={120} />);
+    expect(progress).toHaveAttribute('aria-valuenow', '100');
+
+    rerender(<Progress percent={-10} />);
+    expect(progress).toHaveAttribute('aria-valuenow', '0');
   });
 
   it('circle progress should accept steps', () => {

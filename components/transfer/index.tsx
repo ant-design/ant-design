@@ -501,11 +501,14 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
     if (targetSelectedKeys.length > 0) {
       handleSelectChange('right', []);
     }
-    onChange?.(
-      targetKeys.filter((key) => !keys.includes(key)),
-      'left',
-      [...keys],
-    );
+    if (onChange) {
+      const removedKeys = new Set(keys);
+      onChange(
+        targetKeys.filter((key) => !removedKeys.has(key)),
+        'left',
+        [...keys],
+      );
+    }
   };
 
   const handleListStyle = (direction: TransferDirection): CSSProperties => {
@@ -665,7 +668,7 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         footer={footer as any}
         onScroll={handleLeftScroll}
         disabled={mergedDisabled}
-        direction={isRtl ? 'right' : 'left'}
+        direction="left"
         showSelectAll={showSelectAll}
         selectAllLabel={selectAllLabels[0]}
         pagination={mergedPagination}
@@ -707,7 +710,7 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         footer={footer as any}
         onScroll={handleRightScroll}
         disabled={mergedDisabled}
-        direction={isRtl ? 'left' : 'right'}
+        direction="right"
         showSelectAll={showSelectAll}
         selectAllLabel={selectAllLabels[1]}
         showRemove={oneWay}

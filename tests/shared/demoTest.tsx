@@ -3,17 +3,20 @@ import * as React from 'react';
 import { createCache, StyleProvider } from '@ant-design/cssinjs';
 import { ConfigProvider } from 'antd';
 import { globSync } from 'glob';
+
 import 'isomorphic-fetch';
+
 import kebabCase from 'lodash/kebabCase';
 import { renderToString } from 'react-dom/server';
 
 import { resetWarned } from '../../components/_util/warning';
 import { act, fireEvent, render } from '../utils';
 import { TriggerMockContext } from './demoTestContext';
-import { excludeWarning, isSafeWarning } from './excludeWarning';
 import rootPropsTest from './rootPropsTest';
 
 export { rootPropsTest };
+
+const mockNow = Date.parse('2016-11-22');
 
 export type Options = {
   skip?: boolean | string[];
@@ -31,6 +34,13 @@ export type Options = {
 };
 
 function baseTest(doInject: boolean, component: string, options: Options = {}) {
+  let errSpy: jest.SpyInstance | undefined;
+  afterEach(() => {
+    jest.useRealTimers();
+    errSpy?.mockRestore();
+    errSpy = undefined;
+  });
+
   const files = globSync(`./components/${component}/demo/*.tsx`).filter(
     (file) => !file.includes('_semantic'),
   );
@@ -43,17 +53,14 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
         ? test.skip
         : test;
 
-    // function doTest(name: string, openTrigger = false) {
     testMethod(
       doInject ? `renders ${file} extend context correctly` : `renders ${file} correctly`,
       () => {
         resetWarned();
 
-        const errSpy = excludeWarning();
+        errSpy = doInject ? jest.spyOn(console, 'error') : undefined;
 
-        const mockNow = new Date('2016-11-22').getTime();
-        Date.now = jest.fn(() => mockNow);
-        jest.useFakeTimers().setSystemTime(mockNow);
+        jest.useFakeTimers({ now: mockNow });
 
         let Demo = jest.requireActual(`../../${file}`).default;
         // Inject Trigger status unless skipped
@@ -79,18 +86,26 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
           const { container } = render(Demo);
           expect({ type: 'demo', html: container.innerHTML }).toMatchSnapshot();
         } else {
-          const html = renderToString(Demo);
-          expect({ type: 'demo', html }).toMatchSnapshot();
+          const originalConsoleError = console.error;
+          const ssrErrorSpy = React.version.startsWith('18.')
+            ? jest.spyOn(console, 'error').mockImplementation((message, ...args) => {
+                if (!String(message).includes('useLayoutEffect does nothing on the server')) {
+                  originalConsoleError(message, ...args);
+                }
+              })
+            : undefined;
+          try {
+            const html = renderToString(Demo);
+            expect({ type: 'demo', html }).toMatchSnapshot();
+          } finally {
+            ssrErrorSpy?.mockRestore();
+          }
         }
 
-        jest.clearAllTimers();
-
         // Snapshot of warning info
-        if (doInject) {
+        if (errSpy) {
           const errorMessageSet = new Set(errSpy.mock.calls.map((args) => args[0]));
-          const errorMessages = Array.from(errorMessageSet)
-            .filter((msg) => !isSafeWarning(msg, true))
-            .sort();
+          const errorMessages = Array.from(errorMessageSet).sort();
 
           // Console log the error messages for debugging
           if (errorMessages.length) {
@@ -99,11 +114,8 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
 
           expect(errorMessages).toMatchSnapshot();
         }
-
-        errSpy.mockRestore();
       },
     );
-    jest.useRealTimers();
   });
 }
 
@@ -173,6 +185,10 @@ export function semanticDemoTest(component: string, options: Options = {}) {
     });
   });
 
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   const files = globSync(`./components/${component}/demo/_semantic*.tsx`);
   files.forEach((file) => {
     // to compatible windows path
@@ -186,11 +202,7 @@ export function semanticDemoTest(component: string, options: Options = {}) {
     testMethod(`renders ${file} correctly`, async () => {
       resetWarned();
 
-      const errSpy = excludeWarning();
-
-      const mockNow = new Date('2016-11-22').getTime();
-      Date.now = jest.fn(() => mockNow);
-      jest.useFakeTimers().setSystemTime(mockNow);
+      jest.useFakeTimers({ now: mockNow });
 
       let Demo = jest.requireActual(`../../${file}`).default;
       Demo = typeof Demo === 'function' ? <Demo /> : Demo;
@@ -211,10 +223,6 @@ export function semanticDemoTest(component: string, options: Options = {}) {
       }
 
       expect({ type: 'demo', html: container.innerHTML }).toMatchSnapshot();
-
-      jest.clearAllTimers();
-      errSpy.mockRestore();
     });
-    jest.useRealTimers();
   });
 }

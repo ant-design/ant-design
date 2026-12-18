@@ -2413,7 +2413,6 @@ Array [
         class="ant-segmented-item ant-segmented-item-selected ant-segmented-item-selected-text"
       >
         <input
-          checked=""
           class="ant-segmented-item-input"
           name="test-id"
           type="radio"
@@ -2677,7 +2676,7 @@ exports[`renders components/tabs/demo/custom-tab-bar.tsx correctly 1`] = `
 
 exports[`renders components/tabs/demo/custom-tab-bar-node.tsx correctly 1`] = `
 <div
-  class="ant-tabs ant-tabs-top acss-2wa7y3 css-var-test-id ant-tabs-css-var"
+  class="ant-tabs ant-tabs-top css-var-test-id ant-tabs-css-var"
 >
   <div
     aria-orientation="horizontal"
@@ -2692,7 +2691,7 @@ exports[`renders components/tabs/demo/custom-tab-bar-node.tsx correctly 1`] = `
         style="transform:translate(0px, 0px)"
       >
         <div
-          aria-describedby="DndDescribedBy-0"
+          aria-describedby="DndDescribedBy"
           aria-disabled="false"
           aria-roledescription="sortable"
           class="ant-tabs-tab ant-tabs-tab-active"
@@ -2711,7 +2710,7 @@ exports[`renders components/tabs/demo/custom-tab-bar-node.tsx correctly 1`] = `
           </div>
         </div>
         <div
-          aria-describedby="DndDescribedBy-0"
+          aria-describedby="DndDescribedBy"
           aria-disabled="false"
           aria-roledescription="sortable"
           class="ant-tabs-tab"
@@ -2730,7 +2729,7 @@ exports[`renders components/tabs/demo/custom-tab-bar-node.tsx correctly 1`] = `
           </div>
         </div>
         <div
-          aria-describedby="DndDescribedBy-0"
+          aria-describedby="DndDescribedBy"
           aria-disabled="false"
           aria-roledescription="sortable"
           class="ant-tabs-tab"
@@ -3656,7 +3655,7 @@ exports[`renders components/tabs/demo/nest.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -3669,6 +3668,7 @@ exports[`renders components/tabs/demo/nest.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -3703,7 +3703,7 @@ exports[`renders components/tabs/demo/nest.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -3716,6 +3716,7 @@ exports[`renders components/tabs/demo/nest.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -3750,7 +3751,7 @@ exports[`renders components/tabs/demo/nest.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -3763,6 +3764,7 @@ exports[`renders components/tabs/demo/nest.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -3797,7 +3799,7 @@ exports[`renders components/tabs/demo/nest.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -3810,6 +3812,7 @@ exports[`renders components/tabs/demo/nest.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"

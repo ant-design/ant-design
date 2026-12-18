@@ -41,10 +41,11 @@ By clicking the input box, you can select a time from a popup panel.
 Common props ref：[Common props](/docs/react/common-props)
 
 ```jsx
+import { TimePicker } from 'antd';
 import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat'
+import customParseFormat from 'dayjs/plugin/customParseFormat';
 
-dayjs.extend(customParseFormat)
+dayjs.extend(customParseFormat);
 
 <TimePicker defaultValue={dayjs('13:30:56', 'HH:mm:ss')} />;
 ```
@@ -56,6 +57,7 @@ dayjs.extend(customParseFormat)
 | cellRender | Custom rendering function for picker cells | (current: number, info: { originNode: React.ReactElement, today: dayjs, range?: 'start' \| 'end', subType: 'hour' \| 'minute' \| 'second' \| 'meridiem' }) => React.ReactNode | - | 5.4.0 | × |
 | changeOnScroll | Trigger selection when scroll the column | boolean | false | 5.14.0 | × |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.25.0 |
+| components | Custom panels, input, and footer buttons. See [DatePicker Components](/components/date-picker#components) | [Components](/components/date-picker#components) | - | `nowButton` and `okButton`: 6.7.0 | × |
 | defaultValue | To set default time | [dayjs](https://day.js.org/) | - |  | × |
 | disabled | Determine whether the TimePicker is disabled | boolean | false |  | × |
 | disabledTime | To specify the time that cannot be selected | [DisabledTime](#disabledtime) | - | 4.19.0 | × |
@@ -87,6 +89,7 @@ dayjs.extend(customParseFormat)
 | onCalendarChange | Callback function, can be executed when the start time or the end time of the range is changing. `info` argument is added in 4.4.0 | function(dates: \[dayjs, dayjs], dateStrings: \[string, string], info: { range:`start`\|`end` }) | - |  | × |
 | onChange | A callback function, can be executed when the selected time is changing | function(time: dayjs, timeString: string): void | - |  | × |
 | onClear | Callback when click the clear button | () => void | - | 6.5.0 | × |
+| onOk | Callback when click ok button | function(time: dayjs) | - |  | × |
 | onOpenChange | A callback function which will be called while panel opening/closing | (open: boolean) => void | - |  | × |
 
 ### AllowClearConfig

@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Weergeven',
     hide: 'Verbergen',
     sortable: 'sorteerbaar',
+    clear: 'Wissen',
   },
   Table: {
     cancelSort: 'Klik om sortering te annuleren',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Uitklappen',
     collapse: 'Samenvouwen',
   },
+  Breadcrumb: {
+    label: 'Kruimelpad',
+  },
   Carousel: {
     prevSlide: 'Vorige dia',
     nextSlide: 'Volgende dia',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparant',
     singleColor: 'Enkele kleur',
     gradientColor: 'Kleurverloop',
+  },
+  Input: {
+    otpCell: 'Teken ${index} van ${total}',
   },
 };
 

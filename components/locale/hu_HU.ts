@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Elrejtés',
     placeholder: 'Kérem válasszon',
     sortable: 'válogatható',
+    clear: 'Törlés',
   },
   Table: {
     filterTitle: 'Szűrők',
@@ -95,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Bontsa ki',
     collapse: 'Összeomlás',
   },
+  Breadcrumb: {
+    label: 'Morzsamenü',
+  },
   Carousel: {
     prevSlide: 'Előző dia',
     nextSlide: 'Következő dia',
@@ -159,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Átlátszó',
     singleColor: 'Egyszínű',
     gradientColor: 'Gradiens szín',
+  },
+  Input: {
+    otpCell: '${index}. karakter, összesen ${total}',
   },
 };
 
