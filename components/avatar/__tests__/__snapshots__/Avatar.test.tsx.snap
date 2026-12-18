@@ -8,7 +8,7 @@ exports[`Avatar Render adjusts component size to 24 when window size is xs 1`] =
   >
     <span
       class="ant-avatar-string"
-      style="-webkit-transform: scale(0.32); transform: scale(0.32);"
+      style="-webkit-transform: scale(0.16); transform: scale(0.16);"
     />
   </span>
 </div>
@@ -22,7 +22,7 @@ exports[`Avatar Render adjusts component size to 32 when window size is sm 1`] =
   >
     <span
       class="ant-avatar-string"
-      style="-webkit-transform: scale(0.32); transform: scale(0.32);"
+      style="-webkit-transform: scale(0.24); transform: scale(0.24);"
     />
   </span>
 </div>
@@ -50,7 +50,7 @@ exports[`Avatar Render adjusts component size to 64 when window size is lg 1`] =
   >
     <span
       class="ant-avatar-string"
-      style="-webkit-transform: scale(0.32); transform: scale(0.32);"
+      style="-webkit-transform: scale(0.56); transform: scale(0.56);"
     />
   </span>
 </div>
@@ -64,7 +64,7 @@ exports[`Avatar Render adjusts component size to 80 when window size is xl 1`] =
   >
     <span
       class="ant-avatar-string"
-      style="-webkit-transform: scale(0.32); transform: scale(0.32);"
+      style="-webkit-transform: scale(0.72); transform: scale(0.72);"
     />
   </span>
 </div>
@@ -78,7 +78,7 @@ exports[`Avatar Render adjusts component size to 100 when window size is xxl 1`]
   >
     <span
       class="ant-avatar-string"
-      style="-webkit-transform: scale(0.32); transform: scale(0.32);"
+      style="-webkit-transform: scale(0.92); transform: scale(0.92);"
     />
   </span>
 </div>
@@ -129,7 +129,7 @@ exports[`Avatar Render should calculate scale of avatar children correctly 2`] =
 exports[`Avatar Render should calculate scale of avatar children correctly with gap 1`] = `
 <span
   class="ant-avatar-string"
-  style="-webkit-transform: scale(0.36); transform: scale(0.36);"
+  style="-webkit-transform: scale(0.76); transform: scale(0.76);"
 >
   Avatar
 </span>
@@ -175,7 +175,7 @@ exports[`Avatar Render support size is number 1`] = `
 >
   <span
     class="ant-avatar-string"
-    style="-webkit-transform: scale(0.32); transform: scale(0.32);"
+    style="-webkit-transform: scale(0.92); transform: scale(0.92);"
   >
     TestString
   </span>

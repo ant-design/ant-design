@@ -44,6 +44,8 @@ export interface AvatarProps {
   onError?: () => boolean;
 }
 
+const DEFAULT_GAP = 4;
+
 const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
   const {
     prefixCls: customizePrefixCls,
@@ -59,7 +61,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
     draggable,
     children,
     crossOrigin,
-    gap = 4,
+    gap = DEFAULT_GAP,
     onError,
     ...others
   } = props;
@@ -88,11 +90,9 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
     const nodeWidth = avatarNodeRef.current.offsetWidth;
     // denominator is 0 is no meaning
     if (childrenWidth !== 0 && nodeWidth !== 0) {
-      if (gap * 2 < nodeWidth) {
-        setScale(nodeWidth - gap * 2 < childrenWidth ? (nodeWidth - gap * 2) / childrenWidth : 1);
-      } else {
-        setScale(1);
-      }
+      const fallbackGap = DEFAULT_GAP * 2 < nodeWidth ? DEFAULT_GAP : 0;
+      const effectiveGap = gap * 2 < nodeWidth ? gap : fallbackGap;
+      setScale(Math.min((nodeWidth - effectiveGap * 2) / childrenWidth, 1));
     }
   };
 
