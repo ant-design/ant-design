@@ -86,39 +86,36 @@ describe('Listy', () => {
   });
 
   // https://github.com/ant-design/ant-design/issues/59633
-  it('uses colorSplit for the virtual scrollbar background', () => {
-    const cache = createCache();
-    render(
-      <StyleProvider cache={cache}>
-        <ConfigProvider theme={{ token: { colorSplit: '#345678' } }}>
-          {renderListy({ virtual: true })}
-        </ConfigProvider>
-      </StyleProvider>,
-    );
+  it.each([undefined, '#00aa77'])(
+    'resolves the virtual scrollbar thumb against the local colorSplit (scrollBarThumbBg: %s)',
+    (scrollBarThumbBg) => {
+      const cache = createCache();
+      const { container } = render(
+        <StyleProvider cache={cache}>
+          <ConfigProvider
+            theme={{
+              token: { colorSplit: '#112233' },
+              components: scrollBarThumbBg ? { Listy: { scrollBarThumbBg } } : undefined,
+            }}
+          >
+            {renderListy({ virtual: true })}
+          </ConfigProvider>
+        </StyleProvider>,
+      );
 
-    const styleText = extractStyle(cache, { plain: true });
+      const root = container.querySelector<HTMLElement>('.ant-listy')!;
+      root.style.setProperty('--ant-color-split', '#ff1100');
+      const thumb = getComputedStyle(root).getPropertyValue('--rc-virtual-list-scrollbar-bg');
+      expect([
+        'var(--ant-listy-scroll-bar-thumb-bg, var(--ant-color-split))',
+        scrollBarThumbBg ?? '#ff1100',
+      ]).toContain(thumb);
 
-    expect(styleText).toContain('--ant-listy-listy-scroll-bg:#345678;');
-    expect(styleText).toContain('--rc-virtual-list-scrollbar-bg:var(--ant-listy-listy-scroll-bg);');
-  });
-
-  it('customizes the virtual scrollbar background with listyScrollBg', () => {
-    const cache = createCache();
-    render(
-      <StyleProvider cache={cache}>
-        <ConfigProvider
-          theme={{
-            token: { colorSplit: '#345678' },
-            components: { Listy: { listyScrollBg: '#e6f4ff' } },
-          }}
-        >
-          {renderListy({ virtual: true })}
-        </ConfigProvider>
-      </StyleProvider>,
-    );
-
-    const styleText = extractStyle(cache, { plain: true });
-
-    expect(styleText).toContain('--ant-listy-listy-scroll-bg:#e6f4ff;');
-  });
+      const css = extractStyle(cache, { plain: true });
+      expect(css).toContain(`--ant-listy-scroll-bar-thumb-bg:${scrollBarThumbBg ?? 'initial'};`);
+      expect(css).toContain(
+        'border-bottom:var(--ant-line-width) var(--ant-line-type) var(--ant-color-split);',
+      );
+    },
+  );
 });
