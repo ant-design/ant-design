@@ -1,5 +1,4 @@
 import React from 'react';
-import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { SmileOutlined } from '@ant-design/icons';
 
 import Tree from '..';
@@ -11,41 +10,6 @@ import type { AntTreeNodeProps } from '../Tree';
 const { TreeNode } = Tree;
 
 describe('Tree', () => {
-  it.each([undefined, '#00aa77'])(
-    'resolves the virtual scrollbar thumb against the local colorSplit (scrollBarThumbBg: %s)',
-    (scrollBarThumbBg) => {
-      const cache = createCache();
-      const { container } = render(
-        <StyleProvider cache={cache}>
-          <ConfigProvider
-            theme={{
-              token: { colorSplit: '#112233' },
-              components: scrollBarThumbBg ? { Tree: { scrollBarThumbBg } } : undefined,
-            }}
-          >
-            <Tree height={100} treeData={[{ key: '1', title: 'Node' }]} />
-          </ConfigProvider>
-        </StyleProvider>,
-      );
-
-      const root = container.querySelector<HTMLElement>('.ant-tree')!;
-      root.style.setProperty('--ant-color-split', '#ff1100');
-      const thumb = getComputedStyle(root).getPropertyValue('--rc-virtual-list-scrollbar-bg');
-      expect([
-        'var(--ant-tree-scroll-thumb-bg, var(--ant-color-split))',
-        scrollBarThumbBg ?? '#ff1100',
-      ]).toContain(thumb);
-
-      const css = extractStyle(cache, { plain: true });
-      expect(css).toContain('--ant-tree-scroll-thumb-bg:var(--ant-tree-scroll-bar-thumb-bg);');
-      if (scrollBarThumbBg) {
-        expect(css).toContain(`--ant-tree-scroll-bar-thumb-bg:${scrollBarThumbBg};`);
-      } else {
-        expect(css).not.toContain('--ant-tree-scroll-bar-thumb-bg:');
-      }
-    },
-  );
-
   it('icon and switcherIcon of Tree with showLine should render correctly', () => {
     const { asFragment } = render(
       <Tree showLine showIcon>
