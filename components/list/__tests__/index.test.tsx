@@ -1,10 +1,10 @@
 import React from 'react';
 
-import type { ListProps } from '..';
+import type { ListGridType, ListProps } from '..';
 import List from '..';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { render } from '../../../tests/utils';
+import { act, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 describe('List', () => {
@@ -80,5 +80,94 @@ describe('List', () => {
     expect(container.querySelector('.ant-list')).not.toHaveClass(
       'ant-list-something-after-last-item',
     );
+  });
+});
+
+describe('List responsive grid', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const mockViewport = (initialWidth: number) => {
+    let width = initialWidth;
+    const listeners: { media: string; listener: (event: MediaQueryListEvent) => void }[] = [];
+    const matches = (media: string) => {
+      const min = media.match(/min-width:\s*([\d.]+)px/);
+      const max = media.match(/max-width:\s*([\d.]+)px/);
+      return (!min || width >= Number(min[1])) && (!max || width <= Number(max[1]));
+    };
+    jest.spyOn(window, 'matchMedia').mockImplementation(
+      (media) =>
+        ({
+          media,
+          onchange: null,
+          get matches() {
+            return matches(media);
+          },
+          addEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) => {
+            listeners.push({ media, listener });
+          },
+          removeEventListener: jest.fn(),
+          addListener: jest.fn(),
+          removeListener: jest.fn(),
+          dispatchEvent: jest.fn(),
+        }) as MediaQueryList,
+    );
+    return (nextWidth: number) => {
+      width = nextWidth;
+      act(() => {
+        listeners.forEach(({ media, listener }) => {
+          listener({ media, matches: matches(media) } as MediaQueryListEvent);
+        });
+      });
+    };
+  };
+
+  const renderGrid = (grid: ListGridType) => (
+    <List
+      grid={grid}
+      dataSource={['a', 'b']}
+      renderItem={(item) => <List.Item>{item}</List.Item>}
+    />
+  );
+  const expectWidth = (container: HTMLElement, width: string) => {
+    const items = container.querySelectorAll<HTMLElement>('.ant-row > div');
+    expect(items).toHaveLength(2);
+    items.forEach((item) => {
+      expect(item).toHaveStyle({ width, maxWidth: width });
+    });
+  };
+
+  it.each<[string, number, ListGridType, string]>([
+    ['uses a configured sm breakpoint', 600, { xs: 1, sm: 2 }, '50%'],
+    ['inherits sm on a larger viewport', 1000, { xs: 1, sm: 2 }, '50%'],
+    ['prefers matched responsive columns to the default', 1000, { column: 4, sm: 2 }, '50%'],
+    ['inherits md on an xl viewport', 1400, { xs: 1, md: 2 }, '50%'],
+    ['prefers an explicitly configured larger breakpoint', 1000, { sm: 2, lg: 4 }, '25%'],
+    ['keeps a static column count', 1000, { column: 4 }, '25%'],
+  ])('%s', (_name, width, grid, expectedWidth) => {
+    mockViewport(width);
+    const { container } = render(renderGrid(grid));
+    expectWidth(container, expectedWidth);
+  });
+
+  it('updates configured breakpoint keys on the same viewport', () => {
+    mockViewport(1000);
+    const { container, rerender } = render(renderGrid({ lg: 4 }));
+    expectWidth(container, '25%');
+    rerender(renderGrid({ sm: 2 }));
+    expectWidth(container, '50%');
+    rerender(renderGrid({ lg: 4 }));
+    expectWidth(container, '25%');
+  });
+
+  it('updates columns when the matching viewport changes', () => {
+    const resize = mockViewport(600);
+    const { container } = render(renderGrid({ sm: 2, lg: 4 }));
+    expectWidth(container, '50%');
+    resize(1000);
+    expectWidth(container, '25%');
+    resize(600);
+    expectWidth(container, '50%');
   });
 });
