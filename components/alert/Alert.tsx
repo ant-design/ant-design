@@ -14,6 +14,8 @@ import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticT
 import { isPlainObject } from '../_util/is';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
+import useVariant from '../form/hooks/useVariants';
+import { useLocale } from '../locale';
 import useStyle from './style';
 
 export interface AlertRef {
@@ -133,6 +135,7 @@ const IconNode: React.FC<IconNodeProps> = (props) => {
 
 type CloseIconProps = {
   isClosable: boolean;
+  disabled?: boolean;
   prefixCls: AlertProps['prefixCls'];
   closeIcon: AlertProps['closeIcon'];
   handleClose: AlertProps['onClose'];
@@ -142,12 +145,14 @@ type CloseIconProps = {
 };
 
 const CloseIconNode: React.FC<CloseIconProps> = (props) => {
-  const { isClosable, prefixCls, closeIcon, handleClose, ariaProps, className, style } = props;
+  const { isClosable, disabled, prefixCls, closeIcon, handleClose, ariaProps, className, style } =
+    props;
   const mergedCloseIcon =
     closeIcon === true || closeIcon === undefined ? <CloseOutlined /> : closeIcon;
   return isClosable ? (
     <button
       type="button"
+      disabled={disabled}
       onClick={handleClose}
       className={clsx(`${prefixCls}-close-icon`, className)}
       style={style}
@@ -206,7 +211,6 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
   const {
     getPrefixCls,
     direction,
-    variant: contextVariant,
     closable: contextClosable,
     closeIcon: contextCloseIcon,
     className: contextClassName,
@@ -221,11 +225,15 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
 
   const prefixCls = getPrefixCls('alert', customizePrefixCls);
 
+  const [contextLocale] = useLocale('global');
+
   const [hashId, cssVarCls] = useStyle(prefixCls);
 
-  const { onClose: closableOnClose, afterClose: closableAfterClose } = isPlainObject(closable)
-    ? closable
-    : {};
+  const {
+    onClose: closableOnClose,
+    afterClose: closableAfterClose,
+    disabled: closeBtnIsDisabled,
+  } = isPlainObject(closable) ? closable : {};
 
   const handleClose = (e: React.MouseEvent<HTMLButtonElement>) => {
     setClosed(true);
@@ -240,7 +248,10 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
     return banner ? 'warning' : 'info';
   }, [props.type, banner]);
 
-  const mergedVariant = props.variant ?? contextVariant ?? 'outlined';
+  const [mergedVariant] = useVariant('alert', props.variant, {
+    variants: ['outlined', 'filled'],
+    defaultVariant: 'outlined',
+  });
 
   // closeable when closeText or closeIcon is assigned
   const isClosable = React.useMemo<boolean>(() => {
@@ -323,11 +334,17 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
 
   const mergedAriaProps = React.useMemo<React.AriaAttributes>(() => {
     const merged = closable ?? contextClosable;
-    if (isPlainObject(merged)) {
-      return pickAttrs(merged, { data: true, aria: true });
+    const ariaProps: React.AriaAttributes = isPlainObject(merged)
+      ? pickAttrs(merged, { data: true, aria: true })
+      : {};
+    // Only the default icon is named here. A custom close icon or text is named by its content.
+    // `undefined` and `true` are what `CloseIconNode` replaces with the default icon.
+    const isDefaultIcon = mergedCloseIcon === undefined || mergedCloseIcon === true;
+    if (isDefaultIcon && ariaProps['aria-label'] === undefined) {
+      return { ...ariaProps, 'aria-label': contextLocale.close };
     }
-    return {};
-  }, [closable, contextClosable]);
+    return ariaProps;
+  }, [closable, contextClosable, contextLocale, mergedCloseIcon]);
 
   return (
     <CSSMotion
@@ -399,6 +416,7 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
             className={mergedClassNames.close}
             style={mergedStyles.close}
             isClosable={isClosable}
+            disabled={closeBtnIsDisabled}
             prefixCls={prefixCls}
             closeIcon={mergedCloseIcon}
             handleClose={handleClose}

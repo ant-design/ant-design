@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Паказаць',
     hide: 'Схаваць',
     sortable: 'сартавальны',
+    clear: 'Ачысціць',
   },
   Table: {
     filterTitle: 'Фільтр',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Сартаванне',
     expand: 'Разгарнуць радок',
     collapse: 'Згарнуць радок',
+    expandAll: 'Разгарнуць усе радкі',
+    collapseAll: 'Згарнуць усе радкі',
     triggerDesc: 'Націсніце для сартавання па ўбыванні',
     triggerAsc: 'Націсніце для сартавання па ўзрастанні',
     cancelSort: 'Націсніце, каб адмяніць сартаванне',
@@ -92,6 +95,9 @@ const localeValues: Locale = {
     copied: 'Капіяванне завершана',
     expand: 'Разгарнуць',
     collapse: 'Згарнуць',
+  },
+  Breadcrumb: {
+    label: 'Навігацыйны ланцужок',
   },
   Carousel: {
     prevSlide: 'Папярэдні слайд',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Празрысты',
     singleColor: 'Аднакаляровы',
     gradientColor: 'Градыент колеру',
+  },
+  Input: {
+    otpCell: 'Сімвал ${index} з ${total}',
   },
 };
 

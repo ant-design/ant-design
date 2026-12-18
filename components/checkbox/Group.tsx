@@ -6,7 +6,7 @@ import type { HTMLAriaDataAttributes } from '../_util/aria-data-attrs';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { isNumber, isString } from '../_util/is';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import type { CheckboxChangeEvent } from './Checkbox';
@@ -93,7 +93,7 @@ const CheckboxGroup = React.forwardRef(
 
     const [value, setValue] = useControlledState<T[]>(defaultValue || [], restProps.value);
     const mergedValue = value || [];
-    const [registeredValues, setRegisteredValues] = React.useState<T[]>([]);
+    const registeredValues = React.useRef(new Map<T, number>());
 
     const memoizedOptions = React.useMemo(() => {
       return options
@@ -109,11 +109,16 @@ const CheckboxGroup = React.forwardRef(
     }, [options]);
 
     const cancelValue = (val: T) => {
-      setRegisteredValues((prevValues) => prevValues.filter((v) => v !== val));
+      const count = registeredValues.current.get(val) ?? 0;
+      if (count > 1) {
+        registeredValues.current.set(val, count - 1);
+      } else {
+        registeredValues.current.delete(val);
+      }
     };
 
     const registerValue: CheckboxGroupContext<T>['registerValue'] = (val) => {
-      setRegisteredValues((prevValues) => [...prevValues, val]);
+      registeredValues.current.set(val, (registeredValues.current.get(val) ?? 0) + 1);
     };
 
     const toggleOption: CheckboxGroupContext<T>['toggleOption'] = (option) => {
@@ -127,7 +132,7 @@ const CheckboxGroup = React.forwardRef(
       setValue(newValue);
       onChange?.(
         newValue
-          .filter((val) => registeredValues.includes(val))
+          .filter((val) => registeredValues.current.has(val))
           .sort((a, b) => {
             const indexA = memoizedOptions.findIndex((opt) => opt.value === a);
             const indexB = memoizedOptions.findIndex((opt) => opt.value === b);
@@ -161,11 +166,11 @@ const CheckboxGroup = React.forwardRef(
     const domProps = omit(restProps, ['value', 'disabled']);
 
     const childrenNode =
-      Array.isArray(memoizedOptions) && memoizedOptions.length > 0
+      memoizedOptions.length > 0
         ? memoizedOptions.map((option) => (
             <Checkbox
               prefixCls={prefixCls}
-              key={option.value.toString()}
+              key={`${typeof option.value}:${String(option.value)}`}
               disabled={'disabled' in option ? option.disabled : restProps.disabled}
               value={option.value}
               checked={mergedValue.includes(option.value)}
@@ -181,37 +186,25 @@ const CheckboxGroup = React.forwardRef(
           ))
         : children;
 
-    const memoizedContext = React.useMemo<CheckboxGroupContext<any>>(
-      () => ({
-        toggleOption,
-        value: mergedValue,
-        disabled: restProps.disabled,
-        name: restProps.name,
-        classNames: {
-          root: mergedClassNames.item,
-          icon: mergedClassNames.itemIcon,
-          label: mergedClassNames.itemLabel,
-        },
-        styles: {
-          root: mergedStyles.item,
-          icon: mergedStyles.itemIcon,
-          label: mergedStyles.itemLabel,
-        },
-        // https://github.com/ant-design/ant-design/issues/16376
-        registerValue,
-        cancelValue,
-      }),
-      [
-        toggleOption,
-        mergedValue,
-        restProps.disabled,
-        restProps.name,
-        mergedClassNames,
-        mergedStyles,
-        registerValue,
-        cancelValue,
-      ],
-    );
+    const contextValue: CheckboxGroupContext<T> = {
+      toggleOption,
+      value: mergedValue,
+      disabled: restProps.disabled,
+      name: restProps.name,
+      classNames: {
+        root: mergedClassNames.item,
+        icon: mergedClassNames.itemIcon,
+        label: mergedClassNames.itemLabel,
+      },
+      styles: {
+        root: mergedStyles.item,
+        icon: mergedStyles.itemIcon,
+        label: mergedStyles.itemLabel,
+      },
+      // https://github.com/ant-design/ant-design/issues/16376
+      registerValue,
+      cancelValue,
+    };
 
     const classString = clsx(
       groupPrefixCls,
@@ -228,7 +221,7 @@ const CheckboxGroup = React.forwardRef(
 
     return (
       <div className={classString} style={mergedStyles.root} role={role} {...domProps} ref={ref}>
-        <GroupContext.Provider value={memoizedContext}>{childrenNode}</GroupContext.Provider>
+        <GroupContext.Provider value={contextValue}>{childrenNode}</GroupContext.Provider>
       </div>
     );
   },

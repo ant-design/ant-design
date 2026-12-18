@@ -10,7 +10,7 @@ import RcTreeSelect, {
 import { omit } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { useZIndex } from '../_util/hooks';
+import { useAllowClear, useZIndex } from '../_util/hooks';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import type { SelectCommonPlacement } from '../_util/motion';
@@ -19,9 +19,8 @@ import genPurePanel from '../_util/PurePanel';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
 import type { Variant } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
@@ -35,7 +34,7 @@ import useSelectStyle from '../select/style';
 import useIcons from '../select/useIcons';
 import usePopupRender from '../select/usePopupRender';
 import useShowArrow from '../select/useShowArrow';
-import { useCompactItemContext } from '../space/Compact';
+import { useCompactItemContext } from '../space/CompactContext';
 import { useToken } from '../theme/internal';
 import type { AntTreeNodeProps, TreeProps } from '../tree';
 import type { SwitcherIcon } from '../tree/Tree';
@@ -226,6 +225,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     styles: contextStyles,
     classNames: contextClassNames,
     switcherIcon,
+    allowClear: contextAllowClear,
   } = useComponentConfig('treeSelect');
   const {
     renderEmpty,
@@ -270,7 +270,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
 
   const rootPrefixCls = getPrefixCls();
   const prefixCls = getPrefixCls('select', customizePrefixCls);
-  const treePrefixCls = getPrefixCls('select-tree', customizePrefixCls);
+  const treePrefixCls = `${prefixCls}-tree`;
   const treeSelectPrefixCls = getPrefixCls('tree-select', customizePrefixCls);
   const { compactSize, compactItemClassnames } = useCompactItemContext(prefixCls, direction);
 
@@ -365,7 +365,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     popupMatchSelectWidth ?? dropdownMatchSelectWidth ?? contextPopupMatchSelectWidth;
 
   // ===================== Icons =====================
-  const { suffix, removeIcon, clearIcon } = useIcons({
+  const { suffix, removeIcon } = useIcons({
     ...restProps,
     suffix: mergedCustomSuffix,
     multiple: isMultiple,
@@ -374,14 +374,15 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     hasFeedback,
     feedbackIcon,
     prefixCls,
-    componentName: 'TreeSelect',
   });
 
-  const mergedAllowClear = allowClear && {
-    clearIcon,
-    label: locale.clear,
-    ...(typeof allowClear !== 'boolean' ? allowClear : {}),
-  };
+  const mergedAllowClear = useAllowClear({
+    allowClear,
+    contextAllowClear,
+    clearIcon: restProps.clearIcon,
+    defaultLabel: locale.clear,
+    componentName: 'TreeSelect',
+  });
 
   // ===================== Empty =====================
   let mergedNotFound: React.ReactNode;

@@ -221,6 +221,39 @@ describe('Directory Tree', () => {
     );
   });
 
+  it('selects a range of numeric keys with defaultExpandAll', () => {
+    const onSelect = jest.fn();
+    const treeData = [
+      {
+        key: 1,
+        title: 'Folder',
+        children: [
+          { key: 2, title: 'File A' },
+          { key: 3, title: 'File B' },
+          { key: 4, title: 'File C' },
+        ],
+      },
+    ];
+    const { getByText, container } = render(
+      <DirectoryTree
+        multiple
+        defaultExpandAll
+        expandAction="doubleClick"
+        treeData={treeData}
+        onSelect={onSelect}
+      />,
+    );
+
+    fireEvent.click(getByText('File A'));
+    fireEvent.click(getByText('File C'), { shiftKey: true });
+
+    expect(container.querySelectorAll('.ant-tree-node-selected')).toHaveLength(3);
+    expect(onSelect).toHaveBeenLastCalledWith(
+      [2, 3, 4],
+      expect.objectContaining({ selectedNodes: treeData[0].children }),
+    );
+  });
+
   it('DirectoryTree should expend all when use treeData and defaultExpandAll is true', () => {
     const treeData = [
       {
@@ -245,15 +278,17 @@ describe('Directory Tree', () => {
     expect(asFragment().firstChild).toMatchSnapshot();
   });
 
-  it('defaultExpandParent', () => {
-    const { asFragment } = render(createTree({ defaultExpandParent: true }));
-    expect(asFragment().firstChild).toMatchSnapshot();
-  });
-
-  it('defaultExpandParent with false', () => {
-    const { asFragment } = render(createTree({ defaultExpandParent: false }));
-    expect(asFragment().firstChild).toMatchSnapshot();
-  });
+  it.each([true, false])(
+    'respects defaultExpandParent=%s for a nested key',
+    (defaultExpandParent) => {
+      const { getAllByRole } = render(
+        createTree({ defaultExpandedKeys: ['0-0-0'], defaultExpandParent }),
+      );
+      const nodes = getAllByRole('treeitem');
+      expect(nodes[0]).toHaveAttribute('aria-expanded', String(defaultExpandParent));
+      expect(nodes).toHaveLength(defaultExpandParent ? 4 : 2);
+    },
+  );
 
   it('expandedKeys update', async () => {
     const { rerender, asFragment } = render(createTree());

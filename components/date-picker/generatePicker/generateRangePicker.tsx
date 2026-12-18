@@ -13,15 +13,14 @@ import { useAllowClear, useZIndex } from '../../_util/hooks';
 import { getMergedStatus, getStatusClassNames } from '../../_util/statusUtils';
 import type { AnyObject } from '../../_util/type';
 import { devUseWarning } from '../../_util/warning';
-import { ConfigContext } from '../../config-provider';
-import { useComponentConfig } from '../../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../../config-provider/context';
 import DisabledContext from '../../config-provider/DisabledContext';
 import useCSSVarCls from '../../config-provider/hooks/useCSSVarCls';
 import useSize from '../../config-provider/hooks/useSize';
 import { FormItemInputContext } from '../../form/context';
 import useVariant from '../../form/hooks/useVariants';
 import { useLocale } from '../../locale';
-import { useCompactItemContext } from '../../space/Compact';
+import { useCompactItemContext } from '../../space/CompactContext';
 import useMergedPickerSemantic from '../hooks/useMergedPickerSemantic';
 import enUS from '../locale/en_US';
 import useStyle from '../style';
@@ -108,6 +107,10 @@ const generateRangePicker = <DateType extends AnyObject = AnyObject>(
 
     const mergedRootClassName = clsx(hashId, cssVarCls, rootCls, rootClassName);
 
+    const [contextLocale] = useLocale('DatePicker', enUS);
+
+    const locale = merge(contextLocale, props.locale || {}) as PickerLocale;
+
     // ===================== Icon =====================
     const mergedAllowClear = useAllowClear({
       componentName: 'RangePicker',
@@ -116,6 +119,7 @@ const generateRangePicker = <DateType extends AnyObject = AnyObject>(
       contextAllowClear,
       contextClearIcon,
       defaultAllowClear: true,
+      defaultLabel: locale.lang.clear,
     });
 
     // ================== components ==================
@@ -157,10 +161,6 @@ const generateRangePicker = <DateType extends AnyObject = AnyObject>(
       suffix: fallbackProp(customSuffix, customSuffixIcon, contextSuffix, contextSuffixIcon),
     });
     useImperativeHandle(ref, () => innerRef.current!);
-
-    const [contextLocale] = useLocale('DatePicker', enUS);
-
-    const locale = merge(contextLocale, props.locale || {}) as PickerLocale;
 
     // ============================ zIndex ============================
     const [zIndex] = useZIndex('DatePicker', mergedStyles?.popup?.root?.zIndex as number);

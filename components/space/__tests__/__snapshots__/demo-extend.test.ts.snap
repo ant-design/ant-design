@@ -506,7 +506,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -519,6 +519,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -720,7 +721,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
               aria-autocomplete="list"
               aria-expanded="false"
               aria-haspopup="listbox"
-              autocomplete="new-password"
+              autocomplete="off"
               class="ant-select-input"
               id="test-id"
               role="combobox"
@@ -734,6 +735,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -946,6 +948,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             class="ant-input-suffix"
           >
             <button
+              aria-label="Clear"
               class="ant-input-clear-icon"
               type="button"
             >
@@ -1059,7 +1062,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -1072,6 +1075,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -1862,20 +1866,16 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
               <div
                 class="ant-picker-footer"
               >
-                <ul
+                <div
                   class="ant-picker-ranges"
                 >
-                  <li
+                  <button
                     class="ant-picker-now"
+                    type="button"
                   >
-                    <a
-                      aria-disabled="false"
-                      class="ant-picker-now-btn"
-                    >
-                      Today
-                    </a>
-                  </li>
-                </ul>
+                    Today
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -4333,7 +4333,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -4346,6 +4346,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -4462,7 +4463,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -4475,6 +4476,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -4599,7 +4601,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -4612,6 +4614,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -4759,7 +4762,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -4772,6 +4775,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -4892,7 +4896,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -7235,33 +7239,25 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
               <div
                 class="ant-picker-footer"
               >
-                <ul
+                <div
                   class="ant-picker-ranges"
                 >
-                  <li
+                  <button
                     class="ant-picker-now"
+                    type="button"
                   >
-                    <a
-                      aria-disabled="false"
-                      class="ant-picker-now-btn"
-                    >
-                      Now
-                    </a>
-                  </li>
-                  <li
-                    class="ant-picker-ok"
+                    Now
+                  </button>
+                  <button
+                    class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
+                    disabled=""
+                    type="button"
                   >
-                    <button
-                      class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                      disabled=""
-                      type="button"
-                    >
-                      <span>
-                        OK
-                      </span>
-                    </button>
-                  </li>
-                </ul>
+                    <span>
+                      OK
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -7283,7 +7279,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -7296,6 +7292,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -9716,23 +9713,19 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
                 <div
                   class="ant-picker-footer"
                 >
-                  <ul
+                  <div
                     class="ant-picker-ranges"
                   >
-                    <li
-                      class="ant-picker-ok"
+                    <button
+                      class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
+                      disabled=""
+                      type="button"
                     >
-                      <button
-                        class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                        disabled=""
-                        type="button"
-                      >
-                        <span>
-                          OK
-                        </span>
-                      </button>
-                    </li>
-                  </ul>
+                      <span>
+                        OK
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -9752,7 +9745,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             role="combobox"
@@ -9764,6 +9757,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -10346,8 +10340,39 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
                       >
                         <div
                           class="ant-color-picker-handler"
-                          style="background-color: rgba(0, 0, 0, 0);"
-                        />
+                          style="position: relative; background-color: rgba(0, 0, 0, 0);"
+                        >
+                          <input
+                            aria-hidden="false"
+                            aria-label="Color picker"
+                            aria-orientation="horizontal"
+                            aria-roledescription="2D slider"
+                            aria-valuetext="Saturation: 0%"
+                            class="ant-color-picker-handler-range"
+                            max="100"
+                            min="0"
+                            step="1"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                            tabindex="0"
+                            type="range"
+                            value="0"
+                          />
+                          <input
+                            aria-hidden="true"
+                            aria-label="Color picker"
+                            aria-orientation="vertical"
+                            aria-roledescription="2D slider"
+                            aria-valuetext="Brightness: 0%"
+                            class="ant-color-picker-handler-range"
+                            max="100"
+                            min="0"
+                            step="1"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; margin: 0px; padding: 0px; opacity: 0; pointer-events: none;"
+                            tabindex="-1"
+                            type="range"
+                            value="0"
+                          />
+                        </div>
                       </div>
                       <div
                         class="ant-color-picker-saturation"
@@ -10431,7 +10456,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
                         aria-autocomplete="list"
                         aria-expanded="false"
                         aria-haspopup="listbox"
-                        autocomplete="new-password"
+                        autocomplete="off"
                         class="ant-select-input"
                         id="test-id"
                         readonly=""
@@ -10444,6 +10469,7 @@ exports[`renders components/space/demo/compact.tsx extend context correctly 1`] 
                       class="ant-select-suffix"
                     >
                       <span
+                        aria-hidden="true"
                         aria-label="down"
                         class="anticon anticon-down"
                         role="img"
@@ -11934,7 +11960,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -11947,6 +11973,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -12073,7 +12100,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -12086,6 +12113,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -12538,7 +12566,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -12551,6 +12579,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -13612,20 +13641,16 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                     <div
                       class="ant-picker-footer"
                     >
-                      <ul
+                      <div
                         class="ant-picker-ranges"
                       >
-                        <li
+                        <button
                           class="ant-picker-now"
+                          type="button"
                         >
-                          <a
-                            aria-disabled="false"
-                            class="ant-picker-now-btn"
-                          >
-                            Today
-                          </a>
-                        </li>
-                      </ul>
+                          Today
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -13721,7 +13746,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                   aria-autocomplete="list"
                   aria-expanded="false"
                   aria-haspopup="listbox"
-                  autocomplete="new-password"
+                  autocomplete="off"
                   class="ant-select-input"
                   id="test-id"
                   readonly=""
@@ -13734,6 +13759,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -13930,7 +13956,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -13943,6 +13969,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -15355,7 +15382,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -15368,6 +15395,7 @@ exports[`renders components/space/demo/compact-debug.tsx extend context correctl
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -15641,7 +15669,7 @@ exports[`renders components/space/demo/compact-nested.tsx extend context correct
               aria-autocomplete="list"
               aria-expanded="false"
               aria-haspopup="listbox"
-              autocomplete="new-password"
+              autocomplete="off"
               class="ant-select-input"
               id="test-id"
               readonly=""
@@ -15654,6 +15682,7 @@ exports[`renders components/space/demo/compact-nested.tsx extend context correct
             class="ant-select-suffix"
           >
             <span
+              aria-hidden="true"
               aria-label="down"
               class="anticon anticon-down"
               role="img"
@@ -18119,33 +18148,25 @@ exports[`renders components/space/demo/compact-nested.tsx extend context correct
               <div
                 class="ant-picker-footer"
               >
-                <ul
+                <div
                   class="ant-picker-ranges"
                 >
-                  <li
+                  <button
                     class="ant-picker-now"
+                    type="button"
                   >
-                    <a
-                      aria-disabled="false"
-                      class="ant-picker-now-btn"
-                    >
-                      Now
-                    </a>
-                  </li>
-                  <li
-                    class="ant-picker-ok"
+                    Now
+                  </button>
+                  <button
+                    class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
+                    disabled=""
+                    type="button"
                   >
-                    <button
-                      class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm"
-                      disabled=""
-                      type="button"
-                    >
-                      <span>
-                        OK
-                      </span>
-                    </button>
-                  </li>
-                </ul>
+                    <span>
+                      OK
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -18194,7 +18215,7 @@ exports[`renders components/space/demo/compact-nested.tsx extend context correct
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -18207,6 +18228,7 @@ exports[`renders components/space/demo/compact-nested.tsx extend context correct
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -18902,7 +18924,7 @@ exports[`renders components/space/demo/style-class.tsx extend context correctly 
     </div>
     <span
       class="ant-space-item-separator demo-space-separator"
-      style="color: red; font-weight: bold;"
+      style="color: red; font-weight: 700;"
     >
       •
     </span>
@@ -18921,7 +18943,7 @@ exports[`renders components/space/demo/style-class.tsx extend context correctly 
     </div>
     <span
       class="ant-space-item-separator demo-space-separator"
-      style="color: red; font-weight: bold;"
+      style="color: red; font-weight: 700;"
     >
       •
     </span>

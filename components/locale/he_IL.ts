@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'הצג',
     hide: 'הסתר',
     sortable: 'ניתן למיין',
+    clear: 'נקה',
   },
   Table: {
     filterTitle: 'תפריט סינון',
@@ -33,6 +34,8 @@ const localeValues: Locale = {
     sortTitle: 'מיון',
     expand: 'הרחב שורה',
     collapse: 'צמצם שורה',
+    expandAll: 'הרחב את כל השורות',
+    collapseAll: 'צמצם את כל השורות',
     triggerDesc: 'לחץ למיון לפי סדר יורד',
     triggerAsc: 'לחץ למיון לפי סדר עולה',
     cancelSort: 'לחץ כדי לבטל את המיון',
@@ -92,6 +95,9 @@ const localeValues: Locale = {
     copied: 'הועתק',
     expand: 'הרחב',
     collapse: 'התמוטט',
+  },
+  Breadcrumb: {
+    label: 'נתיב ניווט',
   },
   Carousel: {
     prevSlide: 'השקופית הקודמת',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'שקוף',
     singleColor: 'צבע יחיד',
     gradientColor: 'צבע שיפוע',
+  },
+  Input: {
+    otpCell: 'תו ${index} מתוך ${total}',
   },
 };
 
