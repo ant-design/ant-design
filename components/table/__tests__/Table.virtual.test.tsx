@@ -30,27 +30,33 @@ describe('Table.Virtual', () => {
       // jsdom versions differ in whether they resolve CSS variables.
       const native = getComputedStyle(container.querySelector('.ant-table')!).scrollbarColor;
       expect([
-        'var(--ant-table-scroll-bar-thumb-bg, var(--ant-table-sticky-scroll-bar-bg)) var(--ant-table-scroll-track-bg)',
+        'var(--ant-table-scroll-thumb-bg, var(--ant-table-sticky-scroll-bar-bg)) var(--ant-table-scroll-track-bg)',
         colors ? 'rgb(0, 170, 119) rgb(51, 85, 204)' : 'rgb(153, 102, 0) rgb(255, 17, 0)',
       ]).toContain(native);
 
       rerender(renderTable(true));
       const thumb = getComputedStyle(wrapper).getPropertyValue('--rc-virtual-list-scrollbar-bg');
       expect([
-        'var(--ant-table-scroll-bar-thumb-bg, var(--ant-color-split))',
+        'var(--ant-table-scroll-thumb-bg, var(--ant-color-split))',
         colors?.scrollBarThumbBg ?? '#ff1100',
       ]).toContain(thumb);
 
       const css = extractStyle(cache, { plain: true });
+
+      expect(css).toContain('--ant-table-scroll-thumb-bg:var(--ant-table-scroll-bar-thumb-bg);');
       expect(css).toContain(
-        `--ant-table-scroll-bar-track-bg:${colors?.scrollBarTrackBg ?? 'initial'};`,
+        '--ant-table-scroll-track-bg-custom:var(--ant-table-scroll-bar-track-bg);',
       );
       expect(css).toContain(
-        `--ant-table-scroll-bar-thumb-bg:${colors?.scrollBarThumbBg ?? 'initial'};`,
+        '--ant-table-scroll-track-bg:var(--ant-table-scroll-track-bg-custom, var(--ant-color-split));',
       );
-      expect(css).toContain(
-        '--ant-table-scroll-track-bg:var(--ant-table-scroll-bar-track-bg, var(--ant-color-split));',
-      );
+      if (colors) {
+        expect(css).toContain(`--ant-table-scroll-bar-track-bg:${colors.scrollBarTrackBg};`);
+        expect(css).toContain(`--ant-table-scroll-bar-thumb-bg:${colors.scrollBarThumbBg};`);
+      } else {
+        expect(css).not.toContain('--ant-table-scroll-bar-track-bg:');
+        expect(css).not.toContain('--ant-table-scroll-bar-thumb-bg:');
+      }
       expect(css).toContain('background:var(--ant-table-scroll-track-bg);');
       expect(css).toContain('background-color:var(--ant-table-scroll-bar-track-bg);');
       expect(css).toContain('box-shadow:inset 10px 0 8px -8px var(--ant-color-split);');

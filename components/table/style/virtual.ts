@@ -2,12 +2,13 @@ import { unit } from '@ant-design/cssinjs';
 import type { CSSObject } from '@ant-design/cssinjs';
 
 import type { GenerateStyle } from '../../theme/internal';
-import { withVarFallback } from '../../theme/util/genStyleUtils';
+import { genCssVar } from '../../theme/util/genStyleUtils';
 import type { TableToken } from './index';
 
 const genVirtualStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
   const { componentCls, motionDurationMid, lineWidth, lineType, tableBorderColor } = token;
 
+  const [, varRef] = genCssVar(token.antCls, 'table');
   const tableBorder = `${unit(lineWidth)} ${lineType} ${tableBorderColor}`;
 
   const rowCellCls = `${componentCls}-expanded-row-cell`;
@@ -21,7 +22,7 @@ const genVirtualStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
           backgroundColor: token.scrollBarTrackBg,
 
           '&:hover': {
-            backgroundColor: withVarFallback(token.scrollBarTrackBg, token.colorFillQuaternary),
+            backgroundColor: varRef('scroll-track-bg-custom', token.colorFillQuaternary),
           },
         },
 

@@ -5,7 +5,7 @@ import { FastColor } from '@ant-design/fast-color';
 import { clearFix, resetComponent } from '../../style';
 import type { FullToken, GenerateStyle, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
-import { genCssVar, withVarFallback } from '../../theme/util/genStyleUtils';
+import { genCssVar } from '../../theme/util/genStyleUtils';
 import genBorderedStyle from './bordered';
 import genEllipsisStyle from './ellipsis';
 import genEmptyStyle from './empty';
@@ -172,12 +172,12 @@ export interface ComponentToken {
    * @desc 滚动条轨道背景色
    * @descEN Background color of the scrollbar track
    */
-  scrollBarTrackBg: string;
+  scrollBarTrackBg?: string;
   /**
    * @desc 滚动条滑块背景色，默认在原生和粘性滚动条中使用 stickyScrollBarBg，虚拟滚动条中使用 colorSplit
    * @descEN Scrollbar thumb color. Defaults to stickyScrollBarBg for native and sticky scrollbars and colorSplit for virtual scrollbars.
    */
-  scrollBarThumbBg: string;
+  scrollBarThumbBg?: string;
   /**
    * @desc Sticky 模式下滚动条背景色
    * @descEN Background of sticky scrollbar
@@ -246,6 +246,7 @@ export interface TableToken extends FullToken<'Table'> {
   tableScrollThumbSize: number;
   tableScrollThumbBg: string;
   tableScrollThumbBgHover: string;
+  tableScrollBg: string;
 }
 
 const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
@@ -275,13 +276,12 @@ const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
     [`${componentCls}-wrapper`]: {
       clear: 'both',
       maxWidth: '100%',
+      [varName('scroll-thumb-bg')]: token.scrollBarThumbBg,
+      [varName('scroll-track-bg-custom')]: token.scrollBarTrackBg,
       // Resolve the track on the wrapper before nested theme scopes reset colorSplit.
-      [varName('scroll-track-bg')]: withVarFallback(token.scrollBarTrackBg, token.colorSplit),
+      [varName('scroll-track-bg')]: varRef('scroll-track-bg-custom', token.colorSplit),
       // fix https://github.com/ant-design/ant-design/issues/46177
-      ['--rc-virtual-list-scrollbar-bg' as const]: withVarFallback(
-        token.scrollBarThumbBg,
-        token.colorSplit,
-      ),
+      ['--rc-virtual-list-scrollbar-bg' as const]: varRef('scroll-thumb-bg', token.colorSplit),
       ...clearFix(),
 
       [componentCls]: {
@@ -290,7 +290,7 @@ const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
         background: tableBg,
         borderRadius: `${unit(tableRadius)} ${unit(tableRadius)} 0 0`,
         // https://github.com/ant-design/ant-design/issues/47486
-        scrollbarColor: `${token.tableScrollThumbBg} ${varRef('scroll-track-bg')}`,
+        scrollbarColor: `${token.tableScrollThumbBg} ${token.tableScrollBg}`,
       },
       // https://github.com/ant-design/ant-design/issues/17611
       table: {
@@ -494,8 +494,8 @@ export const prepareComponentToken: GetDefaultToken<'Table'> = (token) => {
     filterDropdownBg: colorBgContainer,
     expandIconBg: colorBgContainer,
     selectionColumnWidth: controlHeight,
-    scrollBarTrackBg: 'initial',
-    scrollBarThumbBg: 'initial',
+    scrollBarTrackBg: undefined,
+    scrollBarThumbBg: undefined,
     stickyScrollBarBg: colorTextPlaceholder,
     stickyScrollBarBorderRadius: 100,
     expandIconMarginTop:
@@ -557,6 +557,7 @@ export default genStyleHooks(
       calc,
     } = token;
 
+    const [, varRef] = genCssVar(token.antCls, 'table');
     const tableToken = mergeToken<TableToken>(token, {
       tableFontSize: cellFontSize,
       tableBg: colorBgContainer,
@@ -598,7 +599,8 @@ export default genStyleHooks(
 
       // Virtual Scroll Bar
       tableScrollThumbSize: 8, // Mac scroll bar size
-      tableScrollThumbBg: withVarFallback(token.scrollBarThumbBg, stickyScrollBarBg),
+      tableScrollThumbBg: varRef('scroll-thumb-bg', stickyScrollBarBg),
+      tableScrollBg: varRef('scroll-track-bg'),
       tableScrollThumbBgHover: colorTextHeading,
     });
 
