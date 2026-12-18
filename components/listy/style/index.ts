@@ -4,7 +4,7 @@ import type { CSSObject } from '@ant-design/cssinjs';
 import { resetComponent } from '../../style';
 import type { FullToken, GenerateStyle, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks } from '../../theme/internal';
-import { withVarFallback } from '../../theme/util/genStyleUtils';
+import { genCssVar } from '../../theme/util/genStyleUtils';
 
 export interface ComponentToken {
   /**
@@ -25,23 +25,22 @@ export interface ComponentToken {
    * @desc 虚拟列表滚动条滑块背景色，默认取 colorSplit
    * @descEN Background of the virtual scrollbar thumb. Defaults to colorSplit.
    */
-  scrollBarThumbBg: string;
+  scrollBarThumbBg?: string;
 }
 
 type ListyToken = FullToken<'Listy'>;
 
 const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
   const { componentCls, itemPaddingBlock, itemPaddingInline } = token;
+  const [varName, varRef] = genCssVar(token.antCls, 'listy');
 
   return {
     [componentCls]: {
       ...resetComponent(token),
       position: 'relative',
+      [varName('scroll-thumb-bg')]: token.scrollBarThumbBg,
       // fix https://github.com/ant-design/ant-design/issues/59633
-      ['--rc-virtual-list-scrollbar-bg' as const]: withVarFallback(
-        token.scrollBarThumbBg,
-        token.colorSplit,
-      ),
+      ['--rc-virtual-list-scrollbar-bg' as const]: varRef('scroll-thumb-bg', token.colorSplit),
       color: token.colorText,
       fontSize: token.fontSize,
       lineHeight: token.lineHeight,
@@ -118,7 +117,7 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
 export const prepareComponentToken: GetDefaultToken<'Listy'> = (token) => ({
   itemPaddingBlock: token.paddingSM,
   itemPaddingInline: token.padding,
-  scrollBarThumbBg: 'initial',
+  scrollBarThumbBg: undefined,
 });
 
 export default genStyleHooks('Listy', genListyStyle, prepareComponentToken);
