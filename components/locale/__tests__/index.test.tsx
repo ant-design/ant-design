@@ -81,7 +81,6 @@ import {
   Modal,
   Pagination,
   Popconfirm,
-  Select,
   Table,
   TimePicker,
   Transfer,
@@ -254,19 +253,20 @@ const columns: TableProps['columns'] = [
   { title: 'Age', dataIndex: 'age' },
 ];
 
+// Keep the selected time, boundary values and distinct plural forms of the localized unit labels.
+const hiddenTimeUnits = Array.from({ length: 60 }, (_, i) => i).filter(
+  (value) => ![0, 1, 2, 3, 7, 11, 21, 30, 59].includes(value),
+);
+const disabledTime = () => ({
+  disabledMinutes: () => hiddenTimeUnits,
+  disabledSeconds: () => hiddenTimeUnits,
+});
+
 const App: React.FC = () => (
   <div>
     <Pagination defaultCurrent={1} total={50} showSizeChanger />
-    <Select
-      showSearch
-      style={{ width: 200 }}
-      options={[
-        { label: 'jack', value: 'jack' },
-        { label: 'lucy', value: 'lucy' },
-      ]}
-    />
     <DatePicker open />
-    <TimePicker open defaultOpenValue={dayjs()} />
+    <TimePicker open defaultOpenValue={dayjs()} disabledTime={disabledTime} hideDisabledOptions />
     <RangePicker open style={{ width: 200 }} />
     <Popconfirm title="Question?" open>
       <a>Click to confirm</a>
