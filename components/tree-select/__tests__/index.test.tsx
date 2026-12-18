@@ -22,30 +22,37 @@ describe('TreeSelect', () => {
   mountTest(TreeSelect);
   rtlTest(TreeSelect);
 
-  it.each([
-    ['uses colorSplit by default', undefined, '#345678'],
-    ['uses the configured treeSelectScrollBg', '#e6f4ff', '#e6f4ff'],
-  ])('%s for the virtual scrollbar background', (_, treeSelectScrollBg, expected) => {
-    const cache = createCache();
-    render(
-      <StyleProvider cache={cache}>
-        <ConfigProvider
-          theme={{
-            token: { colorSplit: '#345678' },
-            components: treeSelectScrollBg ? { TreeSelect: { treeSelectScrollBg } } : undefined,
-          }}
-        >
-          <TreeSelect open listHeight={100} treeData={[{ value: '1', title: 'Node' }]} />
-        </ConfigProvider>
-      </StyleProvider>,
-    );
+  it.each([undefined, '#00aa77'])(
+    'resolves the virtual scrollbar thumb against the local colorSplit (scrollBarThumbBg: %s)',
+    (scrollBarThumbBg) => {
+      const cache = createCache();
+      const { container } = render(
+        <StyleProvider cache={cache}>
+          <ConfigProvider
+            theme={{
+              token: { colorSplit: '#112233' },
+              components: scrollBarThumbBg ? { TreeSelect: { scrollBarThumbBg } } : undefined,
+            }}
+          >
+            <TreeSelect open listHeight={100} treeData={[{ value: '1', title: 'Node' }]} />
+          </ConfigProvider>
+        </StyleProvider>,
+      );
 
-    const styleText = extractStyle(cache, { plain: true });
-    expect(styleText).toContain(
-      '--rc-virtual-list-scrollbar-bg:var(--ant-tree-select-tree-select-scroll-bg);',
-    );
-    expect(styleText).toContain(`--ant-tree-select-tree-select-scroll-bg:${expected};`);
-  });
+      const root = container.querySelector<HTMLElement>('.ant-select-tree')!;
+      root.style.setProperty('--ant-color-split', '#ff1100');
+      const thumb = getComputedStyle(root).getPropertyValue('--rc-virtual-list-scrollbar-bg');
+      expect([
+        'var(--ant-tree-select-scroll-bar-thumb-bg, var(--ant-color-split))',
+        scrollBarThumbBg ?? '#ff1100',
+      ]).toContain(thumb);
+
+      const css = extractStyle(cache, { plain: true });
+      expect(css).toContain(
+        `--ant-tree-select-scroll-bar-thumb-bg:${scrollBarThumbBg ?? 'initial'};`,
+      );
+    },
+  );
 
   it('keeps the dark scrollbar color with a custom prefixCls', () => {
     const treeData = [{ value: 'leaf', title: 'Leaf' }];

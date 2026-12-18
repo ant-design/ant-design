@@ -58,3 +58,7 @@ export const genCssVar = (
   };
   return [varName, varRef] as const;
 };
+
+/** Resolve the fallback where the variable is used, respecting local overrides and custom prefixes. */
+export const withVarFallback = (varRef: string, fallback: string) =>
+  varRef.replace(/^var\((--[^,)]+)\)$/, `var($1, ${fallback})`);
