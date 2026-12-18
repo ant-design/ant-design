@@ -78,6 +78,7 @@ group:
 | 参数 | 说明 | 类型 | 默认值 | 版本 |
 | --- | --- | --- | --- | --- |
 | description | 自定义错误内容，如果未指定会展示报错堆栈 | ReactNode | {{ error stack }} |  |
+| id | 错误被捕获时展示的 Alert 的 `id` | string | - | 5.17.0 |
 | ~~message~~ | 自定义错误标题，如果未指定会展示原生报错信息，请使用 `title` 替换 | ReactNode | {{ error }} |  |
 | title | 自定义错误标题，如果未指定会展示原生报错信息 | ReactNode | {{ error }} |  |
 

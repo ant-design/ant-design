@@ -62,6 +62,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | --- | --- | --- | --- | --- |
 | target | Get the element the guide card points to. Empty makes it show in center of screen | `() => HTMLElement` \| `HTMLElement` | - |  |
 | arrow | Whether to show the arrow, including the configuration whether to point to the center of the element | `boolean` \| `{ pointAtCenter: boolean}` | `true` |  |
+| closable | Whether to show the close button | `boolean` \| ({ closeIcon?: ReactNode } & React.AriaAttributes) | `true` | 5.15.2 |
 | closeIcon | Customize close icon | `React.ReactNode` | `true` | 5.9.0 |
 | cover | Displayed pictures or videos | `ReactNode` | - |  |
 | title | title | `ReactNode` | - |  |
