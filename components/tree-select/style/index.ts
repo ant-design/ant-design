@@ -17,7 +17,7 @@ export interface ComponentToken extends TreeSharedToken {
    * @desc 下拉树虚拟滚动条滑块背景色，默认取 colorSplit
    * @descEN Background of the virtual scrollbar thumb in the dropdown. Defaults to colorSplit.
    */
-  scrollBarThumbBg: string;
+  scrollBarThumbBg?: string;
 }
 
 interface TreeSelectToken extends FullToken<'TreeSelect'> {
@@ -85,7 +85,7 @@ const genBaseStyle: GenerateStyle<TreeSelectToken> = (token) => {
 
 export const prepareComponentToken: GetDefaultToken<'TreeSelect'> = (token) => ({
   ...initComponentToken(token),
-  scrollBarThumbBg: 'initial',
+  scrollBarThumbBg: undefined,
 });
 
 // ============================== Export ==============================
