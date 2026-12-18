@@ -58,7 +58,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | format | Format of color | `rgb` \| `hex` \| `hsb` | - |  | × |
 | mode | Configure single or gradient color | `'single' \| 'gradient' \| ('single' \| 'gradient')[]` | `single` | 5.20.0 | × |
 | open | Whether to show popup | boolean | - |  | × |
-| presets | Preset colors | [PresetColorType](#presetcolortype) | - |  | × |
+| presets | Preset colors | [PresetColorType](#presetcolortype)\[] | - |  | × |
 | placement | Placement of popup | The design of the [placement](/components/tooltip/#api) parameter is the same as the `Tooltips` component. | `bottomLeft` |  | × |
 | panelRender | Custom Render Panel | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |
 | showGradientAngle | Whether to show the gradient angle input | boolean | false | 6.8.0 | × |

@@ -59,7 +59,7 @@ group:
 | format | 颜色格式 | `rgb` \| `hex` \| `hsb` | - |  | × |
 | mode | 选择器模式，用于配置单色与渐变 | `'single' \| 'gradient' \| ('single' \| 'gradient')[]` | `single` | 5.20.0 | × |
 | open | 是否显示弹出窗口 | boolean | - |  | × |
-| presets | 预设的颜色 | [PresetColorType](#presetcolortype) | - |  | × |
+| presets | 预设的颜色 | [PresetColorType](#presetcolortype)\[] | - |  | × |
 | placement | 弹出窗口的位置 | 同 `Tooltips` 组件的 [placement](/components/tooltip/#api) 参数设计 | `bottomLeft` |  | × |
 | panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |
 | showGradientAngle | 是否显示渐变角度输入框 | boolean | false | 6.8.0 | × |
