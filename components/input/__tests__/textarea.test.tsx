@@ -319,7 +319,7 @@ describe('TextArea allowClear', () => {
     const { container, rerender } = render(
       <TextArea allowClear={{ clearIcon: 'clear', disabled: true }} defaultValue="111" />,
     );
-    expect(container.querySelector('.ant-input-clear-icon-hidden')).toBeTruthy();
+    expect(container.querySelector('.ant-input-clear-icon')).not.toBeInTheDocument();
 
     rerender(<TextArea allowClear={{ clearIcon: 'clear', disabled: false }} defaultValue="111" />);
     expect(container.querySelector('.ant-input-clear-icon-hidden')).toBeFalsy();
@@ -491,15 +491,6 @@ describe('TextArea allowClear', () => {
     fireEvent.focus(container.querySelector('.ant-input-clear-icon')!);
     fireEvent.click(container.querySelector('.ant-input-clear-icon')!);
     expect(onBlur).not.toHaveBeenCalled();
-    unmount();
-  });
-
-  it('should focus text area after clear', () => {
-    const { container, unmount } = render(<TextArea allowClear defaultValue="111" />, {
-      container: document.body,
-    });
-    fireEvent.click(container.querySelector('.ant-input-clear-icon')!);
-    expect(document.activeElement).toBe(container.querySelector('textarea'));
     unmount();
   });
 

@@ -12,7 +12,7 @@ import RcSelect, { OptGroup, Option } from '@rc-component/select';
 import { omit } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { useZIndex } from '../_util/hooks';
+import { useAllowClear, useZIndex } from '../_util/hooks';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import type { SelectCommonPlacement } from '../_util/motion';
@@ -22,9 +22,8 @@ import genPurePanel from '../_util/PurePanel';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
 import type { Variant } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
@@ -33,7 +32,7 @@ import type { SizeType } from '../config-provider/SizeContext';
 import { FormItemInputContext } from '../form/context';
 import useVariants from '../form/hooks/useVariants';
 import { useLocale } from '../locale';
-import { useCompactItemContext } from '../space/Compact';
+import { useCompactItemContext } from '../space/CompactContext';
 import { useToken } from '../theme/internal';
 import mergedBuiltinPlacements from './mergedBuiltinPlacements';
 import useStyle from './style';
@@ -138,15 +137,15 @@ export interface SelectProps<
   ValueType = any,
   OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType,
 > extends Omit<
-  InternalSelectProps<ValueType, OptionType>,
-  | 'mode'
-  | 'getInputElement'
-  | 'getRawInputElement'
-  | 'backfill'
-  | 'placement'
-  | 'dropdownClassName'
-  | 'dropdownStyle'
-> {
+    InternalSelectProps<ValueType, OptionType>,
+    | 'mode'
+    | 'getInputElement'
+    | 'getRawInputElement'
+    | 'backfill'
+    | 'placement'
+    | 'dropdownClassName'
+    | 'dropdownStyle'
+  > {
   placement?: SelectCommonPlacement;
   mode?: 'multiple' | 'tags';
   status?: InputStatus;
@@ -217,6 +216,7 @@ const InternalSelect = <
     clearIcon,
     showArrow,
     showSearch,
+    autoComplete: customAutoComplete,
     ...rest
   } = props;
 
@@ -228,11 +228,13 @@ const InternalSelect = <
     virtual,
     popupMatchSelectWidth: contextPopupMatchSelectWidth,
     popupOverflow,
+    autoComplete,
   } = React.useContext(ConfigContext);
 
   const [locale] = useLocale('global');
 
   const {
+    autoComplete: contextAutoComplete,
     showSearch: contextShowSearch,
     allowClear: contextAllowClear,
     style: contextStyle,
@@ -312,7 +314,6 @@ const InternalSelect = <
     suffix: mergedSuffix,
     itemIcon,
     removeIcon,
-    clearIcon: mergedClearIcon,
   } = useIcons({
     ...rest,
     suffix: mergedCustomSuffix,
@@ -322,10 +323,7 @@ const InternalSelect = <
     showSuffix,
     showArrow,
     prefixCls,
-    componentName: 'Select',
-    clearIcon,
     searchIcon: normalizeIcon(showSearch, 'searchIcon'),
-    contextClearIcon,
     contextLoadingIcon,
     contextMenuItemSelectedIcon,
     contextRemoveIcon,
@@ -333,12 +331,15 @@ const InternalSelect = <
     contextSuffix: contextSuffix !== undefined ? contextSuffix : contextSuffixIcon,
   });
 
-  const finalAllowClear = allowClear ?? contextAllowClear;
-  const mergedAllowClear = finalAllowClear && {
-    clearIcon: mergedClearIcon,
-    label: locale.clear,
-    ...(typeof finalAllowClear !== 'boolean' ? finalAllowClear : {}),
-  };
+  const mergedAllowClear = useAllowClear({
+    allowClear,
+    clearIcon,
+    // AutoComplete uses its own allowClear configuration instead of Select's.
+    contextAllowClear: mode === 'combobox' ? autoComplete?.allowClear : contextAllowClear,
+    contextClearIcon,
+    defaultLabel: locale.clear,
+    componentName: 'Select',
+  });
   const mergedShowSearch = showSearch ?? contextShowSearch;
 
   const selectProps = omit(rest, ['suffix', 'suffixIcon', 'itemIcon' as any]);
@@ -469,6 +470,7 @@ const InternalSelect = <
       classNames={mergedClassNames}
       styles={mergedStyles}
       showSearch={mergedShowSearch}
+      autoComplete={customAutoComplete ?? contextAutoComplete}
       {...selectProps}
       style={mergedStyles.root}
       popupMatchSelectWidth={mergedPopupMatchSelectWidth}

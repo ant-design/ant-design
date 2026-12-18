@@ -39,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Sort',
     expand: 'Expand row',
     collapse: 'Collapse row',
+    expandAll: 'Expand all rows',
+    collapseAll: 'Collapse all rows',
     triggerDesc: 'Click to sort descending',
     triggerAsc: 'Click to sort ascending',
     cancelSort: 'Click to cancel sorting',
@@ -94,6 +96,9 @@ const localeValues: Locale = {
     copied: 'Copied',
     expand: 'Expand',
     collapse: 'Collapse',
+  },
+  Breadcrumb: {
+    label: 'Breadcrumb',
   },
   Carousel: {
     prevSlide: 'Previous slide',
@@ -159,6 +164,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Single',
     gradientColor: 'Gradient',
+  },
+  Input: {
+    otpCell: 'Character ${index} of ${total}',
   },
 };
 

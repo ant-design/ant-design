@@ -10,8 +10,8 @@ import RcTreeSelect, {
 import { omit } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { useZIndex } from '../_util/hooks';
-import { useMergeSemantic } from '../_util/hooks/useMergeSemantic';
+import { useAllowClear, useZIndex } from '../_util/hooks';
+import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import type { SelectCommonPlacement } from '../_util/motion';
 import { getTransitionName } from '../_util/motion';
@@ -19,9 +19,8 @@ import genPurePanel from '../_util/PurePanel';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
 import type { Variant } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
@@ -35,7 +34,7 @@ import useSelectStyle from '../select/style';
 import useIcons from '../select/useIcons';
 import usePopupRender from '../select/usePopupRender';
 import useShowArrow from '../select/useShowArrow';
-import { useCompactItemContext } from '../space/Compact';
+import { useCompactItemContext } from '../space/CompactContext';
 import { useToken } from '../theme/internal';
 import type { AntTreeNodeProps, TreeProps } from '../tree';
 import type { SwitcherIcon } from '../tree/Tree';
@@ -221,9 +220,12 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     getPrefixCls,
     getPopupContainer: getContextPopupContainer,
     direction,
+    className: contextClassName,
+    style: contextStyle,
     styles: contextStyles,
     classNames: contextClassNames,
     switcherIcon,
+    allowClear: contextAllowClear,
   } = useComponentConfig('treeSelect');
   const {
     renderEmpty,
@@ -268,7 +270,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
 
   const rootPrefixCls = getPrefixCls();
   const prefixCls = getPrefixCls('select', customizePrefixCls);
-  const treePrefixCls = getPrefixCls('select-tree', customizePrefixCls);
+  const treePrefixCls = `${prefixCls}-tree`;
   const treeSelectPrefixCls = getPrefixCls('tree-select', customizePrefixCls);
   const { compactSize, compactItemClassnames } = useCompactItemContext(prefixCls, direction);
 
@@ -305,9 +307,16 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     variant,
   } as TreeSelectProps;
 
-  const [mergedClassNames, mergedStyles] = useMergeSemantic(
+  const contextStyleRoot = useSemanticRootStyle(contextStyle);
+  const styleRoot = useSemanticRootStyle(style);
+
+  const [mergedClassNames, mergedStyles] = useMergeSemantic<
+    TreeSelectSemanticAllType['classNames'],
+    TreeSelectSemanticAllType['styles'],
+    TreeSelectProps
+  >(
     [contextClassNames, classNames],
-    [contextStyles, styles],
+    [contextStyles, contextStyleRoot, styles, styleRoot],
     {
       props: mergedProps as unknown as TreeSelectProps,
     },
@@ -325,7 +334,6 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
       [`${treeSelectPrefixCls}-dropdown-rtl`]: direction === 'rtl',
     },
     rootClassName,
-    mergedClassNames.root,
     mergedClassNames.popup?.root,
     cssVarCls,
     rootCls,
@@ -357,7 +365,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     popupMatchSelectWidth ?? dropdownMatchSelectWidth ?? contextPopupMatchSelectWidth;
 
   // ===================== Icons =====================
-  const { suffix, removeIcon, clearIcon } = useIcons({
+  const { suffix, removeIcon } = useIcons({
     ...restProps,
     suffix: mergedCustomSuffix,
     multiple: isMultiple,
@@ -366,21 +374,24 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     hasFeedback,
     feedbackIcon,
     prefixCls,
-    componentName: 'TreeSelect',
   });
 
-  const mergedAllowClear = allowClear && {
-    clearIcon,
-    label: locale.clear,
-    ...(typeof allowClear !== 'boolean' ? allowClear : {}),
-  };
+  const mergedAllowClear = useAllowClear({
+    allowClear,
+    contextAllowClear,
+    clearIcon: restProps.clearIcon,
+    defaultLabel: locale.clear,
+    componentName: 'TreeSelect',
+  });
 
   // ===================== Empty =====================
   let mergedNotFound: React.ReactNode;
   if (notFoundContent !== undefined) {
     mergedNotFound = notFoundContent;
   } else {
-    mergedNotFound = renderEmpty?.('Select') || <DefaultRenderEmpty componentName="Select" />;
+    mergedNotFound = renderEmpty?.('TreeSelect') || (
+      <DefaultRenderEmpty componentName="TreeSelect" />
+    );
   }
 
   // ==================== Render =====================
@@ -405,6 +416,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     },
     getStatusClassNames(prefixCls, mergedStatus, hasFeedback),
     compactItemClassnames,
+    contextClassName,
     className,
     rootClassName,
     mergedClassNames?.root,
@@ -440,7 +452,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
       ref={ref}
       prefixCls={prefixCls}
       className={mergedClassName}
-      style={{ ...mergedStyles?.root, ...style }}
+      style={mergedStyles.root}
       listHeight={listHeight}
       listItemHeight={listItemHeight}
       treeCheckable={
@@ -458,7 +470,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
       getPopupContainer={getPopupContainer || getContextPopupContainer}
       treeMotion={null}
       popupClassName={mergedPopupClassName}
-      popupStyle={{ ...mergedStyles.root, ...mergedStyles.popup?.root, zIndex }}
+      popupStyle={{ ...mergedStyles.popup?.root, zIndex }}
       popupRender={mergedPopupRender}
       onPopupVisibleChange={mergedOnOpenChange}
       choiceTransitionName={getTransitionName(rootPrefixCls, '', choiceTransitionName)}

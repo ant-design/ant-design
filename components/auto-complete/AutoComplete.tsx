@@ -8,7 +8,7 @@ import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticT
 import type { InputStatus } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
 import type { ConfigConsumerProps } from '../config-provider';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import type {
   BaseOptionType,
   DefaultOptionType,
@@ -126,6 +126,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     suffixIcon,
     popupMatchSelectWidth,
     dropdownMatchSelectWidth,
+    allowClear,
   } = props;
   const childNodes: React.ReactElement[] = toArray(children);
 
@@ -279,6 +280,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
         'onDropdownVisibleChange',
         'onOpenChange',
         'suffixIcon',
+        'allowClear',
       ])}
       suffix={mergedSuffix}
       prefixCls={prefixCls}
@@ -288,6 +290,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       popupRender={mergedPopupRender}
       onOpenChange={mergedOnOpenChange}
       popupMatchSelectWidth={mergedPopupMatchSelectWidth}
+      allowClear={allowClear}
       {...{
         // Internal api
         getInputElement,

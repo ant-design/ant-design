@@ -19,6 +19,7 @@ const localeValues: Locale = {
     sortable: 'sorterbar',
     show: 'Vis',
     hide: 'Skjul',
+    clear: 'Tøm',
   },
   Table: {
     filterTitle: 'Filtermeny',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Sorter',
     expand: 'Utvid rad',
     collapse: 'Skjul rad',
+    expandAll: 'Utvid alle rader',
+    collapseAll: 'Skjul alle rader',
     triggerDesc: 'Sorter data i synkende rekkefølge',
     triggerAsc: 'Sorterer data i stigende rekkefølge',
     cancelSort: 'Klikk for å avbryte sorteringen',
@@ -92,6 +95,9 @@ const localeValues: Locale = {
     copied: 'Kopiert',
     expand: 'Utvid',
     collapse: 'Skjul',
+  },
+  Breadcrumb: {
+    label: 'Brødsmulesti',
   },
   Carousel: {
     prevSlide: 'Forrige lysbilde',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Gjennomsiktig',
     singleColor: 'Ensfarget',
     gradientColor: 'Gradient',
+  },
+  Input: {
+    otpCell: 'Tegn ${index} av ${total}',
   },
 };
 

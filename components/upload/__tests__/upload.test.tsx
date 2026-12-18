@@ -110,6 +110,29 @@ describe('Upload', () => {
     expect(done).toHaveBeenCalled();
   });
 
+  it('keeps the paths and modification dates of files selected for manual directory upload', async () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <Upload directory beforeUpload={() => false} onChange={onChange} />,
+    );
+    const paths = ['project/en/messages.json', 'project/fr/messages.json'];
+    const files = paths.map((path, index) => {
+      const file = new File(['{}'], 'messages.json', { lastModified: 1000 + index });
+      Object.defineProperty(file, 'webkitRelativePath', { value: path });
+      return file;
+    });
+
+    fireEvent.change(container.querySelector('input')!, { target: { files } });
+    await waitFakeTimer();
+
+    expect(
+      onChange.mock.calls.map(([{ file }]) => [file.webkitRelativePath, file.lastModified]),
+    ).toEqual([
+      [paths[0], 1000],
+      [paths[1], 1001],
+    ]);
+  });
+
   it('upload promise return file in beforeUpload', async () => {
     const done = jest.fn();
     const data = jest.fn();
@@ -399,6 +422,46 @@ describe('Upload', () => {
     expect(linkNode?.getAttribute('rel')).toBe('noopener');
   });
 
+  it.each([
+    [false, false],
+    [false, true],
+    [true, false],
+    [true, true],
+  ])(
+    'should call linkProps.onClick with onPreview=%s and preventDefault=%s',
+    (hasPreview, preventDefault) => {
+      const onClick = jest.fn((event: React.MouseEvent<HTMLAnchorElement>) => {
+        if (preventDefault) {
+          event.preventDefault();
+        }
+      });
+      const onPreview = jest.fn();
+      const file: UploadFile = {
+        uid: '-1',
+        name: 'report.pdf',
+        status: 'done',
+        url: '#report',
+        linkProps: { onClick },
+      };
+      const { getByRole } = render(
+        <Upload defaultFileList={[file]} onPreview={hasPreview ? onPreview : undefined} />,
+      );
+      const link = getByRole('link', { name: file.name });
+
+      expect(fireEvent.click(link)).toBe(!hasPreview && !preventDefault);
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(onClick).toHaveBeenCalledWith(
+        expect.objectContaining({ type: 'click', target: link }),
+      );
+      if (hasPreview && !preventDefault) {
+        expect(onPreview).toHaveBeenCalledTimes(1);
+        expect(onPreview).toHaveBeenCalledWith(file);
+      } else {
+        expect(onPreview).not.toHaveBeenCalled();
+      }
+    },
+  );
+
   it('should support linkProps as json stringify', () => {
     const linkPropsString = JSON.stringify({
       download: 'image',
@@ -419,6 +482,29 @@ describe('Upload', () => {
     const linkNode = wrapper.querySelector('a.ant-upload-list-item-name');
     expect(linkNode?.getAttribute('download')).toBe('image');
     expect(linkNode?.getAttribute('rel')).toBe('noopener');
+  });
+
+  it('should ignore linkProps when it is not a valid json string', () => {
+    resetWarned();
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const fileList = [
+      {
+        uid: '-1',
+        name: 'foo.png',
+        status: 'done',
+        url: 'https://ant.design/foo.png',
+        linkProps: '{"download": "image"',
+      },
+    ];
+    const { container: wrapper } = render(
+      <Upload fileList={fileList as UploadProps['fileList']} />,
+    );
+    const linkNode = wrapper.querySelector('a.ant-upload-list-item-name');
+    expect(linkNode?.getAttribute('download')).toBe(null);
+    expect(errorSpy).toHaveBeenCalledWith(
+      'Warning: [antd: Upload] `linkProps` is not a valid JSON string. It will be ignored.',
+    );
+    errorSpy.mockRestore();
   });
 
   it('should stop remove when return value of onRemove is false', async () => {
@@ -804,6 +890,28 @@ describe('Upload', () => {
       );
     });
 
+    it('only reports the retained file when a batch replaces a single file', async () => {
+      const onChange = jest.fn();
+      const { container } = render(
+        <Upload multiple maxCount={1} beforeUpload={() => false} onChange={onChange}>
+          <button type="button">Upload</button>
+        </Upload>,
+      );
+
+      fireEvent.change(container.querySelector('input')!, {
+        target: { files: [new File(['a'], 'first.txt'), new File(['b'], 'last.txt')] },
+      });
+      await waitFakeTimer();
+
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledWith(
+        expect.objectContaining({
+          file: expect.objectContaining({ name: 'last.txt' }),
+          fileList: [expect.objectContaining({ name: 'last.txt' })],
+        }),
+      );
+    });
+
     it('maxCount > 1', async () => {
       const onChange = jest.fn();
       const fileList = [
@@ -1112,52 +1220,59 @@ describe('Upload', () => {
     );
   });
 
-  it('prevent auto batch in control mode', async () => {
-    const mockFile1 = new File(['bamboo'], 'bamboo.png', { type: 'image/png' });
-    const mockFile2 = new File(['light'], 'light.png', { type: 'image/png' });
+  it.each(['Upload', 'ConfigProvider'] as const)(
+    'keeps both controlled uploads in sync with customRequest from %s',
+    async (source) => {
+      const customRequest = jest.fn(async (options) => {
+        // Let the controlled fileList reach Upload before reporting progress.
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        options.onProgress({ percent: 0 });
+        options.onProgress({ percent: 100 });
+        options.onSuccess({}, { ...options.file, url: Promise.resolve('https://ant.design') });
+      });
 
-    const customRequest = jest.fn(async (options) => {
-      // stop here to make sure new fileList has been set and passed to Upload
-
-      await new Promise((resolve) => setTimeout(resolve, 0));
-      options.onProgress({ percent: 0 });
-      const url = Promise.resolve<string>('https://ant.design');
-      options.onProgress({ percent: 100 });
-      options.onSuccess({}, { ...options.file, url });
-    });
-
-    let fileListOut: UploadProps['fileList'] = [];
-
-    const Demo: React.FC = () => {
-      const [fileList, setFileList] = React.useState<UploadFile[]>([]);
-
-      const onChange: UploadProps['onChange'] = async (e) => {
-        const newFileList = Array.isArray(e) ? e : e.fileList;
-        setFileList(newFileList);
-
-        fileListOut = newFileList;
+      let fileListOut: UploadFile[] = [];
+      const Demo: React.FC = () => {
+        const [fileList, setFileList] = React.useState<UploadFile[]>([]);
+        const onChange: UploadProps['onChange'] = (info) => {
+          fileListOut = info.fileList;
+          setFileList(info.fileList);
+        };
+        const upload = (
+          <Upload
+            multiple
+            customRequest={source === 'Upload' ? customRequest : undefined}
+            onChange={onChange}
+            fileList={fileList}
+          >
+            <button type="button">Upload</button>
+          </Upload>
+        );
+        return source === 'Upload' ? (
+          upload
+        ) : (
+          <ConfigProvider upload={{ customRequest }}>{upload}</ConfigProvider>
+        );
       };
 
-      return (
-        <Upload customRequest={customRequest} onChange={onChange} fileList={fileList}>
-          <button type="button">Upload</button>
-        </Upload>
-      );
-    };
+      const { container } = render(<Demo />);
+      fireEvent.change(container.querySelector('input')!, {
+        target: {
+          files: [
+            new File(['bamboo'], 'bamboo.png', { type: 'image/png' }),
+            new File(['light'], 'light.png', { type: 'image/png' }),
+          ],
+        },
+      });
+      await waitFakeTimer();
 
-    const { container } = render(<Demo />);
-
-    fireEvent.change(container.querySelector<HTMLInputElement>('input')!, {
-      target: { files: [mockFile1, mockFile2] },
-    });
-
-    // React 18 is async now
-    await waitFakeTimer();
-
-    fileListOut.forEach((file) => {
-      expect(file.status).toBe('done');
-    });
-  });
+      expect(customRequest).toHaveBeenCalledTimes(2);
+      expect(fileListOut).toMatchObject([
+        { name: 'bamboo.png', status: 'done' },
+        { name: 'light.png', status: 'done' },
+      ]);
+    },
+  );
 
   it('container ref', () => {
     const ref = React.createRef<UploadRef<any>>();
@@ -1232,55 +1347,6 @@ describe('Upload', () => {
     const draggerEl = draggerContainer.querySelector('.ant-upload-drag');
     expect(draggerEl).toBeTruthy();
     expect(draggerEl).toHaveStyle({ background: 'rgb(255, 255, 0)' });
-  });
-
-  it('supports ConfigProvider customRequest', async () => {
-    const mockFile1 = new File(['bamboo'], 'bamboo.png', { type: 'image/png' });
-    const mockFile2 = new File(['light'], 'light.png', { type: 'image/png' });
-
-    const customRequest = jest.fn(async (options) => {
-      // stop here to make sure new fileList has been set and passed to Upload
-
-      await new Promise((resolve) => setTimeout(resolve, 0));
-      options.onProgress({ percent: 0 });
-      const url = Promise.resolve<string>('https://ant.design');
-      options.onProgress({ percent: 100 });
-      options.onSuccess({}, { ...options.file, url });
-    });
-
-    let fileListOut: UploadProps['fileList'] = [];
-
-    const Demo: React.FC = () => {
-      const [fileList, setFileList] = React.useState<UploadFile[]>([]);
-
-      const onChange: UploadProps['onChange'] = async (e) => {
-        const newFileList = Array.isArray(e) ? e : e.fileList;
-        setFileList(newFileList);
-
-        fileListOut = newFileList;
-      };
-
-      return (
-        <ConfigProvider upload={{ customRequest }}>
-          <Upload onChange={onChange} fileList={fileList}>
-            <button type="button">Upload</button>
-          </Upload>
-        </ConfigProvider>
-      );
-    };
-
-    const { container } = render(<Demo />);
-
-    fireEvent.change(container.querySelector<HTMLInputElement>('input')!, {
-      target: { files: [mockFile1, mockFile2] },
-    });
-
-    // React 18 is async now
-    await waitFakeTimer();
-
-    fileListOut.forEach((file) => {
-      expect(file.status).toBe('done');
-    });
   });
 
   describe('ConfigProvider progress', () => {
