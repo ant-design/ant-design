@@ -1,7 +1,8 @@
 import type { ChangeEventHandler } from 'react';
 import React, { version as ReactVersion, useEffect, useRef, useState } from 'react';
-import { AlertFilled } from '@ant-design/icons';
+import { createPortal } from 'react-dom';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
+import { AlertFilled } from '@ant-design/icons';
 import { clsx } from 'clsx';
 import scrollIntoView from 'scroll-into-view-if-needed';
 
@@ -584,6 +585,49 @@ describe('Form', () => {
       expect(scrollIntoView).toHaveBeenCalledTimes(2);
       expect(scrollIntoView).toHaveBeenLastCalledWith(second, expect.any(Object));
       expect(second).toHaveFocus();
+    });
+
+    // https://github.com/ant-design/ant-design/issues/30048
+    const RefLessInput = ({ id }: { id?: string }) => <input type="text" id={id} />;
+
+    it.each([Input, RefLessInput])('should find a field rendered in an iframe', (Control) => {
+      const iframe = document.createElement('iframe');
+      document.body.appendChild(iframe);
+      const iframeDoc = iframe.contentDocument!;
+
+      let formInstance: FormInstance;
+      const Demo = () => {
+        const [form] = Form.useForm();
+        formInstance = form;
+        return (
+          <>
+            {/* Same id in the top document must not be picked up */}
+            <input id="frame_test" />
+            {createPortal(
+              <Form form={form} name="frame">
+                <Form.Item name="test">
+                  <Control />
+                </Form.Item>
+              </Form>,
+              iframeDoc.body,
+            )}
+          </>
+        );
+      };
+
+      const { unmount } = render(<Demo />);
+      try {
+        const field = iframeDoc.getElementById('frame_test')!;
+
+        formInstance!.scrollToField('test');
+        expect(scrollIntoView).toHaveBeenCalledWith(field, expect.any(Object));
+
+        formInstance!.focusField('test');
+        expect(iframeDoc.activeElement).toBe(field);
+      } finally {
+        unmount();
+        iframe.remove();
+      }
     });
   });
 
