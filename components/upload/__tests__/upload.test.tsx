@@ -710,6 +710,251 @@ describe('Upload', () => {
     expect(ref.current?.onError('', '', { uid: 'fileItem' })).toBe(undefined);
   });
 
+  it.each(['progress', 'success', 'error'] as const)(
+    'preserves controlled preview URLs on request %s',
+    (event) => {
+      const file = Object.assign(new File(['data'], 'photo.png'), { uid: 'photo' });
+      const entry = {
+        uid: file.uid,
+        name: file.name,
+        url: '/download/photo',
+        thumbUrl: '/preview/photo',
+      };
+      const onChange = jest.fn();
+      const ref = React.createRef<UploadRef>();
+      render(<Upload ref={ref} fileList={[entry]} onChange={onChange} />);
+
+      act(() => {
+        if (event === 'progress') {
+          ref.current!.onProgress({ percent: 60 }, file as RcFile);
+        } else if (event === 'success') {
+          ref.current!.onSuccess('ok', file as RcFile, undefined);
+        } else {
+          ref.current!.onError(new Error('failed'), null, file as RcFile);
+        }
+      });
+
+      const change = onChange.mock.calls[0][0];
+      const status = { progress: 'uploading', success: 'done', error: 'error' }[event];
+      expect(change.file).toMatchObject({ ...entry, status });
+      expect(change.fileList).toEqual([change.file]);
+    },
+  );
+
+  it.each(['progress', 'success', 'error'] as const)(
+    'gives controlled url and thumbUrl precedence over request file on %s',
+    (event) => {
+      const staleError = new Error('stale-error');
+      const staleXhr = { id: 'stale-xhr' };
+      const nextError = new Error('next-error');
+      const nextXhr = { id: 'next-xhr' };
+      const file = Object.assign(new File(['data'], 'photo.png'), {
+        uid: 'photo',
+        lastModifiedDate: new Date(),
+        url: '/old',
+        thumbUrl: '/old-thumb',
+        status: 'done',
+        percent: 80,
+        response: 'file-response',
+        error: new Error('file-error'),
+        xhr: { id: 'file-xhr' },
+      });
+      const entry: UploadFile = {
+        uid: file.uid,
+        name: file.name,
+        url: '/new',
+        thumbUrl: '/new-thumb',
+        status: 'error',
+        percent: 25,
+        response: 'stale-response',
+        error: staleError,
+        xhr: staleXhr,
+      };
+      const onChange = jest.fn();
+      const ref = React.createRef<UploadRef>();
+      render(<Upload ref={ref} fileList={[entry]} onChange={onChange} />);
+
+      act(() => {
+        if (event === 'progress') {
+          ref.current!.onProgress({ percent: 60 }, file);
+        } else if (event === 'success') {
+          ref.current!.onSuccess('ok', file, nextXhr);
+        } else {
+          ref.current!.onError(nextError, 'failed-body', file);
+        }
+      });
+
+      const change = onChange.mock.calls[0][0];
+      if (event === 'progress') {
+        expect(change.file).toMatchObject({
+          uid: file.uid,
+          name: file.name,
+          url: '/new',
+          thumbUrl: '/new-thumb',
+          status: 'uploading',
+          percent: 60,
+        });
+        expect('error' in change.file).toBe(false);
+        expect('response' in change.file).toBe(false);
+        expect('xhr' in change.file).toBe(false);
+      } else if (event === 'success') {
+        expect(change.file).toMatchObject({
+          uid: file.uid,
+          name: file.name,
+          url: '/new',
+          thumbUrl: '/new-thumb',
+          status: 'done',
+          percent: 100,
+          response: 'ok',
+          xhr: nextXhr,
+        });
+        expect('error' in change.file).toBe(false);
+      } else {
+        expect(change.file).toMatchObject({
+          uid: file.uid,
+          name: file.name,
+          url: '/new',
+          thumbUrl: '/new-thumb',
+          status: 'error',
+          percent: 0,
+          error: nextError,
+          response: 'failed-body',
+        });
+        expect('xhr' in change.file).toBe(false);
+      }
+      expect(change.fileList).toEqual([change.file]);
+    },
+  );
+
+  it('falls back to request file preview URLs when controlled entry omits them', () => {
+    const file = Object.assign(new File(['data'], 'photo.png'), {
+      uid: 'photo',
+      lastModifiedDate: new Date(),
+      url: '/from-file',
+      thumbUrl: '/from-file-thumb',
+    });
+    const entry: UploadFile = {
+      uid: file.uid,
+      name: file.name,
+    };
+    const onChange = jest.fn();
+    const ref = React.createRef<UploadRef>();
+    render(<Upload ref={ref} fileList={[entry]} onChange={onChange} />);
+
+    act(() => {
+      ref.current!.onSuccess('ok', file, undefined);
+    });
+
+    const change = onChange.mock.calls[0][0];
+    expect(change.file).toMatchObject({
+      uid: file.uid,
+      name: file.name,
+      url: '/from-file',
+      thumbUrl: '/from-file-thumb',
+      status: 'done',
+      percent: 100,
+      response: 'ok',
+    });
+    expect(change.fileList).toEqual([change.file]);
+  });
+
+  it('preserves controlled metadata and clears stale error fields on retry after error', () => {
+    const file = Object.assign(new File(['data'], 'photo.png'), {
+      uid: 'photo',
+      lastModifiedDate: new Date(),
+      url: '/old',
+      thumbUrl: '/old-thumb',
+    });
+    const initialEntry: UploadFile & { customTag?: string } = {
+      uid: file.uid,
+      name: file.name,
+      url: '/new',
+      thumbUrl: '/new-thumb',
+      preview: '/preview/custom',
+      customTag: 'avatar',
+    };
+    const firstError = new Error('network failed');
+    const retryXhr = { status: 200 };
+    const onChange = jest.fn();
+    const ref = React.createRef<UploadRef>();
+
+    const Demo: React.FC = () => {
+      const [fileList, setFileList] = React.useState<UploadFile[]>([initialEntry]);
+      return (
+        <Upload
+          ref={ref}
+          fileList={fileList}
+          onChange={(info) => {
+            setFileList(info.fileList);
+            onChange(info);
+          }}
+        />
+      );
+    };
+
+    render(<Demo />);
+
+    act(() => {
+      ref.current!.onError(firstError, 'first-error-body', file);
+    });
+
+    const errorChange = onChange.mock.calls[0][0];
+    expect(errorChange.file).toMatchObject({
+      uid: file.uid,
+      name: file.name,
+      url: '/new',
+      thumbUrl: '/new-thumb',
+      preview: '/preview/custom',
+      customTag: 'avatar',
+      status: 'error',
+      percent: 0,
+      error: firstError,
+      response: 'first-error-body',
+    });
+    expect('xhr' in errorChange.file).toBe(false);
+    expect(errorChange.fileList).toEqual([errorChange.file]);
+
+    act(() => {
+      ref.current!.onProgress({ percent: 50 }, file);
+    });
+
+    const retryProgressChange = onChange.mock.calls[1][0];
+    expect(retryProgressChange.file).toMatchObject({
+      uid: file.uid,
+      name: file.name,
+      url: '/new',
+      thumbUrl: '/new-thumb',
+      preview: '/preview/custom',
+      customTag: 'avatar',
+      status: 'uploading',
+      percent: 50,
+    });
+    expect('error' in retryProgressChange.file).toBe(false);
+    expect('response' in retryProgressChange.file).toBe(false);
+    expect('xhr' in retryProgressChange.file).toBe(false);
+    expect(retryProgressChange.fileList).toEqual([retryProgressChange.file]);
+
+    act(() => {
+      ref.current!.onSuccess('retry-ok', file, retryXhr);
+    });
+
+    const retrySuccessChange = onChange.mock.calls[2][0];
+    expect(retrySuccessChange.file).toMatchObject({
+      uid: file.uid,
+      name: file.name,
+      url: '/new',
+      thumbUrl: '/new-thumb',
+      preview: '/preview/custom',
+      customTag: 'avatar',
+      status: 'done',
+      percent: 100,
+      response: 'retry-ok',
+      xhr: retryXhr,
+    });
+    expect('error' in retrySuccessChange.file).toBe(false);
+    expect(retrySuccessChange.fileList).toEqual([retrySuccessChange.file]);
+  });
+
   it('should replace file when targetItem already exists', () => {
     const fileList = [{ uid: 'file', name: 'file' }];
     const ref = React.createRef<any>();
