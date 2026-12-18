@@ -88,6 +88,8 @@ List 组件已经进入废弃阶段，将于下个 major 版本移除，请改�
 | xxl    | `≥1600px` 展示的列数 | number | -      |       |
 | xxxl   | `≥1920px` 展示的列数 | number | -      | 6.3.0 |
 
+响应式列数采用与屏幕宽度匹配的最大已配置断点，未配置的更大断点会继承该值；没有已配置断点匹配时使用 `column`。例如，`grid={{ sm: 2 }}` 从 576px 起保持两列，直到其他已配置断点生效。
+
 ### List.Item
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
