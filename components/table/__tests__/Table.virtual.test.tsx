@@ -1,4 +1,5 @@
 import React from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 
 import type { TableRef } from '..';
 import Table from '..';
@@ -6,6 +7,56 @@ import { act, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 describe('Table.Virtual', () => {
+  it.each([undefined, { scrollBarTrackBg: '#3355cc', scrollBarThumbBg: '#00aa77' }])(
+    'keeps scrollbar colors separate from the local colorSplit when switching virtual mode (%j)',
+    (colors) => {
+      const cache = createCache();
+      const renderTable = (virtual: boolean) => (
+        <StyleProvider cache={cache}>
+          <ConfigProvider
+            theme={{
+              token: { colorSplit: '#112233' },
+              components: { Table: { stickyScrollBarBg: '#996600', ...colors } },
+            }}
+          >
+            <Table virtual={virtual} sticky scroll={{ x: 100, y: 100 }} />
+          </ConfigProvider>
+        </StyleProvider>
+      );
+      const { container, rerender } = render(renderTable(false));
+      const wrapper = container.querySelector<HTMLElement>('.ant-table-wrapper')!;
+      wrapper.style.setProperty('--ant-color-split', '#ff1100');
+
+      // jsdom versions differ in whether they resolve CSS variables.
+      const native = getComputedStyle(container.querySelector('.ant-table')!).scrollbarColor;
+      expect([
+        'var(--ant-table-scroll-bar-thumb-bg, var(--ant-table-sticky-scroll-bar-bg)) var(--ant-table-scroll-track-bg)',
+        colors ? 'rgb(0, 170, 119) rgb(51, 85, 204)' : 'rgb(153, 102, 0) rgb(255, 17, 0)',
+      ]).toContain(native);
+
+      rerender(renderTable(true));
+      const thumb = getComputedStyle(wrapper).getPropertyValue('--rc-virtual-list-scrollbar-bg');
+      expect([
+        'var(--ant-table-scroll-bar-thumb-bg, var(--ant-color-split))',
+        colors?.scrollBarThumbBg ?? '#ff1100',
+      ]).toContain(thumb);
+
+      const css = extractStyle(cache, { plain: true });
+      expect(css).toContain(
+        `--ant-table-scroll-bar-track-bg:${colors?.scrollBarTrackBg ?? 'initial'};`,
+      );
+      expect(css).toContain(
+        `--ant-table-scroll-bar-thumb-bg:${colors?.scrollBarThumbBg ?? 'initial'};`,
+      );
+      expect(css).toContain(
+        '--ant-table-scroll-track-bg:var(--ant-table-scroll-bar-track-bg, var(--ant-color-split));',
+      );
+      expect(css).toContain('background:var(--ant-table-scroll-track-bg);');
+      expect(css).toContain('background-color:var(--ant-table-scroll-bar-track-bg);');
+      expect(css).toContain('box-shadow:inset 10px 0 8px -8px var(--ant-color-split);');
+    },
+  );
+
   it('support reference scrollTo', () => {
     const tblRef = React.createRef<TableRef>();
     const { container } = render(

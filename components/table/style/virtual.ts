@@ -2,6 +2,7 @@ import { unit } from '@ant-design/cssinjs';
 import type { CSSObject } from '@ant-design/cssinjs';
 
 import type { GenerateStyle } from '../../theme/internal';
+import { withVarFallback } from '../../theme/util/genStyleUtils';
 import type { TableToken } from './index';
 
 const genVirtualStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
@@ -17,9 +18,10 @@ const genVirtualStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
       [`${componentCls}-tbody-virtual`]: {
         [`${componentCls}-tbody-virtual-scrollbar`]: {
           cursor: 'pointer',
+          backgroundColor: token.scrollBarTrackBg,
 
           '&:hover': {
-            backgroundColor: token.colorFillQuaternary,
+            backgroundColor: withVarFallback(token.scrollBarTrackBg, token.colorFillQuaternary),
           },
         },
 
