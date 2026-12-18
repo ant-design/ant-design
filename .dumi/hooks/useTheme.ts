@@ -10,8 +10,9 @@ export type ThemePreference = Theme | 'auto';
 
 export const ANT_DESIGN_SITE_THEME = 'ant-design-site-theme';
 
-export const isThemePreference = (value?: string): value is ThemePreference =>
-  value === 'light' || value === 'dark' || value === 'auto';
+export const isThemePreference = (val?: string): val is ThemePreference => {
+  return val === 'light' || val === 'dark' || val === 'auto';
+};
 
 // 颜色模式优先级：URL Query > Local Storage > auto。
 export const useColorPreference = (): ThemePreference => {
