@@ -1,6 +1,6 @@
 import React, { useLayoutEffect } from 'react';
 import { StyleProvider } from '@ant-design/cssinjs';
-import { theme as antdTheme, ConfigProvider, Flex, Skeleton, Spin } from 'antd';
+import { ConfigProvider, Flex, Skeleton, Spin, theme } from 'antd';
 import { createStaticStyles } from 'antd-style';
 import { useLocation } from 'dumi';
 
@@ -28,8 +28,10 @@ const styles = createStaticStyles(({ css, cssVar }) => {
 const Loading: React.FC = () => {
   const { pathname } = useLocation();
 
+  const colorTheme = useColorPreference();
+
   // Loading 独立于 GlobalLayout 渲染（如切换语言后的整页刷新），需要自行应用颜色模式，避免亮色闪烁。
-  const resolvedTheme = useTheme(useColorPreference());
+  const resolvedTheme = useTheme(colorTheme);
 
   useLayoutEffect(() => {
     document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
@@ -76,7 +78,7 @@ const Loading: React.FC = () => {
     <StyleProvider layer>
       <ConfigProvider
         theme={{
-          algorithm: resolvedTheme === 'dark' ? antdTheme.darkAlgorithm : undefined,
+          algorithm: resolvedTheme === 'dark' ? theme.darkAlgorithm : undefined,
           zeroRuntime: process.env.NODE_ENV === 'production',
         }}
       >
