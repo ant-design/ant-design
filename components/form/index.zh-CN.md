@@ -527,7 +527,7 @@ type FilterFunc = (meta: {
   validating: boolean;
   errors: string[];
   warnings: string[];
-  name: NamePath;
+  name: (string | number)[];
   validated: boolean;
 } | null) => boolean;
 ```
