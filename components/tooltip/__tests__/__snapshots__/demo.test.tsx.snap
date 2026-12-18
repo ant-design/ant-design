@@ -1,5 +1,82 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`renders components/tooltip/demo/angular-placement-shift.tsx correctly 1`] = `
+<div
+  class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-vertical"
+  style="gap:16px"
+>
+  <div
+    class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-vertical"
+    style="gap:8px"
+  >
+    <span
+      class="ant-typography css-var-test-id"
+    >
+      <strong>
+        Default (flip only, the convention for angular placements)
+      </strong>
+    </span>
+    <div
+      style="position:relative;width:320px;height:140px;border:1px dashed #999;overflow:hidden"
+    >
+      <div
+        style="position:absolute;right:8px;top:56px"
+      >
+        <span>
+          Hover me
+        </span>
+      </div>
+    </div>
+  </div>
+  <div
+    class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-vertical"
+    style="gap:8px"
+  >
+    <span
+      class="ant-typography css-var-test-id"
+    >
+      <strong>
+        Opt-in slide via autoAdjustOverflow={{ shiftX: true }}
+      </strong>
+    </span>
+    <div
+      style="position:relative;width:320px;height:140px;border:1px dashed #999;overflow:hidden"
+    >
+      <div
+        style="position:absolute;right:8px;top:56px"
+      >
+        <span>
+          Hover me
+        </span>
+      </div>
+    </div>
+  </div>
+  <div
+    class="ant-flex css-var-test-id ant-flex-align-stretch ant-flex-vertical"
+    style="gap:8px"
+  >
+    <span
+      class="ant-typography css-var-test-id"
+    >
+      <strong>
+        autoAdjustOverflow={false}
+      </strong>
+    </span>
+    <div
+      style="position:relative;width:320px;height:140px;border:1px dashed #999;overflow:hidden"
+    >
+      <div
+        style="position:absolute;right:8px;top:56px"
+      >
+        <span>
+          Hover me
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`renders components/tooltip/demo/arrow.tsx correctly 1`] = `
 Array [
   <div

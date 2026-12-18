@@ -289,6 +289,20 @@ describe('Tooltip', () => {
         </Tooltip>,
       );
     }).not.toThrow();
+
+    // Angular placements opt in to slide via `shiftX` / `shiftY`.
+    expect(() => {
+      render(
+        <Tooltip
+          title={0}
+          open
+          placement="topRight"
+          autoAdjustOverflow={{ shiftX: true, shiftY: true }}
+        >
+          <div />
+        </Tooltip>,
+      );
+    }).not.toThrow();
   });
 
   describe('support other placement when mouse enter', () => {

@@ -6,6 +6,8 @@ import { isPlainObject } from './is';
 export interface AdjustOverflow {
   adjustX?: 0 | 1;
   adjustY?: 0 | 1;
+  shiftX?: boolean | number;
+  shiftY?: boolean | number;
 }
 
 export interface PlacementsConfig {
@@ -16,6 +18,9 @@ export interface PlacementsConfig {
   borderRadius: number;
   visibleFirst?: boolean;
 }
+
+const HorizontalAnglePlacements = new Set(['topLeft', 'topRight', 'bottomLeft', 'bottomRight']);
+const VerticalAnglePlacements = new Set(['leftTop', 'leftBottom', 'rightTop', 'rightBottom']);
 
 export function getOverflowOptions(
   placement: string,
@@ -60,6 +65,20 @@ export function getOverflowOptions(
     mergedOverflow.adjustX = true;
   }
   if (!mergedOverflow.shiftY) {
+    mergedOverflow.adjustY = true;
+  }
+
+  // Angular placements only flip by default. Sliding out of the way is opted
+  // in through `shiftX` / `shiftY` on the `autoAdjustOverflow` config; the
+  // unlimited `true` is capped to the arrow-safe threshold so the arrow
+  // keeps pointing at the trigger. Cardinal placements keep the raw value
+  // from the config (Slider relies on the unrestricted in-viewport shift).
+  if (HorizontalAnglePlacements.has(placement) && overflow.shiftX === true) {
+    mergedOverflow.shiftX = arrowOffset.arrowOffsetHorizontal * 2 + arrowWidth;
+    mergedOverflow.adjustX = true;
+  }
+  if (VerticalAnglePlacements.has(placement) && overflow.shiftY === true) {
+    mergedOverflow.shiftY = arrowOffset.arrowOffsetVertical * 2 + arrowWidth;
     mergedOverflow.adjustY = true;
   }
 
