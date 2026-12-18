@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: '表示',
     hide: '非表示',
     sortable: '並べ替え可能',
+    clear: 'クリア',
   },
   Table: {
     filterTitle: 'フィルター',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'ソート',
     expand: '展開する',
     collapse: '折り畳む',
+    expandAll: 'すべての行を展開する',
+    collapseAll: 'すべての行を折り畳む',
     triggerDesc: 'クリックで降順にソート',
     triggerAsc: 'クリックで昇順にソート',
     cancelSort: 'ソートをキャンセル',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'コピーされました',
     expand: '展開する',
     collapse: '折り畳む',
+  },
+  Breadcrumb: {
+    label: 'パンくずリスト',
+  },
+  Carousel: {
+    prevSlide: '前のスライド',
+    nextSlide: '次のスライド',
   },
   Form: {
     optional: '(オプション)',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: '透明',
     singleColor: '単色',
     gradientColor: 'グラデーション',
+  },
+  Input: {
+    otpCell: '${total}文字中の${index}文字目',
   },
 };
 

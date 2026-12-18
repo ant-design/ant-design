@@ -5,6 +5,8 @@ import type {
   TextAreaRef as RcTextAreaRef,
 } from '@rc-component/input';
 import { TextArea as RcTextArea } from '@rc-component/input';
+import { triggerFocus } from '@rc-component/util';
+import type { InputFocusOptions } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useAllowClear } from '../_util/hooks';
@@ -22,9 +24,8 @@ import useSize from '../config-provider/hooks/useSize';
 import type { SizeType } from '../config-provider/SizeContext';
 import { FormItemInputContext } from '../form/context';
 import useVariant from '../form/hooks/useVariants';
-import { useCompactItemContext } from '../space/Compact';
-import type { InputFocusOptions } from './Input';
-import { triggerFocus } from './Input';
+import { useLocale } from '../locale';
+import { useCompactItemContext } from '../space/CompactContext';
 import { useSharedStyle } from './style';
 import useStyle from './style/textarea';
 
@@ -153,10 +154,12 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
 
   const [variant, enableVariantCls] = useVariant('textArea', customVariant, bordered);
 
+  const [locale] = useLocale('global');
   const mergedAllowClear = useAllowClear({
     allowClear,
     contextAllowClear,
     componentName: 'TextArea',
+    defaultLabel: locale.clear,
   });
 
   // ==================== Resize ====================

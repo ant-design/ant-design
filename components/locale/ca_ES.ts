@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Mostra',
     hide: 'Amaga',
     sortable: 'ordenable',
+    clear: 'Neteja',
   },
   Table: {
     filterTitle: 'Filtrar el menú',
@@ -34,6 +35,8 @@ const localeValues: Locale = {
     sortTitle: 'Ordenar',
     expand: 'Ampliar la fila',
     collapse: 'Plegar la fila',
+    expandAll: 'Ampliar totes les files',
+    collapseAll: 'Plegar totes les files',
     triggerDesc: 'Ordre descendent',
     triggerAsc: 'Ordre ascendent',
     cancelSort: 'Desactivar l’ordre',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'Copiat',
     expand: 'Ampliar',
     collapse: 'Col·lapse',
+  },
+  Breadcrumb: {
+    label: 'Ruta de navegació',
+  },
+  Carousel: {
+    prevSlide: 'Diapositiva anterior',
+    nextSlide: 'Diapositiva següent',
   },
   Form: {
     optional: '(opcional)',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'Un sol',
     gradientColor: 'Color degradat',
+  },
+  Input: {
+    otpCell: 'Caràcter ${index} de ${total}',
   },
 };
 

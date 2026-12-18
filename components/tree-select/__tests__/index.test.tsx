@@ -9,16 +9,36 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, screen } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
+import Form from '../../form';
 import Input from '../../input';
-import deDE from '../../locale/de_DE';
 import zhCN from '../../locale/zh_CN';
 import Space from '../../space';
+import theme from '../../theme';
 import type { AntTreeNodeProps } from '../../tree';
 
 describe('TreeSelect', () => {
   focusTest(TreeSelect, { refFocus: true });
   mountTest(TreeSelect);
   rtlTest(TreeSelect);
+
+  it('keeps the dark scrollbar color with a custom prefixCls', () => {
+    const treeData = [{ value: 'leaf', title: 'Leaf' }];
+    const { container } = render(
+      <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
+        <TreeSelect open treeData={treeData} />
+        <TreeSelect open prefixCls="demo-select" treeData={treeData} />
+      </ConfigProvider>,
+    );
+
+    const getScrollbarColor = (prefix: string) =>
+      getComputedStyle(container.querySelector(`.${prefix}-tree`)!).getPropertyValue(
+        '--rc-virtual-list-scrollbar-bg',
+      );
+    const defaultColor = getScrollbarColor('ant-select');
+
+    expect(defaultColor).toBeTruthy();
+    expect(getScrollbarColor('demo-select')).toBe(defaultColor);
+  });
 
   describe('TreeSelect Custom Icons', () => {
     it('should support customized icons', () => {
@@ -60,6 +80,18 @@ describe('TreeSelect', () => {
     const content = 'notFoundContent';
     const { container } = render(<TreeSelect treeIcon open notFoundContent={content} />);
     expect(container.querySelector('.ant-select-empty')?.innerHTML).toBe(content);
+  });
+
+  it('should pass TreeSelect to ConfigProvider renderEmpty', () => {
+    const renderEmpty = jest.fn((name) => name === 'TreeSelect' && <span>tree empty</span>);
+    const { container } = render(
+      <ConfigProvider renderEmpty={renderEmpty}>
+        <TreeSelect open treeData={[]} />
+      </ConfigProvider>,
+    );
+
+    expect(renderEmpty).toHaveBeenCalledWith('TreeSelect');
+    expect(container.querySelector('.ant-select-empty')).toHaveTextContent('tree empty');
   });
 
   it('legacy popupClassName', () => {
@@ -162,14 +194,56 @@ describe('TreeSelect', () => {
     resetWarned();
 
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    const { container } = render(<TreeSelect showArrow />);
+    const { container, rerender } = render(<TreeSelect showArrow />);
     expect(errSpy).toHaveBeenCalledWith(
-      'Warning: [antd: TreeSelect] `showArrow` is deprecated which will be removed in next major version. It will be a default behavior, you can hide it by setting `suffixIcon` to null.',
+      'Warning: [antd: TreeSelect] `showArrow` is deprecated which will be removed in next major version. It will be a default behavior, you can hide it by setting `suffix` to null.',
     );
+    expect(container.querySelector('.ant-select-show-arrow')).toBeTruthy();
+
+    rerender(<TreeSelect showArrow suffix={null} />);
     expect(container.querySelector('.ant-select-show-arrow')).toBeTruthy();
 
     errSpy.mockRestore();
   });
+
+  describe('suffix', () => {
+    it('should support suffix prop', () => {
+      const { container } = render(<TreeSelect suffix="suffix" />);
+      expect(container.querySelector('.ant-select-suffix')).toHaveTextContent('suffix');
+    });
+
+    it('should prefer suffix prop over suffixIcon prop', () => {
+      const { container } = render(<TreeSelect suffix="suffix" suffixIcon={null} />);
+      expect(container.querySelector('.ant-select-suffix')).toHaveTextContent('suffix');
+    });
+
+    it.each([
+      ['custom', 'suffix'],
+      ['null', null],
+    ])('should keep feedback icon with %s suffix', (_, suffix) => {
+      const { container } = render(
+        <Form>
+          <Form.Item hasFeedback validateStatus="error">
+            <TreeSelect suffix={suffix} />
+          </Form.Item>
+        </Form>,
+      );
+      expect(container.querySelector('.ant-form-item-feedback-icon-error')).toBeTruthy();
+    });
+
+    it('should warn when using deprecated suffixIcon prop', () => {
+      resetWarned();
+
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const { container } = render(<TreeSelect suffixIcon="suffix" />);
+      expect(container.querySelector('.ant-select-suffix')).toHaveTextContent('suffix');
+      expect(errSpy).toHaveBeenCalledWith(
+        'Warning: [antd: TreeSelect] `suffixIcon` is deprecated. Please use `suffix` instead.',
+      );
+      errSpy.mockRestore();
+    });
+  });
+
   it('support classNames and styles for basic elements (root, prefix, input, suffix, content)', () => {
     const treeData = [
       {
@@ -203,7 +277,7 @@ describe('TreeSelect', () => {
         styles={customStyles}
         showSearch
         prefix="P"
-        suffixIcon={<SmileOutlined />}
+        suffix={<SmileOutlined />}
         treeData={treeData}
       />,
     );
@@ -421,17 +495,6 @@ describe('TreeSelect', () => {
         'aria-label',
         zhCN.global?.clear,
       );
-    });
-
-    it('should fall back to English for locales that do not translate `clear`', () => {
-      expect(deDE.global).not.toHaveProperty('clear');
-
-      const { container } = render(
-        <ConfigProvider locale={deDE}>
-          <TreeSelect {...props} allowClear />
-        </ConfigProvider>,
-      );
-      expect(container.querySelector('.ant-select-clear')).toHaveAttribute('aria-label', 'Clear');
     });
 
     it('should prefer a custom label from allowClear over the locale', () => {

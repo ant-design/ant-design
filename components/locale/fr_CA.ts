@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Masquer',
     placeholder: 'Veuillez sélectionner',
     sortable: 'triable',
+    clear: 'Effacer',
   },
   Table: {
     filterTitle: 'Filtrer',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Trier',
     expand: 'Développer la ligne',
     collapse: 'Réduire la ligne',
+    expandAll: 'Développer toutes les lignes',
+    collapseAll: 'Réduire toutes les lignes',
     triggerDesc: 'Trier par ordre décroissant',
     triggerAsc: 'Trier par ordre croissant',
     cancelSort: 'Annuler le tri',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'Copie effectuée',
     expand: 'Développer',
     collapse: 'Réduire',
+  },
+  Breadcrumb: {
+    label: "Fil d'Ariane",
+  },
+  Carousel: {
+    prevSlide: 'Diapositive précédente',
+    nextSlide: 'Diapositive suivante',
   },
   Form: {
     optional: '(optionnel)',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparente',
     singleColor: 'Couleur unique',
     gradientColor: 'Couleur dégradée',
+  },
+  Input: {
+    otpCell: 'Caractère ${index} sur ${total}',
   },
 };
 

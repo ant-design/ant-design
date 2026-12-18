@@ -4,16 +4,17 @@ import CSSMotion from '@rc-component/motion';
 import { composeRef } from '@rc-component/util';
 import { clsx } from 'clsx';
 
+import { useReducedMotion } from '../_util/hooks';
 import scrollTo from '../_util/scrollTo';
 import type { ConfigConsumerProps } from '../config-provider';
-import { ConfigContext } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import { genCssVar } from '../theme/util/genStyleUtils';
 import { GroupContext } from './context';
 import FloatButton, { floatButtonPrefixCls } from './FloatButton';
 import type { FloatButtonElement, FloatButtonProps, FloatButtonRef } from './FloatButton';
 import useScroll from './hooks/useScroll';
 
+/** @deprecated Please use `GetProps<typeof FloatButton.BackTop>` instead. */
 export interface BackTopProps extends Omit<FloatButtonProps, 'target'> {
   visibilityHeight?: number;
   onClick?: React.MouseEventHandler<FloatButtonElement>;
@@ -31,9 +32,11 @@ export interface BackTopProps extends Omit<FloatButtonProps, 'target'> {
   showProgress?: boolean;
 }
 
+export interface FloatButtonBackTopProps extends BackTopProps {}
+
 const defaultIcon = <VerticalAlignTopOutlined />;
 
-const BackTop = React.forwardRef<FloatButtonRef, BackTopProps>((props, ref) => {
+const BackTop = React.forwardRef<FloatButtonRef, FloatButtonBackTopProps>((props, ref) => {
   const { backTopIcon: contextIcon } = useComponentConfig('floatButton');
 
   const {
@@ -50,6 +53,8 @@ const BackTop = React.forwardRef<FloatButtonRef, BackTopProps>((props, ref) => {
     showProgress = false,
     ...restProps
   } = props;
+
+  const shouldReduceMotion = useReducedMotion();
 
   const mergedIcon = icon ?? contextIcon ?? defaultIcon;
 
@@ -68,10 +73,9 @@ const BackTop = React.forwardRef<FloatButtonRef, BackTopProps>((props, ref) => {
   const { scrollProgress, visible } = useScroll({ getTarget, showProgress, visibilityHeight });
 
   const scrollToTop: React.MouseEventHandler<FloatButtonElement> = (e) => {
-    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     scrollTo(0, {
       getContainer: getTarget,
-      duration: prefersReducedMotion?.matches ? 0 : duration,
+      duration: shouldReduceMotion ? 0 : duration,
     });
     onClick?.(e);
   };

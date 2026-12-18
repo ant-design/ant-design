@@ -31,7 +31,7 @@ jobs:
           BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           if [[ "$REPO" == "ant-design/ant-design" && \
-                "$EVENT" == "push" && \
+                ( "$EVENT" == "push" || "$EVENT" == "workflow_dispatch" ) && \
                 ( "$BRANCH" == "master" || \
                   "$BRANCH" == "feature" || \
                   "$BRANCH" == "next" ) ]]; then
@@ -93,6 +93,10 @@ jobs:
       - name: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+
       # We need get persist key first
       - name: Download Visual Regression Ref
         uses: dawidd6/action-download-artifact@5c98f0b039f36ef966fdb7dfa9779262785ecb05 # Do not upgrade.
@@ -132,7 +136,7 @@ jobs:
           mv ./tmp/visual-regression-ref.txt ./visual-regression-ref.txt
 
           echo "🤖 Uploading"
-          node scripts/visual-regression/upload.js ./imageSnapshots.tar.gz --ref=$HEAD_SHA
-          node scripts/visual-regression/upload.js ./visual-regression-ref.txt --ref=$HEAD_BRANCH
+          node scripts/visual-regression/upload.ts ./imageSnapshots.tar.gz --ref=$HEAD_SHA
+          node scripts/visual-regression/upload.ts ./visual-regression-ref.txt --ref=$HEAD_BRANCH
 
           echo "✅ Uploaded"

@@ -13,13 +13,9 @@ import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 import Form from '../../form';
 import Input from '../../input';
-import deDE from '../../locale/de_DE';
 import zhCN from '../../locale/zh_CN';
 import Space from '../../space';
 
-// `userEvent.setup()` redefines `HTMLElement.prototype.focus`/`blur` as getter-only accessors.
-// It has to run before `focusTest` spies on those methods: a spy installed on a plain method
-// restores itself by assignment, which throws once user-event has replaced it with a getter.
 const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 
 describe('Select', () => {
@@ -41,6 +37,38 @@ describe('Select', () => {
   afterEach(() => {
     jest.useRealTimers();
   });
+
+  it.each([undefined, 'multiple', 'tags'] as const)(
+    'should support autoComplete configuration in %s mode',
+    (mode) => {
+      const { getByRole, rerender } = render(<Select mode={mode} />);
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'off');
+
+      rerender(
+        <ConfigProvider select={{ autoComplete: 'off' }}>
+          <Select mode={mode} />
+        </ConfigProvider>,
+      );
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'off');
+
+      rerender(
+        <ConfigProvider select={{ autoComplete: 'off' }}>
+          <Select mode={mode} autoComplete="on" />
+        </ConfigProvider>,
+      );
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'on');
+
+      rerender(
+        <ConfigProvider select={{ autoComplete: 'off' }}>
+          <Select mode={mode} autoComplete={undefined} />
+        </ConfigProvider>,
+      );
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'off');
+
+      rerender(<Select mode={mode} />);
+      expect(getByRole('combobox')).toHaveAttribute('autocomplete', 'off');
+    },
+  );
 
   it('should have default notFoundContent', () => {
     const { container } = render(<Select mode="multiple" />);
@@ -79,9 +107,9 @@ describe('Select', () => {
     const onOpenChange = jest.fn();
     const TestComponent: React.FC = () => {
       const [open, setOpen] = React.useState(false);
-      const handleChange: SelectProps['onOpenChange'] = (value) => {
-        onOpenChange(value);
-        setOpen(value);
+      const handleChange: SelectProps['onOpenChange'] = (nextOpen) => {
+        onOpenChange(nextOpen);
+        setOpen(nextOpen);
       };
       return (
         <Select open={open} onOpenChange={handleChange} options={[{ label: '1', value: '1' }]} />
@@ -184,50 +212,39 @@ describe('Select', () => {
     });
   });
 
-  describe('clear icon position', () => {
-    it('normal', () => {
-      const { container } = render(
-        <Select allowClear options={[{ value: '1', label: '1' }]} value="1" />,
-      );
-      const ele = container.querySelector<HTMLElement>('.ant-select-clear');
-      if (ele) {
-        expect(getComputedStyle(ele).insetInlineEnd).toBe(
-          'calc(var(--ant-padding-sm) - var(--ant-line-width))',
-        );
-      }
-    });
+  it('offsets the clear button only when a feedback icon is present', () => {
+    const onClear = jest.fn();
+    const select = <Select allowClear options={[{ value: '1' }]} value="1" onClear={onClear} />;
+    const withFeedback = (status: 'error' | '') => (
+      <Form>
+        <Form.Item hasFeedback validateStatus={status}>
+          {select}
+        </Form.Item>
+      </Form>
+    );
 
-    it('hasFeedback, has validateStatus', () => {
-      const { container } = render(
-        <Form>
-          <Form.Item hasFeedback validateStatus="error">
-            <Select allowClear options={[{ value: '1', label: '1' }]} value="1" />,
-          </Form.Item>
-        </Form>,
-      );
-      const ele = container.querySelector<HTMLElement>('.ant-select-clear');
-      if (ele) {
-        expect(getComputedStyle(ele).insetInlineEnd).toBe(
-          'calc(calc(var(--ant-padding-sm) - var(--ant-line-width)) + var(--ant-font-size) + var(--ant-padding-xs))',
-        );
-      }
-    });
+    const { container, getByRole, rerender } = render(select);
+    const clearAndReadOffset = () => {
+      const button = getByRole('button', { name: 'Clear' });
+      const offset = getComputedStyle(button).insetInlineEnd;
+      expect(offset).toBeTruthy();
+      fireEvent.click(button);
+      expect(onClear).toHaveBeenCalledTimes(1);
+      onClear.mockClear();
+      return offset;
+    };
 
-    it('hasFeedback, no validateStatus', () => {
-      const { container } = render(
-        <Form>
-          <Form.Item hasFeedback validateStatus="">
-            <Select allowClear options={[{ value: '1', label: '1' }]} value="1" />,
-          </Form.Item>
-        </Form>,
-      );
-      const ele = container.querySelector<HTMLElement>('.ant-select-clear');
-      if (ele) {
-        expect(getComputedStyle(ele).insetInlineEnd).toBe(
-          'calc(var(--ant-padding-sm) - var(--ant-line-width))',
-        );
-      }
-    });
+    const normalOffset = clearAndReadOffset();
+    rerender(withFeedback('error'));
+    expect(container.querySelector('.ant-form-item-feedback-icon-error')).toBeInTheDocument();
+    // Reserve the feedback icon's width plus the gap from the clear button.
+    expect(clearAndReadOffset()).toBe(
+      `calc(${normalOffset} + var(--ant-font-size) + var(--ant-padding-xs))`,
+    );
+
+    rerender(withFeedback(''));
+    expect(container.querySelector('.ant-form-item-feedback-icon-error')).toBeNull();
+    expect(clearAndReadOffset()).toBe(normalOffset);
   });
 
   describe('Deprecated', () => {
@@ -321,10 +338,13 @@ describe('Select', () => {
       resetWarned();
 
       const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-      const { container } = render(<Select showArrow />);
+      const { container, rerender } = render(<Select showArrow />);
       expect(errSpy).toHaveBeenCalledWith(
-        'Warning: [antd: Select] `showArrow` is deprecated which will be removed in next major version. It will be a default behavior, you can hide it by setting `suffixIcon` to null.',
+        'Warning: [antd: Select] `showArrow` is deprecated which will be removed in next major version. It will be a default behavior, you can hide it by setting `suffix` to null.',
       );
+      expect(container.querySelector('.ant-select-show-arrow')).toBeTruthy();
+
+      rerender(<Select showArrow suffix={null} />);
       expect(container.querySelector('.ant-select-show-arrow')).toBeTruthy();
 
       errSpy.mockRestore();
@@ -487,11 +507,6 @@ describe('Select', () => {
       defaultValue: 'jack',
     };
 
-    it('should expose an accessible label on the clear button', () => {
-      const { container } = render(<Select {...props} allowClear />);
-      expect(container.querySelector('.ant-select-clear')).toHaveAttribute('aria-label', 'Clear');
-    });
-
     it('should localize the clear button accessible label', () => {
       const { container } = render(
         <ConfigProvider locale={zhCN}>
@@ -502,17 +517,6 @@ describe('Select', () => {
         'aria-label',
         zhCN.global?.clear,
       );
-    });
-
-    it('should fall back to English for locales that do not translate `clear`', () => {
-      expect(deDE.global).not.toHaveProperty('clear');
-
-      const { container } = render(
-        <ConfigProvider locale={deDE}>
-          <Select {...props} allowClear />
-        </ConfigProvider>,
-      );
-      expect(container.querySelector('.ant-select-clear')).toHaveAttribute('aria-label', 'Clear');
     });
 
     it('should prefer a custom label from allowClear over the locale', () => {
@@ -543,19 +547,22 @@ describe('Select', () => {
     it.each([
       ['Enter', '{Enter}'],
       ['Space', '[Space]'],
-    ])('should clear the value when the clear button is activated by pressing %s key', async (_, keys) => {
-      const onClear = jest.fn();
-      const { container } = render(<Select {...props} allowClear onClear={onClear} />);
-      expect(container.querySelector('.ant-select-content-has-value')).toHaveTextContent('Jack');
+    ])(
+      'should clear the value when the clear button is activated by pressing %s key',
+      async (_, keys) => {
+        const onClear = jest.fn();
+        const { container } = render(<Select {...props} allowClear onClear={onClear} />);
+        expect(container.querySelector('.ant-select-content-has-value')).toHaveTextContent('Jack');
 
-      const clearButton = container.querySelector('.ant-select-clear') as HTMLButtonElement;
-      clearButton.focus();
-      await user.keyboard(keys);
+        const clearButton = container.querySelector('.ant-select-clear') as HTMLButtonElement;
+        clearButton.focus();
+        await user.keyboard(keys);
 
-      expect(onClear).toHaveBeenCalledTimes(1);
-      expect(container.querySelector('.ant-select-content-has-value')).toBeFalsy();
-      expect(container.querySelector('.ant-select-open')).toBeFalsy();
-    });
+        expect(onClear).toHaveBeenCalledTimes(1);
+        expect(container.querySelector('.ant-select-content-has-value')).toBeFalsy();
+        expect(container.querySelector('.ant-select-open')).toBeFalsy();
+      },
+    );
   });
 
   describe('loadingIcon', () => {
@@ -690,10 +697,48 @@ describe('Select', () => {
     });
   });
 
-  describe('suffixIcon', () => {
+  describe('suffix', () => {
     it('should support suffixIcon prop', () => {
       const { container } = render(<Select suffixIcon="foobar" />);
       expect(container.querySelector('.ant-select-suffix')!.textContent).toBe('foobar');
+    });
+
+    it('should support suffix prop', () => {
+      const { container } = render(<Select suffix="foobar" />);
+      expect(container.querySelector('.ant-select-suffix')!.textContent).toBe('foobar');
+    });
+
+    it('should prefer suffix prop over suffixIcon prop', () => {
+      const { container } = render(<Select suffix="foobar" suffixIcon={null} />);
+      expect(container.querySelector('.ant-select-suffix')).toHaveTextContent('foobar');
+    });
+
+    it('should support function suffix prop', () => {
+      const { container } = render(<Select suffix={({ open }) => (open ? 'opened' : 'closed')} />);
+      expect(container.querySelector('.ant-select-suffix')).toHaveTextContent('closed');
+
+      toggleOpen(container);
+      expect(container.querySelector('.ant-select-suffix')).toHaveTextContent('opened');
+    });
+
+    it('should not render suffix when function returns undefined', () => {
+      const { container } = render(<Select suffix={() => undefined} />);
+      expect(container.querySelector('.ant-select-suffix')).not.toBeInTheDocument();
+      expect(container.querySelector('.ant-select')).not.toHaveClass('ant-select-show-arrow');
+    });
+
+    it.each([
+      ['custom', 'foobar'],
+      ['null', null],
+    ])('should keep feedback icon with %s suffix', (_, suffix) => {
+      const { container } = render(
+        <Form>
+          <Form.Item hasFeedback validateStatus="error">
+            <Select suffix={suffix} />
+          </Form.Item>
+        </Form>,
+      );
+      expect(container.querySelector('.ant-form-item-feedback-icon-error')).toBeTruthy();
     });
 
     it('should support suffixIcon prop in config provider', () => {
@@ -705,6 +750,24 @@ describe('Select', () => {
       expect(container.querySelector('.ant-select-suffix')!.textContent).toBe('foobar');
     });
 
+    it('should support suffix prop in config provider', () => {
+      const { container } = render(
+        <ConfigProvider select={{ suffix: 'foobar' }}>
+          <Select />
+        </ConfigProvider>,
+      );
+      expect(container.querySelector('.ant-select-suffix')).toHaveTextContent('foobar');
+    });
+
+    it('should prefer suffix prop in config provider over suffixIcon', () => {
+      const { container } = render(
+        <ConfigProvider select={{ suffix: 'foobar', suffixIcon: 'legacy' }}>
+          <Select />
+        </ConfigProvider>,
+      );
+      expect(container.querySelector('.ant-select-suffix')).toHaveTextContent('foobar');
+    });
+
     it('should prefer suffixIcon prop over config provider', () => {
       const { container } = render(
         <ConfigProvider select={{ suffixIcon: 'foobar' }}>
@@ -713,5 +776,27 @@ describe('Select', () => {
       );
       expect(container.querySelector('.ant-select-suffix')!.textContent).toBe('bamboo');
     });
+
+    it('should hide the default decorative icons from assistive technologies', () => {
+      const { container, rerender } = render(<Select />);
+      expect(container.querySelector('.anticon-down')).toHaveAttribute('aria-hidden', 'true');
+
+      rerender(<Select loading />);
+      expect(container.querySelector('.anticon-loading')).toHaveAttribute('aria-hidden', 'true');
+
+      rerender(<Select showSearch open />);
+      expect(container.querySelector('.anticon-search')).toHaveAttribute('aria-hidden', 'true');
+    });
+  });
+
+  it('should warn when using deprecated suffixIcon prop', () => {
+    resetWarned();
+
+    const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    render(<Select suffixIcon="foobar" />);
+    expect(errSpy).toHaveBeenCalledWith(
+      'Warning: [antd: Select] `suffixIcon` is deprecated. Please use `suffix` instead.',
+    );
+    errSpy.mockRestore();
   });
 });

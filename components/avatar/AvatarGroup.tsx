@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 
 import { cloneElement } from '../_util/reactNode';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import type { PopoverProps } from '../popover';
 import Popover from '../popover';
@@ -116,6 +116,8 @@ const AvatarGroup = React.forwardRef<AvatarGroupRef, AvatarGroupProps>((props, r
 
   const mergeCount = max?.count || maxCount;
   const numOfChildren = childrenWithProps.length;
+
+  let childrenToRender = childrenWithProps;
   if (mergeCount && mergeCount < numOfChildren) {
     const childrenShow = childrenWithProps.slice(0, mergeCount);
     const childrenHidden = childrenWithProps.slice(mergeCount, numOfChildren);
@@ -138,19 +140,13 @@ const AvatarGroup = React.forwardRef<AvatarGroupRef, AvatarGroupProps>((props, r
       </Popover>,
     );
 
-    return (
-      <AvatarContextProvider shape={shape} size={size}>
-        <div ref={nativeElementRef} className={cls} style={style}>
-          {childrenShow}
-        </div>
-      </AvatarContextProvider>
-    );
+    childrenToRender = childrenShow;
   }
 
   return (
     <AvatarContextProvider shape={shape} size={size}>
       <div ref={nativeElementRef} className={cls} style={style}>
-        {childrenWithProps}
+        {childrenToRender}
       </div>
     </AvatarContextProvider>
   );

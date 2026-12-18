@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Piilota',
     placeholder: 'Ole hyvä ja valitse',
     sortable: 'lajiteltava',
+    clear: 'Tyhjennä',
   },
   Table: {
     filterTitle: 'Suodatus valikko',
@@ -41,6 +42,8 @@ const localeValues: Locale = {
     selectionMenu: 'Valintavalikko',
     expand: 'Laajenna riviä',
     collapse: 'Tiivistä rivi',
+    expandAll: 'Laajenna kaikki rivit',
+    collapseAll: 'Tiivistä kaikki rivit',
   },
   Tour: {
     Next: 'Seuraava',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'Kopioitu',
     expand: 'Näytä lisää',
     collapse: 'Kutista',
+  },
+  Breadcrumb: {
+    label: 'Murupolku',
+  },
+  Carousel: {
+    prevSlide: 'Edellinen dia',
+    nextSlide: 'Seuraava dia',
   },
   Form: {
     optional: '(valinnainen)',

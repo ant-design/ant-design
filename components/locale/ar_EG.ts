@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'إظهار',
     hide: 'إخفاء',
     sortable: 'قابل للفرز',
+    clear: 'مسح',
   },
   Table: {
     filterTitle: 'الفلاتر',
@@ -33,6 +34,8 @@ const localeValues: Locale = {
     sortTitle: 'رتب',
     expand: 'توسيع الصف',
     collapse: 'طي الصف',
+    expandAll: 'توسيع كل الصفوف',
+    collapseAll: 'طي كل الصفوف',
     triggerDesc: 'ترتيب تنازلي',
     triggerAsc: 'ترتيب تصاعدي',
     cancelSort: 'إلغاء الترتيب',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'نقل',
     expand: 'وسع',
     collapse: 'طي',
+  },
+  Breadcrumb: {
+    label: 'مسار التنقل',
+  },
+  Carousel: {
+    prevSlide: 'الشريحة السابقة',
+    nextSlide: 'الشريحة التالية',
   },
   Form: {
     optional: '(اختياري)',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'لون واحد',
     gradientColor: 'تدرج لوني',
+  },
+  Input: {
+    otpCell: 'الحرف ${index} من ${total}',
   },
 };
 
