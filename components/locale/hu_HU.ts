@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Átlátszó',
     singleColor: 'Egyszínű',
     gradientColor: 'Gradiens szín',
+    gradientAngle: 'Színátmenet szöge',
   },
   Input: {
     otpCell: '${index}. karakter, összesen ${total}',

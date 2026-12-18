@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: '透明',
     singleColor: '単色',
     gradientColor: 'グラデーション',
+    gradientAngle: 'グラデーションの角度',
   },
   Input: {
     otpCell: '${total}文字中の${index}文字目',

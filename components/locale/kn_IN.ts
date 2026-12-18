@@ -164,6 +164,7 @@ const localeValues: Locale = {
     transparent: 'ಪಾರದರ್ಶಕ',
     singleColor: 'ಏಕ ಬಣ್ಣ',
     gradientColor: 'ಗ್ರೇಡಿಯಂಟ್ ಬಣ್ಣ',
+    gradientAngle: 'ಗ್ರೇಡಿಯಂಟ್ ಕೋನ',
   },
 };
 

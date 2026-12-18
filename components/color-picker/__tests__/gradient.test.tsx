@@ -4,8 +4,13 @@ import { render } from '@testing-library/react';
 
 import { resetWarned } from '../../_util/warning';
 import { createEvent, fireEvent } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
+import zhCN from '../../locale/zh_CN';
+import zhTW from '../../locale/zh_TW';
 import { AggregationColor } from '../color';
 import ColorPicker from '../ColorPicker';
+
+const handleSelector = '.ant-color-picker-gradient-slider [role="slider"]';
 
 describe('ColorPicker.gradient', () => {
   const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -145,6 +150,45 @@ describe('ColorPicker.gradient', () => {
       'linear-gradient(270deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)',
     );
     expect(onChange.mock.lastCall[0].getAngle()).toBe(270);
+  });
+
+  it('keeps both default stops when changing the angle before editing the second stop', () => {
+    const onChange = jest.fn();
+    const { container, getByRole } = render(
+      <ColorPicker mode="gradient" showGradientAngle open onChange={onChange} />,
+    );
+
+    fireEvent.change(getByRole('spinbutton', { name: 'Gradient angle' }), {
+      target: { value: 180 },
+    });
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.anything(),
+      'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)',
+    );
+
+    const handles = container.querySelectorAll(handleSelector);
+    expect(handles).toHaveLength(2);
+    fireEvent.focus(handles[1]);
+    fireEvent.change(container.querySelector('.ant-color-picker-hex-input input')!, {
+      target: { value: 'ff0000' },
+    });
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.anything(),
+      'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgb(255,0,0) 100%)',
+    );
+  });
+
+  it.each([
+    { locale: zhCN, name: '渐变角度' },
+    { locale: zhTW, name: '漸層角度' },
+  ])('localizes the gradient angle input as $name', ({ locale, name }) => {
+    const { getByRole } = render(
+      <ConfigProvider locale={locale}>
+        <ColorPicker mode="gradient" showGradientAngle open />
+      </ConfigProvider>,
+    );
+
+    expect(getByRole('spinbutton', { name })).toHaveValue('90°');
   });
 
   it('hides gradient angle input by default', () => {
@@ -538,7 +582,6 @@ describe('ColorPicker.gradient', () => {
   });
 });
 
-const handleSelector = '.ant-color-picker-gradient-slider [role="slider"]';
 const colors = [
   { color: '#ff0000', percent: 0 },
   { color: '#0000ff', percent: 100 },

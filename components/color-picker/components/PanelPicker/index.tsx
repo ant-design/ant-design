@@ -6,6 +6,7 @@ import { useLayoutEffect } from '@rc-component/util';
 
 import { useForceUpdate } from '../../../_util/hooks';
 import InputNumber from '../../../input-number';
+import { useLocale } from '../../../locale';
 import Segmented from '../../../segmented';
 import { AggregationColor } from '../../color';
 import { PanelPickerContext } from '../../context';
@@ -26,6 +27,7 @@ type Info = {
 
 const PanelPicker: FC = () => {
   const panelPickerContext = useContext(PanelPickerContext);
+  const [locale] = useLocale('ColorPicker');
 
   const {
     mode,
@@ -192,13 +194,13 @@ const PanelPicker: FC = () => {
         <div className={`${prefixCls}-gradient-angle`}>
           <InputNumber
             className={`${prefixCls}-gradient-angle-input`}
-            aria-label="Gradient angle"
+            aria-label={locale.gradientAngle}
             min={0}
             max={360}
             value={value.getAngle()}
             formatter={(angle) => `${angle}°`}
             size="small"
-            onChange={(angle) => onChange(value.setAngle(angle || 0))}
+            onChange={(angle) => onChange(new AggregationColor({ angle: angle ?? 0, colors }))}
           />
         </div>
       )}

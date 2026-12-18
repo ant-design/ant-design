@@ -105,13 +105,6 @@ export class AggregationColor {
     return this.angle;
   }
 
-  setAngle(angle: number): AggregationColor {
-    return new AggregationColor({
-      angle,
-      colors: this.getColors(),
-    });
-  }
-
   setColors(colors: Colors<AggregationColor>): AggregationColor {
     return new AggregationColor({
       angle: this.angle,

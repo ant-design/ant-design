@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Przezroczysty',
     singleColor: 'Pojedynczy kolor',
     gradientColor: 'Kolor gradientowy',
+    gradientAngle: 'Kąt gradientu',
   },
   Input: {
     otpCell: 'Znak ${index} z ${total}',

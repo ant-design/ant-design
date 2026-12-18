@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Průhledné',
     singleColor: 'Jednobarevné',
     gradientColor: 'Přechodové',
+    gradientAngle: 'Úhel přechodu',
   },
   Input: {
     otpCell: 'Znak ${index} z ${total}',

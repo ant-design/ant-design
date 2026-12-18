@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: '투명',
     singleColor: '단색',
     gradientColor: '그라데이션',
+    gradientAngle: '그라데이션 각도',
   },
   Input: {
     otpCell: '${total}자 중 ${index}번째 문자',
