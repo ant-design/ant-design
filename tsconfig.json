@@ -4,7 +4,7 @@
     "jsx": "react",
     "jsxFactory": "React.createElement",
     "jsxFragmentFactory": "React.Fragment",
-    "lib": ["dom", "es2017"],
+    "lib": ["dom", "es2017", "es2018.promise"],
     "experimentalDecorators": true,
     "module": "esnext",
     "moduleResolution": "Bundler",
