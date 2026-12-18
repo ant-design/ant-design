@@ -3206,6 +3206,26 @@ describe('Table.filter', () => {
     expect(onChange.mock.calls[0][1]).toEqual({ name: ['J'] });
   });
 
+  it('keeps unconfirmed filters when filteredValue is recreated with the same keys', () => {
+    const getTable = (filteredValue: FilterValue) =>
+      createTable({ columns: [{ ...column, filteredValue }] });
+    const { container, rerender } = render(getTable(['boy']));
+    const getCheckboxes = () =>
+      container.querySelectorAll('.ant-table-filter-dropdown input[type="checkbox"]');
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    fireEvent.click(getCheckboxes()[1]);
+    expect(getCheckboxes()[1]).toBeChecked();
+
+    rerender(getTable(['boy']));
+    expect(getCheckboxes()[0]).toBeChecked();
+    expect(getCheckboxes()[1]).toBeChecked();
+
+    rerender(getTable([]));
+    expect(getCheckboxes()[0]).not.toBeChecked();
+    expect(getCheckboxes()[1]).not.toBeChecked();
+  });
+
   it('should not crash when filterDropdown is boolean', () => {
     const tableProps = {
       key: 'stabletable',

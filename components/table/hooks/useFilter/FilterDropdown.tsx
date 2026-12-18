@@ -1,7 +1,7 @@
 import * as React from 'react';
 import FilterFilled from '@ant-design/icons/FilterFilled';
 import type { FieldDataNode } from '@rc-component/tree';
-import { isEqual, mergeProps } from '@rc-component/util';
+import { isEqual, mergeProps, useMemo } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { FilterState } from '.';
@@ -237,7 +237,12 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
     visible; // inner state
 
   // ===================== Select Keys =====================
-  const propFilteredKeys = filterState?.filteredKeys;
+  // Recreating the same keys should not reset pending selections in the open dropdown.
+  const propFilteredKeys = useMemo(
+    () => filterState?.filteredKeys,
+    filterState?.filteredKeys,
+    (prev, next) => !isEqual(prev, next, true),
+  );
   const [getFilteredKeysSync, setFilteredKeysSync] = useSyncState<FilterValue>(
     propFilteredKeys ?? [],
   );
