@@ -3,7 +3,7 @@ import type { CSSObject } from '@ant-design/cssinjs';
 import { FastColor } from '@ant-design/fast-color';
 
 import { clearFix, resetComponent } from '../../style';
-import type { FullToken, GenerateStyle, GetDefaultToken } from '../../theme/internal';
+import type { FullToken, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
 import { genCssVar } from '../../theme/util/genStyleUtils';
 import genBorderedStyle from './bordered';
@@ -169,8 +169,8 @@ export interface ComponentToken {
    */
   selectionColumnWidth: number | string;
   /**
-   * @desc 滚动条轨道背景色
-   * @descEN Background color of the scrollbar track
+   * @desc 滚动条轨道背景色，原生和粘性滚动条默认取 colorSplit，虚拟滚动条默认透明
+   * @descEN Scrollbar track color. Defaults to colorSplit for native and sticky scrollbars and transparent for virtual scrollbars.
    */
   scrollBarTrackBg?: string;
   /**
@@ -249,7 +249,7 @@ export interface TableToken extends FullToken<'Table'> {
   tableScrollBg: string;
 }
 
-const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
+const genTableStyle = (token: TableToken, cssVarPrefix?: string): CSSObject => {
   const {
     componentCls,
     fontWeightStrong,
@@ -270,22 +270,29 @@ const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
     tableFooterBg,
     calc,
   } = token;
-  const [varName, varRef] = genCssVar(token.antCls, 'table');
+  const [varName, varRef] = genCssVar(cssVarPrefix ?? token.antCls, 'table');
+  const [colorVarName] = genCssVar(cssVarPrefix ?? token.antCls, 'color');
   const tableBorder = `${unit(lineWidth)} ${lineType} ${tableBorderColor}`;
   return {
     [`${componentCls}-wrapper`]: {
       clear: 'both',
       maxWidth: '100%',
-      [varName('scroll-thumb-bg')]: token.scrollBarThumbBg,
-      [varName('scroll-track-bg-custom')]: token.scrollBarTrackBg,
-      // Resolve the track on the wrapper before nested theme scopes reset colorSplit.
-      [varName('scroll-track-bg')]: varRef('scroll-track-bg-custom', token.colorSplit),
+      // Reset inherited colors when a nested theme omits the tokens.
+      [varName('scroll-bar-thumb-bg')]: 'initial',
+      [varName('scroll-bar-track-bg')]: 'initial',
+      [varName('wrapper-color-split')]: token.colorSplit,
+      [varName('virtual-scroll-thumb-bg')]: varRef(
+        'scroll-bar-thumb-bg',
+        'var(--rc-virtual-list-scrollbar-bg)',
+      ),
       // fix https://github.com/ant-design/ant-design/issues/46177
-      ['--rc-virtual-list-scrollbar-bg' as const]: varRef('scroll-thumb-bg', token.colorSplit),
+      ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
       ...clearFix(),
 
       [componentCls]: {
         ...resetComponent(token),
+        // Carry the wrapper's local split color past Spin.
+        [colorVarName('split')]: varRef('wrapper-color-split'),
         fontSize: tableFontSize,
         background: tableBg,
         borderRadius: `${unit(tableRadius)} ${unit(tableRadius)} 0 0`,
@@ -518,9 +525,8 @@ export const prepareComponentToken: GetDefaultToken<'Table'> = (token) => {
 const zIndexTableFixed = 2;
 
 // ============================== Export ==============================
-export default genStyleHooks(
-  'Table',
-  (token) => {
+export default function useStyle(prefixCls: string, rootCls: string, cssVarPrefix?: string) {
+  const genStyle = (token: FullToken<'Table'>) => {
     const {
       colorTextHeading,
       colorBgContainer,
@@ -557,7 +563,7 @@ export default genStyleHooks(
       calc,
     } = token;
 
-    const [, varRef] = genCssVar(token.antCls, 'table');
+    const [, varRef] = genCssVar(cssVarPrefix ?? token.antCls, 'table');
     const tableToken = mergeToken<TableToken>(token, {
       tableFontSize: cellFontSize,
       tableBg: colorBgContainer,
@@ -599,13 +605,13 @@ export default genStyleHooks(
 
       // Virtual Scroll Bar
       tableScrollThumbSize: 8, // Mac scroll bar size
-      tableScrollThumbBg: varRef('scroll-thumb-bg', stickyScrollBarBg),
-      tableScrollBg: varRef('scroll-track-bg'),
+      tableScrollThumbBg: varRef('scroll-bar-thumb-bg', stickyScrollBarBg),
+      tableScrollBg: varRef('scroll-bar-track-bg', token.colorSplit),
       tableScrollThumbBgHover: colorTextHeading,
     });
 
     return [
-      genTableStyle(tableToken),
+      genTableStyle(tableToken, cssVarPrefix),
       genPaginationStyle(tableToken),
       genSummaryStyle(tableToken),
       genSorterStyle(tableToken),
@@ -621,14 +627,15 @@ export default genStyleHooks(
       genEllipsisStyle(tableToken),
       genSizeStyle(tableToken),
       genRtlStyle(tableToken),
-      genVirtualStyle(tableToken),
+      genVirtualStyle(tableToken, cssVarPrefix),
     ];
-  },
-  prepareComponentToken,
-  {
+  };
+
+  const useTableStyle = genStyleHooks('Table', genStyle, prepareComponentToken, {
     resetFont: false,
     unitless: {
       expandIconScale: true,
     },
-  },
-);
+  });
+  return useTableStyle(prefixCls, rootCls);
+}
