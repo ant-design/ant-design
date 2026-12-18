@@ -12,8 +12,9 @@ import scrollTo from '../_util/scrollTo';
 import { devUseWarning } from '../_util/warning';
 import Affix from '../affix';
 import type { AffixProps } from '../affix';
-import { ConfigContext, useComponentConfig } from '../config-provider/context';
+import { useComponentConfig } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
+import useTargetContainer from '../config-provider/hooks/useTargetContainer';
 import type { AnchorLinkBaseProps } from './AnchorLink';
 import AnchorLink from './AnchorLink';
 import AnchorContext from './context';
@@ -176,7 +177,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
     styles: contextStyles,
   } = useComponentConfig('anchor');
 
-  const { getTargetContainer } = React.useContext(ConfigContext);
+  const getTargetContainer = useTargetContainer();
 
   const prefixCls = getPrefixCls('anchor', customPrefixCls);
 
