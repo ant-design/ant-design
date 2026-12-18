@@ -88,6 +88,155 @@ describe('Table.sorter', () => {
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
   });
 
+  it('preserves sort state ownership across responsive filtering in grouped columns without key or dataIndex', () => {
+    const query = '(min-width: 1600px)';
+    const xxl = Object.assign(new EventTarget(), { matches: true, media: query });
+    const matchMedia = window.matchMedia;
+    window.matchMedia = (value) => (value === query ? (xxl as MediaQueryList) : matchMedia(value));
+
+    const setXxl = (matches: boolean) => {
+      act(() => {
+        xxl.matches = matches;
+        xxl.dispatchEvent(Object.assign(new Event('change'), { matches }));
+      });
+    };
+
+    const getHeaderByLabel = (container: HTMLElement, label: string) =>
+      container.querySelector(`thead th[aria-label="${label}"]`);
+
+    try {
+      const groupedData = [
+        { key: '1', first: 2, second: 10 },
+        { key: '2', first: 1, second: 20 },
+      ];
+      const { container } = render(
+        <Table
+          pagination={false}
+          dataSource={groupedData}
+          columns={[
+            {
+              title: 'Metrics',
+              children: [
+                {
+                  title: 'First',
+                  responsive: ['xxl'],
+                  sorter: (a, b) => a.first - b.first,
+                  sortOrder: 'ascend',
+                  render: (_, record) => record.first,
+                },
+                {
+                  title: 'Second',
+                  sorter: (a, b) => a.second - b.second,
+                  render: (_, record) => record.second,
+                },
+              ],
+            },
+          ]}
+        />,
+      );
+
+      // Wide viewport: First owns the ascending sort state, Second does not.
+      expect(getHeaderByLabel(container, 'First')).toHaveAttribute('aria-sort', 'ascending');
+      expect(getHeaderByLabel(container, 'Second')).not.toHaveAttribute('aria-sort');
+
+      // Narrow viewport (e.g. 950px): First is hidden, Second must not inherit aria-sort.
+      setXxl(false);
+      expect(getHeaderByLabel(container, 'First')).toBeNull();
+      expect(getHeaderByLabel(container, 'Second')).not.toHaveAttribute('aria-sort');
+      expect(getHeaderByLabel(container, 'Second')).not.toHaveClass('ant-table-column-sort');
+      expect(renderedNames(container)).toEqual(['20', '10']);
+
+      // Widen viewport back: First reappears and still owns the ascending sort state.
+      setXxl(true);
+      expect(getHeaderByLabel(container, 'First')).toHaveAttribute('aria-sort', 'ascending');
+      expect(getHeaderByLabel(container, 'Second')).not.toHaveAttribute('aria-sort');
+    } finally {
+      window.matchMedia = matchMedia;
+    }
+  });
+
+  it('preserves uncontrolled sort state across responsive filtering in grouped columns without key or dataIndex', () => {
+    const query = '(min-width: 1600px)';
+    const xxl = Object.assign(new EventTarget(), { matches: true, media: query });
+    const matchMedia = window.matchMedia;
+    window.matchMedia = (value) => (value === query ? (xxl as MediaQueryList) : matchMedia(value));
+
+    const setXxl = (matches: boolean) => {
+      act(() => {
+        xxl.matches = matches;
+        xxl.dispatchEvent(Object.assign(new Event('change'), { matches }));
+      });
+    };
+
+    const getHeaderByLabel = (container: HTMLElement, label: string) =>
+      container.querySelector(`thead th[aria-label="${label}"]`);
+
+    try {
+      const onChange = jest.fn();
+      const firstColumn: ColumnType<any> = {
+        title: 'First',
+        responsive: ['xxl'],
+        sorter: (a, b) => a.first - b.first,
+        render: (_, record) => record.first,
+      };
+      const secondColumn: ColumnType<any> = {
+        title: 'Second',
+        sorter: (a, b) => a.second - b.second,
+        render: (_, record) => record.second,
+      };
+      const groupedData = [
+        { key: '1', first: 2, second: 10 },
+        { key: '2', first: 1, second: 20 },
+      ];
+      const { container } = render(
+        <Table
+          pagination={false}
+          dataSource={groupedData}
+          onChange={onChange}
+          columns={[
+            {
+              title: 'Metrics',
+              children: [firstColumn, secondColumn],
+            },
+          ]}
+        />,
+      );
+
+      // Sort by First at wide viewport.
+      fireEvent.click(getHeaderByLabel(container, 'First')!);
+      expect(getHeaderByLabel(container, 'First')).toHaveAttribute('aria-sort', 'ascending');
+      expect(getHeaderByLabel(container, 'Second')).not.toHaveAttribute('aria-sort');
+      expect(onChange.mock.calls[0][2].column).toBe(firstColumn);
+      expect(onChange.mock.calls[0][2].columnKey).toBeUndefined();
+
+      // Narrow viewport: First is hidden, Second must not take over sort indicator.
+      setXxl(false);
+      expect(getHeaderByLabel(container, 'First')).toBeNull();
+      expect(getHeaderByLabel(container, 'Second')).not.toHaveAttribute('aria-sort');
+      expect(renderedNames(container)).toEqual(['20', '10']);
+
+      // Widen back: First still owns sort state.
+      setXxl(true);
+      expect(getHeaderByLabel(container, 'First')).toHaveAttribute('aria-sort', 'ascending');
+      expect(getHeaderByLabel(container, 'Second')).not.toHaveAttribute('aria-sort');
+
+      // Narrow again and click Second to sort by Second.
+      setXxl(false);
+      fireEvent.click(getHeaderByLabel(container, 'Second')!);
+      expect(getHeaderByLabel(container, 'Second')).toHaveAttribute('aria-sort', 'ascending');
+      expect(renderedNames(container)).toEqual(['10', '20']);
+      expect(onChange.mock.calls[1][2].column).toBe(secondColumn);
+      expect(onChange.mock.calls[1][2].columnKey).toBeUndefined();
+
+      // Widen back: Second keeps sort state and First remains unsorted.
+      setXxl(true);
+      expect(getHeaderByLabel(container, 'First')).not.toHaveAttribute('aria-sort');
+      expect(getHeaderByLabel(container, 'Second')).toHaveAttribute('aria-sort', 'ascending');
+    } finally {
+      window.matchMedia = matchMedia;
+    }
+  });
+
   it('sort will work when column with children', () => {
     const onChange = jest.fn();
     const tableData = [

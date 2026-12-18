@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { convertChildrenToColumns, INTERNAL_HOOKS } from '@rc-component/table';
+import { convertChildrenToColumns, EXPAND_COLUMN, INTERNAL_HOOKS } from '@rc-component/table';
 import type { Reference as RcReference, TableProps as RcTableProps } from '@rc-component/table';
 import { omit, pickAttrs } from '@rc-component/util';
 import { clsx } from 'clsx';
@@ -14,7 +14,6 @@ import {
 } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { isFunction, isNumber, isPlainObject } from '../_util/is';
-import type { Breakpoint } from '../_util/responsiveObserver';
 import scrollTo from '../_util/scrollTo';
 import type { AnyObject } from '../_util/type';
 import { devUseWarning } from '../_util/warning';
@@ -41,7 +40,7 @@ import type { FilterConfig, FilterState } from './hooks/useFilter';
 import useFilter, { getFilterData } from './hooks/useFilter';
 import useLazyKVMap from './hooks/useLazyKVMap';
 import usePagination, { DEFAULT_PAGE_SIZE, getPaginationParam } from './hooks/usePagination';
-import useSelection from './hooks/useSelection';
+import useSelection, { SELECTION_COLUMN } from './hooks/useSelection';
 import type { SortState } from './hooks/useSorter';
 import useSorter, { getSortData } from './hooks/useSorter';
 import useSpinProps from './hooks/useSpinProps';
@@ -68,7 +67,7 @@ import RcTable from './RcTable';
 import RcVirtualTable from './RcTable/VirtualTable';
 import useStyle from './style';
 import TableMeasureRowContext from './TableMeasureRowContext';
-import { getPaginationSize, normalizePlacement } from './util';
+import { getColumnPos, getPaginationSize, normalizePlacement, setColumnPos } from './util';
 
 export type { ColumnsType, TablePaginationConfig };
 
@@ -240,18 +239,37 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     [columns, children],
   );
   const baseColumns = useFilledColumns(rawColumns, column);
-  const needResponsive = React.useMemo(
-    () => baseColumns.some((col: ColumnType<RecordType>) => col.responsive),
-    [baseColumns],
-  );
+  const needResponsive = React.useMemo(() => {
+    const hasResponsive = (col: ColumnsType<RecordType>[number]): boolean =>
+      !!col.responsive || ('children' in col && !!col.children?.some(hasResponsive));
+    return baseColumns.some(hasResponsive);
+  }, [baseColumns]);
 
   const screens = useBreakpoint(needResponsive);
 
   const mergedColumns = React.useMemo(() => {
-    const matched = new Set(Object.keys(screens).filter((m) => screens[m as Breakpoint]));
+    if (!needResponsive) {
+      return baseColumns;
+    }
 
-    return baseColumns.filter((c) => !c.responsive || c.responsive.some((r) => matched.has(r)));
-  }, [baseColumns, screens]);
+    const filterColumns = (cols: ColumnsType<RecordType>, pos?: string): ColumnsType<RecordType> =>
+      cols.flatMap((col, index): ColumnsType<RecordType> => {
+        if (col === SELECTION_COLUMN || col === EXPAND_COLUMN) {
+          return [col];
+        }
+        const columnPos = getColumnPos(index, pos);
+        if (col.responsive && !col.responsive.some((breakpoint) => screens[breakpoint])) {
+          return [];
+        }
+        if ('children' in col && col.children?.length) {
+          const children = filterColumns(col.children, columnPos);
+          return children.length ? [setColumnPos({ ...col, children }, columnPos)] : [];
+        }
+        return [setColumnPos(col, columnPos)];
+      });
+
+    return filterColumns(baseColumns);
+  }, [baseColumns, needResponsive, screens]);
 
   const tableProps: TableProps<RecordType> = omit(props, [
     'className',
