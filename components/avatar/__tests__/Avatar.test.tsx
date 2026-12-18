@@ -369,6 +369,21 @@ describe('Avatar Render', () => {
     expect(container.querySelector('.ant-popover-open')).toHaveStyle('color: rgb(0, 0, 255)');
   });
 
+  it('shows all avatars in the overflow popover when max.count is zero', () => {
+    const { container } = render(
+      <Avatar.Group max={{ count: 0, popover: { open: true } }}>
+        <Avatar>A</Avatar>
+        <Avatar>B</Avatar>
+      </Avatar.Group>,
+    );
+
+    const avatars = container.querySelectorAll('.ant-avatar-group > .ant-avatar');
+    expect(avatars).toHaveLength(1);
+    expect(avatars[0]).toHaveTextContent('+2');
+    const overflowAvatars = container.querySelectorAll('.ant-avatar-group-popover .ant-avatar');
+    expect(Array.from(overflowAvatars, (avatar) => avatar.textContent)).toEqual(['A', 'B']);
+  });
+
   it('should render numeric 0 custom icon', () => {
     const { container } = render(<Avatar icon={0} />);
     expect(container.querySelector('.ant-avatar-icon')?.textContent).toBe('0');
