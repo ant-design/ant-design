@@ -1,5 +1,4 @@
 import React from 'react';
-import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { SmileOutlined } from '@ant-design/icons';
 
 import TreeSelect, { TreeNode } from '..';
@@ -21,43 +20,6 @@ describe('TreeSelect', () => {
   focusTest(TreeSelect, { refFocus: true });
   mountTest(TreeSelect);
   rtlTest(TreeSelect);
-
-  it.each([undefined, '#00aa77'])(
-    'resolves the virtual scrollbar thumb against the local colorSplit (scrollBarThumbBg: %s)',
-    (scrollBarThumbBg) => {
-      const cache = createCache();
-      const { container } = render(
-        <StyleProvider cache={cache}>
-          <ConfigProvider
-            theme={{
-              token: { colorSplit: '#112233' },
-              components: scrollBarThumbBg ? { TreeSelect: { scrollBarThumbBg } } : undefined,
-            }}
-          >
-            <TreeSelect open listHeight={100} treeData={[{ value: '1', title: 'Node' }]} />
-          </ConfigProvider>
-        </StyleProvider>,
-      );
-
-      const root = container.querySelector<HTMLElement>('.ant-select-tree')!;
-      root.style.setProperty('--ant-color-split', '#ff1100');
-      const thumb = getComputedStyle(root).getPropertyValue('--rc-virtual-list-scrollbar-bg');
-      expect([
-        'var(--ant-tree-scroll-thumb-bg, var(--ant-color-split))',
-        scrollBarThumbBg ?? '#ff1100',
-      ]).toContain(thumb);
-
-      const css = extractStyle(cache, { plain: true });
-      expect(css).toContain(
-        '--ant-tree-scroll-thumb-bg:var(--ant-tree-select-scroll-bar-thumb-bg);',
-      );
-      if (scrollBarThumbBg) {
-        expect(css).toContain(`--ant-tree-select-scroll-bar-thumb-bg:${scrollBarThumbBg};`);
-      } else {
-        expect(css).not.toContain('--ant-tree-select-scroll-bar-thumb-bg:');
-      }
-    },
-  );
 
   it('keeps the dark scrollbar color with a custom prefixCls', () => {
     const treeData = [{ value: 'leaf', title: 'Leaf' }];

@@ -138,9 +138,9 @@ export const genBaseStyle = (
   return {
     [treeCls]: {
       ...resetComponent(token),
-      [varName('scroll-thumb-bg')]: scrollBarThumbBg,
+      [varName('virtual-scroll-thumb-bg')]: scrollBarThumbBg,
       // fix https://github.com/ant-design/ant-design/issues/50316
-      ['--rc-virtual-list-scrollbar-bg' as const]: varRef('scroll-thumb-bg', token.colorSplit),
+      ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
       background: token.colorBgContainer,
       borderRadius: token.borderRadius,
       transition: `background-color ${token.motionDurationSlow}`,
@@ -165,6 +165,7 @@ export const genBaseStyle = (
       },
 
       [`${treeCls}-list-scrollbar`]: {
+        ['--rc-virtual-list-scrollbar-bg' as const]: varRef('virtual-scroll-thumb-bg'),
         cursor: 'pointer',
 
         '&:hover': {
