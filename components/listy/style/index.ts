@@ -85,6 +85,20 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
         },
       },
 
+      // The virtual scrollbar is 8px wide and overlays the inline-end edge.
+      // Reserve its width only when it is rendered, which is only when the
+      // content overflows the holder, so a short list keeps the full width.
+      // https://github.com/ant-design/ant-design/issues/59641
+      [`&:has(> ${componentCls}-scrollbar-vertical)`]: {
+        [`${componentCls}-holder-inner > *`]: {
+          marginInlineEnd: 8,
+        },
+
+        [`${componentCls}-group-header-holder`]: {
+          marginInlineEnd: 8,
+        },
+      },
+
       [`${componentCls}-group-section`]: {
         position: 'relative',
       },
