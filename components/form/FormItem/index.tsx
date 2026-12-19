@@ -10,7 +10,7 @@ import { cloneElement } from '../../_util/reactNode';
 import { useDevWarning } from '../../_util/warning';
 import { ConfigContext } from '../../config-provider';
 import useCSSVarCls from '../../config-provider/hooks/useCSSVarCls';
-import { FormContext, NoStyleItemContext } from '../context';
+import { FormContext, NoStyleItemContext, NoStyleItemHelpIdContext } from '../context';
 import type { FormInstance, FormItemLayout } from '../Form';
 import type { FormItemInputProps } from '../FormItemInput';
 import type { FormItemLabelProps } from '../FormItemLabel';
@@ -134,6 +134,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   const isRenderProps = isFunction(mergedChildren);
 
   const notifyParentMetaChange = React.useContext(NoStyleItemContext);
+  const parentHelpId = React.useContext(NoStyleItemHelpIdContext);
 
   const { validateTrigger: contextValidateTrigger } = React.useContext(FieldContext);
 
@@ -392,24 +393,31 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           }
           controlId = childProps.id;
 
+          const hasMessages = mergedErrors.length > 0 || mergedWarnings.length > 0;
           // Explicit help replaces validation messages in ErrorList, even when hidden.
-          const hasHelp = isNonNullable(help)
-            ? isReactRenderable(help)
-            : mergedErrors.length > 0 || mergedWarnings.length > 0;
+          const hasHelp = isNonNullable(help) ? isReactRenderable(help) : hasMessages;
           const hasExtra = isReactRenderable(props.extra);
 
-          if (!skipLayout && (hasHelp || hasExtra)) {
-            const describedbyArr: string[] = [];
-            // The control's own `aria-describedby` comes first, Form.Item only appends to it.
-            if (childProps['aria-describedby']) {
-              describedbyArr.push(childProps['aria-describedby']);
+          // The control's own `aria-describedby` comes first, Form.Item only appends to it.
+          const describedbyArr: string[] = [];
+          if (childProps['aria-describedby']) {
+            describedbyArr.push(childProps['aria-describedby']);
+          }
+          if (skipLayout) {
+            // Nothing is rendered here: the messages are shown by the help of the parent Form.Item,
+            // unless `help` is `false`.
+            if (parentHelpId && help !== false && hasMessages) {
+              describedbyArr.push(parentHelpId);
             }
+          } else {
             if (hasHelp) {
               describedbyArr.push(`${fieldId}_help`);
             }
             if (hasExtra) {
               describedbyArr.push(`${fieldId}_extra`);
             }
+          }
+          if (describedbyArr.length) {
             childProps['aria-describedby'] = describedbyArr.join(' ');
           }
 
