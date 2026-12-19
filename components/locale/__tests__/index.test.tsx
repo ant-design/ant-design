@@ -297,6 +297,18 @@ describe('Locale Provider', () => {
     expect(zhTW.ColorPicker?.gradientColor).toBe('漸層色');
   });
 
+  it('uses correct pt_BR wording for table selection, sorting and form errors', () => {
+    // `selectNone` only clears the selection, so it must not read as deleting the data.
+    expect(ptBR.Table?.selectNone).toBe('Desmarcar todos os dados');
+    expect(ptBR.Table?.triggerDesc).toBe('Clique para ordenar em ordem decrescente');
+    expect(ptBR.Table?.triggerAsc).toBe('Clique para ordenar em ordem crescente');
+    expect(ptBR.Table?.cancelSort).toBe('Clique para cancelar a ordenação');
+    expect(ptBR.global?.sortable).toBe('ordenável');
+    expect(ptBR.Form?.defaultValidateMessages?.default).toMatch(
+      /^Erro de validação no campo \$\{label\}$/,
+    );
+  });
+
   it('should define Pagination page_size in every locale', () => {
     const missing = locales.filter((locale) => !locale.Pagination?.page_size);
     expect(missing.map((locale) => locale.locale)).toEqual([]);

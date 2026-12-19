@@ -18,7 +18,7 @@ const localeValues: Locale = {
     close: 'Fechar',
     show: 'Mostrar',
     hide: 'Ocultar',
-    sortable: 'classificável',
+    sortable: 'ordenável',
     clear: 'Limpar',
   },
   Table: {
@@ -31,7 +31,7 @@ const localeValues: Locale = {
     emptyText: 'Sem conteúdo',
     selectAll: 'Selecionar página atual',
     selectInvert: 'Inverter seleção',
-    selectNone: 'Apagar todo o conteúdo',
+    selectNone: 'Desmarcar todos os dados',
     selectionAll: 'Selecionar todo o conteúdo',
     selectRow: 'Selecionar linha',
     selectedRow: 'Linha selecionada',
@@ -41,9 +41,9 @@ const localeValues: Locale = {
     collapse: 'Colapsar linha',
     expandAll: 'Expandir todas as linhas',
     collapseAll: 'Colapsar todas as linhas',
-    triggerDesc: 'Clique organiza por descendente',
-    triggerAsc: 'Clique organiza por ascendente',
-    cancelSort: 'Clique para cancelar organização',
+    triggerDesc: 'Clique para ordenar em ordem decrescente',
+    triggerAsc: 'Clique para ordenar em ordem crescente',
+    cancelSort: 'Clique para cancelar a ordenação',
   },
   Tour: {
     Next: 'Próximo',
@@ -103,7 +103,7 @@ const localeValues: Locale = {
   Form: {
     optional: '(opcional)',
     defaultValidateMessages: {
-      default: 'Erro ${label} na validação de campo',
+      default: 'Erro de validação no campo ${label}',
       required: 'Por favor, insira ${label}',
       enum: '${label} deve ser um dos seguintes: [${enum}]',
       whitespace: '${label} não pode ser um caractere vazio',
