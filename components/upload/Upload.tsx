@@ -117,13 +117,8 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     });
   }, [fileList]);
 
-  const onInternalChange = (
-    file: UploadFile,
-    changedFileList: UploadFile[],
-    event?: { percent: number },
-  ) => {
+  const getNextFileList = (changedFileList: UploadFile[]) => {
     let cloneList = [...changedFileList];
-
     const exceedMaxCount = !!maxCount && cloneList.length > maxCount;
 
     // Cut to match count
@@ -133,13 +128,23 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
       cloneList = cloneList.slice(0, maxCount);
     }
 
-    // Prevent React18 auto batch since input[upload] trigger process at same time
-    // which makes fileList closure problem
-    // eslint-disable-next-line react-dom/no-flush-sync
-    flushSync(() => {
-      setMergedFileList(cloneList);
-    });
+    return {
+      cloneList,
+      validUidSet: exceedMaxCount ? new Set(cloneList.map((f) => f.uid)) : undefined,
+    };
+  };
 
+  const triggerChange = (
+    file: UploadFile,
+    cloneList: UploadFile[],
+    {
+      event,
+      validUidSet,
+    }: {
+      event?: { percent: number };
+      validUidSet?: Set<string>;
+    },
+  ) => {
     const changeInfo: UploadChangeParam<UploadFile> = {
       file: file as UploadFile,
       fileList: cloneList,
@@ -150,16 +155,33 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     }
 
     if (
-      !exceedMaxCount ||
+      !validUidSet ||
       file.status === 'removed' ||
       // We should ignore event if current file is exceed `maxCount`
-      cloneList.some((f) => f.uid === file.uid)
+      validUidSet.has(file.uid)
     ) {
-      // eslint-disable-next-line react-dom/no-flush-sync
-      flushSync(() => {
-        onChange?.(changeInfo);
-      });
+      onChange?.(changeInfo);
     }
+  };
+
+  const onInternalChange = (
+    file: UploadFile,
+    changedFileList: UploadFile[],
+    event?: { percent: number },
+  ) => {
+    const { cloneList, validUidSet } = getNextFileList(changedFileList);
+
+    // Prevent React18 auto batch since input[upload] trigger process at same time
+    // which makes fileList closure problem
+    // eslint-disable-next-line react-dom/no-flush-sync
+    flushSync(() => {
+      setMergedFileList(cloneList);
+    });
+
+    // eslint-disable-next-line react-dom/no-flush-sync
+    flushSync(() => {
+      triggerChange(file, cloneList, { event, validUidSet });
+    });
   };
 
   const mergedBeforeUpload = async (file: RcFile, fileListArgs: RcFile[]) => {
@@ -204,47 +226,57 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     // Concat new files with prev files
     let newFileList = [...mergedFileList];
 
-    objectFileList.forEach((fileObj) => {
+    objectFileList.forEach((fileObj, index) => {
+      if (filteredFileInfoList[index].parsedFile) {
+        // Inject `uploading` status
+        fileObj.status = 'uploading';
+      }
       // Replace file if exist
       newFileList = updateFileList(fileObj, newFileList);
     });
 
-    objectFileList.forEach((fileObj, index) => {
-      // Repeat trigger `onChange` event for compatible
-      let triggerFileObj: UploadFile = fileObj;
+    const { cloneList, validUidSet } = getNextFileList(newFileList);
+    // eslint-disable-next-line react-dom/no-flush-sync
+    flushSync(() => {
+      setMergedFileList(cloneList);
+    });
 
-      if (!filteredFileInfoList[index].parsedFile) {
-        // `beforeUpload` return false
-        const { originFileObj } = fileObj;
-        let clone: UploadFile;
+    // eslint-disable-next-line react-dom/no-flush-sync
+    flushSync(() => {
+      objectFileList.forEach((fileObj, index) => {
+        // Repeat trigger `onChange` event for compatible
+        let triggerFileObj: UploadFile = fileObj;
 
-        try {
-          clone = new File([originFileObj], originFileObj.name, {
-            lastModified: originFileObj.lastModified,
-            type: originFileObj.type,
-          }) as any as UploadFile;
-        } catch {
-          clone = new Blob([originFileObj], {
-            type: originFileObj.type,
-          }) as any as UploadFile;
-          clone.name = originFileObj.name;
-          clone.lastModified = originFileObj.lastModified ?? Date.now();
-          clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
+        if (!filteredFileInfoList[index].parsedFile) {
+          // `beforeUpload` return false
+          const { originFileObj } = fileObj;
+          let clone: UploadFile;
+
+          try {
+            clone = new File([originFileObj], originFileObj.name, {
+              lastModified: originFileObj.lastModified,
+              type: originFileObj.type,
+            }) as any as UploadFile;
+          } catch {
+            clone = new Blob([originFileObj], {
+              type: originFileObj.type,
+            }) as any as UploadFile;
+            clone.name = originFileObj.name;
+            clone.lastModified = originFileObj.lastModified ?? Date.now();
+            clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
+          }
+
+          if (originFileObj.webkitRelativePath) {
+            Object.defineProperty(clone, 'webkitRelativePath', {
+              value: originFileObj.webkitRelativePath,
+            });
+          }
+          clone.uid = fileObj.uid;
+          triggerFileObj = clone;
         }
 
-        if (originFileObj.webkitRelativePath) {
-          Object.defineProperty(clone, 'webkitRelativePath', {
-            value: originFileObj.webkitRelativePath,
-          });
-        }
-        clone.uid = fileObj.uid;
-        triggerFileObj = clone;
-      } else {
-        // Inject `uploading` status
-        fileObj.status = 'uploading';
-      }
-
-      onInternalChange(triggerFileObj, newFileList);
+        triggerChange(triggerFileObj, cloneList, { validUidSet });
+      });
     });
   };
 
