@@ -218,6 +218,10 @@ describe('Progress', () => {
     expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(29);
     rerender(<Progress steps={50} percent={14} rounding={Math.ceil} />);
     expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(7);
+    // Decimal percentages preserve original order (steps * (percent / 100)) to keep
+    // existing rounding behaviour: 375 * (9.2/100) = 34.5 -> rounds to 35, not 34
+    rerender(<Progress steps={375} percent={9.2} />);
+    expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(35);
   });
 
   it('steps should have default percent 0', () => {

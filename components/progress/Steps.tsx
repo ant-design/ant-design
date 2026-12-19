@@ -29,9 +29,12 @@ const Steps: React.FC<ProgressStepsProps> = (props) => {
     prefixCls,
     children,
   } = props;
-  // Multiply before dividing: `percent / 100` is inexact (0.29 * 50 is 14.499999999999998),
-  // while `steps * percent` stays exact for whole percentages.
-  const current = customRounding((steps * percent) / 100);
+  // For integer percentages, multiply before dividing to avoid `percent / 100` precision loss
+  // (e.g. 50 * (29/100) = 14.499... rounds to 14 instead of 15). For non-integer percentages,
+  // keep the original order to preserve existing rounding behaviour.
+  const current = Number.isInteger(percent)
+    ? customRounding((steps * percent) / 100)
+    : customRounding(steps * (percent / 100));
   const stepWidth = size === 'small' ? 2 : 14;
   const mergedSize = size ?? [stepWidth, strokeWidth];
   const [width, height] = getSize(mergedSize, 'step', { steps, strokeWidth });
