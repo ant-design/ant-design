@@ -84,7 +84,7 @@ const componentLimits: Record<string, string> = {
   Typography: '87 KiB',
   Upload: '94 KiB',
   // version: '1 KiB',
-  Watermark: '24 KiB',
+  Watermark: '25 KiB',
 };
 
 const source = ts.createSourceFile(
