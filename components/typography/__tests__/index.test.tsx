@@ -90,6 +90,133 @@ describe('Typography', () => {
     });
   });
 
+  describe('Link', () => {
+    it('should prevent activation when disabled and restore it when enabled', async () => {
+      const onClick = jest.fn();
+      const props = { href: '#target', onClick, tabIndex: 0 };
+      const { getByText, rerender } = render(
+        <Link {...props} disabled aria-disabled={false}>
+          Link
+        </Link>,
+      );
+      const link = getByText('Link');
+      await userEvent.tab();
+      expect(link).toHaveFocus();
+      await userEvent.keyboard('{Enter}');
+      await userEvent.click(link);
+      expect(onClick).not.toHaveBeenCalled();
+      expect(link).not.toHaveAttribute('href');
+      expect(link).toHaveAttribute('aria-disabled', 'true');
+
+      rerender(<Link {...props}>Link</Link>);
+      expect(link).toHaveAttribute('href', '#target');
+      expect(link).not.toHaveAttribute('aria-disabled');
+      await userEvent.keyboard('{Enter}');
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('should disable links with only href or only onClick', () => {
+      const onClick = jest.fn();
+      const { getByText } = render(
+        <>
+          <Link disabled href="#target">
+            Destination
+          </Link>
+          <Link disabled onClick={onClick}>
+            Action
+          </Link>
+        </>,
+      );
+      expect(getByText('Destination')).not.toHaveAttribute('href');
+      fireEvent.click(getByText('Action'));
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { copyable: true, editable: false },
+      { copyable: false, editable: true },
+      { copyable: true, editable: true },
+    ])('should expose enabled actions on a disabled link with %o', (actions) => {
+      const renderLink = (disabled: boolean) => (
+        <Link href="#target" disabled={disabled} tabIndex={0} {...actions}>
+          Destination
+        </Link>
+      );
+      const { getByRole, getAllByRole, rerender } = render(renderLink(true));
+
+      expect(getByRole('link')).toHaveAttribute('aria-disabled', 'true');
+      getAllByRole('button').forEach((button) => {
+        expect(button).toHaveAttribute('aria-disabled', 'false');
+      });
+
+      rerender(renderLink(false));
+      getAllByRole('button').forEach((button) => {
+        expect(button).not.toHaveAttribute('aria-disabled');
+      });
+    });
+
+    it('should keep copy and edit actions working on a disabled link', async () => {
+      const onCopy = jest.fn();
+      const onStart = jest.fn();
+      const onClick = jest.fn();
+      const { getByRole } = render(
+        <Link
+          disabled
+          href="#target"
+          copyable={{ onCopy }}
+          editable={{ onStart }}
+          onClick={onClick}
+        >
+          Link
+        </Link>,
+      );
+      await userEvent.click(getByRole('button', { name: 'Copy' }));
+      expect(onCopy).toHaveBeenCalledTimes(1);
+      expect(onClick).not.toHaveBeenCalled();
+      await userEvent.click(getByRole('button', { name: 'Edit' }));
+      expect(onStart).toHaveBeenCalledTimes(1);
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it('should not activate a disabled editable link from a child button', () => {
+      const onClick = jest.fn();
+      const onChildClick = jest.fn();
+      const { getByText } = render(
+        <Link disabled editable onClick={onClick}>
+          <button type="button" onClick={onChildClick}>
+            Child
+          </button>
+        </Link>,
+      );
+
+      fireEvent.click(getByText('Child'));
+      expect(onChildClick).toHaveBeenCalledTimes(1);
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it.each([true, false])('should handle a portal edit icon with disabled=%s', (disabled) => {
+      const onStart = jest.fn();
+      const onClick = jest.fn();
+      const { getByText } = render(
+        <Link
+          disabled={disabled}
+          editable={{
+            triggerType: ['icon', 'text'],
+            icon: createPortal(<span>Portal edit</span>, document.body),
+            onStart,
+          }}
+          onClick={onClick}
+        >
+          Link
+        </Link>,
+      );
+
+      fireEvent.click(getByText('Portal edit'));
+      expect(onStart).toHaveBeenCalledTimes(1);
+      expect(onClick).toHaveBeenCalledTimes(disabled ? 0 : 1);
+    });
+  });
+
   describe('shimmer', () => {
     it.each([
       ['Text', () => <Text shimmer>Text</Text>],

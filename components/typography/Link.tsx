@@ -31,6 +31,13 @@ const Link = React.forwardRef<HTMLElement, LinkProps>((props, ref) => {
     rel: rel === undefined && restProps.target === '_blank' ? 'noopener noreferrer' : rel,
   };
 
+  if (restProps.disabled) {
+    mergedProps.href = undefined;
+    mergedProps.role ??= 'link';
+    mergedProps['aria-disabled'] = true;
+    mergedProps.onClick = undefined;
+  }
+
   return (
     <Base {...mergedProps} ref={ref} ellipsis={!!ellipsis} component="a">
       {children}
