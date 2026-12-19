@@ -1,6 +1,44 @@
 // FIXME: workaround for avoid searchbar styles be extracted to async chunk
 @import 'dumi/theme-default/slots/SearchBar/index.less';
 
+// Keep the server-rendered content readable until the site theme takes over.
+html[data-antd-initial-dark] {
+  @background: #141414;
+  @text: rgba(255, 255, 255, 0.85);
+
+  color-scheme: dark;
+  background: @background;
+
+  body {
+    background: @background;
+    transition: none;
+  }
+
+  body,
+  .markdown,
+  .markdown :is(h1, h2, h3, h4, h5, h6) {
+    color: @text;
+  }
+
+  [class*='css-var-'] {
+    --ant-color-bg-container: @background;
+    --ant-color-text: @text;
+    --ant-color-text-heading: var(--ant-color-text);
+    --ant-color-text-secondary: rgba(255, 255, 255, 0.65);
+    --ant-color-text-tertiary: rgba(255, 255, 255, 0.45);
+    --ant-button-text-text-color: var(--ant-color-text);
+    --ant-descriptions-label-color: var(--ant-color-text-secondary);
+  }
+
+  .ant-menu-light {
+    --ant-menu-item-bg: transparent;
+    --ant-menu-item-color: var(--ant-menu-dark-item-color);
+    --ant-menu-group-title-color: var(--ant-menu-dark-group-title-color);
+    --ant-menu-item-selected-bg: var(--ant-menu-dark-item-selected-bg);
+    --ant-menu-item-selected-color: var(--ant-menu-dark-item-selected-color);
+  }
+}
+
 .demo-logo {
   width: 120px;
   min-width: 120px;

@@ -33,6 +33,7 @@ When a given task is complicated or has a certain sequence in the series of subt
 <code src="./demo/inline-variant.tsx">Inline Style Combination</code>
 <code src="./demo/style-class.tsx" version="6.0.0">Custom semantic dom styling</code>
 <code src="./demo/variant-debug.tsx" debug>Variant Debug</code>
+<code src="./demo/filled-icon.tsx" debug>Custom icons in the filled variant</code>
 <code src="./demo/component-token.tsx" debug>Component Token</code>
 
 ## API
