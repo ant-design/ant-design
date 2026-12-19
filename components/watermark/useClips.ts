@@ -32,6 +32,25 @@ const getRotatePos = (x: number, y: number, angle: number) => {
   return [targetX, targetY] as const;
 };
 
+// Anchor the text at the edge that matches `textAlign` so it stays inside the canvas.
+// `start` / `end` are drawn as `left` / `right` so the result does not depend on
+// how the browser resolves the text direction of the detached canvas.
+const getTextPosition = (
+  textAlign: CanvasTextAlign,
+  width: number,
+): [align: CanvasTextAlign, x: number] => {
+  switch (textAlign) {
+    case 'left':
+    case 'start':
+      return ['left', 0];
+    case 'right':
+    case 'end':
+      return ['right', width];
+    default:
+      return ['center', width / 2];
+  }
+};
+
 /**
  * Get the clips of text content.
  * This is a lazy hook function since SSR no need this
@@ -59,10 +78,11 @@ const useClips = () => {
       let top = 0;
 
       content.forEach(({ text, font }) => {
+        const [textAlign, textX] = getTextPosition(font.textAlign, contentWidth);
         ctx.font = getCanvasFont(font, ratio, height);
         ctx.fillStyle = font.color;
-        ctx.textAlign = font.textAlign;
-        ctx.fillText(text, contentWidth / 2, top);
+        ctx.textAlign = textAlign;
+        ctx.fillText(text, textX, top);
 
         top += getFontSize(font, ratio) + FontGap * ratio;
       });
