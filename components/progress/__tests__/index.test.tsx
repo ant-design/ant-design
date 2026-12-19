@@ -210,6 +210,16 @@ describe('Progress', () => {
     expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(4);
   });
 
+  it('should not lose a step to float error in percent / 100', () => {
+    const { container: wrapper, rerender } = render(<Progress steps={50} percent={29} />);
+    // 50 * 29% is 14.5, which rounds to 15
+    expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(15);
+    rerender(<Progress steps={100} percent={29} rounding={Math.floor} />);
+    expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(29);
+    rerender(<Progress steps={50} percent={14} rounding={Math.ceil} />);
+    expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(7);
+  });
+
   it('steps should have default percent 0', () => {
     const { container } = render(<Progress steps={1} />);
     expect(container.firstChild).toMatchSnapshot();
