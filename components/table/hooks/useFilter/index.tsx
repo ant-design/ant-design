@@ -23,6 +23,10 @@ export interface FilterState<RecordType = AnyObject> {
   forceFiltered?: boolean;
 }
 
+const isFilterColumn = <RecordType extends AnyObject = AnyObject>(
+  column: ColumnsType<RecordType>[number],
+) => !!column.filters || column.filterDropdown !== undefined || 'onFilter' in column;
+
 const collectFilterStates = <RecordType extends AnyObject = AnyObject>(
   columns: ColumnsType<RecordType>,
   init: boolean,
@@ -32,9 +36,8 @@ const collectFilterStates = <RecordType extends AnyObject = AnyObject>(
 
   (columns || []).forEach((column, index) => {
     const columnPos = getColumnPos(index, pos);
-    const filterDropdownIsDefined = column.filterDropdown !== undefined;
 
-    if (column.filters || filterDropdownIsDefined || 'onFilter' in column) {
+    if (isFilterColumn(column)) {
       const defaultValue = init ? (column.defaultFilteredValue ?? undefined) : undefined;
       filterStates.push({
         column,
@@ -267,13 +270,17 @@ const useFilter = <RecordType extends AnyObject = AnyObject>(
     // Return if not controlled
     if (filteredKeysIsAllNotControlled) {
       // Filter column may have been removed
-      const keyList = (mergedColumns || []).map((column, index) =>
-        getColumnKey(column, getColumnPos(index)),
-      );
+      const columnKeyMap = new Map<Key, ColumnsType<RecordType>[number]>();
+      mergedColumns.forEach((column, index) => {
+        const key = getColumnKey(column, getColumnPos(index));
+        // Only filter columns can keep a filter state
+        if (isFilterColumn(column) && !columnKeyMap.has(key)) {
+          columnKeyMap.set(key, column);
+        }
+      });
       return filterStates.reduce<FilterState<RecordType>[]>((list, item) => {
-        const keyIndex = keyList.indexOf(item.key);
-        if (keyIndex !== -1) {
-          const col = mergedColumns[keyIndex];
+        const col = columnKeyMap.get(item.key);
+        if (col) {
           list.push({
             ...item,
             column: {
