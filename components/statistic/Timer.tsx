@@ -52,6 +52,11 @@ const StatisticTimer: React.FC<StatisticTimerProps> = (props) => {
 
   // Effect trigger
   React.useEffect(() => {
+    if (down && getTime(value) < Date.now()) {
+      setShowTime({});
+      return;
+    }
+
     let intervalId: number;
 
     const tick = () => {
