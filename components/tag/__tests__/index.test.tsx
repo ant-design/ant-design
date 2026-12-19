@@ -199,6 +199,28 @@ describe('Tag', () => {
     });
   });
 
+  it('should render numeric 0 as icon', () => {
+    const { container } = render(<Tag icon={0}>Text</Tag>);
+    const tag = container.querySelector('.ant-tag')!;
+    expect(tag.textContent).toBe('0Text');
+    // A text icon is wrapped, so the icon style and spacing rule have an element to target.
+    expect(tag.firstChild).toHaveClass('ant-tag-icon');
+    expect(tag.firstChild?.textContent).toBe('0');
+    expect(tag.lastElementChild?.textContent).toBe('Text');
+  });
+
+  it('should apply the icon class and style to a text icon', () => {
+    const { container } = render(
+      <Tag icon={0} classNames={{ icon: 'custom-icon' }} styles={{ icon: { color: 'red' } }}>
+        Text
+      </Tag>,
+    );
+    const icon = container.querySelector('.ant-tag > .custom-icon')!;
+    expect(icon).toHaveClass('ant-tag-icon');
+    expect(icon).toHaveStyle({ color: 'rgb(255, 0, 0)' });
+    expect(icon.textContent).toBe('0');
+  });
+
   describe('CheckableTag', () => {
     it('support onChange', () => {
       const onChange = jest.fn();
