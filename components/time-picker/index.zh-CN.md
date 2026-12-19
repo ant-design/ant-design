@@ -90,6 +90,7 @@ dayjs.extend(customParseFormat);
 | onCalendarChange | 待选日期发生变化的回调。`info` 参数自 4.4.0 添加 | function(dates: \[dayjs, dayjs], dateStrings: \[string, string], info: { range:`start`\|`end` }) | - |  | × |
 | onChange | 时间发生变化的回调 | function(time: dayjs, timeString: string): void | - |  | × |
 | onClear | 点击清除按钮时的回调 | () => void | - | 6.5.0 | × |
+| onOk | 点击确定按钮时的回调 | function(time: dayjs) | - |  | × |
 | onOpenChange | 面板打开/关闭时的回调 | (open: boolean) => void | - |  | × |
 
 ### AllowClearConfig
