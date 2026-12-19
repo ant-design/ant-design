@@ -43,7 +43,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | collapsible | Specify how to trigger Collapse. Either by clicking icon or by clicking any area in header or disable collapse functionality itself | `header` \| `icon` \| `disabled` | - | 4.9.0 | × |
 | defaultActiveKey | Key of the initial active panel | string\[] \| string <br/> number\[] \| number | - |  | × |
-| ~~destroyInactivePanel~~ | Destroy Inactive Panel | boolean | false |  | × |
+| ~~destroyInactivePanel~~ | Destroy Inactive Panel, Please use `destroyOnHidden` instead | boolean | false |  | × |
 | destroyOnHidden | Destroy Inactive Panel | boolean | false | 5.25.0 | × |
 | expandIcon | Customize the collapse expand icon | (panelProps) => ReactNode | - |  | 5.15.0 |
 | expandIconPlacement | Set expand icon placement | `start` \| `end` | `start` | - | × |

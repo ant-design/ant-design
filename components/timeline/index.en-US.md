@@ -19,6 +19,7 @@ demo:
 <!-- prettier-ignore -->
 <code src="./demo/basic.tsx">Basic</code>
 <code src="./demo/variant.tsx">Variant</code>
+<code src="./demo/filled-icon.tsx" debug>Custom icons in the filled variant</code>
 <code src="./demo/pending.tsx">Loading and Reversing</code>
 <code src="./demo/pending-legacy.tsx" debug>Pending and Reversing</code>
 <code src="./demo/alternate.tsx">Alternate</code>
