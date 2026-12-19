@@ -3,6 +3,6 @@
 exports[`Masonry rtl render component should be rendered correctly in RTL direction 1`] = `
 <div
   class="ant-masonry css-var-root ant-masonry-rtl"
-  style="height: 0px;"
+  style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 0px 0px;"
 />
 `;
