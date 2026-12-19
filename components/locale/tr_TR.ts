@@ -161,6 +161,9 @@ const localeValues: Locale = {
     singleColor: 'Tek renk',
     gradientColor: 'Gradyan rengi',
   },
+  Input: {
+    otpCell: 'Karakter ${index} / ${total}',
+  },
 };
 
 export default localeValues;
