@@ -110,10 +110,12 @@ Supports global configuration through `ConfigProvider.autoComplete.allowClear` (
 
 ## Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name          | Description                              | Version |
+| ------------- | ---------------------------------------- | ------- |
+| blur()        | Remove focus                             |         |
+| focus()       | Get focus                                |         |
+| scrollTo()    | Scroll to a specific option or position  | 5.17.1  |
+| nativeElement | Returns the DOM node of the AutoComplete | 5.17.3  |
 
 ## Semantic DOM
 

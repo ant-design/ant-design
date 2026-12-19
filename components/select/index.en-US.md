@@ -156,10 +156,12 @@ Fields that support global configuration use component values first, then global
 
 ### Select Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name          | Description                             | Version |
+| ------------- | --------------------------------------- | ------- |
+| blur()        | Remove focus                            |         |
+| focus()       | Get focus                               |         |
+| scrollTo()    | Scroll to a specific option or position | 5.17.1  |
+| nativeElement | Returns the DOM node of the Select      | 5.17.3  |
 
 ### Option props
 
