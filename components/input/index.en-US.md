@@ -162,6 +162,7 @@ Added in `5.16.0`.
 | length | The number of input elements | number | 6 |  | × |
 | status | Set validation status | 'error' \| 'warning' | - |  | × |
 | size | The size of the input box | `small` \| `medium` \| `large` | `medium` |  | × |
+| type | The type of input, see: [MDN](https://developer.mozilla.org/docs/Web/HTML/Element/input#Form_%3Cinput%3E_types). `password` instead when `mask` is set | string | `text` | 5.21.0 | × |
 | variant | Variants of Input | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | `underlined`: 5.24.0 | 6.6.0 |
 | value | The input content value | string | - |  | × |
 | onChange | Trigger when all the fields are filled | (value: string) => void | - |  | × |
