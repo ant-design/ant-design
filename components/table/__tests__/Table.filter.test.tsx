@@ -3206,24 +3206,81 @@ describe('Table.filter', () => {
     expect(onChange.mock.calls[0][1]).toEqual({ name: ['J'] });
   });
 
-  it('keeps unconfirmed filters when filteredValue is recreated with the same keys', () => {
+  it.each([
+    { change: 'recreated', keys: ['boy', 'girl'] },
+    { change: 'reordered', keys: ['girl', 'boy'] },
+  ])('keeps pending selections when the same filter keys are $change', ({ keys }) => {
     const getTable = (filteredValue: FilterValue) =>
       createTable({ columns: [{ ...column, filteredValue }] });
-    const { container, rerender } = render(getTable(['boy']));
+    const { container, rerender } = render(getTable(['boy', 'girl']));
     const getCheckboxes = () =>
       container.querySelectorAll('.ant-table-filter-dropdown input[type="checkbox"]');
 
     fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
     fireEvent.click(getCheckboxes()[1]);
-    expect(getCheckboxes()[1]).toBeChecked();
+    expect(getCheckboxes()[1]).not.toBeChecked();
 
-    rerender(getTable(['boy']));
+    rerender(getTable(keys));
     expect(getCheckboxes()[0]).toBeChecked();
+    expect(getCheckboxes()[1]).not.toBeChecked();
+
+    rerender(getTable(['girl']));
+    expect(getCheckboxes()[0]).not.toBeChecked();
     expect(getCheckboxes()[1]).toBeChecked();
 
     rerender(getTable([]));
-    expect(getCheckboxes()[0]).not.toBeChecked();
     expect(getCheckboxes()[1]).not.toBeChecked();
+  });
+
+  it('does not report a filter change when only the order of the applied keys changed', () => {
+    const onChange = jest.fn();
+    const getTable = (filteredValue: FilterValue) =>
+      createTable({ columns: [{ ...column, filteredValue }], onChange });
+    const { container, rerender } = render(getTable(['boy', 'girl']));
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    rerender(getTable(['girl', 'boy']));
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('preserves the order of applied keys in a custom filter dropdown', () => {
+    const filterDropdown = ({ selectedKeys }: FilterDropdownProps) => (
+      <span>{selectedKeys.join(',')}</span>
+    );
+    const getTable = (filteredValue: FilterValue) =>
+      createTable({ columns: [{ ...column, filteredValue, filterDropdown }] });
+    const { container, rerender, getByText } = render(getTable(['boy', 'girl']));
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    expect(getByText('boy,girl')).toBeInTheDocument();
+    rerender(getTable(['girl', 'boy']));
+    expect(getByText('girl,boy')).toBeInTheDocument();
+  });
+
+  it('keeps pending selections when a different filteredValue suspends before commit', () => {
+    const pending = new Promise<never>(() => {});
+    const Suspend = jest.fn(() => {
+      throw pending;
+    });
+    const getTable = (value: string) => (
+      <React.Suspense fallback={null}>
+        {createTable({ columns: [{ ...column, filteredValue: [value] }] })}
+        {value === 'other' && <Suspend />}
+      </React.Suspense>
+    );
+    const { container, rerender } = render(getTable('boy'));
+    const getGirl = () =>
+      container.querySelectorAll('.ant-table-filter-dropdown input[type="checkbox"]')[1];
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    fireEvent.click(getGirl());
+    expect(getGirl()).toBeChecked();
+
+    act(() => {
+      React.startTransition(() => rerender(getTable('other')));
+    });
+    expect(Suspend).toHaveBeenCalled();
+    rerender(getTable('boy'));
+    expect(getGirl()).toBeChecked();
   });
 
   it('should not crash when filterDropdown is boolean', () => {

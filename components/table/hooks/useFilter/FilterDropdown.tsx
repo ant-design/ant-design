@@ -1,7 +1,7 @@
 import * as React from 'react';
 import FilterFilled from '@ant-design/icons/FilterFilled';
 import type { FieldDataNode } from '@rc-component/tree';
-import { isEqual, mergeProps, useMemo } from '@rc-component/util';
+import { isEqual, mergeProps } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { FilterState } from '.';
@@ -76,6 +76,19 @@ export function getFilterOptions(filters?: ColumnFilterItem[]) {
   };
 
   return { values, getKey, byKey: typedValues };
+}
+
+function isSameFilterValue(
+  prev: FilterValue | null | undefined,
+  next: FilterValue | null | undefined,
+  custom: boolean,
+) {
+  // Custom dropdowns can give the order of selected keys meaning.
+  if (custom || !prev || !next || prev === next) {
+    return isEqual(prev, next, true);
+  }
+  const keys = new Set(prev);
+  return keys.size === new Set(next).size && next.every((key) => keys.has(key));
 }
 
 function hasSubMenu(filters: ColumnFilterItem[]) {
@@ -237,12 +250,9 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
     visible; // inner state
 
   // ===================== Select Keys =====================
-  // Recreating the same keys should not reset pending selections in the open dropdown.
-  const propFilteredKeys = useMemo(
-    () => filterState?.filteredKeys,
-    filterState?.filteredKeys,
-    (prev, next) => !isEqual(prev, next, true),
-  );
+  const propFilteredKeys = filterState?.filteredKeys;
+  const customDropdown = !!column.filterDropdown;
+  const lastApplied = React.useRef({ keys: propFilteredKeys, open: false });
   const [getFilteredKeysSync, setFilteredKeysSync] = useSyncState<FilterValue>(
     propFilteredKeys ?? [],
   );
@@ -269,11 +279,14 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   };
 
   React.useEffect(() => {
-    if (!mergedVisible) {
+    // A suspended render must not change which keys we compare pending selections against.
+    const { keys, open } = lastApplied.current;
+    lastApplied.current = { keys: propFilteredKeys, open: mergedVisible };
+    if (!mergedVisible || (open && isSameFilterValue(keys, propFilteredKeys, customDropdown))) {
       return;
     }
     setFilteredKeysSync(propFilteredKeys ?? []);
-  }, [propFilteredKeys, mergedVisible]);
+  }, [propFilteredKeys, mergedVisible, customDropdown]);
 
   // ====================== Open Keys ======================
   const [openKeys, setOpenKeys] = React.useState<string[]>([]);
@@ -307,7 +320,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
       return null;
     }
 
-    if (isEqual(mergedKeys, filterState?.filteredKeys, true)) {
+    if (isSameFilterValue(mergedKeys, propFilteredKeys, customDropdown)) {
       return null;
     }
 
