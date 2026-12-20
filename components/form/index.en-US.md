@@ -534,6 +534,7 @@ type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
 | warnings   | Warning messages         | string\[]                |
 | name       | Field name path          | [NamePath](#namepath)\[] |
 | touched    | Whether is operated      | boolean                  |
+| validated  | Whether is validated     | boolean                  |
 | validating | Whether is in validating | boolean                  |
 | value      | Field value              | any                      |
 
