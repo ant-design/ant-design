@@ -87,8 +87,23 @@ function isSameFilterValue(
   if (custom || !prev || !next || prev === next) {
     return isEqual(prev, next, true);
   }
-  const keys = new Set(prev);
-  return keys.size === new Set(next).size && next.every((key) => keys.has(key));
+  if (prev.length !== next.length) {
+    return false;
+  }
+
+  // Built-in filters ignore order, but Reset must still be able to remove duplicate keys.
+  const counts = new Map<FilterValue[number], number>();
+  prev.forEach((key) => {
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  });
+  return next.every((key) => {
+    const count = counts.get(key);
+    if (!count) {
+      return false;
+    }
+    counts.set(key, count - 1);
+    return true;
+  });
 }
 
 function hasSubMenu(filters: ColumnFilterItem[]) {
@@ -450,7 +465,9 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
       if ((column.filters || []).length === 0) {
         return empty;
       }
+      const selectedKeySet = new Set(selectedKeys);
       if (filterMode === 'tree') {
+        const checkedCount = values.filter((value) => selectedKeySet.has(getKey(value))).length;
         return (
           <>
             <FilterSearch<TreeColumnFilterItem>
@@ -463,8 +480,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
             <div className={`${tablePrefixCls}-filter-dropdown-tree`}>
               {filterMultiple ? (
                 <Checkbox
-                  checked={selectedKeys.length === values.length}
-                  indeterminate={selectedKeys.length > 0 && selectedKeys.length < values.length}
+                  checked={checkedCount === values.length}
+                  indeterminate={checkedCount > 0 && checkedCount < values.length}
                   className={`${tablePrefixCls}-filter-dropdown-checkall`}
                   onChange={onCheckAll}
                 >
@@ -505,7 +522,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
         filters: column.filters || [],
         filterSearch,
         prefixCls,
-        filteredKeys: new Set(selectedKeys),
+        filteredKeys: selectedKeySet,
         getKey,
         filterMultiple,
         searchValue,

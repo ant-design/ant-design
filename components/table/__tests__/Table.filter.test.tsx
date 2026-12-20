@@ -2925,6 +2925,54 @@ describe('Table.filter', () => {
     expect(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-link')).toBeDisabled();
   });
 
+  it('can reset duplicate tree filter keys without treating them as separate options', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      createTable({
+        onChange,
+        columns: [
+          {
+            ...column,
+            filters: column.filters!.slice(0, 2),
+            filterMode: 'tree',
+            filteredValue: ['boy', 'boy'],
+            defaultFilteredValue: ['boy'],
+            filterResetToDefaultFilteredValue: true,
+          },
+        ],
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    const reset = container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-link')!;
+    const checkAll = container.querySelector('.ant-table-filter-dropdown-checkall input')!;
+    expect(reset).toBeEnabled();
+    expect(checkAll).toBePartiallyChecked();
+    fireEvent.click(reset);
+    expect(reset).toBeDisabled();
+    expect(checkAll).toBePartiallyChecked();
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ name: ['boy'] });
+  });
+
+  it('keeps Reset enabled when different filter keys are repeated', () => {
+    const { container } = render(
+      createTable({
+        columns: [
+          {
+            ...column,
+            filteredValue: ['boy', 'boy', 'girl'],
+            defaultFilteredValue: ['boy', 'girl', 'girl'],
+            filterResetToDefaultFilteredValue: true,
+          },
+        ],
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    expect(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-link')).toBeEnabled();
+  });
+
   it('filterDropdown should not override customize Menu selectable', () => {
     const onSelect = jest.fn();
 
