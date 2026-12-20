@@ -51,10 +51,32 @@ let taskQueue: Task[] = [];
 let defaultGlobalConfig: ConfigOptions = {};
 
 function getGlobalContext() {
-  const { getContainer, duration, rtl, maxCount, top, stack } = defaultGlobalConfig;
+  const {
+    getContainer,
+    duration,
+    rtl,
+    maxCount,
+    top,
+    stack,
+    transitionName,
+    pauseOnHover,
+    classNames,
+    styles,
+  } = defaultGlobalConfig;
   const mergedContainer = getContainer?.() || document.body;
 
-  return { getContainer: () => mergedContainer, duration, rtl, maxCount, top, stack };
+  return {
+    getContainer: () => mergedContainer,
+    duration,
+    rtl,
+    maxCount,
+    top,
+    stack,
+    transitionName,
+    pauseOnHover,
+    classNames,
+    styles,
+  };
 }
 
 interface GlobalHolderRef {

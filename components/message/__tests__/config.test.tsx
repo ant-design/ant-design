@@ -1,7 +1,7 @@
 import React from 'react';
 
 import message, { actDestroy, actWrapper } from '..';
-import { act } from '../../../tests/utils';
+import { act, fireEvent, waitFakeTimer } from '../../../tests/utils';
 import App from '../../app';
 import ConfigProvider, { defaultPrefixCls } from '../../config-provider';
 import { awaitPromise, triggerMotionEnd } from './util';
@@ -242,9 +242,7 @@ describe('message.config', () => {
     const messageText2 = 'mounted in container2';
 
     message.info(messageText2);
-    expect(container2.querySelectorAll('.ant-message-notice')[1]!.textContent).toBe(
-      messageText2,
-    );
+    expect(container2.querySelectorAll('.ant-message-notice')[1]!.textContent).toBe(messageText2);
 
     removeContainer1();
     removeContainer2();
@@ -345,5 +343,65 @@ describe('message.config', () => {
 
     expect(noticeWithoutLeaving).toHaveLength(1);
     ConfigProvider.config({ holderRender: undefined });
+  });
+
+  it('should be able to config pauseOnHover for static methods', async () => {
+    document.body.innerHTML = '';
+    actDestroy();
+    message.config({
+      pauseOnHover: false,
+    });
+
+    message.info({ content: 'bamboo', duration: 3 });
+    await awaitPromise();
+    expect(document.querySelector('.ant-message-notice')).toBeTruthy();
+
+    // Timer should keep running even when hover
+    fireEvent.mouseEnter(document.querySelector('.ant-message-notice-wrapper')!);
+    await waitFakeTimer(16, 200);
+    expect(document.querySelector('.ant-message-fade-leave')).toBeTruthy();
+
+    message.config({
+      pauseOnHover: undefined,
+    });
+  });
+
+  it('should be able to config transitionName for static methods', async () => {
+    document.body.innerHTML = '';
+    actDestroy();
+    message.config({
+      transitionName: 'my-message-slide',
+    });
+
+    message.info('last');
+    await awaitPromise();
+    expect(
+      document.querySelector('.my-message-slide-appear, .my-message-slide-enter'),
+    ).toBeTruthy();
+
+    message.config({
+      transitionName: undefined,
+    });
+  });
+
+  it('should be able to config classNames and styles for static methods', async () => {
+    document.body.innerHTML = '';
+    actDestroy();
+    message.config({
+      classNames: { root: 'global-message-root' },
+      styles: { root: { color: 'rgb(255, 0, 0)' } },
+    });
+
+    message.info('last');
+    await awaitPromise();
+
+    const root = document.querySelector('.global-message-root');
+    expect(root).toBeTruthy();
+    expect(root).toHaveStyle({ color: 'rgb(255, 0, 0)' });
+
+    message.config({
+      classNames: undefined,
+      styles: undefined,
+    });
   });
 });

@@ -111,6 +111,7 @@ message.config({
 | duration | 默认自动关闭延时，单位秒 | number | 3 |  | × |
 | getContainer | 配置渲染节点的输出位置，但依旧为全屏展示 | () => HTMLElement | () => document.body |  | × |
 | maxCount | 最大显示数，超过限制时，最早的消息会被自动关闭 | number | - |  | × |
+| pauseOnHover | 悬停时是否暂停计时器 | boolean | true | 6.0.0 | × |
 | prefixCls | 消息节点的 className 前缀 | string | `ant-message` | 4.5.0 | × |
 | rtl | 是否开启 RTL 模式 | boolean | false |  | × |
 | stack | 堆叠模式，超过阈值时会将所有消息收起。折叠状态下仅展示最新的消息 | boolean \| `{ threshold?: number }` | false | 6.4.0 | × |
