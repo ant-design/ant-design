@@ -2907,6 +2907,24 @@ describe('Table.filter', () => {
     expect(container2.querySelector('.ant-tree-checkbox-checked+span')?.textContent).toBe('Girl');
   });
 
+  it('disables Reset when default filter keys only differ in order', () => {
+    const { container } = render(
+      createTable({
+        columns: [
+          {
+            ...column,
+            filteredValue: ['girl', 'boy'],
+            defaultFilteredValue: ['boy', 'girl'],
+            filterResetToDefaultFilteredValue: true,
+          },
+        ],
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    expect(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-link')).toBeDisabled();
+  });
+
   it('filterDropdown should not override customize Menu selectable', () => {
     const onSelect = jest.fn();
 
