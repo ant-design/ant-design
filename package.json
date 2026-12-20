@@ -298,7 +298,7 @@
     "react-countup": "^6.5.3",
     "react-doctor": "^0.9.0",
     "react-dom": "^19.2.5",
-    "react-draggable": "^4.5.0",
+    "react-draggable": "^5.0.0",
     "react-fast-marquee": "^1.6.5",
     "react-highlight-words": "^1.0.0",
     "react-icons": "^5.6.0",
