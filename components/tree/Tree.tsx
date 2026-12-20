@@ -177,7 +177,7 @@ export interface TreeProps<T extends BasicDataNode = DataNode>
   /** Tree node selected by default */
   defaultSelectedKeys?: React.Key[];
   selectable?: boolean;
-  /** Click on the tree node to trigger */
+  /** @deprecated Please use `filterTreeNode` instead */
   filterAntTreeNode?: (node: AntTreeNode) => boolean;
   loadedKeys?: React.Key[];
   /** Set the node to be draggable (IE>8) */
@@ -222,11 +222,13 @@ const Tree = React.forwardRef<RcTree, TreeProps>((props, ref) => {
     classNames,
     styles,
     icon,
+    filterAntTreeNode,
   } = props;
 
   if (process.env.NODE_ENV !== 'production') {
     const warning = devUseWarning('Tree');
     warning.deprecated(!rootStyle, 'rootStyle', 'styles.root');
+    warning.deprecated(!filterAntTreeNode, 'filterAntTreeNode', 'filterTreeNode');
   }
 
   const contextDisabled = React.useContext(DisabledContext);
