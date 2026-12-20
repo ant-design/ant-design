@@ -546,7 +546,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
 
     const getResetDisabled = () => {
       if (filterResetToDefaultFilteredValue) {
-        return isEqual((defaultFilteredValue ?? []).map(getKey), selectedKeys, true);
+        return isSameFilterValue((defaultFilteredValue ?? []).map(getKey), selectedKeys, false);
       }
       return selectedKeys.length === 0;
     };
