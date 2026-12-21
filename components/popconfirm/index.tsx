@@ -60,6 +60,8 @@ const InternalPopconfirm = React.forwardRef<TooltipRef, PopconfirmProps>((props,
     children,
     overlayClassName,
     onOpenChange,
+    onConfirm: onConfirmProp,
+    onCancel: onCancelProp,
     overlayStyle,
     styles,
     arrow: popconfirmArrow,
@@ -79,10 +81,14 @@ const InternalPopconfirm = React.forwardRef<TooltipRef, PopconfirmProps>((props,
     trigger: contextTrigger,
     mouseEnterDelay: contextMouseEnterDelay,
     mouseLeaveDelay: contextMouseLeaveDelay,
+    destroyOnHidden: contextDestroyOnHidden,
   } = useComponentConfig('popconfirm');
   const [open, setOpen] = useControlledState(props.defaultOpen ?? false, props.open);
   const mergedArrow = useMergedArrow(popconfirmArrow, contextArrow);
   const mergedTrigger = trigger || contextTrigger || 'click';
+
+  const mergedDestroyOnHidden =
+    props.destroyOnHidden ?? !!(props.destroyTooltipOnHide ?? contextDestroyOnHidden);
 
   const mergedMouseEnterDelay = mouseEnterDelay ?? contextMouseEnterDelay ?? 0.1;
   const mergedMouseLeaveDelay = mouseLeaveDelay ?? contextMouseLeaveDelay ?? 0.1;
@@ -98,27 +104,29 @@ const InternalPopconfirm = React.forwardRef<TooltipRef, PopconfirmProps>((props,
     );
   }
 
-  const settingOpen: PopoverProps['onOpenChange'] = (value) => {
-    setOpen(value);
-    onOpenChange?.(value);
+  const settingOpen: PopoverProps['onOpenChange'] = (nextOpen) => {
+    setOpen(nextOpen);
+    onOpenChange?.(nextOpen);
   };
 
   const close = () => {
     settingOpen(false);
   };
 
-  const onConfirm = (e: React.MouseEvent<HTMLButtonElement>) => props.onConfirm?.call(this, e);
+  const onConfirm = (e: React.MouseEvent<HTMLButtonElement>) => {
+    return onConfirmProp?.(e);
+  };
 
   const onCancel = (e: React.MouseEvent<HTMLButtonElement>) => {
     settingOpen(false);
-    props.onCancel?.call(this, e);
+    onCancelProp?.(e);
   };
 
-  const onInternalOpenChange: PopoverProps['onOpenChange'] = (value) => {
+  const onInternalOpenChange: PopoverProps['onOpenChange'] = (nextOpen) => {
     if (disabled) {
       return;
     }
-    settingOpen(value);
+    settingOpen(nextOpen);
   };
 
   const prefixCls = getPrefixCls('popconfirm', customizePrefixCls);
@@ -127,6 +135,7 @@ const InternalPopconfirm = React.forwardRef<TooltipRef, PopconfirmProps>((props,
     ...props,
     placement,
     trigger: mergedTrigger,
+    destroyOnHidden: mergedDestroyOnHidden,
     okType,
     overlayStyle,
     styles,
@@ -154,6 +163,7 @@ const InternalPopconfirm = React.forwardRef<TooltipRef, PopconfirmProps>((props,
     <Popover
       arrow={mergedArrow}
       {...omit(restProps, ['title'])}
+      destroyOnHidden={mergedDestroyOnHidden}
       trigger={mergedTrigger}
       placement={placement}
       onOpenChange={onInternalOpenChange}
@@ -176,6 +186,7 @@ const InternalPopconfirm = React.forwardRef<TooltipRef, PopconfirmProps>((props,
           okType={okType}
           icon={icon}
           {...props}
+          onPopupClick={undefined}
           prefixCls={prefixCls}
           close={close}
           onConfirm={onConfirm}

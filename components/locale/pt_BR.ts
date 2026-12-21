@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Mostrar',
     hide: 'Ocultar',
     sortable: 'classificável',
+    clear: 'Limpar',
   },
   Table: {
     filterTitle: 'Menu de Filtro',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Ordenar título',
     expand: 'Expandir linha',
     collapse: 'Colapsar linha',
+    expandAll: 'Expandir todas as linhas',
+    collapseAll: 'Colapsar todas as linhas',
     triggerDesc: 'Clique organiza por descendente',
     triggerAsc: 'Clique organiza por ascendente',
     cancelSort: 'Clique para cancelar organização',
@@ -64,7 +67,7 @@ const localeValues: Locale = {
     titles: ['', ''],
     searchPlaceholder: 'Procurar',
     itemUnit: 'item',
-    itemsUnit: 'items',
+    itemsUnit: 'itens',
     remove: 'Remover',
     selectCurrent: 'Selecionar página atual',
     removeCurrent: 'Remover página atual',
@@ -93,15 +96,22 @@ const localeValues: Locale = {
     expand: 'expandir',
     collapse: 'Recolher',
   },
+  Breadcrumb: {
+    label: 'Trilha de navegação',
+  },
+  Carousel: {
+    prevSlide: 'Slide anterior',
+    nextSlide: 'Próximo slide',
+  },
   Form: {
     optional: '(opcional)',
     defaultValidateMessages: {
       default: 'Erro ${label} na validação de campo',
       required: 'Por favor, insira ${label}',
-      enum: '${label} deve ser um dos seguinte: [${enum}]',
-      whitespace: '${label} não pode ser um carácter vazio',
+      enum: '${label} deve ser um dos seguintes: [${enum}]',
+      whitespace: '${label} não pode ser um caractere vazio',
       date: {
-        format: ' O formato de data ${label} é inválido',
+        format: 'O formato de data ${label} é inválido',
         parse: '${label} não pode ser convertido para uma data',
         invalid: '${label} é uma data inválida',
       },
@@ -127,7 +137,7 @@ const localeValues: Locale = {
         range: '${label} deve possuir entre ${min} e ${max} caracteres',
       },
       number: {
-        len: '${label} deve ser igual à ${len}',
+        len: '${label} deve ser igual a ${len}',
         min: 'O valor mínimo de ${label} é ${min}',
         max: 'O valor máximo de ${label} é ${max}',
         range: '${label} deve estar entre ${min} e ${max}',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparente',
     singleColor: 'Único',
     gradientColor: 'Gradiente',
+  },
+  Input: {
+    otpCell: 'Caractere ${index} de ${total}',
   },
 };
 

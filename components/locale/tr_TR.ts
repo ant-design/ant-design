@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Göster',
     hide: 'Gizle',
     sortable: 'sıralanabilir',
+    clear: 'Temizle',
   },
   Table: {
     filterTitle: 'Filtre menüsü',
@@ -35,6 +36,8 @@ const localeValues: Locale = {
     sortTitle: 'Sırala',
     expand: 'Satırı genişlet',
     collapse: 'Satırı daralt',
+    expandAll: 'Tüm satırları genişlet',
+    collapseAll: 'Tüm satırları daralt',
     triggerDesc: 'Azalan düzende sırala',
     triggerAsc: 'Artan düzende sırala',
     cancelSort: 'Sıralamayı kaldır',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'Kopyalandı',
     expand: 'Genişlet',
     collapse: 'Daralt',
+  },
+  Breadcrumb: {
+    label: 'Gezinti yolu',
+  },
+  Carousel: {
+    prevSlide: 'Önceki slayt',
+    nextSlide: 'Sonraki slayt',
   },
   Form: {
     optional: '(opsiyonel)',

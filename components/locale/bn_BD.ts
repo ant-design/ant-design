@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'দেখান',
     hide: 'লুকান',
     sortable: 'বাছাইযোগ্য',
+    clear: 'পরিষ্কার করুন',
   },
   Table: {
     filterTitle: 'ফিল্টার মেনু',
@@ -36,6 +37,8 @@ const localeValues: Locale = {
     sortTitle: 'সাজান',
     expand: 'সারি প্রসারিত করুন',
     collapse: 'সারি সঙ্কুচিত করুন',
+    expandAll: 'সমস্ত সারি প্রসারিত করুন',
+    collapseAll: 'সমস্ত সারি সঙ্কুচিত করুন',
     triggerDesc: 'অবতরণকে সাজানোর জন্য ক্লিক করুন',
     triggerAsc: 'আরোহী বাছাই করতে ক্লিক করুন',
     cancelSort: 'বাছাই বাতিল করতে ক্লিক করুন',
@@ -92,6 +95,13 @@ const localeValues: Locale = {
     copied: 'অনুলিপি হয়েছে',
     expand: 'বিস্তৃত করা',
     collapse: 'সঙ্কুচিত',
+  },
+  Breadcrumb: {
+    label: 'নেভিগেশন পথ',
+  },
+  Carousel: {
+    prevSlide: 'পূর্ববর্তী স্লাইড',
+    nextSlide: 'পরবর্তী স্লাইড',
   },
   Form: {
     optional: '(ঐচ্ছিক)',
@@ -153,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'স্বচ্ছ',
     singleColor: 'একক রঙ',
     gradientColor: 'গ্রেডিয়েন্ট রঙ',
+  },
+  Input: {
+    otpCell: '${total}টি অক্ষরের মধ্যে ${index} নম্বর অক্ষর',
   },
 };
 

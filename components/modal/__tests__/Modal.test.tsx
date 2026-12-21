@@ -2,9 +2,8 @@ import React, { useEffect } from 'react';
 
 import type { ModalProps } from '..';
 import Modal from '..';
-import type { MaskType } from '../../_util/hooks';
+import maskTest from '../../../tests/shared/maskTest';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { act, createEvent, fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import zhTW from '../../locale/zh_TW';
@@ -29,11 +28,26 @@ const ModalTester: React.FC<ModalProps> = (props) => {
 
 describe('Modal', () => {
   mountTest(Modal);
-  rtlTest(Modal);
+
+  it('applies RTL to the open dialog', () => {
+    const { getByRole } = render(
+      <ConfigProvider direction="rtl">
+        <Modal open>Content</Modal>
+      </ConfigProvider>,
+    );
+    const dialog = getByRole('dialog');
+    expect(dialog).toHaveTextContent('Content');
+    expect(dialog.closest('.ant-modal-wrap')).toHaveClass('ant-modal-wrap-rtl');
+  });
 
   it('support closeIcon', () => {
     render(<Modal closeIcon={<a>closeIcon</a>} open />);
     expect(document.body.querySelectorAll('.ant-modal-root')[0]).toMatchSnapshot();
+  });
+
+  it('should render numeric 0 closeIcon', () => {
+    const { baseElement } = render(<Modal closeIcon={0} open />);
+    expect(baseElement.querySelector('.ant-modal-close')?.textContent).toBe('0');
   });
 
   it('support hide close button when setting closeIcon to null or false', () => {
@@ -65,6 +79,15 @@ describe('Modal', () => {
     expect(onCancel).toHaveBeenCalled();
   });
 
+  it('should trigger both onCancel and cancelButtonProps.onClick', () => {
+    const onCancel = jest.fn();
+    const onClick = jest.fn();
+    render(<Modal open onCancel={onCancel} cancelButtonProps={{ onClick }} />);
+    fireEvent.click(document.body.querySelectorAll('.ant-btn')[0]);
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
   it('onCancel should be called when pressing ESC', () => {
     const onCancel = jest.fn();
     render(<Modal open onCancel={onCancel} />);
@@ -80,10 +103,33 @@ describe('Modal', () => {
     expect(onOk).toHaveBeenCalled();
   });
 
+  it('should trigger both onOk and okButtonProps.onClick', () => {
+    const onOk = jest.fn();
+    const onClick = jest.fn();
+    render(<Modal open onOk={onOk} okButtonProps={{ onClick }} />);
+    const btns = document.body.querySelectorAll('.ant-btn');
+    fireEvent.click(btns[btns.length - 1]);
+    expect(onOk).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
   it('danger type', () => {
     render(<Modal okType="danger" okText="123" open />);
     const btns = document.body.querySelectorAll('.ant-btn');
     expect(btns[btns.length - 1]).toHaveClass('ant-btn-dangerous');
+  });
+
+  it.each([
+    { name: 'zero', value: 0, expected: '0' },
+    { name: 'empty string', value: '', expected: '' },
+    { name: 'false', value: false, expected: '' },
+    { name: 'null', value: null, expected: '' },
+  ])('support $name button text', ({ value, expected }) => {
+    render(<Modal cancelText={value} okText={value} open />);
+    const btns = document.body.querySelectorAll('.ant-modal-footer .ant-btn');
+
+    expect(btns[0].textContent).toBe(expected);
+    expect(btns[1].textContent).toBe(expected);
   });
 
   it('mouse position', () => {
@@ -435,47 +481,11 @@ describe('Modal', () => {
   });
 
   describe('Modal mask blur className', () => {
-    const testCases: [
-      mask?: MaskType,
-      contextMask?: MaskType,
-      expectedBlurClass?: boolean,
-      openMask?: boolean,
-    ][] = [
-      // Format: [modalMask, configMask,  expectedBlurClass, openMask]
-      [undefined, true, false, true],
-      [true, undefined, false, true],
-      [undefined, undefined, false, true],
-      [false, true, false, false],
-      [true, false, false, true],
-      [{ enabled: false }, { blur: true }, true, false],
-      [{ enabled: true }, { blur: false }, false, true],
-      [{ blur: true }, { enabled: false }, true, false],
-      [{ blur: false }, { enabled: true, blur: true }, false, true],
-      [{ blur: true, enabled: false }, { enabled: true, blur: false }, true, false],
-    ];
-
-    it.each(
-      testCases,
-    )('modalMask = %s configMask = %s ,mask blur = %s', (modalMask, configMask, expectedBlurClass, openMask) => {
-      render(
-        <ConfigProvider modal={configMask ? { mask: configMask } : undefined}>
-          <Modal open mask={modalMask} />
-        </ConfigProvider>,
-      );
-
-      const maskElement = document.querySelector('.ant-modal-mask');
-      if (!openMask) {
-        expect(maskElement).toBeNull();
-        return;
-      }
-
-      expect(maskElement).toBeInTheDocument();
-      if (expectedBlurClass) {
-        expect(maskElement!.className).toContain('ant-modal-mask-blur');
-      } else {
-        expect(maskElement!.className).not.toContain('ant-modal-mask-blur');
-      }
-    });
+    maskTest('ant-modal', (mask, contextMask) => (
+      <ConfigProvider modal={{ mask: contextMask }}>
+        <Modal open mask={mask} />
+      </ConfigProvider>
+    ));
   });
 
   it('focusable default config should pass to classNames', () => {

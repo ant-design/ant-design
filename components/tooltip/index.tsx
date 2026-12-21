@@ -72,20 +72,26 @@ interface LegacyTooltipProps
   extends Partial<
     Omit<
       RcTooltipProps,
-      | 'children'
-      | 'visible'
-      | 'defaultVisible'
-      | 'onVisibleChange'
       | 'afterVisibleChange'
-      | 'destroyTooltipOnHide'
+      | 'arrowContent'
+      | 'children'
       | 'classNames'
+      | 'defaultVisible'
+      | 'destroyTooltipOnHide'
+      | 'motion'
+      | 'onVisibleChange'
+      | 'overlay'
+      | 'popupVisible'
+      | 'showArrow'
       | 'styles'
+      | 'visible'
     >
   > {
+  motion?: { motionName?: string };
   open?: RcTooltipProps['visible'];
   defaultOpen?: RcTooltipProps['defaultVisible'];
-  onOpenChange?: RcTooltipProps['onVisibleChange'];
-  afterOpenChange?: RcTooltipProps['afterVisibleChange'];
+  onOpenChange?: (open: boolean) => void;
+  afterOpenChange?: (open: boolean) => void;
 }
 
 export type TooltipSemanticType = {
@@ -207,6 +213,7 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
     trigger: contextTrigger,
     mouseEnterDelay: contextMouseEnterDelay,
     mouseLeaveDelay: contextMouseLeaveDelay,
+    destroyOnHidden: contextDestroyOnHidden,
   }: Partial<typeof semanticConfig> = injectFromPopover ? {} : semanticConfig;
 
   const mergedMouseEnterDelay = mouseEnterDelay ?? contextMouseEnterDelay ?? 0.1;
@@ -215,8 +222,10 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
   const mergedArrow = useMergedArrow(tooltipArrow, contextArrow);
   const mergedShowArrow = mergedArrow.show;
   const mergedTrigger = trigger || contextTrigger || 'hover';
-  const mergedGetPopupContainer = getPopupContainer || getContextPopupContainer;
-  const mergedDestroyOnHidden = destroyOnHidden ?? !!destroyTooltipOnHide;
+  const mergedGetPopupContainer =
+    getPopupContainer || getTooltipContainer || getContextPopupContainer;
+  const mergedDestroyOnHidden =
+    destroyOnHidden ?? !!(destroyTooltipOnHide ?? contextDestroyOnHidden);
   const inTableMeasureRow = React.useContext(TableMeasureRowContext);
 
   // ============================== Ref ===============================
@@ -257,10 +266,10 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
 
   const noTitle = !title && !overlay && title !== 0; // overlay for old version compatibility
 
-  const onInternalOpenChange = (vis: boolean) => {
-    setOpen(noTitle ? false : vis);
+  const onInternalOpenChange = (nextOpen: boolean) => {
+    setOpen(noTitle ? false : nextOpen);
     if (!noTitle && onOpenChange) {
-      onOpenChange(vis);
+      onOpenChange(nextOpen);
     }
   };
 

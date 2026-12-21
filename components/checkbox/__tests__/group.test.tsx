@@ -14,6 +14,27 @@ describe('CheckboxGroup', () => {
   mountTest(Checkbox.Group);
   rtlTest(Checkbox.Group);
 
+  it('keeps a checked value registered until its last matching option unmounts', () => {
+    const onChange = jest.fn();
+    const group = (first: boolean, second: boolean) => (
+      <Checkbox.Group defaultValue={['shared']} onChange={onChange}>
+        {first && <Checkbox value="shared">First</Checkbox>}
+        {second && <Checkbox value="shared">Second</Checkbox>}
+        <Checkbox value="other">Other</Checkbox>
+        <Checkbox value="last">Last</Checkbox>
+      </Checkbox.Group>
+    );
+    const { rerender, getByLabelText } = render(group(true, true));
+    rerender(group(false, true));
+    expect(getByLabelText('Second')).toBeChecked();
+    fireEvent.click(getByLabelText('Other'));
+    expect(onChange).toHaveBeenLastCalledWith(['shared', 'other']);
+
+    rerender(group(false, false));
+    fireEvent.click(getByLabelText('Last'));
+    expect(onChange).toHaveBeenLastCalledWith(['other', 'last']);
+  });
+
   it('should work basically', () => {
     const onChange = jest.fn();
     const { container } = render(
@@ -103,6 +124,34 @@ describe('CheckboxGroup', () => {
     expect(container.querySelectorAll('.ant-checkbox-checked').length).toBe(0);
     rerender(renderCheckbox({ options, value: 'Apple' as any }));
     expect(container.querySelectorAll('.ant-checkbox-checked').length).toBe(1);
+  });
+
+  describe('value is undefined', () => {
+    it('use `defaultValue` when `value` is undefined', () => {
+      const { container } = render(
+        <Checkbox.Group defaultValue={['A']} value={undefined} options={['A']} />,
+      );
+      expect(container.querySelectorAll('.ant-checkbox-checked')).toHaveLength(1);
+    });
+
+    it('should update value when `value` is undefined', () => {
+      const onChange = jest.fn();
+      const { container } = render(
+        <Checkbox.Group
+          defaultValue={['A']}
+          value={undefined}
+          options={['A', 'B']}
+          onChange={onChange}
+        />,
+      );
+      const checkboxes = container.querySelectorAll('input');
+
+      expect(checkboxes[0]).toBeChecked();
+      fireEvent.click(checkboxes[1]);
+      expect(checkboxes[0]).toBeChecked();
+      expect(checkboxes[1]).toBeChecked();
+      expect(onChange).toHaveBeenCalledWith(['A', 'B']);
+    });
   });
 
   // https://github.com/ant-design/ant-design/issues/12642
@@ -248,6 +297,37 @@ describe('CheckboxGroup', () => {
 
     fireEvent.click(container.querySelector('.ant-checkbox-input')!);
     expect(onChange).toHaveBeenCalledWith([1]);
+  });
+
+  it('should remove options whose number and string values have the same text', () => {
+    const onChange = jest.fn();
+    const { getByRole, queryByRole, rerender } = render(
+      <Checkbox.Group
+        defaultValue={[1, '1']}
+        options={[
+          { value: 1, label: 'Number one' },
+          { value: '1', label: 'String one' },
+          { value: 'other', label: 'Other' },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    rerender(
+      <Checkbox.Group
+        defaultValue={[1, '1']}
+        options={[
+          { value: 'new', label: 'New' },
+          { value: 'other', label: 'Other' },
+        ]}
+        onChange={onChange}
+      />,
+    );
+
+    expect(queryByRole('checkbox', { name: 'Number one' })).not.toBeInTheDocument();
+    expect(queryByRole('checkbox', { name: 'String one' })).not.toBeInTheDocument();
+    fireEvent.click(getByRole('checkbox', { name: 'New' }));
+    expect(onChange).toHaveBeenLastCalledWith(['new']);
   });
 
   it('should ignore options with nullish values', () => {

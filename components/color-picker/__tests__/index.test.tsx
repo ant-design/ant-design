@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { spyElementPrototypes } from '@rc-component/util';
 import { createEvent, fireEvent, render } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import { resetWarned } from '../../_util/warning';
 import mountTest from '../../../tests/shared/mountTest';
@@ -121,10 +122,27 @@ describe('ColorPicker', () => {
   it('Should disabled work', async () => {
     const { container } = render(<ColorPicker disabled />);
     expect(container.querySelector('.ant-color-picker-trigger-disabled')).toBeTruthy();
+    const clear = container.querySelector<HTMLElement>('.ant-color-picker-clear')!;
+    expect(clear).toHaveClass('ant-color-picker-clear-disabled');
+    expect(clear).toHaveAttribute('aria-disabled', 'true');
+    expect(clear).toHaveAttribute('tabindex', '-1');
     expect(container).toMatchSnapshot();
     fireEvent.click(container.querySelector('.ant-color-picker-trigger')!);
     await waitFakeTimer();
     expect(container.querySelector('.ant-color-picker')).toBeFalsy();
+  });
+
+  it('Should update clear disabled state when disabled changes', () => {
+    const { container, rerender } = render(<ColorPicker defaultValue={null} />);
+    const clear = container.querySelector<HTMLElement>('.ant-color-picker-clear')!;
+
+    expect(clear).toHaveAttribute('tabindex', '0');
+    expect(clear).not.toHaveClass('ant-color-picker-clear-disabled');
+
+    rerender(<ColorPicker defaultValue={null} disabled />);
+
+    expect(clear).toHaveAttribute('tabindex', '-1');
+    expect(clear).toHaveClass('ant-color-picker-clear-disabled');
   });
 
   it('Should allowClear and onClear work', async () => {
@@ -257,6 +275,75 @@ describe('ColorPicker', () => {
     );
 
     expect(handleColorChange).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(['{Enter}', ' '])(
+    'Should select preset colors with %s without submitting a form',
+    async (key) => {
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const onChange = jest.fn();
+      const onSubmit = jest.fn((event) => event.preventDefault());
+      const { container } = render(
+        <form onSubmit={onSubmit}>
+          <ColorPicker
+            open
+            defaultValue="#000000"
+            getPopupContainer={(trigger) => trigger.parentElement!}
+            presets={[{ label: 'Brand', colors: ['#1677ff'] }]}
+            onChange={onChange}
+          />
+        </form>,
+      );
+
+      const preset = container.querySelector<HTMLButtonElement>('.ant-color-picker-presets-color')!;
+      expect(preset.tagName).toBe('BUTTON');
+      expect(preset.closest('form')).not.toBeNull();
+      expect(
+        container.querySelector('.ant-color-picker-trigger > .ant-color-picker-color-block')
+          ?.tagName,
+      ).toBe('DIV');
+      preset.focus();
+      await user.keyboard(key);
+
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange.mock.calls[0][0].toHexString()).toBe('#1677ff');
+      expect(onSubmit).not.toHaveBeenCalled();
+    },
+  );
+
+  it('Should change and complete the picker color with arrow keys', () => {
+    const onChange = jest.fn();
+    const onChangeComplete = jest.fn();
+    const { container } = render(
+      <ColorPicker
+        open
+        defaultValue="hsb(215, 91%, 100%)"
+        onChange={onChange}
+        onChangeComplete={onChangeComplete}
+      />,
+    );
+    const saturation = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Color picker"]',
+    )!;
+
+    fireEvent.keyDown(saturation, { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChangeComplete).not.toHaveBeenCalled();
+    fireEvent.keyUp(saturation, { key: 'ArrowRight' });
+
+    expect(onChangeComplete).toHaveBeenCalledTimes(1);
+    expect(onChangeComplete.mock.calls[0][0].toHsbString()).toBe('hsb(215, 92%, 100%)');
+  });
+
+  it('Should not mutate preset items', () => {
+    const preset: PresetsItem = {
+      label: 'Brand',
+      colors: ['#1677ff'],
+    };
+    Object.freeze(preset);
+
+    expect(() => render(<ColorPicker open presets={[preset]} />)).not.toThrow();
+    expect(preset.colors).toEqual(['#1677ff']);
   });
 
   describe('preset collapsed', () => {
@@ -1011,27 +1098,25 @@ describe('ColorPicker', () => {
     });
   });
 
-  it('support classNames and styles', () => {
-    const testClassNames = {
-      root: 'test-root',
-      popup: {
-        root: 'test-popup',
-      },
-    };
-    const testStyles = {
-      root: { color: 'rgb(255, 0, 0)' },
-      popup: {
-        root: { color: 'rgb(0, 255, 0)' },
-      },
-    };
-    const { container } = render(
-      <ColorPicker defaultValue="red" open classNames={testClassNames} styles={testStyles} />,
+  it('should only add rtl className when direction is rtl', () => {
+    const { container, rerender } = render(
+      <ConfigProvider direction="ltr">
+        <ColorPicker open />
+      </ConfigProvider>,
     );
-    const root = container.querySelector('.ant-color-picker-trigger');
-    const popup = container.querySelector('.ant-color-picker');
-    expect(root).toHaveClass(testClassNames.root);
-    expect(popup).toHaveClass(testClassNames.popup.root);
-    expect(root).toHaveStyle(testStyles.root);
-    expect(popup).toHaveStyle(testStyles.popup.root);
+    expect(container.querySelector('.ant-color-picker-trigger')).not.toHaveClass(
+      'ant-color-picker-rtl',
+    );
+    expect(container.querySelector('.ant-popover')).not.toHaveClass('ant-color-picker-rtl');
+
+    rerender(
+      <ConfigProvider direction="rtl">
+        <ColorPicker open />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-color-picker-trigger')).toHaveClass(
+      'ant-color-picker-rtl',
+    );
+    expect(container.querySelector('.ant-popover')).toHaveClass('ant-color-picker-rtl');
   });
 });

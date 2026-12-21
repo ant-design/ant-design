@@ -35,7 +35,7 @@ demo:
 
 ### Breadcrumb
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |
 | dropdownIcon | 自定义下拉图标 | ReactNode | `<DownOutlined />` | 6.2.0 | 6.2.0 |
@@ -54,10 +54,10 @@ demo:
 | 参数 | 说明 | 类型 | 默认值 | 版本 |
 | --- | --- | --- | --- | --- |
 | className | 自定义类名 | string | - |  |
-| dropdownProps | 弹出下拉菜单的自定义配置 | [Dropdown](/components/dropdown-cn) | - |  |
+| dropdownProps | 弹出下拉菜单的自定义配置 | [Dropdown](/components/dropdown) | - |  |
 | href | 链接的目的地，不能和 `path` 共用 | string | - |  |
 | path | 拼接路径，每一层都会拼接前一个 `path` 信息。不能和 `href` 共用 | string | - |  |
-| menu | 菜单配置项 | [MenuProps](/components/menu-cn/#api) | - | 4.24.0 |
+| menu | 菜单配置项 | [MenuProps](/components/menu/#api) | - | 4.24.0 |
 | onClick | 单击事件 | (e:MouseEvent) => void | - |  |
 | title | 名称 | ReactNode | - | 5.3.0 |
 
@@ -74,6 +74,10 @@ const item = {
 | --------- | -------------- | ----------- | ------ | ----- |
 | type      | 标记为分隔符   | `separator` |        | 5.3.0 |
 | separator | 要显示的分隔符 | ReactNode   | `/`    | 5.3.0 |
+
+### 无障碍 {#accessibility}
+
+根节点 `nav` 默认使用当前语言包中的 `Breadcrumb.label` 作为无障碍名称（可通过 `aria-label` 或 `aria-labelledby` 覆盖）。使用 `items` 默认渲染时，若其他项未设置 `aria-current`，最后一项会带有 `aria-current="page"`；可以在最后一项上设置 `aria-current` 来修改或去除。使用 `itemRender` 时，请在自定义节点上自行设置 `aria-current`。
 
 ### 和 browserHistory 配合 {#use-with-browserhistory}
 
@@ -115,7 +119,7 @@ function itemRender(currentRoute, params, items, paths) {
   const isLast = currentRoute?.path === items[items.length - 1]?.path;
 
   return isLast ? (
-    <span>{currentRoute.title}</span>
+    <span aria-current="page">{currentRoute.title}</span>
   ) : (
     <Link to={`/${paths.join('/')}`}>{currentRoute.title}</Link>
   );
