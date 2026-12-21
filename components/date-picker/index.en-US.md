@@ -94,13 +94,13 @@ The following APIs are shared by DatePicker, RangePicker.
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| allowClear | Customize clear button | boolean \| { clearIcon?: ReactNode } | true | 5.8.0: Support object type | 6.4.0 |
+| allowClear | Whether to show a clear button | boolean \| [AllowClearConfig](#allowclearconfig) | true | - | 6.4.0 |
 | ~~bordered~~ | Whether has border style, please use `variant` instead | boolean | true | - | × |
 | className | The picker className | string | - |  | DatePicker: 5.7.0, RangePicker: 5.11.0 |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | DatePicker: 5.25.0, RangePicker: 5.25.0 |
 | dateRender | Custom rendering function for date cells, >= 5.4.0 use `cellRender` instead. | function(currentDate: dayjs, today: dayjs) => React.ReactNode | - | < 5.4.0 | × |
 | cellRender | Custom rendering function for picker cells | (current: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \| 'minute' \| 'second' \| 'meridiem' }) => React.ReactNode | - | 5.4.0 | × |
-| components | Custom panels | Record<Panel \| 'input', React.ComponentType> | - | 5.14.0 | × |
+| components | Custom panels, input, and footer buttons | [Components](#components) | - | 5.14.0 | × |
 | defaultOpen | Initial open state of picker | boolean | - |  | × |
 | disabled | Determine whether the DatePicker is disabled | boolean | false |  | × |
 | disabledDate | Specify the date that cannot be selected | (currentDate: dayjs, info: { from?: dayjs, type: Picker }) => boolean | - | `info`: 5.14.0 | × |
@@ -114,7 +114,7 @@ The following APIs are shared by DatePicker, RangePicker.
 | locale | Localization configuration | object | [default](https://github.com/ant-design/ant-design/blob/master/components/date-picker/locale/example.json) |  | × |
 | minDate | The minimum date, which also limits the range of panel switching | dayjs | - | 5.14.0 | × |
 | maxDate | The maximum date, which also limits the range of panel switching | dayjs | - | 5.14.0 | × |
-| mode | The picker panel mode（ [Cannot select year or month anymore?](/docs/react/faq#when-set-mode-to-datepickerrangepicker-cannot-select-year-or-month-anymore) ) | `time` \| `date` \| `month` \| `year` \| `decade` | - |  | × |
+| mode | The picker panel mode（ [Cannot select year or month anymore?](/docs/react/faq#mode-cannot-select-year-month) ) | `time` \| `date` \| `month` \| `year` \| `decade` | - |  | × |
 | needConfirm | Need click confirm button to trigger value change. Default `false` when `multiple` | boolean | - | 5.14.0 | × |
 | nextIcon | The custom next icon | ReactNode | - | 4.17.0 | × |
 | open | The open state of picker | boolean | - |  | × |
@@ -142,6 +142,30 @@ The following APIs are shared by DatePicker, RangePicker.
 | onPanelChange | Callback when picker panel mode is changed | function(value, mode) | - |  | × |
 | ~~onSelect~~ | Callback when a date is selected, please use `onCalendarChange` instead | function(value) | - | - | × |
 
+### Components
+
+`components` supports custom panel components keyed by panel type and an `input` component, as well as the following footer buttons. These options also apply to RangePicker, TimePicker, and TimePicker.RangePicker.
+
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
+| --- | --- | --- | --- | --- | --- |
+| nowButton | Custom Today/Now button | React.ComponentType<any> \| string | `button` | 6.7.0 | × |
+| okButton | Custom confirmation button | React.ComponentType<any> \| string | Small primary Button | 6.7.0 | × |
+
+Custom button components should forward `className`, `disabled`, `onClick`, and `children` to the rendered button, and use `type="button"` to avoid submitting a form.
+
+`components.button` is deprecated. It remains supported as a fallback for `components.okButton`, which takes precedence when both are provided. It does not customize the Today/Now button.
+
+### AllowClearConfig
+
+Fields that support global configuration use component values first, then global values, then defaults. `allowClear={true}` inherits global configuration; `disabled: false` and `tabIndex: 0` override global values.
+
+| Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
+| --- | --- | --- | --- | --- | --- |
+| clearIcon | Custom clear icon | ReactNode | - | - | 6.4.0 |
+| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.7.0 | 6.7.0 |
+| label | Accessible name of the clear button | string | Component locale text | 6.7.0 | 6.7.0 |
+| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |
+
 ### Common Methods
 
 | Name    | Description  | Version |
@@ -167,7 +191,7 @@ The following APIs are shared by DatePicker, RangePicker.
 | showWeek | Show week info when in DatePicker | boolean | false | 5.14.0 |
 | value | To set date | [dayjs](https://day.js.org/) | - |  |
 | onChange | Callback function, can be executed when the selected time is changing | function(date: dayjs \| null, dateString: string \| null) | - |  |
-| onOk | Callback when click ok button | function() | - |  |
+| onOk | Callback when click ok button | function(date: dayjs \| dayjs[]) | - |  |
 | onPanelChange | Callback function for panel changing | function(value, mode) | - |  |
 
 ### DatePicker\[picker=year]
@@ -279,7 +303,7 @@ Note: `type` is added in `5.14.0`.
 
 ### When set mode to DatePicker/RangePicker, cannot select year or month anymore? {#faq-mode-cannot-select}
 
-Please refer [FAQ](/docs/react/faq#when-set-mode-to-datepickerrangepicker-cannot-select-year-or-month-anymore)
+Please refer [FAQ](/docs/react/faq#mode-cannot-select-year-month)
 
 ### Why does the date picker switch to the date panel after selecting the year instead of the month panel? {#faq-year-to-date-panel}
 
@@ -293,9 +317,7 @@ Please refer [Use custom date library](/docs/react/use-custom-date-library#datep
 
 DatePicker default set `locale` as `en` in v4. You can config DatePicker `locale` prop or [ConfigProvider `locale`](/components/config-provider) prop instead.
 
-#### Date-related components locale is not working?
-
-See FAQ [Date-related-components-locale-is-not-working?](/docs/react/faq#date-related-components-locale-is-not-working)
+See FAQ [Date-related-components-locale-is-not-working?](/docs/react/faq#date-locale-not-working)
 
 ### How to modify start day of week? {#faq-week-start-day}
 

@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Показать',
     hide: 'Скрыть',
     sortable: 'сортируемый',
+    clear: 'Очистить',
   },
   Table: {
     filterTitle: 'Фильтр',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Сортировка',
     expand: 'Развернуть строку',
     collapse: 'Свернуть строку',
+    expandAll: 'Развернуть все строки',
+    collapseAll: 'Свернуть все строки',
     triggerDesc: 'Нажмите для сортировки по убыванию',
     triggerAsc: 'Нажмите для сортировки по возрастанию',
     cancelSort: 'Нажмите, чтобы отменить сортировку',
@@ -92,6 +95,9 @@ const localeValues: Locale = {
     copied: 'Скопировано',
     expand: 'Раскрыть',
     collapse: 'Свернуть',
+  },
+  Breadcrumb: {
+    label: 'Навигационная цепочка',
   },
   Carousel: {
     prevSlide: 'Предыдущий слайд',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Прозрачный',
     singleColor: 'Один цвет',
     gradientColor: 'Градиент',
+  },
+  Input: {
+    otpCell: 'Символ ${index} из ${total}',
   },
 };
 

@@ -11,15 +11,34 @@ import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 import Form from '../../form';
 import Input from '../../input';
-import deDE from '../../locale/de_DE';
 import zhCN from '../../locale/zh_CN';
 import Space from '../../space';
+import theme from '../../theme';
 import type { AntTreeNodeProps } from '../../tree';
 
 describe('TreeSelect', () => {
   focusTest(TreeSelect, { refFocus: true });
   mountTest(TreeSelect);
   rtlTest(TreeSelect);
+
+  it('keeps the dark scrollbar color with a custom prefixCls', () => {
+    const treeData = [{ value: 'leaf', title: 'Leaf' }];
+    const { container } = render(
+      <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
+        <TreeSelect open treeData={treeData} />
+        <TreeSelect open prefixCls="demo-select" treeData={treeData} />
+      </ConfigProvider>,
+    );
+
+    const getScrollbarColor = (prefix: string) =>
+      getComputedStyle(container.querySelector(`.${prefix}-tree`)!).getPropertyValue(
+        '--rc-virtual-list-scrollbar-bg',
+      );
+    const defaultColor = getScrollbarColor('ant-select');
+
+    expect(defaultColor).toBeTruthy();
+    expect(getScrollbarColor('demo-select')).toBe(defaultColor);
+  });
 
   describe('TreeSelect Custom Icons', () => {
     it('should support customized icons', () => {
@@ -61,6 +80,18 @@ describe('TreeSelect', () => {
     const content = 'notFoundContent';
     const { container } = render(<TreeSelect treeIcon open notFoundContent={content} />);
     expect(container.querySelector('.ant-select-empty')?.innerHTML).toBe(content);
+  });
+
+  it('should pass TreeSelect to ConfigProvider renderEmpty', () => {
+    const renderEmpty = jest.fn((name) => name === 'TreeSelect' && <span>tree empty</span>);
+    const { container } = render(
+      <ConfigProvider renderEmpty={renderEmpty}>
+        <TreeSelect open treeData={[]} />
+      </ConfigProvider>,
+    );
+
+    expect(renderEmpty).toHaveBeenCalledWith('TreeSelect');
+    expect(container.querySelector('.ant-select-empty')).toHaveTextContent('tree empty');
   });
 
   it('legacy popupClassName', () => {
@@ -464,17 +495,6 @@ describe('TreeSelect', () => {
         'aria-label',
         zhCN.global?.clear,
       );
-    });
-
-    it('should fall back to English for locales that do not translate `clear`', () => {
-      expect(deDE.global).not.toHaveProperty('clear');
-
-      const { container } = render(
-        <ConfigProvider locale={deDE}>
-          <TreeSelect {...props} allowClear />
-        </ConfigProvider>,
-      );
-      expect(container.querySelector('.ant-select-clear')).toHaveAttribute('aria-label', 'Clear');
     });
 
     it('should prefer a custom label from allowClear over the locale', () => {

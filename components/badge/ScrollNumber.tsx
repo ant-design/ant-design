@@ -2,7 +2,7 @@ import * as React from 'react';
 import { clsx } from 'clsx';
 
 import { cloneElement } from '../_util/reactNode';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import SingleNumber from './SingleNumber';
 
 export interface ScrollNumberProps {
@@ -15,11 +15,6 @@ export interface ScrollNumberProps {
   style?: React.CSSProperties;
   title?: string | number | null;
   show: boolean;
-}
-
-export interface ScrollNumberState {
-  animateStarted?: boolean;
-  count?: string | number | null;
 }
 
 const ScrollNumber = React.forwardRef<HTMLElement, ScrollNumberProps>((props, ref) => {

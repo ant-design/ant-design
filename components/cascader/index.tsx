@@ -10,7 +10,7 @@ import RcCascader from '@rc-component/cascader';
 import { omit } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { useZIndex } from '../_util/hooks';
+import { useAllowClear, useZIndex } from '../_util/hooks';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { isNumber, isPlainObject, isString } from '../_util/is';
@@ -20,9 +20,8 @@ import genPurePanel from '../_util/PurePanel';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
 import type { Variant } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
@@ -37,7 +36,7 @@ import useSelectStyle from '../select/style';
 import useSelectIcons from '../select/useIcons';
 import usePopupRender from '../select/usePopupRender';
 import useShowArrow from '../select/useShowArrow';
-import { useCompactItemContext } from '../space/Compact';
+import { useCompactItemContext } from '../space/CompactContext';
 import useBase from './hooks/useBase';
 import useCheckable from './hooks/useCheckable';
 import useIcons from './hooks/useIcons';
@@ -222,7 +221,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     expandIcon,
     placement,
     showSearch,
-    allowClear = true,
+    allowClear,
     notFoundContent,
     direction,
     getPopupContainer,
@@ -262,6 +261,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     expandIcon: contextExpandIcon,
     loadingIcon: contextLoadingIcon,
     clearIcon: contextClearIcon,
+    allowClear: contextAllowClear,
     removeIcon: contextRemoveIcon,
     suffix: contextSuffix,
     suffixIcon: contextSuffixIcon,
@@ -376,14 +376,8 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
   // ===================== Icons =====================
   const mergedCustomSuffix = customSuffix !== undefined ? customSuffix : customSuffixIcon;
   const showSuffix = useShowArrow(mergedCustomSuffix, showArrow);
-  const {
-    suffix: mergedSuffix,
-    removeIcon: mergedRemoveIcon,
-    clearIcon: mergedClearIcon,
-  } = useSelectIcons({
+  const { suffix: mergedSuffix, removeIcon: mergedRemoveIcon } = useSelectIcons({
     ...props,
-    clearIcon,
-    contextClearIcon,
     removeIcon,
     contextRemoveIcon,
     loadingIcon: mergedLoadingIcon,
@@ -396,7 +390,6 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     showSuffix,
     multiple,
     prefixCls,
-    componentName: 'Cascader',
   });
 
   // ===================== Placement =====================
@@ -407,11 +400,15 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     return isRtl ? 'bottomRight' : 'bottomLeft';
   }, [placement, isRtl]);
 
-  const mergedAllowClear = allowClear && {
-    clearIcon: mergedClearIcon,
-    label: locale.clear,
-    ...(typeof allowClear !== 'boolean' ? allowClear : {}),
-  };
+  const mergedAllowClear = useAllowClear({
+    allowClear,
+    contextAllowClear,
+    defaultAllowClear: true,
+    clearIcon,
+    contextClearIcon,
+    defaultLabel: locale.clear,
+    componentName: 'Cascader',
+  });
 
   // =========== Merged Props for Semantic ==========
   const mergedProps: CascaderProps<any> = {

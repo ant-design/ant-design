@@ -6,10 +6,9 @@ import { MessagePort } from 'node:worker_threads';
 import '@testing-library/jest-dom/vitest';
 
 import React from 'react';
-import { toHaveNoViolations } from 'jest-axe';
 import type { DOMWindow } from 'jsdom';
 import format, { plugins } from 'pretty-format';
-import { expect, vi } from 'vitest';
+import { afterAll, expect, vi } from 'vitest';
 
 // 关闭动态 hash，避免版本变化影响 snapshot
 import { defaultConfig } from './components/theme/internal';
@@ -87,6 +86,7 @@ const jestShim: any = {
   fn: vi.fn,
   spyOn: vi.spyOn,
   mock: vi.mock,
+  mocked: vi.mocked,
   unmock: vi.unmock,
   doMock: vi.doMock,
   clearAllMocks: vi.clearAllMocks,
@@ -100,6 +100,7 @@ const jestShim: any = {
   runAllTimers: vi.runAllTimers,
   runOnlyPendingTimers: vi.runOnlyPendingTimers,
   clearAllTimers: vi.clearAllTimers,
+  getTimerCount: vi.getTimerCount,
   setSystemTime: vi.setSystemTime,
   getRealSystemTime: vi.getRealSystemTime,
   requireActual,
@@ -156,17 +157,16 @@ export function fillWindowEnv(window: Window | DOMWindow) {
     win.dispatchEvent(new Event('resize'));
   };
   win.scrollTo = () => {};
-  if (!win.matchMedia) {
-    Object.defineProperty(win, 'matchMedia', {
-      writable: true,
-      configurable: true,
-      value: vi.fn((query: string) => ({
-        matches: query.includes('max-width'),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      })),
-    });
-  }
+  // 即使 jsdom 提供了 matchMedia，也保持测试默认使用 xs 断点。
+  Object.defineProperty(win, 'matchMedia', {
+    writable: true,
+    configurable: true,
+    value: vi.fn((query: string) => ({
+      matches: query.includes('max-width'),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })),
+  });
   win.AnimationEvent = win.AnimationEvent || (win.Event as any);
   win.TransitionEvent = win.TransitionEvent || (win.Event as any);
   Object.defineProperty(win, 'TextEncoder', { writable: true, value: util.TextEncoder });
@@ -208,8 +208,26 @@ if (typeof window !== 'undefined') {
 global.requestAnimationFrame = global.requestAnimationFrame || (global.setTimeout as any);
 global.cancelAnimationFrame = global.cancelAnimationFrame || (global.clearTimeout as any);
 
-if (typeof MessageChannel === 'undefined') {
-  (global as any).MessageChannel = class {
+// jsdom 的 window.close() 无法清理 Vitest 保留的 Node 定时器，补齐文件结束时的清理。
+const realSetTimeout = globalThis.setTimeout;
+const realClearTimeout = globalThis.clearTimeout;
+const timeouts = new Set<ReturnType<typeof setTimeout>>();
+vi.stubGlobal('setTimeout', (...args: Parameters<typeof setTimeout>) => {
+  const timeout = realSetTimeout(...args);
+  timeouts.add(timeout);
+  return timeout;
+});
+afterAll(() => {
+  timeouts.forEach((timeout) => {
+    realClearTimeout(timeout);
+  });
+  timeouts.clear();
+});
+
+// Vitest 保留 Node 的原生 MessageChannel；使用定时器替身以便随测试环境一起清理。
+vi.stubGlobal(
+  'MessageChannel',
+  class {
     port1: any;
     port2: any;
     constructor() {
@@ -233,8 +251,8 @@ if (typeof MessageChannel === 'undefined') {
       this.port1 = port1;
       this.port2 = port2;
     }
-  };
-}
+  },
+);
 
 // Mock useId 返回稳定 id（snapshot 稳定）
 vi.mock('react', async () => {
@@ -266,7 +284,7 @@ if (global.HTMLElement) {
 
 /* -------------------------------------------------------------------------- */
 /* setupAfterEnv：snapshot serializer（来自 setupAfterEnv.ts）                  */
-/* jest-dom / axe / defaultConfig 已在文件顶部 import。                         */
+/* jest-dom / defaultConfig 已在文件顶部 import。                               */
 /* -------------------------------------------------------------------------- */
 
 type SnapshotTarget = HTMLElement | DocumentFragment | HTMLCollection | NodeList | Node[];
@@ -324,5 +342,3 @@ expect.addSnapshotSerializer({
     return formatHTML((children.length > 1 ? children : children[0]) as SnapshotTarget);
   },
 });
-
-expect.extend(toHaveNoViolations as any);

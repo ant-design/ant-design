@@ -36,6 +36,7 @@ const ActionButton: React.FC<ActionButtonProps> = (props) => {
     quitOnNullishReturnValue,
     actionFn,
   } = props;
+  const { onClick: buttonOnClick, ...restButtonProps } = buttonProps || {};
 
   const clickedRef = React.useRef<boolean>(false);
   const buttonRef = React.useRef<HTMLButtonElement | HTMLAnchorElement>(null);
@@ -92,27 +93,36 @@ const ActionButton: React.FC<ActionButtonProps> = (props) => {
     clickedRef.current = true;
     if (!actionFn) {
       onInternalClose();
+      buttonOnClick?.(e);
       return;
     }
     let returnValueOfOnOk: PromiseLike<any>;
-    if (emitEvent) {
-      returnValueOfOnOk = actionFn(e);
-      if (quitOnNullishReturnValue && !isThenable(returnValueOfOnOk)) {
+    try {
+      if (emitEvent) {
+        returnValueOfOnOk = actionFn(e);
+        if (quitOnNullishReturnValue && !isThenable(returnValueOfOnOk)) {
+          clickedRef.current = false;
+          onInternalClose(e);
+          buttonOnClick?.(e);
+          return;
+        }
+      } else if (actionFn.length) {
+        returnValueOfOnOk = actionFn(close);
+        // https://github.com/ant-design/ant-design/issues/23358
         clickedRef.current = false;
-        onInternalClose(e);
-        return;
+      } else {
+        returnValueOfOnOk = actionFn();
+        if (!isThenable(returnValueOfOnOk)) {
+          onInternalClose();
+          buttonOnClick?.(e);
+          return;
+        }
       }
-    } else if (actionFn.length) {
-      returnValueOfOnOk = actionFn(close);
-      // https://github.com/ant-design/ant-design/issues/23358
+    } catch (error) {
       clickedRef.current = false;
-    } else {
-      returnValueOfOnOk = actionFn();
-      if (!isThenable(returnValueOfOnOk)) {
-        onInternalClose();
-        return;
-      }
+      throw error;
     }
+    buttonOnClick?.(e);
     handlePromiseOnOk(returnValueOfOnOk);
   };
 
@@ -122,7 +132,7 @@ const ActionButton: React.FC<ActionButtonProps> = (props) => {
       onClick={onClick}
       loading={loading}
       prefixCls={prefixCls}
-      {...buttonProps}
+      {...restButtonProps}
       ref={buttonRef}
     >
       {children}
