@@ -533,6 +533,7 @@ type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
 | warnings   | 警告信息         | string\[]                |
 | name       | 字段名称         | [NamePath](#namepath)\[] |
 | touched    | 是否被用户操作过 | boolean                  |
+| validated  | 是否已完成校验   | boolean                  |
 | validating | 是否正在校验     | boolean                  |
 | value      | 字段对应值       | any                      |
 
