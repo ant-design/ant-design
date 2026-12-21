@@ -102,6 +102,7 @@ const Pagination: React.FC<PaginationProps> = (props) => {
   const {
     getPrefixCls,
     direction,
+    align: contextAlign,
     showSizeChanger: contextShowSizeChangerConfig,
     className: contextClassName,
     style: contextStyle,
@@ -121,8 +122,10 @@ const Pagination: React.FC<PaginationProps> = (props) => {
   const [inputVariant, enableInputVariantCls] = useVariant('input');
 
   // =========== Merged Props for Semantic ==========
+  const mergedAlign = align ?? contextAlign;
   const mergedProps: PaginationProps = {
     ...props,
+    align: mergedAlign,
     size: mergedSize,
   };
 
@@ -278,7 +281,7 @@ const Pagination: React.FC<PaginationProps> = (props) => {
 
   const extendedClassName = clsx(
     {
-      [`${prefixCls}-${align}`]: !!align,
+      [`${prefixCls}-${mergedAlign}`]: !!mergedAlign,
       [`${prefixCls}-${mergedSize}`]: mergedSize,
       [`${prefixCls}-${inputVariant}`]: enableInputVariantCls && inputVariant !== 'outlined',
       /** @deprecated Should be removed in v7 */

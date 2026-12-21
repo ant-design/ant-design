@@ -16,7 +16,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*WM86SrBC8TsAAA
 
 <!-- prettier-ignore -->
 <code src="./demo/basic.tsx">Basic</code>
-<code src="./demo/align.tsx" version="5.19.0">Align</code>
+<code src="./demo/align.tsx" version="6.8.0">Align</code>
 <code src="./demo/more.tsx">More</code>
 <code src="./demo/changer.tsx">Changer</code>
 <code src="./demo/jump.tsx">Jumper</code>
@@ -42,7 +42,7 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| align | Align | start \| center \| end | - | 5.19.0 | × |
+| align | Horizontal alignment of the pagination controls | `start` \| `center` \| `end` | - | 5.19.0 | 6.8.0 |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | components | Customize internal components | { sizeChanger?: React.ComponentType } | - | 6.6.0 | × |
 | current | Current page number | number | - |  | × |

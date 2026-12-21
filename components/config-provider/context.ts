@@ -351,7 +351,7 @@ export type FloatButtonGroupConfig = ComponentStyleConfig &
 export type PaginationConfig = ComponentStyleConfig &
   Pick<
     PaginationProps,
-    'showSizeChanger' | 'totalBoundaryShowSizeChanger' | 'classNames' | 'styles'
+    'align' | 'showSizeChanger' | 'totalBoundaryShowSizeChanger' | 'classNames' | 'styles'
   >;
 
 export type ProgressConfig = ComponentStyleConfig & Pick<ProgressProps, 'classNames' | 'styles'>;

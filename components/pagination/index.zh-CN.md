@@ -17,7 +17,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*WM86SrBC8TsAAA
 
 <!-- prettier-ignore -->
 <code src="./demo/basic.tsx">基本</code>
-<code src="./demo/align.tsx" version="5.19.0">方向</code>
+<code src="./demo/align.tsx" version="6.8.0">对齐方式</code>
 <code src="./demo/more.tsx">更多</code>
 <code src="./demo/changer.tsx">改变</code>
 <code src="./demo/jump.tsx">跳转</code>
@@ -43,7 +43,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*WM86SrBC8TsAAA
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| align | 对齐方式 | start \| center \| end | - | 5.19.0 | × |
+| align | 分页器的水平对齐方式 | `start` \| `center` \| `end` | - | 5.19.0 | 6.8.0 |
 | classNames | 自定义组件内部各语义化结构的类名。支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | components | 自定义内部组件 | { sizeChanger?: React.ComponentType } | - | 6.6.0 | × |
 | current | 当前页数 | number | - |  | × |
