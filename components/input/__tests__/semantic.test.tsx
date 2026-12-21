@@ -307,3 +307,34 @@ describe('Input.Semantic', () => {
     expectSemanticRootStylePriority(container.querySelector('.ant-otp'));
   });
 });
+
+describe('Input semantic inherited props', () => {
+  const sizeClassNames = ({ props }: { props: { size?: string } }) => ({
+    root: `semantic-size-${props.size}`,
+  });
+
+  it.each([
+    ['Input.TextArea', <Input.TextArea key="textarea" classNames={sizeClassNames} />],
+    ['Input.Search', <Input.Search key="search" classNames={sizeClassNames} />],
+    ['Input.OTP', <Input.OTP key="otp" classNames={sizeClassNames} />],
+  ])('%s receives the size inherited from ConfigProvider', (_, node) => {
+    const { container } = render(<ConfigProvider componentSize="large">{node}</ConfigProvider>);
+
+    expect(container.querySelector('.semantic-size-large')).toBeTruthy();
+    expect(container.querySelector('.semantic-size-undefined')).toBeFalsy();
+  });
+
+  const disabledClassNames = ({ props }: { props: { disabled?: boolean } }) => ({
+    root: props.disabled ? 'semantic-disabled' : 'semantic-enabled',
+  });
+
+  it.each([
+    ['Input.TextArea', <Input.TextArea key="textarea" classNames={disabledClassNames} />],
+    ['Input.Search', <Input.Search key="search" classNames={disabledClassNames} />],
+  ])('%s receives the disabled state inherited from ConfigProvider', (_, node) => {
+    const { container } = render(<ConfigProvider componentDisabled>{node}</ConfigProvider>);
+
+    expect(container.querySelector('.semantic-disabled')).toBeTruthy();
+    expect(container.querySelector('.semantic-enabled')).toBeFalsy();
+  });
+});

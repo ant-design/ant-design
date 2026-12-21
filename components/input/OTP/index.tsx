@@ -151,10 +151,14 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   const prefixCls = getPrefixCls('otp', customizePrefixCls);
   const [variant] = useVariant('otp', customizeVariant, undefined, 'input');
 
+  // ========================= Size =========================
+  const mergedSize = useSize((ctx) => customSize ?? ctx);
+
   const mergedProps: OTPProps = {
     ...props,
     length,
     variant,
+    size: mergedSize,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -181,9 +185,6 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   // ========================= Root =========================
   // Style
   const [hashId, cssVarCls] = useStyle(prefixCls);
-
-  // ========================= Size =========================
-  const mergedSize = useSize((ctx) => customSize ?? ctx);
 
   // ======================== Status ========================
   const formContext = React.useContext(FormItemInputContext);
