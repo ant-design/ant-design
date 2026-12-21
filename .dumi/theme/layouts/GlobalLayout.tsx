@@ -131,7 +131,11 @@ const GlobalLayout: React.FC = () => {
 
   // 同步颜色模式给 dumi，代码高亮主题会跟随站点亮暗模式切换
   useEffect(() => {
-    setDumiPrefersColor(resolvedTheme);
+    try {
+      setDumiPrefersColor(resolvedTheme);
+    } catch {
+      // dumi 会先写入 localStorage 再更新内部状态，存储不可用时忽略这次同步
+    }
   }, [resolvedTheme, setDumiPrefersColor]);
 
   // 主题初始化
