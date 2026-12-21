@@ -64,6 +64,12 @@ export default defineConfig({
     // to avoid generate routes for .dumi/pages/index/components/xx
     exclude: [/index\/components\//],
   },
+  themeConfig: {
+    codeHighlight: {
+      light: 'github',
+      dark: 'nightOwl',
+    },
+  },
   ssr:
     process.env.NODE_ENV === 'production'
       ? {
