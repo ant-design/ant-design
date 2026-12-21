@@ -77,6 +77,14 @@ export default () => (
 );
 ```
 
+### 方法 {#methods}
+
+| 名称          | 说明                   | 参数 | 版本   |
+| ------------- | ---------------------- | ---- | ------ |
+| forceAlign    | 强制重新计算弹层位置   | -    | 5.3.0  |
+| nativeElement | 包裹触发节点的原生元素 | -    | 5.17.3 |
+| popupElement  | 弹层的根 DOM 元素      | -    | 5.24.0 |
+
 ## Semantic DOM
 
 <code src="./demo/_semantic.tsx" simplify="true"></code>

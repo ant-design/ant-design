@@ -75,6 +75,14 @@ export default () => (
 );
 ```
 
+### Methods
+
+| Name          | Description                                    | Parameters | Version |
+| ------------- | ---------------------------------------------- | ---------- | ------- |
+| forceAlign    | Force recalculate the position of the popup    | -          | 5.3.0   |
+| nativeElement | The native element of the wrapped trigger node | -          | 5.17.3  |
+| popupElement  | The root DOM element of the popup              | -          | 5.24.0  |
+
 ## Semantic DOM
 
 <code src="./demo/_semantic.tsx" simplify="true"></code>
