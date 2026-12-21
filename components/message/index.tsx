@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { render } from '@rc-component/util';
 
+import { isPlainObject } from '../_util/is';
 import { AppConfigContext } from '../app/context';
 import ConfigProvider, { ConfigContext, globalConfig, warnContext } from '../config-provider';
 import type {
@@ -74,8 +75,10 @@ function getGlobalContext() {
     stack,
     transitionName,
     pauseOnHover,
-    classNames,
-    styles,
+    // Function form is resolved per message in `open()` through the global config
+    // merge, so the holder should only get plain objects.
+    classNames: isPlainObject(classNames) ? classNames : undefined,
+    styles: isPlainObject(styles) ? styles : undefined,
   };
 }
 

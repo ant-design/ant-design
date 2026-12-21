@@ -404,4 +404,37 @@ describe('message.config', () => {
       styles: undefined,
     });
   });
+
+  it('should not call a function-form classNames config for the static shortcut methods', async () => {
+    document.body.innerHTML = '';
+    actDestroy();
+    const spy = jest.fn(() => ({}));
+    message.config({ classNames: spy });
+
+    message.info('bamboo');
+    await awaitPromise();
+    expect(spy).not.toHaveBeenCalled();
+    expect(document.querySelector('.ant-message-notice')).toBeTruthy();
+
+    message.config({ classNames: undefined });
+  });
+
+  it('should keep resolving a function-form classNames config per message for message.open', async () => {
+    document.body.innerHTML = '';
+    actDestroy();
+    const seen: unknown[] = [];
+    message.config({
+      classNames: ({ props }) => {
+        seen.push(props.content);
+        return {};
+      },
+    });
+
+    message.open({ content: 'bamboo' });
+    await awaitPromise();
+    expect(seen).toEqual(['bamboo']);
+    expect(document.querySelector('.ant-message-notice')).toBeTruthy();
+
+    message.config({ classNames: undefined });
+  });
 });
