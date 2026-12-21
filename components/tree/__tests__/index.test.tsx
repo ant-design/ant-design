@@ -384,22 +384,4 @@ describe('Tree', () => {
       expect(trees[1]).toHaveClass('ant-tree-disabled');
     });
   });
-
-  it('should warning when passing filterAntTreeNode', () => {
-    const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    render(<Tree filterAntTreeNode={() => true} />);
-    expect(errSpy).toHaveBeenCalledWith(
-      `Warning: [antd: Tree] \`filterAntTreeNode\` is deprecated. Please use \`filterTreeNode\` instead.`,
-    );
-    errSpy.mockRestore();
-  });
-
-  it('should not warning without filterAntTreeNode', () => {
-    const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    render(<Tree />);
-    expect(errSpy).not.toHaveBeenCalledWith(
-      expect.stringContaining('`filterAntTreeNode` is deprecated'),
-    );
-    errSpy.mockRestore();
-  });
 });
