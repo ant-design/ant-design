@@ -151,13 +151,17 @@ describe('AutoComplete semantic merged props', () => {
   it('prefers its own props over the inherited ones', () => {
     const { container } = render(
       <ConfigProvider componentSize="large" componentDisabled variant="filled">
-        <AutoComplete
-          {...semanticProps}
-          size="small"
-          disabled={false}
-          status="warning"
-          variant="borderless"
-        />
+        <Form.Item validateStatus="error">
+          <Space.Compact size="middle">
+            <AutoComplete
+              {...semanticProps}
+              size="small"
+              disabled={false}
+              status="warning"
+              variant="borderless"
+            />
+          </Space.Compact>
+        </Form.Item>
       </ConfigProvider>,
     );
 
