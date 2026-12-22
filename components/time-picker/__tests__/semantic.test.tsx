@@ -75,4 +75,36 @@ describe('TimePicker.Semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-picker'));
   });
+
+  it.each(['large', 'small'] as const)(
+    'should pass inherited %s size to semantic functions',
+    (size) => {
+      const { container } = render(
+        <ConfigProvider componentSize={size}>
+          <TimePicker classNames={({ props }) => ({ root: `semantic-size-${props.size}` })} />
+        </ConfigProvider>,
+      );
+
+      const root = container.querySelector('.ant-picker');
+      expect(root).toHaveClass(`ant-picker-${size}`);
+      expect(root).toHaveClass(`semantic-size-${size}`);
+      expect(root).not.toHaveClass('semantic-size-undefined');
+    },
+  );
+
+  it('should pass inherited disabled to semantic functions', () => {
+    const { container } = render(
+      <ConfigProvider componentDisabled>
+        <TimePicker
+          classNames={({ props }) => ({
+            root: props.disabled ? 'semantic-disabled' : 'semantic-enabled',
+          })}
+        />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('input')).toBeDisabled();
+    expect(container.querySelector('.ant-picker')).toHaveClass('semantic-disabled');
+    expect(container.querySelector('.ant-picker')).not.toHaveClass('semantic-enabled');
+  });
 });
