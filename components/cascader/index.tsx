@@ -139,6 +139,8 @@ const defaultSearchRender: SearchConfig['render'] = (inputValue, path, prefixCls
   return optionList;
 };
 
+export type MultipleObject = { checkStrictly?: boolean };
+
 export interface CascaderProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,
@@ -201,7 +203,8 @@ export type CascaderAutoProps<
   ValueField extends keyof OptionType = keyof OptionType,
 > =
   | (CascaderProps<OptionType, ValueField> & { multiple?: false })
-  | (CascaderProps<OptionType, ValueField, true> & { multiple: true });
+  | (CascaderProps<OptionType, ValueField, true> & { multiple: true })
+  | (Omit<CascaderProps<OptionType, ValueField, true>, 'multiple'> & { multiple: MultipleObject });
 
 export interface CascaderRef {
   focus: () => void;
@@ -246,11 +249,18 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     loadingIcon,
     clearIcon,
     removeIcon,
+    checkStrictly: topCheckStrictly,
     suffix: customSuffix,
     suffixIcon: customSuffixIcon,
     ...restProps
   } = props;
 
+  // =================== Multiple ====================
+  const multipleObj = isPlainObject(multiple) ? (multiple as MultipleObject) : undefined;
+  const mergedMultiple = !!multiple;
+  // Explicit `multiple.checkStrictly` takes priority (including `false`),
+  // falling back to the legacy top-level `checkStrictly` for compatibility.
+  const checkStrictly = multipleObj?.checkStrictly ?? topCheckStrictly;
   const [locale] = useLocale('global');
 
   const {
@@ -306,6 +316,13 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
       !('showArrow' in props),
       'deprecated',
       '`showArrow` is deprecated which will be removed in next major version. It will be a default behavior, you can hide it by setting `suffix` to null.',
+    );
+
+    // `showCheckedStrategy` is ignored when `checkStrictly` is enabled
+    warning(
+      !(checkStrictly && 'showCheckedStrategy' in props),
+      'usage',
+      '`showCheckedStrategy` is ignored when `checkStrictly` is enabled.',
     );
   }
 
@@ -373,7 +390,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
   });
 
   // =================== Multiple ====================
-  const checkable = useCheckable(cascaderPrefixCls, multiple);
+  const checkable = useCheckable(cascaderPrefixCls, mergedMultiple);
 
   // ===================== Icons =====================
   const mergedCustomSuffix = customSuffix !== undefined ? customSuffix : customSuffixIcon;
@@ -390,7 +407,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     hasFeedback,
     feedbackIcon,
     showSuffix,
-    multiple,
+    multiple: mergedMultiple,
     prefixCls,
   });
 
@@ -499,6 +516,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
       removeIcon={mergedRemoveIcon}
       loadingIcon={mergedLoadingIcon}
       checkable={checkable}
+      checkStrictly={checkStrictly || undefined}
       popupClassName={mergedPopupClassName}
       popupPrefixCls={customizePrefixCls || cascaderPrefixCls}
       popupStyle={{ ...mergedPopupStyle, zIndex }}
