@@ -93,7 +93,7 @@ demo:
 
 ## Ref
 
-| 名称 | 说明 | 参数 | 版本 |
+| 名称 | 说明 | 类型 | 版本 |
 | --- | --- | --- | --- |
 | blur() | 移除焦点 | - |  |
 | focus() | 获取焦点 | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | cursor - 5.22.0 |
