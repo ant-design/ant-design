@@ -4,6 +4,7 @@ import { render } from '@testing-library/react';
 import ConfigProvider from '../../config-provider';
 import Input from '../../input';
 import arEG from '../ar_EG';
+import azAZ from '../az_AZ';
 import bgBG from '../bg_BG';
 import byBY from '../by_BY';
 import caES from '../ca_ES';
@@ -52,6 +53,7 @@ import zhTW from '../zh_TW';
 
 const locales: Array<[string, Record<string, any>]> = [
   ['ar_EG', arEG],
+  ['az_AZ', azAZ],
   ['bg_BG', bgBG],
   ['by_BY', byBY],
   ['ca_ES', caES],
