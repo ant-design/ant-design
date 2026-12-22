@@ -2,7 +2,7 @@ import * as React from 'react';
 import type { CSSProperties } from 'react';
 import { CSSMotionList } from '@rc-component/motion';
 import ResizeObserver from '@rc-component/resize-observer';
-import { composeRef, isEqual, useLayoutEffect } from '@rc-component/util';
+import { composeRef, isEqual, omit, useLayoutEffect } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { HTMLAriaDataAttributes } from '../_util/aria-data-attrs';
@@ -241,7 +241,7 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
   return (
     <ResizeObserver onResize={collectItemSize}>
       <div
-        {...restProps}
+        {...omit(restProps, ['dangerouslySetInnerHTML' as any])}
         ref={containerRef}
         className={clsx(
           prefixCls,

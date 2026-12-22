@@ -223,6 +223,13 @@ describe('Masonry', () => {
     expect(onClick).toHaveBeenCalled();
   });
 
+  it('should not pass dangerouslySetInnerHTML to root element', () => {
+    const props = { dangerouslySetInnerHTML: { __html: 'test' } } as MasonryProps;
+    const { container } = render(<Masonry {...props} />);
+
+    expect(container.querySelector('.ant-masonry')).not.toHaveTextContent('test');
+  });
+
   it.each(['load', 'error'] as const)(
     'should relayout and call user handler on image %s',
     async (type) => {
