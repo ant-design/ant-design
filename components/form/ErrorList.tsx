@@ -4,6 +4,7 @@ import CSSMotion, { CSSMotionList } from '@rc-component/motion';
 import { isNonNullable } from '@rc-component/util';
 import { clsx } from 'clsx';
 
+import { isString } from '../_util/is';
 import initCollapseMotion from '../_util/motion';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import { FormContext, FormItemPrefixContext } from './context';
@@ -26,7 +27,7 @@ function toErrorEntity(
   index = 0,
 ): ErrorEntity {
   return {
-    key: typeof error === 'string' ? error : `${prefix}-${index}`,
+    key: `${prefix}-${isString(error) ? error : index}`,
     error,
     errorStatus,
   };
