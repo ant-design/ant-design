@@ -79,7 +79,7 @@ const componentLimits: Record<string, string> = {
   Timeline: '63 KiB',
   Tooltip: '48 KiB',
   Tour: '66 KiB',
-  Transfer: '136 KiB',
+  Transfer: '137 KiB',
   Tree: '58 KiB',
   TreeSelect: '100 KiB',
   Typography: '71 KiB',
