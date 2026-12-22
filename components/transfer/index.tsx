@@ -193,6 +193,14 @@ export interface TransferRef {
   nativeElement: HTMLDivElement;
 }
 
+function hasEnabledSelection(items: TransferItem[], keys: TransferKey[]) {
+  if (!keys.length) {
+    return false;
+  }
+  const selected = new Set(keys);
+  return items.some(({ key, disabled }) => isNonNullable(key) && selected.has(key) && !disabled);
+}
+
 const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
   props: TransferProps<RecordType>,
   ref: React.ForwardedRef<TransferRef>,
@@ -529,13 +537,8 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
   const mergedStatus = getMergedStatus(status, customStatus);
   const mergedPagination = !children && pagination;
 
-  const leftActive = rightDataSource.some(
-    (data) => isNonNullable(data.key) && targetSelectedKeys.includes(data.key) && !data.disabled,
-  );
-
-  const rightActive = leftDataSource.some(
-    (data) => isNonNullable(data.key) && sourceSelectedKeys.includes(data.key) && !data.disabled,
-  );
+  const leftActive = hasEnabledSelection(rightDataSource, targetSelectedKeys);
+  const rightActive = hasEnabledSelection(leftDataSource, sourceSelectedKeys);
 
   // ====================== Styles ======================
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
