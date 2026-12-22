@@ -5,6 +5,7 @@ import ResizeObserver from '@rc-component/resize-observer';
 import { composeRef, isEqual, useLayoutEffect } from '@rc-component/util';
 import { clsx } from 'clsx';
 
+import type { HTMLAriaDataAttributes } from '../_util/aria-data-attrs';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { isNumber } from '../_util/is';
@@ -41,7 +42,9 @@ export type MasonrySemanticType = {
 
 export type MasonrySemanticAllType = GenerateSemantic<MasonrySemanticType, MasonryProps>;
 
-export interface MasonryProps<ItemDataType = any> extends React.HTMLAttributes<HTMLDivElement> {
+export interface MasonryProps<ItemDataType = any>
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'dangerouslySetInnerHTML'>,
+    HTMLAriaDataAttributes {
   // Style
   prefixCls?: string;
   className?: string;

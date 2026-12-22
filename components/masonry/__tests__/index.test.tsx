@@ -206,9 +206,13 @@ describe('Masonry', () => {
 
   it('should pass native attributes to root element', () => {
     const onClick = jest.fn();
-    const { container } = render(
-      <Masonry id="masonry" data-testid="masonry" aria-label="masonry" onClick={onClick} />,
-    );
+    const props: MasonryProps = {
+      id: 'masonry',
+      'data-testid': 'masonry',
+      'aria-label': 'masonry',
+      onClick,
+    };
+    const { container } = render(<Masonry {...props} />);
 
     const root = container.querySelector('.ant-masonry')!;
     expect(root).toHaveAttribute('id', 'masonry');
@@ -218,6 +222,39 @@ describe('Masonry', () => {
     fireEvent.click(root);
     expect(onClick).toHaveBeenCalled();
   });
+
+  it.each(['load', 'error'] as const)(
+    'should relayout and call user handler on image %s',
+    async (type) => {
+      const onLoad = jest.fn();
+      const onError = jest.fn();
+      const { container } = render(
+        <Masonry
+          columns={1}
+          items={[{ key: 0, data: 100 }]}
+          itemRender={({ data }) => (
+            <div className="bamboo" data-height={data}>
+              <img alt="" />
+            </div>
+          )}
+          onLoad={onLoad}
+          onError={onError}
+        />,
+      );
+      await resizeMasonry();
+
+      const root = container.querySelector('.ant-masonry')!;
+      expect(root).toHaveStyle({ height: '100px' });
+
+      container.querySelector('.bamboo')!.setAttribute('data-height', '200');
+      fireEvent[type](container.querySelector('img')!);
+      await waitFakeTimer();
+
+      expect(root).toHaveStyle({ height: '200px' });
+      expect(type === 'load' ? onLoad : onError).toHaveBeenCalledTimes(1);
+      expect(type === 'load' ? onError : onLoad).not.toHaveBeenCalled();
+    },
+  );
 
   describe('gutter', () => {
     const [varName] = genCssVar(defaultPrefixCls, 'masonry');
