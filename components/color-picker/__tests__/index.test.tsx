@@ -350,6 +350,27 @@ describe('ColorPicker', () => {
     ).toBe('background: rgb(99, 21, 21);');
   });
 
+  it.each([
+    ['1677ffg', '#1677ff'],
+    ['16g77ff', '#1677ff'],
+    ['#1677ff;', '#1677ff'],
+    ['1677ff8012', '#1677ff80'],
+    ['rgb(22, 119, 255)', '#1677ff'],
+    ['rgba(0, 0, 0, 1)', '#000000'],
+    ['hsl(120, 50%, 0%)', '#000000'],
+    ['#000000', '#000000'],
+  ])('Should hex input %s be %s', (value, expected) => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <ColorPicker open defaultValue="#abcdef" format="hex" onChange={onChange} />,
+    );
+    fireEvent.change(container.querySelector('.ant-color-picker-hex-input input')!, {
+      target: { value },
+    });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0][0].toHexString()).toBe(expected);
+  });
+
   it('Should rgb input work', async () => {
     const { container } = render(<ColorPicker open format="rgb" />);
     const rgbInputEls = container.querySelectorAll('.ant-color-picker-rgb-input input');
