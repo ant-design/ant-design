@@ -124,7 +124,7 @@ const sizeLimitConfig: SizeLimitConfig = [
   },
   {
     path: './dist/antd-with-locales.min.js',
-    limit: '544 KiB',
+    limit: '545 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
   },

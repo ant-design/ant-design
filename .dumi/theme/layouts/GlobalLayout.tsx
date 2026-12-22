@@ -12,7 +12,13 @@ import { theme as antdTheme, App, ConfigProvider } from 'antd';
 import type { MappingAlgorithm } from 'antd';
 import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
-import { createSearchParams, useOutlet, useSearchParams, useServerInsertedHTML } from 'dumi';
+import {
+  createSearchParams,
+  useOutlet,
+  usePrefersColor,
+  useSearchParams,
+  useServerInsertedHTML,
+} from 'dumi';
 
 import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
@@ -65,6 +71,8 @@ const GlobalLayout: React.FC = () => {
   const [bannerLastTime] = useLocalStorage<string | undefined>(ANT_DESIGN_NOT_SHOW_BANNER, {
     initialValue: undefined,
   });
+
+  const [, , setDumiPrefersColor] = usePrefersColor();
 
   const colorTheme = useColorPreference();
 
@@ -120,6 +128,15 @@ const GlobalLayout: React.FC = () => {
       document.documentElement.removeAttribute('data-antd-initial-dark');
     }
   }, [resolvedTheme, activeColor]);
+
+  // 同步颜色模式给 dumi，代码高亮主题会跟随站点亮暗模式切换
+  useEffect(() => {
+    try {
+      setDumiPrefersColor(resolvedTheme);
+    } catch {
+      // dumi 会先写入 localStorage 再更新内部状态，存储不可用时忽略这次同步
+    }
+  }, [resolvedTheme, setDumiPrefersColor]);
 
   // 主题初始化
   useEffect(() => {

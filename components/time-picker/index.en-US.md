@@ -141,11 +141,17 @@ Same props from [RangePicker](/components/date-picker/#rangepicker) of DatePicke
 ```typescript
 type RangeDisabledTime = (
   now: Dayjs,
-  type = 'start' | 'end',
+  range: 'start' | 'end',
+  info: { from?: Dayjs },
 ) => {
   disabledHours?: () => number[];
   disabledMinutes?: (selectedHour: number) => number[];
   disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];
+  disabledMilliseconds?: (
+    selectedHour: number,
+    selectedMinute: number,
+    selectedSecond: number,
+  ) => number[];
 };
 ```
 
