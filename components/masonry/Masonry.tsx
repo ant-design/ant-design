@@ -43,7 +43,7 @@ export type MasonrySemanticType = {
 export type MasonrySemanticAllType = GenerateSemantic<MasonrySemanticType, MasonryProps>;
 
 export interface MasonryProps<ItemDataType = any>
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'dangerouslySetInnerHTML'>,
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'dangerouslySetInnerHTML' | 'children'>,
     HTMLAriaDataAttributes {
   // Style
   prefixCls?: string;
