@@ -5,7 +5,7 @@ import Masonry from '..';
 import type { MasonryProps } from '..';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { render, triggerResize, waitFakeTimer } from '../../../tests/utils';
+import { fireEvent, render, triggerResize, waitFakeTimer } from '../../../tests/utils';
 import { defaultPrefixCls } from '../../config-provider';
 import { genCssVar } from '../../theme/util/genStyleUtils';
 
@@ -202,6 +202,21 @@ describe('Masonry', () => {
   it('not crash for empty items', async () => {
     render(<Masonry />);
     await resizeMasonry();
+  });
+
+  it('should pass native attributes to root element', () => {
+    const onClick = jest.fn();
+    const { container } = render(
+      <Masonry id="masonry" data-testid="masonry" aria-label="masonry" onClick={onClick} />,
+    );
+
+    const root = container.querySelector('.ant-masonry')!;
+    expect(root).toHaveAttribute('id', 'masonry');
+    expect(root).toHaveAttribute('data-testid', 'masonry');
+    expect(root).toHaveAttribute('aria-label', 'masonry');
+
+    fireEvent.click(root);
+    expect(onClick).toHaveBeenCalled();
   });
 
   describe('gutter', () => {

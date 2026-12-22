@@ -41,7 +41,7 @@ export type MasonrySemanticType = {
 
 export type MasonrySemanticAllType = GenerateSemantic<MasonrySemanticType, MasonryProps>;
 
-export interface MasonryProps<ItemDataType = any> {
+export interface MasonryProps<ItemDataType = any> extends React.HTMLAttributes<HTMLDivElement> {
   // Style
   prefixCls?: string;
   className?: string;
@@ -88,6 +88,9 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
     itemRender,
     onLayoutChange,
     fresh,
+    onLoad,
+    onError,
+    ...restProps
   } = props;
 
   // ======================= MISC =======================
@@ -235,6 +238,7 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
   return (
     <ResizeObserver onResize={collectItemSize}>
       <div
+        {...restProps}
         ref={containerRef}
         className={clsx(
           prefixCls,
@@ -248,8 +252,14 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
         )}
         style={{ height: totalHeight, ...mergedStyles.root }}
         // Listen for image events
-        onLoad={collectItemSize}
-        onError={collectItemSize}
+        onLoad={(e) => {
+          collectItemSize();
+          onLoad?.(e);
+        }}
+        onError={(e) => {
+          collectItemSize();
+          onError?.(e);
+        }}
       >
         <CSSMotionList
           keys={itemWithPositions}
