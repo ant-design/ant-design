@@ -198,22 +198,21 @@ jobs:
       - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
       - run: ut
 
-      - name: cache lib
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: lib
-          key: lib-${{ github.sha }}
-
-      - name: cache es
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: es
-          key: es-${{ github.sha }}
-
       - name: compile
         run: ut compile
         env:
           NODE_OPTIONS: --max_old_space_size=4096
+
+      - name: Pack compiled modules
+        run: tar -cf "$RUNNER_TEMP/compiled-modules.tar" es lib locale
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          # Keep the run-scoped name stable when only failed shards are retried.
+          name: compiled-modules
+          path: ${{ runner.temp }}/compiled-modules.tar
+          overwrite: true
+          if-no-files-found: error
 
       - name: cache dist
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -256,33 +255,32 @@ jobs:
   test-lib-es:
     name: test lib/es module
     runs-on: ubuntu-latest
+    needs: build
     strategy:
       matrix:
         module: [lib, es]
         shard: [1/2, 2/2]
+    env:
+      # Keep the lib checks on PRs without installing dependencies for skipped tests.
+      RUN_MODULE_TESTS: ${{ github.event_name != 'pull_request' || matrix.module != 'lib' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: env.RUN_MODULE_TESTS == 'true'
       - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
+        if: env.RUN_MODULE_TESTS == 'true'
       - run: ut
+        if: env.RUN_MODULE_TESTS == 'true'
 
-      - name: restore cache from ${{ matrix.module }}
-        # lib only run in master branch not in pull request
-        if: ${{ github.event_name != 'pull_request' || matrix.module != 'lib' }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: env.RUN_MODULE_TESTS == 'true'
         with:
-          path: ${{ matrix.module }}
-          key: ${{ matrix.module }}-${{ github.sha }}
-
-      - name: compile
-        # lib only run in master branch not in pull request
-        if: ${{ github.event_name != 'pull_request' || matrix.module != 'lib' }}
-        run: ut compile
-        env:
-          NODE_OPTIONS: --max_old_space_size=4096
+          name: compiled-modules
+          path: ${{ runner.temp }}
 
       - name: test
-        # lib only run in master branch not in pull request
-        if: ${{ github.event_name != 'pull_request' || matrix.module != 'lib' }}
-        run: ut test -- --maxWorkers=2 --shard=${{matrix.shard}}
+        if: env.RUN_MODULE_TESTS == 'true'
+        run: |
+          tar -xf "$RUNNER_TEMP/compiled-modules.tar"
+          ut test -- --maxWorkers=2 --shard=${{matrix.shard}}
         env:
           LIB_DIR: ${{ matrix.module }}
