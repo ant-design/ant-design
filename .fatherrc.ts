@@ -1,5 +1,5 @@
-import { defineConfig } from 'father';
 import path from 'node:path';
+import { defineConfig } from 'father';
 
 const externalsConfig = {
   react: {
@@ -58,6 +58,14 @@ export default defineConfig({
     },
     bundler: 'utoopack',
     utoopack: {
+      module: {
+        rules: {
+          '**/components/index.ts': {
+            condition: 'production',
+            loaders: [path.resolve(__dirname, 'scripts/group-imports.cjs')],
+          },
+        },
+      },
       optimization: {
         concatenateModules: true,
       },

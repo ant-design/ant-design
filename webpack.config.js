@@ -76,12 +76,9 @@ let webpackConfig = getWebpackConfig(false, {
   enabledReactCompiler: false,
 });
 
-const commonJsEntries = [
-  'index.ts',
-  'index-with-locales.ts',
-  'index-style-only.ts',
-  'alias/cssinjs.ts',
-].map((entry) => path.resolve(__dirname, entry));
+const commonJsEntries = ['index.ts', 'index-with-locales.ts', 'alias/cssinjs.ts'].map((entry) =>
+  path.resolve(__dirname, entry),
+);
 
 // Babel already strips TypeScript. Avoid ts-loader adding "use strict" to CommonJS entries, which changes module concatenation and increases the bundle size.
 webpackConfig.forEach((config) => {
