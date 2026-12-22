@@ -32,6 +32,17 @@ describe('Image', () => {
     expect(container.querySelector('.ant-image-preview-root')).toBe(null);
   });
 
+  it('should not generate invalid progress styles', () => {
+    render(<Image alt={alt} src={src} placeholder={{ progress: { percent: 50 } }} />);
+
+    const styleText = Array.from(document.head.querySelectorAll('style'))
+      .map((style) => style.innerHTML)
+      .join('\n');
+
+    expect(styleText).toContain('ant-image-progress-rail');
+    expect(styleText).not.toContain('NaN');
+  });
+
   it('Default preview props', () => {
     render(<Image alt={alt} src={src} preview={{ open: true }} />);
     expect(document.querySelector('.ant-image-preview')).toHaveClass('ant-image-preview-fade');
