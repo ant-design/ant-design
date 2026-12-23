@@ -1,8 +1,10 @@
 import React from 'react';
 
 import InputNumber from '..';
+import type { InputNumberProps } from '..';
 import { render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
+import Form from '../../form';
 import {
   expectSemanticRootStylePriority,
   semanticRootStylePriority,
@@ -54,6 +56,34 @@ describe('semantic', () => {
     expect(actions).toHaveStyle(testStyles.actions);
     expect(action).toHaveStyle(testStyles.action);
   });
+  it('should pass the inherited variant and status to semantic functions', () => {
+    const classNames: InputNumberProps['classNames'] = ({ props: { variant, status } }) => ({
+      root: `semantic-${variant}-${status}`,
+    });
+
+    const { container, rerender } = render(
+      <ConfigProvider variant="filled">
+        <Form.Item validateStatus="error">
+          <InputNumber classNames={classNames} />
+        </Form.Item>
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-input-number')).toHaveClass(
+      'semantic-filled-error',
+      'ant-input-number-filled',
+      'ant-input-number-status-error',
+    );
+
+    rerender(
+      <ConfigProvider variant="filled">
+        <Form.Item validateStatus="error">
+          <InputNumber classNames={classNames} variant="borderless" status="warning" />
+        </Form.Item>
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-input-number')).toHaveClass('semantic-borderless-warning');
+  });
+
   it('should follow root style priority', () => {
     const { container } = render(
       <ConfigProvider

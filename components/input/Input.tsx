@@ -169,11 +169,20 @@ const Input = forwardRef<InputRef, InputProps>((props, ref) => {
   const disabled = React.useContext(DisabledContext);
   const mergedDisabled = customDisabled ?? disabled;
 
+  // ===================== Status =====================
+  const { status: contextStatus, hasFeedback, feedbackIcon } = useContext(FormItemInputContext);
+  const mergedStatus = getMergedStatus(contextStatus, customStatus);
+
+  // ===================== Variant =====================
+  const [variant, enableVariantCls] = useVariant('input', customVariant, bordered);
+
   // =========== Merged Props for Semantic ==========
   const mergedProps: InputProps = {
     ...props,
     size: mergedSize,
     disabled: mergedDisabled,
+    status: mergedStatus,
+    variant,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -186,10 +195,6 @@ const Input = forwardRef<InputRef, InputProps>((props, ref) => {
   >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
     props: mergedProps,
   });
-
-  // ===================== Status =====================
-  const { status: contextStatus, hasFeedback, feedbackIcon } = useContext(FormItemInputContext);
-  const mergedStatus = getMergedStatus(contextStatus, customStatus);
 
   const [locale] = useLocale('global');
   const mergedAllowClear = useAllowClear({
@@ -243,8 +248,6 @@ const Input = forwardRef<InputRef, InputProps>((props, ref) => {
       {hasFeedback && feedbackIcon}
     </>
   );
-
-  const [variant, enableVariantCls] = useVariant('input', customVariant, bordered);
 
   return (
     <RcInput

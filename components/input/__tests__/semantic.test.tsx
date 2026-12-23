@@ -8,6 +8,7 @@ import {
   semanticRootStylePriority,
 } from '../../../tests/shared/semanticStylePriority';
 import ConfigProvider from '../../config-provider';
+import Form from '../../form';
 import Space from '../../space';
 
 const testClassNames = {
@@ -252,6 +253,34 @@ describe('Input.Semantic', () => {
       backgroundColor: 'rgb(0, 0, 255)',
     });
   });
+  it('input should pass the inherited variant and status to semantic functions', () => {
+    const classNames: InputProps['classNames'] = ({ props: { variant, status } }) => ({
+      root: `semantic-${variant}-${status}`,
+    });
+
+    const { container, rerender } = render(
+      <ConfigProvider variant="filled">
+        <Form.Item validateStatus="error">
+          <Input classNames={classNames} />
+        </Form.Item>
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-input')).toHaveClass(
+      'semantic-filled-error',
+      'ant-input-filled',
+      'ant-input-status-error',
+    );
+
+    rerender(
+      <ConfigProvider variant="filled">
+        <Form.Item validateStatus="error">
+          <Input classNames={classNames} variant="borderless" status="warning" />
+        </Form.Item>
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-input')).toHaveClass('semantic-borderless-warning');
+  });
+
   it('input should follow root style priority', () => {
     const { container } = render(
       <ConfigProvider
