@@ -401,6 +401,32 @@ describe('Form', () => {
     expect(screen.getByLabelText('Note')).toHaveAttribute('aria-required', 'false');
   });
 
+  it('keeps the required cue when a different input has aria-required', () => {
+    const Pair = ({ id }: { id?: string }) => (
+      <span className="ant-input-affix-wrapper">
+        <input id={id} aria-required="false" />
+        <input id="other" aria-required="true" />
+      </span>
+    );
+    const Redirect = () => <input id="elsewhere" aria-required="true" />;
+
+    render(
+      <Form>
+        <Form.Item label="Pair" name="pair" required>
+          <Pair />
+        </Form.Item>
+        <Form.Item label="Redirect" name="redirect" required>
+          <Redirect />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(screen.getByLabelText('Pair')).toHaveAttribute('aria-required', 'false');
+    for (const label of ['Pair', 'Redirect']) {
+      expect(screen.getByText(label)).toHaveClass('ant-form-item-required-mark-accessible');
+    }
+  });
+
   it('input element should have the prop aria-required when the prop `required` is true', () => {
     const { container } = render(
       <Form>
@@ -2109,15 +2135,10 @@ describe('Form', () => {
     expect(password).toHaveAttribute('aria-required', 'true');
     expect(password.parentElement).toHaveClass('ant-input-affix-wrapper');
     const css = extractStyle(cache, { plain: true });
-    // A bound wrapper can forward the id while dropping aria-required.
-    const starRules = css.split('}').filter((rule) => rule.includes('content:"*"/""'));
-    expect(starRules).toHaveLength(1);
-    expect(starRules[0]).toContain(':has(');
-    expect(starRules[0]).toContain(
-      '.ant-input-affix-wrapper:only-child > :is(input, textarea, select)[id][aria-required="true"]',
-    );
-    expect(starRules[0]).toContain('[aria-required="true"]:only-child');
-    expect(starRules[0]).toContain(':not(.ant-form-item-required-mark-accessible)');
+    for (const label of ['Username', 'Password']) {
+      expect(screen.getByText(label)).not.toHaveClass('ant-form-item-required-mark-accessible');
+    }
+    expect(css).toContain('.ant-form-item-required-mark-accessible::before{content:"*";}');
     for (const mark of ['*', ':', '\\a0']) {
       expect(css).toContain(`content:"${mark}";content:"${mark}"/""`);
     }

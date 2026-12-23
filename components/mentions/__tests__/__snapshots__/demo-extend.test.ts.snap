@@ -285,7 +285,7 @@ exports[`renders components/mentions/demo/form.tsx extend context correctly 1`] 
         class="ant-col ant-col-6 ant-form-item-label css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="bio"
           title="Bio"
         >
