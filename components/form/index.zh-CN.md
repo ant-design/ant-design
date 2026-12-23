@@ -522,7 +522,14 @@ form.getFieldsValue([
 用于过滤一些字段值，`meta` 会返回字段相关信息。例如可以用来获取仅被用户修改过的值等等。
 
 ```tsx
-type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
+type FilterFunc = (meta: {
+  touched: boolean;
+  validating: boolean;
+  errors: string[];
+  warnings: string[];
+  name: (string | number)[];
+  validated: boolean;
+} | null) => boolean;
 ```
 
 ### FieldData
@@ -533,6 +540,7 @@ type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
 | warnings   | 警告信息         | string\[]                |
 | name       | 字段名称         | [NamePath](#namepath)\[] |
 | touched    | 是否被用户操作过 | boolean                  |
+| validated  | 是否已完成校验   | boolean                  |
 | validating | 是否正在校验     | boolean                  |
 | value      | 字段对应值       | any                      |
 
