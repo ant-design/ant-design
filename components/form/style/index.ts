@@ -182,6 +182,12 @@ const genFormStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
   };
 };
 
+// Keep the visible mark as a fallback for browsers without CSS alternative text.
+const decorativeContent = (mark: string) => ({
+  _multi_value_: true,
+  value: [`"${mark}"`, `"${mark}" / ""`],
+});
+
 const genFormItemStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
   const {
     formItemCls,
@@ -264,7 +270,7 @@ const genFormItemStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
               fontSize: token.fontSize,
               fontFamily: 'sans-serif',
               lineHeight: 1,
-              content: '"*"',
+              content: decorativeContent('*'),
             },
             [`&${formItemCls}-required-mark-hidden, &${formItemCls}-required-mark-optional`]: {
               '&::before': {
@@ -289,7 +295,7 @@ const genFormItemStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
           },
 
           '&::after': {
-            content: '":"',
+            content: decorativeContent(':'),
             position: 'relative',
             marginBlock: 0,
             marginInlineStart: labelColonMarginInlineStart,
@@ -297,7 +303,7 @@ const genFormItemStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
           },
 
           [`&${formItemCls}-no-colon::after`]: {
-            content: '"\\a0"',
+            content: decorativeContent('\\a0'),
           },
         },
       },

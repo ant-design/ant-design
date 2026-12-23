@@ -2040,6 +2040,28 @@ describe('Form', () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
+  it('provides empty alternative text for decorative label marks', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Form>
+          <Form.Item label="Username" name="username" rules={[{ required: true }]}>
+            <Input />
+          </Form.Item>
+          <Form.Item label="Company" name="company" colon={false}>
+            <Input />
+          </Form.Item>
+        </Form>
+      </StyleProvider>,
+    );
+
+    expect(screen.getByLabelText('Username')).toHaveAttribute('aria-required', 'true');
+    const css = extractStyle(cache, { plain: true });
+    for (const mark of ['*', ':', '\\a0']) {
+      expect(css).toContain(`content:"${mark}";content:"${mark}"/""`);
+    }
+  });
+
   describe('form colon', () => {
     it('default colon', () => {
       render(
