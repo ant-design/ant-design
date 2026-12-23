@@ -1,5 +1,5 @@
 import * as React from 'react';
-import type { FormInstance as RcFormInstance } from '@rc-component/form';
+import type { FormInstance as RcFormInstance, ValidateErrorEntity } from '@rc-component/form';
 import { useForm as useRcForm } from '@rc-component/form';
 import { getDOM } from '@rc-component/util';
 import scrollIntoView from 'scroll-into-view-if-needed';
@@ -38,6 +38,36 @@ function getFieldDOMNode(name: NamePath, wrapForm: FormInstance) {
   if (fieldId) {
     return document.getElementById(fieldId);
   }
+}
+
+export function getFirstErrorFieldName(
+  form: FormInstance,
+  errorFields: ValidateErrorEntity['errorFields'],
+) {
+  let first = errorFields[0];
+  if (errorFields.length === 1) {
+    return first.name;
+  }
+
+  // Dynamic fields can be registered in a different order from their DOM nodes.
+  let firstNode: Element | undefined;
+  for (const field of errorFields) {
+    const node = getFieldDOMNode(field.name, form);
+    if (!node?.isConnected) {
+      continue;
+    }
+
+    const position = firstNode?.compareDocumentPosition(node) ?? 0;
+    if (
+      !firstNode ||
+      (!(position & Node.DOCUMENT_POSITION_DISCONNECTED) &&
+        position & Node.DOCUMENT_POSITION_PRECEDING)
+    ) {
+      first = field;
+      firstNode = node;
+    }
+  }
+  return first.name;
 }
 
 export default function useForm<Values = any>(form?: FormInstance<Values>): [FormInstance<Values>] {

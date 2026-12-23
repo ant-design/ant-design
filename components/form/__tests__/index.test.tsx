@@ -639,6 +639,56 @@ describe('Form', () => {
   });
 
   describe('scrollToFirstError', () => {
+    // https://github.com/ant-design/ant-design/issues/30055
+    it('should scroll to the first invalid field in DOM order after replacing a field', async () => {
+      const onFinishFailed = jest.fn();
+      const renderForm = (first: string) => (
+        <Form scrollToFirstError={{ focus: true }} onFinishFailed={onFinishFailed}>
+          {[first, 'second'].map((name) => (
+            <Form.Item key={name} name={name} rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          ))}
+        </Form>
+      );
+
+      const { container, rerender } = render(renderForm('first'));
+      rerender(renderForm('third'));
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(onFinishFailed.mock.calls[0][0].errorFields).toMatchObject([
+        { name: ['second'] },
+        { name: ['third'] },
+      ]);
+      const firstInput = container.querySelector('input');
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(firstInput, expect.any(Object));
+      expect(firstInput).toHaveFocus();
+    });
+
+    it('should skip invalid fields without a DOM node', async () => {
+      const NoInput = () => null;
+      const { container } = render(
+        <Form scrollToFirstError>
+          <Form.Item name="missing" rules={[{ required: true }]}>
+            <NoInput />
+          </Form.Item>
+          <Form.Item name="visible" rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+        </Form>,
+      );
+
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(scrollIntoView).toHaveBeenCalledWith(
+        container.querySelector('input'),
+        expect.any(Object),
+      );
+    });
+
     it('should work with scrollToFirstError', async () => {
       const onFinishFailed = jest.fn();
 
