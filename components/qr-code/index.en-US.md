@@ -52,13 +52,14 @@ Common props ref：[Common props](/docs/react/common-props)
 | boostLevel | If enabled, the Error Correction Level of the result may be higher than the specified Error Correction Level | `boolean` | true | 5.28.0 | × |
 | status | QRCode status | `active \| expired \| loading \| scanned` | `active` | scanned: 5.13.0 | × |
 | statusRender | custom status render | (info: [StatusRenderInfo](/components/qr-code#statusrenderinfo)) => React.ReactNode | - | 5.20.0 | × |
+| onRefresh | The callback of the "Refresh" link, which is shown when the status is `expired` | `() => void` | - | - | × |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |
 
 ### StatusRenderInfo
 
 ```typescript
 type StatusRenderInfo = {
-  status: QRStatus;
+  status: Exclude<QRStatus, 'active'>;
   locale: Locale['QRCode'];
   onRefresh?: () => void;
 };

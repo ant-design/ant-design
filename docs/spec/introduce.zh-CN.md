@@ -41,6 +41,7 @@ title: 介绍
 - [San UI Toolkit for Ant Design](https://ecomfe.github.io/santd)（社区实现）
 - [antizer (ClojureScript)](https://github.com/priornix/antizer)（社区实现）
 - [AtomUI - Ant Design of Avalonia/.NET](https://github.com/atomui/atomui)（社区实现）
+- [Ant Design for Svelte](https://woodger.org/zh/ant-design)（社区实现）
 
 ## 谁在使用 {#whos-using-ant-design}
 

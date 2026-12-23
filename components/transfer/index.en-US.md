@@ -57,6 +57,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | ~~operationStyle~~ | A custom CSS style used for rendering the operations column. Use `styles.actions` instead. | object | - |  | × |
 | pagination | Use pagination. Not work in render props | boolean \| { pageSize: number, simple: boolean, showSizeChanger?: boolean, showLessItems?: boolean } | false | 4.3.0 | × |
 | render | The function to generate the item shown on a column. Based on an record (element of the dataSource array), this function should return a React element which is generated from that record. Also, it can return a plain object with `value` and `label`, `label` is a React element and `value` is for title | (record) => ReactNode | - |  | × |
+| rowKey | A function that returns the unique key of each record. Required when the records have no `key` field | (record) => React.Key | - |  | × |
 | selectAllLabels | A set of customized labels for select all checkboxes on the header | (ReactNode \| (info: { selectedCount: number, totalCount: number }) => ReactNode)\[] | - |  | × |
 | selectedKeys | A set of keys of selected items | string\[] \| number\[] | \[] |  | × |
 | showSearch | If included, a search box is shown on each column | boolean \| { placeholder:string,defaultValue:string } | false |  | × |
@@ -81,7 +82,7 @@ Transfer accept `children` to customize render list, using follow props:
 | filteredItems | Filtered items | RecordType\[] |  |
 | selectedKeys | Selected items | string\[] \| number\[] |  |
 | onItemSelect | Select item | (key: string \| number, selected: boolean) |  |
-| onItemSelectAll | Select a group of items | (keys: string\[] \| number\[], selected: boolean) |  |
+| onItemSelectAll | Select or deselect the given items, or use `'replace'` to replace the current selection with the given keys | (keys: string\[] \| number\[], selected: boolean \| 'replace') |  |
 
 #### example
 

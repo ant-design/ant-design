@@ -150,6 +150,7 @@ const InternalMentions = React.forwardRef<MentionsRef, MentionProps>((props, ref
   // =========== Merged Props for Semantic ===========
   const mergedProps: MentionProps = {
     ...props,
+    size: mergedSize,
     disabled: mergedDisabled,
     status: mergedStatus,
     variant: customVariant,
@@ -325,7 +326,8 @@ Mentions.getMentions = (value = '', config: MentionsConfig = {}): MentionsEntity
   const { prefix = '@', split = ' ' } = config;
   const prefixList: string[] = toList(prefix);
 
-  return value.split(split).reduce<MentionsEntity[]>((list, str = '') => {
+  const separator = split === ' ' ? /[ \r\n]+/ : split;
+  return value.split(separator).reduce<MentionsEntity[]>((list, str = '') => {
     let hitPrefix: string | null = null;
 
     prefixList.some((prefixStr) => {
