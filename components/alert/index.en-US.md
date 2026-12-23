@@ -77,7 +77,6 @@ Common props ref：[Common props](/docs/react/common-props)
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
 | description | Custom error description to show | ReactNode | {{ error stack }} |  |
-| id | The `id` of the Alert shown when error is caught | string | - | 5.17.0 |
 | ~~message~~ | Custom error message to show, please use `title` instead | ReactNode | {{ error }} |  |
 | title | Custom error title to show | ReactNode | {{ error }} |  |
 
