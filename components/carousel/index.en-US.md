@@ -58,6 +58,7 @@ Find more APIs in react-slick [documentation](https://react-slick.neostack.com/d
 | goTo(slideNumber, dontAnimate) | Go to slide index, if dontAnimate=true, it happens without animation |
 | next() | Change current slide to next slide |
 | prev() | Change current slide to previous slide |
+| nativeElement | Returns the DOM node of the Carousel |
 
 ## Design Token
 

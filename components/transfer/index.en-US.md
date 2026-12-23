@@ -82,7 +82,7 @@ Transfer accept `children` to customize render list, using follow props:
 | filteredItems | Filtered items | RecordType\[] |  |
 | selectedKeys | Selected items | string\[] \| number\[] |  |
 | onItemSelect | Select item | (key: string \| number, selected: boolean) |  |
-| onItemSelectAll | Select a group of items | (keys: string\[] \| number\[], selected: boolean) |  |
+| onItemSelectAll | Select or deselect the given items, or use `'replace'` to replace the current selection with the given keys | (keys: string\[] \| number\[], selected: boolean \| 'replace') |  |
 
 #### example
 
