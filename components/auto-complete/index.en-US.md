@@ -114,7 +114,7 @@ Supports global configuration through `ConfigProvider.autoComplete.allowClear` (
 | --- | --- | --- |
 | blur() | Remove focus |  |
 | focus() | Get focus |  |
-| scrollTo() | Scroll to the option at the given index (`scrollTo(2)`) or to the given target (`scrollTo({ index: 2, align: 'top' })`); without arguments it only makes the scrollbar visible | 4.10.0 |
+| scrollTo() | Scroll to the option at the given index (`scrollTo(2)`) or to the given target (`scrollTo({ index: 2, align: 'top' })`); without arguments it only makes the scrollbar visible |  |
 | nativeElement | Returns the DOM node of the AutoComplete | 5.17.3 |
 
 ## Semantic DOM

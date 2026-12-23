@@ -161,7 +161,7 @@ demo:
 | --- | --- | --- |
 | blur() | 取消焦点 |  |
 | focus() | 获取焦点 |  |
-| scrollTo() | 滚动到指定索引的选项（`scrollTo(2)`）或指定的目标（`scrollTo({ index: 2, align: 'top' })`）；不传参数时仅展示滚动条 | 4.10.0 |
+| scrollTo() | 滚动到指定索引的选项（`scrollTo(2)`）或指定的目标（`scrollTo({ index: 2, align: 'top' })`）；不传参数时仅展示滚动条 |  |
 | nativeElement | 返回 Select 的 DOM 节点 | 5.17.3 |
 
 ### Option props
