@@ -122,10 +122,11 @@ Note: `disabledMilliseconds` is added in `5.14.0`.
 
 ## Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name          | Description                            | Version |
+| ------------- | -------------------------------------- | ------- |
+| blur()        | Remove focus                           |         |
+| focus()       | Get focus                              |         |
+| nativeElement | Returns the DOM node of the TimePicker | 5.14.0  |
 
 ### RangePicker
 
