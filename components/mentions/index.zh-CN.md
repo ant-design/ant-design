@@ -83,10 +83,11 @@ demo:
 
 ### Mentions 方法 {#mention-methods}
 
-| 名称    | 描述     |
-| ------- | -------- |
-| blur()  | 移除焦点 |
-| focus() | 获取焦点 |
+| 名称          | 描述                      |
+| ------------- | ------------------------- |
+| blur()        | 移除焦点                  |
+| focus()       | 获取焦点                  |
+| nativeElement | 返回 Mentions 的 DOM 节点 |
 
 ### Option
 
