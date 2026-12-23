@@ -26,4 +26,18 @@ describe('TimePicker column labels per locale', () => {
       'Select a meridiem',
     ]);
   });
+
+  it.each([
+    ['sl_SI', slSI],
+    ['sq_AL', sqAL],
+  ])('%s shows AM and PM in the meridiem column', (_name, locale) => {
+    render(
+      <ConfigProvider locale={locale}>
+        <TimePicker open use12Hours format="h:mm:ss a" />
+      </ConfigProvider>,
+    );
+    const meridiem = document.querySelectorAll('.ant-picker-time-panel-column')[3];
+    const texts = Array.from(meridiem.querySelectorAll('li')).map((li) => li.textContent);
+    expect(texts).toEqual(['AM', 'PM']);
+  });
 });
