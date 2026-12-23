@@ -11,12 +11,12 @@ describe('TimePicker column labels per locale', () => {
     ['sl_SI', slSI],
     ['sq_AL', sqAL],
   ])('%s gives every time column an accessible name', (_name, locale) => {
-    const { container } = render(
+    render(
       <ConfigProvider locale={locale}>
         <TimePicker open use12Hours format="h:mm:ss a" />
       </ConfigProvider>,
     );
-    const labels = Array.from(container.querySelectorAll('.ant-picker-time-panel-column')).map(
+    const labels = Array.from(document.querySelectorAll('.ant-picker-time-panel-column')).map(
       (ul) => ul.getAttribute('aria-label'),
     );
     expect(labels).toEqual([
