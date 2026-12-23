@@ -30,6 +30,9 @@ const App: React.FC = () => (
       <ConfigProvider theme={{ components: { Progress: { circleIconFontSize: '12px' } } }}>
         <Progress type="circle" percent={100} />
       </ConfigProvider>
+      <ConfigProvider theme={{ components: { Progress: { circleIconFontSize: '1lh' } } }}>
+        <Progress type="circle" percent={100} size={60} />
+      </ConfigProvider>
       <Progress
         type="circle"
         percent={100}

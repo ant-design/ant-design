@@ -281,16 +281,15 @@ const genCircleStyle: GenerateStyle<ProgressToken, CSSObject> = (token) => {
         [`&:where(${progressCls}-circle-status-icon) ${progressCls}-indicator`]: {
           insetBlockStart: 'round(down, 50%, 1px)',
           transform: 'translateY(round(up, -50%, 1px))',
-          // Only the icon decides the height, so that it is a whole number of pixels
-          lineHeight: 0,
 
+          // As a block, the icon is not affected by the line height of the indicator
           [`:where(${iconPrefixCls})`]: {
-            width: 'calc(100% - round(100% - 1em, 2px))',
-            justifyContent: 'center',
+            display: 'block',
+            textAlign: 'inherit',
           },
 
           [`:where(${iconPrefixCls} svg)`]: {
-            width: '100%',
+            width: 'calc(100% - round(100% - 1em, 2px))',
             height: 'auto',
           },
         },
