@@ -2,12 +2,26 @@ import React from 'react';
 import { LikeOutlined, SmileOutlined } from '@ant-design/icons';
 
 import * as copyObj from '../../_util/copy';
-import { fireEvent, render, renderHook, sleep, waitFakeTimer, waitFor } from '../../../tests/utils';
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  sleep,
+  waitFakeTimer,
+  waitFor,
+} from '../../../tests/utils';
 import Base from '../Base';
 import useCopyClick from '../hooks/useCopyClick';
 
+jest.mock('../../_util/copy');
+
 describe('Typography copy', () => {
   const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+  beforeEach(() => {
+    jest.mocked(copyObj.default).mockReset().mockResolvedValue(true);
+  });
 
   afterEach(() => {
     errorSpy.mockReset();
@@ -284,6 +298,80 @@ describe('Typography copy', () => {
       expect(spy.mock.calls[0][0]).toBe('Request text');
       spy.mockReset();
       expect(wrapper.querySelectorAll('.anticon-loading')[0]).toBeFalsy();
+    });
+
+    it.each([false, true])(
+      'should allow retrying a failed copy after previous success: %s',
+      async (previousSuccess) => {
+        const onCopy = jest.fn();
+        const { container } = render(
+          <Base component="p" copyable={{ onCopy }}>
+            Text to copy
+          </Base>,
+        );
+        const copyButton = container.querySelector('.ant-typography-copy')!;
+
+        if (previousSuccess) {
+          fireEvent.click(copyButton);
+          await waitFor(() => {
+            expect(onCopy).toHaveBeenCalledTimes(1);
+          });
+          onCopy.mockClear();
+        }
+
+        jest.mocked(copyObj.default).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+        fireEvent.click(copyButton);
+        await waitFor(() => {
+          expect(container.querySelector('.anticon-copy')).not.toBeNull();
+        });
+        expect(container.querySelector('.anticon-loading')).toBeNull();
+        expect(container.querySelector('.anticon-check')).toBeNull();
+        expect(onCopy).not.toHaveBeenCalled();
+
+        fireEvent.click(copyButton);
+        await waitFor(() => {
+          expect(onCopy).toHaveBeenCalledTimes(1);
+        });
+        expect(container.querySelector('.anticon-check')).not.toBeNull();
+      },
+    );
+
+    it('keeps the latest copy feedback when an earlier write fails late', async () => {
+      let finishFirst!: (success: boolean) => void;
+      const firstWrite = new Promise<boolean>((resolve) => {
+        finishFirst = resolve;
+      });
+      jest.mocked(copyObj.default).mockReturnValueOnce(firstWrite);
+      const onCopy = jest.fn();
+      const { getByRole } = render(
+        <Base component="p" copyable={{ onCopy }}>
+          Text to copy
+        </Base>,
+      );
+      const button = getByRole('button', { name: 'Copy' });
+      fireEvent.click(button);
+      fireEvent.click(button);
+      await waitFor(() => expect(button).toHaveAccessibleName('Copied'));
+
+      await act(async () => finishFirst(false));
+      expect(button).toHaveAccessibleName('Copied');
+      expect(onCopy).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not overwrite the clipboard with stale async text', async () => {
+      let resolveFirst!: (text: string) => void;
+      const firstText = new Promise<string>((resolve) => {
+        resolveFirst = resolve;
+      });
+      const text = jest.fn().mockReturnValueOnce(firstText).mockResolvedValueOnce('latest');
+      const { getByRole } = render(<Base component="p" copyable={{ text }} />);
+      const button = getByRole('button', { name: 'Copy' });
+      fireEvent.click(button);
+      fireEvent.click(button);
+      await waitFor(() => expect(button).toHaveAccessibleName('Copied'));
+
+      await act(async () => resolveFirst('stale'));
+      expect(jest.mocked(copyObj.default).mock.calls.map(([value]) => value)).toEqual(['latest']);
     });
 
     it('useCopyClick error', async () => {

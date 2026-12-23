@@ -16,6 +16,7 @@ const useCopyClick = ({
   const [copied, setCopied] = useDelayState(false);
 
   const [copyLoading, setCopyLoading] = React.useState(false);
+  const copyIdRef = React.useRef(0);
 
   const copyOptions: Pick<CopyConfig, 'format'> = {};
   if (copyConfig.format) {
@@ -26,21 +27,34 @@ const useCopyClick = ({
   const onClick = useEvent(async (e?: React.MouseEvent<HTMLButtonElement>) => {
     e?.preventDefault();
     e?.stopPropagation();
+    copyIdRef.current += 1;
+    const copyId = copyIdRef.current;
     setCopyLoading(true);
     try {
       const text = isFunction(copyConfig.text) ? await copyConfig.text() : copyConfig.text;
-      await copy(text || toList(children, { skipEmpty: true }).join('') || '', copyOptions);
-      setCopyLoading(false);
+      // A newer click may have already supplied different text.
+      if (copyId !== copyIdRef.current) {
+        return;
+      }
 
-      setCopied(true, true);
+      const success = await copy(
+        text || toList(children, { skipEmpty: true }).join('') || '',
+        copyOptions,
+      );
+      if (copyId === copyIdRef.current) {
+        setCopied(success, true);
+        if (success) {
+          setCopied(false, { ms: 3000 });
+        }
+      }
 
-      // Trigger tips update
-      setCopied(false, { ms: 3000 });
-
-      copyConfig.onCopy?.(e);
-    } catch (error) {
-      setCopyLoading(false);
-      throw error;
+      if (success) {
+        copyConfig.onCopy?.(e);
+      }
+    } finally {
+      if (copyId === copyIdRef.current) {
+        setCopyLoading(false);
+      }
     }
   });
 
