@@ -11,6 +11,7 @@ import type { InputStatus } from '../../_util/statusUtils';
 import { devUseWarning } from '../../_util/warning';
 import type { Variant } from '../../config-provider';
 import { useComponentConfig } from '../../config-provider/context';
+import DisabledContext from '../../config-provider/DisabledContext';
 import useSize from '../../config-provider/hooks/useSize';
 import type { SizeType } from '../../config-provider/SizeContext';
 import { FormItemInputContext } from '../../form/context';
@@ -154,11 +155,16 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   // ========================= Size =========================
   const mergedSize = useSize((ctx) => customSize ?? ctx);
 
+  // ======================= Disabled =======================
+  const contextDisabled = React.useContext(DisabledContext);
+  const mergedDisabled = disabled ?? contextDisabled;
+
   const mergedProps: OTPProps = {
     ...props,
     length,
     variant,
     size: mergedSize,
+    disabled: mergedDisabled,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);

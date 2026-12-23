@@ -331,6 +331,7 @@ describe('Input semantic inherited props', () => {
   it.each([
     ['Input.TextArea', <Input.TextArea key="textarea" classNames={disabledClassNames} />],
     ['Input.Search', <Input.Search key="search" classNames={disabledClassNames} />],
+    ['Input.OTP', <Input.OTP key="otp" classNames={disabledClassNames} />],
   ])('%s receives the disabled state inherited from ConfigProvider', (_, node) => {
     const { container } = render(<ConfigProvider componentDisabled>{node}</ConfigProvider>);
 
