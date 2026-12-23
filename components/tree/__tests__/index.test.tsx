@@ -180,39 +180,103 @@ describe('Tree', () => {
     expect(asFragment().firstChild).toMatchSnapshot();
   });
 
-  it('keeps the outer connecting line opaque while an inner branch collapses', async () => {
-    jest.useFakeTimers();
-    try {
-      const { container } = render(
-        <Tree
-          showLine
-          defaultExpandAll
-          treeData={[
-            {
-              title: 'parent',
-              key: 'parent',
-              children: [
-                { title: 'branch', key: 'branch', children: [{ title: 'leaf', key: 'leaf' }] },
-                { title: 'sibling', key: 'sibling' },
-              ],
-            },
-            { title: 'next parent', key: 'next-parent' },
-          ]}
-        />,
-      );
-      const branch = screen.getByText('branch').closest('.ant-tree-treenode')!;
-      fireEvent.click(branch.querySelector('.ant-tree-switcher')!);
-      await waitFakeTimer(16, 5);
+  describe('showLine motion', () => {
+    const nestedTreeData = [
+      {
+        title: 'parent',
+        key: 'parent',
+        children: [
+          { title: 'branch', key: 'branch', children: [{ title: 'leaf', key: 'leaf' }] },
+          { title: 'sibling', key: 'sibling' },
+        ],
+      },
+      { title: 'next parent', key: 'next-parent' },
+    ];
 
-      const motion = container.querySelector<HTMLElement>('.ant-tree-treenode-motion');
-      expect(
-        motion?.querySelector('.ant-tree-indent-unit:first-child:not(.ant-tree-indent-unit-end)'),
-      ).toBeInTheDocument();
-      expect(motion).toHaveStyle({ height: '0px' });
-      expect(getComputedStyle(motion!).opacity || '1').toBe('1');
-    } finally {
-      jest.useRealTimers();
-    }
+    it('keeps the outer connecting line opaque while an inner branch expands and collapses', async () => {
+      jest.useFakeTimers();
+      try {
+        const { container } = render(
+          <Tree showLine defaultExpandedKeys={['parent']} treeData={nestedTreeData} />,
+        );
+        const getBranchSwitcher = () =>
+          screen
+            .getByText('branch')
+            .closest('.ant-tree-treenode')!
+            .querySelector('.ant-tree-switcher')!;
+
+        fireEvent.click(getBranchSwitcher());
+        await waitFakeTimer(16, 5);
+
+        const expandMotion = container.querySelector<HTMLElement>('.ant-tree-treenode-motion');
+        expect(
+          expandMotion?.querySelector(
+            '.ant-tree-indent-unit:first-child:not(.ant-tree-indent-unit-end)',
+          ),
+        ).toBeInTheDocument();
+        expect(expandMotion?.style.opacity).toBe('');
+        expect(getComputedStyle(expandMotion!).opacity || '1').toBe('1');
+
+        await waitFakeTimer(100, 10);
+
+        fireEvent.click(getBranchSwitcher());
+        await waitFakeTimer(16, 5);
+
+        const collapseMotion = container.querySelector<HTMLElement>('.ant-tree-treenode-motion');
+        expect(
+          collapseMotion?.querySelector(
+            '.ant-tree-indent-unit:first-child:not(.ant-tree-indent-unit-end)',
+          ),
+        ).toBeInTheDocument();
+        expect(collapseMotion).toHaveStyle({ height: '0px' });
+        expect(collapseMotion?.style.opacity).toBe('');
+        expect(getComputedStyle(collapseMotion!).opacity || '1').toBe('1');
+      } finally {
+        jest.useRealTimers();
+      }
+    });
+
+    it('preserves default opacity transition when showLine is false', async () => {
+      jest.useFakeTimers();
+      try {
+        const { container } = render(<Tree defaultExpandAll treeData={nestedTreeData} />);
+        const branch = screen.getByText('branch').closest('.ant-tree-treenode')!;
+        fireEvent.click(branch.querySelector('.ant-tree-switcher')!);
+        await waitFakeTimer(16, 5);
+
+        const motion = container.querySelector<HTMLElement>('.ant-tree-treenode-motion');
+        expect(motion).toHaveStyle({ height: '0px', opacity: '0' });
+      } finally {
+        jest.useRealTimers();
+      }
+    });
+
+    it('preserves custom motion opacity when showLine is true', async () => {
+      jest.useFakeTimers();
+      try {
+        const { container } = render(
+          <Tree
+            showLine
+            defaultExpandAll
+            treeData={nestedTreeData}
+            motion={{
+              motionName: 'custom-collapse',
+              motionAppear: false,
+              onLeaveStart: () => ({ height: 24, opacity: 1 }),
+              onLeaveActive: () => ({ height: 0, opacity: 0.25 }),
+            }}
+          />,
+        );
+        const branch = screen.getByText('branch').closest('.ant-tree-treenode')!;
+        fireEvent.click(branch.querySelector('.ant-tree-switcher')!);
+        await waitFakeTimer(16, 5);
+
+        const motion = container.querySelector<HTMLElement>('.ant-tree-treenode-motion');
+        expect(motion).toHaveStyle({ height: '0px', opacity: '0.25' });
+      } finally {
+        jest.useRealTimers();
+      }
+    });
   });
 
   describe('draggable', () => {
