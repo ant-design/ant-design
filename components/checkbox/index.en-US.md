@@ -52,7 +52,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-group), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-group), string> | - | 6.7.0 |
-| defaultValue | Default selected value | (string \| number)\[] | \[] |  |
+| defaultValue | Default selected value | (string \| number \| boolean)\[] | \[] |  |
 | disabled | If disable all checkboxes | boolean | false |  |
 | name | The `name` property of all `input[type="checkbox"]` children | string | - |  |
 | options | Specifies options | string\[] \| number\[] \| Option\[] | \[] |  |
@@ -67,8 +67,8 @@ Common props ref：[Common props](/docs/react/common-props)
 
 ```typescript
 interface Option {
-  label: string;
-  value: string;
+  label: React.ReactNode;
+  value: string | number | boolean;
   disabled?: boolean;
 }
 ```

@@ -3,11 +3,18 @@ import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
 import type { ScreenMap } from '../../_util/responsiveObserver';
 import useResponsiveObserver from '../../_util/responsiveObserver';
 
-function useBreakpoint(refreshOnChange: boolean, defaultScreens: null): ScreenMap | null;
+const skipSubscription = () => () => {};
+
+function useBreakpoint(
+  refreshOnChange: boolean,
+  defaultScreens: null,
+  enabled?: boolean,
+): ScreenMap | null;
 function useBreakpoint(refreshOnChange?: boolean, defaultScreens?: ScreenMap): ScreenMap;
 function useBreakpoint(
   refreshOnChange = true,
   defaultScreens: ScreenMap | null = {} as ScreenMap,
+  enabled = true,
 ): ScreenMap | null {
   const [initialScreens] = useState<ScreenMap>(defaultScreens as ScreenMap);
   const screensRef = useRef<ScreenMap | null>(defaultScreens);
@@ -37,7 +44,11 @@ function useBreakpoint(
     return responsiveObserver.getServerSnapshot?.() ?? initialScreens;
   }, [responsiveObserver, initialScreens]);
 
-  const screens = useSyncExternalStore<ScreenMap>(subscribe, getSnapshot, getServerSnapshot);
+  const screens = useSyncExternalStore<ScreenMap>(
+    enabled ? subscribe : skipSubscription,
+    enabled ? getSnapshot : getServerSnapshot,
+    getServerSnapshot,
+  );
 
   // Disabled refresh still exposes the latest breakpoints on the next parent render.
   return refreshOnChange ? screens : screensRef.current;

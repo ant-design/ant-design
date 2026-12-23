@@ -77,7 +77,7 @@ ant-design/
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| disabled | Whether the component is disabled | boolean | false | - | × |
+| disabled | Whether the component is disabled | boolean | false | - | - |
 | loadingIcon | (Only supports global configuration) Custom loading icon | ReactNode | - | - | 6.2.0 |
 | type | Button type | `primary` \| `default` | `default` | - | ✔ |
 
@@ -85,7 +85,7 @@ ant-design/
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| disabled | 是否禁用 | boolean | false | - | × |
+| disabled | 是否禁用 | boolean | false | - | - |
 | loadingIcon | (仅支持全局配置) 自定义加载图标 | ReactNode | - | × | 6.2.0 |
 | type | 按钮类型 | `primary` \| `default` | `default` | - | ✔ |
 
@@ -96,7 +96,7 @@ ant-design/
 - 类型：使用 TypeScript 定义的类型
 - 默认值：字符串用反引号，布尔/数字直接写，无默认值用 `-`
 - 版本：新增属性需声明引入的版本号；上个大版本已存在属性标注 `-`；仅支持全局配置的属性标注 `×`
-- 全局配置：支持全局配置的属性需标注版本号；上个大版本已支持的标注 `✔`；不支持全局配置的属性标注 `×`
+- 全局配置：支持全局配置的属性需标注版本号；上个大版本已支持的标注 `✔`；不支持全局配置的属性标注 `-`
 
 ### 文档锚点 ID 规范
 

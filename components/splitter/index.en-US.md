@@ -45,10 +45,10 @@ Common props ref：[Common props](/docs/react/common-props)
 | --- | --- | --- | --- | --- | --- |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |
 | collapsible | `motion` to enable collapse animation, `icon` to customize collapse icons. Set `aria-label` on a custom icon to override the localized control name | `{ motion?: boolean; icon?: { start?: ReactNode; end?: ReactNode } }` | - | 6.4.0, `aria-label`: 6.7.0 | × |
-| ~~collapsibleIcon~~ | custom collapsible icon | `{start?: ReactNode; end?: ReactNode}` | - | 6.0.0 | × |
+| ~~collapsibleIcon~~ | custom collapsible icon, please use `collapsible.icon` instead | `{start?: ReactNode; end?: ReactNode}` | - | 6.0.0 | × |
 | destroyOnHidden | Destroy panel content when collapsed (size is 0). Applies to all panels, can be overridden per panel | `boolean` | `false` | 6.4.0 | × |
 | draggerIcon | custom dragger icon | `ReactNode` | - | 6.0.0 | × |
-| ~~layout~~ | Layout direction | `horizontal` \| `vertical` | `horizontal` | - | × |
+| ~~layout~~ | Layout direction, please use `orientation` instead | `horizontal` \| `vertical` | `horizontal` | - | × |
 | lazy | Lazy mode | `boolean` | `false` | 5.23.0 | × |
 | onCollapse | Callback when expanding or collapsing | `(collapsed: boolean[], sizes: number[]) => void` | - | 5.28.0 | × |
 | orientation | Orientation direction | `horizontal` \| `vertical` | `horizontal` | 6.0.0 | × |

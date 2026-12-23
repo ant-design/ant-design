@@ -276,6 +276,13 @@ describe('Watermark', () => {
       () => document.body.querySelector('.ant-modal-container')!.lastChild!,
     );
 
+    // https://github.com/ant-design/ant-design/issues/55381
+    test(
+      'Modal with custom content via modalRender',
+      <Modal open modalRender={() => <div className="custom-modal">Content</div>} />,
+      () => document.body.querySelector('.custom-modal')!.nextElementSibling!,
+    );
+
     test(
       'Drawer',
       <Drawer open />,
