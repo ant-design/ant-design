@@ -2103,6 +2103,12 @@ describe('Form', () => {
 
     expect(screen.getByLabelText('Username')).toHaveAttribute('aria-required', 'true');
     const css = extractStyle(cache, { plain: true });
+    // A bound wrapper can forward the id while dropping aria-required.
+    const starRules = css.split('}').filter((rule) => rule.includes('content:"*"/""'));
+    expect(starRules).toHaveLength(1);
+    expect(starRules[0]).toContain(':has(');
+    expect(starRules[0]).toContain('[aria-required="true"]:only-child');
+    expect(starRules[0]).toContain(':not(.ant-form-item-required-mark-accessible)');
     for (const mark of ['*', ':', '\\a0']) {
       expect(css).toContain(`content:"${mark}";content:"${mark}"/""`);
     }
