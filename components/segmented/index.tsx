@@ -61,8 +61,7 @@ function isSegmentedLabeledOptionWithIcon(
 }
 
 export type SegmentedLabeledOption<ValueType = RcSegmentedValue> =
-  | SegmentedLabeledOptionWithIcon<ValueType>
-  | SegmentedLabeledOptionWithoutIcon<ValueType>;
+  SegmentedLabeledOptionWithIcon<ValueType> | SegmentedLabeledOptionWithoutIcon<ValueType>;
 
 export type SegmentedOptions<T = SegmentedRawOption> = (T | SegmentedLabeledOption<T>)[];
 
@@ -112,10 +111,13 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
     styles: contextStyles,
   } = useComponentConfig('segmented');
 
+  // ===================== Size =====================
+  const mergedSize = useSize(customSize);
+
   const mergedProps: SegmentedProps = {
     ...props,
     options,
-    size: customSize,
+    size: mergedSize,
     shape,
   };
 
@@ -133,9 +135,6 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
   const prefixCls = getPrefixCls('segmented', customizePrefixCls);
   // Style
   const [hashId, cssVarCls] = useStyle(prefixCls);
-
-  // ===================== Size =====================
-  const mergedSize = useSize(customSize);
 
   // syntactic sugar to support `icon` for Segmented Item
   const extendedOptions = React.useMemo<RCSegmentedProps['options']>(

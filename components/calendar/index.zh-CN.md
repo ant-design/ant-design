@@ -83,15 +83,15 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*-p-wQLik200AAA
 
 参考 FAQ [为什么时间类组件的国际化 locale 设置不生效？](/docs/react/faq#date-locale-not-working)。
 
-### 如何仅获取来自面板点击的日期？ {#faq-get-date-panel-click}
+### 如何只在选中日期单元格时获取日期？ {#faq-get-date-panel-click}
 
-`onSelect` 事件提供额外的来源信息，你可以通过 `info.source` 来判断来源：
+`onSelect` 的第一个参数是选中的日期。要排除切换年份、月份等操作，只需在 `info.source === 'date'` 时读取该参数。
 
 ```tsx
 <Calendar
   onSelect={(date, { source }) => {
     if (source === 'date') {
-      console.log('Panel Select:', source);
+      console.log(date.format('YYYY-MM-DD'));
     }
   }}
 />
