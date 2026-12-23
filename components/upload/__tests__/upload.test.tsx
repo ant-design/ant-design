@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { setImmediate } from 'timers';
 import type { UploadRequestOption } from '@rc-component/upload';
 import { produce } from 'immer';
 import cloneDeep from 'lodash/cloneDeep';
@@ -15,6 +16,8 @@ import { getFileItem, isImageUrl, removeFileItem } from '../utils';
 import { setup, teardown } from './mock';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+
+const nextNodeTurn = setImmediate;
 
 describe('Upload', () => {
   mountTest(Upload);
@@ -1422,6 +1425,62 @@ describe('Upload', () => {
       );
       const input = container.querySelector('input[type="file"]');
       expect(input?.getAttribute('accept')).toBe('.pdf');
+    });
+  });
+
+  describe('rejected removal promises', () => {
+    it.each(['immediate', 'deferred'] as const)(
+      'should cancel removal without an unhandled rejection (%s)',
+      async (timing) => {
+        const file: UploadFile = { uid: `cancel-${timing}`, name: 'file.txt', status: 'done' };
+        const cancellation = new Error(`Upload removal cancelled (${timing})`);
+        let rejectRemoval!: (reason: Error) => void;
+        const onRemove = jest.fn(() =>
+          timing === 'deferred'
+            ? new Promise<boolean>((_resolve, reject) => {
+                rejectRemoval = reject;
+              })
+            : Promise.reject(cancellation),
+        );
+        const onChange = jest.fn();
+        const ref = React.createRef<UploadRef>();
+        const { container } = render(
+          <Upload ref={ref} defaultFileList={[file]} onRemove={onRemove} onChange={onChange} />,
+        );
+
+        await act(async () => {
+          fireEvent.click(container.querySelector('.ant-upload-list-item .anticon-delete')!);
+          if (timing === 'deferred') {
+            rejectRemoval(cancellation);
+          }
+          // Keep the native test active while Node reports an unhandled rejection.
+          await new Promise<void>((resolve) => nextNodeTurn(() => resolve()));
+        });
+        await waitFakeTimer();
+
+        expect(onRemove).toHaveBeenCalledWith(expect.objectContaining({ uid: file.uid }));
+        expect(onChange).not.toHaveBeenCalled();
+        expect(file.status).toBe('done');
+        expect(ref.current?.fileList).toMatchObject([{ uid: file.uid, status: 'done' }]);
+        expect(container.querySelectorAll('.ant-upload-list-item')).toHaveLength(1);
+      },
+    );
+
+    it('should keep the file when onRemove resolves to false', async () => {
+      const file: UploadFile = { uid: 'resolved-false', name: 'file.txt', status: 'done' };
+      const onRemove = jest.fn(() => Promise.resolve(false));
+      const onChange = jest.fn();
+      const { container } = render(
+        <Upload defaultFileList={[file]} onRemove={onRemove} onChange={onChange} />,
+      );
+
+      fireEvent.click(container.querySelector('.ant-upload-list-item .anticon-delete')!);
+      await waitFakeTimer();
+
+      expect(onRemove).toHaveBeenCalled();
+      expect(onChange).not.toHaveBeenCalled();
+      expect(file.status).toBe('done');
+      expect(container.querySelectorAll('.ant-upload-list-item')).toHaveLength(1);
     });
   });
 });
