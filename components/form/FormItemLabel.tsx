@@ -139,7 +139,7 @@ const FormItemLabel: React.FC<
   } else if (isOptionalMark || isRenderMark) {
     markType = 'optional';
   } else if (preserveRequiredMark) {
-    // The linked control is not a direct child, so Form.Item cannot set aria-required.
+    // Keep the cue when Form.Item does not set aria-required on the linked control.
     markType = 'accessible';
   }
 

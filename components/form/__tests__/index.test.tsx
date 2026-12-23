@@ -375,11 +375,14 @@ describe('Form', () => {
     }
   });
 
-  it('marks only the linked control as required without a field name', () => {
+  it('preserves required cues without changing unbound controls', () => {
     render(
       <Form>
         <Form.Item label="Username" htmlFor="username" required>
           <Input id="username" />
+        </Form.Item>
+        <Form.Item label="Dynamic" htmlFor="dynamic" required shouldUpdate>
+          {() => <input id="dynamic" />}
         </Form.Item>
         <Form.Item label="Company" htmlFor="other" required>
           <input id="company" />
@@ -390,7 +393,10 @@ describe('Form', () => {
       </Form>,
     );
 
-    expect(screen.getByLabelText('Username')).toHaveAttribute('aria-required', 'true');
+    for (const label of ['Dynamic', 'Username', 'Company', 'Note']) {
+      expect(screen.getByText(label)).toHaveClass('ant-form-item-required-mark-accessible');
+    }
+    expect(screen.getByLabelText('Username')).not.toHaveAttribute('aria-required');
     expect(document.getElementById('company')).not.toHaveAttribute('aria-required');
     expect(screen.getByLabelText('Note')).toHaveAttribute('aria-required', 'false');
   });
