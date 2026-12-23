@@ -274,6 +274,38 @@ const genCircleStyle: GenerateStyle<ProgressToken, CSSObject> = (token) => {
         },
       },
 
+      // Browsers snap the ring and the icon to the pixel grid separately, so an icon placed at a
+      // fractional offset looks off-center. Share the ring's origin and center with transforms only.
+      [`${progressCls}-indicator-icon`]: {
+        insetBlockStart: 0,
+        height: '100%',
+        overflow: 'hidden', // The shifted box below must not overflow the ring
+        transform: 'none',
+
+        [iconPrefixCls]: {
+          position: 'absolute',
+          top: 0,
+          left: {
+            _skip_check_: true,
+            value: 0,
+          },
+          display: 'block',
+          width: '100%',
+          height: '100%',
+          transform: 'translate(50%, 50%)',
+
+          svg: {
+            position: 'absolute',
+            top: 0,
+            left: {
+              _skip_check_: true,
+              value: 0,
+            },
+            transform: 'translate(-50%, -50%)',
+          },
+        },
+      },
+
       [`&${progressCls}-status-exception`]: {
         [`${progressCls}-body:not(${progressCls}-circle-gradient)`]: {
           [`${progressCls}-circle-path`]: {

@@ -105,7 +105,7 @@ exports[`renders components/progress/demo/circle.tsx correctly 1`] = `
         />
       </svg>
       <span
-        class="ant-progress-indicator"
+        class="ant-progress-indicator ant-progress-indicator-icon"
       >
         <span
           aria-label="close"
@@ -177,7 +177,7 @@ exports[`renders components/progress/demo/circle.tsx correctly 1`] = `
         />
       </svg>
       <span
-        class="ant-progress-indicator"
+        class="ant-progress-indicator ant-progress-indicator-icon"
       >
         <span
           aria-label="check"
@@ -368,7 +368,7 @@ exports[`renders components/progress/demo/circle-mini.tsx correctly 1`] = `
         />
       </svg>
       <span
-        class="ant-progress-indicator"
+        class="ant-progress-indicator ant-progress-indicator-icon"
       >
         <span
           aria-label="close"
@@ -440,7 +440,7 @@ exports[`renders components/progress/demo/circle-mini.tsx correctly 1`] = `
         />
       </svg>
       <span
-        class="ant-progress-indicator"
+        class="ant-progress-indicator ant-progress-indicator-icon"
       >
         <span
           aria-label="check"
@@ -693,7 +693,7 @@ Array [
           />
         </svg>
         <span
-          class="ant-progress-indicator"
+          class="ant-progress-indicator ant-progress-indicator-icon"
         >
           <span
             aria-label="check"
@@ -1975,7 +1975,7 @@ exports[`renders components/progress/demo/gradient-line.tsx correctly 1`] = `
           />
         </svg>
         <span
-          class="ant-progress-indicator"
+          class="ant-progress-indicator ant-progress-indicator-icon"
         >
           <span
             aria-label="check"
@@ -2218,7 +2218,7 @@ exports[`renders components/progress/demo/gradient-line.tsx correctly 1`] = `
           />
         </svg>
         <span
-          class="ant-progress-indicator"
+          class="ant-progress-indicator ant-progress-indicator-icon"
         >
           <span
             aria-label="check"

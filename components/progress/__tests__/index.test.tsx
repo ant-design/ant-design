@@ -483,4 +483,23 @@ describe('Progress', () => {
     );
     expect(container.firstChild).toMatchSnapshot();
   });
+
+  it('should mark the built-in status icon of circle and dashboard for centering', () => {
+    const { container, rerender } = render(<Progress type="circle" status="exception" />);
+    const hasIconCls = () => !!container.querySelector('.ant-progress-indicator-icon .anticon');
+    expect(hasIconCls()).toBe(true);
+
+    rerender(<Progress type="dashboard" percent={100} />);
+    expect(hasIconCls()).toBe(true);
+
+    // Text, custom `format` content and line type keep the original layout
+    rerender(<Progress type="circle" percent={50} />);
+    expect(container.querySelector('.ant-progress-indicator-icon')).toBeNull();
+
+    rerender(<Progress type="circle" percent={100} format={() => 'Done'} />);
+    expect(container.querySelector('.ant-progress-indicator-icon')).toBeNull();
+
+    rerender(<Progress type="line" percent={100} />);
+    expect(container.querySelector('.ant-progress-indicator-icon')).toBeNull();
+  });
 });
