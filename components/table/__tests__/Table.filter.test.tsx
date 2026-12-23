@@ -679,6 +679,35 @@ describe('Table.filter', () => {
     expect(container.querySelectorAll('tbody tr')).toHaveLength(4);
   });
 
+  it.each<[string, (col: ColumnType<any>) => ColumnsType<any>]>([
+    ['with dataIndex', (col) => [{ ...col, dataIndex: 'name' }]],
+    ['without key or dataIndex', (col) => [col]],
+    [
+      'without key or dataIndex after a hidden column in a column group',
+      (col) => [
+        { title: 'Group', children: [{ title: 'Age', dataIndex: 'age', hidden: true }, col] },
+      ],
+    ],
+  ])('keeps the selection when a column %s switches to server filtering', (_, getColumns) => {
+    const onFilter = jest.fn(filterFn);
+    const serverColumn: ColumnType<any> = {
+      title: 'Name',
+      filters: [{ text: 'Jack', value: 'Jack' }],
+      defaultFilteredValue: ['Jack'],
+      render: (_value, record) => record.name,
+    };
+    const { container, rerender } = render(
+      createTable({ columns: getColumns({ ...serverColumn, onFilter }) }),
+    );
+    expect(renderedNames(container)).toEqual(['Jack']);
+
+    onFilter.mockClear();
+    rerender(createTable({ columns: getColumns(serverColumn) }));
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
+    expect(onFilter).not.toHaveBeenCalled();
+    expect(container.querySelector('.ant-table-filter-trigger')).toHaveClass('active');
+  });
+
   it('should handle filteredValue and non-array filterValue as expected', () => {
     let filterKeys = new Set();
 
