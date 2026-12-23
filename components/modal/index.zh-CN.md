@@ -108,7 +108,6 @@ demo:
 | --- | --- | --- | --- | --- |
 | afterClose | Modal 完全关闭后的回调 | function | - | 4.9.0 |
 | ~~autoFocusButton~~ | 指定自动获得焦点的按钮。请使用 `focusable.autoFocusButton` 替代 | null \| `ok` \| `cancel` | `ok` |  |
-| ~~bodyStyle~~ | Modal 内容样式，请使用 `styles.body` 替代 | CSSProperties | - | - |
 | cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button#api) | - |  |
 | cancelText | 设置 Modal.confirm 取消按钮文字 | string | `取消` |  |
 | centered | 垂直居中展示 Modal | boolean | false |  |
