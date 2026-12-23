@@ -355,6 +355,26 @@ describe('Form', () => {
     expect(container.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('marks only the linked control as required without a field name', () => {
+    render(
+      <Form>
+        <Form.Item label="Username" htmlFor="username" required>
+          <Input id="username" />
+        </Form.Item>
+        <Form.Item label="Company" htmlFor="other" required>
+          <input id="company" />
+        </Form.Item>
+        <Form.Item label="Note" htmlFor="note" required>
+          <input id="note" aria-required="false" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(screen.getByLabelText('Username')).toHaveAttribute('aria-required', 'true');
+    expect(document.getElementById('company')).not.toHaveAttribute('aria-required');
+    expect(screen.getByLabelText('Note')).toHaveAttribute('aria-required', 'false');
+  });
+
   it('input element should have the prop aria-required when the prop `required` is true', () => {
     const { container } = render(
       <Form>
