@@ -2094,6 +2094,9 @@ describe('Form', () => {
           <Form.Item label="Username" name="username" rules={[{ required: true }]}>
             <Input />
           </Form.Item>
+          <Form.Item label="Password" name="password" required>
+            <Input.Password />
+          </Form.Item>
           <Form.Item label="Company" name="company" colon={false}>
             <Input />
           </Form.Item>
@@ -2102,11 +2105,17 @@ describe('Form', () => {
     );
 
     expect(screen.getByLabelText('Username')).toHaveAttribute('aria-required', 'true');
+    const password = screen.getByLabelText('Password');
+    expect(password).toHaveAttribute('aria-required', 'true');
+    expect(password.parentElement).toHaveClass('ant-input-affix-wrapper');
     const css = extractStyle(cache, { plain: true });
     // A bound wrapper can forward the id while dropping aria-required.
     const starRules = css.split('}').filter((rule) => rule.includes('content:"*"/""'));
     expect(starRules).toHaveLength(1);
     expect(starRules[0]).toContain(':has(');
+    expect(starRules[0]).toContain(
+      '.ant-input-affix-wrapper:only-child > :is(input, textarea, select)[id][aria-required="true"]',
+    );
     expect(starRules[0]).toContain('[aria-required="true"]:only-child');
     expect(starRules[0]).toContain(':not(.ant-form-item-required-mark-accessible)');
     for (const mark of ['*', ':', '\\a0']) {

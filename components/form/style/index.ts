@@ -206,7 +206,10 @@ const genFormItemStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
   const [varName] = genCssVar(antCls, 'grid');
 
   const control = `${formItemCls}-control`;
-  const requiredField = ':is(input, textarea, select)[id][aria-required="true"]:only-child';
+  const slot = `+ ${control} > ${control}-input > ${control}-input-content`;
+  const requiredField = ':is(input, textarea, select)[id][aria-required="true"]';
+  const direct = `${slot} > ${requiredField}:only-child`;
+  const affixed = `${slot} > ${antCls}-input-affix-wrapper:only-child > ${requiredField}`;
 
   return {
     [formItemCls]: {
@@ -253,7 +256,7 @@ const genFormItemStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
 
         // Custom controls can forward the id but drop aria-required. Keep the star
         // readable unless a single required field is present in the control slot.
-        [`&:has(+ ${control} > ${control}-input > ${control}-input-content > ${requiredField}) > label${formItemCls}-required:not(${formItemCls}-required-mark-accessible)::before`]:
+        [`&:has(${direct}, ${affixed}) > label${formItemCls}-required:not(${formItemCls}-required-mark-accessible)::before`]:
           {
             content: decorativeContent('*'),
           },
