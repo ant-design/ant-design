@@ -437,4 +437,106 @@ describe('message.config', () => {
 
     message.config({ classNames: undefined });
   });
+
+  it('should let per-call classNames and styles replace the global config object', async () => {
+    const resetHolder = async () => {
+      message.destroy();
+      await triggerMotionEnd();
+      document.body.innerHTML = '';
+      actDestroy();
+    };
+
+    message.config({
+      classNames: { root: 'global-root', title: 'global-title' },
+      styles: { root: { color: 'rgb(255, 0, 0)' } },
+    });
+
+    // Global only through a shortcut method
+    message.success('bamboo');
+    await awaitPromise();
+    expect(document.querySelector('.global-root')).toBeTruthy();
+    expect(document.querySelector('.global-title')).toBeTruthy();
+    expect(document.querySelector('.global-root')).toHaveStyle({ color: 'rgb(255, 0, 0)' });
+    await resetHolder();
+
+    // Per-call object replaces the global object through a shortcut method:
+    // no leftover global class and no duplicated class
+    message.success({
+      content: 'bamboo',
+      classNames: { root: 'call-root' },
+      styles: { root: { color: 'rgb(0, 0, 255)' } },
+    });
+    await awaitPromise();
+    const callRoot = document.querySelector('.call-root');
+    expect(callRoot).toBeTruthy();
+    expect(callRoot).toHaveStyle({ color: 'rgb(0, 0, 255)' });
+    expect(document.querySelector('.global-root')).toBeFalsy();
+    expect(document.querySelector('.global-title')).toBeFalsy();
+    expect(callRoot!.className.split(/\s+/).filter((cls) => cls === 'call-root')).toHaveLength(1);
+    await resetHolder();
+
+    // Per-call empty object means none through a shortcut method
+    message.success({ content: 'bamboo', classNames: {}, styles: {} });
+    await awaitPromise();
+    expect(document.querySelector('.ant-message-notice')).toBeTruthy();
+    expect(document.querySelector('.global-root')).toBeFalsy();
+    expect(document.querySelector('.global-title')).toBeFalsy();
+    await resetHolder();
+
+    // Per-call object replaces the global object through message.open()
+    message.open({
+      content: 'bamboo',
+      classNames: { root: 'open-root' },
+      styles: { root: { color: 'rgb(0, 255, 0)' } },
+    });
+    await awaitPromise();
+    const openRoot = document.querySelector('.open-root');
+    expect(openRoot).toBeTruthy();
+    expect(openRoot).toHaveStyle({ color: 'rgb(0, 255, 0)' });
+    expect(document.querySelector('.global-root')).toBeFalsy();
+    expect(document.querySelector('.global-title')).toBeFalsy();
+    expect(openRoot!.className.split(/\s+/).filter((cls) => cls === 'open-root')).toHaveLength(1);
+    await resetHolder();
+
+    // Per-call empty object means none through message.open()
+    message.open({ content: 'bamboo', classNames: {}, styles: {} });
+    await awaitPromise();
+    expect(document.querySelector('.ant-message-notice')).toBeTruthy();
+    expect(document.querySelector('.global-root')).toBeFalsy();
+    expect(document.querySelector('.global-title')).toBeFalsy();
+
+    message.config({ classNames: undefined, styles: undefined });
+  });
+
+  it('should apply message.config called after the holder is mounted', async () => {
+    document.body.innerHTML = '';
+    actDestroy();
+
+    // Mount the holder first
+    message.success('bamboo');
+    await awaitPromise();
+    expect(document.querySelector('.ant-message-notice')).toBeTruthy();
+
+    // Holder-level keys reach the already-mounted holder through the sync
+    message.config({ transitionName: 'late-slide' });
+    // Per-message keys are read at call time
+    message.config({
+      classNames: { root: 'late-root' },
+      styles: { root: { color: 'rgb(12, 34, 56)' } },
+    });
+
+    message.success('again');
+    await awaitPromise();
+
+    const lateRoot = document.querySelector('.late-root');
+    expect(lateRoot).toBeTruthy();
+    expect(lateRoot).toHaveStyle({ color: 'rgb(12, 34, 56)' });
+    expect(document.querySelector('.late-slide-appear, .late-slide-enter')).toBeTruthy();
+
+    message.config({
+      transitionName: undefined,
+      classNames: undefined,
+      styles: undefined,
+    });
+  });
 });
