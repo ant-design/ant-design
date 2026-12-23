@@ -274,34 +274,24 @@ const genCircleStyle: GenerateStyle<ProgressToken, CSSObject> = (token) => {
         },
       },
 
-      // Browsers snap the ring and the icon to the pixel grid separately, so an icon placed at a
-      // fractional offset looks off-center. Share the ring's origin and center with transforms only.
-      [`${progressCls}-indicator-icon`]: {
-        insetBlockStart: 0,
-        height: '100%',
-        overflow: 'hidden', // The shifted box below must not overflow the ring
-        transform: 'none',
+      // Browsers snap the ring and the icon to the pixel grid separately, so an icon at a fractional
+      // offset looks off-center. Resize the icon by up to 1px to leave whole pixels on each side.
+      // `:where` keeps the specificity of the rules above, so custom styles still override these.
+      '@supports (top: round(down, 50%, 1px))': {
+        [`&:where(${progressCls}-circle-status-icon) ${progressCls}-indicator`]: {
+          insetBlockStart: 'round(down, 50%, 1px)',
+          transform: 'translateY(round(up, -50%, 1px))',
+          // Only the icon decides the height, so that it is a whole number of pixels
+          lineHeight: 0,
 
-        [iconPrefixCls]: {
-          position: 'absolute',
-          top: 0,
-          left: {
-            _skip_check_: true,
-            value: 0,
+          [`:where(${iconPrefixCls})`]: {
+            width: 'calc(100% - round(100% - 1em, 2px))',
+            justifyContent: 'center',
           },
-          display: 'block',
-          width: '100%',
-          height: '100%',
-          transform: 'translate(50%, 50%)',
 
-          svg: {
-            position: 'absolute',
-            top: 0,
-            left: {
-              _skip_check_: true,
-              value: 0,
-            },
-            transform: 'translate(-50%, -50%)',
+          [`:where(${iconPrefixCls} svg)`]: {
+            width: '100%',
+            height: 'auto',
           },
         },
       },

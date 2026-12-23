@@ -185,13 +185,18 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
   // ========================= Info =========================
   const isLineType = type === 'line';
   const isPureLineType = isLineType && !steps;
+  const hasCircleStatusIcon =
+    showInfo &&
+    !isLineType &&
+    !format &&
+    infoPosition !== 'inner' &&
+    (progressStatus === 'exception' || progressStatus === 'success');
   const progressInfo = React.useMemo<React.ReactNode>(() => {
     if (!showInfo) {
       return null;
     }
     const successPercent = getSuccessPercent(props);
     let text: React.ReactNode;
-    let isStatusIcon = false;
     const textFormatter = format || ((number) => `${number}%`);
     const isBrightInnerColor = isLineType && strokeColorIsBright && infoPosition === 'inner';
     if (
@@ -202,10 +207,8 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
       text = textFormatter(validProgress(percent), validProgress(successPercent));
     } else if (progressStatus === 'exception') {
       text = isLineType ? <CloseCircleFilled /> : <CloseOutlined />;
-      isStatusIcon = true;
     } else if (progressStatus === 'success') {
       text = isLineType ? <CheckCircleFilled /> : <CheckOutlined />;
-      isStatusIcon = true;
     }
 
     return (
@@ -214,7 +217,6 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
           `${prefixCls}-indicator`,
           {
             [`${prefixCls}-indicator-bright`]: isBrightInnerColor,
-            [`${prefixCls}-indicator-icon`]: isStatusIcon && !isLineType,
             [`${prefixCls}-indicator-${infoAlign}`]: isPureLineType,
             [`${prefixCls}-indicator-${infoPosition}`]: isPureLineType,
           },
@@ -324,6 +326,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
     {
       [`${prefixCls}-${(type === 'dashboard' && 'circle') || type}`]: type !== 'line',
       [`${prefixCls}-inline-circle`]: type === 'circle' && getSize(size, 'circle')[0] <= 20,
+      [`${prefixCls}-circle-status-icon`]: hasCircleStatusIcon,
       [`${prefixCls}-line`]: isPureLineType,
       [`${prefixCls}-line-align-${infoAlign}`]: isPureLineType,
       [`${prefixCls}-line-position-${infoPosition}`]: isPureLineType,
