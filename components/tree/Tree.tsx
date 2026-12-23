@@ -177,6 +177,11 @@ export interface TreeProps<T extends BasicDataNode = DataNode>
   /** Tree node selected by default */
   defaultSelectedKeys?: React.Key[];
   selectable?: boolean;
+  /**
+   * @deprecated It has no effect — the underlying tree component never reads it. Use `filterTreeNode` instead.
+   *   Kept only for type compatibility; to be removed in the next major version.
+   */
+  filterAntTreeNode?: (node: AntTreeNode) => boolean;
   loadedKeys?: React.Key[];
   /** Set the node to be draggable (IE>8) */
   draggable?: DraggableFn | boolean | DraggableConfig;
