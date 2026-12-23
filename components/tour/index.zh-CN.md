@@ -64,7 +64,7 @@ demo:
 | --- | --- | --- | --- | --- |
 | target | 获取引导卡片指向的元素，为空时居中于屏幕 | `() => HTMLElement` \| `HTMLElement` | - |  |
 | arrow | 是否显示箭头，包含是否指向元素中心的配置 | `boolean` \| `{ pointAtCenter: boolean}` | `true` |  |
-| closable | 是否显示关闭按钮，默认跟随 Tour 的 `closable` 属性 | `boolean` \| ({ closeIcon?: ReactNode } & React.AriaAttributes) | `true` | 5.15.2 |
+| closable | 是否显示关闭按钮，默认跟随 Tour 的 `closable` 属性 | `boolean` \| ({ closeIcon?: ReactNode } & React.AriaAttributes) | - | 5.15.2 |
 | closeIcon | 自定义关闭按钮 | `React.ReactNode` | `true` | 5.9.0 |
 | cover | 展示的图片或者视频 | `ReactNode` | - |  |
 | title | 标题 | `ReactNode` | - |  |
