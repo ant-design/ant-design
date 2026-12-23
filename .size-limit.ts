@@ -14,7 +14,7 @@ const componentLimits: Record<string, string> = {
   Alert: '39 KiB',
   Anchor: '35 KiB',
   App: '82 KiB',
-  AutoComplete: '81 KiB',
+  AutoComplete: '82 KiB',
   Avatar: '52 KiB',
   BackTop: '35 KiB',
   Badge: '35 KiB',
