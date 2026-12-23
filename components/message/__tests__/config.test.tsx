@@ -508,6 +508,70 @@ describe('message.config', () => {
     message.config({ classNames: undefined, styles: undefined });
   });
 
+  it('should keep the (content, duration, onClose) overload under global semantic config', async () => {
+    document.body.innerHTML = '';
+    actDestroy();
+    const onClose = jest.fn();
+    message.config({
+      classNames: { root: 'global-overload-root' },
+      styles: { root: { color: 'rgb(255, 0, 0)' } },
+    });
+
+    message.success('text', 2, onClose);
+    await awaitPromise();
+
+    // Global semantic config is still merged into the positional call
+    expect(document.querySelector('.global-overload-root')).toBeTruthy();
+
+    // Per-call duration drives the close timer
+    act(() => {
+      jest.advanceTimersByTime(1500);
+    });
+    expect(onClose).not.toHaveBeenCalled();
+    expect(document.querySelector('.ant-message-fade-leave')).toBeFalsy();
+
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
+    await triggerMotionEnd();
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(document.querySelectorAll('.ant-message-notice')).toHaveLength(0);
+
+    message.config({ classNames: undefined, styles: undefined });
+  });
+
+  it('should keep the (content, onClose) overload with the default duration under global semantic config', async () => {
+    document.body.innerHTML = '';
+    actDestroy();
+    const onClose = jest.fn();
+    message.config({
+      classNames: { root: 'global-overload-root' },
+      styles: { root: { color: 'rgb(255, 0, 0)' } },
+    });
+
+    message.success('text', onClose);
+    await awaitPromise();
+
+    // Global semantic config is still merged into the positional call
+    expect(document.querySelector('.global-overload-root')).toBeTruthy();
+
+    // Default duration (3s) still applies
+    act(() => {
+      jest.advanceTimersByTime(2500);
+    });
+    expect(onClose).not.toHaveBeenCalled();
+    expect(document.querySelector('.ant-message-fade-leave')).toBeFalsy();
+
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
+    await triggerMotionEnd();
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(document.querySelectorAll('.ant-message-notice')).toHaveLength(0);
+
+    message.config({ classNames: undefined, styles: undefined });
+  });
+
   it('should apply message.config called after the holder is mounted', async () => {
     document.body.innerHTML = '';
     actDestroy();
