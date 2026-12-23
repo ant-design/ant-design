@@ -355,6 +355,26 @@ describe('Form', () => {
     expect(container.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('keeps an accessible required mark for nested and multiple unbound children', () => {
+    render(
+      <Form>
+        <Form.Item label="Nested" htmlFor="nested" required>
+          <div>
+            <input id="nested" />
+          </div>
+        </Form.Item>
+        <Form.Item label="Multiple" htmlFor="multiple" required>
+          <span>Example</span>
+          <input id="multiple" />
+        </Form.Item>
+      </Form>,
+    );
+
+    for (const label of ['Nested', 'Multiple']) {
+      expect(screen.getByText(label)).toHaveClass('ant-form-item-required-mark-accessible');
+    }
+  });
+
   it('marks only the linked control as required without a field name', () => {
     render(
       <Form>

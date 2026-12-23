@@ -298,10 +298,13 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
       required &&
       props.htmlFor &&
       React.isValidElement<React.AriaAttributes & { id?: string }>(mergedChildren) &&
-      mergedChildren.props.id === props.htmlFor &&
-      mergedChildren.props['aria-required'] === undefined
+      mergedChildren.props.id === props.htmlFor
     ) {
-      return renderLayout(cloneElement(mergedChildren, { 'aria-required': 'true' })) as JSX.Element;
+      const control =
+        mergedChildren.props['aria-required'] === undefined
+          ? cloneElement(mergedChildren, { 'aria-required': 'true' })
+          : mergedChildren;
+      return renderLayout(control, undefined, true) as JSX.Element;
     }
     return renderLayout(mergedChildren) as JSX.Element;
   }

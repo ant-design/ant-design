@@ -272,6 +272,9 @@ const genFormItemStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
               lineHeight: 1,
               content: decorativeContent('*'),
             },
+            [`&${formItemCls}-required-mark-accessible::before`]: {
+              content: '"*"',
+            },
             [`&${formItemCls}-required-mark-hidden, &${formItemCls}-required-mark-optional`]: {
               '&::before': {
                 display: 'none',

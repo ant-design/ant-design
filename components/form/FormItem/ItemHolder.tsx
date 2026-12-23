@@ -150,6 +150,7 @@ export default function ItemHolder(props: ItemHolderProps) {
           {...props}
           requiredMark={requiredMark}
           required={required ?? isRequired}
+          preserveRequiredMark={!!(required && props.htmlFor && !isRequired)}
           prefixCls={prefixCls}
           vertical={vertical}
         />

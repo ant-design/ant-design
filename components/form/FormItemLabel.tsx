@@ -36,7 +36,9 @@ export interface FormItemLabelProps {
   vertical?: boolean;
 }
 
-const FormItemLabel: React.FC<FormItemLabelProps & { required?: boolean; prefixCls: string }> = ({
+const FormItemLabel: React.FC<
+  FormItemLabelProps & { required?: boolean; preserveRequiredMark?: boolean; prefixCls: string }
+> = ({
   prefixCls,
   label,
   htmlFor,
@@ -44,6 +46,7 @@ const FormItemLabel: React.FC<FormItemLabelProps & { required?: boolean; prefixC
   labelAlign,
   colon,
   required,
+  preserveRequiredMark,
   requiredMark,
   tooltip,
   vertical,
@@ -135,6 +138,9 @@ const FormItemLabel: React.FC<FormItemLabelProps & { required?: boolean; prefixC
     markType = 'hidden';
   } else if (isOptionalMark || isRenderMark) {
     markType = 'optional';
+  } else if (preserveRequiredMark) {
+    // The linked control is not a direct child, so Form.Item cannot set aria-required.
+    markType = 'accessible';
   }
 
   const labelClassName = clsx(contextClassNames?.label, {
