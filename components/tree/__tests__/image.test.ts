@@ -13,6 +13,11 @@ interface MotionHarnessConfig {
   customMotion?: boolean;
 }
 
+interface MotionHarnessWindow extends Window {
+  __mountTreeMotion?: (config: MotionHarnessConfig) => void;
+  __setTreeExpandedKeys?: (keys: string[]) => void;
+}
+
 interface SampleBox {
   left: number;
   right: number;
@@ -80,6 +85,9 @@ function Harness({ config }) {
   const [expandedKeys, setExpandedKeys] = React.useState(config.initialExpandedKeys);
   React.useEffect(() => {
     window.__setTreeExpandedKeys = setExpandedKeys;
+    return () => {
+      delete window.__setTreeExpandedKeys;
+    };
   }, []);
 
   const motion = config.customMotion
@@ -124,6 +132,7 @@ window.__mountTreeMotion = (config) => {
   if (currentRoot) {
     currentRoot.unmount();
   }
+  delete window.__setTreeExpandedKeys;
   container.innerHTML = '';
   currentRoot = createRoot(container);
   currentRoot.render(React.createElement(Harness, { config }));
@@ -297,15 +306,22 @@ describe('Tree image', () => {
     });
 
     const mountScenario = async (config: MotionHarnessConfig) => {
-      await motionPage.evaluate((cfg) => {
-        (window as any).__mountTreeMotion(cfg);
+      const hasStaleSetter = await motionPage.evaluate((cfg) => {
+        const harness = window as MotionHarnessWindow;
+        const previousSetter = harness.__setTreeExpandedKeys;
+        harness.__mountTreeMotion!(cfg);
+        return !!previousSetter && harness.__setTreeExpandedKeys === previousSetter;
       }, config);
+      expect(hasStaleSetter).toBe(false);
       await motionPage.waitForSelector('.ant-tree-treenode:not([aria-hidden="true"])');
+      await motionPage.waitForFunction(
+        () => !!(window as MotionHarnessWindow).__setTreeExpandedKeys,
+      );
     };
 
     const setExpandedKeys = async (keys: string[]) => {
       await motionPage.evaluate((nextKeys) => {
-        (window as any).__setTreeExpandedKeys(nextKeys);
+        (window as MotionHarnessWindow).__setTreeExpandedKeys!(nextKeys);
       }, keys);
     };
 
