@@ -410,4 +410,15 @@ describe('Input semantic inherited props', () => {
       ).toBeTruthy();
     },
   );
+
+  it('passes the variant that Input.Search is drawn with to semantic functions', () => {
+    const { container } = render(
+      <ConfigProvider input={{ variant: 'filled' }}>
+        <Input.Search classNames={({ props }) => ({ root: `semantic-variant-${props.variant}` })} />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-input-filled')).toBeTruthy();
+    expect(container.querySelector('.ant-input-search')).toHaveClass('semantic-variant-filled');
+  });
 });

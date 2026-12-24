@@ -118,7 +118,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
   const mergedProps: SearchProps = {
     ...props,
     enterButton,
-    variant,
+    variant: inputVariant,
     size,
     disabled: mergedDisabled,
     status: getMergedStatus(contextStatus, props.status),
