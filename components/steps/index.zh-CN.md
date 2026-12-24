@@ -33,6 +33,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*cFsBQLA0b7UAAA
 <code src="./demo/inline.tsx">内联步骤</code>
 <code src="./demo/inline-variant.tsx">内联样式组合</code>
 <code src="./demo/variant-debug.tsx" debug>变体 Debug</code>
+<code src="./demo/filled-icon.tsx" debug>填充样式下的自定义图标</code>
 <code src="./demo/component-token.tsx" debug>组件 Token</code>
 <code src="./demo/style-class.tsx" version="6.0.0">自定义语义结构的样式和类</code>
 
@@ -48,15 +49,16 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*cFsBQLA0b7UAAA
 | --- | --- | --- | --- | --- | --- |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | current | 指定当前步骤，从 0 开始记数。在子 Step 元素中，可以通过 `status` 属性覆盖状态 | number | 0 |  | × |
-| ~~direction~~ | 指定步骤条方向。目前支持水平（`horizontal`）和竖直（`vertical`）两种方向 | string | `horizontal` |  | × |
+| ~~direction~~ | 指定步骤条方向。目前支持水平（`horizontal`）和竖直（`vertical`）两种方向，请使用 `orientation` 替代 | string | `horizontal` |  | × |
 | iconRender | 自定义渲染图标，请优先使用 `items.icon` | (oriNode, info: { index, active, item }) => ReactNode | - |  | × |
 | initial | 起始序号，从 0 开始记数 | number | 0 |  | × |
-| ~~labelPlacement~~ | 指定标签放置位置，默认水平放图标右侧，可选 `vertical` 放图标下方 | string | `horizontal` |  | × |
+| ~~labelPlacement~~ | 指定标签放置位置，默认水平放图标右侧，可选 `vertical` 放图标下方，请使用 `titlePlacement` 替代 | string | `horizontal` |  | × |
 | maxCount | 最大可见步骤项数量（`>= 3`）。超出数量的步骤区间会聚合成禁用的省略号步骤。 | number | - |  | × |
+| offset | 设置偏移单元格，仅在 `type` 为 `inline` 时生效 | number | 0 | 6.0.0 | × |
 | orientation | 指定步骤条方向。目前支持水平（`horizontal`）和竖直（`vertical`）两种方向 | string | `horizontal` |  | × |
 | percent | 当前 `process` 步骤显示的进度条进度（只对基本类型的 Steps 生效） | number | - | 4.5.0 | × |
 | ~~progressDot~~ | 点状步骤条，可以设置为一个 function，请使用 `type="dot"` 替代。`titlePlacement` 将强制为 `vertical` | boolean \| (iconDot, { index, status, title, content }) => ReactNode | false |  | × |
-| responsive | 当屏幕宽度小于 `532px` 时自动变为垂直模式 | boolean | true |  | × |
+| responsive | 当屏幕宽度小于 `xs` 断点（默认 `576px`）时自动变为垂直模式 | boolean | true |  | × |
 | size | 指定大小，目前支持普通（`medium`）和迷你（`small`） | string | `medium` |  | × |
 | status | 指定当前步骤的状态，可选 `wait` `process` `finish` `error` | string | `process` |  | × |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
@@ -76,6 +78,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*cFsBQLA0b7UAAA
 | ~~description~~ | 步骤的详情描述，可选 | ReactNode | - |  |
 | disabled | 禁用点击 | boolean | false |  |
 | icon | 步骤图标的类型，可选 | ReactNode | - |  |
+| onClick | 点击步骤时的回调 | function(event) | - |  |
 | status | 指定状态。当不配置该属性时，会使用 Steps 的 `current` 来自动指定状态。可选：`wait` `process` `finish` `error` | string | `wait` |  |
 | subTitle | 子标题 | ReactNode | - |  |
 | title | 标题 | ReactNode | - |  |

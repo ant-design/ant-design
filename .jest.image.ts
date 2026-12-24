@@ -2,18 +2,16 @@ import type { Config } from 'jest';
 
 import jestConfig from './.jest.ts';
 
-const { moduleNameMapper, transformIgnorePatterns, modulePathIgnorePatterns } = jestConfig;
+const { moduleNameMapper, transform, transformIgnorePatterns, modulePathIgnorePatterns } =
+  jestConfig;
 
 const config: Config = {
   setupFiles: ['./tests/setup.ts'],
+  setupFilesAfterEnv: ['./tests/setupImage.ts'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'md'],
   moduleNameMapper,
   modulePathIgnorePatterns,
-  transform: {
-    '^.+\\.(ts|tsx|js|mjs)$': './node_modules/@ant-design/tools/lib/jest/codePreprocessor',
-    '\\.md$': './node_modules/@ant-design/tools/lib/jest/demoPreprocessor',
-    '\\.(jpg|png|gif|svg)$': './node_modules/@ant-design/tools/lib/jest/imagePreprocessor',
-  },
+  transform,
   testRegex: 'image\\.test\\.(j|t)s$',
   transformIgnorePatterns,
   globals: {
@@ -22,6 +20,7 @@ const config: Config = {
     },
   },
   preset: 'jest-puppeteer',
+  maxWorkers: 2,
   testTimeout: 120000,
 } satisfies Config;
 
