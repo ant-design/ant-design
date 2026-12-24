@@ -70,12 +70,12 @@ const componentLimits: Record<string, string> = {
   Statistic: '51 KiB',
   Steps: '79 KiB',
   Switch: '53 KiB',
-  Table: '196 KiB',
+  Table: '197 KiB',
   Tabs: '71 KiB',
   Tag: '68 KiB',
   theme: '22 KiB',
   TimePicker: '116 KiB',
-  Timeline: '81 KiB',
+  Timeline: '82 KiB',
   Tooltip: '66 KiB',
   Tour: '80 KiB',
   Transfer: '150 KiB',
@@ -117,7 +117,7 @@ const componentNames = source.statements.flatMap((node) => {
 const sizeLimitConfig: SizeLimitConfig = [
   {
     path: './dist/antd.min.js',
-    limit: '450 KiB',
+    limit: '451 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
   },

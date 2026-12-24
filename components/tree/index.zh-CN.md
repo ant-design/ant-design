@@ -110,7 +110,9 @@ demo:
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| blockNode | 是否节点占据一行 | boolean | true |
 | expandAction | 目录展开逻辑，可选：false \| `click` \| `doubleClick` | string \| boolean | `click` |
+| showIcon | 控制是否展示 `icon` 节点，未设置 `icon` 时使用内置的文件夹和文件图标 | boolean | true |
 
 ## 注意 {#note}
 

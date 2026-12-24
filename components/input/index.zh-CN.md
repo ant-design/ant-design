@@ -163,6 +163,7 @@ interface CountConfig {
 | status | 设置校验状态 | 'error' \| 'warning' | - |  | × |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-otp) , CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-otp) , CSSProperties> | - | 6.0.0 | 6.0.0 |
 | size | 输入框大小 | `small` \| `medium` \| `large` | `medium` |  | × |
+| type | 声明 input 类型，同原生 input 标签的 type 属性，见：[MDN](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/input#属性)。设置 `mask` 时为 `password` | string | `text` | 5.21.0 | × |
 | variant | 形态变体 | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | `underlined`: 5.24.0 | 6.6.0 |
 | value | 输入框内容 | string | - |  | × |
 | onChange | 当输入框内容全部填充时触发回调 | (value: string) => void | - |  | × |
@@ -182,6 +183,10 @@ interface CountConfig {
 | --- | --- | --- | --- |
 | blur | 取消焦点 | - |  |
 | focus | 获取焦点 | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| setSelectionRange | 设置文本选区的起止位置 | (start: number, end: number, direction?: 'forward' \| 'backward' \| 'none') | 4.9.0 |
+| select | 选中输入框中的内容 | - | 3.9.0 |
+| input | 原生 `input` 元素 | - |  |
+| nativeElement | 获取原生 DOM 元素 | - | 5.17.3 |
 
 ## Semantic DOM
 
