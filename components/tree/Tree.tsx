@@ -270,8 +270,8 @@ const Tree = React.forwardRef<RcTree, TreeProps>((props, ref) => {
     dropIndicatorRender: dropIndicatorRender as RcTreeProps<DataNode>['dropIndicatorRender'],
   };
 
-  const [hashId, cssVarCls] = useStyle(prefixCls);
-  const [, token] = useToken();
+  const [, token, , , cssVar] = useToken();
+  const [hashId, cssVarCls] = useStyle(prefixCls, cssVar?.prefix);
 
   const itemHeight = token.paddingXS / 2 + (token.Tree?.titleHeight || token.controlHeightSM);
 
