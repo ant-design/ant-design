@@ -281,7 +281,7 @@ const Modal: React.FC<ModalProps> = (props) => {
 
   // =========================== Render ===========================
   return (
-    <ContextIsolator form space>
+    <ContextIsolator form space sider>
       <ZIndexContext.Provider value={contextZIndex}>
         <Dialog
           width={numWidth}

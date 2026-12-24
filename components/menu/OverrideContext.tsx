@@ -43,7 +43,7 @@ export const OverrideProvider = React.forwardRef<
 
   return (
     <OverrideContext.Provider value={context}>
-      <ContextIsolator space>
+      <ContextIsolator space sider>
         {canRef
           ? React.cloneElement(
               children as React.ReactElement<{
