@@ -114,8 +114,6 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
 
   const size = useSize((ctxSize) => customSize ?? avatarCtx?.size ?? ctxSize ?? 'medium');
 
-  React.useEffect(setScaleParam, [gap, size]);
-
   const needResponsive = Object.keys(isPlainObject(size) ? size : {}).some((key) =>
     responsiveArray.includes(key as Breakpoint),
   );
@@ -136,6 +134,10 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
         }
       : {};
   }, [screens, size, hasIcon, children]);
+
+  const mergedSize = isPlainObject(size) ? responsiveSizeStyle.width : size;
+
+  React.useEffect(setScaleParam, [gap, mergedSize]);
 
   if (process.env.NODE_ENV !== 'production') {
     const warning = devUseWarning('Avatar');

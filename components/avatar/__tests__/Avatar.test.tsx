@@ -154,6 +154,35 @@ describe('Avatar Render', () => {
     expect(getScaledTextWidth(container)).toBeCloseTo(width);
   });
 
+  it('should rescale text with a fixed font size when the breakpoint changes', () => {
+    const props = { size: { xs: 24, md: 64 }, style: { fontSize: 18 } };
+    const mockUseBreakpoint = jest.mocked(useBreakpoint);
+    mockUseBreakpoint.mockReturnValue({ md: true });
+    const { container, rerender } = render(<Avatar {...props}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(56);
+
+    mockUseBreakpoint.mockReturnValue({ xs: true });
+    rerender(<Avatar {...props}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(16);
+
+    mockUseBreakpoint.mockReturnValue({ md: true });
+    rerender(<Avatar {...props}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(56);
+  });
+
+  it('should skip measurement when a new size object resolves to the same width', () => {
+    jest.mocked(useBreakpoint).mockReturnValue({ md: true });
+    const { container, rerender } = render(<Avatar size={{ md: 64 }}>Ant Design</Avatar>);
+    const getWidth = jest.spyOn(container.firstChild as HTMLElement, 'offsetWidth', 'get');
+
+    rerender(<Avatar size={{ md: 64 }}>Ant Design</Avatar>);
+    expect(getWidth).not.toHaveBeenCalled();
+    getWidth.mockRestore();
+
+    rerender(<Avatar size={{ md: 24 }}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(16);
+  });
+
   it.each([
     { gap: 6, width: 12 },
     { gap: 8, width: 8 },
