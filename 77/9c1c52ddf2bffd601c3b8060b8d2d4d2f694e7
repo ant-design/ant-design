@@ -1,0 +1,26 @@
+package.json
+  s_45c1bcd4f33285::t_39d39ee981a62e 3
+CHANGELOG.en-US.md
+  s_45c1bcd4f33285::t_39d39ee981a62e 18-72
+CHANGELOG.zh-CN.md
+  s_45c1bcd4f33285::t_39d39ee981a62e 18-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "779c1c52ddf2bffd601c3b8060b8d2d4d2f694e7",
+  "prompts": {},
+  "sessions": {
+    "s_45c1bcd4f33285": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a74f-432e-7ce2-9f5e-47a4682c53cd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "PeachScript <scdzwyxst@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_39d39ee981a62e": 3
+  }
+}
