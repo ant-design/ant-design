@@ -5,7 +5,7 @@ import { clsx } from 'clsx';
 
 import { isNumber, isPlainObject } from '../_util/is';
 import type { Breakpoint } from '../_util/responsiveObserver';
-import { responsiveArray } from '../_util/responsiveObserver';
+import { matchScreen, responsiveArray } from '../_util/responsiveObserver';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
@@ -114,25 +114,23 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
 
   const size = useSize((ctxSize) => customSize ?? avatarCtx?.size ?? ctxSize ?? 'medium');
 
-  const needResponsive = Object.keys(isPlainObject(size) ? size || {} : {}).some((key) =>
+  const needResponsive = Object.keys(isPlainObject(size) ? size : {}).some((key) =>
     responsiveArray.includes(key as Breakpoint),
   );
   const hasIcon = isReactRenderable(icon);
-  const screens = useBreakpoint(needResponsive);
+  const screens = useBreakpoint(true, null, needResponsive);
   const responsiveSizeStyle = React.useMemo<React.CSSProperties>(() => {
-    if (!isPlainObject(size)) {
+    if (!screens || !isPlainObject(size)) {
       return {};
     }
 
-    const currentBreakpoint: Breakpoint = responsiveArray.find((screen) => screens[screen])!;
-
-    const currentSize = size[currentBreakpoint];
+    const currentSize = matchScreen(screens, size);
 
     return currentSize
       ? {
           width: currentSize,
           height: currentSize,
-          fontSize: currentSize && (hasIcon || isReactRenderable(children)) ? currentSize / 2 : 18,
+          fontSize: hasIcon || isReactRenderable(children) ? currentSize / 2 : 18,
         }
       : {};
   }, [screens, size, hasIcon, children]);
@@ -203,7 +201,6 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
   } else if (mounted || scale !== 1) {
     const transformString = `scale(${scale})`;
     const childrenStyle: React.CSSProperties = {
-      msTransform: transformString,
       WebkitTransform: transformString,
       transform: transformString,
     };

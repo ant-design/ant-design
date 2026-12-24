@@ -145,6 +145,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -243,6 +244,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -339,6 +341,7 @@ Array [
           class="ant-select-suffix"
         >
           <span
+            aria-hidden="true"
             aria-label="down"
             class="anticon anticon-down"
             role="img"
@@ -1136,7 +1139,7 @@ exports[`renders components/empty/demo/style-class.tsx extend context correctly 
     </div>
     <div
       class="ant-empty-description"
-      style="color: rgb(24, 144, 255); font-weight: bold;"
+      style="color: rgb(24, 144, 255); font-weight: 700;"
     >
       Object styles
     </div>
@@ -1200,7 +1203,7 @@ exports[`renders components/empty/demo/style-class.tsx extend context correctly 
     </div>
     <div
       class="ant-empty-description"
-      style="color: rgb(24, 144, 255); font-weight: bold;"
+      style="color: rgb(24, 144, 255); font-weight: 700;"
     >
       Function styles
     </div>

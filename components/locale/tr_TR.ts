@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Göster',
     hide: 'Gizle',
     sortable: 'sıralanabilir',
+    clear: 'Temizle',
   },
   Table: {
     filterTitle: 'Filtre menüsü',
@@ -29,15 +30,20 @@ const localeValues: Locale = {
     selectAll: 'Tüm sayfayı seç',
     selectInvert: 'Tersini seç',
     selectionAll: 'Tümünü seç',
+    selectRow: 'Satırı seç',
+    selectedRow: 'Satır seçildi',
+    selectionMenu: 'Seçim menüsü',
     sortTitle: 'Sırala',
     expand: 'Satırı genişlet',
     collapse: 'Satırı daralt',
+    expandAll: 'Tüm satırları genişlet',
+    collapseAll: 'Tüm satırları daralt',
     triggerDesc: 'Azalan düzende sırala',
     triggerAsc: 'Artan düzende sırala',
     cancelSort: 'Sıralamayı kaldır',
     filterSearchPlaceholder: 'Filtrelerde ara',
     emptyText: 'Veri yok',
-    selectNone: 'Tüm verileri temizle',
+    selectNone: 'Seçimi kaldır',
   },
   Tour: {
     Next: 'Sonraki',
@@ -53,6 +59,10 @@ const localeValues: Locale = {
     okText: 'Tamam',
     cancelText: 'İptal',
   },
+  Splitter: {
+    toggleStartPanel: 'Başlangıç panelini değiştir',
+    toggleEndPanel: 'Bitiş panelini değiştir',
+  },
   Transfer: {
     titles: ['', ''],
     searchPlaceholder: 'Arama',
@@ -60,7 +70,7 @@ const localeValues: Locale = {
     itemsUnit: 'Öğeler',
     remove: 'Kaldır',
     selectCurrent: 'Tüm sayfayı seç',
-    removeCurrent: 'Sayfayı kaldır',
+    removeCurrent: 'Bu sayfadaki öğeleri kaldır',
     selectAll: 'Tümünü seç',
     deselectAll: 'Tümünün seçimini kaldır',
     removeAll: 'Tümünü kaldır',
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Şeffaf',
     singleColor: 'Tek renk',
     gradientColor: 'Gradyan rengi',
+  },
+  Input: {
+    otpCell: 'Karakter ${index} / ${total}',
   },
 };
 

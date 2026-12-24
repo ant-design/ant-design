@@ -55,6 +55,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     onDownload,
     onChange,
     onDrop,
+    onFocus,
     previewFile,
     disabled: customDisabled,
     locale: propLocale,
@@ -123,13 +124,12 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
   ) => {
     let cloneList = [...changedFileList];
 
-    let exceedMaxCount = false;
+    const exceedMaxCount = !!maxCount && cloneList.length > maxCount;
 
     // Cut to match count
     if (maxCount === 1) {
       cloneList = cloneList.slice(-1);
     } else if (maxCount) {
-      exceedMaxCount = cloneList.length > maxCount;
       cloneList = cloneList.slice(0, maxCount);
     }
 
@@ -220,6 +220,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
         try {
           clone = new File([originFileObj], originFileObj.name, {
+            lastModified: originFileObj.lastModified,
             type: originFileObj.type,
           }) as any as UploadFile;
         } catch {
@@ -227,10 +228,15 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
             type: originFileObj.type,
           }) as any as UploadFile;
           clone.name = originFileObj.name;
-          clone.lastModifiedDate = new Date();
-          clone.lastModified = new Date().getTime();
+          clone.lastModified = originFileObj.lastModified ?? Date.now();
+          clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
         }
 
+        if (originFileObj.webkitRelativePath) {
+          Object.defineProperty(clone, 'webkitRelativePath', {
+            value: originFileObj.webkitRelativePath,
+          });
+        }
         clone.uid = fileObj.uid;
         triggerFileObj = clone;
       } else {
@@ -300,28 +306,30 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
   const handleRemove = (file: UploadFile) => {
     let currentFile: UploadFile;
-    Promise.resolve(isFunction(onRemove) ? onRemove(file) : onRemove).then((ret) => {
-      // Prevent removing file
-      if (ret === false) {
-        return;
-      }
+    Promise.resolve(isFunction(onRemove) ? onRemove(file) : onRemove)
+      .catch(() => false)
+      .then((ret) => {
+        // Prevent removing file
+        if (ret === false) {
+          return;
+        }
 
-      const currentFileList = getMergedFileList();
-      const removedFileList = removeFileItem(file, currentFileList);
+        const currentFileList = getMergedFileList();
+        const removedFileList = removeFileItem(file, currentFileList);
 
-      if (removedFileList) {
-        currentFile = { ...file, status: 'removed' };
-        currentFileList.forEach((item) => {
-          const matchKey = currentFile.uid !== undefined ? 'uid' : 'name';
-          if (item[matchKey] === currentFile[matchKey] && !Object.isFrozen(item)) {
-            item.status = 'removed';
-          }
-        });
-        uploadRef.current?.abort(currentFile as RcFile);
+        if (removedFileList) {
+          currentFile = { ...file, status: 'removed' };
+          currentFileList.forEach((item) => {
+            const matchKey = currentFile.uid !== undefined ? 'uid' : 'name';
+            if (item[matchKey] === currentFile[matchKey] && !Object.isFrozen(item)) {
+              item.status = 'removed';
+            }
+          });
+          uploadRef.current?.abort(currentFile as RcFile);
 
-        onInternalChange(currentFile, removedFileList);
-      }
-    });
+          onInternalChange(currentFile, removedFileList);
+        }
+      });
   };
 
   const onFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -397,6 +405,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
   } as any;
 
   delete rcUploadProps.className;
+  delete rcUploadProps.onFocus;
   delete rcUploadProps.style;
 
   // Remove id to avoid open by label when trigger is hidden
@@ -493,7 +502,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     );
 
     return (
-      <span className={mergedRootCls} ref={wrapRef} style={mergedRootStyle}>
+      <span className={mergedRootCls} ref={wrapRef} style={mergedRootStyle} onFocus={onFocus}>
         <div
           className={dragCls}
           style={mergedStyles.trigger}
@@ -528,14 +537,14 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
   if (listType === 'picture-card' || listType === 'picture-circle') {
     return (
-      <span className={mergedRootCls} ref={wrapRef} style={mergedRootStyle}>
+      <span className={mergedRootCls} ref={wrapRef} style={mergedRootStyle} onFocus={onFocus}>
         {renderUploadList(uploadButton, !!children)}
       </span>
     );
   }
 
   return (
-    <span className={mergedRootCls} ref={wrapRef} style={mergedRootStyle}>
+    <span className={mergedRootCls} ref={wrapRef} style={mergedRootStyle} onFocus={onFocus}>
       {uploadButton}
       {renderUploadList()}
     </span>

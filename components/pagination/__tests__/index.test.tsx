@@ -29,8 +29,16 @@ describe('Pagination', () => {
   });
 
   it('should automatically be small when size is not specified', async () => {
-    const { container } = render(<Pagination responsive />);
+    const { container } = render(<Pagination responsive total={100} />);
     expect(container.querySelector('ul')?.className.includes('ant-pagination-mini')).toBe(true);
+    expect(container.querySelector('ul')).toHaveClass('ant-pagination-small');
+    expect(container.querySelector('.ant-select')).toHaveClass('ant-select-sm');
+  });
+
+  it('should respect size when responsive', () => {
+    const { container } = render(<Pagination responsive size="large" />);
+    expect(container.querySelector('ul')).toHaveClass('ant-pagination-large');
+    expect(container.querySelector('ul')).not.toHaveClass('ant-pagination-small');
   });
 
   // https://github.com/ant-design/ant-design/issues/24913
@@ -51,7 +59,7 @@ describe('Pagination', () => {
 
     expect(container.querySelectorAll('.ant-select-item-option').length).toBe(4);
     fireEvent.click(container.querySelectorAll('.ant-select-item-option')[1]);
-    expect(onChange).toHaveBeenCalledWith(1, 20);
+    expect(onChange).toHaveBeenCalledWith(1, 20, expect.objectContaining({ recommendPage: 1 }));
   });
 
   it('should support custom selectComponentClass', () => {
@@ -167,6 +175,6 @@ describe('Pagination', () => {
       className: 'ant-pagination-options-size-changer',
     });
     fireEvent.click(container.querySelector('.ant-pagination-options-size-changer')!);
-    expect(onChange).toHaveBeenCalledWith(1, 15);
+    expect(onChange).toHaveBeenCalledWith(1, 15, expect.objectContaining({ recommendPage: 1 }));
   });
 });

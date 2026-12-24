@@ -3,13 +3,11 @@ import React, { useState } from 'react';
 import Space from '..';
 import type { Orientation } from '../../_util/hooks';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 describe('Space', () => {
   mountTest(Space);
-  rtlTest(Space);
 
   it('should render width empty children', () => {
     const { container } = render(<Space />);
@@ -269,6 +267,21 @@ describe('Space', () => {
     expect(rootElement).toHaveStyle({ color: customStyles.root.color });
     expect(itemElement).toHaveStyle({ color: customStyles.item.color });
     expect(separatorElement).toHaveStyle({ color: customStyles.separator.color });
+  });
+
+  it.each([
+    ['horizontal', undefined, 'height'],
+    ['vertical', 'vertical', 'width'],
+  ] as const)('should stretch child elements in %s orientation', (_, orientation, sizeProp) => {
+    const { container } = render(
+      <Space align="stretch" orientation={orientation}>
+        <span>1</span>
+      </Space>,
+    );
+
+    const span = container.querySelector<HTMLSpanElement>('span')!;
+
+    expect(span).toHaveStyle({ [sizeProp]: '100%' });
   });
 
   // ============================= orientation =============================

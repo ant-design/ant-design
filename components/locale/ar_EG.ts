@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'إظهار',
     hide: 'إخفاء',
     sortable: 'قابل للفرز',
+    clear: 'مسح',
   },
   Table: {
     filterTitle: 'الفلاتر',
@@ -27,12 +28,17 @@ const localeValues: Locale = {
     selectAll: 'اختيار الكل',
     selectInvert: 'إلغاء الاختيار',
     selectionAll: 'حدد جميع البيانات',
-    sortTitle: 'رتب',
+    selectRow: 'تحديد الصف',
+    selectedRow: 'تم تحديد الصف',
+    selectionMenu: 'قائمة التحديد',
+    sortTitle: 'الفرز',
     expand: 'توسيع الصف',
     collapse: 'طي الصف',
-    triggerDesc: 'ترتيب تنازلي',
-    triggerAsc: 'ترتيب تصاعدي',
-    cancelSort: 'إلغاء الترتيب',
+    expandAll: 'توسيع كل الصفوف',
+    collapseAll: 'طي كل الصفوف',
+    triggerDesc: 'انقر للفرز تنازليًا',
+    triggerAsc: 'انقر للفرز تصاعديًا',
+    cancelSort: 'انقر لإلغاء الفرز',
     filterEmptyText: 'لا مرشحات',
     filterCheckAll: 'حدد كافة العناصر',
     filterSearchPlaceholder: 'البحث في المرشحات',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'تأكيد',
     cancelText: 'إلغاء',
+  },
+  Splitter: {
+    toggleStartPanel: 'تبديل لوحة البداية',
+    toggleEndPanel: 'تبديل لوحة النهاية',
   },
   Transfer: {
     titles: ['', ''],
@@ -82,8 +92,8 @@ const localeValues: Locale = {
   Text: {
     edit: 'تعديل',
     copy: 'نسخ',
-    copied: 'نقل',
-    expand: 'وسع',
+    copied: 'تم النسخ',
+    expand: 'توسيع',
     collapse: 'طي',
   },
   Carousel: {
@@ -98,7 +108,7 @@ const localeValues: Locale = {
       enum: '${label} يجب أن يكون واحدا من [${enum}]',
       whitespace: '${label} لا يمكن أن يكون حرفًا فارغًا',
       date: {
-        format: '${label} تنسيق التاريخ غير صحيح',
+        format: 'تنسيق التاريخ في ${label} غير صحيح',
         parse: '${label} لا يمكن تحويلها إلى تاريخ',
         invalid: 'تاريخ ${label} غير صحيح',
       },
@@ -118,16 +128,16 @@ const localeValues: Locale = {
         hex: typeTemplate,
       },
       string: {
-        len: 'يجب ${label} ان يكون ${len} أحرف',
-        min: '${label} على الأقل ${min} أحرف',
-        max: '${label} يصل إلى ${max} أحرف',
-        range: 'يجب ${label} ان يكون مابين ${min}-${max} أحرف',
+        len: 'يجب أن يكون ${label} ${len} أحرف',
+        min: 'يجب أن يكون ${label} ${min} أحرف على الأقل',
+        max: 'يجب ألا يزيد ${label} عن ${max} أحرف',
+        range: 'يجب أن يكون ${label} بين ${min} و${max} أحرف',
       },
       number: {
-        len: '${len} ان يساوي ${label} يجب',
-        min: '${min} الأدنى هو ${label} حد',
-        max: '${max} الأقصى هو ${label} حد',
-        range: '${max}-${min} ان يكون مابين ${label} يجب',
+        len: '${label} يجب أن يساوي ${len}',
+        min: 'الحد الأدنى لـ${label} هو ${min}',
+        max: 'الحد الأقصى لـ${label} هو ${max}',
+        range: 'يجب أن يكون ${label} بين ${min} و${max}',
       },
       array: {
         len: 'يجب أن يكون ${label} طوله ${len}',
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'لون واحد',
     gradientColor: 'تدرج لوني',
+  },
+  Input: {
+    otpCell: 'الحرف ${index} من ${total}',
   },
 };
 

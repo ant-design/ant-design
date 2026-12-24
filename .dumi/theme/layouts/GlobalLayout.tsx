@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect } from 'react';
 import {
   createCache,
   extractStyle,
@@ -8,26 +8,29 @@ import {
   StyleProvider,
 } from '@ant-design/cssinjs';
 import { HappyProvider } from '@ant-design/happy-work-theme';
-import { getSandpackCssText } from '@codesandbox/sandpack-react';
 import { theme as antdTheme, App, ConfigProvider } from 'antd';
 import type { MappingAlgorithm } from 'antd';
 import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
-import { createSearchParams, useOutlet, useSearchParams, useServerInsertedHTML } from 'dumi';
+import {
+  createSearchParams,
+  useOutlet,
+  usePrefersColor,
+  useSearchParams,
+  useServerInsertedHTML,
+} from 'dumi';
 
 import { DarkContext } from '../../hooks/useDark';
+import useIsMobile from '../../hooks/useIsMobile';
 import useLayoutState from '../../hooks/useLayoutState';
 import useLocalStorage from '../../hooks/useLocalStorage';
+import useTheme, { isThemePreference, useColorPreference } from '../../hooks/useTheme';
+import type { Theme } from '../../hooks/useTheme';
 import { getBannerData } from '../../pages/index/components/util';
-import { ANT_DESIGN_SITE_THEME } from '../common/ThemeSwitch';
 import type { ThemeName } from '../common/ThemeSwitch';
 import SiteThemeProvider from '../SiteThemeProvider';
-import type { SimpleComponentClassNames, SiteContextProps } from '../slots/SiteContext';
+import type { SimpleComponentClassNames, SiteContextProps, SiteState } from '../slots/SiteContext';
 import SiteContext from '../slots/SiteContext';
-
-type SiteState = Partial<Omit<SiteContextProps, 'updateSiteConfig'>>;
-
-const RESPONSIVE_MOBILE = 768;
 
 export const ANT_DESIGN_NOT_SHOW_BANNER = 'ANT_DESIGN_NOT_SHOW_BANNER';
 
@@ -35,78 +38,49 @@ export const ANT_DESIGN_NOT_SHOW_BANNER = 'ANT_DESIGN_NOT_SHOW_BANNER';
 if (typeof window !== 'undefined') {
   const hashId = location.hash.slice(1);
   if (hashId.startsWith('components-')) {
-    if (!document.querySelector(`#${hashId}`)) {
+    if (!document.querySelector<HTMLElement>(`#${hashId}`)) {
       location.hash = `#${hashId.replace(/^components-/, '')}`;
     }
   }
 }
 
-const getAlgorithm = (themes: ThemeName[] = [], systemTheme: 'dark' | 'light') =>
-  themes
-    .map((theme) => {
-      // auto 模式下根据系统主题切换
-      if (theme === 'auto' && systemTheme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'compact') {
-        return antdTheme.compactAlgorithm;
-      }
-      return null as unknown as MappingAlgorithm;
-    })
-    .filter(Boolean);
-
-const getSystemTheme = (): 'light' | 'dark' => {
-  if (typeof window === 'undefined') {
-    return 'light';
+// 暗色算法由 resolvedTheme 决定，已包含 auto 跟随系统的情况。
+const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
+  const algorithms: MappingAlgorithm[] = [];
+  if (themes.includes('compact')) {
+    algorithms.push(antdTheme.compactAlgorithm);
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
-
-const isThemeDark = (theme: ThemeName[], systemTheme: 'dark' | 'light') => {
-  return theme.includes('dark') || (theme.includes('auto') && systemTheme === 'dark');
+  if (resolvedTheme === 'dark') {
+    algorithms.push(antdTheme.darkAlgorithm);
+  }
+  return algorithms;
 };
 
 const GlobalLayout: React.FC = () => {
   const outlet = useOutlet();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [
-    { theme = [], direction, isMobile, bannerVisible = false, dynamicTheme, isDark = false },
-    setSiteState,
-  ] = useLayoutState<SiteState>({
-    isMobile: false,
-    direction: 'ltr',
-    theme: [],
-    isDark: false,
-    bannerVisible: false,
-    dynamicTheme: undefined,
+  const isMobile = useIsMobile();
+  const [{ theme = [], direction, bannerVisible = false, dynamicTheme }, setSiteState] =
+    useLayoutState<SiteState>({
+      direction: 'ltr',
+      theme: [],
+      bannerVisible: false,
+      dynamicTheme: undefined,
+    });
+
+  const [bannerLastTime] = useLocalStorage<string | undefined>(ANT_DESIGN_NOT_SHOW_BANNER, {
+    initialValue: undefined,
   });
 
-  const [storedTheme] = useLocalStorage<ThemeName>(ANT_DESIGN_SITE_THEME, {
-    defaultValue: undefined,
-  });
+  const [, , setDumiPrefersColor] = usePrefersColor();
 
-  const [bannerLastTime] = useLocalStorage<string>(ANT_DESIGN_NOT_SHOW_BANNER, {
-    defaultValue: undefined,
-  });
+  const colorTheme = useColorPreference();
 
-  // 获取最终主题（优先级：URL Query > Local Storage > Site (Memory)）
-  const getFinalTheme = (urlTheme: ThemeName[]): ThemeName[] => {
-    // 只认 light/dark
-    const baseTheme = urlTheme.filter((t) => !['light', 'dark', 'auto'].includes(t));
-    const urlColor = urlTheme.find((t) => t === 'light' || t === 'dark');
-    if (urlColor) {
-      return [...baseTheme, urlColor];
-    }
-    if (['light', 'dark', 'auto'].includes(storedTheme)) {
-      return [...baseTheme, storedTheme];
-    }
-    return [...baseTheme, 'auto'];
-  };
+  // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
+  const activeColor = theme.find(isThemePreference);
+  const resolvedTheme = useTheme(activeColor ?? colorTheme);
 
-  const [systemTheme, setSystemTheme] = React.useState<'light' | 'dark'>(() => getSystemTheme());
+  const isDark = resolvedTheme === 'dark';
 
   const bannerData = getBannerData();
 
@@ -146,49 +120,28 @@ const GlobalLayout: React.FC = () => {
     [searchParams, setSearchParams],
   );
 
-  const updateMobileMode = useCallback(() => {
-    updateSiteConfig({ isMobile: window.innerWidth < RESPONSIVE_MOBILE });
-  }, [updateSiteConfig]);
-
-  // 设置 data-prefers-color 属性和 isDark 状态
-  useEffect(() => {
-    const color = theme.find((t) => t === 'light' || t === 'dark');
-    const html = document.querySelector<HTMLHtmlElement>('html');
-    if (theme.includes('auto') && systemTheme) {
-      html?.setAttribute('data-prefers-color', systemTheme);
-    } else if (color) {
-      html?.setAttribute('data-prefers-color', color);
+  // 设置 data-prefers-color 属性，在绘制前执行以避免闪烁
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
+    // Hydration 首次渲染仍使用服务端的亮色快照，等颜色偏好同步后再移除首屏样式。
+    if (activeColor) {
+      document.documentElement.removeAttribute('data-antd-initial-dark');
     }
+  }, [resolvedTheme, activeColor]);
 
-    setSiteState((prev) => ({ ...prev, isDark: isThemeDark(theme, systemTheme) }));
-  }, [systemTheme, theme]);
-
-  // 监听系统主题变化
+  // 同步颜色模式给 dumi，代码高亮主题会跟随站点亮暗模式切换
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
+    try {
+      setDumiPrefersColor(resolvedTheme);
+    } catch {
+      // dumi 会先写入 localStorage 再更新内部状态，存储不可用时忽略这次同步
     }
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const handleSystemThemeChange = (e: MediaQueryListEvent) => {
-      const newSystemTheme = e.matches ? 'dark' : 'light';
-      setSystemTheme(newSystemTheme);
-    };
-
-    mediaQuery.addEventListener('change', handleSystemThemeChange);
-
-    return () => {
-      mediaQuery.removeEventListener('change', handleSystemThemeChange);
-    };
-  }, []);
+  }, [resolvedTheme, setDumiPrefersColor]);
 
   // 主题初始化
   useEffect(() => {
     const urlTheme = searchParams.getAll('theme') as ThemeName[];
-    const finalTheme = getFinalTheme(urlTheme);
     const _direction = searchParams.get('direction') as DirectionType;
-    const _isDark = isThemeDark(finalTheme, systemTheme);
 
     const storedBannerVisible = bannerLastTime && dayjs().diff(dayjs(bannerLastTime), 'day') >= 1;
 
@@ -196,27 +149,33 @@ const GlobalLayout: React.FC = () => {
 
     const hasBannerContent = isZhCN && !!bannerData;
 
-    setSiteState({
-      theme: finalTheme,
-      isDark: _isDark,
+    setSiteState((prev) => ({
+      ...prev,
+      theme: [
+        ...urlTheme.filter((t) => !['light', 'dark', 'auto'].includes(t)),
+        ...(prev.theme || []).filter((t) => ['light', 'dark', 'auto'].includes(t)),
+      ],
       direction: _direction === 'rtl' ? 'rtl' : 'ltr',
       bannerVisible: hasBannerContent && (bannerLastTime ? !!storedBannerVisible : true),
-    });
-
-    // Handle isMobile
-    updateMobileMode();
+    }));
 
     // 配合 dumi 的 mirror-notify 脚本使用
     const retrieveMirrorNotification = (window as any)[Symbol.for('antd.mirror-notify')];
     if (typeof retrieveMirrorNotification === 'function') {
       retrieveMirrorNotification();
     }
+  }, [bannerData, bannerLastTime, searchParams]);
 
-    window.addEventListener('resize', updateMobileMode);
-    return () => {
-      window.removeEventListener('resize', updateMobileMode);
-    };
-  }, [bannerData, bannerLastTime, searchParams, systemTheme, updateMobileMode]);
+  // 颜色偏好变化只更新颜色模式，保留动态主题和当前的其他主题设置。
+  useEffect(() => {
+    setSiteState((prev) => ({
+      ...prev,
+      theme: [
+        ...(prev.theme || []).filter((t) => !['light', 'dark', 'auto'].includes(t)),
+        colorTheme,
+      ],
+    }));
+  }, [colorTheme]);
 
   const siteContextValue = React.useMemo<SiteContextProps>(
     () => ({
@@ -224,7 +183,7 @@ const GlobalLayout: React.FC = () => {
       updateSiteConfig,
       theme: theme!,
       isDark: isDark!,
-      isMobile: isMobile!,
+      isMobile,
       bannerVisible,
       dynamicTheme,
     }),
@@ -253,7 +212,7 @@ const GlobalLayout: React.FC = () => {
 
     return [
       {
-        algorithm: getAlgorithm(mergedTheme, systemTheme),
+        algorithm: getAlgorithm(mergedTheme, resolvedTheme),
         token: {
           motion: !theme.includes('motion-off'),
           ...dynamicToken,
@@ -263,7 +222,7 @@ const GlobalLayout: React.FC = () => {
       },
       nextComponentsClassNames,
     ];
-  }, [theme, dynamicTheme, systemTheme]);
+  }, [theme, dynamicTheme, resolvedTheme]);
 
   const styleCache = React.useMemo(() => createCache(), []);
 
@@ -289,14 +248,6 @@ const GlobalLayout: React.FC = () => {
       />
     );
   });
-
-  useServerInsertedHTML(() => (
-    <style
-      data-sandpack="true"
-      id="sandpack"
-      dangerouslySetInnerHTML={{ __html: getSandpackCssText() }}
-    />
-  ));
 
   return (
     <DarkContext value={isDark}>

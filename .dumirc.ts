@@ -5,9 +5,11 @@ import * as fs from 'fs-extra';
 
 import rehypeAntd from './.dumi/rehypeAntd';
 import rehypeChangelog from './.dumi/rehypeChangelog';
-import remarkAnchor from './.dumi/remarkAnchor';
 import remarkAntd from './.dumi/remarkAntd';
 import { version } from './package.json';
+
+const alibabaSansBoldFont =
+  'https://mdn.alipayobjects.com/huamei_iwk9zp/afts/file/A*E_cxRbMlZqUAAAAAQuAAAAgAegCCAQ/AlibabaSans-Bold.woff2';
 
 const alibabaSansFonts = [
   {
@@ -20,15 +22,15 @@ const alibabaSansFonts = [
   },
   {
     weight: 500,
-    url: 'https://mdn.alipayobjects.com/huamei_iwk9zp/afts/file/A*E_cxRbMlZqUAAAAAQuAAAAgAegCCAQ/AlibabaSans-Medium.woff2',
+    url: alibabaSansBoldFont,
   },
   {
     weight: 600,
-    url: 'https://mdn.alipayobjects.com/huamei_iwk9zp/afts/file/A*E_cxRbMlZqUAAAAAQuAAAAgAegCCAQ/AlibabaSans-Bold.woff2',
+    url: alibabaSansBoldFont,
   },
   {
     weight: 700,
-    url: 'https://mdn.alipayobjects.com/huamei_iwk9zp/afts/file/A*E_cxRbMlZqUAAAAAQuAAAAgAegCCAQ/AlibabaSans-Heavy.woff2',
+    url: alibabaSansBoldFont,
   },
 ] as const;
 
@@ -62,6 +64,12 @@ export default defineConfig({
     // to avoid generate routes for .dumi/pages/index/components/xx
     exclude: [/index\/components\//],
   },
+  themeConfig: {
+    codeHighlight: {
+      light: 'github',
+      dark: 'nightOwl',
+    },
+  },
   ssr:
     process.env.NODE_ENV === 'production'
       ? {
@@ -74,6 +82,7 @@ export default defineConfig({
   mako: isCloudflarePages && ['Darwin', 'Linux'].includes(os.type()) ? {} : false,
   utoopack: {
     devServer: {
+      lazyDynamicImports: true,
       dynamicHmrChunkLists: true,
     },
     watch: {
@@ -104,7 +113,7 @@ export default defineConfig({
     antd: path.join(__dirname, 'components'),
   },
   extraRehypePlugins: [rehypeAntd, rehypeChangelog],
-  extraRemarkPlugins: [remarkAntd, remarkAnchor],
+  extraRemarkPlugins: [remarkAntd],
   metas: [
     { name: 'theme-color', content: '#1677ff' },
     { name: 'build-time', content: Date.now().toString() },
@@ -120,72 +129,38 @@ export default defineConfig({
       : {
           analyzerPort: 'auto',
         },
-  links: [
-    ...alibabaSansFonts.map(({ url }) => ({
+  links: alibabaSansFonts
+    .filter(({ weight }) => weight === 400 || weight === 600)
+    .map(({ url }) => ({
       rel: 'preload',
       as: 'font',
       href: url,
       type: 'font/woff2',
       crossorigin: 'anonymous',
     })),
-    {
-      rel: 'prefetch',
-      as: 'font',
-      href: '//at.alicdn.com/t/webfont_6e11e43nfj.woff2',
-      type: 'font/woff2',
-      crossorigin: 'anonymous',
-    },
-    {
-      rel: 'prefetch',
-      as: 'font',
-      href: '//at.alicdn.com/t/webfont_6e11e43nfj.woff',
-      type: 'font/woff',
-      crossorigin: 'anonymous',
-    },
-    {
-      rel: 'prefetch',
-      as: 'font',
-      href: '//at.alicdn.com/t/webfont_6e11e43nfj.ttf',
-      type: 'font/ttf',
-      crossorigin: 'anonymous',
-    },
-    {
-      rel: 'prefetch',
-      as: 'font',
-      href: '//at.alicdn.com/t/webfont_exesdog9toj.woff2',
-      type: 'font/woff2',
-      crossorigin: 'anonymous',
-    },
-    {
-      rel: 'prefetch',
-      as: 'font',
-      href: '//at.alicdn.com/t/webfont_exesdog9toj.woff',
-      type: 'font/woff',
-      crossorigin: 'anonymous',
-    },
-    {
-      rel: 'prefetch',
-      as: 'font',
-      href: '//at.alicdn.com/t/webfont_exesdog9toj.ttf',
-      type: 'font/ttf',
-      crossorigin: 'anonymous',
-    },
-    {
-      rel: 'preload',
-      as: 'font',
-      href: '//at.alicdn.com/wf/webfont/exMpJIukiCms/Gsw2PSKrftc1yNWMNlXgw.woff2',
-      type: 'font/woff2',
-      crossorigin: 'anonymous',
-    },
-    {
-      rel: 'preload',
-      as: 'font',
-      href: '//at.alicdn.com/wf/webfont/exMpJIukiCms/vtu73by4O2gEBcvBuLgeu.woff',
-      type: 'font/woff2',
-      crossorigin: 'anonymous',
-    },
-  ],
   headScripts: [
+    // SSR 输出的是亮色 HTML，在浏览器首次绘制前应用与 useColorPreference 一致的偏好。
+    `
+    (function () {
+      const isColor = val => {
+        return val === 'light' || val === 'dark';
+      };
+      let color = new URLSearchParams(location.search).getAll('theme').find(isColor);
+      if (!color) {
+        try {
+          color = JSON.parse(localStorage.getItem('ant-design-site-theme'));
+        } catch {
+          // 存储不可用或数据无效时跟随系统。
+        }
+      }
+      if (!isColor(color)) {
+        color = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      if (color === 'dark') {
+        document.documentElement.setAttribute('data-antd-initial-dark', '');
+      }
+    })();
+    `,
     `
     (function () {
       // 优先级提高到所有静态资源的前面，语言不对，加载其他静态资源没意义
@@ -242,9 +217,6 @@ export default defineConfig({
     `,
   ],
   scripts: [
-    {
-      src: 'https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4',
-    },
     {
       async: true,
       content: fs

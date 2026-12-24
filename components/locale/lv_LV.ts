@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Slēpt',
     placeholder: 'Lūdzu, atlasiet',
     sortable: 'šķirojams',
+    clear: 'Notīrīt',
   },
   Table: {
     filterTitle: 'Filtrēšanas izvēlne',
@@ -32,9 +33,14 @@ const localeValues: Locale = {
     emptyText: 'Nav datu',
     selectNone: 'Notīrīt visus datus',
     selectionAll: 'Atlasiet visus datus',
+    selectRow: 'Atlasīt rindu',
+    selectedRow: 'Rinda atlasīta',
+    selectionMenu: 'Atlases izvēlne',
     sortTitle: 'Kārtot',
     expand: 'Izvērst rindu',
     collapse: 'Sakļaut rindu',
+    expandAll: 'Izvērst visas rindas',
+    collapseAll: 'Sakļaut visas rindas',
     triggerDesc: 'Noklikšķiniet, lai kārtotu dilstošā secībā',
     triggerAsc: 'Noklikšķiniet, lai kārtotu augošā secībā',
     cancelSort: 'Noklikšķiniet, lai atceltu kārtošanu',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Atcelt',
+  },
+  Splitter: {
+    toggleStartPanel: 'Pārslēgt sākuma paneli',
+    toggleEndPanel: 'Pārslēgt beigu paneli',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Caurspīdīgs',
     singleColor: 'Vienkrāsains',
     gradientColor: 'Gradienta krāsa',
+  },
+  Input: {
+    otpCell: 'Zīme ${index} no ${total}',
   },
 };
 

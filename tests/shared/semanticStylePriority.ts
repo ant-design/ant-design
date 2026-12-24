@@ -6,7 +6,7 @@ export const semanticRootStylePriority = {
       backgroundColor: 'rgb(255, 0, 0)',
       marginTop: '1px',
       paddingTop: '1px',
-      borderTopWidth: '1px',
+      marginInlineStart: '4px',
     },
   },
   contextStyle: {
@@ -32,24 +32,18 @@ export const semanticRootStylePriority = {
 
 export const expectSemanticRootStylePriority = (element: Element | null) => {
   expect(element).toHaveStyle({
+    marginInlineStart: semanticRootStylePriority.contextStyles.root.marginInlineStart,
     backgroundColor: semanticRootStylePriority.style.backgroundColor,
     marginTop: semanticRootStylePriority.styles.root.marginTop,
     paddingTop: semanticRootStylePriority.contextStyle.paddingTop,
   });
-  expect(element).toHaveProperty(
-    'style.borderTopWidth',
-    semanticRootStylePriority.contextStyles.root.borderTopWidth,
-  );
 };
 
 export const expectSemanticRootStyleWithRootStylePriority = (element: Element | null) => {
   expect(element).toHaveStyle({
+    marginInlineStart: semanticRootStylePriority.contextStyles.root.marginInlineStart,
     backgroundColor: semanticRootStylePriority.style.backgroundColor,
     marginTop: semanticRootStylePriority.styles.root.marginTop,
     paddingTop: semanticRootStylePriority.contextStyles.root.paddingTop,
   });
-  expect(element).toHaveProperty(
-    'style.borderTopWidth',
-    semanticRootStylePriority.contextStyles.root.borderTopWidth,
-  );
 };
