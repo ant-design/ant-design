@@ -7,6 +7,7 @@ import {
   semanticRootStylePriority,
 } from '../../../tests/shared/semanticStylePriority';
 import ConfigProvider from '../../config-provider';
+import Form from '../../form';
 
 describe('DatePicker.Semantic', () => {
   describe('inline', () => {
@@ -259,4 +260,42 @@ describe('DatePicker.Semantic', () => {
     expect(rootElement).toHaveClass('disabled-root');
     expect(rootElement).toHaveStyle('font-size: 18px');
   });
+
+  it.each([
+    ['DatePicker', DatePicker],
+    ['RangePicker', DatePicker.RangePicker],
+  ] as [string, React.ComponentType<any>][])(
+    '%s should pass inherited variant and status to semantic callbacks',
+    (_, Picker) => {
+      type Info = { props: { variant?: string; status?: string } };
+
+      const renderPicker = (props?: Info['props']) => (
+        <ConfigProvider variant="filled">
+          <Form.Item validateStatus="error">
+            <Picker
+              classNames={(info: Info) => ({
+                root: `semantic-${info.props.variant}-${info.props.status}`,
+              })}
+              styles={(info: Info) => ({
+                root: { opacity: info.props.status === 'error' ? 0.5 : 1 },
+              })}
+              {...props}
+            />
+          </Form.Item>
+        </ConfigProvider>
+      );
+
+      const { container, rerender } = render(renderPicker());
+      const root = container.querySelector('.ant-picker');
+      expect(root).toHaveClass('semantic-filled-error');
+      expect(root).toHaveClass('ant-picker-filled', 'ant-picker-status-error');
+      expect(root).toHaveStyle({ opacity: 0.5 });
+
+      // Its own props come first
+      rerender(renderPicker({ variant: 'borderless', status: 'warning' }));
+      expect(root).toHaveClass('semantic-borderless-warning');
+      expect(root).toHaveClass('ant-picker-borderless', 'ant-picker-status-warning');
+      expect(root).toHaveStyle({ opacity: 1 });
+    },
+  );
 });
