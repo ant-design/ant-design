@@ -14,7 +14,9 @@ import { TriggerMockContext } from '../../../tests/shared/demoTestContext';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { act, fireEvent, render } from '../../../tests/utils';
+import Dropdown from '../../dropdown';
 import Layout from '../../layout';
+import Popover from '../../popover';
 import OverrideContext from '../OverrideContext';
 
 Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', {
@@ -554,6 +556,24 @@ describe('Menu', () => {
     fireEvent.mouseEnter(container.querySelector('.ant-menu-item')!);
     triggerAllTimer();
     expect(container.querySelector('.ant-tooltip-container')?.textContent).toBe('bamboo lucky');
+  });
+
+  it.each([
+    [
+      'Dropdown',
+      <Dropdown key="popup" open menu={{ items: [{ key: 'profile', label: 'Profile' }] }}>
+        <a>user</a>
+      </Dropdown>,
+    ],
+    [
+      'Popover',
+      <Popover key="popup" open content={<Menu items={[{ key: 'profile', label: 'Profile' }]} />}>
+        <a>user</a>
+      </Popover>,
+    ],
+  ])('should not collapse a menu in a %s with Layout.Sider', (_, popup) => {
+    render(<Layout.Sider collapsed>{popup}</Layout.Sider>);
+    expect(document.querySelector('[role="menuitem"]')).toHaveTextContent(/^Profile$/);
   });
 
   it('render correctly when using with Layout.Sider', () => {
