@@ -51,6 +51,7 @@ tag: vVERSION
 - 🐞 Fix Notification showing an empty close button when the ConfigProvider around `contextHolder` sets `closeIcon` to `null` or `false`. [#59858](https://github.com/ant-design/ant-design/pull/59858) [@Aminark](https://github.com/Aminark)
 - 🐞 Fix Pagination failing to switch to the small size on narrow screens when `responsive` is enabled. [#60246](https://github.com/ant-design/ant-design/pull/60246) [@mekkyz](https://github.com/mekkyz)
 - 🐞 Fix Progress highlighting an incorrect number of steps for certain integer `percent` values. [#60219](https://github.com/ant-design/ant-design/pull/60219) [@SwastikTripathi](https://github.com/SwastikTripathi)
+- 🐞 Fix Space children losing focus and state when `classNames.item` changes. [#60295](https://github.com/ant-design/ant-design/pull/60295) [@OUTATlME](https://github.com/OUTATlME)
 - 🐞 Fix numeric `0` rendering incorrectly in Spin `description` and Popconfirm `icon`. [#59133](https://github.com/ant-design/ant-design/pull/59133) [@nrps9909](https://github.com/nrps9909)
 - 🐞 Fix Statistic displaying incorrect values when `groupSeparator` contains sequences such as `$$` or `$&`. [#60198](https://github.com/ant-design/ant-design/pull/60198) [@cowdedroyal](https://github.com/cowdedroyal)
 - 🐞 Fix Steps progress ring and `aria-valuenow` values outside the 0–100 range. [#60134](https://github.com/ant-design/ant-design/pull/60134) [@nrps9909](https://github.com/nrps9909)

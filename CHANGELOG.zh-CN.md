@@ -51,6 +51,7 @@ tag: vVERSION
 - 🐞 修复 Notification 通过 `contextHolder` 外层的 ConfigProvider 设置 `closeIcon` 为 `null` 或 `false` 时仍显示空白关闭按钮的问题。[#59858](https://github.com/ant-design/ant-design/pull/59858) [@Aminark](https://github.com/Aminark)
 - 🐞 修复 Pagination 开启 `responsive` 后在窄屏下未自动切换为小尺寸的问题。[#60246](https://github.com/ant-design/ant-design/pull/60246) [@mekkyz](https://github.com/mekkyz)
 - 🐞 修复 Progress 设置 `steps` 后部分整数百分比对应的高亮步数不正确的问题。[#60219](https://github.com/ant-design/ant-design/pull/60219) [@SwastikTripathi](https://github.com/SwastikTripathi)
+- 🐞 修复 Space 在 `classNames.item` 变化时子元素重新挂载导致焦点和状态丢失的问题。[#60295](https://github.com/ant-design/ant-design/pull/60295) [@OUTATlME](https://github.com/OUTATlME)
 - 🐞 修复 Spin 的 `description` 和 Popconfirm 的 `icon` 无法正确渲染数值 `0` 的问题。[#59133](https://github.com/ant-design/ant-design/pull/59133) [@nrps9909](https://github.com/nrps9909)
 - 🐞 修复 Statistic 的 `groupSeparator` 包含 `$$` 或 `$&` 等字符组合时数值显示错误的问题。[#60198](https://github.com/ant-design/ant-design/pull/60198) [@cowdedroyal](https://github.com/cowdedroyal)
 - 🐞 修复 Steps 当前步骤的进度环和 `aria-valuenow` 可能超出 0 至 100 范围的问题。[#60134](https://github.com/ant-design/ant-design/pull/60134) [@nrps9909](https://github.com/nrps9909)
