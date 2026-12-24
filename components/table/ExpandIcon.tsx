@@ -4,7 +4,7 @@ import { useEvent } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { AnyObject, GetProp } from '../_util/type';
-import type { TableLocale } from './interface';
+import type { ExpandType, TableLocale } from './interface';
 
 type ExpandIconComponent<RecordType extends AnyObject = AnyObject> = GetProp<
   TableProps<RecordType>,
@@ -49,33 +49,47 @@ const InternalExpandIcon = <RecordType extends AnyObject = AnyObject>(
 
 export default function useExpandIcon<RecordType extends AnyObject = AnyObject>(
   locale: TableLocale,
+  expandType: ExpandType,
   ExpandIcon: ExpandIconComponent<RecordType> | undefined,
   ...legacyRenderExpandIcon: (TableProps<RecordType>['expandIcon'] | undefined)[]
 ): ExpandIconComponent<RecordType> {
-  const MergedExpandIcon = useEvent((props: ExpandIconProps<RecordType>) => {
-    if (ExpandIcon) {
-      return <ExpandIcon {...props} />;
+  const renderExpandIcon = legacyRenderExpandIcon.find(Boolean);
+
+  return useEvent((props: ExpandIconProps<RecordType>) => {
+    if (props.type === 'row' && !ExpandIcon && renderExpandIcon) {
+      const { prefixCls, record, expanded, expandable, onClick } = props;
+      return renderExpandIcon({
+        prefixCls,
+        record,
+        expanded,
+        expandable,
+        onExpand: (_record, event) => onClick(event),
+      });
     }
 
-    for (const renderExpandIcon of legacyRenderExpandIcon) {
-      if (renderExpandIcon) {
-        if (props.type === 'row') {
-          const { prefixCls, record, expanded, expandable, onClick } = props;
-          return renderExpandIcon({
-            prefixCls,
-            record,
-            expanded,
-            expandable,
-            onExpand: (_record, event) => onClick(event),
-          });
-        }
+    const icon = ExpandIcon ? (
+      <ExpandIcon {...props} />
+    ) : (
+      <InternalExpandIcon {...props} locale={locale} />
+    );
 
-        return <InternalExpandIcon {...props} locale={locale} />;
-      }
+    if (props.type === 'all' && expandType === 'nest') {
+      return (
+        <span
+          className={`${props.prefixCls}-expand-all`}
+          role="presentation"
+          onKeyDown={(event) => {
+            // Keep Enter on the control from also sorting the column.
+            if (event.key === 'Enter') {
+              event.stopPropagation();
+            }
+          }}
+        >
+          {icon}
+        </span>
+      );
     }
 
-    return <InternalExpandIcon {...props} locale={locale} />;
+    return icon;
   });
-
-  return MergedExpandIcon;
 }

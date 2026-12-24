@@ -266,7 +266,7 @@ Properties for expandable.
 | forceRender | Force render expanded row content before expansion. In virtual mode, only rows currently mounted by the virtual list are force-rendered; off-screen rows may still be unmounted | boolean | false | 6.6.0 |
 | indentSize | Indent size in pixels of tree data | number | 15 |  |
 | rowExpandable | Enable row can be expandable | (record) => boolean | - |  |
-| showExpandAll | Show an expand-all control for expandable rows on the current page. Only available with `expandedRowRender` | boolean | false | 6.7.0 |
+| showExpandAll | Show a header control to expand or collapse all expandable rows on the current page. Supports `expandedRowRender` and tree data | boolean | false | 6.7.0, tree data: 6.8.0 |
 | showExpandColumn | Show expand column | boolean | true | 4.18.0 |
 | onExpand | Callback executed when the row expand icon is clicked | function(expanded, record) | - |  |
 | onExpandAll | Callback executed when the expand-all icon is clicked | (expanded: boolean) => void | - | 6.7.0 |

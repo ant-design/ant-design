@@ -123,6 +123,7 @@ const App: React.FC = () => {
       </Space>
       <Table<DataType>
         columns={columns}
+        expandable={{ showExpandAll: true }}
         rowSelection={{ ...rowSelection, checkStrictly }}
         dataSource={data}
       />
