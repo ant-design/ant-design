@@ -83,7 +83,7 @@ Transfer 支持接收 `children` 自定义渲染列表，并返回以下参数�
 | filteredItems   | 过滤后的数据   | RecordType\[]                                     |      |
 | selectedKeys    | 选中的条目     | string\[] \| number\[]                            |      |
 | onItemSelect    | 勾选条目       | (key: string \| number, selected: boolean)        |      |
-| onItemSelectAll | 勾选一组条目   | (keys: string\[] \| number\[], selected: boolean) |      |
+| onItemSelectAll | 勾选或取消勾选指定条目，传入 `'replace'` 可用指定的键替换当前列表的选中项 | (keys: string\[] \| number\[], selected: boolean \| 'replace') |  |
 
 #### 参考示例 {#example}
 

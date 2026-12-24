@@ -4,6 +4,7 @@ import { render } from '@testing-library/react';
 import ConfigProvider from '../../config-provider';
 import Input from '../../input';
 import arEG from '../ar_EG';
+import azAZ from '../az_AZ';
 import bgBG from '../bg_BG';
 import byBY from '../by_BY';
 import caES from '../ca_ES';
@@ -49,67 +50,55 @@ import zhTW from '../zh_TW';
 // "Character 1 of 6") through useLocale's shallow en_US merge. Each touched
 // locale module must export both keys itself (own properties, not fallbacks),
 // and the otpCell label must keep the ${index} and ${total} placeholders.
-//
-// fi_FI, hi_IN and tr_TR already export `global.clear`, but their OTP cell
-// wording is still omitted here: it needs a native review before it can land,
-// so only the clear label is asserted for those three locales.
 
-const locales: Array<[string, Record<string, any>, { expectOtp: boolean }]> = [
-  ['ar_EG', arEG, { expectOtp: true }],
-  ['bg_BG', bgBG, { expectOtp: true }],
-  ['by_BY', byBY, { expectOtp: true }],
-  ['ca_ES', caES, { expectOtp: true }],
-  ['da_DK', daDK, { expectOtp: true }],
-  ['el_GR', elGR, { expectOtp: true }],
-  ['en_GB', enGB, { expectOtp: true }],
-  ['es_ES', esES, { expectOtp: true }],
-  ['fa_IR', faIR, { expectOtp: true }],
-  // OTP wording awaits a native review.
-  ['fi_FI', fiFI, { expectOtp: false }],
-  ['fr_BE', frBE, { expectOtp: true }],
-  ['fr_CA', frCA, { expectOtp: true }],
-  ['gl_ES', glES, { expectOtp: true }],
-  ['he_IL', heIL, { expectOtp: true }],
-  // OTP wording awaits a native review.
-  ['hi_IN', hiIN, { expectOtp: false }],
-  ['hr_HR', hrHR, { expectOtp: true }],
-  ['hu_HU', huHU, { expectOtp: true }],
-  ['ja_JP', jaJP, { expectOtp: true }],
-  ['lt_LT', ltLT, { expectOtp: true }],
-  ['lv_LV', lvLV, { expectOtp: true }],
-  ['mk_MK', mkMK, { expectOtp: true }],
-  ['ms_MY', msMY, { expectOtp: true }],
-  ['nb_NO', nbNO, { expectOtp: true }],
-  ['nl_BE', nlBE, { expectOtp: true }],
-  ['nl_NL', nlNL, { expectOtp: true }],
-  ['pl_PL', plPL, { expectOtp: true }],
-  ['pt_PT', ptPT, { expectOtp: true }],
-  ['ro_RO', roRO, { expectOtp: true }],
-  ['ru_RU', ruRU, { expectOtp: true }],
-  ['sk_SK', skSK, { expectOtp: true }],
-  ['sl_SI', slSI, { expectOtp: true }],
-  ['sq_AL', sqAL, { expectOtp: true }],
-  ['sr_RS', srRS, { expectOtp: true }],
-  ['sv_SE', svSE, { expectOtp: true }],
-  ['th_TH', thTH, { expectOtp: true }],
-  // OTP wording awaits a native review.
-  ['tr_TR', trTR, { expectOtp: false }],
-  ['uk_UA', ukUA, { expectOtp: true }],
-  ['vi_VN', viVN, { expectOtp: true }],
-  ['zh_HK', zhHK, { expectOtp: true }],
-  ['zh_TW', zhTW, { expectOtp: true }],
+const locales: Array<[string, Record<string, any>]> = [
+  ['ar_EG', arEG],
+  ['az_AZ', azAZ],
+  ['bg_BG', bgBG],
+  ['by_BY', byBY],
+  ['ca_ES', caES],
+  ['da_DK', daDK],
+  ['el_GR', elGR],
+  ['en_GB', enGB],
+  ['es_ES', esES],
+  ['fa_IR', faIR],
+  ['fi_FI', fiFI],
+  ['fr_BE', frBE],
+  ['fr_CA', frCA],
+  ['gl_ES', glES],
+  ['he_IL', heIL],
+  ['hi_IN', hiIN],
+  ['hr_HR', hrHR],
+  ['hu_HU', huHU],
+  ['ja_JP', jaJP],
+  ['lt_LT', ltLT],
+  ['lv_LV', lvLV],
+  ['mk_MK', mkMK],
+  ['ms_MY', msMY],
+  ['nb_NO', nbNO],
+  ['nl_BE', nlBE],
+  ['nl_NL', nlNL],
+  ['pl_PL', plPL],
+  ['pt_PT', ptPT],
+  ['ro_RO', roRO],
+  ['ru_RU', ruRU],
+  ['sk_SK', skSK],
+  ['sl_SI', slSI],
+  ['sq_AL', sqAL],
+  ['sr_RS', srRS],
+  ['sv_SE', svSE],
+  ['th_TH', thTH],
+  ['tr_TR', trTR],
+  ['uk_UA', ukUA],
+  ['vi_VN', viVN],
+  ['zh_HK', zhHK],
+  ['zh_TW', zhTW],
 ];
 
 describe('locale missing keys regression', () => {
-  it.each(locales)('%s exports its own global.clear and Input.otpCell', (_name, locale, { expectOtp }) => {
+  it.each(locales)('%s exports its own global.clear and Input.otpCell', (_name, locale) => {
     const globalSection: Record<string, any> = locale.global ?? {};
     expect(Object.prototype.hasOwnProperty.call(globalSection, 'clear')).toBe(true);
-
-    if (!expectOtp) {
-      // fi_FI, hi_IN and tr_TR: OTP cell wording awaits a native review,
-      // so only the `global.clear` label is asserted for them.
-      return;
-    }
 
     expect(Object.prototype.hasOwnProperty.call(locale.Input, 'otpCell')).toBe(true);
     const otpCell: string = locale.Input.otpCell;
