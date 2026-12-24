@@ -7,10 +7,19 @@ import { NoCompactStyle } from '../space/CompactContext';
 
 const emptySiderContext = {};
 
-const ContextIsolator: React.FC<
-  Readonly<React.PropsWithChildren<Partial<Record<'space' | 'form', boolean>>>>
-> = (props) => {
-  const { space, form, children } = props;
+export interface ContextIsolatorProps {
+  /** Leave the Space.Compact or Space.Addon around it. */
+  space?: boolean;
+  /** Leave the Form.Item around it. */
+  form?: boolean;
+  /** Leave the Layout.Sider around it, so that a Menu inside does not collapse with the Sider. */
+  sider?: boolean;
+}
+
+const ContextIsolator: React.FC<Readonly<React.PropsWithChildren<ContextIsolatorProps>>> = (
+  props,
+) => {
+  const { space, form, sider, children } = props;
   if (!isReactRenderable(children)) {
     return null;
   }
@@ -23,12 +32,10 @@ const ContextIsolator: React.FC<
     );
   }
   if (space) {
-    // A Menu here is not the Sider's own, so it does not collapse with the Sider.
-    result = (
-      <SiderContext.Provider value={emptySiderContext}>
-        <NoCompactStyle>{result}</NoCompactStyle>
-      </SiderContext.Provider>
-    );
+    result = <NoCompactStyle>{result}</NoCompactStyle>;
+  }
+  if (sider) {
+    result = <SiderContext.Provider value={emptySiderContext}>{result}</SiderContext.Provider>;
   }
   return result;
 };

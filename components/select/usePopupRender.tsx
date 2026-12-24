@@ -12,7 +12,7 @@ function usePopupRender<T extends [React.ReactElement, ...any[]]>(
       return undefined;
     }
     return (...args: T) => (
-      <ContextIsolator space form>
+      <ContextIsolator space form sider>
         {renderFn(...args)}
       </ContextIsolator>
     );

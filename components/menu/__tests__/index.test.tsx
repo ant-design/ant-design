@@ -14,9 +14,13 @@ import { TriggerMockContext } from '../../../tests/shared/demoTestContext';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { act, fireEvent, render } from '../../../tests/utils';
+import DatePicker from '../../date-picker';
+import Drawer from '../../drawer';
 import Dropdown from '../../dropdown';
 import Layout from '../../layout';
+import Modal from '../../modal';
 import Popover from '../../popover';
+import Select from '../../select';
 import OverrideContext from '../OverrideContext';
 
 Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', {
@@ -570,6 +574,34 @@ describe('Menu', () => {
       <Popover key="popup" open content={<Menu items={[{ key: 'profile', label: 'Profile' }]} />}>
         <a>user</a>
       </Popover>,
+    ],
+    [
+      'Modal',
+      <Modal key="popup" open>
+        <Menu items={[{ key: 'profile', label: 'Profile' }]} />
+      </Modal>,
+    ],
+    [
+      'Drawer',
+      <Drawer key="popup" open>
+        <Menu items={[{ key: 'profile', label: 'Profile' }]} />
+      </Drawer>,
+    ],
+    [
+      'Select popupRender',
+      <Select
+        key="popup"
+        open
+        popupRender={() => <Menu items={[{ key: 'profile', label: 'Profile' }]} />}
+      />,
+    ],
+    [
+      'DatePicker panelRender',
+      <DatePicker
+        key="popup"
+        open
+        panelRender={() => <Menu items={[{ key: 'profile', label: 'Profile' }]} />}
+      />,
     ],
   ])('should not collapse a menu in a %s with Layout.Sider', (_, popup) => {
     render(<Layout.Sider collapsed>{popup}</Layout.Sider>);

@@ -269,7 +269,7 @@ const Drawer: React.FC<DrawerProps> & {
   }
 
   return (
-    <ContextIsolator form space>
+    <ContextIsolator form space sider>
       <zIndexContext.Provider value={contextZIndex}>
         <RcDrawer
           prefixCls={prefixCls}
