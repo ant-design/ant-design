@@ -78,36 +78,50 @@ describe('TimePicker.Semantic', () => {
   });
 
   it('should pass resolved size and disabled to semantic functions', () => {
-    const renderPicker = (props?: TimePickerProps) => (
-      <ConfigProvider componentSize="large" componentDisabled>
-        <Space.Compact size="small">
-          <TimePicker
-            classNames={(info) => ({
-              root: `semantic-${info.props.size}-${info.props.disabled ? 'disabled' : 'enabled'}`,
-            })}
-            styles={(info) => ({
-              root: {
-                width: info.props.size === 'small' ? 100 : 200,
-                opacity: info.props.disabled ? 0.5 : 1,
-              },
-            })}
-            {...props}
-          />
-        </Space.Compact>
-      </ConfigProvider>
-    );
+    const renderPicker = (props?: TimePickerProps, compactSize?: 'small') => {
+      const picker = (
+        <TimePicker
+          classNames={(info) => ({
+            root: `semantic-${info.props.size}-${info.props.disabled ? 'disabled' : 'enabled'}`,
+          })}
+          styles={(info) => ({
+            root: {
+              width: info.props.size === 'small' ? 100 : 200,
+              opacity: info.props.disabled ? 0.5 : 1,
+            },
+          })}
+          {...props}
+        />
+      );
 
-    // Compact size wins over ConfigProvider, disabled is inherited
+      return (
+        <ConfigProvider componentSize="large" componentDisabled>
+          {compactSize ? <Space.Compact size={compactSize}>{picker}</Space.Compact> : picker}
+        </ConfigProvider>
+      );
+    };
+
     const { container, rerender } = render(renderPicker());
-    const root = container.querySelector('.ant-picker');
-    expect(root).toHaveClass('ant-picker-small', 'semantic-small-disabled');
-    expect(root).toHaveStyle({ width: '100px', opacity: '0.5' });
-    expect(container.querySelector('input')).toBeDisabled();
+
+    const expectPicker = (size: string, disabled: boolean, style: Record<string, string>) => {
+      const root = container.querySelector('.ant-picker');
+      expect(root).toHaveClass(
+        `ant-picker-${size}`,
+        `semantic-${size}-${disabled ? 'disabled' : 'enabled'}`,
+      );
+      expect(root).toHaveStyle(style);
+      expect(container.querySelector('input')).toHaveProperty('disabled', disabled);
+    };
+
+    // Inherited from ConfigProvider
+    expectPicker('large', true, { width: '200px', opacity: '0.5' });
+
+    // Compact size wins over ConfigProvider
+    rerender(renderPicker(undefined, 'small'));
+    expectPicker('small', true, { width: '100px', opacity: '0.5' });
 
     // Explicit props win over both
-    rerender(renderPicker({ size: 'large', disabled: false }));
-    expect(root).toHaveClass('ant-picker-large', 'semantic-large-enabled');
-    expect(root).toHaveStyle({ width: '200px', opacity: '1' });
-    expect(container.querySelector('input')).not.toBeDisabled();
+    rerender(renderPicker({ size: 'large', disabled: false }, 'small'));
+    expectPicker('large', false, { width: '200px', opacity: '1' });
   });
 });
