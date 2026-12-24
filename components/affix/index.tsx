@@ -180,7 +180,7 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
     lazyPrepareMeasure();
   });
 
-  const addListeners = () => {
+  const addListeners = useEvent(() => {
     const listenerTarget = targetFunc();
     if (!listenerTarget) {
       return;
@@ -193,7 +193,7 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
     });
     prevTargetRef.current = listenerTarget;
     prevListenerRef.current = lazyUpdatePosition;
-  };
+  });
 
   const removeListeners = () => {
     const newTarget = targetFunc();

@@ -4,7 +4,7 @@ import Affix from '..';
 import { accessibilityTest } from '../../../tests/shared/accessibilityTest';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { render, triggerResize, waitFakeTimer } from '../../../tests/utils';
+import { fireEvent, render, triggerResize, waitFakeTimer } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 
@@ -157,6 +157,34 @@ describe('Affix Render', () => {
       await scrollWindow(40);
 
       expect(container.querySelector('.ant-affix')).toHaveStyle({ top: '64px' });
+    });
+
+    it('listens to a target switched in a layout effect', async () => {
+      const prevTarget = document.createElement('div');
+      const nextTarget = document.createElement('div');
+      const getPrevTarget = () => prevTarget;
+      const getNextTarget = () => nextTarget;
+
+      const Demo: React.FC = () => {
+        const [target, setTarget] = useState(() => getPrevTarget);
+        useLayoutEffect(() => {
+          setTarget(() => getNextTarget);
+        }, []);
+        return (
+          <Affix className="placeholder" target={target}>
+            test
+          </Affix>
+        );
+      };
+      classRect.placeholder = { top: 500, bottom: 500 } as DOMRect;
+      const { container } = render(<Demo />);
+      await waitFakeTimer();
+
+      classRect.placeholder = { top: -100, bottom: -100 } as DOMRect;
+      fireEvent.scroll(nextTarget);
+      await waitFakeTimer();
+
+      expect(container.querySelector('.ant-affix')).toBeTruthy();
     });
   });
 
