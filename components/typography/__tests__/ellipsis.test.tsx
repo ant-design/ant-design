@@ -222,6 +222,24 @@ describe('Typography.Ellipsis', () => {
     unmount();
   });
 
+  it.each([
+    // The 17 characters before `...` end in the middle of the first emoji
+    ['Bamboo is Little', 'Bamboo is Little...'],
+    ['Bamboo is Light', 'Bamboo is Light😀...'],
+  ])('should not cut an emoji in half: %s', async (text, expected) => {
+    const ref = React.createRef<HTMLElement>();
+    const { container } = render(
+      <Base ellipsis component="p" editable ref={ref}>
+        {text + '😀'.repeat(10)}
+      </Base>,
+    );
+
+    triggerResize(ref.current!);
+    await waitFakeTimer();
+
+    expect(container.firstChild?.textContent).toBe(expected);
+  });
+
   it('should middle ellipsis', async () => {
     const suffix = '--suffix';
     const ref = React.createRef<HTMLElement>();

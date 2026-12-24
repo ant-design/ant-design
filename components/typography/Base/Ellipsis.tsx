@@ -67,7 +67,9 @@ function sliceNodes(nodeList: React.ReactElement[], len: number) {
     // This will not happen on validate ReactElement
     if (nextLen > len) {
       const restLen = len - currLen;
-      currentNodeList.push(String(node).slice(0, restLen));
+      const cutText = String(node).slice(0, restLen);
+      // An emoji takes two characters, do not leave the first one alone
+      currentNodeList.push(cutText.replace(/[\uD800-\uDBFF]$/, ''));
       return currentNodeList;
     }
 
