@@ -329,13 +329,16 @@ describe('Input.Semantic', () => {
 
     it('should resolve `bordered={false}` over the inherited variant', () => {
       const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-      const { container } = render(
-        <ConfigProvider variant="filled">
-          <Input {...semanticProps} bordered={false} />
-        </ConfigProvider>,
-      );
-      expectEffectiveProps(container, 'borderless');
-      errorSpy.mockRestore();
+      try {
+        const { container } = render(
+          <ConfigProvider variant="filled">
+            <Input {...semanticProps} bordered={false} />
+          </ConfigProvider>,
+        );
+        expectEffectiveProps(container, 'borderless');
+      } finally {
+        errorSpy.mockRestore();
+      }
     });
   });
 
