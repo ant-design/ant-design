@@ -139,11 +139,26 @@ export default MyDatePicker;
 ```tsx
 import { DatePicker } from 'antd';
 import type { DateTime } from 'luxon';
-import luxonGenerateConfig from 'rc-picker/lib/generate/luxon';
+import luxonGenerateConfig from 'rc-picker/es/generate/luxon';
 
 const MyDatePicker = DatePicker.generatePicker<DateTime>(luxonGenerateConfig);
 
 export default MyDatePicker;
+```
+
+### 时区
+
+请从 `rc-picker/es/generate/luxon` 导入 luxon 配置，而不是 `rc-picker/lib/generate/luxon`。`lib` 是 CommonJS 构建，webpack、Vite 开发服务器等打包工具会将其中的 `require('luxon')` 解析到 luxon 的 CommonJS 构建，而应用代码中的 `import` 解析到 ES module 构建。这样 luxon 会被加载两次，且每一份都有独立的 `Settings`。因此应用中设置的 `Settings.defaultZone` 对选择器使用的那一份不生效：选择器新建的值（例如手动输入的值）使用浏览器时区，而在应用创建的值上通过面板选择时会保留该值原有的时区。
+
+Jest 默认不转换 `node_modules` 中的 ES module。如果测试无法解析 `rc-picker/es/generate/luxon`，可以在 Jest 配置中将其映射到 CommonJS 构建，只要 Jest 中的 luxon 同样以 CommonJS 方式加载，这样做就是安全的：
+
+```js
+// jest.config.js
+module.exports = {
+  moduleNameMapper: {
+    '^rc-picker/es/generate/luxon$': 'rc-picker/lib/generate/luxon',
+  },
+};
 ```
 
 ### 与 dayjs 的差异
@@ -162,7 +177,7 @@ luxon 用户应该悉知，它本身没有 local 的实现。相反，它依赖�
 ```tsx
 import { DatePicker } from 'antd';
 import type { DateTime } from 'luxon';
-import luxonGenerateConfig from 'rc-picker/lib/generate/luxon';
+import luxonGenerateConfig from 'rc-picker/es/generate/luxon';
 
 const customLuxonConfig = {
   ...luxonGenerateConfig,

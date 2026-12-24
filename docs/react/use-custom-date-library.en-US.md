@@ -141,11 +141,26 @@ Create a `src/components/DatePicker.tsx` file, and implement the luxon based pic
 ```tsx
 import { DatePicker } from 'antd';
 import type { DateTime } from 'luxon';
-import luxonGenerateConfig from 'rc-picker/lib/generate/luxon';
+import luxonGenerateConfig from 'rc-picker/es/generate/luxon';
 
 const MyDatePicker = DatePicker.generatePicker<DateTime>(luxonGenerateConfig);
 
 export default MyDatePicker;
+```
+
+### Time zones
+
+Import the luxon config from `rc-picker/es/generate/luxon`, not `rc-picker/lib/generate/luxon`. The `lib` build is CommonJS, so bundlers such as webpack and the Vite dev server resolve its `require('luxon')` to the CommonJS build of luxon, while `import` in your application code resolves to the ES module build. luxon is then loaded twice, and each copy has its own `Settings`. As a result, `Settings.defaultZone` set by your application does not apply to the picker's copy: new values created by the picker, such as typed values, use the browser time zone, while picking from the panel on a value your application created keeps that value's zone.
+
+Jest does not transform ES modules in `node_modules` by default. If your tests fail to parse `rc-picker/es/generate/luxon`, map it to the CommonJS build in your Jest config, which is safe as long as Jest also loads luxon as CommonJS:
+
+```js
+// jest.config.js
+module.exports = {
+  moduleNameMapper: {
+    '^rc-picker/es/generate/luxon$': 'rc-picker/lib/generate/luxon',
+  },
+};
 ```
 
 ### Notable differences with dayjs
@@ -164,7 +179,7 @@ It is possible to customize these default luxon behaviors by adjusting the luxon
 ```tsx
 import { DatePicker } from 'antd';
 import type { DateTime } from 'luxon';
-import luxonGenerateConfig from 'rc-picker/lib/generate/luxon';
+import luxonGenerateConfig from 'rc-picker/es/generate/luxon';
 
 const customLuxonConfig = {
   ...luxonGenerateConfig,
