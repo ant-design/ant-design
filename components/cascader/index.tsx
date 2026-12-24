@@ -88,15 +88,6 @@ export type CascaderSemanticAllType = GenerateSemantic<CascaderSemanticType, Cas
 
 const { SHOW_CHILD, SHOW_PARENT } = RcCascader;
 
-// `İ` is two characters long in lower case, so positions there differ from the original string
-const getOriginIndex = (str: string, lowerIndex: number) => {
-  let index = 0;
-  for (let length = 0; length < lowerIndex; index += 1) {
-    length += str[index].toLowerCase().length;
-  }
-  return index;
-};
-
 const highlightKeyword = (str: string, lowerKeyword: string, prefixCls?: string) => {
   const cells = str
     .toLowerCase()
@@ -107,13 +98,18 @@ const highlightKeyword = (str: string, lowerKeyword: string, prefixCls?: string)
     );
   const fillCells: React.ReactNode[] = [];
   let start = 0;
+  // `İ` is two characters long in lower case, so count the position there separately
+  let lowerStart = 0;
+  let lowerEnd = 0;
 
   cells.forEach((cell, index) => {
-    const end = start + cell.length;
-    let originWorld: React.ReactNode = str.slice(
-      getOriginIndex(str, start),
-      getOriginIndex(str, end),
-    );
+    lowerEnd += cell.length;
+    let end = start;
+    while (lowerStart < lowerEnd) {
+      lowerStart += str[end].toLowerCase().length;
+      end += 1;
+    }
+    let originWorld: React.ReactNode = str.slice(start, end);
     start = end;
 
     if (index % 2 === 1) {
