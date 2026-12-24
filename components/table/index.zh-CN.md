@@ -147,7 +147,7 @@ const columns = [
 | showSorterTooltip | 表头是否显示下一次排序的 tooltip 提示。当参数类型为对象时，将被设置为 Tooltip 的属性 | boolean \| [Tooltip props](/components/tooltip) & `{target?: 'full-header' \| 'sorter-icon' }` | { target: 'full-header' } | 5.16.0 | - |
 | size | 表格大小 | `large` \| `medium` \| `small` | `large` |  | - |
 | sortDirections | 支持的排序方式，取值为 `ascend` `descend` | Array | \[`ascend`, `descend`] |  | - |
-| sticky | 设置粘性头部和滚动条 | boolean \| `{offsetHeader?: number, offsetScroll?: number, getContainer?: () => HTMLElement}` | - | 4.6.0 (getContainer: 4.7.0) | - |
+| sticky | 设置粘性头部和滚动条 | boolean \| `{offsetHeader?: number, offsetSummary?: number, offsetScroll?: number, getContainer?: () => Window \| HTMLElement}` | - | 4.6.0 (getContainer: 4.7.0, offsetSummary: 4.16.0) | - |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.1 |
 | summary | 总结栏 | (currentData) => ReactNode | - |  | - |
 | tableLayout | 表格元素的 [table-layout](https://developer.mozilla.org/zh-CN/docs/Web/CSS/table-layout) 属性，设为 `fixed` 表示内容不会影响列的布局 | - \| `auto` \| `fixed` | 无<hr />固定表头/列或使用了 `column.ellipsis` 时，默认值为 `fixed` |  | - |
@@ -268,7 +268,7 @@ const columns = [
 | forceRender | 在展开前强制渲染展开行内容。虚拟模式下，仅强制渲染虚拟列表当前挂载的行；屏幕外的行仍可能被卸载 | boolean | false | 6.6.0 |
 | indentSize | 展示树形数据时，每层缩进的宽度，以 px 为单位 | number | 15 |  |
 | rowExpandable | 设置是否允许行展开（`dataSource` 若存在 `children` 字段将不生效） | (record) => boolean | - |  |
-| showExpandAll | 是否显示当前页可展开行的全部展开控件，仅在使用 `expandedRowRender` 时可用 | boolean | false | 6.7.0 |
+| showExpandAll | 是否在表头显示全部展开控件，适用于 `expandedRowRender` 和树形数据，仅影响当前页已有的可展开行。不会逐行触发 `onExpand`，懒加载场景需通过 `onExpandAll` 自行处理 | boolean | false | 6.7.0, 树形数据: 6.8.0 |
 | showExpandColumn | 是否显示展开图标列 | boolean | true | 4.18.0 |
 | onExpand | 点击展开图标时触发 | function(expanded, record) | - |  |
 | onExpandAll | 点击全部展开图标时触发 | (expanded: boolean) => void | - | 6.7.0 |

@@ -182,6 +182,10 @@ Added in `5.16.0`.
 | --- | --- | --- | --- |
 | blur | Remove focus | - |  |
 | focus | Get focus | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| setSelectionRange | Set the start and end position of the text selection | (start: number, end: number, direction?: 'forward' \| 'backward' \| 'none') | 4.9.0 |
+| select | Select the contents of the input | - | 3.9.0 |
+| input | The native `input` element | - |  |
+| nativeElement | The native DOM element | - | 5.17.3 |
 
 ## Semantic DOM
 

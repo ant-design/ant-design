@@ -145,7 +145,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | showSorterTooltip | The header show next sorter direction tooltip. It will be set as the property of Tooltip if its type is object | boolean \| [Tooltip props](/components/tooltip/#api) & `{target?: 'full-header' \| 'sorter-icon' }` | { target: 'full-header' } | 5.16.0 | - |
 | size | Size of table | `large` \| `medium` \| `small` | `large` |  | - |
 | sortDirections | Supported sort way, could be `ascend`, `descend` | Array | \[`ascend`, `descend`] |  | - |
-| sticky | Set sticky header and scroll bar | boolean \| `{offsetHeader?: number, offsetScroll?: number, getContainer?: () => HTMLElement}` | - | 4.6.0 (getContainer: 4.7.0) | - |
+| sticky | Set sticky header and scroll bar | boolean \| `{offsetHeader?: number, offsetSummary?: number, offsetScroll?: number, getContainer?: () => Window \| HTMLElement}` | - | 4.6.0 (getContainer: 4.7.0, offsetSummary: 4.16.0) | - |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.1 |
 | summary | Summary content | (currentData) => ReactNode | - |  | - |
 | tableLayout | The [table-layout](https://developer.mozilla.org/en-US/docs/Web/CSS/table-layout) attribute of table element | - \| `auto` \| `fixed` | -<hr />`fixed` when header/columns are fixed, or using `column.ellipsis` |  | - |
@@ -266,7 +266,7 @@ Properties for expandable.
 | forceRender | Force render expanded row content before expansion. In virtual mode, only rows currently mounted by the virtual list are force-rendered; off-screen rows may still be unmounted | boolean | false | 6.6.0 |
 | indentSize | Indent size in pixels of tree data | number | 15 |  |
 | rowExpandable | Enable row can be expandable | (record) => boolean | - |  |
-| showExpandAll | Show an expand-all control for expandable rows on the current page. Only available with `expandedRowRender` | boolean | false | 6.7.0 |
+| showExpandAll | Show a header control to expand or collapse all expandable rows already loaded on the current page. Supports `expandedRowRender` and tree data. This action does not trigger `onExpand` for each row. Use `onExpandAll` to handle lazy loading | boolean | false | 6.7.0, tree data: 6.8.0 |
 | showExpandColumn | Show expand column | boolean | true | 4.18.0 |
 | onExpand | Callback executed when the row expand icon is clicked | function(expanded, record) | - |  |
 | onExpandAll | Callback executed when the expand-all icon is clicked | (expanded: boolean) => void | - | 6.7.0 |

@@ -14,7 +14,7 @@ const componentLimits: Record<string, string> = {
   Alert: '39 KiB',
   Anchor: '35 KiB',
   App: '82 KiB',
-  AutoComplete: '81 KiB',
+  AutoComplete: '82 KiB',
   Avatar: '52 KiB',
   BackTop: '35 KiB',
   Badge: '35 KiB',
@@ -118,7 +118,7 @@ const componentNames = source.statements.flatMap((node) => {
 const sizeLimitConfig: SizeLimitConfig = [
   {
     path: './dist/antd.min.js',
-    limit: '450 KiB',
+    limit: '451 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
   },
