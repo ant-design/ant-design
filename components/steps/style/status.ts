@@ -161,10 +161,6 @@ const genStatusStyle: GenerateStyle<StepsToken, CSSObject> = (token) => {
             background: varRef('item-icon-dot-bg-color'),
             borderColor: varRef('item-icon-dot-border-color'),
             color: varRef('item-icon-dot-color'),
-            [`&${itemCls}-icon-dot-custom`]: {
-              background: 'transparent',
-              border: 'none',
-            },
           },
         },
       },
@@ -274,6 +270,11 @@ const genStatusStyle: GenerateStyle<StepsToken, CSSObject> = (token) => {
             [varName('item-icon-active-bg-color')]: colorError,
             [varName('item-icon-active-border-color')]: 'transparent',
             [varName('item-icon-active-text-color')]: colorTextLightSolid,
+          },
+
+          [`${itemCls}-custom`]: {
+            [varName('item-icon-dot-color')]: varRef('item-icon-custom-color'),
+            [varName('item-icon-dot-bg-color')]: 'transparent',
           },
         },
       },

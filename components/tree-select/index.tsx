@@ -271,7 +271,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
 
   const rootPrefixCls = getPrefixCls();
   const prefixCls = getPrefixCls('select', customizePrefixCls);
-  const treePrefixCls = getPrefixCls('select-tree', customizePrefixCls);
+  const treePrefixCls = `${prefixCls}-tree`;
   const treeSelectPrefixCls = getPrefixCls('tree-select', customizePrefixCls);
   const { compactSize, compactItemClassnames } = useCompactItemContext(prefixCls, direction);
 
@@ -367,7 +367,6 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
 
   // ===================== Icons =====================
   const { suffix, removeIcon } = useIcons({
-    componentName: 'TreeSelect',
     ...restProps,
     suffix: mergedCustomSuffix,
     multiple: isMultiple,

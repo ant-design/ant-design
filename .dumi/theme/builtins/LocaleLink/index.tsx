@@ -1,20 +1,15 @@
 import * as React from 'react';
 import { Link } from 'dumi';
+import type { LinkProps } from 'react-router-dom';
 
 import useLocale from '../../../hooks/useLocale';
 
-type LinkProps = Parameters<typeof Link>[0];
+export type LocaleLinkProps =
+  | ({ sourceType: 'a'; to?: never } & React.AnchorHTMLAttributes<HTMLAnchorElement>)
+  | ({ sourceType: 'Link' } & LinkProps);
 
-export interface LocaleLinkProps extends LinkProps {
-  sourceType: 'a' | 'Link';
-}
-
-const LocaleLink: React.FC<React.PropsWithChildren<LocaleLinkProps>> = ({
-  sourceType,
-  to,
-  ...props
-}) => {
-  const Component = sourceType === 'a' ? 'a' : Link;
+const LocaleLink: React.FC<React.PropsWithChildren<LocaleLinkProps>> = (props) => {
+  const { sourceType, to, children, ...rest } = props;
 
   const [, localeType] = useLocale();
 
@@ -41,15 +36,15 @@ const LocaleLink: React.FC<React.PropsWithChildren<LocaleLinkProps>> = ({
     return to;
   }, [localeType, to]);
 
-  const linkProps: LocaleLinkProps = {
-    ...props,
-  } as LocaleLinkProps;
-
-  if (to) {
-    linkProps.to = localeTo;
+  if (sourceType === 'a') {
+    return <a {...rest}>{children}</a>;
   }
 
-  return <Component {...linkProps} />;
+  return (
+    <Link {...rest} to={localeTo}>
+      {children}
+    </Link>
+  );
 };
 
 export default LocaleLink;

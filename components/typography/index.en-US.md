@@ -149,7 +149,7 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
-| autoSize | `autoSize` attribute of textarea | boolean \| { minRows: number, maxRows: number } | - | 4.4.0 |
+| autoSize | `autoSize` attribute of textarea | boolean \| { minRows: number, maxRows: number } | true | 4.4.0 |
 | editing | Whether to be editable | boolean | false |  |
 | enterIcon | Custom "enter" icon in the edit field (passing `null` removes the icon) | ReactNode | `<EnterOutlined />` | 4.17.0 |
 | icon | Custom editable icon | ReactNode | &lt;EditOutlined /> | 4.6.0 |
@@ -167,20 +167,20 @@ Common props ref：[Common props](/docs/react/common-props)
 
 ```tsx
 interface EllipsisConfig {
-  rows: number;
+  rows?: number;
   /** `collapsible` added in `5.16.0` */
-  expandable: boolean | 'collapsible';
-  suffix: string;
+  expandable?: boolean | 'collapsible';
+  suffix?: string;
   /** render function added in `5.16.0` */
-  symbol: ReactNode | ((expanded: boolean) => ReactNode);
-  tooltip: ReactNode | TooltipProps;
+  symbol?: ReactNode | ((expanded: boolean) => ReactNode);
+  tooltip?: ReactNode | TooltipProps;
   /** added in `5.16.0` */
-  defaultExpanded: boolean;
+  defaultExpanded?: boolean;
   /** added in `5.16.0` */
-  expanded: boolean;
+  expanded?: boolean;
   /** `info` added in `5.16.0` */
-  onExpand: (event: MouseEvent, info: { expanded: boolean }) => void;
-  onEllipsis: (ellipsis: boolean) => void;
+  onExpand?: (event: React.MouseEvent<HTMLElement, MouseEvent>, info: { expanded: boolean }) => void;
+  onEllipsis?: (ellipsis: boolean) => void;
 }
 ```
 
@@ -189,7 +189,7 @@ interface EllipsisConfig {
 | defaultExpanded | Default expand or collapse | boolean |  | 5.16.0 |
 | expandable | Whether to be expandable | boolean \| 'collapsible' | - | `collapsible`: 5.16.0 |
 | expanded | Expand or Collapse | boolean |  | 5.16.0 |
-| rows | Max rows of content | number | - |  |
+| rows | Max rows of content | number | 1 |  |
 | suffix | Suffix of ellipsis content | string | - |  |
 | symbol | Custom description of ellipsis | ReactNode \| ((expanded: boolean) => ReactNode) | `Expand` `Collapse` |  |
 | tooltip | Show tooltip when ellipsis | ReactNode \| [TooltipProps](/components/tooltip/#api) | - | 4.11.0 |

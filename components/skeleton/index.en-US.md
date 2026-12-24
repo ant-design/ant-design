@@ -77,10 +77,11 @@ Common props ref：[Common props](/docs/react/common-props)
 
 ### Skeleton.Input
 
-| Property | Description           | Type                           | Default  |
-| -------- | --------------------- | ------------------------------ | -------- |
-| active   | Show animation effect | boolean                        | false    |
-| size     | Set the size of input | `large` \| `medium` \| `small` | `medium` |
+| Property | Description | Type | Default |
+| --- | --- | --- | --- |
+| active | Show animation effect | boolean | false |
+| block | Option to fit input width to its parent width | boolean | false |
+| size | Set the size of input | `large` \| `medium` \| `small` | `medium` |
 
 ## Semantic DOM
 

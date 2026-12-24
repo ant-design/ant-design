@@ -650,6 +650,32 @@ describe('Table.sorter', () => {
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
   });
 
+  // https://github.com/ant-design/ant-design/issues/30791
+  it('works with defaultSortOrder on a grouping column', () => {
+    const columns: TableProps['columns'] = [
+      {
+        title: 'group',
+        key: 'group',
+        sorter: sorterFn,
+        defaultSortOrder: 'descend',
+        children: [
+          { title: 'Name', dataIndex: 'name', key: 'name' },
+          { title: 'Age', dataIndex: 'age', key: 'age' },
+        ],
+      },
+    ];
+    const testData = [
+      { key: 0, name: 'Jack', age: 11 },
+      { key: 1, name: 'Lucy', age: 20 },
+      { key: 2, name: 'Tom', age: 21 },
+      { key: 3, name: 'Jerry', age: 22 },
+    ];
+    const { container } = render(<Table columns={columns} dataSource={testData} />);
+
+    expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
+    expect(container.querySelector('th[aria-sort]')?.getAttribute('aria-sort')).toBe('descending');
+  });
+
   // https://github.com/ant-design/ant-design/issues/11246#issuecomment-405009167
   it('Allow column title as render props with sortOrder argument', () => {
     const title: NonNullable<TableProps['columns']>[number]['title'] = ({ sortColumns }) => (
@@ -997,6 +1023,35 @@ describe('Table.sorter', () => {
     );
     fireEvent.click(container.querySelector('th')!);
     expect(onClick).toHaveBeenCalled();
+  });
+
+  it('should not modify the object returned by onHeaderCell', () => {
+    const headerCellProps = { style: { color: 'red' } };
+    const onHeaderCell = () => headerCellProps;
+    const onChange = jest.fn();
+    const { container } = render(
+      <Table
+        dataSource={data}
+        columns={[
+          { title: 'Name', dataIndex: 'name', key: 'name', sorter: true, onHeaderCell },
+          { title: 'Key', dataIndex: 'key', key: 'key', sorter: true, onHeaderCell },
+        ]}
+        onChange={onChange}
+      />,
+    );
+    const [nameHeader, keyHeader] = Array.from(container.querySelectorAll('th'));
+
+    fireEvent.click(nameHeader);
+    fireEvent.click(nameHeader);
+
+    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(onChange.mock.calls.map(([, , sorter]) => [sorter.columnKey, sorter.order])).toEqual([
+      ['name', 'ascend'],
+      ['name', 'descend'],
+    ]);
+    expect(nameHeader).toHaveAttribute('aria-sort', 'descending');
+    expect(keyHeader).not.toHaveAttribute('aria-sort');
+    expect(headerCellProps).toEqual({ style: { color: 'red' } });
   });
 
   it('should trigger onHeaderCell onKeyDown for every key in sort column', () => {
