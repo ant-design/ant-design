@@ -100,8 +100,10 @@ More option at [@rc-component/tabs](https://github.com/react-component/tabs#tabs
 | icon | The custom icon | ReactNode | - |  |
 | popupRender | Customize the dropdown menu render | (menu: ReactElement, info: { restTabs: Tab[], onClose: () => void }) => ReactElement | - | 6.6.0 |
 | ~~visible~~ | Whether the dropdown menu is open, use `open` instead | boolean | - |  |
+| open | Whether the dropdown menu is open | boolean | - | 6.7.0 |
 | [DropdownProps](/components/dropdown#api) | Support other Dropdown props |  |  |  |
 | ~~onVisibleChange~~ | Called when the dropdown open state changes, use `onOpenChange` instead | (open: boolean) => void | - |  |
+| onOpenChange | Called when the dropdown open state changes | (open: boolean) => void | - | 6.7.0 |
 
 ## Semantic DOM
 

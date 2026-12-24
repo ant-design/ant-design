@@ -57,6 +57,7 @@ demo:
 | disabled | 整组失效 | boolean | false |  |
 | name | CheckboxGroup 下所有 `input[type="checkbox"]` 的 `name` 属性 | string | - |  |
 | options | 指定可选项 | string\[] \| number\[] \| Option\[] | \[] |  |
+| role | 设置分组容器的 ARIA role | string | `group` | 6.2.0 |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-group), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-group), CSSProperties> | - | 6.7.0 |
 | value | 指定选中的选项 | (string \| number \| boolean)\[] | \[] |  |
 | title | 选项的 title | `string` | - |  |

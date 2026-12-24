@@ -56,6 +56,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | disabled | If disable all checkboxes | boolean | false |  |
 | name | The `name` property of all `input[type="checkbox"]` children | string | - |  |
 | options | Specifies options | string\[] \| number\[] \| Option\[] | \[] |  |
+| role | Set the ARIA role of the group container | string | `group` | 6.2.0 |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-group), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-group), CSSProperties> | - | 6.7.0 |
 | value | Used for setting the currently selected value | (string \| number \| boolean)\[] | \[] |  |
 | title | title of the option | `string` | - |  |
