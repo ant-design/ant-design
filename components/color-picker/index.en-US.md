@@ -62,7 +62,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | panelRender | Custom Render Panel | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |
 | showText | Show color text | boolean \| `(color: Color) => React.ReactNode` | - | 5.7.0 | × |
 | size | Setting the trigger size | `large` \| `medium` \| `small` | `medium` | 5.7.0 | × |
-| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
+| styles | Customize inline style for each semantic structure inside the component. Supports object or function. `styles.popupOverlayInner` is deprecated since 6.7.0, use `styles.popup.container` instead (will be removed in v7). | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | trigger | ColorPicker trigger mode | `hover` \| `click` | `click` |  | × |
 | value | Value of color | [ColorType](#colortype) | - |  | × |
 | onChange | Callback when `value` is changed | `(value: Color, css: string) => void` | - |  | × |
