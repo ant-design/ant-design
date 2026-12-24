@@ -210,7 +210,8 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>((props, ref) => {
     [hasActiveTabKey ? 'activeKey' : 'defaultActiveKey']: hasActiveTabKey
       ? activeTabKey
       : (defaultActiveTabKey ?? tabProps.defaultActiveKey),
-    tabBarExtraContent: tabBarExtraContent ?? tabProps.tabBarExtraContent,
+    tabBarExtraContent:
+      tabBarExtraContent === undefined ? tabProps.tabBarExtraContent : tabBarExtraContent,
   };
 
   let head: React.ReactNode;
