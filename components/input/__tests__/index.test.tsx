@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { createPortal } from 'react-dom';
 
 import type { InputProps, InputRef } from '..';
@@ -638,6 +639,20 @@ describe('Input allowClear', () => {
     expect(container.querySelector('input')).toHaveClass('ant-input-borderless');
     expect(errSpy).toHaveBeenCalledWith(expect.stringContaining('`bordered` is deprecated'));
     errSpy.mockRestore();
+  });
+
+  // https://github.com/ant-design/ant-design/issues/60260
+  it('borderless should not start border transitions from the default border', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Input variant="borderless" />
+      </StyleProvider>,
+    );
+    const [, rule] = extractStyle(cache, { plain: true }).match(
+      /\.ant-input-borderless\{([^}]*)\}/,
+    )!;
+    expect(rule).toContain('border:var(--ant-line-width) none transparent;');
   });
 
   it('legacy addon should work', () => {

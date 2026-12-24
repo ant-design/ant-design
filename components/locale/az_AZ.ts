@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Göstər',
     hide: 'Gizlət',
     sortable: 'çeşidlənən',
+    clear: 'Təmizlə',
   },
   Table: {
     filterTitle: 'Filter menyu',
@@ -160,6 +161,9 @@ const localeValues: Locale = {
     transparent: 'Şəffaf',
     singleColor: 'Tək rəng',
     gradientColor: 'Gradient rəng',
+  },
+  Input: {
+    otpCell: 'Simvol ${index} / ${total}',
   },
 };
 
