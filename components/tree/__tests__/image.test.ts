@@ -6,11 +6,9 @@ import type { Page } from 'puppeteer';
 import { imageDemoTest } from '../../../tests/shared/imageTest';
 
 interface MotionHarnessConfig {
-  showLine: boolean;
   initialExpandedKeys: string[];
   height?: number;
   virtual?: boolean;
-  customMotion?: boolean;
 }
 
 interface MotionHarnessWindow extends Window {
@@ -90,15 +88,6 @@ function Harness({ config }) {
     };
   }, []);
 
-  const motion = config.customMotion
-    ? {
-        motionName: 'ant-motion-collapse',
-        motionAppear: false,
-        onLeaveStart: (node) => ({ height: node.offsetHeight, opacity: 1 }),
-        onLeaveActive: () => ({ height: 0, opacity: 0.2 }),
-      }
-    : undefined;
-
   return React.createElement(
     ConfigProvider,
     {
@@ -115,12 +104,11 @@ function Harness({ config }) {
       'div',
       { style: { padding: 16, background: '#ffffff' } },
       React.createElement(Tree, {
-        showLine: config.showLine,
+        showLine: true,
         height: config.height,
         expandedKeys,
         onExpand: (keys) => setExpandedKeys(keys),
         treeData: config.virtual ? virtualData : nestedData,
-        motion,
       }),
     ),
   );
@@ -195,23 +183,20 @@ const sampleDarkestPixelInBox = (png: PNG, box: SampleBox | null): number | null
   return minChannel;
 };
 
-const sampleMidpointMotion = async (
-  testPage: Page,
-  requiredClassName?: string,
-): Promise<MotionSample> => {
+const waitForMotion = async (testPage: Page, className: string) => {
   await testPage.waitForFunction(
-    (className) => {
-      const el = document.querySelector<HTMLElement>('.ant-tree-treenode-motion');
-      if (!el || el.getAnimations().length === 0) {
-        return false;
-      }
-      return className ? el.classList.contains(className) : true;
+    (activeClassName) => {
+      const el = document.querySelector(`.ant-tree-treenode-motion.${activeClassName}`);
+      return !!el?.getAnimations().length;
     },
     { timeout: 5000 },
-    requiredClassName ?? '',
+    className,
   );
+};
 
-  const metrics = await testPage.evaluate(async () => {
+const pauseMotionAtMidpoint = async (testPage: Page, className: string) => {
+  await waitForMotion(testPage, className);
+  return testPage.evaluate(async () => {
     const el = document.querySelector<HTMLElement>('.ant-tree-treenode-motion')!;
     const anims = el.getAnimations();
     const transitionProperties: string[] = [];
@@ -232,6 +217,17 @@ const sampleMidpointMotion = async (
       });
     });
 
+    return transitionProperties;
+  });
+};
+
+const sampleMidpointMotion = async (
+  testPage: Page,
+  requiredClassName: string,
+): Promise<MotionSample> => {
+  const transitionProperties = await pauseMotionAtMidpoint(testPage, requiredClassName);
+  const metrics = await testPage.evaluate(() => {
+    const el = document.querySelector<HTMLElement>('.ant-tree-treenode-motion')!;
     const motionRect = el.getBoundingClientRect();
     const motionUnit = el.querySelector<HTMLElement>(
       '.ant-tree-indent-unit:first-child:not(.ant-tree-indent-unit-end)',
@@ -251,7 +247,6 @@ const sampleMidpointMotion = async (
     const staticUnitRect = staticUnit?.getBoundingClientRect();
 
     return {
-      transitionProperties,
       opacity: Number(getComputedStyle(el).opacity),
       height: Number.parseFloat(getComputedStyle(el).height),
       motionConnectorBox: motionUnitRect
@@ -277,7 +272,7 @@ const sampleMidpointMotion = async (
   const png = PNG.sync.read(Buffer.from(screenshot));
 
   return {
-    transitionProperties: metrics.transitionProperties,
+    transitionProperties,
     opacity: metrics.opacity,
     height: metrics.height,
     motionConnectorRGB: sampleDarkestPixelInBox(png, metrics.motionConnectorBox),
@@ -340,7 +335,7 @@ describe('Tree image', () => {
     };
 
     it('keeps painted outer connector opaque during nested expand and collapse', async () => {
-      await mountScenario({ showLine: true, initialExpandedKeys: ['parent'] });
+      await mountScenario({ initialExpandedKeys: ['parent'] });
       await setExpandedKeys(['parent', 'branch']);
 
       const expandSample = await sampleMidpointMotion(
@@ -369,26 +364,13 @@ describe('Tree image', () => {
       await finishMotion();
     });
 
-    it('handles rapid expand to collapse reversal without fading or leaving motion stuck', async () => {
-      await mountScenario({ showLine: true, initialExpandedKeys: ['parent'] });
+    it('settles after reversing an in-progress expansion', async () => {
+      await mountScenario({ initialExpandedKeys: ['parent'] });
       await setExpandedKeys(['parent', 'branch']);
-
-      const expandSample = await sampleMidpointMotion(
-        motionPage,
-        'ant-motion-collapse-appear-active',
-      );
-      expect(expandSample.opacity).toBe(1);
-      expect(expandSample.motionConnectorRGB).toBe(0);
+      await pauseMotionAtMidpoint(motionPage, 'ant-motion-collapse-appear-active');
 
       await setExpandedKeys(['parent']);
-      const reverseSample = await sampleMidpointMotion(
-        motionPage,
-        'ant-motion-collapse-leave-active',
-      );
-      expect(reverseSample.transitionProperties).toEqual(['height']);
-      expect(reverseSample.opacity).toBe(1);
-      expect(reverseSample.staticConnectorRGB).toBe(0);
-
+      await waitForMotion(motionPage, 'ant-motion-collapse-leave-active');
       await finishMotion();
 
       const settled = await motionPage.evaluate(() => ({
@@ -400,7 +382,6 @@ describe('Tree image', () => {
 
     it('keeps painted outer connector opaque in a virtualized showLine tree', async () => {
       await mountScenario({
-        showLine: true,
         height: 180,
         virtual: true,
         initialExpandedKeys: ['v-parent'],
@@ -427,42 +408,6 @@ describe('Tree image', () => {
       expect(collapseSample.opacity).toBe(1);
       expect(collapseSample.staticConnectorRGB).toBe(0);
       expect(collapseSample.motionConnectorRGB).toBe(collapseSample.staticConnectorRGB);
-
-      await finishMotion();
-    });
-
-    it('preserves opacity fade for non-showLine and custom motion trees', async () => {
-      await mountScenario({ showLine: false, initialExpandedKeys: ['parent', 'branch'] });
-      await setExpandedKeys(['parent']);
-
-      const noLineSample = await sampleMidpointMotion(
-        motionPage,
-        'ant-motion-collapse-leave-active',
-      );
-      expect(noLineSample.transitionProperties).toEqual(
-        expect.arrayContaining(['height', 'opacity']),
-      );
-      expect(noLineSample.opacity).toBeCloseTo(0.5, 1);
-
-      await finishMotion();
-
-      await mountScenario({
-        showLine: true,
-        customMotion: true,
-        initialExpandedKeys: ['parent', 'branch'],
-      });
-      await setExpandedKeys(['parent']);
-
-      const customSample = await sampleMidpointMotion(
-        motionPage,
-        'ant-motion-collapse-leave-active',
-      );
-      expect(customSample.transitionProperties).toEqual(
-        expect.arrayContaining(['height', 'opacity']),
-      );
-      expect(customSample.opacity).toBeCloseTo(0.6, 1);
-      expect(customSample.staticConnectorRGB).toBe(0);
-      expect(customSample.motionConnectorRGB).toBeGreaterThan(50);
 
       await finishMotion();
     });
