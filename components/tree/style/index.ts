@@ -6,6 +6,7 @@ import { genFocusOutline, resetComponent } from '../../style';
 import { genCollapseMotion } from '../../style/motion';
 import type { AliasToken, CSSUtil, FullToken, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
+import { genCssVar } from '../../theme/util/genStyleUtils';
 import { genDirectoryStyle } from './directory';
 
 export interface TreeSharedToken {
@@ -114,7 +115,11 @@ export type TreeToken = FullToken<'Tree'> & {
   treeNodePadding: number | string;
 };
 
-export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => {
+export const genBaseStyle = (
+  prefixCls: string,
+  token: TreeToken,
+  scrollBarThumbBg = token.colorSplit,
+): CSSObject => {
   const {
     treeCls,
     treeNodeCls,
@@ -128,9 +133,12 @@ export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => 
     colorTextQuaternary,
     controlItemBgActiveDisabled,
   } = token;
+  const [varName, varRef] = genCssVar(token.antCls, 'tree');
+
   return {
     [treeCls]: {
       ...resetComponent(token),
+      [varName('virtual-scroll-thumb-bg')]: scrollBarThumbBg,
       // fix https://github.com/ant-design/ant-design/issues/50316
       ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
       background: token.colorBgContainer,
@@ -157,6 +165,7 @@ export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => 
       },
 
       [`${treeCls}-list-scrollbar`]: {
+        ['--rc-virtual-list-scrollbar-bg' as const]: varRef('virtual-scroll-thumb-bg'),
         cursor: 'pointer',
 
         '&:hover': {
@@ -492,6 +501,7 @@ export const genTreeStyle = (
    * @default true
    */
   enableDirectory = true,
+  scrollBarThumbBg?: string,
 ): CSSInterpolation => {
   const treeCls = `.${prefixCls}`;
   const treeNodeCls = `${treeCls}-treenode`;
@@ -506,7 +516,7 @@ export const genTreeStyle = (
 
   return [
     // Basic
-    genBaseStyle(prefixCls, treeToken),
+    genBaseStyle(prefixCls, treeToken, scrollBarThumbBg),
     // Directory
     enableDirectory && genDirectoryStyle(treeToken),
   ].filter(Boolean);
