@@ -1,0 +1,22 @@
+.github/workflows/pr-open-check.yml
+  s_54ad4eb6b848cb::t_25f3020215b6a4 67-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "7702fb7cdfb0dd55b7cf60d67f39cd6bcc82613f",
+  "prompts": {},
+  "sessions": {
+    "s_54ad4eb6b848cb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a72f-848e-7c83-aeea-06e52d7e1f7c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "二货机器人 <smith3816@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_25f3020215b6a4": 5
+  }
+}
