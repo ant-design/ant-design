@@ -179,11 +179,11 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
       const tooltipProps: TooltipProps = isPlainObject(showSorterTooltip)
         ? { title: sortTip, ...showSorterTooltip }
         : { title: sortTip };
+      const columnSortersClass = `${prefixCls}-column-sorters`;
       newColumn = {
         ...newColumn,
         className: clsx(newColumn.className, { [`${prefixCls}-column-sort`]: sortOrder }),
         title: (renderProps: ColumnTitleProps<RecordType>) => {
-          const columnSortersClass = `${prefixCls}-column-sorters`;
           const renderColumnTitleWrapper = (
             <span className={`${prefixCls}-column-title`}>
               {renderColumnTitle(column.title, renderProps)}
@@ -230,7 +230,13 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
             originOnClick?.(event);
           };
           cell.onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-            if (event.keyCode === KeyCode.ENTER) {
+            // In tree headers, the expand-all control sits next to the sorter.
+            if (
+              event.keyCode === KeyCode.ENTER &&
+              (event.target === event.currentTarget ||
+                !event.currentTarget.classList.contains(`${prefixCls}-cell-with-append`) ||
+                (event.target as HTMLElement).closest(`.${columnSortersClass}`))
+            ) {
               triggerSorter({
                 column,
                 key: columnKey,

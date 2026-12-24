@@ -615,7 +615,6 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
 
   const MergedExpandIcon = useExpandIcon(
     tableLocale,
-    expandType,
     components?.ExpandIcon,
     expandable?.expandIcon,
     table?.expandable?.expandIcon,

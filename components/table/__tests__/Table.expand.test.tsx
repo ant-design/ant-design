@@ -132,12 +132,16 @@ describe('Table.expand', () => {
         <Table
           columns={[{ title: 'Name', dataIndex: 'firstName', sorter: true }]}
           dataSource={[{ key: 'root', firstName: 'Root', children: data }]}
+          classNames={{ header: { cell: 'tree-header' } }}
           expandable={{ showExpandAll: true }}
           onChange={onChange}
         />,
       );
 
       const expandAll = getByRole('button', { name: 'Expand all rows' });
+      expect(expandAll.parentElement).toBe(getByRole('columnheader'));
+      expect(expandAll.parentElement).toHaveClass('tree-header');
+
       fireEvent.keyDown(expandAll, { key: 'Enter', keyCode: 13 });
       fireEvent.click(expandAll);
       expect(getByText('Jim')).toBeInTheDocument();

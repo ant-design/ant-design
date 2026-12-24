@@ -36,18 +36,6 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
         width: tableExpandColumnWidth,
       },
 
-      [`${componentCls}-expand-all`]: {
-        position: 'relative',
-        // Keep the control above the sorter's full-header overlay.
-        zIndex: 1,
-        float: 'inline-start',
-        marginInlineEnd: paddingXS,
-
-        [`${componentCls}-row-expand-icon`]: {
-          marginTop: expandIconMarginTop,
-        },
-      },
-
       [`
         ${componentCls}-thead > tr > ${componentCls}-row-expand-icon-cell,
         ${componentCls}-row-expand-icon-cell
@@ -125,7 +113,10 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
         },
       },
 
-      [`${componentCls}-row-indent + ${componentCls}-row-expand-icon`]: {
+      [`
+        ${componentCls}-row-indent + ${componentCls}-row-expand-icon,
+        ${componentCls}-thead ${componentCls}-cell-with-append > ${componentCls}-row-expand-icon
+      `]: {
         marginTop: expandIconMarginTop,
         marginInlineEnd: paddingXS,
       },

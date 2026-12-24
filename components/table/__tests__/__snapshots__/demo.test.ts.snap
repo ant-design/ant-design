@@ -29799,17 +29799,12 @@ Array [
                       class="ant-table-cell ant-table-cell-with-append"
                       scope="col"
                     >
-                      <span
-                        class="ant-table-expand-all"
-                        role="presentation"
-                      >
-                        <button
-                          aria-expanded="false"
-                          aria-label="Expand all rows"
-                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                          type="button"
-                        />
-                      </span>
+                      <button
+                        aria-expanded="false"
+                        aria-label="Expand all rows"
+                        class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                        type="button"
+                      />
                       Name
                     </th>
                     <th
