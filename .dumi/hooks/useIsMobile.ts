@@ -1,13 +1,11 @@
 import React from 'react';
 
-const breakPoint = 768;
-
-const useIsMobile = () => {
+const useIsMobile = (breakPoint = 768) => {
   const mediaQuery = React.useMemo(() => {
     return typeof window === 'undefined'
       ? null
       : window.matchMedia(`not all and (min-width: ${breakPoint}px)`);
-  }, []);
+  }, [breakPoint]);
 
   const subscribe = React.useCallback(
     (onChange: () => void) => {

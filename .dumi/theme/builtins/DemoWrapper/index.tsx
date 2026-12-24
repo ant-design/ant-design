@@ -1,15 +1,21 @@
 import React, { Suspense } from 'react';
 import { BugOutlined, CodeOutlined } from '@ant-design/icons';
 import { css, Global } from '@emotion/react';
-import { Button, Tooltip } from 'antd';
-import { DumiDemo, DumiDemoGrid, FormattedMessage } from 'dumi';
+import { Button, Flex, Tooltip } from 'antd';
+import { DumiDemo, FormattedMessage, useRouteMeta } from 'dumi';
+import type { DumiDemoGrid } from 'dumi';
 
+import useIsMobile from '../../../hooks/useIsMobile';
 import useLayoutState from '../../../hooks/useLayoutState';
 import DemoContext from '../../slots/DemoContext';
 import DemoFallback from '../Previewer/DemoFallback';
 
 const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
   const { showDebug, setShowDebug } = React.use(DemoContext);
+  const { frontmatter } = useRouteMeta();
+  // DumiDemoGrid reads innerWidth on first render, which mismatches the server columns.
+  const singleColumn = useIsMobile(1025);
+  const cols = singleColumn ? 1 : frontmatter.demo?.cols || 1;
 
   const [expandAll, setExpandAll] = useLayoutState(false);
 
@@ -84,14 +90,19 @@ const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
           />
         </Tooltip>
       </span>
-      <DumiDemoGrid
-        items={demos}
-        demoRender={(item) => (
-          <Suspense key={item.demo.id} fallback={<DemoFallback />}>
-            <DumiDemo {...item} />
-          </Suspense>
-        )}
-      />
+      <Flex data-dumi-demo-grid gap={16}>
+        {Array.from({ length: Math.min(cols, demos.length) }, (_, column) => (
+          <section key={column} style={{ flex: 1, minWidth: 0 }}>
+            {demos.map((item, index) =>
+              index % cols === column ? (
+                <Suspense key={item.demo.id} fallback={<DemoFallback />}>
+                  <DumiDemo {...item} />
+                </Suspense>
+              ) : null,
+            )}
+          </section>
+        ))}
+      </Flex>
     </div>
   );
 };

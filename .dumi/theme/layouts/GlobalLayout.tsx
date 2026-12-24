@@ -249,7 +249,7 @@ const GlobalLayout: React.FC = () => {
     );
   });
 
-  return (
+  const layout = (
     <DarkContext value={isDark}>
       <StyleProvider
         cache={styleCache}
@@ -268,6 +268,10 @@ const GlobalLayout: React.FC = () => {
       </StyleProvider>
     </DarkContext>
   );
+
+  // Keep prerendered content during hydration, then let route changes commit with their anchors.
+  const initialLayout = React.useDeferredValue(activeColor ? null : layout);
+  return initialLayout ?? layout;
 };
 
 export default GlobalLayout;
