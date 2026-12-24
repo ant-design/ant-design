@@ -69,7 +69,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
     }
 
     onGradientDragging(true);
-    onChange(value.setColors(sortColors(colorsRef.current)), true);
+    onChange(value.setColors(sortColors(colorsRef.current)), 'drag');
   };
 
   // Adjust color when dragging
@@ -91,7 +91,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
       nextColors = sortColors(nextColors);
     }
 
-    onChange(value.setColors(nextColors), true);
+    onChange(value.setColors(nextColors), 'drag');
   };
 
   // ============================== Key ===============================

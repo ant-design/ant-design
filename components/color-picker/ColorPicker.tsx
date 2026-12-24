@@ -176,11 +176,13 @@ const ColorPicker: CompoundedComponent = (props) => {
     }
   };
 
-  const onInternalChange: ColorPickerPanelProps['onChange'] = (data, changeFromPickerDrag) => {
+  const onInternalChange: ColorPickerPanelProps['onChange'] = (data, source) => {
     let color: AggregationColor = generateColor(data as AggregationColor);
 
-    // ignore alpha color
-    if (disabledAlpha && isAlphaColor) {
+    // An angle edit must keep every stop, even when the initial color was cleared.
+    if (disabledAlpha && source === 'angle') {
+      color = new AggregationColor(color, true);
+    } else if (disabledAlpha && isAlphaColor) {
       color = genAlphaColor(color);
     }
 
@@ -192,8 +194,9 @@ const ColorPicker: CompoundedComponent = (props) => {
       onChange(color, color.toCssString());
     }
 
-    // Only for drag-and-drop color picking
-    if (!changeFromPickerDrag) {
+    if (source === 'angle') {
+      onChangeComplete?.(color);
+    } else if (source !== 'drag') {
       onInternalChangeComplete(color);
     }
   };

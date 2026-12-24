@@ -12,6 +12,11 @@ import ColorPicker from '../ColorPicker';
 
 const handleSelector = '.ant-color-picker-gradient-slider [role="slider"]';
 
+const colors = [
+  { color: '#ff0000', percent: 0 },
+  { color: '#0000ff', percent: 100 },
+];
+
 describe('ColorPicker.gradient', () => {
   const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
@@ -176,6 +181,77 @@ describe('ColorPicker.gradient', () => {
       expect.anything(),
       'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgb(255,0,0) 100%)',
     );
+  });
+
+  it.each([
+    {
+      name: 'empty',
+      defaultValue: undefined,
+      expected: 'linear-gradient(180deg, rgb(0,0,0) 0%, rgb(0,0,0) 100%)',
+    },
+    {
+      name: 'partially transparent',
+      defaultValue: [
+        { color: '#ff0000', percent: 0 },
+        { color: 'hsba(240, 0%, 50%, 0.5)', percent: 35 },
+        { color: 'rgba(0,0,255,0)', percent: 100 },
+      ],
+      expected: 'linear-gradient(180deg, rgb(255,0,0) 0%, rgb(128,128,128) 35%, rgb(0,0,255) 100%)',
+    },
+  ])(
+    'keeps all stops and makes them opaque when editing the angle with disabledAlpha ($name)',
+    ({ defaultValue, expected }) => {
+      const onChange = jest.fn();
+      const onChangeComplete = jest.fn();
+      const { getByRole } = render(
+        <ColorPicker
+          mode="gradient"
+          showGradientAngle
+          disabledAlpha
+          open
+          defaultValue={defaultValue}
+          onChange={onChange}
+          onChangeComplete={onChangeComplete}
+        />,
+      );
+
+      fireEvent.change(getByRole('spinbutton', { name: 'Gradient angle' }), {
+        target: { value: 180 },
+      });
+
+      expect(onChange).toHaveBeenLastCalledWith(expect.anything(), expected);
+      for (const callback of [onChange, onChangeComplete]) {
+        const gradient: AggregationColor = callback.mock.lastCall[0];
+        expect(gradient.toCssString()).toBe(expected);
+        if (defaultValue) {
+          expect(gradient.getColors()[1].color.toHsb().h).toBe(240);
+        }
+      }
+    },
+  );
+
+  it.each([
+    [-1, 0],
+    [361, 360],
+    [45.5, 45.5],
+    [NaN, 90],
+    [Infinity, 90],
+    [-Infinity, 90],
+  ])('normalizes controlled angle %s to %s degrees', (angle, expected) => {
+    const { getByRole, getByText } = render(
+      <ColorPicker
+        mode="gradient"
+        showGradientAngle
+        open
+        value={{ angle, colors }}
+        showText={(color) => color.toCssString()}
+      />,
+    );
+
+    expect(getByRole('spinbutton', { name: 'Gradient angle' })).toHaveValue(`${expected}°`);
+    expect(
+      getByText(`linear-gradient(${expected}deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)`),
+    ).toBeInTheDocument();
   });
 
   it.each([
@@ -581,11 +657,6 @@ describe('ColorPicker.gradient', () => {
     );
   });
 });
-
-const colors = [
-  { color: '#ff0000', percent: 0 },
-  { color: '#0000ff', percent: 100 },
-];
 
 describe('ColorPicker gradient keyboard deletion', () => {
   it.each(['Delete', 'Backspace'])('keeps at least two gradient stops on %s', (key) => {

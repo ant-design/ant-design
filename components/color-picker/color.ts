@@ -1,6 +1,6 @@
 import { Color as RcColor } from '@rc-component/color-picker';
 
-import { isNumber, isPlainObject } from '../_util/is';
+import { isPlainObject } from '../_util/is';
 import type { ColorGenInput, Colors, LinearGradientType } from './interface';
 
 const DEFAULT_GRADIENT_ANGLE = 90;
@@ -31,22 +31,23 @@ export class AggregationColor {
 
   constructor(
     color: ColorGenInput<AggregationColor> | Colors<AggregationColor> | AggregationGradientType,
+    disabledAlpha?: boolean,
   ) {
     // Clone from another AggregationColor
     if (color instanceof AggregationColor) {
-      this.metaColor = color.metaColor.clone();
-      this.colors = color.colors?.map((info) => ({
-        color: new AggregationColor(info.color),
-        percent: info.percent,
+      this.metaColor = disabledAlpha ? color.metaColor.setA(1) : color.metaColor.clone();
+      this.colors = color.colors?.map(({ color: stop, percent }) => ({
+        color: new AggregationColor(stop, disabledAlpha),
+        percent,
       }));
       this.angle = color.angle;
-      this.cleared = color.cleared;
+      this.cleared = !disabledAlpha && color.cleared;
       return;
     }
 
     const isArray = Array.isArray(color);
     const isGradientObject =
-      isPlainObject<LinearGradientType>(color) && 'colors' in color && Array.isArray(color.colors);
+      isPlainObject<LinearGradientType>(color) && Array.isArray(color.colors);
     const gradientColors = isArray ? color : isGradientObject ? color.colors : undefined;
 
     if (gradientColors?.length) {
@@ -59,8 +60,8 @@ export class AggregationColor {
       this.metaColor = new RcColor(gradientColors ? '' : (color as ColorGenInput));
     }
 
-    if (isGradientObject && isNumber(color.angle)) {
-      this.angle = color.angle;
+    if (isGradientObject && Number.isFinite(color.angle)) {
+      this.angle = Math.min(360, Math.max(0, color.angle!));
     }
 
     if (!color || (gradientColors && !this.colors)) {

@@ -92,7 +92,7 @@ type ColorType =
     };
 ```
 
-The gradient array form uses a default angle of `90`. To customize the linear gradient angle from `0` to `360` degrees, use the object form. `angle` is supported since `6.8.0`.
+The array form uses a gradient angle of 90°. Since `6.8.0`, you can set `angle` in the object form. Finite values are clamped to 0°–360°. If `angle` is omitted or is not a finite number, it defaults to 90°.
 
 #### PresetColorType
 
