@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import Affix from '..';
 import { accessibilityTest } from '../../../tests/shared/accessibilityTest';
@@ -107,6 +107,57 @@ describe('Affix Render', () => {
 
     await movePlaceholder(300);
     expect(container.querySelector('.ant-affix')).toBeTruthy();
+  });
+
+  describe('latest props on window scroll', () => {
+    const scrollWindow = async (top: number) => {
+      classRect.placeholder = { top, bottom: top } as DOMRect;
+      window.dispatchEvent(new Event('scroll'));
+      await waitFakeTimer();
+    };
+
+    it('calls the latest onChange', async () => {
+      const onPrevChange = jest.fn();
+      const onChange = jest.fn();
+      const { rerender } = render(
+        <Affix className="placeholder" onChange={onPrevChange}>
+          test
+        </Affix>,
+      );
+      await waitFakeTimer();
+
+      rerender(
+        <Affix className="placeholder" onChange={onChange}>
+          test
+        </Affix>,
+      );
+      await scrollWindow(-100);
+
+      expect(onPrevChange).not.toHaveBeenCalled();
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledWith(true);
+    });
+
+    it('uses an offsetTop measured in a layout effect', async () => {
+      const Demo: React.FC = () => {
+        const [offsetTop, setOffsetTop] = useState(0);
+        useLayoutEffect(() => {
+          setOffsetTop(64);
+        }, []);
+        return (
+          <Affix className="placeholder" offsetTop={offsetTop}>
+            test
+          </Affix>
+        );
+      };
+      classRect.placeholder = { top: 500, bottom: 500 } as DOMRect;
+      const { container } = render(<Demo />);
+      await waitFakeTimer();
+
+      await scrollWindow(40);
+
+      expect(container.querySelector('.ant-affix')).toHaveStyle({ top: '64px' });
+    });
   });
 
   it('updatePosition when offsetTop changed', async () => {
