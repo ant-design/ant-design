@@ -326,7 +326,7 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   const prefixCls = getPrefixCls('table', customizePrefixCls);
   const dropdownPrefixCls = getPrefixCls('dropdown', customizeDropdownPrefixCls);
 
-  const [, token] = useToken();
+  const [, token, , , cssVar] = useToken();
 
   const mergedRowSelection = React.useMemo(() => {
     return isPlainObject(customizeRowSelection)
@@ -335,7 +335,7 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   }, [customizeRowSelection, token.Table?.selectionColumnWidth]);
 
   const rootCls = useCSSVarCls(prefixCls);
-  const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
+  const [hashId, cssVarCls] = useStyle(prefixCls, rootCls, cssVar?.prefix);
 
   // Expandable configuration
   const mergedExpandable: ExpandableConfig<RecordType> = {
