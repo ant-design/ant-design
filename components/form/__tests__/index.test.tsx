@@ -684,6 +684,7 @@ describe('Form', () => {
       fireEvent.submit(container.querySelector('form')!);
       await waitFakeTimer();
 
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
       expect(scrollIntoView).toHaveBeenCalledWith(
         container.querySelector('input'),
         expect.any(Object),
@@ -705,6 +706,7 @@ describe('Form', () => {
       fireEvent.submit(container.querySelector('form')!);
       await waitFakeTimer();
 
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
       expect(scrollIntoView).toHaveBeenCalledWith(
         container.querySelector('#hidden'),
         expect.any(Object),
@@ -743,6 +745,7 @@ describe('Form', () => {
         fireEvent.submit(container.querySelector('form')!);
         await waitFakeTimer();
 
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
         expect(scrollIntoView).toHaveBeenCalledWith(
           expect.objectContaining({ id: expected }),
           expect.any(Object),
