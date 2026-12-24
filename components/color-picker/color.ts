@@ -1,6 +1,9 @@
 import { Color as RcColor } from '@rc-component/color-picker';
 
-import type { ColorGenInput, Colors } from './interface';
+import { isPlainObject } from '../_util/is';
+import type { ColorGenInput, Colors, LinearGradientType } from './interface';
+
+const DEFAULT_GRADIENT_ANGLE = 90;
 
 export const toHexFormat = (value?: string, alpha?: boolean) =>
   value?.replace(/[^0-9a-f]/gi, '').slice(0, alpha ? 8 : 6) || '';
@@ -12,39 +15,56 @@ export type GradientColor = {
   percent: number;
 }[];
 
+type AggregationGradientType = Omit<LinearGradientType, 'colors'> & {
+  colors: Colors<AggregationColor>;
+};
+
 export class AggregationColor {
   /** Original Color object */
   private metaColor: RcColor;
 
   private colors: GradientColor | undefined;
 
+  private angle = DEFAULT_GRADIENT_ANGLE;
+
   public cleared = false;
 
-  constructor(color: ColorGenInput<AggregationColor> | Colors<AggregationColor>) {
+  constructor(
+    color: ColorGenInput<AggregationColor> | Colors<AggregationColor> | AggregationGradientType,
+    disabledAlpha?: boolean,
+  ) {
     // Clone from another AggregationColor
     if (color instanceof AggregationColor) {
-      this.metaColor = color.metaColor.clone();
-      this.colors = color.colors?.map((info) => ({
-        color: new AggregationColor(info.color),
-        percent: info.percent,
+      this.metaColor = disabledAlpha ? color.metaColor.setA(1) : color.metaColor.clone();
+      this.colors = color.colors?.map(({ color: stop, percent }) => ({
+        color: new AggregationColor(stop, disabledAlpha),
+        percent,
       }));
-      this.cleared = color.cleared;
+      this.angle = color.angle;
+      this.cleared = !disabledAlpha && color.cleared;
       return;
     }
 
     const isArray = Array.isArray(color);
+    const isGradientObject =
+      isPlainObject<LinearGradientType>(color) && Array.isArray(color.colors);
+    const gradientColors = isArray ? color : isGradientObject ? color.colors : undefined;
 
-    if (isArray && color.length) {
-      this.colors = color.map(({ color: c, percent }) => ({
+    if (gradientColors?.length) {
+      this.colors = gradientColors.map(({ color: c, percent }) => ({
         color: new AggregationColor(c),
         percent,
       }));
       this.metaColor = new RcColor(this.colors[0].color.metaColor);
     } else {
-      this.metaColor = new RcColor(isArray ? '' : color);
+      this.metaColor = new RcColor(gradientColors ? '' : (color as ColorGenInput));
     }
 
-    if (!color || (isArray && !this.colors)) {
+    if (isGradientObject && Number.isFinite(color.angle)) {
+      this.angle = Math.min(360, Math.max(0, color.angle!));
+    }
+
+    if (!color || (gradientColors && !this.colors)) {
       this.metaColor = this.metaColor.setA(0);
       this.cleared = true;
     }
@@ -82,13 +102,24 @@ export class AggregationColor {
     return this.colors || [{ color: this, percent: 0 }];
   }
 
+  getAngle(): number {
+    return this.angle;
+  }
+
+  setColors(colors: Colors<AggregationColor>): AggregationColor {
+    return new AggregationColor({
+      angle: this.angle,
+      colors,
+    });
+  }
+
   toCssString(): string {
     const { colors } = this;
 
     // CSS line-gradient
     if (colors) {
       const colorsStr = colors.map((c) => `${c.color.toRgbString()} ${c.percent}%`).join(', ');
-      return `linear-gradient(90deg, ${colorsStr})`;
+      return `linear-gradient(${this.angle}deg, ${colorsStr})`;
     }
 
     return this.metaColor.toRgbString();
@@ -104,6 +135,7 @@ export class AggregationColor {
     }
 
     return (
+      this.angle === color.angle &&
       this.colors!.length === color.colors!.length &&
       this.colors!.every((c, i) => {
         const target = color.colors![i];

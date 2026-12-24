@@ -5,6 +5,8 @@ import type { Color } from '@rc-component/color-picker';
 import { useLayoutEffect } from '@rc-component/util';
 
 import { useForceUpdate } from '../../../_util/hooks';
+import InputNumber from '../../../input-number';
+import { useLocale } from '../../../locale';
 import Segmented from '../../../segmented';
 import { AggregationColor } from '../../color';
 import { PanelPickerContext } from '../../context';
@@ -25,9 +27,11 @@ type Info = {
 
 const PanelPicker: FC = () => {
   const panelPickerContext = useContext(PanelPickerContext);
+  const [locale] = useLocale('ColorPicker');
 
   const {
     mode,
+    showGradientAngle,
     onModeChange,
     modeOptions,
     prefixCls,
@@ -130,17 +134,13 @@ const PanelPicker: FC = () => {
       color: submitColor,
     };
 
-    return new AggregationColor(nextColors);
+    return value.setColors(nextColors);
   };
 
-  const onPickerChange = (
-    colorValue: AggregationColor | Color,
-    fromPicker: boolean,
-    info?: Info,
-  ) => {
+  const onPickerChange = (colorValue: Color, info?: Info) => {
     const nextColor = fillColor(colorValue, info);
     setPickerColor(nextColor.isGradient() ? nextColor.getColors()[activeIndex].color : nextColor);
-    onChange(nextColor, fromPicker);
+    onChange(nextColor, 'drag');
   };
 
   const onInternalChangeComplete = (nextColor: Color, info?: Info) => {
@@ -186,15 +186,30 @@ const PanelPicker: FC = () => {
     <>
       {operationNode}
 
+      {mode === 'gradient' && showGradientAngle && (
+        <div className={`${prefixCls}-gradient-angle`}>
+          <InputNumber
+            className={`${prefixCls}-gradient-angle-input`}
+            aria-label={locale.gradientAngle}
+            min={0}
+            max={360}
+            value={value.getAngle()}
+            formatter={(angle) => `${angle}°`}
+            size="small"
+            onChange={(angle) =>
+              onChange(new AggregationColor({ angle: angle ?? 0, colors }), 'angle')
+            }
+          />
+        </div>
+      )}
+
       <GradientColorBar {...panelPickerContext} colors={colors} />
 
       <RcColorPicker
         prefixCls={prefixCls}
         value={mergedPickerColor?.toHsb()}
         disabledAlpha={disabledAlpha}
-        onChange={(colorValue, info) => {
-          onPickerChange(colorValue, true, info);
-        }}
+        onChange={onPickerChange}
         onChangeComplete={(colorValue, info) => {
           onInternalChangeComplete(colorValue, info);
         }}

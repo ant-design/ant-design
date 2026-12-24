@@ -164,6 +164,7 @@ const localeValues: Locale = {
     transparent: 'Şəffaf',
     singleColor: 'Tək rəng',
     gradientColor: 'Gradient rəng',
+    gradientAngle: 'Qradient bucağı',
   },
   Input: {
     otpCell: 'Simvol ${index} / ${total}',

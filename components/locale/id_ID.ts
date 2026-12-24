@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Transparan',
     singleColor: 'Warna tunggal',
     gradientColor: 'Warna gradien',
+    gradientAngle: 'Sudut gradien',
   },
   Input: {
     otpCell: 'Karakter ${index} dari ${total}',

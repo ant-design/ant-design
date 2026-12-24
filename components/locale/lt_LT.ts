@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Permatomas',
     singleColor: 'Vieno spalvos',
     gradientColor: 'Gradientas',
+    gradientAngle: 'Gradiento kampas',
   },
   Input: {
     otpCell: 'Simbolis ${index} iš ${total}',

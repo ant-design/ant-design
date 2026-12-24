@@ -162,6 +162,7 @@ const localeValues: Locale = {
     transparent: 'විනිවිද පෙනෙන',
     singleColor: 'තනි වර්ණය',
     gradientColor: 'Gradient වර්ණය',
+    gradientAngle: 'වර්ණ අනුක්‍රමණ කෝණය',
   },
 };
 

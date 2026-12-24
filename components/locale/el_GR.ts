@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Διαφανές',
     singleColor: 'Μονόχρωμο',
     gradientColor: 'Διαβάθμιση χρώματος',
+    gradientAngle: 'Γωνία διαβάθμισης',
   },
   Input: {
     otpCell: 'Χαρακτήρας ${index} από ${total}',
