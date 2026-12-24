@@ -1,0 +1,39 @@
+components/table/__tests__/Table.expand.test.tsx
+  s_5efac1cc18865d::t_52e0cdab3fffce 135,142-144
+components/table/style/sorter.ts
+  s_5efac1cc18865d::t_4cc8e0519116c4 17,19-24
+  s_5efac1cc18865d::t_28aa24af45c9f8 18
+components/table/ExpandIcon.tsx
+  s_5efac1cc18865d::t_10e75534967dd0 7,55-57,60-71,73-74,77,79-80
+components/table/style/expand.ts
+  s_5efac1cc18865d::t_4cc8e0519116c4 116-119
+components/table/hooks/useSorter.tsx
+  s_5efac1cc18865d::t_4cc8e0519116c4 182,234-236,238-239
+  s_5efac1cc18865d::t_28aa24af45c9f8 233,237
+components/table/__tests__/__snapshots__/demo-extend.test.ts.snap
+  s_5efac1cc18865d::t_77316ca797082a 28090-28095
+components/table/__tests__/__snapshots__/demo.test.ts.snap
+  s_5efac1cc18865d::t_65b1cfd9797512 29802-29807
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "4c5c3fb2fd6074c0fa3a5a65d3cfdbbccd7688e5",
+  "prompts": {},
+  "sessions": {
+    "s_5efac1cc18865d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c78-60fe-71c2-ab4e-8bcd7da10f71",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "二货机器人 <smith3816@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_10e75534967dd0": 104,
+    "t_28aa24af45c9f8": 104,
+    "t_4cc8e0519116c4": 104,
+    "t_52e0cdab3fffce": 104
+  }
+}
