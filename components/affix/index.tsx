@@ -82,7 +82,7 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
   const [placeholderStyle, setPlaceholderStyle] = React.useState<React.CSSProperties>();
 
   const prevTargetRef = React.useRef<Window | HTMLElement | null>(null);
-  const prevListenerRef = React.useRef<EventListener>(null);
+  const prevListenerRef = React.useRef<ReturnType<typeof throttleByAnimationFrame>>(null);
 
   const placeholderNodeRef = React.useRef<HTMLDivElement>(null);
   const fixedNodeRef = React.useRef<HTMLDivElement>(null);
@@ -205,6 +205,8 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
     });
     updatePosition.cancel();
     lazyUpdatePosition.cancel();
+    // The mount timer may have added the listener of a later render.
+    prevListenerRef.current?.cancel();
   };
 
   React.useImperativeHandle(ref, () => ({ updatePosition }));

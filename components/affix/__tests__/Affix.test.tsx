@@ -4,7 +4,7 @@ import Affix from '..';
 import { accessibilityTest } from '../../../tests/shared/accessibilityTest';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { fireEvent, render, triggerResize, waitFakeTimer } from '../../../tests/utils';
+import { act, fireEvent, render, triggerResize, waitFakeTimer } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 
@@ -157,6 +157,34 @@ describe('Affix Render', () => {
       await scrollWindow(40);
 
       expect(container.querySelector('.ant-affix')).toHaveStyle({ top: '64px' });
+    });
+
+    it('calls onChange once when offsetTop changes before a pending scroll update', async () => {
+      const onChange = jest.fn();
+      const getDemo = (offsetTop: number) => (
+        <Affix
+          className="placeholder"
+          offsetTop={offsetTop}
+          onChange={(affixed) => onChange(affixed)}
+        >
+          test
+        </Affix>
+      );
+      classRect.placeholder = { top: 500, bottom: 500 } as DOMRect;
+      const { rerender } = render(getDemo(0));
+      // A new `onChange` before the mount timer adds the listeners again.
+      rerender(getDemo(0));
+      act(() => {
+        jest.advanceTimersByTime(1);
+      });
+
+      classRect.placeholder = { top: -100, bottom: -100 } as DOMRect;
+      fireEvent.scroll(window);
+      rerender(getDemo(10));
+      await waitFakeTimer();
+
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledWith(true);
     });
 
     it('listens to a target switched in a layout effect', async () => {
