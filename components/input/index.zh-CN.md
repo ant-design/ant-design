@@ -188,6 +188,23 @@ interface CountConfig {
 | input | 原生 `input` 元素 | - |  |
 | nativeElement | 获取原生 DOM 元素 | - | 5.17.3 |
 
+#### TextArea Methods
+
+| 名称 | 说明 | 参数 | 版本 |
+| --- | --- | --- | --- |
+| blur | 取消焦点 | - |  |
+| focus | 获取焦点 | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| resizableTextArea | 可调整大小的 textarea 实例，其 `textArea` 属性为原生 `textarea` 元素 | - |  |
+| nativeElement | 包裹元素，无包裹时为原生 `textarea` 元素 | - | 6.2.3 |
+
+#### OTP Methods
+
+| 名称          | 说明              | 参数 | 版本 |
+| ------------- | ----------------- | ---- | ---- |
+| blur          | 取消焦点          | -    |      |
+| focus         | 获取焦点          | -    |      |
+| nativeElement | 最外层 `div` 元素 | -    |      |
+
 ## Semantic DOM
 
 ### Input {#semantic-input}
