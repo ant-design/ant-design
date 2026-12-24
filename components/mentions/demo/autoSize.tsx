@@ -3,7 +3,7 @@ import { Mentions } from 'antd';
 
 const App: React.FC = () => (
   <Mentions
-    autoSize
+    autoSize={{ minRows: 1, maxRows: 4 }}
     style={{ width: '100%' }}
     options={[
       {

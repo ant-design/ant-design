@@ -183,6 +183,10 @@ interface CountConfig {
 | --- | --- | --- | --- |
 | blur | 取消焦点 | - |  |
 | focus | 获取焦点 | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| setSelectionRange | 设置文本选区的起止位置 | (start: number, end: number, direction?: 'forward' \| 'backward' \| 'none') | 4.9.0 |
+| select | 选中输入框中的内容 | - | 3.9.0 |
+| input | 原生 `input` 元素 | - |  |
+| nativeElement | 获取原生 DOM 元素 | - | 5.17.3 |
 
 ## Semantic DOM
 

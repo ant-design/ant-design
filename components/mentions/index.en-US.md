@@ -82,10 +82,11 @@ Fields that support global configuration use component values first, then global
 
 ### Mention methods
 
-| Name    | Description  |
-| ------- | ------------ |
-| blur()  | Remove focus |
-| focus() | Get focus    |
+| Name          | Description                          |
+| ------------- | ------------------------------------ |
+| blur()        | Remove focus                         |
+| focus()       | Get focus                            |
+| nativeElement | Returns the DOM node of the Mentions |
 
 ### Option
 

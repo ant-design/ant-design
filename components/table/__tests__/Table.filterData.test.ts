@@ -1,6 +1,21 @@
-import { getFilterData } from '../hooks/useFilter';
+import { flattenKeys, getFilterData } from '../hooks/useFilter';
 
 describe('Table.filterData', () => {
+  it('keeps nested filter values in tree order, including duplicates', () => {
+    const filters = [
+      {
+        text: 'Parent',
+        value: 1,
+        children: [
+          { text: 'Child', value: '1', children: [{ text: 'Leaf', value: false }] },
+          { text: 'Sibling', value: 0 },
+        ],
+      },
+      { text: 'Last', value: 1 },
+    ];
+    expect(flattenKeys(filters)).toEqual([1, '1', false, 0, 1]);
+  });
+
   it.each(['children', 'nodes'])(
     'should not repeatedly filter descendants with multiple filters and %s',
     (childrenColumnName) => {
