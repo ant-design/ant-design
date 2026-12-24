@@ -1,0 +1,1 @@
+(globalThis.utooChunk_antd||(globalThis.utooChunk_antd=[])).push(["object"==typeof document?document.currentScript:void 0,960876,a=>{"use strict";var b=a.i(943150);a.i(580658),a.S([b,"createArchitectureServices,w"],960876)}]);
