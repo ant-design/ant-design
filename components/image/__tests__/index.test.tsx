@@ -1,4 +1,5 @@
 import React from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 
 import Image from '..';
 import type { MaskType } from '../../_util/hooks';
@@ -32,15 +33,25 @@ describe('Image', () => {
     expect(container.querySelector('.ant-image-preview-root')).toBe(null);
   });
 
-  it('should not generate invalid progress styles', () => {
-    render(<Image alt={alt} src={src} placeholder={{ progress: { percent: 50 } }} />);
+  it.each([
+    ['default', {}, '2px'],
+    ['custom', { token: { borderRadiusXS: 6 } }, '6px'],
+  ])('should use half of the %s borderRadiusXS for the progress track', (_, theme, expected) => {
+    const cache = createCache();
 
-    const styleText = Array.from(document.head.querySelectorAll('style'))
-      .map((style) => style.innerHTML)
-      .join('\n');
+    render(
+      <StyleProvider cache={cache}>
+        <ConfigProvider theme={theme}>
+          <Image alt={alt} src={src} placeholder={{ progress: { percent: 50 } }} />
+        </ConfigProvider>
+      </StyleProvider>,
+    );
 
-    expect(styleText).toContain('ant-image-progress-rail');
-    expect(styleText).not.toContain('NaN');
+    const styleText = extractStyle(cache, { plain: true });
+    const trackStyle = styleText.match(/\.ant-image-progress-rail::before\{([^}]*)\}/)?.[1];
+
+    expect(styleText).toContain(`--ant-border-radius-xs:${expected};`);
+    expect(trackStyle).toContain('border-radius:calc(var(--ant-border-radius-xs) / 2);');
   });
 
   it('Default preview props', () => {
