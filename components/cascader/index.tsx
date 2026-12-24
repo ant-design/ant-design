@@ -88,11 +88,18 @@ export type CascaderSemanticAllType = GenerateSemantic<CascaderSemanticType, Cas
 
 const { SHOW_CHILD, SHOW_PARENT } = RcCascader;
 
-// `İ` is two characters long in lower case, which would move the highlight
-const toLowerCase = (str: string) => str.replace(/İ/g, 'i').toLowerCase();
+// `İ` is two characters long in lower case, so positions there differ from the original string
+const getOriginIndex = (str: string, lowerIndex: number) => {
+  let index = 0;
+  for (let length = 0; length < lowerIndex; index += 1) {
+    length += str[index].toLowerCase().length;
+  }
+  return index;
+};
 
 const highlightKeyword = (str: string, lowerKeyword: string, prefixCls?: string) => {
-  const cells = toLowerCase(str)
+  const cells = str
+    .toLowerCase()
     .split(lowerKeyword)
     .reduce<string[]>(
       (list, cur, index) => (index === 0 ? [cur] : [...list, lowerKeyword, cur]),
@@ -103,7 +110,10 @@ const highlightKeyword = (str: string, lowerKeyword: string, prefixCls?: string)
 
   cells.forEach((cell, index) => {
     const end = start + cell.length;
-    let originWorld: React.ReactNode = str.slice(start, end);
+    let originWorld: React.ReactNode = str.slice(
+      getOriginIndex(str, start),
+      getOriginIndex(str, end),
+    );
     start = end;
 
     if (index % 2 === 1) {
@@ -125,7 +135,7 @@ const defaultSearchRender: SearchConfig['render'] = (inputValue, path, prefixCls
   const optionList: React.ReactNode[] = [];
 
   // We do lower here to save perf
-  const lower = toLowerCase(inputValue);
+  const lower = inputValue.toLowerCase();
 
   path.forEach((node, index) => {
     if (index !== 0) {
