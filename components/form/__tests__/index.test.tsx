@@ -1,5 +1,6 @@
 import type { ChangeEventHandler } from 'react';
 import React, { version as ReactVersion, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertFilled } from '@ant-design/icons';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { clsx } from 'clsx';
@@ -688,6 +689,66 @@ describe('Form', () => {
         expect.any(Object),
       );
     });
+
+    it('should include hidden fields in DOM order', async () => {
+      const { container } = render(
+        <Form scrollToFirstError>
+          <Form.Item name="hidden" hidden rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+          <Form.Item name="visible" rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+        </Form>,
+      );
+
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(scrollIntoView).toHaveBeenCalledWith(
+        container.querySelector('#hidden'),
+        expect.any(Object),
+      );
+    });
+
+    it.each([
+      {
+        target: 'a detached container',
+        createHolder: () => document.createElement('div'),
+        expected: 'local',
+      },
+      {
+        target: 'another document',
+        createHolder: () => document.implementation.createHTMLDocument().body,
+        expected: 'portal',
+      },
+    ])(
+      'should scroll to the $expected field when the first error is in $target',
+      async ({ createHolder, expected }) => {
+        const holder = createHolder();
+        const { container } = render(
+          <Form scrollToFirstError>
+            {createPortal(
+              <Form.Item name="portal" rules={[{ required: true }]}>
+                <input />
+              </Form.Item>,
+              holder,
+            )}
+            <Form.Item name="local" rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          </Form>,
+        );
+
+        fireEvent.submit(container.querySelector('form')!);
+        await waitFakeTimer();
+
+        expect(scrollIntoView).toHaveBeenCalledWith(
+          expect.objectContaining({ id: expected }),
+          expect.any(Object),
+        );
+      },
+    );
 
     it('should work with scrollToFirstError', async () => {
       const onFinishFailed = jest.fn();
