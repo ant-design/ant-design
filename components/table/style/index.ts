@@ -344,12 +344,15 @@ const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
 
       // ============================ Body ============================
       [`${componentCls}-tbody`]: {
+        // Not on every cell: Chromium needs O(n²) time to fade n positioned cells,
+        // so "select all" would freeze a long table
+        [`& :where(${componentCls}-row) > :where(${componentCls}-cell-row-hover)`]: {
+          transition: `background-color ${motionDurationMid}`,
+        },
+
         '> tr': {
           '> th, > td': {
             borderBottom: tableBorder,
-            transition: [`background-color`, `border-color`]
-              .map((prop) => `${prop} ${motionDurationMid}`)
-              .join(', '),
 
             // ========================= Nest Table ===========================
             [`
@@ -379,7 +382,6 @@ const genTableStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
             textAlign: 'start',
             background: tableHeaderBg,
             borderBottom: tableBorder,
-            transition: `background-color ${motionDurationMid} ease`,
           },
 
           // measure cell styles
