@@ -533,6 +533,9 @@ describe('message.config', () => {
     act(() => {
       jest.advanceTimersByTime(1000);
     });
+    // Leaving before the helper flushes the timers, so the duration is really 2s
+    await awaitPromise();
+    expect(document.querySelector('.ant-message-fade-leave')).toBeTruthy();
     await triggerMotionEnd();
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(document.querySelectorAll('.ant-message-notice')).toHaveLength(0);
@@ -565,6 +568,9 @@ describe('message.config', () => {
     act(() => {
       jest.advanceTimersByTime(1000);
     });
+    // Leaving before the helper flushes the timers, so the duration is really 3s
+    await awaitPromise();
+    expect(document.querySelector('.ant-message-fade-leave')).toBeTruthy();
     await triggerMotionEnd();
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(document.querySelectorAll('.ant-message-notice')).toHaveLength(0);
