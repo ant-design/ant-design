@@ -310,36 +310,6 @@ describe('Input.Semantic', () => {
 });
 
 describe('Input semantic inherited props', () => {
-  const sizeClassNames = ({ props }: { props: { size?: string } }) => ({
-    root: `semantic-size-${props.size}`,
-  });
-
-  it.each([
-    ['Input.TextArea', <Input.TextArea key="textarea" classNames={sizeClassNames} />],
-    ['Input.Search', <Input.Search key="search" classNames={sizeClassNames} />],
-    ['Input.OTP', <Input.OTP key="otp" classNames={sizeClassNames} />],
-  ])('%s receives the size inherited from ConfigProvider', (_, node) => {
-    const { container } = render(<ConfigProvider componentSize="large">{node}</ConfigProvider>);
-
-    expect(container.querySelector('.semantic-size-large')).toBeTruthy();
-    expect(container.querySelector('.semantic-size-undefined')).toBeFalsy();
-  });
-
-  const disabledClassNames = ({ props }: { props: { disabled?: boolean } }) => ({
-    root: props.disabled ? 'semantic-disabled' : 'semantic-enabled',
-  });
-
-  it.each([
-    ['Input.TextArea', <Input.TextArea key="textarea" classNames={disabledClassNames} />],
-    ['Input.Search', <Input.Search key="search" classNames={disabledClassNames} />],
-    ['Input.OTP', <Input.OTP key="otp" classNames={disabledClassNames} />],
-  ])('%s receives the disabled state inherited from ConfigProvider', (_, node) => {
-    const { container } = render(<ConfigProvider componentDisabled>{node}</ConfigProvider>);
-
-    expect(container.querySelector('.semantic-disabled')).toBeTruthy();
-    expect(container.querySelector('.semantic-enabled')).toBeFalsy();
-  });
-
   const semanticProps = {
     classNames: ({ props }: { props: { size?: string; disabled?: boolean } }) => ({
       root: `semantic-${props.size}-${props.disabled}`,
@@ -358,33 +328,37 @@ describe('Input semantic inherited props', () => {
     expect(root).toBeTruthy();
     expect(root.style.getPropertyValue('--semantic')).toBe(`${size}-${disabled}`);
 
-    const control = container.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-      'input, textarea',
-    )!;
-    expect(control.disabled).toBe(disabled);
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea'),
+    );
+    expect(controls.length).toBeGreaterThan(0);
+    controls.forEach((control) => {
+      expect(control.disabled).toBe(disabled);
+    });
     expect(!!container.querySelector('.ant-input-sm')).toBe(size === 'small');
     expect(!!container.querySelector('.ant-input-lg')).toBe(size === 'large');
   };
 
   it.each([
-    [
-      'Input.TextArea',
-      <Input.TextArea key="textarea" size="small" disabled={false} {...semanticProps} />,
-    ],
-    [
-      'Input.Search',
-      <Input.Search key="search" size="small" disabled={false} {...semanticProps} />,
-    ],
-    ['Input.OTP', <Input.OTP key="otp" size="small" disabled={false} {...semanticProps} />],
-  ])('%s explicit size and disabled override the inherited values', (_, node) => {
-    const { container } = render(
-      <ConfigProvider componentSize="large" componentDisabled>
-        {node}
-      </ConfigProvider>,
-    );
+    ['Input.TextArea', Input.TextArea],
+    ['Input.Search', Input.Search],
+    ['Input.OTP', Input.OTP],
+  ] as [string, React.ComponentType<any>][])(
+    '%s inherits size and disabled from ConfigProvider unless they are set explicitly',
+    (_, Component) => {
+      const renderNode = (props?: { size: 'small'; disabled: boolean }) => (
+        <ConfigProvider componentSize="large" componentDisabled>
+          <Component {...semanticProps} {...props} />
+        </ConfigProvider>
+      );
 
-    expectEffectiveProps(container, 'small', false);
-  });
+      const { container, rerender } = render(renderNode());
+      expectEffectiveProps(container, 'large', true);
+
+      rerender(renderNode({ size: 'small', disabled: false }));
+      expectEffectiveProps(container, 'small', false);
+    },
+  );
 
   it.each([
     ['Input.TextArea', <Input.TextArea key="textarea" {...semanticProps} />],
