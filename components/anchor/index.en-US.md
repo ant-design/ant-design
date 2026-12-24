@@ -78,6 +78,7 @@ We recommend using the items form instead.
 | href | The target of hyperlink | string | - |  |
 | target | Specifies where to display the linked URL | string | - |  |
 | title | The content of hyperlink | ReactNode | - |  |
+| replace | Replace item href in browser history instead of pushing it | boolean | false | 5.7.0 |
 | targetOffset | Customize scroll offset for this anchor link. It takes precedence over the `targetOffset` prop of the Anchor component | number | - | 6.4.0 |
 
 ## Semantic DOM

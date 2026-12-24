@@ -167,20 +167,20 @@ Common props ref：[Common props](/docs/react/common-props)
 
 ```tsx
 interface EllipsisConfig {
-  rows: number;
+  rows?: number;
   /** `collapsible` added in `5.16.0` */
-  expandable: boolean | 'collapsible';
-  suffix: string;
+  expandable?: boolean | 'collapsible';
+  suffix?: string;
   /** render function added in `5.16.0` */
-  symbol: ReactNode | ((expanded: boolean) => ReactNode);
-  tooltip: ReactNode | TooltipProps;
+  symbol?: ReactNode | ((expanded: boolean) => ReactNode);
+  tooltip?: ReactNode | TooltipProps;
   /** added in `5.16.0` */
-  defaultExpanded: boolean;
+  defaultExpanded?: boolean;
   /** added in `5.16.0` */
-  expanded: boolean;
+  expanded?: boolean;
   /** `info` added in `5.16.0` */
-  onExpand: (event: MouseEvent, info: { expanded: boolean }) => void;
-  onEllipsis: (ellipsis: boolean) => void;
+  onExpand?: (event: React.MouseEvent<HTMLElement, MouseEvent>, info: { expanded: boolean }) => void;
+  onEllipsis?: (ellipsis: boolean) => void;
 }
 ```
 

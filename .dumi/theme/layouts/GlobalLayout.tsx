@@ -12,7 +12,13 @@ import { theme as antdTheme, App, ConfigProvider } from 'antd';
 import type { MappingAlgorithm } from 'antd';
 import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
-import { createSearchParams, useOutlet, useSearchParams, useServerInsertedHTML } from 'dumi';
+import {
+  createSearchParams,
+  useOutlet,
+  usePrefersColor,
+  useSearchParams,
+  useServerInsertedHTML,
+} from 'dumi';
 
 import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
@@ -32,7 +38,7 @@ export const ANT_DESIGN_NOT_SHOW_BANNER = 'ANT_DESIGN_NOT_SHOW_BANNER';
 if (typeof window !== 'undefined') {
   const hashId = location.hash.slice(1);
   if (hashId.startsWith('components-')) {
-    if (!document.querySelector(`#${hashId}`)) {
+    if (!document.querySelector<HTMLElement>(`#${hashId}`)) {
       location.hash = `#${hashId.replace(/^components-/, '')}`;
     }
   }
@@ -66,10 +72,13 @@ const GlobalLayout: React.FC = () => {
     initialValue: undefined,
   });
 
+  const [, , setDumiPrefersColor] = usePrefersColor();
+
   const colorTheme = useColorPreference();
 
   // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
-  const resolvedTheme = useTheme(theme.find(isThemePreference) ?? colorTheme);
+  const activeColor = theme.find(isThemePreference);
+  const resolvedTheme = useTheme(activeColor ?? colorTheme);
 
   const isDark = resolvedTheme === 'dark';
 
@@ -114,7 +123,20 @@ const GlobalLayout: React.FC = () => {
   // 设置 data-prefers-color 属性，在绘制前执行以避免闪烁
   useLayoutEffect(() => {
     document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
-  }, [resolvedTheme]);
+    // Hydration 首次渲染仍使用服务端的亮色快照，等颜色偏好同步后再移除首屏样式。
+    if (activeColor) {
+      document.documentElement.removeAttribute('data-antd-initial-dark');
+    }
+  }, [resolvedTheme, activeColor]);
+
+  // 同步颜色模式给 dumi，代码高亮主题会跟随站点亮暗模式切换
+  useEffect(() => {
+    try {
+      setDumiPrefersColor(resolvedTheme);
+    } catch {
+      // dumi 会先写入 localStorage 再更新内部状态，存储不可用时忽略这次同步
+    }
+  }, [resolvedTheme, setDumiPrefersColor]);
 
   // 主题初始化
   useEffect(() => {
