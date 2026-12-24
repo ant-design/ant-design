@@ -43,7 +43,7 @@ const localeValues: Locale = {
     cancelSort: 'Sıralamayı kaldır',
     filterSearchPlaceholder: 'Filtrelerde ara',
     emptyText: 'Veri yok',
-    selectNone: 'Tüm verileri temizle',
+    selectNone: 'Seçimi kaldır',
   },
   Tour: {
     Next: 'Sonraki',
@@ -70,7 +70,7 @@ const localeValues: Locale = {
     itemsUnit: 'Öğeler',
     remove: 'Kaldır',
     selectCurrent: 'Tüm sayfayı seç',
-    removeCurrent: 'Sayfayı kaldır',
+    removeCurrent: 'Bu sayfadaki öğeleri kaldır',
     selectAll: 'Tümünü seç',
     deselectAll: 'Tümünün seçimini kaldır',
     removeAll: 'Tümünü kaldır',
@@ -164,6 +164,9 @@ const localeValues: Locale = {
     singleColor: 'Tek renk',
     gradientColor: 'Gradyan rengi',
     gradientAngle: 'Gradyan açısı',
+  },
+  Input: {
+    otpCell: 'Karakter ${index} / ${total}',
   },
 };
 

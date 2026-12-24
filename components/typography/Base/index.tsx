@@ -476,7 +476,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     const { icon, tooltip, tabIndex } = editConfig;
 
     const editTitle = toArray(tooltip)[0] || textLocale?.edit;
-    const ariaLabel = typeof editTitle === 'string' ? editTitle : '';
+    const localeEdit = typeof textLocale?.edit === 'string' ? textLocale.edit : '';
+    const ariaLabel = typeof editTitle === 'string' ? editTitle : localeEdit;
 
     return triggerType.includes('icon') ? (
       <Tooltip key="edit" title={tooltip === false ? '' : editTitle}>

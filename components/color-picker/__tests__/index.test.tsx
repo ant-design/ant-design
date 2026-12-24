@@ -9,7 +9,10 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { waitFakeTimer } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
+import type { ConfigProviderProps } from '../../config-provider';
 import Form from '../../form';
+import type { Locale } from '../../locale';
+import zhCN from '../../locale/zh_CN';
 import theme from '../../theme';
 import { AggregationColor } from '../color';
 import ColorPicker from '../ColorPicker';
@@ -170,6 +173,42 @@ describe('ColorPicker', () => {
     expect(
       container.querySelector('.ant-color-picker-alpha-input input')?.getAttribute('value'),
     ).toBe('100%');
+  });
+
+  it('Should clear button aria-label support locale', async () => {
+    const { container } = render(
+      <ConfigProvider locale={zhCN}>
+        <ColorPicker defaultValue="#1677ff" allowClear />
+      </ConfigProvider>,
+    );
+    fireEvent.click(container.querySelector('.ant-color-picker-trigger')!);
+    await waitFakeTimer();
+    expect(container.querySelector('.ant-color-picker-clear')?.getAttribute('aria-label')).toBe(
+      '清除颜色',
+    );
+  });
+
+  it('Should support legacy ColorPicker locale without clear field', async () => {
+    const legacyLocale: Locale = {
+      locale: 'en',
+      ColorPicker: {
+        presetEmpty: 'Empty',
+        transparent: 'Transparent',
+        singleColor: 'Single',
+        gradientColor: 'Gradient',
+      },
+    };
+    const configLocale: ConfigProviderProps['locale'] = legacyLocale;
+    const { container } = render(
+      <ConfigProvider locale={configLocale}>
+        <ColorPicker defaultValue="#1677ff" allowClear />
+      </ConfigProvider>,
+    );
+    fireEvent.click(container.querySelector('.ant-color-picker-trigger')!);
+    await waitFakeTimer();
+    expect(container.querySelector('.ant-color-picker-clear')?.getAttribute('aria-label')).toBe(
+      'Clear color',
+    );
   });
 
   it('Should allowClear work with keyboard', async () => {

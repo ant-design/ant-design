@@ -165,6 +165,9 @@ const localeValues: Locale = {
     gradientColor: 'ग्रेडिएंट रंग',
     gradientAngle: 'ग्रेडिएंट का कोण',
   },
+  Input: {
+    otpCell: 'अक्षर ${index} / ${total}',
+  },
 };
 
 export default localeValues;

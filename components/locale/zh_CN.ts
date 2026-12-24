@@ -165,6 +165,7 @@ const localeValues: Locale = {
     singleColor: '单色',
     gradientColor: '渐变色',
     gradientAngle: '渐变角度',
+    clear: '清除颜色',
   },
   Input: {
     otpCell: '第 ${index} 位，共 ${total} 位',

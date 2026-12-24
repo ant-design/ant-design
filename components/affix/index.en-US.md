@@ -35,10 +35,10 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| offsetBottom | Offset from the bottom of the viewport (in pixels) | number | - |  | × |
-| offsetTop | Offset from the top of the viewport (in pixels) | number | 0 |  | × |
-| target | Specifies the scrollable area DOM node | () => Window \| HTMLElement \| null | () => window |  | × |
-| onChange | Callback for when Affix state is changed | (affixed?: boolean) => void | - |  | × |
+| offsetBottom | Offset from the bottom of the viewport (in pixels) | number | - |  | - |
+| offsetTop | Offset from the top of the viewport (in pixels) | number | 0 |  | - |
+| target | Specifies the scrollable area DOM node | () => Window \| HTMLElement \| null | () => window |  | - |
+| onChange | Callback for when Affix state is changed | (affixed?: boolean) => void | - |  | - |
 
 **Note:** Children of `Affix` must not have the property `position: absolute`, but you can set `position: absolute` on `Affix` itself:
 

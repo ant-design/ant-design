@@ -165,6 +165,9 @@ const localeValues: Locale = {
     gradientColor: 'Gradienttiväri',
     gradientAngle: 'Liukuvärin kulma',
   },
+  Input: {
+    otpCell: 'Merkki ${index} / ${total}',
+  },
 };
 
 export default localeValues;

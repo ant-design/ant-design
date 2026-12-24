@@ -164,6 +164,7 @@ const localeValues: Locale = {
     singleColor: 'Single',
     gradientColor: 'Gradient',
     gradientAngle: 'Gradient angle',
+    clear: 'Clear colour',
   },
   Input: {
     otpCell: 'Character ${index} of ${total}',

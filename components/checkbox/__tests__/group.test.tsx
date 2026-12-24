@@ -50,6 +50,45 @@ describe('CheckboxGroup', () => {
     expect(onChange).toHaveBeenCalledWith(['Apple', 'Orange']);
   });
 
+  it('orders checked values without repeatedly scanning the options', () => {
+    const values = Array.from({ length: 64 }, (_, index) => index);
+    let reads = 0;
+    const options = values.map((value) => ({
+      label: `Option ${value}`,
+      get value() {
+        reads += 1;
+        return value;
+      },
+    }));
+    const onChange = jest.fn();
+    const { getByLabelText } = render(
+      <Checkbox.Group
+        options={options}
+        defaultValue={values.slice(1).reverse()}
+        onChange={onChange}
+      />,
+    );
+
+    reads = 0;
+    fireEvent.click(getByLabelText('Option 0'));
+    expect(onChange).toHaveBeenCalledWith(values);
+    // Allow for StrictMode re-renders without relying on wall-clock timing.
+    expect(reads).toBeLessThan(values.length * 20);
+  });
+
+  it('uses the latest option order and distinguishes numeric and string values', () => {
+    const onChange = jest.fn();
+    const { getByLabelText, rerender } = render(
+      <Checkbox.Group options={[1, '1', 'other']} value={[1, '1']} onChange={onChange} />,
+    );
+    fireEvent.click(getByLabelText('other'));
+    expect(onChange).toHaveBeenLastCalledWith([1, '1', 'other']);
+
+    rerender(<Checkbox.Group options={['1', 'other', 1]} value={[1, '1']} onChange={onChange} />);
+    fireEvent.click(getByLabelText('other'));
+    expect(onChange).toHaveBeenLastCalledWith(['1', 'other', 1]);
+  });
+
   it('does not trigger onChange callback of both Checkbox and CheckboxGroup when CheckboxGroup is disabled', () => {
     const onChangeGroup = jest.fn();
 

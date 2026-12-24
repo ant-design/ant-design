@@ -77,6 +77,7 @@ export interface Locale {
     singleColor: string;
     gradientColor: string;
     gradientAngle?: string;
+    clear?: string;
   };
 }
 

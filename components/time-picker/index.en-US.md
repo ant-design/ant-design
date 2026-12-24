@@ -53,44 +53,44 @@ dayjs.extend(customParseFormat);
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | allowClear | Whether to show a clear button | boolean \| [AllowClearConfig](#allowclearconfig) | true | - | 6.4.0 |
-| ~~addon~~ | Called from time picker panel to render an addon to its bottom, please use `renderExtraFooter` instead | () => ReactNode | - | - | × |
-| cellRender | Custom rendering function for picker cells | (current: number, info: { originNode: React.ReactElement, today: dayjs, range?: 'start' \| 'end', subType: 'hour' \| 'minute' \| 'second' \| 'meridiem' }) => React.ReactNode | - | 5.4.0 | × |
-| changeOnScroll | Trigger selection when scroll the column | boolean | false | 5.14.0 | × |
+| ~~addon~~ | Called from time picker panel to render an addon to its bottom, please use `renderExtraFooter` instead | () => ReactNode | - | - | - |
+| cellRender | Custom rendering function for picker cells | (current: number, info: { originNode: React.ReactElement, today: dayjs, range?: 'start' \| 'end', subType: 'hour' \| 'minute' \| 'second' \| 'meridiem' }) => React.ReactNode | - | 5.4.0 | - |
+| changeOnScroll | Trigger selection when scroll the column | boolean | false | 5.14.0 | - |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.25.0 |
-| components | Custom panels, input, and footer buttons. See [DatePicker Components](/components/date-picker#components) | [Components](/components/date-picker#components) | - | `nowButton` and `okButton`: 6.7.0 | × |
-| defaultValue | To set default time | [dayjs](https://day.js.org/) | - |  | × |
-| disabled | Determine whether the TimePicker is disabled | boolean | false |  | × |
-| disabledTime | To specify the time that cannot be selected | [DisabledTime](#disabledtime) | - | 4.19.0 | × |
-| format | To set the time format | string | `HH:mm:ss` |  | × |
-| getPopupContainer | To set the container of the floating layer, while the default is to create a div element in body | function(trigger) | - |  | × |
-| hideDisabledOptions | Whether hide the options that can not be selected | boolean | false |  | × |
-| hourStep | Interval between hours in picker | number | 1 |  | × |
-| inputReadOnly | Set the `readonly` attribute of the input tag (avoids virtual keyboard on touch devices) | boolean | false |  | × |
-| minuteStep | Interval between minutes in picker | number | 1 |  | × |
-| needConfirm | Need click confirm button to trigger value change | boolean | - | 5.14.0 | × |
-| open | Whether to popup panel | boolean | false |  | × |
-| placeholder | Display when there's no value | string \| \[string, string] | `Select a time` |  | × |
-| placement | The position where the selection box pops up | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft |  | × |
-| ~~popupClassName~~ | The className of panel, please use `classNames.popup` instead | string | - |  | × |
-| ~~popupStyle~~ | The style of panel, please use `styles.popup` instead | CSSProperties | - |  | × |
-| prefix | The custom prefix | ReactNode | - | 5.22.0 | × |
-| previewValue | When the user selects the time hover option, the value of the input field undergoes a temporary change | false \| hover | hover | 6.0.0 | × |
-| renderExtraFooter | Called from time picker panel to render some addon to its bottom | () => ReactNode | - |  | × |
-| secondStep | Interval between seconds in picker | number | 1 |  | × |
-| showNow | Whether to show `Now` button on panel | boolean | - | 4.4.0 | × |
-| size | To determine the size of the input box, the height of `large` and `small`, are 40px and 24px respectively, while default size is 32px | `large` \| `medium` \| `small` | - |  | × |
-| status | Set validation status | 'error' \| 'warning' \| 'success' \| 'validating' | - | 4.19.0 | × |
+| components | Custom panels, input, and footer buttons. See [DatePicker Components](/components/date-picker#components) | [Components](/components/date-picker#components) | - | `nowButton` and `okButton`: 6.7.0 | - |
+| defaultValue | To set default time | [dayjs](https://day.js.org/) | - |  | - |
+| disabled | Determine whether the TimePicker is disabled | boolean | false |  | - |
+| disabledTime | To specify the time that cannot be selected | [DisabledTime](#disabledtime) | - | 4.19.0 | - |
+| format | To set the time format | string | `HH:mm:ss` |  | - |
+| getPopupContainer | To set the container of the floating layer, while the default is to create a div element in body | function(trigger) | - |  | - |
+| hideDisabledOptions | Whether hide the options that can not be selected | boolean | false |  | - |
+| hourStep | Interval between hours in picker | number | 1 |  | - |
+| inputReadOnly | Set the `readonly` attribute of the input tag (avoids virtual keyboard on touch devices) | boolean | false |  | - |
+| minuteStep | Interval between minutes in picker | number | 1 |  | - |
+| needConfirm | Need click confirm button to trigger value change | boolean | - | 5.14.0 | - |
+| open | Whether to popup panel | boolean | false |  | - |
+| placeholder | Display when there's no value | string \| \[string, string] | `Select a time` |  | - |
+| placement | The position where the selection box pops up | `bottomLeft` `bottomRight` `topLeft` `topRight` | bottomLeft |  | - |
+| ~~popupClassName~~ | The className of panel, please use `classNames.popup` instead | string | - |  | - |
+| ~~popupStyle~~ | The style of panel, please use `styles.popup` instead | CSSProperties | - |  | - |
+| prefix | The custom prefix | ReactNode | - | 5.22.0 | - |
+| previewValue | When the user selects the time hover option, the value of the input field undergoes a temporary change | false \| hover | hover | 6.0.0 | - |
+| renderExtraFooter | Called from time picker panel to render some addon to its bottom | () => ReactNode | - |  | - |
+| secondStep | Interval between seconds in picker | number | 1 |  | - |
+| showNow | Whether to show `Now` button on panel | boolean | - | 4.4.0 | - |
+| size | To determine the size of the input box, the height of `large` and `small`, are 40px and 24px respectively, while default size is 32px | `large` \| `medium` \| `small` | - |  | - |
+| status | Set validation status | 'error' \| 'warning' \| 'success' \| 'validating' | - | 4.19.0 | - |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.25.0 |
 | suffix | The custom suffix | ReactNode | - | 6.7.0 | 6.7.0 |
 | ~~suffixIcon~~ | The custom suffix icon, please use `suffix` instead | ReactNode | - |  | 6.3.0 |
-| use12Hours | Display as 12 hours format, with default format `h:mm:ss a` | boolean | false |  | × |
-| value | To set time | [dayjs](https://day.js.org/) | - |  | × |
+| use12Hours | Display as 12 hours format, with default format `h:mm:ss a` | boolean | false |  | - |
+| value | To set time | [dayjs](https://day.js.org/) | - |  | - |
 | variant | Variants of picker | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | 5.13.0 \| `underlined`: 5.24.0 | 5.19.0 |
-| onCalendarChange | Callback function, can be executed when the start time or the end time of the range is changing. `info` argument is added in 4.4.0 | function(dates: \[dayjs, dayjs], dateStrings: \[string, string], info: { range:`start`\|`end` }) | - |  | × |
-| onChange | A callback function, can be executed when the selected time is changing | function(time: dayjs, timeString: string): void | - |  | × |
-| onClear | Callback when click the clear button | () => void | - | 6.5.0 | × |
-| onOk | Callback when click ok button | function(time: dayjs) | - |  | × |
-| onOpenChange | A callback function which will be called while panel opening/closing | (open: boolean) => void | - |  | × |
+| onCalendarChange | Callback function, can be executed when the start time or the end time of the range is changing. `info` argument is added in 4.4.0 | function(dates: \[dayjs, dayjs], dateStrings: \[string, string], info: { range:`start`\|`end` }) | - |  | - |
+| onChange | A callback function, can be executed when the selected time is changing | function(time: dayjs, timeString: string): void | - |  | - |
+| onClear | Callback when click the clear button | () => void | - | 6.5.0 | - |
+| onOk | Callback when click ok button | function(time: dayjs) | - |  | - |
+| onOpenChange | A callback function which will be called while panel opening/closing | (open: boolean) => void | - |  | - |
 
 ### AllowClearConfig
 
@@ -122,10 +122,11 @@ Note: `disabledMilliseconds` is added in `5.14.0`.
 
 ## Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name          | Description                            | Version |
+| ------------- | -------------------------------------- | ------- |
+| blur()        | Remove focus                           |         |
+| focus()       | Get focus                              |         |
+| nativeElement | Returns the DOM node of the TimePicker | 5.14.0  |
 
 ### RangePicker
 
@@ -141,11 +142,17 @@ Same props from [RangePicker](/components/date-picker/#rangepicker) of DatePicke
 ```typescript
 type RangeDisabledTime = (
   now: Dayjs,
-  type = 'start' | 'end',
+  range: 'start' | 'end',
+  info: { from?: Dayjs },
 ) => {
   disabledHours?: () => number[];
   disabledMinutes?: (selectedHour: number) => number[];
   disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];
+  disabledMilliseconds?: (
+    selectedHour: number,
+    selectedMinute: number,
+    selectedSecond: number,
+  ) => number[];
 };
 ```
 
