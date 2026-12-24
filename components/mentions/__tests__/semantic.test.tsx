@@ -80,3 +80,23 @@ describe('Mentions semantic inherited size', () => {
     },
   );
 });
+
+describe('Mentions semantic inherited variant', () => {
+  it('passes the variant inherited from ConfigProvider to semantic functions', () => {
+    const renderMentions = (variant?: 'borderless') => (
+      <ConfigProvider variant="filled">
+        <Mentions
+          variant={variant}
+          classNames={({ props }) => ({ root: `semantic-variant-${props.variant}` })}
+        />
+      </ConfigProvider>
+    );
+
+    const { container, rerender } = render(renderMentions());
+    const root = container.querySelector('.ant-mentions');
+    expect(root).toHaveClass('semantic-variant-filled', 'ant-mentions-filled');
+
+    rerender(renderMentions('borderless'));
+    expect(root).toHaveClass('semantic-variant-borderless', 'ant-mentions-borderless');
+  });
+});

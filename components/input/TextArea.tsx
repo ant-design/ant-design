@@ -124,11 +124,16 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
   // ===================== Size =====================
   const mergedSize = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
 
+  // =================== Variant ====================
+  const [variant, enableVariantCls] = useVariant('textArea', customVariant, bordered);
+
   // =========== Merged Props for Semantic ==========
   const mergedProps: TextAreaProps = {
     ...props,
     size: mergedSize,
     disabled: mergedDisabled,
+    status: mergedStatus,
+    variant,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -158,8 +163,6 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useSharedStyle(prefixCls, rootClassName);
   useStyle(prefixCls, rootCls);
-
-  const [variant, enableVariantCls] = useVariant('textArea', customVariant, bordered);
 
   const [locale] = useLocale('global');
   const mergedAllowClear = useAllowClear({

@@ -147,13 +147,16 @@ const InternalMentions = React.forwardRef<MentionsRef, MentionProps>((props, ref
 
   const prefixCls = getPrefixCls('mentions', customizePrefixCls);
 
+  // ===================== Variant =====================
+  const [variant, enableVariantCls] = useVariant('mentions', customVariant);
+
   // =========== Merged Props for Semantic ===========
   const mergedProps: MentionProps = {
     ...props,
     size: mergedSize,
     disabled: mergedDisabled,
     status: mergedStatus,
-    variant: customVariant,
+    variant,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -224,8 +227,6 @@ const InternalMentions = React.forwardRef<MentionsRef, MentionProps>((props, ref
   // Style
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
-
-  const [variant, enableVariantCls] = useVariant('mentions', customVariant);
 
   // ====================== zIndex =========================
   const [zIndex] = useZIndex('SelectLike', mergedStyles.popup?.zIndex as number);
