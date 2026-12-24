@@ -180,6 +180,26 @@ describe('useSizes', () => {
     expect(postPxSizes).toEqual([120, 480]);
   });
 
+  it('should share the container evenly when equal min sizes cannot fit', () => {
+    const { result } = renderHook(() => useSizes([{ min: 300 }, { min: 300 }, { min: 300 }], 500));
+    const [, postPxSizes] = result.current;
+
+    postPxSizes.forEach((size) => {
+      expect(size).toBeCloseTo(500 / 3);
+    });
+  });
+
+  it('should shrink sized panels when the rest space is less than min of other panels', () => {
+    const items = [{ defaultSize: 300 }, { min: 100 }, { min: 200 }];
+
+    const { result } = renderHook(() => useSizes(items, 400));
+    const [, postPxSizes] = result.current;
+
+    expect(postPxSizes[0]).toBeCloseTo(100);
+    expect(postPxSizes[1]).toBeCloseTo(100);
+    expect(postPxSizes[2]).toBeCloseTo(200);
+  });
+
   it('should correct when all size is 0', () => {
     const items = [
       {
