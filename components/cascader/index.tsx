@@ -88,9 +88,11 @@ export type CascaderSemanticAllType = GenerateSemantic<CascaderSemanticType, Cas
 
 const { SHOW_CHILD, SHOW_PARENT } = RcCascader;
 
+// `İ` is two characters long in lower case, which would move the highlight
+const toLowerCase = (str: string) => str.replace(/İ/g, 'i').toLowerCase();
+
 const highlightKeyword = (str: string, lowerKeyword: string, prefixCls?: string) => {
-  const cells = str
-    .toLowerCase()
+  const cells = toLowerCase(str)
     .split(lowerKeyword)
     .reduce<string[]>(
       (list, cur, index) => (index === 0 ? [cur] : [...list, lowerKeyword, cur]),
@@ -123,7 +125,7 @@ const defaultSearchRender: SearchConfig['render'] = (inputValue, path, prefixCls
   const optionList: React.ReactNode[] = [];
 
   // We do lower here to save perf
-  const lower = inputValue.toLowerCase();
+  const lower = toLowerCase(inputValue);
 
   path.forEach((node, index) => {
     if (index !== 0) {

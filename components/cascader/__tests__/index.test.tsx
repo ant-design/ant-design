@@ -201,6 +201,17 @@ describe('Cascader', () => {
     expect(getDropdown(container)?.innerHTML).toMatchSnapshot();
   });
 
+  it.each(['bul', 'İst', 'İ'])('should highlight `%s` in a label with `İ`', (keyword) => {
+    const { container } = render(
+      <Cascader options={[{ value: 'istanbul', label: 'İstanbul' }]} showSearch />,
+    );
+    fireEvent.change(container.querySelector('input')!, { target: { value: keyword } });
+
+    const item = getDropdown(container)!.querySelector('.ant-cascader-menu-item')!;
+    expect(item.textContent).toBe('İstanbul');
+    expect(item.querySelector('.ant-cascader-menu-item-keyword')!.textContent).toBe(keyword);
+  });
+
   it('should render not found content', () => {
     const { container } = render(<Cascader options={options} showSearch={{ filter }} />);
     fireEvent.change(container.querySelector('input')!, {
