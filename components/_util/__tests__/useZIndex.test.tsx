@@ -129,6 +129,9 @@ const items: MenuProps['items'] = [
   },
 ];
 
+// Keep the real popup and portal without mounting the picker controls.
+const renderPanel = () => <span />;
+
 const consumerComponent: Partial<
   Record<ZIndexConsumer, React.FC<Readonly<{ rootClassName: string; ref?: React.Ref<any> }>>>
 > = {
@@ -158,7 +161,12 @@ const consumerComponent: Partial<
         options={options}
         open
       />
-      <ColorPicker {...props} open rootClassName={`${rootClassName} comp-item comp-ColorPicker`} />
+      <ColorPicker
+        {...props}
+        rootClassName={`${rootClassName} comp-item comp-ColorPicker`}
+        panelRender={renderPanel}
+        open
+      />
     </div>
   ),
   Dropdown: (props) => (
@@ -177,10 +185,16 @@ const consumerComponent: Partial<
   ),
   DatePicker: ({ rootClassName, ref, ...props }) => (
     <div ref={ref}>
-      <DatePicker {...props} rootClassName={`${rootClassName} comp-item comp-DatePicker`} open />
+      <DatePicker
+        {...props}
+        rootClassName={`${rootClassName} comp-item comp-DatePicker`}
+        panelRender={renderPanel}
+        open
+      />
       <DatePicker.TimePicker
         {...props}
         rootClassName={`${rootClassName} comp-item comp-TimePicker`}
+        panelRender={renderPanel}
         open
       />
     </div>
@@ -207,31 +221,21 @@ const consumerComponent: Partial<
   ),
 };
 
-const getConsumerSelector = (baseSelector: string, consumer: ZIndexConsumer): string => {
-  let selector = baseSelector;
-  if (consumer === 'SelectLike') {
-    selector = ['Select', 'Cascader', 'TreeSelect', 'AutoComplete', 'ColorPicker']
-      .map((item) =>
-        item === 'ColorPicker'
-          ? `${baseSelector}.ant-popover-placement-bottomLeft`
-          : `${baseSelector}.comp-${item}.ant-slide-up`,
-      )
-      .join(',');
-  } else if (consumer === 'DatePicker') {
-    selector = ['DatePicker', 'TimePicker']
-      .map((item) => `${baseSelector}.comp-${item}.ant-picker-dropdown`)
-      .join(',');
-  } else if (['Menu'].includes(consumer)) {
-    selector = `${baseSelector}.ant-menu-submenu-placement-rightTop`;
-  } else if (consumer === 'ImagePreview') {
-    selector = ['ImagePreview', 'ImagePreviewGroup']
-      .map(
-        (item) =>
-          `${baseSelector}.comp-${item} .ant-image-preview-wrap, ${baseSelector}.comp-${item}.ant-image-preview-operations-wrapper`,
-      )
-      .join(',');
-  }
-  return selector;
+const popupSelectors: Record<ZIndexConsumer, string[]> = {
+  SelectLike: [
+    '.comp-Select.ant-select-dropdown',
+    '.comp-Cascader.ant-select-dropdown',
+    '.comp-TreeSelect.ant-select-dropdown',
+    '.comp-AutoComplete.ant-select-dropdown',
+    '.comp-ColorPicker.ant-popover',
+  ],
+  Dropdown: ['.ant-dropdown'],
+  DatePicker: ['.comp-DatePicker.ant-picker-dropdown', '.comp-TimePicker.ant-picker-dropdown'],
+  Menu: ['.ant-menu-submenu-popup'],
+  ImagePreview: [
+    '.comp-ImagePreview.ant-image-preview',
+    '.comp-ImagePreviewGroup.ant-image-preview',
+  ],
 };
 
 describe('Test useZIndex hooks', () => {
@@ -293,53 +297,22 @@ describe('Test useZIndex hooks', () => {
 
           await waitFakeTimer(1000);
 
-          const selector1 = getConsumerSelector('.consumer1', key as ZIndexConsumer);
-          const selector2 = getConsumerSelector('.consumer2', key as ZIndexConsumer);
-          const selector3 = getConsumerSelector('.consumer3', key as ZIndexConsumer);
-
-          if (['SelectLike', 'DatePicker', 'ImagePreview'].includes(key)) {
-            let comps = document.querySelectorAll<HTMLElement>(selector1);
-            comps.forEach((comp) => {
-              expect(comp).toHaveStyle({ zIndex: '' });
-            });
-            comps = document.querySelectorAll<HTMLElement>(selector2);
-            comps.forEach((comp) => {
-              const isColorPicker = comp?.className.includes('comp-ColorPicker');
-              const consumerOffset = isColorPicker
-                ? containerBaseZIndexOffset.Popover
-                : consumerZIndexValue;
-              const operOffset = comp.classList.contains('ant-image-preview-operations-wrapper')
-                ? 1
-                : 0;
-              expect(comp).toHaveStyle({
-                zIndex: 1000 + containerZIndexValue + consumerOffset + operOffset,
-              });
-            });
-
-            comps = document.querySelectorAll<HTMLElement>(selector3);
-            comps.forEach((comp) => {
-              const isColorPicker = comp?.className.includes('comp-ColorPicker');
-              const consumerOffset = isColorPicker
-                ? containerBaseZIndexOffset.Popover
-                : consumerZIndexValue;
-              const operOffset = comp.classList.contains('ant-image-preview-operations-wrapper')
-                ? 1
-                : 0;
-              expect(comp).toHaveStyle({
-                zIndex: 1000 + containerZIndexValue * 2 + consumerOffset + operOffset,
-              });
-            });
-          } else {
-            const element1 = document.querySelector<HTMLElement>(selector1);
-            const element2 = document.querySelector<HTMLElement>(selector2);
-            const element3 = document.querySelector<HTMLElement>(selector3);
-            expect(element1).toHaveStyle({ zIndex: key === 'Tour' ? 1001 : '' });
-            expect(element2).toHaveStyle({
-              zIndex: 1000 + containerZIndexValue + consumerZIndexValue,
-            });
-            expect(element3).toHaveStyle({
-              zIndex: 1000 + containerZIndexValue * 2 + consumerZIndexValue,
-            });
+          for (const selector of popupSelectors[key as ZIndexConsumer]) {
+            for (const depth of [0, 1, 2]) {
+              const popup = document.querySelector<HTMLElement>(
+                `.consumer${depth + 1}${selector}`,
+              )!;
+              expect(popup).toBeInTheDocument();
+              if (depth === 0) {
+                // With no parent, the popup should keep its default CSS z-index.
+                expect(popup.style.zIndex).toBe('');
+              } else {
+                const offset = popup.classList.contains('comp-ColorPicker')
+                  ? containerBaseZIndexOffset.Popover
+                  : consumerZIndexValue;
+                expect(popup).toHaveStyle({ zIndex: 1000 + depth * containerZIndexValue + offset });
+              }
+            }
           }
           unmount();
         }, 40000);

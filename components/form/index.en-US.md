@@ -316,10 +316,12 @@ Provide linkage between forms. If a sub form with `name` prop update, it will au
 | --- | --- | --- | --- |
 | getFieldError | Get the error messages by the field name | (name: [NamePath](#namepath)) => string\[] |  |
 | getFieldInstance | Get field instance | (name: [NamePath](#namepath)) => any | 4.4.0 |
+| getFieldWarning | Get the warning messages by the field name | (name: [NamePath](#namepath)) => string\[] | 4.17.0 |
 | getFieldsError | Get the error messages by the fields name. Return as an array | (nameList?: [NamePath](#namepath)\[]) => FieldError\[] |  |
 | getFieldsValue | Get values by a set of field names. Return according to the corresponding structure. Default return mounted field value, but you can use `getFieldsValue(true)` to get all values | [GetFieldsValue](#getfieldsvalue) |  |
 | getFieldValue | Get the value by the field name | (name: [NamePath](#namepath)) => any |  |
 | isFieldsTouched | Check if fields have been operated. Check if all fields is touched when `allTouched` is `true` | (nameList?: [NamePath](#namepath)\[], allTouched?: boolean) => boolean |  |
+| isFieldsValidating | Check whether the fields are validating | (nameList?: [NamePath](#namepath)\[]) => boolean |  |
 | isFieldTouched | Check if a field has been operated | (name: [NamePath](#namepath)) => boolean |  |
 | isFieldValidating | Check field if is in validating | (name: [NamePath](#namepath)) => boolean |  |
 | resetFields | Reset fields to `initialValues` | (fields?: [NamePath](#namepath)\[]) => void |  |
@@ -523,7 +525,14 @@ form.getFieldsValue([
 To filter certain field values, `meta` will provide information related to the fields. For example, it can be used to retrieve values that have only been modified by the user, and so on.
 
 ```tsx
-type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
+type FilterFunc = (meta: {
+  touched: boolean;
+  validating: boolean;
+  errors: string[];
+  warnings: string[];
+  name: (string | number)[];
+  validated: boolean;
+} | null) => boolean;
 ```
 
 ### FieldData
@@ -534,6 +543,7 @@ type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
 | warnings   | Warning messages         | string\[]                |
 | name       | Field name path          | [NamePath](#namepath)\[] |
 | touched    | Whether is operated      | boolean                  |
+| validated  | Whether is validated     | boolean                  |
 | validating | Whether is in validating | boolean                  |
 | value      | Field value              | any                      |
 

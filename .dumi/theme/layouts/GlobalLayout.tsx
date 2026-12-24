@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect } from 'react';
 import {
   createCache,
   extractStyle,
@@ -12,14 +12,21 @@ import { theme as antdTheme, App, ConfigProvider } from 'antd';
 import type { MappingAlgorithm } from 'antd';
 import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
-import { createSearchParams, useOutlet, useSearchParams, useServerInsertedHTML } from 'dumi';
+import {
+  createSearchParams,
+  useOutlet,
+  usePrefersColor,
+  useSearchParams,
+  useServerInsertedHTML,
+} from 'dumi';
 
 import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
 import useLayoutState from '../../hooks/useLayoutState';
 import useLocalStorage from '../../hooks/useLocalStorage';
+import useTheme, { isThemePreference, useColorPreference } from '../../hooks/useTheme';
+import type { Theme } from '../../hooks/useTheme';
 import { getBannerData } from '../../pages/index/components/util';
-import { ANT_DESIGN_SITE_THEME } from '../common/ThemeSwitch';
 import type { ThemeName } from '../common/ThemeSwitch';
 import SiteThemeProvider from '../SiteThemeProvider';
 import type { SimpleComponentClassNames, SiteContextProps, SiteState } from '../slots/SiteContext';
@@ -31,42 +38,22 @@ export const ANT_DESIGN_NOT_SHOW_BANNER = 'ANT_DESIGN_NOT_SHOW_BANNER';
 if (typeof window !== 'undefined') {
   const hashId = location.hash.slice(1);
   if (hashId.startsWith('components-')) {
-    if (!document.querySelector(`#${hashId}`)) {
+    if (!document.querySelector<HTMLElement>(`#${hashId}`)) {
       location.hash = `#${hashId.replace(/^components-/, '')}`;
     }
   }
 }
 
-const isColorTheme = (value?: string) => {
-  return value === 'light' || value === 'dark' || value === 'auto';
-};
-
-const getAlgorithm = (themes: ThemeName[] = [], systemTheme: 'dark' | 'light') =>
-  themes
-    .map((theme) => {
-      // auto 模式下根据系统主题切换
-      if (theme === 'auto' && systemTheme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'compact') {
-        return antdTheme.compactAlgorithm;
-      }
-      return null as unknown as MappingAlgorithm;
-    })
-    .filter(Boolean);
-
-const getSystemTheme = (): 'light' | 'dark' => {
-  if (typeof window === 'undefined') {
-    return 'light';
+// 暗色算法由 resolvedTheme 决定，已包含 auto 跟随系统的情况。
+const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
+  const algorithms: MappingAlgorithm[] = [];
+  if (themes.includes('compact')) {
+    algorithms.push(antdTheme.compactAlgorithm);
   }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
-
-const isThemeDark = (theme: ThemeName[], systemTheme: 'dark' | 'light') => {
-  return theme.includes('dark') || (theme.includes('auto') && systemTheme === 'dark');
+  if (resolvedTheme === 'dark') {
+    algorithms.push(antdTheme.darkAlgorithm);
+  }
+  return algorithms;
 };
 
 const GlobalLayout: React.FC = () => {
@@ -81,21 +68,19 @@ const GlobalLayout: React.FC = () => {
       dynamicTheme: undefined,
     });
 
-  const [storedTheme] = useLocalStorage<ThemeName | undefined>(ANT_DESIGN_SITE_THEME, {
-    initialValue: undefined,
-  });
-
   const [bannerLastTime] = useLocalStorage<string | undefined>(ANT_DESIGN_NOT_SHOW_BANNER, {
     initialValue: undefined,
   });
 
-  // 颜色模式优先级：URL Query > Local Storage > auto。
-  const urlColor = searchParams.getAll('theme').find((t) => t === 'light' || t === 'dark');
+  const [, , setDumiPrefersColor] = usePrefersColor();
 
-  const colorTheme = urlColor || (isColorTheme(storedTheme) ? storedTheme : 'auto');
+  const colorTheme = useColorPreference();
 
-  const [systemTheme, setSystemTheme] = React.useState<'light' | 'dark'>(() => getSystemTheme());
-  const isDark = isThemeDark(theme, systemTheme);
+  // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
+  const activeColor = theme.find(isThemePreference);
+  const resolvedTheme = useTheme(activeColor ?? colorTheme);
+
+  const isDark = resolvedTheme === 'dark';
 
   const bannerData = getBannerData();
 
@@ -135,36 +120,23 @@ const GlobalLayout: React.FC = () => {
     [searchParams, setSearchParams],
   );
 
-  // 设置 data-prefers-color 属性
-  useEffect(() => {
-    const color = theme.find((t) => t === 'light' || t === 'dark');
-    const html = document.querySelector<HTMLHtmlElement>('html');
-    if (theme.includes('auto') && systemTheme) {
-      html?.setAttribute('data-prefers-color', systemTheme);
-    } else if (color) {
-      html?.setAttribute('data-prefers-color', color);
+  // 设置 data-prefers-color 属性，在绘制前执行以避免闪烁
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
+    // Hydration 首次渲染仍使用服务端的亮色快照，等颜色偏好同步后再移除首屏样式。
+    if (activeColor) {
+      document.documentElement.removeAttribute('data-antd-initial-dark');
     }
-  }, [systemTheme, theme]);
+  }, [resolvedTheme, activeColor]);
 
-  // 监听系统主题变化
+  // 同步颜色模式给 dumi，代码高亮主题会跟随站点亮暗模式切换
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
+    try {
+      setDumiPrefersColor(resolvedTheme);
+    } catch {
+      // dumi 会先写入 localStorage 再更新内部状态，存储不可用时忽略这次同步
     }
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const handleSystemThemeChange = (e: MediaQueryListEvent) => {
-      const newSystemTheme = e.matches ? 'dark' : 'light';
-      setSystemTheme(newSystemTheme);
-    };
-
-    mediaQuery.addEventListener('change', handleSystemThemeChange);
-
-    return () => {
-      mediaQuery.removeEventListener('change', handleSystemThemeChange);
-    };
-  }, []);
+  }, [resolvedTheme, setDumiPrefersColor]);
 
   // 主题初始化
   useEffect(() => {
@@ -240,7 +212,7 @@ const GlobalLayout: React.FC = () => {
 
     return [
       {
-        algorithm: getAlgorithm(mergedTheme, systemTheme),
+        algorithm: getAlgorithm(mergedTheme, resolvedTheme),
         token: {
           motion: !theme.includes('motion-off'),
           ...dynamicToken,
@@ -250,7 +222,7 @@ const GlobalLayout: React.FC = () => {
       },
       nextComponentsClassNames,
     ];
-  }, [theme, dynamicTheme, systemTheme]);
+  }, [theme, dynamicTheme, resolvedTheme]);
 
   const styleCache = React.useMemo(() => createCache(), []);
 

@@ -97,6 +97,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     tooltip: contextTooltip,
     labelAlign: contextLabelAlign,
     labelWrap: contextLabelWrap,
+    variant: contextVariant,
   } = useComponentConfig('form');
 
   const {
@@ -151,6 +152,8 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
 
   const mergedLabelWrap = labelWrap ?? contextLabelWrap;
 
+  const mergedVariant = variant ?? contextVariant;
+
   const mergedTooltip = { ...contextTooltip, ...tooltip };
 
   const prefixCls = getPrefixCls('form', customizePrefixCls);
@@ -169,6 +172,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     requiredMark: mergedRequiredMark,
     labelAlign: mergedLabelAlign,
     labelWrap: mergedLabelWrap,
+    variant: mergedVariant,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -204,39 +208,22 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   const { __INTERNAL__ } = wrapForm;
   __INTERNAL__.name = name;
 
-  const formContextValue = React.useMemo<FormContextProps>(
-    () => ({
-      name,
-      labelAlign: mergedLabelAlign,
-      labelCol,
-      labelWrap: mergedLabelWrap,
-      wrapperCol,
-      layout,
-      colon: mergedColon,
-      requiredMark: mergedRequiredMark,
-      itemRef: __INTERNAL__.itemRef,
-      form: wrapForm,
-      feedbackIcons,
-      tooltip: mergedTooltip,
-      classNames: mergedClassNames,
-      styles: mergedStyles,
-    }),
-    [
-      name,
-      mergedLabelAlign,
-      mergedLabelWrap,
-      labelCol,
-      wrapperCol,
-      layout,
-      mergedColon,
-      mergedRequiredMark,
-      wrapForm,
-      feedbackIcons,
-      mergedClassNames,
-      mergedStyles,
-      mergedTooltip,
-    ],
-  );
+  const formContextValue: FormContextProps = {
+    name,
+    labelAlign: mergedLabelAlign,
+    labelCol,
+    labelWrap: mergedLabelWrap,
+    wrapperCol,
+    layout,
+    colon: mergedColon,
+    requiredMark: mergedRequiredMark,
+    itemRef: __INTERNAL__.itemRef,
+    form: wrapForm,
+    feedbackIcons,
+    tooltip: mergedTooltip,
+    classNames: mergedClassNames,
+    styles: mergedStyles,
+  };
 
   const nativeElementRef = React.useRef<FormRef>(null);
   React.useImperativeHandle(ref, () => ({
@@ -270,7 +257,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   };
 
   return (
-    <VariantContext.Provider value={variant}>
+    <VariantContext.Provider value={mergedVariant}>
       <DisabledContextProvider disabled={disabled}>
         <SizeContext.Provider value={mergedSize}>
           <FormProvider

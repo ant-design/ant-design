@@ -41,10 +41,11 @@ By clicking the input box, you can select a time from a popup panel.
 Common props ref：[Common props](/docs/react/common-props)
 
 ```jsx
+import { TimePicker } from 'antd';
 import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat'
+import customParseFormat from 'dayjs/plugin/customParseFormat';
 
-dayjs.extend(customParseFormat)
+dayjs.extend(customParseFormat);
 
 <TimePicker defaultValue={dayjs('13:30:56', 'HH:mm:ss')} />;
 ```
@@ -88,6 +89,7 @@ dayjs.extend(customParseFormat)
 | onCalendarChange | Callback function, can be executed when the start time or the end time of the range is changing. `info` argument is added in 4.4.0 | function(dates: \[dayjs, dayjs], dateStrings: \[string, string], info: { range:`start`\|`end` }) | - |  | × |
 | onChange | A callback function, can be executed when the selected time is changing | function(time: dayjs, timeString: string): void | - |  | × |
 | onClear | Callback when click the clear button | () => void | - | 6.5.0 | × |
+| onOk | Callback when click ok button | function(time: dayjs) | - |  | × |
 | onOpenChange | A callback function which will be called while panel opening/closing | (open: boolean) => void | - |  | × |
 
 ### AllowClearConfig
@@ -120,10 +122,11 @@ Note: `disabledMilliseconds` is added in `5.14.0`.
 
 ## Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name          | Description                            | Version |
+| ------------- | -------------------------------------- | ------- |
+| blur()        | Remove focus                           |         |
+| focus()       | Get focus                              |         |
+| nativeElement | Returns the DOM node of the TimePicker | 5.14.0  |
 
 ### RangePicker
 
@@ -139,11 +142,17 @@ Same props from [RangePicker](/components/date-picker/#rangepicker) of DatePicke
 ```typescript
 type RangeDisabledTime = (
   now: Dayjs,
-  type = 'start' | 'end',
+  range: 'start' | 'end',
+  info: { from?: Dayjs },
 ) => {
   disabledHours?: () => number[];
   disabledMinutes?: (selectedHour: number) => number[];
   disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];
+  disabledMilliseconds?: (
+    selectedHour: number,
+    selectedMinute: number,
+    selectedSecond: number,
+  ) => number[];
 };
 ```
 

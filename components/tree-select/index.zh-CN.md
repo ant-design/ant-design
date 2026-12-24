@@ -130,10 +130,12 @@ demo:
 
 ### Tree 方法 {#tree-methods}
 
-| 名称    | 描述     | 版本 |
-| ------- | -------- | ---- |
-| blur()  | 移除焦点 |      |
-| focus() | 获取焦点 |      |
+| 名称 | 描述 | 版本 |
+| --- | --- | --- |
+| blur() | 移除焦点 |  |
+| focus() | 获取焦点 |  |
+| scrollTo() | 滚动到指定像素位置（`scrollTo(120)`）或指定 key 的树节点（`scrollTo({ key: 'xxx', align: 'top' })`）；不传参数时仅展示滚动条 |  |
+| nativeElement | 返回 TreeSelect 的 DOM 节点 | 5.17.3 |
 
 ### TreeNode props
 
