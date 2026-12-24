@@ -154,6 +154,22 @@ describe('Skeleton.Semantic', () => {
     expect(paragraphElement).toHaveStyle({ padding: '6px' });
     expect(paragraphElement).toHaveClass('demo-skeleton-paragraph-active');
   });
+
+  it.each(['avatar', 'title', 'paragraph'] as const)(
+    'should merge className and style of %s with semantic ones',
+    (name) => {
+      const { container } = genSkeleton({
+        classNames: { [name]: 'semantic-class' },
+        styles: { [name]: { color: 'rgb(255, 0, 0)', padding: 10 } },
+        [name]: { className: 'own-class', style: { padding: 20, margin: 30 } },
+      });
+
+      const element = container.querySelector<HTMLElement>(`.ant-skeleton-${name}`);
+      expect(element).toHaveClass('semantic-class', 'own-class');
+      expect(element).toHaveStyle({ color: 'rgb(255, 0, 0)', padding: '20px', margin: '30px' });
+    },
+  );
+
   it('should follow root style priority', () => {
     const { container } = render(
       <ConfigProvider

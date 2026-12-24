@@ -62,7 +62,7 @@ export interface SkeletonRef {
   nativeElement: HTMLDivElement | null;
 }
 
-function getComponentProps<T>(prop?: T | boolean): T | Record<string, string> {
+function getComponentProps<T>(prop?: T | boolean): Partial<T> {
   if (isPlainObject(prop)) {
     return prop;
   }
@@ -182,12 +182,13 @@ const Skeleton = React.forwardRef<SkeletonRef, PropsWithChildren<SkeletonProps>>
     // Avatar
     let avatarNode: React.ReactNode;
     if (hasAvatar) {
+      const avatarConfig = getComponentProps(avatar);
       const avatarProps: SkeletonAvatarProps = {
-        className: mergedClassNames.avatar,
         prefixCls: `${prefixCls}-avatar`,
         ...getAvatarBasicProps(hasTitle, hasParagraph),
-        ...getComponentProps(avatar),
-        style: mergedStyles.avatar,
+        ...avatarConfig,
+        className: clsx(mergedClassNames.avatar, avatarConfig.className),
+        style: { ...mergedStyles.avatar, ...avatarConfig.style },
       };
       // We direct use SkeletonElement as avatar in skeleton internal.
       avatarNode = (
@@ -205,12 +206,13 @@ const Skeleton = React.forwardRef<SkeletonRef, PropsWithChildren<SkeletonProps>>
       // Title
       let $title: React.ReactNode;
       if (hasTitle) {
+        const titleConfig = getComponentProps(title);
         const titleProps: SkeletonTitleProps = {
-          className: mergedClassNames.title,
           prefixCls: `${prefixCls}-title`,
           ...getTitleBasicProps(hasAvatar, hasParagraph),
-          ...getComponentProps(title),
-          style: mergedStyles.title,
+          ...titleConfig,
+          className: clsx(mergedClassNames.title, titleConfig.className),
+          style: { ...mergedStyles.title, ...titleConfig.style },
         };
 
         $title = <Title {...titleProps} />;
@@ -219,12 +221,13 @@ const Skeleton = React.forwardRef<SkeletonRef, PropsWithChildren<SkeletonProps>>
       // Paragraph
       let paragraphNode: React.ReactNode;
       if (hasParagraph) {
+        const paragraphConfig = getComponentProps(paragraph);
         const paragraphProps: SkeletonParagraphProps = {
-          className: mergedClassNames.paragraph,
           prefixCls: `${prefixCls}-paragraph`,
           ...getParagraphBasicProps(hasAvatar, hasTitle),
-          ...getComponentProps(paragraph),
-          style: mergedStyles.paragraph,
+          ...paragraphConfig,
+          className: clsx(mergedClassNames.paragraph, paragraphConfig.className),
+          style: { ...mergedStyles.paragraph, ...paragraphConfig.style },
         };
 
         paragraphNode = <Paragraph {...paragraphProps} />;
