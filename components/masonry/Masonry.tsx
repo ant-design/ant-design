@@ -8,12 +8,13 @@ import { clsx } from 'clsx';
 import type { HTMLAriaDataAttributes } from '../_util/aria-data-attrs';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
-import { isNumber } from '../_util/is';
+import { isNumber, isPlainObject, isString } from '../_util/is';
+import { devUseWarning } from '../_util/warning';
 import { responsiveArray } from '../_util/responsiveObserver';
 import type { Breakpoint } from '../_util/responsiveObserver';
 import { useComponentConfig } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
-import type { Gutter } from '../grid/row';
+import type { RowProps } from '../grid';
 import useBreakpoint from '../grid/hooks/useBreakpoint';
 import useGutter from '../grid/hooks/useGutter';
 import { genCssVar } from '../theme/util/genStyleUtils';
@@ -55,7 +56,7 @@ export interface MasonryProps<ItemDataType = any>
   styles?: MasonrySemanticAllType['stylesAndFn'];
 
   /** Spacing between items */
-  gutter?: MasonryGutter | [MasonryGutter, MasonryGutter];
+  gutter?: RowProps['gutter'];
 
   // Data
   items?: MasonryItemType<ItemDataType>[];
@@ -105,6 +106,15 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
     classNames: contextClassNames,
     styles: contextStyles,
   } = useComponentConfig('masonry');
+
+  if (process.env.NODE_ENV !== 'production') {
+    const warning = devUseWarning('Masonry');
+    const normalizedGutter = Array.isArray(gutter) ? gutter : [gutter];
+    const hasStringGutter = normalizedGutter.some(
+      (value) => isString(value) || (isPlainObject(value) && Object.values(value).some(isString)),
+    );
+    warning(!hasStringGutter, 'usage', '`gutter` only supports numeric values.');
+  }
 
   const prefixCls = getPrefixCls('masonry', customizePrefixCls);
   const rootPrefixCls = getPrefixCls();
