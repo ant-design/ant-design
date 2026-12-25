@@ -15,9 +15,10 @@ const multiColumnMinWidth = 1025;
 const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
   const { showDebug, setShowDebug } = React.use(DemoContext);
   const { frontmatter } = useRouteMeta();
-  // Let demos hydrate before regrouping them in keyboard order on narrow screens.
-  const singleColumn = React.useDeferredValue(useIsMobile(multiColumnMinWidth));
-  const cols = singleColumn ? 1 : frontmatter.demo?.cols || 1;
+  const defaultCols = frontmatter.demo?.cols || 1;
+  // A synchronous breakpoint update can replace hydrating demos with their fallbacks.
+  const narrow = useIsMobile(defaultCols > 1 ? multiColumnMinWidth : null);
+  const cols = React.useDeferredValue(narrow) ? 1 : defaultCols;
 
   const [expandAll, setExpandAll] = useLayoutState(false);
 
