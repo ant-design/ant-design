@@ -331,7 +331,7 @@ Form.List 渲染表单相关操作函数。
 | submit | 提交表单，与点击 `submit` 按钮效果相同 | () => void |  |
 | validateFields | 触发表单验证，设置 `recursive` 时会递归校验所有包含的路径 | (nameList?: [NamePath](#namepath)\[], config?: [ValidateConfig](#validatefields)) => Promise |  |
 
-> 注意：`Form` 组件支持通过 ref 获取原生 form 元素，例如 `const formRef = useRef<GetRef<typeof Form>>(null)`，然后通过 `formRef.current?.nativeElement` 访问。该值自 `5.18.0` 版本开始提供，且在 `component` 为 `false` 时不存在。
+> 注意：`Form` 组件支持通过 ref 获取渲染的原生元素，默认是 form 元素，自定义 `component` 时则为该组件渲染的元素。例如 `const formRef = useRef<GetRef<typeof Form>>(null)`，然后通过 `formRef.current?.nativeElement` 访问。该值自 `5.18.0` 版本开始提供，且在 `component` 为 `false` 时不存在。
 
 #### validateFields
 

@@ -332,7 +332,7 @@ Provide linkage between forms. If a sub form with `name` prop update, it will au
 | submit | Submit the form. It's the same as clicking the `submit` button | () => void |  |
 | validateFields | Validate fields. Use `recursive` to validate all the field in the path | (nameList?: [NamePath](#namepath)\[], config?: [ValidateConfig](#validatefields)) => Promise |  |
 
-> Note: the `Form` component supports accessing the native form element via ref, e.g. `const formRef = useRef<GetRef<typeof Form>>(null)`, then `formRef.current?.nativeElement`. It is available since `5.18.0` and absent when `component` is `false`.
+> Note: the `Form` component supports accessing the rendered native element via ref, which is a `form` element by default, or whatever the custom `component` renders. For example, `const formRef = useRef<GetRef<typeof Form>>(null)`, then `formRef.current?.nativeElement`. It is available since `5.18.0` and absent when `component` is `false`.
 
 #### validateFields
 
