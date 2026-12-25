@@ -20,13 +20,25 @@ export interface BasicProps extends React.HTMLAttributes<HTMLDivElement> {
   hasSider?: boolean;
 }
 
-interface BasicPropsWithTagName extends BasicProps {
-  tagName: 'header' | 'footer' | 'main' | 'div';
+export type HeaderTheme = 'light' | 'dark';
+
+export interface HeaderProps extends BasicProps {
+  /** Color theme of the header, `dark` by default */
+  theme?: HeaderTheme;
 }
 
-const generator = ({ suffixCls, tagName, displayName }: GeneratorProps) => {
+interface BasicPropsWithTagName extends BasicProps {
+  tagName: 'header' | 'footer' | 'main' | 'div';
+  theme?: HeaderTheme;
+}
+
+const generator = <P extends BasicProps = BasicProps>({
+  suffixCls,
+  tagName,
+  displayName,
+}: GeneratorProps) => {
   return (Component: React.ComponentType<BasicPropsWithTagName & React.RefAttributes<any>>) => {
-    const Adapter = React.forwardRef<HTMLElement, BasicProps>((props, ref) => (
+    const Adapter = React.forwardRef<HTMLElement, P>((props, ref) => (
       <Component ref={ref} suffixCls={suffixCls} tagName={tagName} {...props} />
     ));
     if (process.env.NODE_ENV !== 'production') {
@@ -43,6 +55,7 @@ const Basic = React.forwardRef<HTMLDivElement, BasicPropsWithTagName>((props, re
     className,
     rootClassName,
     tagName: TagName,
+    theme,
     ...others
   } = props;
 
@@ -53,11 +66,17 @@ const Basic = React.forwardRef<HTMLDivElement, BasicPropsWithTagName>((props, re
 
   const [hashId, cssVarCls] = useStyle(prefixCls);
 
+  const suffixedCls = suffixCls ? `${prefixCls}-${suffixCls}` : prefixCls;
+
   return (
     <TagName
       className={clsx(
         customizePrefixCls,
-        suffixCls ? `${prefixCls}-${suffixCls}` : prefixCls,
+        suffixedCls,
+        {
+          // Only Header supports `theme`. `dark` keeps the default header style.
+          [`${suffixedCls}-light`]: suffixCls === 'header' && theme === 'light',
+        },
         className,
         rootClassName,
         hashId,
@@ -142,7 +161,7 @@ const Layout = generator({
   displayName: 'Layout',
 })(BasicLayout);
 
-const Header = generator({
+const Header = generator<HeaderProps>({
   suffixCls: 'header',
   tagName: 'header',
   displayName: 'Header',

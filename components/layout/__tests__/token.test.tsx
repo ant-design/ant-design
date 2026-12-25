@@ -1,4 +1,5 @@
 import React from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 
 import Layout from '..';
 import { render } from '../../../tests/utils';
@@ -87,5 +88,33 @@ describe('Layout.Token', () => {
     expect(container.querySelector('.ant-menu')).toHaveStyle({
       '--ant-menu-item-bg': '#00FF00',
     });
+  });
+
+  it('lightHeaderBg should work', () => {
+    const { container } = render(
+      <ConfigProvider theme={{ components: { Layout: { lightHeaderBg: '#FF0000' } } }}>
+        <Layout>
+          <Header theme="light">Header</Header>
+        </Layout>
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-layout')).toHaveStyle({
+      '--ant-layout-light-header-bg': '#FF0000',
+    });
+  });
+
+  it('light Header should use lightHeaderBg as background', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Header theme="light">Header</Header>
+      </StyleProvider>,
+    );
+
+    const styleText = extractStyle(cache, { plain: true });
+    expect(styleText).toContain(
+      '.ant-layout-header-light{background:var(--ant-layout-light-header-bg);}',
+    );
   });
 });
