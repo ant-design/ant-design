@@ -163,6 +163,7 @@ jobs:
           body: |
             ${{ steps.report.outputs.content }}
             <!-- VISUAL_DIFF_REGRESSION_HOOK -->
+          comment-auth: 'github-actions[bot]'
           body-include: <!-- VISUAL_DIFF_REGRESSION_HOOK -->
           number: ${{ steps.pr.outputs.id }}
 
@@ -180,6 +181,7 @@ jobs:
                 - `report upload` status: ${{ steps.report.outcome }}
                 - workflow url: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
             <!-- VISUAL_DIFF_REGRESSION_HOOK -->
+          comment-auth: 'github-actions[bot]'
           body-include: <!-- VISUAL_DIFF_REGRESSION_HOOK -->
           number: ${{ steps.pr.outputs.id }}
 
