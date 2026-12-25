@@ -324,7 +324,6 @@ Provide linkage between forms. If a sub form with `name` prop update, it will au
 | isFieldsValidating | Check whether the fields are validating | (nameList?: [NamePath](#namepath)\[]) => boolean |  |
 | isFieldTouched | Check if a field has been operated | (name: [NamePath](#namepath)) => boolean |  |
 | isFieldValidating | Check field if is in validating | (name: [NamePath](#namepath)) => boolean |  |
-| nativeElement | Get the native form element | HTMLElement | 5.17.3 |
 | resetFields | Reset fields to `initialValues` | (fields?: [NamePath](#namepath)\[]) => void |  |
 | scrollToField | Scroll to field position | (name: [NamePath](#namepath), options: [ScrollOptions](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) \| { focus: boolean }) => void | focus: 5.24.0 |
 | setFields | Set fields status | (fields: [FieldData](#fielddata)\[]) => void |  |
@@ -332,6 +331,8 @@ Provide linkage between forms. If a sub form with `name` prop update, it will au
 | setFieldsValue | Set fields value(Will directly pass to form store and **reset validation message**. If you do not want to modify passed object, please clone first). Use `setFieldValue` instead if you want to only config single value in Form.List | (values) => void |  |
 | submit | Submit the form. It's the same as clicking the `submit` button | () => void |  |
 | validateFields | Validate fields. Use `recursive` to validate all the field in the path | (nameList?: [NamePath](#namepath)\[], config?: [ValidateConfig](#validatefields)) => Promise |  |
+
+> Note: the `Form` component supports accessing the native form element via ref, e.g. `const formRef = useRef<GetRef<typeof Form>>(null)`, then `formRef.current?.nativeElement`. It is available since `5.18.0` and absent when `component` is `false`.
 
 #### validateFields
 

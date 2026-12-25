@@ -323,7 +323,6 @@ Form.List 渲染表单相关操作函数。
 | isFieldsValidating | 检查一组字段是否正在校验 | (nameList?: [NamePath](#namepath)\[]) => boolean |  |
 | isFieldTouched | 检查对应字段是否被用户操作过 | (name: [NamePath](#namepath)) => boolean |  |
 | isFieldValidating | 检查对应字段是否正在校验 | (name: [NamePath](#namepath)) => boolean |  |
-| nativeElement | 获取原生 form 元素 | HTMLElement | 5.17.3 |
 | resetFields | 重置一组字段到 `initialValues` | (fields?: [NamePath](#namepath)\[]) => void |  |
 | scrollToField | 滚动到对应字段位置 | (name: [NamePath](#namepath), options: [ScrollOptions](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) \| { focus: boolean }) => void | focus: 5.24.0 |
 | setFields | 设置一组字段状态 | (fields: [FieldData](#fielddata)\[]) => void |  |
@@ -331,6 +330,8 @@ Form.List 渲染表单相关操作函数。
 | setFieldsValue | 设置表单的值（该值将直接传入 form store 中并且**重置错误信息**。如果你不希望传入对象被修改，请克隆后传入）。如果你只想修改 Form.List 中单项值，请通过 `setFieldValue` 进行指定 | (values) => void |  |
 | submit | 提交表单，与点击 `submit` 按钮效果相同 | () => void |  |
 | validateFields | 触发表单验证，设置 `recursive` 时会递归校验所有包含的路径 | (nameList?: [NamePath](#namepath)\[], config?: [ValidateConfig](#validatefields)) => Promise |  |
+
+> 注意：`Form` 组件支持通过 ref 获取原生 form 元素，例如 `const formRef = useRef<GetRef<typeof Form>>(null)`，然后通过 `formRef.current?.nativeElement` 访问。该值自 `5.18.0` 版本开始提供，且在 `component` 为 `false` 时不存在。
 
 #### validateFields
 
