@@ -2,6 +2,7 @@ import * as React from 'react';
 import { toArray } from '@rc-component/util';
 import { clsx } from 'clsx';
 
+import { isNumber } from '../_util/is';
 import { cloneElement } from '../_util/reactNode';
 import { devUseWarning } from '../_util/warning';
 import { ConfigContext } from '../config-provider';
@@ -114,11 +115,11 @@ const AvatarGroup = React.forwardRef<AvatarGroupRef, AvatarGroupProps>((props, r
     nativeElement: nativeElementRef.current!,
   }));
 
-  const mergeCount = max?.count || maxCount;
+  const mergeCount = max?.count ?? maxCount;
   const numOfChildren = childrenWithProps.length;
 
   let childrenToRender = childrenWithProps;
-  if (mergeCount && mergeCount < numOfChildren) {
+  if (isNumber(mergeCount) && mergeCount < numOfChildren) {
     const childrenShow = childrenWithProps.slice(0, mergeCount);
     const childrenHidden = childrenWithProps.slice(mergeCount, numOfChildren);
 
