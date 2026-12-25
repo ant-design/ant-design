@@ -691,7 +691,38 @@ describe('Form', () => {
       );
     });
 
-    it('should select a hidden field inserted before an existing invalid field', async () => {
+    it('should focus the visible field when a hidden invalid field is inserted before it', async () => {
+      const renderForm = (insert: boolean) => (
+        <Form scrollToFirstError={{ focus: true }}>
+          {insert && (
+            <Form.Item name="inserted" hidden rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          )}
+          <Form.Item name="hidden" hidden rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+          <Form.Item name="visible" rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+        </Form>
+      );
+
+      const { container, rerender } = render(renderForm(false));
+      rerender(renderForm(true));
+      const visible = container.querySelector('#visible')!;
+      // jsdom does not compute layout.
+      Object.defineProperty(visible, 'offsetParent', { value: container });
+
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(visible, expect.any(Object));
+      expect(visible).toHaveFocus();
+    });
+
+    it('should fall back to DOM order when all invalid fields are hidden', async () => {
       const onFinishFailed = jest.fn();
       const renderForm = (showHidden: boolean) => (
         <Form scrollToFirstError onFinishFailed={onFinishFailed}>
@@ -700,7 +731,7 @@ describe('Form', () => {
               <input />
             </Form.Item>
           )}
-          <Form.Item name="visible" rules={[{ required: true }]}>
+          <Form.Item name="existing" hidden rules={[{ required: true }]}>
             <input />
           </Form.Item>
         </Form>
@@ -712,7 +743,7 @@ describe('Form', () => {
       await waitFakeTimer();
 
       expect(onFinishFailed.mock.calls[0][0].errorFields).toMatchObject([
-        { name: ['visible'] },
+        { name: ['existing'] },
         { name: ['hidden'] },
       ]);
       expect(scrollIntoView).toHaveBeenCalledTimes(1);
