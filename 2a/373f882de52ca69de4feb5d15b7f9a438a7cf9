@@ -1,0 +1,27 @@
+.dumi/theme/layouts/GlobalLayout.tsx
+  s_6fa78f282fbb01::t_c372f4a3cb4fed 17,61,274-276
+.dumi/theme/builtins/DemoWrapper/index.tsx
+  s_6fa78f282fbb01::t_c372f4a3cb4fed 65,68-75,106,111-115
+  s_6fa78f282fbb01::t_64b55fe9b5843a 13-14,18-19,66-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "2a373f882de52ca69de4feb5d15b7f9a438a7cf9",
+  "prompts": {},
+  "sessions": {
+    "s_6fa78f282fbb01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a894-92e7-74e0-831c-666e2b0b6b94",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_64b55fe9b5843a": 6,
+    "t_b723c00bda90d7": 6,
+    "t_c372f4a3cb4fed": 6
+  }
+}
