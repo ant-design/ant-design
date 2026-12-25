@@ -5,8 +5,10 @@ import { Button, Col, ConfigProvider, Flex, Popover, Row, Tag, theme, Typography
 import { createStaticStyles } from 'antd-style';
 import { clsx } from 'clsx';
 import Prism from 'prismjs';
+
 import 'prismjs/components/prism-jsx';
 
+import ClientOnly from './ClientOnly';
 import Markers from './Markers';
 
 export interface SemanticPreviewInjectionProps {
@@ -124,6 +126,8 @@ export interface SemanticPreviewProps {
   padding?: false;
   style?: React.CSSProperties;
   motion?: boolean;
+  /** Defer previews with open portals until their containers are mounted. */
+  clientOnly?: boolean;
 }
 
 const SemanticPreview: React.FC<SemanticPreviewProps> = (props) => {
@@ -136,6 +140,7 @@ const SemanticPreview: React.FC<SemanticPreviewProps> = (props) => {
     componentName = 'Component',
     itemsAPI,
     motion = false,
+    clientOnly,
   } = props;
   const { token } = theme.useToken();
 
@@ -187,7 +192,9 @@ const SemanticPreview: React.FC<SemanticPreviewProps> = (props) => {
           style={style}
         >
           <ConfigProvider theme={{ token: { motion } }}>
-            <SemanticActiveContext value={mergedSemantic}>{cloneNode}</SemanticActiveContext>
+            <SemanticActiveContext value={mergedSemantic}>
+              {clientOnly ? <ClientOnly>{cloneNode}</ClientOnly> : cloneNode}
+            </SemanticActiveContext>
           </ConfigProvider>
         </Col>
         <Col span={8}>

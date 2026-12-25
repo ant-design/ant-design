@@ -47,6 +47,7 @@ const App: React.FC = () => {
   const [locale] = useLocale(locales);
   return (
     <SemanticPreview
+      clientOnly
       componentName="Popconfirm"
       semantics={[
         { name: 'root', desc: locale.root },

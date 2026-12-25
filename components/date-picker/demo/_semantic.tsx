@@ -95,6 +95,7 @@ export const PickerSemanticTemplate: React.FC<Readonly<PickerSemanticTemplatePro
 
   return (
     <SemanticPreview
+      clientOnly
       componentName={type === 'Single' ? singleComponent[0] : multipleComponent[0]}
       semantics={[
         { name: 'root', desc: locale.root },

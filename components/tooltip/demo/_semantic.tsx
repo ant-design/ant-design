@@ -42,6 +42,7 @@ const App: React.FC = () => {
   const [locale] = useLocale(locales);
   return (
     <SemanticPreview
+      clientOnly
       componentName="Tooltip"
       semantics={[
         { name: 'root', desc: locale.root },

@@ -59,6 +59,7 @@ const App: React.FC = () => {
   const [locale] = useLocale(locales);
   return (
     <SemanticPreview
+      clientOnly
       componentName="Modal"
       semantics={[
         { name: 'root', desc: locale.root, version: '6.0.0' },
