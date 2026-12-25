@@ -184,6 +184,7 @@
     "@inquirer/prompts": "^10.0.0",
     "@jest/test-sequencer": "30.5.2",
     "@madccc/duplicate-package-checker-webpack-plugin": "^1.0.0",
+    "@mermaid-js/plugin-html-labels": "^13.0.0",
     "@microflash/rehype-figure": "^2.1.4",
     "@npmcli/run-script": "^11.0.0",
     "@octokit/rest": "^22.0.1",
