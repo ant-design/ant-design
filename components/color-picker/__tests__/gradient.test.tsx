@@ -515,6 +515,12 @@ describe('ColorPicker gradient with fewer stops', () => {
       expect.anything(),
       'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(255,255,255) 100%)',
     );
+
+    // Keep the second stop selected when the third one is back
+    rerender(<ColorPicker open mode="gradient" value={threeStops} onChange={onChange} />);
+    expect(container.querySelectorAll(handleSelector)[1]).toHaveClass(
+      'ant-color-picker-slider-handle-active',
+    );
   });
 
   it('can select and edit the second stop after clearing', () => {
