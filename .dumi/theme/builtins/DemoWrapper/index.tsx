@@ -16,7 +16,6 @@ const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
   const { showDebug, setShowDebug } = React.use(DemoContext);
   const { frontmatter } = useRouteMeta();
   const defaultCols = frontmatter.demo?.cols || 1;
-  // A synchronous breakpoint update can replace hydrating demos with their fallbacks.
   const narrow = useIsMobile(defaultCols > 1 ? multiColumnMinWidth : null);
   const cols = React.useDeferredValue(narrow) ? 1 : defaultCols;
 
@@ -54,6 +53,28 @@ const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
         });
       }, []),
     [expandAll, items, showDebug],
+  );
+
+  // Keep the Suspense boundaries intact until the deferred column count changes.
+  const demoGrid = React.useMemo(
+    () => (
+      <Flex data-dumi-demo-grid style={{ columnGap: 16 }}>
+        {Array.from({ length: Math.min(cols, demos.length) }, (_, column) => (
+          <section key={column} style={{ flex: 1, minWidth: 0 }}>
+            {demos.map((item, index) =>
+              index % cols === column ? (
+                <div key={item.demo.id} style={{ order: index }}>
+                  <Suspense fallback={<DemoFallback />}>
+                    <DumiDemo {...item} />
+                  </Suspense>
+                </div>
+              ) : null,
+            )}
+          </section>
+        ))}
+      </Flex>
+    ),
+    [cols, demos],
   );
 
   return (
@@ -104,21 +125,7 @@ const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
           />
         </Tooltip>
       </span>
-      <Flex data-dumi-demo-grid style={{ columnGap: 16 }}>
-        {Array.from({ length: Math.min(cols, demos.length) }, (_, column) => (
-          <section key={column} style={{ flex: 1, minWidth: 0 }}>
-            {demos.map((item, index) =>
-              index % cols === column ? (
-                <div key={item.demo.id} style={{ order: index }}>
-                  <Suspense fallback={<DemoFallback />}>
-                    <DumiDemo {...item} />
-                  </Suspense>
-                </div>
-              ) : null,
-            )}
-          </section>
-        ))}
-      </Flex>
+      {demoGrid}
     </div>
   );
 };
