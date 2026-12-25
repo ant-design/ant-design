@@ -6,7 +6,7 @@ import {
   expectSemanticRootStylePriority,
   semanticRootStylePriority,
 } from '../../../tests/shared/semanticStylePriority';
-import { render } from '../../../tests/utils';
+import { fireEvent, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 describe('Tag.Semantic', () => {
@@ -237,6 +237,39 @@ describe('Tag.Semantic', () => {
       expect(item).toHaveStyle({ borderRadius: '4px', fontWeight: 700 });
     });
   });
+
+  it('checkableTagGroup should receive the inherited disabled', () => {
+    const onChange = jest.fn();
+    const renderGroup = (disabled?: boolean) => (
+      <ConfigProvider componentDisabled>
+        <Tag.CheckableTagGroup
+          disabled={disabled}
+          options={['Bamboo']}
+          onChange={onChange}
+          classNames={({ props }) => ({ root: `root-${props.disabled}` })}
+          styles={({ props }) => ({ item: { opacity: props.disabled ? 0.5 : 1 } })}
+        />
+      </ConfigProvider>
+    );
+
+    const { container, rerender } = render(renderGroup());
+    const group = container.querySelector('.ant-tag-checkable-group')!;
+    const item = container.querySelector('.ant-tag-checkable')!;
+
+    expect(group).toHaveClass('root-true', 'ant-tag-checkable-group-disabled');
+    expect(item).toHaveStyle({ opacity: 0.5 });
+    fireEvent.click(item);
+    expect(onChange).not.toHaveBeenCalled();
+
+    // `disabled` on the group wins over the inherited one
+    rerender(renderGroup(false));
+    expect(group).toHaveClass('root-false');
+    expect(group).not.toHaveClass('ant-tag-checkable-group-disabled');
+    expect(item).toHaveStyle({ opacity: 1 });
+    fireEvent.click(item);
+    expect(onChange).toHaveBeenCalledWith('Bamboo');
+  });
+
   it('checkableTagGroup should follow root style priority', () => {
     const { container } = render(
       <ConfigProvider
