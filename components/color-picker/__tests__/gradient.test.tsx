@@ -3,7 +3,7 @@ import { spyElementPrototypes } from '@rc-component/util';
 import { render } from '@testing-library/react';
 
 import { resetWarned } from '../../_util/warning';
-import { createEvent, fireEvent } from '../../../tests/utils';
+import { act, createEvent, fireEvent } from '../../../tests/utils';
 import { AggregationColor } from '../color';
 import ColorPicker from '../ColorPicker';
 
@@ -256,6 +256,41 @@ describe('ColorPicker.gradient', () => {
       expect.anything(),
       'linear-gradient(90deg, rgb(0,255,0) 50%, rgb(0,15,240) 80%)',
     );
+  });
+
+  it('keeps the dragged color selected when it is dragged out and back', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <ColorPicker
+        mode="gradient"
+        defaultValue={[
+          { color: '#FF0000', percent: 0 },
+          { color: '#00FF00', percent: 50 },
+          { color: '#0000FF', percent: 100 },
+        ]}
+        open
+        onChange={onChange}
+      />,
+    );
+    const getHandles = () =>
+      container.querySelectorAll<HTMLElement>('.ant-color-picker-gradient-slider [role="slider"]');
+
+    doMouseDown(container, 100, getHandles()[2], true);
+    // Move the real focus like a browser does, so releasing does not focus it again
+    act(() => {
+      getHandles()[2].focus();
+    });
+
+    // Drag out
+    doMouseMove(9999);
+    expect(onChange.mock.lastCall![0].getColors()).toHaveLength(2);
+
+    // Drag back
+    doMouseMove(90);
+    fireEvent.mouseUp(document);
+
+    expect(getHandles()).toHaveLength(3);
+    expect(getHandles()[2]).toHaveClass('ant-color-picker-slider-handle-active');
   });
 
   it('invalid not crash', async () => {
