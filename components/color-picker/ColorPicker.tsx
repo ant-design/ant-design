@@ -199,6 +199,11 @@ const ColorPicker: CompoundedComponent = (props) => {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [gradientDragging, setGradientDragging] = React.useState(false);
 
+  // The panel can be unmounted during a drag, then the end of the drag is never reported.
+  if (gradientDragging && !popupOpen) {
+    setGradientDragging(false);
+  }
+
   // The color can be replaced by one with fewer stops, e.g. from presets.
   // A cleared color is still displayed as 2 stops.
   // Skip while dragging, since a stop dragged out can still be dragged back.

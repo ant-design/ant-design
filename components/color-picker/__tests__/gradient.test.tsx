@@ -4,6 +4,7 @@ import { render } from '@testing-library/react';
 
 import { resetWarned } from '../../_util/warning';
 import { act, createEvent, fireEvent } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import { AggregationColor } from '../color';
 import ColorPicker from '../ColorPicker';
 
@@ -291,6 +292,55 @@ describe('ColorPicker.gradient', () => {
 
     expect(getHandles()).toHaveLength(3);
     expect(getHandles()[2]).toHaveClass('ant-color-picker-slider-handle-active');
+  });
+
+  it('can edit after the popup is destroyed during a drag', () => {
+    const threeColors = [
+      { color: '#FF0000', percent: 0 },
+      { color: '#00FF00', percent: 50 },
+      { color: '#0000FF', percent: 100 },
+    ];
+    const twoColors = [threeColors[0], threeColors[2]];
+    const onChange = jest.fn();
+    const getPicker = (open: boolean, value: typeof threeColors) => (
+      <ConfigProvider theme={{ token: { motion: false } }}>
+        <ColorPicker
+          mode="gradient"
+          destroyOnHidden
+          open={open}
+          value={value}
+          onChange={onChange}
+        />
+      </ConfigProvider>
+    );
+    const { container, rerender } = render(getPicker(true, threeColors));
+    const slider = '.ant-color-picker-gradient-slider';
+
+    doMouseDown(
+      container,
+      100,
+      container.querySelectorAll<HTMLElement>(`${slider} [role="slider"]`)[2],
+      true,
+    );
+
+    // Release after the panel is gone
+    rerender(getPicker(false, threeColors));
+    act(() => {
+      jest.runAllTimers();
+    });
+    expect(container.querySelector(slider)).toBeFalsy();
+    fireEvent.mouseUp(document);
+
+    rerender(getPicker(false, twoColors));
+    rerender(getPicker(true, twoColors));
+
+    fireEvent.change(container.querySelector('.ant-color-picker-hex-input input')!, {
+      target: { value: 'ffffff' },
+    });
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.anything(),
+      'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(255,255,255) 100%)',
+    );
   });
 
   it('invalid not crash', async () => {
