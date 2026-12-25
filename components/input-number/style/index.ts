@@ -349,14 +349,29 @@ const genInputNumberStyles: GenerateStyle<InputNumberToken> = (token) => {
         },
 
         [`&-mode-input:not(${componentCls}-without-controls)`]: {
-          [`${componentCls}-suffix`]: {
-            marginInlineEnd: token.handleVisibleWidth,
-          },
+          [varName('actions-width')]: unit(token.handleVisibleWidth),
 
           [`&:hover, &${componentCls}-focused`]: {
-            [`${componentCls}-suffix`]: {
-              marginInlineEnd: token.handleWidth,
-            },
+            [varName('actions-width')]: unit(token.handleWidth),
+          },
+
+          [`${componentCls}-suffix`]: {
+            marginInlineEnd: varRef('actions-width'),
+          },
+        },
+
+        // Reserve space for the digits and stepper before the suffix moves on hover or focus.
+        '&-auto-width': {
+          minWidth: 'min-content',
+
+          [`> ${componentCls}-input`]: {
+            flex: 'auto',
+            width: token
+              .calc('4ch')
+              .add(token.handleWidth)
+              .sub(varRef('actions-width', '0px'))
+              .equal(),
+            transitionTimingFunction: 'ease',
           },
         },
       },
