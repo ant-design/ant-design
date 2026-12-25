@@ -1,0 +1,42 @@
+.github/workflows/pr-contributor-welcome.yml
+  s_54ad4eb6b848cb::t_519755c72d54b5 56
+.github/workflows/visual-regression-diff-start.yml
+  s_54ad4eb6b848cb::t_519755c72d54b5 42
+.github/workflows/preview-start.yml
+  s_54ad4eb6b848cb::t_519755c72d54b5 35
+.github/workflows/visual-regression-diff-finish.yml
+  s_54ad4eb6b848cb::t_519755c72d54b5 166,184
+.github/workflows/verify-files-modify.yml
+  s_54ad4eb6b848cb::t_6bb7c75ced0320 18-19,22-25,27,29-43,50-80
+  s_54ad4eb6b848cb::t_30422ad119b6f0 44-49
+.github/WORKFLOWS_SECURITY.md
+  s_54ad4eb6b848cb::t_aab0b03dfda0f6 90,108
+.github/workflows/preview-deploy.yml
+  s_54ad4eb6b848cb::t_519755c72d54b5 130,143
+.github/workflows/pr-open-check.yml
+  s_54ad4eb6b848cb::t_30422ad119b6f0 68-72
+  s_54ad4eb6b848cb::t_ae6a31ba0a46f3 36,39-42,54-67,73-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ee0b1f117ac5f7a4d336d120c7823a06dfa5641e",
+  "prompts": {},
+  "sessions": {
+    "s_54ad4eb6b848cb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a72f-848e-7c83-aeea-06e52d7e1f7c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "二货机器人 <smith3816@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_30422ad119b6f0": 2,
+    "t_519755c72d54b5": 2,
+    "t_6bb7c75ced0320": 2,
+    "t_aab0b03dfda0f6": 2,
+    "t_ae6a31ba0a46f3": 2
+  }
+}

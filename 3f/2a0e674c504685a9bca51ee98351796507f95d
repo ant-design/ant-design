@@ -1,0 +1,24 @@
+CHANGELOG.en-US.md
+  s_45c1bcd4f33285::t_725fffc7e4257e 54
+CHANGELOG.zh-CN.md
+  s_45c1bcd4f33285::t_725fffc7e4257e 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "3f2a0e674c504685a9bca51ee98351796507f95d",
+  "prompts": {},
+  "sessions": {
+    "s_45c1bcd4f33285": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a74f-432e-7ce2-9f5e-47a4682c53cd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "PeachScript <scdzwyxst@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_725fffc7e4257e": 7
+  }
+}

@@ -1,0 +1,24 @@
+components/table/__tests__/Table.filterData.test.ts
+  s_4813cc0104146f::t_872ec356e3a671 1,4-18
+components/table/hooks/useFilter/FilterDropdown.tsx
+  s_4813cc0104146f::t_872ec356e3a671 46-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "c5cbd9cd64af672a412579b0e7a1cd49551b016f",
+  "prompts": {},
+  "sessions": {
+    "s_4813cc0104146f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b83-a1db-7f50-a07f-bcb383911f88",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_872ec356e3a671": 3
+  }
+}

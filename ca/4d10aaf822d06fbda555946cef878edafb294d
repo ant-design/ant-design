@@ -1,0 +1,26 @@
+components/avatar/Avatar.tsx
+  s_4813cc0104146f::t_872ec356e3a671 121,123
+components/avatar/__tests__/Avatar.test.tsx
+  s_4813cc0104146f::t_872ec356e3a671 183-185,187,189,192-199
+  s_4813cc0104146f::t_d72cd8ead45902 186,188,190-191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "ca4d10aaf822d06fbda555946cef878edafb294d",
+  "prompts": {},
+  "sessions": {
+    "s_4813cc0104146f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b83-a1db-7f50-a07f-bcb383911f88",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_872ec356e3a671": 3,
+    "t_d72cd8ead45902": 3
+  }
+}

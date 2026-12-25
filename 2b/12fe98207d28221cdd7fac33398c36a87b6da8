@@ -1,0 +1,22 @@
+.size-limit.ts
+  s_4813cc0104146f::t_858eac98addc53 120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "2b12fe98207d28221cdd7fac33398c36a87b6da8",
+  "prompts": {},
+  "sessions": {
+    "s_4813cc0104146f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b83-a1db-7f50-a07f-bcb383911f88",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_858eac98addc53": 9
+  }
+}

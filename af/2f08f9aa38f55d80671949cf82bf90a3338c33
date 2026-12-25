@@ -1,0 +1,41 @@
+.dumi/theme/plugins/static-render.ts
+  s_6fa78f282fbb01::t_3917e79f94b072 1-17
+.dumi/hooks/useIsMobile.ts
+  s_6fa78f282fbb01::t_6f5fccea3b2e97 3,8
+.dumi/theme/plugins/build-assets.ts
+  s_6fa78f282fbb01::t_63459f1a431888 127
+  s_6fa78f282fbb01::t_3917e79f94b072 121-125,128-131
+  s_6fa78f282fbb01::t_11866382efb659 126
+.dumi/theme/layouts/GlobalLayout.tsx
+  s_6fa78f282fbb01::t_6f5fccea3b2e97 252-253,270
+.dumi/theme/builtins/DemoWrapper/index.tsx
+  s_6fa78f282fbb01::t_6f5fccea3b2e97 4-6,8,15-18,93-105
+scripts/check-site.ts
+  s_6fa78f282fbb01::t_85ab76eeede077 67-68
+.dumi/theme/slots/Sidebar/index.tsx
+  s_6fa78f282fbb01::t_8a4b4d71a45c7c 147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "af2f08f9aa38f55d80671949cf82bf90a3338c33",
+  "prompts": {},
+  "sessions": {
+    "s_6fa78f282fbb01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a894-92e7-74e0-831c-666e2b0b6b94",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_11866382efb659": 1,
+    "t_3917e79f94b072": 1,
+    "t_63459f1a431888": 1,
+    "t_6f5fccea3b2e97": 1,
+    "t_85ab76eeede077": 1,
+    "t_8a4b4d71a45c7c": 1
+  }
+}
