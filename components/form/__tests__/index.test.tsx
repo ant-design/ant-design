@@ -691,21 +691,30 @@ describe('Form', () => {
       );
     });
 
-    it('should include hidden fields in DOM order', async () => {
-      const { container } = render(
-        <Form scrollToFirstError>
-          <Form.Item name="hidden" hidden rules={[{ required: true }]}>
-            <input />
-          </Form.Item>
+    it('should select a hidden field inserted before an existing invalid field', async () => {
+      const onFinishFailed = jest.fn();
+      const renderForm = (showHidden: boolean) => (
+        <Form scrollToFirstError onFinishFailed={onFinishFailed}>
+          {showHidden && (
+            <Form.Item name="hidden" hidden rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          )}
           <Form.Item name="visible" rules={[{ required: true }]}>
             <input />
           </Form.Item>
-        </Form>,
+        </Form>
       );
 
+      const { container, rerender } = render(renderForm(false));
+      rerender(renderForm(true));
       fireEvent.submit(container.querySelector('form')!);
       await waitFakeTimer();
 
+      expect(onFinishFailed.mock.calls[0][0].errorFields).toMatchObject([
+        { name: ['visible'] },
+        { name: ['hidden'] },
+      ]);
       expect(scrollIntoView).toHaveBeenCalledTimes(1);
       expect(scrollIntoView).toHaveBeenCalledWith(
         container.querySelector('#hidden'),
@@ -720,6 +729,7 @@ describe('Form', () => {
         expected: 'local',
       },
       {
+        // Nodes in different documents have no shared DOM order, so keep the first candidate.
         target: 'another document',
         createHolder: () => document.implementation.createHTMLDocument().body,
         expected: 'portal',
