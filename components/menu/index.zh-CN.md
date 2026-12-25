@@ -77,6 +77,13 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*Vn4XSqJFAxcAAA
 
 > 更多属性查看 [@rc-component/menu](https://github.com/react-component/menu#api)
 
+#### Menu Methods
+
+| 名称 | 说明 | 参数 | 版本 |
+| --- | --- | --- | --- |
+| focus | 获取焦点 | (options?: FocusOptions) |  |
+| menu | Menu 实例，包含 `list`、`findItem` 等成员 | - |  |
+
 ### ItemType
 
 > type ItemType = [MenuItemType](#menuitemtype) | [SubMenuType](#submenutype) | [MenuItemGroupType](#menuitemgrouptype) | [MenuDividerType](#menudividertype);

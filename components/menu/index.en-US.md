@@ -76,6 +76,13 @@ Common props ref：[Common props](/docs/react/common-props)
 
 > More options in [@rc-component/menu](https://github.com/react-component/menu#api)
 
+#### Menu Methods
+
+| Name | Description | Parameters | Version |
+| --- | --- | --- | --- |
+| focus | Get focus | (options?: FocusOptions) |  |
+| menu | Menu instance, provides members like `list` and `findItem` | - |  |
+
 ### ItemType
 
 > type ItemType = [MenuItemType](#menuitemtype) | [SubMenuType](#submenutype) | [MenuItemGroupType](#menuitemgrouptype) | [MenuDividerType](#menudividertype);
