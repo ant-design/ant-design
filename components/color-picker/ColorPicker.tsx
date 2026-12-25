@@ -199,6 +199,11 @@ const ColorPicker: CompoundedComponent = (props) => {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [gradientDragging, setGradientDragging] = React.useState(false);
 
+  // The color can be replaced by one with fewer stops, e.g. from presets.
+  // A cleared color is still displayed as 2 stops.
+  const stopCount = mergedColor.cleared ? 2 : mergedColor.getColors().length;
+  const mergedActiveIndex = Math.min(activeIndex, stopCount - 1);
+
   // Mode change should also trigger color change
   const onInternalModeChange = (newMode: ModeType) => {
     setModeState(newMode);
@@ -311,7 +316,7 @@ const ColorPicker: CompoundedComponent = (props) => {
             onChange={onInternalChange}
             onChangeComplete={onInternalChangeComplete}
             onClear={onClear}
-            activeIndex={activeIndex}
+            activeIndex={mergedActiveIndex}
             onActive={setActiveIndex}
             gradientDragging={gradientDragging}
             onGradientDragging={setGradientDragging}
@@ -323,7 +328,7 @@ const ColorPicker: CompoundedComponent = (props) => {
     >
       {children || (
         <ColorTrigger
-          activeIndex={popupOpen ? activeIndex : -1}
+          activeIndex={popupOpen ? mergedActiveIndex : -1}
           open={popupOpen}
           className={mergedCls}
           classNames={mergedClassNames}
