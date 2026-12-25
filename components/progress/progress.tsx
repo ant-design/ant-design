@@ -185,6 +185,12 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
   // ========================= Info =========================
   const isLineType = type === 'line';
   const isPureLineType = isLineType && !steps;
+  const hasCircleStatusIcon =
+    showInfo &&
+    !isLineType &&
+    !format &&
+    infoPosition !== 'inner' &&
+    (progressStatus === 'exception' || progressStatus === 'success');
   const progressInfo = React.useMemo<React.ReactNode>(() => {
     if (!showInfo) {
       return null;
@@ -320,6 +326,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
     {
       [`${prefixCls}-${(type === 'dashboard' && 'circle') || type}`]: type !== 'line',
       [`${prefixCls}-inline-circle`]: type === 'circle' && getSize(size, 'circle')[0] <= 20,
+      [`${prefixCls}-circle-status-icon`]: hasCircleStatusIcon,
       [`${prefixCls}-line`]: isPureLineType,
       [`${prefixCls}-line-align-${infoAlign}`]: isPureLineType,
       [`${prefixCls}-line-position-${infoPosition}`]: isPureLineType,

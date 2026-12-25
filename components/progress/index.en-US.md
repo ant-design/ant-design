@@ -35,6 +35,7 @@ If it will take a long time to complete an operation, you can use `Progress` to 
 <code src="./demo/size.tsx">Progress size</code>
 <code src="./demo/info-position.tsx" version="5.18.0">Change progress value position</code>
 <code src="./demo/style-class.tsx" version="6.0.0">Custom semantic dom styling</code>
+<code src="./demo/status-icon.tsx" debug>Status icon</code>
 
 ## API
 

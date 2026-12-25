@@ -483,4 +483,26 @@ describe('Progress', () => {
     );
     expect(container.firstChild).toMatchSnapshot();
   });
+
+  it('should mark circle and dashboard that show a built-in status icon', () => {
+    const { container, rerender } = render(<Progress type="circle" status="exception" />);
+    const hasCls = () => !!container.querySelector('.ant-progress-circle-status-icon');
+    expect(hasCls()).toBe(true);
+
+    rerender(<Progress type="dashboard" percent={100} />);
+    expect(hasCls()).toBe(true);
+
+    // Text, custom `format` content, hidden info and line type keep the original layout
+    rerender(<Progress type="circle" percent={50} />);
+    expect(hasCls()).toBe(false);
+
+    rerender(<Progress type="circle" percent={100} format={() => 'Done'} />);
+    expect(hasCls()).toBe(false);
+
+    rerender(<Progress type="circle" percent={100} showInfo={false} />);
+    expect(hasCls()).toBe(false);
+
+    rerender(<Progress type="line" percent={100} />);
+    expect(hasCls()).toBe(false);
+  });
 });
