@@ -10,7 +10,7 @@ export interface BehaviorMapItem {
   label: string;
   targetType?: 'mvp' | 'extension';
   children?: BehaviorMapItem[];
-  link?: string;
+  demo?: string;
 }
 
 export interface BehaviorMapProps {
@@ -103,7 +103,8 @@ const BehaviorMap: React.FC<BehaviorMapProps> = ({ data }) => {
   const [locale] = useLocale(locales);
   const meta = useRouteMeta();
 
-  const mermaidCode = useMermaidCode(data);
+  const designToc = meta.tabs?.find((tab) => tab.key === 'design')?.meta.toc;
+  const mermaidCode = useMermaidCode(data, designToc);
 
   const cancelledRef = useRef<boolean>(false);
 
