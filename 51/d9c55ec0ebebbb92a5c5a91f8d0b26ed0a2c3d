@@ -1,0 +1,23 @@
+.dumi/global.less
+  s_6fa78f282fbb01::t_d03d3d957c25b1 19
+.dumi/hooks/useIsMobile.ts
+  s_6fa78f282fbb01::t_5576b65c48563b 3,5
+.dumi/theme/builtins/DemoWrapper/index.tsx
+  s_6fa78f282fbb01::t_c2f5e5f00a53b0 18-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "51d9c55ec0ebebbb92a5c5a91f8d0b26ed0a2c3d",
+  "prompts": {},
+  "sessions": {
+    "s_6fa78f282fbb01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a894-92e7-74e0-831c-666e2b0b6b94",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  }
+}
