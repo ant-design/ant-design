@@ -355,4 +355,111 @@ describe('ConfigProvider.Theme', () => {
       });
     });
   });
+
+  describe('theme token validation warning', () => {
+    it('warns in development when theme.token values have invalid types', () => {
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(
+        <ConfigProvider
+          theme={{
+            token: {
+              controlHeight: '40px' as any,
+              fontSize: '16px' as any,
+              wireframe: 'true' as any,
+            },
+          }}
+        >
+          <Button>Button</Button>
+        </ConfigProvider>,
+      );
+
+      expect(errorSpy).toHaveBeenCalledWith(
+        'Warning: [antd: ConfigProvider] Invalid type for `theme.token.controlHeight`: expected number, got string.',
+      );
+      expect(errorSpy).toHaveBeenCalledWith(
+        'Warning: [antd: ConfigProvider] Invalid type for `theme.token.fontSize`: expected number, got string.',
+      );
+      expect(errorSpy).toHaveBeenCalledWith(
+        'Warning: [antd: ConfigProvider] Invalid type for `theme.token.wireframe`: expected boolean, got string.',
+      );
+
+      errorSpy.mockRestore();
+    });
+
+    it('warns when a numeric seed token is NaN or null', () => {
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(
+        <ConfigProvider
+          theme={{
+            token: {
+              borderRadius: Number.NaN,
+              sizeUnit: null as any,
+            },
+          }}
+        >
+          <Button>Button</Button>
+        </ConfigProvider>,
+      );
+
+      expect(errorSpy).toHaveBeenCalledWith(
+        'Warning: [antd: ConfigProvider] Invalid type for `theme.token.borderRadius`: expected number, got NaN.',
+      );
+      expect(errorSpy).toHaveBeenCalledWith(
+        'Warning: [antd: ConfigProvider] Invalid type for `theme.token.sizeUnit`: expected number, got null.',
+      );
+
+      errorSpy.mockRestore();
+    });
+
+    it('does not warn for valid seed tokens, undefined values, or custom alias keys', () => {
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(
+        <ConfigProvider
+          theme={{
+            token: {
+              controlHeight: 40,
+              colorPrimary: '#1677ff',
+              wireframe: true,
+              fontSize: undefined,
+              customToken: 'anything',
+            } as any,
+          }}
+        >
+          <Button>Button</Button>
+        </ConfigProvider>,
+      );
+
+      expect(errorSpy).not.toHaveBeenCalled();
+
+      errorSpy.mockRestore();
+    });
+
+    it('does not warn in production', () => {
+      const originalEnv = process.env.NODE_ENV;
+      process.env.NODE_ENV = 'production';
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      try {
+        render(
+          <ConfigProvider
+            theme={{
+              token: {
+                controlHeight: '40px' as any,
+              },
+            }}
+          >
+            <Button>Button</Button>
+          </ConfigProvider>,
+        );
+
+        expect(errorSpy).not.toHaveBeenCalled();
+      } finally {
+        process.env.NODE_ENV = originalEnv;
+        errorSpy.mockRestore();
+      }
+    });
+  });
 });
