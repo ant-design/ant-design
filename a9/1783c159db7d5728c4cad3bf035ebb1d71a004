@@ -1,0 +1,40 @@
+components/date-picker/demo/_semantic.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 98
+components/modal/demo/_semantic.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 62
+components/tooltip/demo/_semantic.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 45
+components/mentions/demo/_semantic.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 74
+components/popover/demo/_semantic.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 50
+components/popconfirm/demo/_semantic.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 50
+.dumi/theme/common/SemanticPreview.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 8,129-130,143,196
+  s_6fa78f282fbb01::t_4b0f3c39d23652 11,195,197
+components/color-picker/demo/_semantic.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 54
+components/dropdown/demo/_semantic.tsx
+  s_6fa78f282fbb01::t_25e6252651dfbe 99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "a91783c159db7d5728c4cad3bf035ebb1d71a004",
+  "prompts": {},
+  "sessions": {
+    "s_6fa78f282fbb01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a894-92e7-74e0-831c-666e2b0b6b94",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_25e6252651dfbe": 11,
+    "t_4b0f3c39d23652": 11
+  }
+}
