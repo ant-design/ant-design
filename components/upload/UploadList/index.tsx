@@ -36,7 +36,7 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
     onRemove,
     locale,
     iconRender,
-    isImageUrl: isImgUrl = isImageUrl,
+    isImageUrl: customIsImageUrl,
     prefixCls: customizePrefixCls,
     items = [],
     showPreviewIcon = true,
@@ -55,6 +55,22 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
     styles,
   } = props;
 
+  const frozenThumbUrls = React.useRef(new WeakMap<UploadFile, string>());
+
+  const getThumbUrl = (file: UploadFile) =>
+    file.thumbUrl !== undefined ? file.thumbUrl : frozenThumbUrls.current.get(file);
+
+  const setThumbUrl = (file: UploadFile, thumbUrl: string) => {
+    if (Object.isFrozen(file)) {
+      frozenThumbUrls.current.set(file, thumbUrl);
+    } else {
+      file.thumbUrl = thumbUrl;
+    }
+  };
+
+  const isImgUrl = (file: UploadFile) =>
+    customIsImageUrl ? customIsImageUrl(file) : isImageUrl(file, getThumbUrl(file));
+
   const [, forceUpdate] = useForceUpdate();
   const [motionAppear, setMotionAppear] = React.useState(false);
   const isPictureCardOrCirle = ['picture-card', 'picture-circle'].includes(listType);
@@ -67,14 +83,14 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
     (items || []).forEach((file) => {
       if (
         !(file.originFileObj instanceof File || (file.originFileObj as any) instanceof Blob) ||
-        file.thumbUrl !== undefined
+        getThumbUrl(file) !== undefined
       ) {
         return;
       }
-      file.thumbUrl = '';
+      setThumbUrl(file, '');
       previewFile?.(file.originFileObj as File).then((previewDataUrl: string) => {
         // Need append '' to avoid dead loop
-        file.thumbUrl = previewDataUrl || '';
+        setThumbUrl(file, previewDataUrl || '');
         forceUpdate();
       });
     });
@@ -196,6 +212,7 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
             classNames={uploadListClassNames}
             styles={styles}
             file={file}
+            thumbUrl={getThumbUrl(file)}
             items={items}
             progress={progress}
             listType={listType}
