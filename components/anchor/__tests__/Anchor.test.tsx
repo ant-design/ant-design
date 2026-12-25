@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { warning } from '@rc-component/util';
-import scrollIntoView from 'scroll-into-view-if-needed';
 
 import Anchor from '..';
 import mountTest from '../../../tests/shared/mountTest';
@@ -22,7 +21,6 @@ function createDiv() {
 let idCounter = 0;
 const getHashUrl = () => `Anchor-API-${idCounter++}`;
 
-jest.mock('scroll-into-view-if-needed', () => jest.fn());
 describe('Anchor Render', () => {
   const originalMatchMedia = window.matchMedia;
   mountTest(Anchor);
@@ -33,6 +31,7 @@ describe('Anchor Render', () => {
   );
   const getClientRectsMock = jest.spyOn(HTMLHeadingElement.prototype, 'getClientRects');
   const scrollToSpy = jest.spyOn(window, 'scrollTo');
+  const scrollIntoViewSpy = jest.spyOn(HTMLElement.prototype, 'scrollIntoView');
 
   beforeAll(() => {
     jest.useFakeTimers();
@@ -47,7 +46,7 @@ describe('Anchor Render', () => {
   beforeEach(() => {
     jest.useFakeTimers();
     scrollToSpy.mockClear();
-    jest.mocked(scrollIntoView).mockClear();
+    scrollIntoViewSpy.mockClear();
   });
 
   afterEach(() => {
@@ -344,7 +343,10 @@ describe('Anchor Render', () => {
 
     await clickLink(1000);
     if (direction === 'horizontal') {
-      expect(scrollIntoView).toHaveBeenCalledWith(getByRole('link'), expect.any(Object));
+      expect(scrollIntoViewSpy).toHaveBeenCalledWith({
+        block: 'nearest',
+        inline: 'nearest',
+      });
     }
     rerender(<Anchor direction={direction} items={items} offsetTop={100} />);
     await clickLink(900);

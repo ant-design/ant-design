@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { useEvent } from '@rc-component/util';
 import { clsx } from 'clsx';
-import scrollIntoView from 'scroll-into-view-if-needed';
 
 import getScroll from '../_util/getScroll';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
@@ -218,7 +217,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
       inkStyle.left = horizontalAnchor ? `${linkNode.offsetLeft}px` : '';
       inkStyle.width = horizontalAnchor ? `${linkNode.clientWidth}px` : '';
       if (horizontalAnchor) {
-        scrollIntoView(linkNode, { scrollMode: 'if-needed', block: 'nearest' });
+        linkNode.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       }
     }
   };
