@@ -627,6 +627,7 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
                 aria-label={defaultAriaLabel}
                 {...checkboxProps}
                 checked={checked}
+                skipGroup
                 onClick={(e) => {
                   e.stopPropagation();
                   checkboxProps?.onClick?.(e);
