@@ -36,12 +36,12 @@ const BehaviorPattern: React.FC = () => {
               {
                 id: '707000085',
                 label: locale.understandTaskProgress,
-                link: 'progress-index-tab-design-demo-progress',
+                demo: 'progress',
               },
               {
                 id: '707000086',
                 label: locale.understandTaskStatus,
-                link: 'progress-index-tab-design-demo-status',
+                demo: 'status',
               },
             ],
           },
@@ -49,7 +49,7 @@ const BehaviorPattern: React.FC = () => {
             id: '200000005',
             label: locale.viewProgressDescription,
             targetType: 'extension',
-            link: 'progress-index-tab-design-demo-info',
+            demo: 'info',
           },
         ],
       }}
