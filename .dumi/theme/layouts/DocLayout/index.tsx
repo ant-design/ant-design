@@ -111,11 +111,6 @@ const DocLayout: React.FC = () => {
           data-direction={direction}
           className={clsx({ rtl: direction === 'rtl' })}
         />
-        <link
-          rel="icon"
-          sizes="144x144"
-          href="https://gw.alipayobjects.com/zos/antfincdn/UmVnt3t4T0/antd.png"
-        />
         <meta property="og:description" content={locale.description} />
         <meta property="og:type" content="website" />
         <meta
