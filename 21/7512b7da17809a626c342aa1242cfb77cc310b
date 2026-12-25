@@ -1,0 +1,22 @@
+.dumi/theme/slots/Header/index.tsx
+  s_6fa78f282fbb01::t_881752be817518 13,222-224
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "217512b7da17809a626c342aa1242cfb77cc310b",
+  "prompts": {},
+  "sessions": {
+    "s_6fa78f282fbb01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a894-92e7-74e0-831c-666e2b0b6b94",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_881752be817518": 11
+  }
+}
