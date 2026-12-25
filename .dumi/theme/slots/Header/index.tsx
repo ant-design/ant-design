@@ -10,6 +10,7 @@ import DumiSearchBar from 'dumi/theme-default/slots/SearchBar';
 import useSWR from 'swr';
 
 import versionsFile from '../../../../public/versions.json';
+import useIsMobile from '../../../hooks/useIsMobile';
 import useLocale from '../../../hooks/useLocale';
 import useLocalStorage from '../../../hooks/useLocalStorage';
 import { getBannerData } from '../../../pages/index/components/util';
@@ -218,7 +219,9 @@ const Header: React.FC = () => {
     searching: false,
   });
 
-  const { direction, isMobile, bannerVisible, updateSiteConfig } = React.use(SiteContext);
+  // The mobile menu must be usable while the page demos are still hydrating.
+  const isMobile = useIsMobile();
+  const { direction, bannerVisible, updateSiteConfig } = React.use(SiteContext);
   const pingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
   const { pathname, search } = location;
