@@ -14,6 +14,7 @@ import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
 import {
   createSearchParams,
+  useLocation,
   useOutlet,
   usePrefersColor,
   useSearchParams,
@@ -57,6 +58,7 @@ const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
 };
 
 const GlobalLayout: React.FC = () => {
+  const location = useLocation();
   const outlet = useOutlet();
   const [searchParams, setSearchParams] = useSearchParams();
   const isMobile = useIsMobile();
@@ -269,9 +271,9 @@ const GlobalLayout: React.FC = () => {
     </DarkContext>
   );
 
-  // Keep prerendered content during hydration, then let route changes commit with their anchors.
-  const initialLayout = React.useDeferredValue(activeColor ? null : layout);
-  return initialLayout ?? layout;
+  // Keep prerendered content during hydration only while we're on the same route.
+  const initial = React.useDeferredValue(activeColor ? null : { location, layout });
+  return initial?.location === location ? initial.layout : layout;
 };
 
 export default GlobalLayout;

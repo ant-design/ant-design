@@ -10,11 +10,13 @@ import useLayoutState from '../../../hooks/useLayoutState';
 import DemoContext from '../../slots/DemoContext';
 import DemoFallback from '../Previewer/DemoFallback';
 
+const multiColumnMinWidth = 1025;
+
 const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
   const { showDebug, setShowDebug } = React.use(DemoContext);
   const { frontmatter } = useRouteMeta();
-  // DumiDemoGrid reads innerWidth on first render, which mismatches the server columns.
-  const singleColumn = useIsMobile(1025);
+  // Let demos hydrate before regrouping them in keyboard order on narrow screens.
+  const singleColumn = React.useDeferredValue(useIsMobile(multiColumnMinWidth));
   const cols = singleColumn ? 1 : frontmatter.demo?.cols || 1;
 
   const [expandAll, setExpandAll] = useLayoutState(false);
@@ -60,6 +62,17 @@ const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
           :root {
             --antd-site-api-deprecated-display: ${showDebug ? 'table-row' : 'none'};
           }
+
+          /* Keep the same visual order and anchor positions before hydration. */
+          @media not all and (min-width: ${multiColumnMinWidth}px) {
+            [data-dumi-demo-grid] {
+              flex-direction: column;
+            }
+
+            [data-dumi-demo-grid] > section {
+              display: contents;
+            }
+          }
         `}
       />
       <span className="all-code-box-controls">
@@ -90,14 +103,16 @@ const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
           />
         </Tooltip>
       </span>
-      <Flex data-dumi-demo-grid gap={16}>
+      <Flex data-dumi-demo-grid style={{ columnGap: 16 }}>
         {Array.from({ length: Math.min(cols, demos.length) }, (_, column) => (
           <section key={column} style={{ flex: 1, minWidth: 0 }}>
             {demos.map((item, index) =>
               index % cols === column ? (
-                <Suspense key={item.demo.id} fallback={<DemoFallback />}>
-                  <DumiDemo {...item} />
-                </Suspense>
+                <div key={item.demo.id} style={{ order: index }}>
+                  <Suspense fallback={<DemoFallback />}>
+                    <DumiDemo {...item} />
+                  </Suspense>
+                </div>
               ) : null,
             )}
           </section>
