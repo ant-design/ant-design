@@ -564,6 +564,40 @@ describe('Modal.confirm triggers callbacks correctly', () => {
     expect($$('.ant-modal-mask')).toHaveLength(0);
   });
 
+  it('cleans up a static dialog destroyed before its first render', async () => {
+    const afterClose = jest.fn();
+    const instance = confirm({ title: 'Pending dialog', afterClose });
+    instance.update({ title: 'Updated title' });
+    instance.destroy();
+    instance.update({ title: 'Late update' });
+    instance.destroy();
+    await waitFakeTimer();
+
+    expect(destroyFns).not.toContain(instance.destroy);
+    expect(afterClose).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('.ant-modal-root')).toBeNull();
+  });
+
+  it('stays unmounted when destroyed inside a functional update before first render', async () => {
+    const afterClose = jest.fn();
+    const instance = confirm({ title: 'Initial', afterClose });
+    instance.update((prev) => {
+      instance.destroy();
+      return { ...prev, title: 'Updated' };
+    });
+
+    await act(async () => {
+      await jest.advanceTimersByTimeAsync(100);
+    });
+
+    expect(destroyFns).not.toContain(instance.destroy);
+    expect(afterClose).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('.ant-modal-root')).toBeNull();
+    expect(document.querySelector('.ant-modal')).toBeNull();
+    expect(document.body.textContent).not.toContain('Initial');
+    expect(document.body.textContent).not.toContain('Updated');
+  });
+
   it('destroyFns should reduce when instance.destroy', async () => {
     Modal.destroyAll(); // clear destroyFns
 
