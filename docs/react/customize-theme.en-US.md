@@ -244,6 +244,34 @@ const config = {
 };
 ```
 
+### Custom algorithm
+
+Use a custom algorithm when you need to adjust derived Map Tokens systematically. Call a preset
+algorithm first and spread its result, then override only the Map Tokens you need. The function
+receives Seed Tokens and returns Map Tokens:
+
+```tsx
+import { Button, ConfigProvider, theme } from 'antd';
+
+const customAlgorithm: typeof theme.defaultAlgorithm = (seed) => {
+  const mapToken = theme.defaultAlgorithm(seed);
+
+  return {
+    ...mapToken,
+    borderRadiusLG: seed.borderRadius + 4,
+  };
+};
+
+const App = () => (
+  <ConfigProvider theme={{ algorithm: customAlgorithm }}>
+    <Button>Custom radius</Button>
+  </ConfigProvider>
+);
+```
+
+Derive overrides from the seed where possible, such as `seed.borderRadius` above, so the result
+still responds to Seed Token changes.
+
 ## API
 
 ### Theme
