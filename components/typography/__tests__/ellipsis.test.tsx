@@ -1,5 +1,6 @@
 import React from 'react';
 import { spyElementPrototypes } from '@rc-component/util';
+import { flushSync } from 'react-dom';
 
 import {
   act,
@@ -312,6 +313,69 @@ describe('Typography.Ellipsis', () => {
     fireEvent.click(container.querySelector('.ant-typography-expand')!);
     expect(onExpand).toHaveBeenCalled();
     expect(container.querySelector('p')?.textContent).toBe(fullStr);
+  });
+
+  it('expand click should not trigger editable when triggerType is text', async () => {
+    const onExpand = jest.fn();
+    const onStart = jest.fn();
+    const onClick = jest.fn();
+    const ref = React.createRef<HTMLElement>();
+    const { container } = render(
+      <Base
+        ellipsis={{ expandable: true, onExpand }}
+        editable={{ triggerType: ['text'], onStart }}
+        onClick={onClick}
+        component="p"
+        ref={ref}
+      >
+        {fullStr}
+      </Base>,
+    );
+
+    triggerResize(ref.current!);
+    await waitFakeTimer();
+
+    fireEvent.click(container.querySelector('.ant-typography-expand')!);
+    expect(onExpand).toHaveBeenCalled();
+    expect(onStart).not.toHaveBeenCalled();
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('textarea')).toBeFalsy();
+  });
+
+  it('expand click should not trigger editable even if the expand icon unmounted by flushSync in onExpand', async () => {
+    const onStart = jest.fn();
+    const onClick = jest.fn();
+
+    const Demo = React.forwardRef<HTMLElement>((_, ref) => {
+      const [expanded, setExpanded] = React.useState(false);
+      return (
+        <Base
+          ellipsis={{
+            expandable: true,
+            expanded,
+            onExpand: (_e, info) => flushSync(() => setExpanded(info.expanded)),
+          }}
+          editable={{ triggerType: ['text'], onStart }}
+          onClick={onClick}
+          component="p"
+          ref={ref}
+        >
+          {fullStr}
+        </Base>
+      );
+    });
+    const ref = React.createRef<HTMLElement>();
+    const { container } = render(<Demo ref={ref} />);
+
+    triggerResize(ref.current!);
+    await waitFakeTimer();
+
+    fireEvent.click(container.querySelector('.ant-typography-expand')!);
+    // flushSync in onExpand unmounts the expand icon synchronously
+    expect(container.querySelector('.ant-typography-expand')).toBeFalsy();
+    expect(onStart).not.toHaveBeenCalled();
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('textarea')).toBeFalsy();
   });
 
   it('should collapsible work', async () => {
