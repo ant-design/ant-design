@@ -1,0 +1,39 @@
+components/pagination/design/behavior-pattern.tsx
+  s_6fa78f282fbb01::t_dc82f248d7c030 40,46,52
+.dumi/theme/layouts/GlobalLayout.tsx
+  s_6fa78f282fbb01::t_dc82f248d7c030 82,97,99-101,106
+components/progress/design/behavior-pattern.tsx
+  s_6fa78f282fbb01::t_dc82f248d7c030 39,44,52
+.dumi/theme/layouts/DocLayout/index.tsx
+  s_6fa78f282fbb01::t_dc82f248d7c030 9,41-42,65-67,69-80
+.dumi/theme/common/BehaviorMap/useMermaidCode.ts
+  s_6fa78f282fbb01::t_dc82f248d7c030 2,6,29-31,48-49
+.dumi/theme/common/BehaviorMap/BehaviorMap.tsx
+  s_6fa78f282fbb01::t_dc82f248d7c030 13,106-107
+components/alert/design/behavior-pattern.tsx
+  s_6fa78f282fbb01::t_dc82f248d7c030 39,44,52
+components/date-picker/design/behavior-pattern.tsx
+  s_6fa78f282fbb01::t_dc82f248d7c030 52,67,72,77,82,87,92,104,109,114,119,124,129,141,146,154
+components/breadcrumb/design/behavior-pattern.tsx
+  s_6fa78f282fbb01::t_dc82f248d7c030 41,46,54,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "07879dcdd0b44c63e56eb3064761459d76a3f8d2",
+  "prompts": {},
+  "sessions": {
+    "s_6fa78f282fbb01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a894-92e7-74e0-831c-666e2b0b6b94",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_c8196b81a5cbb7": 11,
+    "t_dc82f248d7c030": 11
+  }
+}
