@@ -2,7 +2,16 @@ import React from 'react';
 import { LikeOutlined, SmileOutlined } from '@ant-design/icons';
 
 import * as copyObj from '../../_util/copy';
-import { fireEvent, render, renderHook, sleep, waitFakeTimer, waitFor } from '../../../tests/utils';
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  sleep,
+  waitFakeTimer,
+  waitFor,
+} from '../../../tests/utils';
+import Typography from '..';
 import Base from '../Base';
 import useCopyClick from '../hooks/useCopyClick';
 
@@ -315,6 +324,71 @@ describe('Typography copy', () => {
     expect(spy.mock.calls[0][0]).toBe('Light');
 
     spy.mockRestore();
+  });
+
+  describe('explicit copy text', () => {
+    it.each([
+      ['literal string', ''],
+      ['synchronous resolver', (): string => ''],
+      ['asynchronous resolver', async (): Promise<string> => ''],
+    ] as const)('copies an empty %s', async (_, text) => {
+      const spy = jest.spyOn(copyObj, 'default').mockResolvedValue(true).mockClear();
+      const onCopy = jest.fn();
+      const { getByRole } = render(
+        <Typography.Text copyable={{ text, onCopy }}>Visible child</Typography.Text>,
+      );
+
+      try {
+        await act(async () => {
+          fireEvent.click(getByRole('button', { name: 'Copy' }));
+        });
+
+        expect(spy).toHaveBeenCalledTimes(1);
+        expect(spy).toHaveBeenCalledWith('', {});
+        expect(onCopy).toHaveBeenCalledTimes(1);
+        expect(getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+      } finally {
+        spy.mockRestore();
+      }
+    });
+
+    it('copies the children when text is omitted', async () => {
+      const spy = jest.spyOn(copyObj, 'default').mockResolvedValue(true).mockClear();
+      const { getByRole } = render(<Typography.Text copyable>Visible child</Typography.Text>);
+
+      try {
+        await act(async () => {
+          fireEvent.click(getByRole('button', { name: 'Copy' }));
+        });
+
+        expect(spy).toHaveBeenCalledTimes(1);
+        expect(spy).toHaveBeenCalledWith('Visible child', {});
+        expect(getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+      } finally {
+        spy.mockRestore();
+      }
+    });
+
+    it('copies an empty text supplied by a parent update', async () => {
+      const spy = jest.spyOn(copyObj, 'default').mockResolvedValue(true).mockClear();
+      const renderText = (text: string) => (
+        <Typography.Text copyable={{ text }}>Visible child</Typography.Text>
+      );
+      const { getByRole, rerender } = render(renderText('Previous text'));
+
+      try {
+        rerender(renderText(''));
+        await act(async () => {
+          fireEvent.click(getByRole('button', { name: 'Copy' }));
+        });
+
+        expect(spy).toHaveBeenCalledTimes(1);
+        expect(spy).toHaveBeenCalledWith('', {});
+        expect(getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+      } finally {
+        spy.mockRestore();
+      }
+    });
   });
 
   it('dynamic set editable', () => {
