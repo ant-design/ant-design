@@ -7,6 +7,7 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { createEvent, fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 import OTPInput from '../OTP/OTPInput';
 import ConfigProvider from '../../config-provider';
+import Form from '../../form';
 import type { OTPProps } from '../OTP';
 
 const { OTP } = Input;
@@ -319,6 +320,43 @@ describe('Input.OTP', () => {
     expect(getText(container)).toBe('EXCEED');
 
     rerender(<OTP value={null!} />);
+    expect(getText(container)).toBe('');
+  });
+
+  it('clears the cells when a controlled value is reset to undefined', () => {
+    const { container, rerender } = render(<OTP defaultValue="123456" />);
+    rerender(<OTP defaultValue="123456" />);
+    expect(getText(container)).toBe('123456');
+
+    rerender(<OTP value="BAMBOO" />);
+    expect(getText(container)).toBe('BAMBOO');
+
+    rerender(<OTP value={undefined} />);
+    expect(getText(container)).toBe('');
+  });
+
+  it('clears the cells when the form field is set to undefined', async () => {
+    const Demo = () => {
+      const [form] = Form.useForm();
+      return (
+        <Form form={form}>
+          <Form.Item name="code">
+            <OTP />
+          </Form.Item>
+          <button type="button" onClick={() => form.setFieldValue('code', undefined)}>
+            Clear
+          </button>
+        </Form>
+      );
+    };
+    const { container } = render(<Demo />);
+
+    fireEvent.input(container.querySelector('input')!, { target: { value: '123456' } });
+    await waitFakeTimer();
+    expect(getText(container)).toBe('123456');
+
+    fireEvent.click(container.querySelector('button')!);
+    await waitFakeTimer();
     expect(getText(container)).toBe('');
   });
 
