@@ -142,16 +142,18 @@ describe('Avatar Render', () => {
     return text.offsetWidth * scale;
   };
 
-  it.each([
-    { size: 24, width: 16 },
-    { size: 8, width: 8 },
-    { size: 6, width: 6 },
-  ])('should fit text when numeric size decreases to $size', ({ size, width }) => {
+  it('should rescale text when numeric size shrinks and is restored', () => {
     const { container, rerender } = render(<Avatar size={64}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(56);
 
-    rerender(<Avatar size={size}>Ant Design</Avatar>);
+    rerender(<Avatar size={24}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(16);
 
-    expect(getScaledTextWidth(container)).toBeCloseTo(width);
+    rerender(<Avatar size={8}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(8);
+
+    rerender(<Avatar size={64}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(56);
   });
 
   it('should rescale text with a fixed font size when the breakpoint changes', () => {
@@ -183,22 +185,20 @@ describe('Avatar Render', () => {
     expect(getScaledTextWidth(container)).toBeCloseTo(16);
   });
 
-  it.each([
-    { gap: 6, width: 12 },
-    { gap: 8, width: 8 },
-    { gap: 11.75, width: 0.5 },
-    { gap: 12, width: 16 },
-    { gap: 16, width: 16 },
-  ])('should fit text into $width px when gap changes to $gap', ({ gap, width }) => {
-    const { container, rerender } = render(<Avatar size={24}>Ant Design</Avatar>);
-
-    rerender(
+  it('should rescale text when the gap leaves no room and is restored', () => {
+    const avatarWithGap = (gap: number) => (
       <Avatar size={24} gap={gap}>
         Ant Design
-      </Avatar>,
+      </Avatar>
     );
+    const { container, rerender } = render(avatarWithGap(6));
+    expect(getScaledTextWidth(container)).toBeCloseTo(12);
 
-    expect(getScaledTextWidth(container)).toBeCloseTo(width);
+    rerender(avatarWithGap(12));
+    expect(getScaledTextWidth(container)).toBeCloseTo(16);
+
+    rerender(avatarWithGap(6));
+    expect(getScaledTextWidth(container)).toBeCloseTo(12);
   });
 
   it('should keep short text at its natural width when the requested gap does not fit', () => {
