@@ -1,6 +1,6 @@
 import { presetPrimaryColors } from '@ant-design/colors';
 
-import { isNumber } from '../_util/is';
+import { isNumber, isPlainObject } from '../_util/is';
 import type { CircleProps } from './Circle';
 import type { ProgressProps } from './progress';
 
@@ -75,9 +75,12 @@ export const getSize = (
       [width, height] = size === 'small' ? [60, 60] : [120, 120];
     } else if (isNumber(size)) {
       [width, height] = [size, size];
-    } else if (Array.isArray(size)) {
-      width = (size[0] ?? size[1] ?? 120) as number;
-      height = (size[0] ?? size[1] ?? 120) as number;
+    } else {
+      width = height = ((Array.isArray(size)
+        ? (size[0] ?? size[1])
+        : isPlainObject(size)
+          ? (size.width ?? size.height)
+          : undefined) ?? 120) as number;
     }
   }
   return [width, height];

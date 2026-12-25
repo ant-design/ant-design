@@ -275,6 +275,21 @@ describe('Progress', () => {
     );
   });
 
+  it('should use default size if pass null into `size` in type circle and dashboard', () => {
+    const { container } = render(
+      <>
+        <Progress size={null as any} type="circle" />
+        <Progress size={null as any} type="dashboard" />
+      </>,
+    );
+    container.querySelectorAll('.ant-progress-body').forEach((body) => {
+      expect(body).toHaveStyle({
+        width: '120px',
+        height: '120px',
+      });
+    });
+  });
+
   it('should update the percentage based on the value of percent', () => {
     const Content: React.FC = () => {
       const [percent, setPercent] = useState(0);
@@ -373,6 +388,14 @@ describe('Progress', () => {
     expect(container.querySelector('.ant-progress-steps .ant-progress-steps-item')).toHaveStyle({
       width: '60px',
       height: '20px',
+    });
+    expect(container.querySelectorAll('.ant-progress-circle .ant-progress-body')[0]).toHaveStyle({
+      width: '60px',
+      height: '60px',
+    });
+    expect(container.querySelectorAll('.ant-progress-circle .ant-progress-body')[1]).toHaveStyle({
+      width: '60px',
+      height: '60px',
     });
   });
 
