@@ -200,4 +200,6 @@ if (process.env.NODE_ENV !== 'production') {
   Password.displayName = 'Input.Password';
 }
 
+Object.assign(Password, { __ANT_INPUT: true });
+
 export default Password;

@@ -333,4 +333,6 @@ if (process.env.NODE_ENV !== 'production') {
   Input.displayName = 'Input';
 }
 
+Object.assign(Input, { __ANT_INPUT: true });
+
 export default Input;

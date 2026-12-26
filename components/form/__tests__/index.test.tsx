@@ -356,6 +356,78 @@ describe('Form', () => {
     expect(container.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('keeps an accessible required mark for nested and multiple unbound children', () => {
+    render(
+      <Form>
+        <Form.Item label="Nested" htmlFor="nested" required>
+          <div>
+            <input id="nested" />
+          </div>
+        </Form.Item>
+        <Form.Item label="Multiple" htmlFor="multiple" required>
+          <span>Example</span>
+          <input id="multiple" />
+        </Form.Item>
+      </Form>,
+    );
+
+    for (const label of ['Nested', 'Multiple']) {
+      expect(screen.getByText(label)).toHaveClass('ant-form-item-required-mark-accessible');
+    }
+  });
+
+  it('preserves required cues without changing unbound controls', () => {
+    render(
+      <Form>
+        <Form.Item label="Username" htmlFor="username" required>
+          <Input id="username" />
+        </Form.Item>
+        <Form.Item label="Dynamic" htmlFor="dynamic" required shouldUpdate>
+          {() => <input id="dynamic" />}
+        </Form.Item>
+        <Form.Item label="Company" htmlFor="other" required>
+          <input id="company" />
+        </Form.Item>
+        <Form.Item label="Note" htmlFor="note" required>
+          <input id="note" aria-required="false" />
+        </Form.Item>
+      </Form>,
+    );
+
+    for (const label of ['Dynamic', 'Username', 'Company', 'Note']) {
+      expect(screen.getByText(label)).toHaveClass('ant-form-item-required-mark-accessible');
+    }
+    expect(screen.getByLabelText('Username')).not.toHaveAttribute('aria-required');
+    expect(document.getElementById('company')).not.toHaveAttribute('aria-required');
+    expect(screen.getByLabelText('Note')).toHaveAttribute('aria-required', 'false');
+  });
+
+  it('keeps the required cue when a different input has aria-required', () => {
+    const Pair = ({ id }: { id?: string }) => (
+      <span className="ant-input-affix-wrapper">
+        <input id={id} aria-required="false" />
+        <input id="other" aria-required="true" />
+      </span>
+    );
+    const Redirect = () => <input id="elsewhere" aria-required="true" />;
+
+    render(
+      <Form>
+        <Form.Item label="Pair" name="pair" required>
+          <Pair />
+        </Form.Item>
+        <Form.Item label="Redirect" name="redirect" required>
+          <Redirect />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(screen.getByLabelText('Pair')).toHaveAttribute('aria-required', 'false');
+    for (const label of ['Pair', 'Redirect']) {
+      expect(screen.getByText(label)).toHaveClass('ant-form-item-required-mark-accessible');
+    }
+  });
+
   it('input element should have the prop aria-required when the prop `required` is true', () => {
     const { container } = render(
       <Form>
@@ -2199,6 +2271,38 @@ describe('Form', () => {
     rejectFn(new Error('delay failed'));
 
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it('provides empty alternative text for decorative label marks', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Form>
+          <Form.Item label="Username" name="username" rules={[{ required: true }]}>
+            <Input />
+          </Form.Item>
+          <Form.Item label="Password" name="password" required>
+            <Input.Password />
+          </Form.Item>
+          <Form.Item label="Company" name="company" colon={false}>
+            <Input />
+          </Form.Item>
+        </Form>
+      </StyleProvider>,
+    );
+
+    expect(screen.getByLabelText('Username')).toHaveAttribute('aria-required', 'true');
+    const password = screen.getByLabelText('Password');
+    expect(password).toHaveAttribute('aria-required', 'true');
+    expect(password.parentElement).toHaveClass('ant-input-affix-wrapper');
+    const css = extractStyle(cache, { plain: true });
+    for (const label of ['Username', 'Password']) {
+      expect(screen.getByText(label)).not.toHaveClass('ant-form-item-required-mark-accessible');
+    }
+    expect(css).toContain('.ant-form-item-required-mark-accessible::before{content:"*";}');
+    for (const mark of ['*', ':', '\\a0']) {
+      expect(css).toContain(`content:"${mark}";content:"${mark}"/""`);
+    }
   });
 
   describe('form colon', () => {

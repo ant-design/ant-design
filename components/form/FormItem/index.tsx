@@ -271,6 +271,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
     // A user provided `htmlFor` always takes precedence, including the documented
     // `htmlFor={null}` used to turn the association off, so only `undefined` falls back.
     const mergedHtmlFor = props.htmlFor === undefined ? (controlId ?? fieldId) : props.htmlFor;
+    // Custom components may redirect the id or apply aria-required to a sibling.
+    const type = React.isValidElement(mergedChildren) && mergedChildren.type;
+    const forwardsRequired =
+      typeof type === 'string'
+        ? ['input', 'select', 'textarea'].includes(type)
+        : type && (type as { __ANT_INPUT?: boolean }).__ANT_INPUT === true;
 
     return (
       <ItemHolder
@@ -281,6 +287,9 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
         prefixCls={prefixCls}
         fieldId={fieldId}
         isRequired={isRequired}
+        hasRequiredControl={
+          !!forwardsRequired && !!isRequired && !!controlId && controlId === mergedHtmlFor
+        }
         errors={mergedErrors}
         warnings={mergedWarnings}
         meta={meta}

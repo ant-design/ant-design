@@ -24,6 +24,7 @@ export interface ItemHolderProps extends FormItemProps {
   children?: React.ReactNode;
   fieldId?: string;
   isRequired?: boolean;
+  hasRequiredControl: boolean;
   onSubItemMetaChange: ReportMetaChange;
 }
 
@@ -44,6 +45,7 @@ export default function ItemHolder(props: ItemHolderProps) {
     fieldId,
     required,
     isRequired,
+    hasRequiredControl,
     onSubItemMetaChange,
     layout: propsLayout,
     name,
@@ -150,6 +152,7 @@ export default function ItemHolder(props: ItemHolderProps) {
           {...props}
           requiredMark={requiredMark}
           required={required ?? isRequired}
+          preserveRequiredMark={!!(required ?? isRequired) && !hasRequiredControl}
           prefixCls={prefixCls}
           vertical={vertical}
         />

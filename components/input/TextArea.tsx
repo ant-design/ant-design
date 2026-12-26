@@ -260,4 +260,6 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
   );
 });
 
+Object.assign(TextArea, { __ANT_INPUT: true });
+
 export default TextArea;
