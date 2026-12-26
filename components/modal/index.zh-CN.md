@@ -165,18 +165,18 @@ modal.destroy();
 使用 `Modal.destroyAll()` 可以销毁弹出的确认窗（即上述的 `Modal.info`、`Modal.success`、`Modal.error`、`Modal.warning`、`Modal.confirm`）。通常用于路由监听当中，处理路由前进、后退不能销毁确认对话框的问题，而不用各处去使用实例的返回值进行关闭（`modal.destroy()` 适用于主动关闭，而不是路由这样被动关闭）
 
 ```jsx
-import { useEffect } from 'react';
-import { useLocation } from 'react-router';
+import { createBrowserRouter } from 'react-router';
 
-// 在 Router 内部渲染该组件
-const CloseModalsOnNavigate = () => {
-  const { pathname } = useLocation();
+const router = createBrowserRouter(routes);
+let locationKey = router.state.location.key;
 
-  // router change
-  useEffect(() => () => Modal.destroyAll(), [pathname]);
-
-  return null;
-};
+// router change，在渲染 <RouterProvider router={router} /> 之前订阅
+router.subscribe(({ location }) => {
+  if (location.key !== locationKey) {
+    locationKey = location.key;
+    Modal.destroyAll();
+  }
+});
 ```
 
 ### Modal.useModal()
