@@ -91,6 +91,16 @@ export function autoPtgSizes(
     return ptgSizes.map((size) => (size === undefined ? avg : size));
   }
 
+  // The rest space is not enough for the min size of the undefined panels.
+  // Take their min size as defined size and let all the panels shrink together.
+  if (restPtg < sumMin) {
+    return autoPtgSizes(
+      ptgSizes.map((size, index) => size ?? (minPtgSizes[index] || 0)),
+      minPtgSizes,
+      maxPtgSizes,
+    );
+  }
+
   // Quickly fill if can
   const restAvg = restPtg / undefinedCount;
   if (limitMin <= restAvg && restAvg <= limitMax) {
