@@ -124,6 +124,9 @@ const Pagination: React.FC<PaginationProps> = (props) => {
   const mergedProps: PaginationProps = {
     ...props,
     size: mergedSize,
+    showSizeChanger: showSizeChanger ?? contextShowSizeChangerConfig,
+    totalBoundaryShowSizeChanger:
+      restProps.totalBoundaryShowSizeChanger ?? contextTotalBoundaryShowSizeChanger,
   };
 
   // ========================= Style ==========================
@@ -144,15 +147,9 @@ const Pagination: React.FC<PaginationProps> = (props) => {
   const locale = { ...contextLocale, ...customLocale };
 
   // ========================== Size Changer ==========================
-  // Merge the props showSizeChanger
-  const [propShowSizeChanger, propSizeChangerSelectProps] = useShowSizeChanger(showSizeChanger);
-  const [contextShowSizeChanger, contextSizeChangerSelectProps] = useShowSizeChanger(
-    contextShowSizeChangerConfig,
+  const [mergedShowSizeChanger, mergedShowSizeChangerSelectProps] = useShowSizeChanger(
+    mergedProps.showSizeChanger,
   );
-
-  const mergedShowSizeChanger = propShowSizeChanger ?? contextShowSizeChanger;
-  const mergedShowSizeChangerSelectProps =
-    propSizeChangerSelectProps ?? contextSizeChangerSelectProps;
 
   const SizeChanger: typeof Select = selectComponentClass || Select;
 
@@ -313,9 +310,7 @@ const Pagination: React.FC<PaginationProps> = (props) => {
         locale={locale}
         pageSizeOptions={mergedPageSizeOptions}
         showSizeChanger={mergedShowSizeChanger}
-        totalBoundaryShowSizeChanger={
-          restProps.totalBoundaryShowSizeChanger ?? contextTotalBoundaryShowSizeChanger
-        }
+        totalBoundaryShowSizeChanger={mergedProps.totalBoundaryShowSizeChanger}
         sizeChangerRender={sizeChangerRender}
       />
     </>
