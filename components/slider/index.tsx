@@ -165,7 +165,7 @@ const Slider = React.forwardRef<SliderRef, SliderSingleProps | SliderRangeProps>
     ...restProps
   } = props;
 
-  const [, mergedVertical] = useOrientation(orientation, vertical);
+  const [mergedOrientation, mergedVertical] = useOrientation(orientation, vertical);
   const {
     getPrefixCls,
     direction: contextDirection,
@@ -182,6 +182,7 @@ const Slider = React.forwardRef<SliderRef, SliderSingleProps | SliderRangeProps>
   const mergedProps: SliderSingleProps | SliderRangeProps = {
     ...props,
     disabled: mergedDisabled,
+    orientation: mergedOrientation,
     vertical: mergedVertical,
   };
 

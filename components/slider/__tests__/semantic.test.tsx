@@ -56,4 +56,37 @@ describe('Slider.Semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-slider'));
   });
+
+  it('passes the merged orientation to semantic functions', () => {
+    const renderSlider = (direction: {
+      orientation?: 'horizontal' | 'vertical';
+      vertical?: boolean;
+    }) => (
+      <Slider
+        defaultValue={30}
+        {...direction}
+        classNames={({ props }) => ({ root: `semantic-${props.orientation}-${props.vertical}` })}
+        styles={({ props }) => ({ root: { opacity: props.orientation === 'vertical' ? 0.5 : 1 } })}
+      />
+    );
+
+    const { container, rerender } = render(renderSlider({ vertical: true }));
+    const root = container.querySelector('.ant-slider');
+    expect(root).toHaveClass('ant-slider-vertical', 'semantic-vertical-true');
+    expect(root).toHaveStyle({ opacity: 0.5 });
+
+    rerender(renderSlider({ orientation: 'vertical' }));
+    expect(root).toHaveClass('ant-slider-vertical', 'semantic-vertical-true');
+    expect(root).toHaveStyle({ opacity: 0.5 });
+
+    // `orientation` comes first
+    rerender(renderSlider({ orientation: 'horizontal', vertical: true }));
+    expect(root).not.toHaveClass('ant-slider-vertical');
+    expect(root).toHaveClass('semantic-horizontal-false');
+    expect(root).toHaveStyle({ opacity: 1 });
+
+    rerender(renderSlider({}));
+    expect(root).not.toHaveClass('ant-slider-vertical');
+    expect(root).toHaveClass('semantic-horizontal-false');
+  });
 });
