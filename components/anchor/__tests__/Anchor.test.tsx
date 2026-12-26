@@ -384,6 +384,57 @@ describe('Anchor Render', () => {
     expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
   });
 
+  it('scrolls to a percent-encoded fragment and preserves the original link', async () => {
+    const id = '使用 说明';
+    const href = `#${encodeURIComponent(id)}`;
+    const onChange = jest.fn();
+    const { getByRole } = render(
+      <>
+        <h1 id={id}>Section</h1>
+        <Anchor targetOffset={50} onChange={onChange} items={[{ key: id, href, title: 'Go' }]} />
+      </>,
+    );
+
+    fireEvent.click(getByRole('link'));
+    await waitFakeTimer(500, 1);
+    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 950);
+    expect(onChange).toHaveBeenLastCalledWith(href);
+  });
+
+  it('tracks encoded fragments on scroll and ignores malformed escapes', () => {
+    const href = '#section%201';
+    const onChange = jest.fn();
+    const { getByText } = render(
+      <>
+        <h1 id="section 1">Section</h1>
+        <Anchor
+          onChange={onChange}
+          items={[
+            { key: 'bad', href: '#bad%ZZ', title: 'Missing' },
+            { key: 'good', href, title: 'Go' },
+          ]}
+        />
+      </>,
+    );
+    getByText('Section').getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+    fireEvent.scroll(window);
+    expect(onChange).toHaveBeenLastCalledWith(href);
+  });
+
+  it('prefers a literal fragment ID before trying its decoded form', async () => {
+    const { getByRole, getByText } = render(
+      <>
+        <h1 id="a%20b">Literal</h1>
+        <h1 id="a b">Decoded</h1>
+        <Anchor items={[{ key: 'link', href: '#a%20b', title: 'Go' }]} />
+      </>,
+    );
+    getByText('Literal').getBoundingClientRect = () => new DOMRect(0, 600, 100, 100);
+    fireEvent.click(getByRole('link'));
+    await waitFakeTimer(500, 1);
+    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 600);
+  });
+
   it('uses the link offset before the global offset when detecting the active link', () => {
     const hash1 = getHashUrl();
     const hash2 = getHashUrl();

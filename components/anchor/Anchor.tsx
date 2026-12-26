@@ -49,6 +49,25 @@ function getOffsetTop(element: HTMLElement, container: AnchorContainer): number 
 
 const sharpMatcherRegex = /#([^\t\r\n\f\v]+)$/;
 
+function getTargetElement(link: string) {
+  const id = sharpMatcherRegex.exec(link)?.[1];
+  if (!id) {
+    return null;
+  }
+
+  // Native fragment navigation tries the literal ID before decoding it.
+  const target = document.getElementById(id);
+  if (target || !id.includes('%')) {
+    return target;
+  }
+
+  try {
+    return document.getElementById(decodeURIComponent(id));
+  } catch {
+    return null;
+  }
+}
+
 interface Section {
   link: string;
   top: number;
@@ -232,11 +251,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
     const linkSections: Section[] = [];
     const container = getCurrentContainer();
     _links.forEach((link) => {
-      const sharpLinkMatch = sharpMatcherRegex.exec(link?.toString());
-      if (!sharpLinkMatch) {
-        return;
-      }
-      const target = document.getElementById(sharpLinkMatch[1]);
+      const target = getTargetElement(link);
       if (target) {
         // Use link-level targetOffset if provided, otherwise use global offsetTop
         const linkOffsetTop = _linkTargetOffset?.[link] ?? _offsetTop;
@@ -293,11 +308,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
   const handleScrollTo = useEvent((link: string, targetOffsetParams?: number) => {
     const previousRawActiveLink = rawActiveLinkRef.current;
     setCurrentActiveLink(link, previousRawActiveLink !== link);
-    const sharpLinkMatch = sharpMatcherRegex.exec(link);
-    if (!sharpLinkMatch) {
-      return;
-    }
-    const targetElement = document.getElementById(sharpLinkMatch[1]);
+    const targetElement = getTargetElement(link);
     if (!targetElement) {
       return;
     }
