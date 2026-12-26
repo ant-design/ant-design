@@ -181,6 +181,21 @@ describe('TimeLine', () => {
       errSpy.mockRestore();
     });
 
+    it.each<[NonNullable<TimelineProps['mode']>, string]>([
+      ['start', 'start'],
+      ['end', 'end'],
+      ['alternate', 'end'],
+    ])('legacy pending is placed by mode %s', (mode, placement) => {
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const { container } = renderFactory({ mode, pending: 'Little' });
+
+      expect(container.querySelector('li.ant-timeline-item:last-child')).toHaveClass(
+        `ant-timeline-item-placement-${placement}`,
+      );
+
+      errSpy.mockRestore();
+    });
+
     it("has no pending dot if without passing a truthy 'pending' prop", () => {
       const { queryByText } = render(
         <TimeLine pendingDot={<i>dot</i>} reverse>

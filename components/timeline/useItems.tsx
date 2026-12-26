@@ -28,7 +28,14 @@ const useItems = (
 
   // convert legacy type
   return React.useMemo(() => {
-    const mergedItems = parseItems.map<TimelineItemType>((item, index) => {
+    const rawItems: TimelineItemType[] = pending
+      ? [
+          ...parseItems,
+          { icon: pendingDot ?? <LoadingOutlined />, content: pending, loading: true },
+        ]
+      : parseItems;
+
+    return rawItems.map<TimelineItemType>((item, index) => {
       const {
         label,
         children,
@@ -83,16 +90,6 @@ const useItems = (
         status: loading ? 'process' : 'finish',
       };
     });
-
-    if (pending) {
-      mergedItems.push({
-        icon: pendingDot ?? <LoadingOutlined />,
-        content: pending,
-        status: 'process',
-      } as TimelineItemType);
-    }
-
-    return mergedItems;
   }, [parseItems, pending, mode, itemCls, varName, pendingDot]);
 };
 
