@@ -79,6 +79,7 @@ export interface OTPProps
 }
 
 function strToArr(str: string) {
+  // Each value cell holds one Unicode code point. Only the mask check uses grapheme clusters.
   return Array.from(str || '');
 }
 

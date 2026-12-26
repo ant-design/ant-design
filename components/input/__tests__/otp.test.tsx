@@ -66,6 +66,42 @@ describe('Input.OTP', () => {
     expect(document.activeElement).toBe(inputs[3]);
   });
 
+  it('uses one cell per code point for a multi-code-point emoji', () => {
+    const { container } = render(<OTP value="👍🏻" length={2} />);
+    const inputs = container.querySelectorAll('input');
+    expect(inputs[0].value).toBe('👍');
+    expect(inputs[1].value).toBe('🏻');
+  });
+
+  it('filters pasted supplementary digits before limiting the code length', () => {
+    const onInput = jest.fn();
+    const onChange = jest.fn();
+    const { container } = render(
+      <OTP
+        length={4}
+        formatter={(text) => text.replace(/-/g, '')}
+        onInput={onInput}
+        onChange={onChange}
+      />,
+    );
+    const inputs = container.querySelectorAll('input');
+
+    fireEvent.input(inputs[0], { target: { value: '𝟙-𝟚' } });
+    expect(Array.from(inputs, (input) => input.value)).toEqual(['𝟙', '𝟚', '', '']);
+    expect(onInput).toHaveBeenCalledTimes(1);
+    expect(onInput).toHaveBeenCalledWith(['𝟙', '𝟚']);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(inputs[2]);
+
+    fireEvent.input(inputs[2], { target: { value: '𝟛-𝟜𝟝' } });
+    expect(Array.from(inputs, (input) => input.value)).toEqual(['𝟙', '𝟚', '𝟛', '𝟜']);
+    expect(onInput).toHaveBeenCalledTimes(2);
+    expect(onInput).toHaveBeenLastCalledWith(['𝟙', '𝟚', '𝟛', '𝟜']);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith('𝟙𝟚𝟛𝟜');
+    expect(document.activeElement).toBe(inputs[3]);
+  });
+
   it('paste to fill all', async () => {
     const onChange = jest.fn();
     const { container } = render(<OTP onChange={onChange} />);
@@ -180,6 +216,37 @@ describe('Input.OTP', () => {
 
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith(CODE);
+  });
+
+  it('commits a supplementary digit only once after IME composition', () => {
+    const onInput = jest.fn();
+    const onChange = jest.fn();
+    const { container } = render(<OTP length={2} onInput={onInput} onChange={onChange} />);
+    const inputs = container.querySelectorAll('input');
+    inputs[0].focus();
+
+    fireEvent.compositionStart(inputs[0]);
+    fireEvent.input(inputs[0], { target: { value: 'yi' } });
+    expect(onInput).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(inputs[0]);
+
+    fireEvent.compositionEnd(inputs[0], { target: { value: '𝟙' } });
+    expect(onInput).toHaveBeenCalledTimes(1);
+    expect(onInput).toHaveBeenCalledWith(['𝟙']);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(inputs[1]);
+
+    fireEvent.input(inputs[0], { target: { value: '𝟙' } });
+    expect(onInput).toHaveBeenCalledTimes(1);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(inputs[1]);
+
+    fireEvent.input(inputs[1], { target: { value: '2' } });
+    expect(onInput).toHaveBeenCalledTimes(2);
+    expect(onInput).toHaveBeenLastCalledWith(['𝟙', '2']);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith('𝟙2');
   });
 
   it('should ignore IME composition text before commit', () => {
@@ -418,9 +485,12 @@ describe('Input.OTP', () => {
 
   it.each(['🔒', '❤️', '👍🏻', '👨‍👩‍👧‍👦', '🇨🇳'])('accepts a single emoji mask %s', (mask) => {
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    render(<OTP mask={mask} />);
-    expect(errSpy).not.toHaveBeenCalled();
-    errSpy.mockRestore();
+    try {
+      render(<OTP mask={mask} />);
+      expect(errSpy).not.toHaveBeenCalled();
+    } finally {
+      errSpy.mockRestore();
+    }
   });
 
   it('accepts a single supplementary mask without Intl.Segmenter', () => {
@@ -474,18 +544,24 @@ describe('Input.OTP', () => {
 
   it.each(['abc', '😀🔒'])('warns for multiple mask characters %s', (mask) => {
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    render(<OTP mask={mask} />);
-    expect(errSpy).toHaveBeenCalledWith(
-      'Warning: [antd: Input.OTP] `mask` prop should be a single character.',
-    );
-    errSpy.mockRestore();
+    try {
+      render(<OTP mask={mask} />);
+      expect(errSpy).toHaveBeenCalledWith(
+        'Warning: [antd: Input.OTP] `mask` prop should be a single character.',
+      );
+    } finally {
+      errSpy.mockRestore();
+    }
   });
 
   it('accepts a single ASCII mask', () => {
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    render(<OTP mask="x" />);
-    expect(errSpy).not.toHaveBeenCalled();
-    errSpy.mockRestore();
+    try {
+      render(<OTP mask="x" />);
+      expect(errSpy).not.toHaveBeenCalled();
+    } finally {
+      errSpy.mockRestore();
+    }
   });
 
   it('support type', () => {
