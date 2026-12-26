@@ -128,4 +128,26 @@ describe('Tooltip.Semantic', () => {
     rerender(renderTooltip(true, false));
     expectArrow(false);
   });
+
+  it('only passes an arrow object to semantic functions for pointAtCenter', () => {
+    const renderTooltip = (arrow: TooltipProps['arrow']) => (
+      <Tooltip
+        open
+        title="Test"
+        arrow={arrow}
+        classNames={({ props }) => ({
+          root: props.arrow === true ? 'semantic-arrow-true' : 'semantic-arrow-object',
+        })}
+      >
+        <span>Test</span>
+      </Tooltip>
+    );
+
+    const { container, rerender } = render(renderTooltip(true));
+    const root = container.querySelector('.ant-tooltip');
+    expect(root).toHaveClass('semantic-arrow-true');
+
+    rerender(renderTooltip({ pointAtCenter: true }));
+    expect(root).toHaveClass('semantic-arrow-object');
+  });
 });

@@ -12,7 +12,7 @@ import { useComponentConfig } from '../config-provider/context';
 import type { PopoverProps, PopoverSemanticType } from '../popover';
 import Popover from '../popover';
 import type { AbstractTooltipProps, TooltipRef } from '../tooltip';
-import useMergedArrow from '../tooltip/hook/useMergedArrow';
+import useMergedArrow, { getSemanticArrow } from '../tooltip/hook/useMergedArrow';
 import PurePanel, { Overlay } from './PurePanel';
 import useStyle from './style';
 
@@ -129,7 +129,7 @@ const InternalPopconfirm = React.forwardRef<TooltipRef, PopconfirmProps>((props,
 
   const mergedProps: PopconfirmProps = {
     ...props,
-    arrow: mergedArrow.show && mergedArrow,
+    arrow: getSemanticArrow(mergedArrow),
     placement,
     trigger: mergedTrigger,
     okType,

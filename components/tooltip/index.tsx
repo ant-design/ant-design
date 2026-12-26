@@ -22,7 +22,7 @@ import { useComponentConfig } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import TableMeasureRowContext from '../table/TableMeasureRowContext';
 import { useToken } from '../theme/internal';
-import useMergedArrow from './hook/useMergedArrow';
+import useMergedArrow, { getSemanticArrow } from './hook/useMergedArrow';
 import PurePanel from './PurePanel';
 import useStyle from './style';
 import UniqueProvider from './UniqueProvider';
@@ -301,7 +301,7 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
   // =========== Merged Props for Semantic ===========
   const mergedProps: TooltipProps = {
     ...props,
-    arrow: mergedArrow.show && mergedArrow,
+    arrow: getSemanticArrow(mergedArrow),
     trigger: mergedTrigger,
     builtinPlacements: tooltipPlacements,
     getPopupContainer: mergedGetPopupContainer,
