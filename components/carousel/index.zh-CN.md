@@ -52,15 +52,15 @@ demo:
 
 更多 API 可参考：<https://react-slick.neostack.com/docs/api>
 
-## 方法 {#methods}
+## Ref
 
-| 名称 | 描述 |
-| --- | --- |
-| goTo(slideNumber, dontAnimate) | 切换到指定面板, dontAnimate = true 时，不使用动画 |
-| next() | 切换到下一面板 |
-| prev() | 切换到上一面板 |
-| autoPlay(playType) | 根据传入的类型（`update`、`leave` 或 `blur`）重新启动自动播放；当前自动播放状态不允许恢复时调用不生效 |
-| nativeElement | 返回 Carousel 的 DOM 节点 |
+| 名称 | 描述 | 类型 | 版本 |
+| --- | --- | --- | --- |
+| goTo(slideNumber, dontAnimate) | 切换到指定面板, dontAnimate = true 时，不使用动画 | (slide: number, dontAnimate?: boolean) |  |
+| next() | 切换到下一面板 | - |  |
+| prev() | 切换到上一面板 | - |  |
+| autoPlay(playType) | 根据传入的类型（`update`、`leave` 或 `blur`）重新启动自动播放；当前自动播放状态不允许恢复时调用不生效 | (playType?: 'update' \| 'leave' \| 'blur') |  |
+| nativeElement | 返回 Carousel 的 DOM 节点 | HTMLDivElement |  |
 
 ## 主题变量（Design Token）{#design-token}
 
