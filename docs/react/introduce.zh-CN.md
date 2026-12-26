@@ -103,7 +103,7 @@ export default App;
 - [Ant Design Web3](https://web3.ant.design)
 - [🤖 Ant Design CLI](https://github.com/ant-design/ant-design-cli)
 - [动效](https://motion.ant.design)
-- [首页模板集](https://landing.ant.design)
+- [首页模板集](https://github.com/ant-design/ant-design-landing)
 - [脚手架市场](https://scaffold.ant.design)
 - [设计规范速查手册](https://github.com/ant-design/ant-design/wiki/Ant-Design-%E8%AE%BE%E8%AE%A1%E5%9F%BA%E7%A1%80%E7%AE%80%E7%89%88)
 - [开发者说明](https://github.com/ant-design/ant-design/wiki/Development)

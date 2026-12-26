@@ -39,7 +39,7 @@ description: 这里汇总了与 Ant Design 相关的所有资源。
 - Ant Design Landing
   - https://gw.alipayobjects.com/zos/basement_prod/b443f4be-5116-49b7-873f-a7c8502b8f0e.svg
   - 首页模板集
-  - https://landing.ant.design/docs/download-cn
+  - https://github.com/ant-design/ant-design-landing
   - 官方
 - AntUIKit
   - https://www.antuikit.com/antuikit.svg
