@@ -1,10 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import Affix from '..';
 import { accessibilityTest } from '../../../tests/shared/accessibilityTest';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { render, triggerResize, waitFakeTimer } from '../../../tests/utils';
+import { act, fireEvent, render, triggerResize, waitFakeTimer } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 
@@ -107,6 +107,113 @@ describe('Affix Render', () => {
 
     await movePlaceholder(300);
     expect(container.querySelector('.ant-affix')).toBeTruthy();
+  });
+
+  describe('latest props on window scroll', () => {
+    const scrollWindow = async (top: number) => {
+      classRect.placeholder = { top, bottom: top } as DOMRect;
+      window.dispatchEvent(new Event('scroll'));
+      await waitFakeTimer();
+    };
+
+    it('calls the latest onChange', async () => {
+      const onPrevChange = jest.fn();
+      const onChange = jest.fn();
+      const { rerender } = render(
+        <Affix className="placeholder" onChange={onPrevChange}>
+          test
+        </Affix>,
+      );
+      await waitFakeTimer();
+
+      rerender(
+        <Affix className="placeholder" onChange={onChange}>
+          test
+        </Affix>,
+      );
+      await scrollWindow(-100);
+
+      expect(onPrevChange).not.toHaveBeenCalled();
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledWith(true);
+    });
+
+    it('uses an offsetTop measured in a layout effect', async () => {
+      const Demo: React.FC = () => {
+        const [offsetTop, setOffsetTop] = useState(0);
+        useLayoutEffect(() => {
+          setOffsetTop(64);
+        }, []);
+        return (
+          <Affix className="placeholder" offsetTop={offsetTop}>
+            test
+          </Affix>
+        );
+      };
+      classRect.placeholder = { top: 500, bottom: 500 } as DOMRect;
+      const { container } = render(<Demo />);
+      await waitFakeTimer();
+
+      await scrollWindow(40);
+
+      expect(container.querySelector('.ant-affix')).toHaveStyle({ top: '64px' });
+    });
+
+    it('calls onChange once when offsetTop changes before a pending scroll update', async () => {
+      const onChange = jest.fn();
+      const getDemo = (offsetTop: number) => (
+        <Affix
+          className="placeholder"
+          offsetTop={offsetTop}
+          onChange={(affixed) => onChange(affixed)}
+        >
+          test
+        </Affix>
+      );
+      classRect.placeholder = { top: 500, bottom: 500 } as DOMRect;
+      const { rerender } = render(getDemo(0));
+      // A new `onChange` before the mount timer adds the listeners again.
+      rerender(getDemo(0));
+      act(() => {
+        jest.advanceTimersByTime(1);
+      });
+
+      classRect.placeholder = { top: -100, bottom: -100 } as DOMRect;
+      fireEvent.scroll(window);
+      rerender(getDemo(10));
+      await waitFakeTimer();
+
+      expect(onChange).toHaveBeenCalledTimes(1);
+      expect(onChange).toHaveBeenCalledWith(true);
+    });
+
+    it('listens to a target switched in a layout effect', async () => {
+      const prevTarget = document.createElement('div');
+      const nextTarget = document.createElement('div');
+      const getPrevTarget = () => prevTarget;
+      const getNextTarget = () => nextTarget;
+
+      const Demo: React.FC = () => {
+        const [target, setTarget] = useState(() => getPrevTarget);
+        useLayoutEffect(() => {
+          setTarget(() => getNextTarget);
+        }, []);
+        return (
+          <Affix className="placeholder" target={target}>
+            test
+          </Affix>
+        );
+      };
+      classRect.placeholder = { top: 500, bottom: 500 } as DOMRect;
+      const { container } = render(<Demo />);
+      await waitFakeTimer();
+
+      classRect.placeholder = { top: -100, bottom: -100 } as DOMRect;
+      fireEvent.scroll(nextTarget);
+      await waitFakeTimer();
+
+      expect(container.querySelector('.ant-affix')).toBeTruthy();
+    });
   });
 
   it('updatePosition when offsetTop changed', async () => {
