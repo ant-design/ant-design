@@ -85,11 +85,11 @@ demo:
 | onPreview | 点击文件链接或预览图标时的回调 | function(file) | - |  | × |
 | onRemove | 点击移除文件时的回调，返回值为 false 时不移除。支持返回一个 Promise 对象，Promise 对象 resolve(false) 或 reject 时不移除 | function(file): boolean \| Promise | - |  | × |
 
-### 方法 {#methods}
+## Ref
 
-| 名称          | 说明                    | 版本   |
-| ------------- | ----------------------- | ------ |
-| nativeElement | 返回 Upload 的 DOM 节点 | 5.17.0 |
+| 名称          | 说明                    | 类型            | 版本   |
+| ------------- | ----------------------- | --------------- | ------ |
+| nativeElement | 返回 Upload 的 DOM 节点 | HTMLSpanElement | 5.17.0 |
 
 ## Interface
 

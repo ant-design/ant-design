@@ -105,11 +105,11 @@ Ant Design 依次提供了三级选项卡，分别用于不同的场景。
 | [DropdownProps](/components/dropdown#api) | 支持 Dropdown 的其他属性 |  |  |  |
 | ~~onVisibleChange~~ | 折叠菜单显示状态变化时调用，使用 `onOpenChange` 代替 | (open: boolean) => void | - |  |
 
-### 方法 {#methods}
+## Ref
 
-| 名称          | 说明                  | 版本   |
-| ------------- | --------------------- | ------ |
-| nativeElement | 返回 Tabs 的 DOM 节点 | 5.27.0 |
+| 名称          | 说明                  | 类型           | 版本   |
+| ------------- | --------------------- | -------------- | ------ |
+| nativeElement | 返回 Tabs 的 DOM 节点 | HTMLDivElement | 5.27.0 |
 
 ## Semantic DOM
 
