@@ -325,7 +325,6 @@ describe('Input.OTP', () => {
 
   it('clears the cells when a controlled value is reset to undefined', () => {
     const { container, rerender } = render(<OTP defaultValue="123456" />);
-    rerender(<OTP defaultValue="123456" />);
     expect(getText(container)).toBe('123456');
 
     rerender(<OTP value="BAMBOO" />);
