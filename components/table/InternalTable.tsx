@@ -34,6 +34,7 @@ import type { SpinProps } from '../spin';
 import Spin from '../spin';
 import { useToken } from '../theme/internal';
 import useExpandIcon from './ExpandIcon';
+import useColumnPos from './hooks/useColumnPos';
 import useColumnTitleProps from './hooks/useColumnTitleProps';
 import useContainerWidth from './hooks/useContainerWidth';
 import useFilledColumns from './hooks/useFilledColumns';
@@ -239,7 +240,7 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     () => columns || (convertChildrenToColumns(children) as ColumnsType<RecordType>),
     [columns, children],
   );
-  const baseColumns = useFilledColumns(rawColumns, column);
+  const baseColumns = useColumnPos(useFilledColumns(rawColumns, column));
   const needResponsive = React.useMemo(
     () => baseColumns.some((col: ColumnType<RecordType>) => col.responsive),
     [baseColumns],

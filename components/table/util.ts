@@ -11,6 +11,18 @@ import type {
   TablePaginationPosition,
 } from './interface';
 
+/** Position and original object of a column, recorded by `useColumnPos` */
+export const COLUMN_ORIGIN = Symbol('columnOrigin');
+
+const getColumnOrigin = <RecordType extends AnyObject = AnyObject>(
+  column: ColumnType<RecordType>,
+): { pos: string; column: ColumnType<RecordType> } | undefined => (column as any)[COLUMN_ORIGIN];
+
+/** Get the column as passed by the user */
+export const getOriginColumn = <RecordType extends AnyObject = AnyObject>(
+  column: ColumnType<RecordType>,
+) => getColumnOrigin(column)?.column ?? column;
+
 export const getColumnKey = <RecordType extends AnyObject = AnyObject>(
   column: ColumnType<RecordType>,
   defaultKey: string,
@@ -21,7 +33,7 @@ export const getColumnKey = <RecordType extends AnyObject = AnyObject>(
   if (isNonNullable(column.dataIndex) && column.dataIndex !== '') {
     return Array.isArray(column.dataIndex) ? column.dataIndex.join('.') : (column.dataIndex as Key);
   }
-  return defaultKey;
+  return getColumnOrigin(column)?.pos ?? defaultKey;
 };
 
 export function getColumnPos(index: number, pos?: string) {
