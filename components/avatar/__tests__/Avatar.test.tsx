@@ -23,7 +23,7 @@ describe('Avatar Render', () => {
         if (this.className === 'ant-avatar-string') {
           return 100;
         }
-        return 80;
+        return this.style.width ? Number.parseFloat(this.style.width) : 80;
       },
     });
   });
@@ -136,15 +136,90 @@ describe('Avatar Render', () => {
     expect(container.querySelector('img')).toHaveAttribute('srcset', `${LOAD_SUCCESS_SRC} 1x`);
   });
 
+  const getScaledTextWidth = (container: HTMLElement) => {
+    const text = container.querySelector<HTMLElement>('.ant-avatar-string')!;
+    const scale = Number(text.style.transform.match(/scale\(([^)]+)\)/)?.[1]);
+    return text.offsetWidth * scale;
+  };
+
+  it('should rescale text when numeric size shrinks and is restored', () => {
+    const { container, rerender } = render(<Avatar size={64}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(56);
+
+    rerender(<Avatar size={24}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(16);
+
+    rerender(<Avatar size={8}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(8);
+
+    rerender(<Avatar size={64}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(56);
+  });
+
+  it('should rescale text with a fixed font size when the breakpoint changes', () => {
+    const props = { size: { xs: 24, md: 64 }, style: { fontSize: 18 } };
+    const mockUseBreakpoint = jest.mocked(useBreakpoint);
+    mockUseBreakpoint.mockReturnValue({ md: true });
+    const { container, rerender } = render(<Avatar {...props}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(56);
+
+    mockUseBreakpoint.mockReturnValue({ xs: true });
+    rerender(<Avatar {...props}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(16);
+
+    mockUseBreakpoint.mockReturnValue({ md: true });
+    rerender(<Avatar {...props}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(56);
+  });
+
+  it('should skip measurement when a new size object resolves to the same width', () => {
+    jest.mocked(useBreakpoint).mockReturnValue({ md: true });
+    const { container, rerender } = render(<Avatar size={{ md: 64 }}>Ant Design</Avatar>);
+    const getWidth = jest.spyOn(container.firstChild as HTMLElement, 'offsetWidth', 'get');
+
+    rerender(<Avatar size={{ md: 64 }}>Ant Design</Avatar>);
+    expect(getWidth).not.toHaveBeenCalled();
+    getWidth.mockRestore();
+
+    rerender(<Avatar size={{ md: 24 }}>Ant Design</Avatar>);
+    expect(getScaledTextWidth(container)).toBeCloseTo(16);
+  });
+
+  it('should rescale text when the gap leaves no room and is restored', () => {
+    const avatarWithGap = (gap: number) => (
+      <Avatar size={24} gap={gap}>
+        Ant Design
+      </Avatar>
+    );
+    const { container, rerender } = render(avatarWithGap(6));
+    expect(getScaledTextWidth(container)).toBeCloseTo(12);
+
+    rerender(avatarWithGap(12));
+    expect(getScaledTextWidth(container)).toBeCloseTo(16);
+
+    rerender(avatarWithGap(6));
+    expect(getScaledTextWidth(container)).toBeCloseTo(12);
+  });
+
+  it('should keep short text at its natural width when the requested gap does not fit', () => {
+    const { container, rerender } = render(<Avatar size={24}>A</Avatar>);
+    const text = container.querySelector('.ant-avatar-string')!;
+    Object.defineProperty(text, 'offsetWidth', { value: 12 });
+
+    rerender(
+      <Avatar size={24} gap={12}>
+        A
+      </Avatar>,
+    );
+
+    expect(getScaledTextWidth(container)).toBe(12);
+  });
+
   it('should calculate scale of avatar children correctly', () => {
     const { container, rerender } = render(<Avatar>Avatar</Avatar>);
     expect(container.querySelector('.ant-avatar-string')).toMatchSnapshot();
 
-    Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
-      get() {
-        return this.className === 'ant-avatar-string' ? 100 : 40;
-      },
-    });
+    Object.defineProperty(container.firstChild!, 'offsetWidth', { value: 40 });
 
     rerender(<Avatar>xx</Avatar>);
     expect(container.querySelector('.ant-avatar-string')).toMatchSnapshot();
@@ -347,6 +422,8 @@ describe('Avatar Render', () => {
       3,
       'Warning: [antd: Avatar.Group] `maxPopoverPlacement` is deprecated. Please use `max={{ popover: PopoverProps }}` instead.',
     );
+    errSpy.mockRestore();
+    jest.useRealTimers();
   });
   it('Avatar.Group support max object props', () => {
     const { container } = render(
