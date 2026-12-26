@@ -226,7 +226,7 @@ One of the Table `columns` prop for describing the table's columns, Column has t
 | minWidth | Min width of this column, only works when `tableLayout="auto"` | number | - | 5.21.0 |
 | hidden | Hidden this column | boolean | false | 5.13.0 |
 | onCell | Set props on per cell | function(record, rowIndex) | - |  |
-| onFilter | Function that determines if the row is displayed when filtered | function(value, record) => boolean | - |  |
+| onFilter | Tests a row against one filter value at a time. A row passes this column's filter if it matches any selected value | function(value, record) => boolean | - |  |
 | onHeaderCell | Set props on per header cell | function(column) | - |  |
 
 ### ColumnGroup
