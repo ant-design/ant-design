@@ -7,8 +7,8 @@ export default function useContainerWidth(prefixCls: string) {
 
     if (container) {
       const style = getComputedStyle(container);
-      const borderLeft = Number.parseInt(style.borderLeftWidth, 10);
-      const borderRight = Number.parseInt(style.borderRightWidth, 10);
+      const borderLeft = Number.parseFloat(style.borderLeftWidth);
+      const borderRight = Number.parseFloat(style.borderRightWidth);
       returnWidth = width - borderLeft - borderRight;
     }
 
