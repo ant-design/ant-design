@@ -112,8 +112,12 @@ export function previewImage(file: File | Blob): Promise<string> {
     canvas.width = MEASURE_SIZE;
     canvas.height = MEASURE_SIZE;
     canvas.style.cssText = `position: fixed; left: 0; top: 0; width: ${MEASURE_SIZE}px; height: ${MEASURE_SIZE}px; z-index: 9999; display: none;`;
-    document.body.appendChild<HTMLCanvasElement>(canvas);
     const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      resolve('');
+      return;
+    }
+    document.body.appendChild<HTMLCanvasElement>(canvas);
     const img = new Image();
     img.onload = () => {
       const { width, height } = img;
@@ -131,7 +135,7 @@ export function previewImage(file: File | Blob): Promise<string> {
         offsetX = -(drawWidth - drawHeight) / 2;
       }
 
-      ctx!.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
       const dataURL = canvas.toDataURL();
       document.body.removeChild(canvas);
       window.URL.revokeObjectURL(img.src);
