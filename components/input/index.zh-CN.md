@@ -148,7 +148,9 @@ interface CountConfig {
 
 > 开发者注意事项：
 >
-> 当 `mask` 属性的类型为 string 时，我们强烈推荐接收单个字符或单个 emoji，如果传入多个字符或多个 emoji，则会在控制台抛出警告。
+> `value` 按 Unicode 码点分格，每格一个码点。例如，`𝟙` 占一格，`👍🏻` 由两个码点组成，占两格。
+>
+> 字符串类型的 `mask` 仅影响显示。开发环境下，组件使用 `Intl.Segmenter` 检查 `mask` 是否为单个字素簇（如 `👍🏻`），不支持时则按单个码点检查。检查未通过时会发出警告。
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
