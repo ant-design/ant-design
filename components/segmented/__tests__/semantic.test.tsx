@@ -171,6 +171,36 @@ describe('Segmented.Semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-segmented'));
   });
+
+  it('passes the merged orientation to semantic functions', () => {
+    const renderSegmented = (direction: Pick<SegmentedProps, 'orientation' | 'vertical'>) => (
+      <Segmented
+        options={['a', 'b']}
+        {...direction}
+        classNames={({ props }) => ({ root: `semantic-${props.orientation}-${props.vertical}` })}
+        styles={({ props }) => ({ root: { opacity: props.orientation === 'vertical' ? 0.5 : 1 } })}
+      />
+    );
+
+    const { container, rerender } = render(renderSegmented({ vertical: true }));
+    const root = container.querySelector('.ant-segmented');
+    expect(root).toHaveClass('ant-segmented-vertical', 'semantic-vertical-true');
+    expect(root).toHaveStyle({ opacity: 0.5 });
+
+    rerender(renderSegmented({ orientation: 'vertical' }));
+    expect(root).toHaveClass('ant-segmented-vertical', 'semantic-vertical-true');
+    expect(root).toHaveStyle({ opacity: 0.5 });
+
+    // `orientation` comes first
+    rerender(renderSegmented({ orientation: 'horizontal', vertical: true }));
+    expect(root).not.toHaveClass('ant-segmented-vertical');
+    expect(root).toHaveClass('semantic-horizontal-false');
+    expect(root).toHaveStyle({ opacity: 1 });
+
+    rerender(renderSegmented({}));
+    expect(root).not.toHaveClass('ant-segmented-vertical');
+    expect(root).toHaveClass('semantic-horizontal-false');
+  });
 });
 
 describe('Segmented semantic inherited size', () => {
