@@ -154,6 +154,19 @@ describe('Badge', () => {
     expect(asFragment().firstChild).toMatchSnapshot();
   });
 
+  it.each([
+    ['1.5em', 'calc(-1 * 1.5em)'],
+    ['-10%', 'calc(-1 * -10%)'],
+    ['var(--badge-gap)', 'calc(-1 * var(--badge-gap))'],
+    ['2.5', '-2.5px'],
+  ])('should preserve the horizontal offset unit for %s', (offset, expected) => {
+    const { container } = render(<Badge count={1} offset={[offset, '2rem']} />);
+    const badge = container.querySelector<HTMLElement>('.ant-badge-count')!;
+
+    expect(badge.style.insetInlineEnd).toBe(expected);
+    expect(badge.style.marginTop).toBe('2rem');
+  });
+
   it('should preserve fractional offset values', () => {
     const { container } = render(<Badge count={1} offset={[10.5, 20.5]} />);
     const badge = container.querySelector<HTMLElement>('.ant-badge-count')!;
