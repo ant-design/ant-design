@@ -196,6 +196,15 @@ describe('TimeLine', () => {
       errSpy.mockRestore();
     });
 
+    it('legacy pendingDot={false} hides the loading icon', () => {
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const { container } = renderFactory({ pending: 'Little', pendingDot: false });
+
+      expect(container.querySelector('.anticon-loading')).toBeFalsy();
+
+      errSpy.mockRestore();
+    });
+
     it("has no pending dot if without passing a truthy 'pending' prop", () => {
       const { queryByText } = render(
         <TimeLine pendingDot={<i>dot</i>} reverse>
