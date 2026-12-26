@@ -338,6 +338,10 @@ describe('Typography.Ellipsis', () => {
     fireEvent.click(wrapper.querySelector('.ant-typography-expand')!);
     expect(wrapper.querySelector('p')?.textContent).toBe(`${fullStr}CloseIt`);
 
+    offsetWidth += 1;
+    triggerResize(ref.current!);
+    await waitFakeTimer();
+
     fireEvent.click(wrapper.querySelector('.ant-typography-collapse')!);
     expect(wrapper.querySelector('p')?.textContent).toBe(`Bamboo is L...OpenIt`);
   });

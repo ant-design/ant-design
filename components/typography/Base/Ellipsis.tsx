@@ -87,6 +87,8 @@ export interface EllipsisProps {
     cutChildren: React.ReactNode[],
     /** Tell current `text` is exceed the `rows` which can be ellipsis */
     canEllipsis: boolean,
+    /** Measurements use the collapsed content even while the full text is visible. */
+    expanded?: boolean,
   ) => React.ReactNode;
   onEllipsis: (isEllipsis: boolean) => void;
   expanded: boolean;
@@ -245,7 +247,11 @@ export default function EllipsisMeasure(props: EllipsisProps) {
       );
     }
 
-    return children(expanded ? nodeList : sliceNodes(nodeList, ellipsisCutIndex[0]), canEllipsis);
+    return children(
+      expanded ? nodeList : sliceNodes(nodeList, ellipsisCutIndex[0]),
+      canEllipsis,
+      expanded,
+    );
   }, [expanded, needEllipsis, ellipsisCutIndex, nodeList, ...miscDeps]);
 
   // ============================ Render ============================

@@ -448,21 +448,21 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   // >>>>>>>>>>> Typography
   // Expand
-  const renderExpand = () => {
+  const renderExpand = (isExpanded: boolean) => {
     const { expandable, symbol } = ellipsisConfig;
     return expandable ? (
       <button
         type="button"
         key="expand"
         className={clsx(
-          `${prefixCls}-${expanded ? 'collapse' : 'expand'}`,
+          `${prefixCls}-${isExpanded ? 'collapse' : 'expand'}`,
           mergedClassNames.action,
         )}
         style={mergedStyles.action}
-        onClick={(e) => onExpandClick(e!, { expanded: !expanded })}
-        aria-label={expanded ? textLocale.collapse : textLocale?.expand}
+        onClick={(e) => onExpandClick(e!, { expanded: !isExpanded })}
+        aria-label={isExpanded ? textLocale.collapse : textLocale?.expand}
       >
-        {isFunction(symbol) ? symbol(expanded) : symbol}
+        {isFunction(symbol) ? symbol(isExpanded) : symbol}
       </button>
     ) : null;
   };
@@ -518,8 +518,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     );
   };
 
-  const renderOperations = (canEllipsis: boolean) => {
-    const expandNode = canEllipsis && renderExpand();
+  const renderOperations = (canEllipsis: boolean, isExpanded: boolean) => {
+    const expandNode = canEllipsis && renderExpand(isExpanded);
     const editNode = renderEdit();
     const copyNode = renderCopy();
 
@@ -549,8 +549,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     );
   };
 
-  const renderEllipsis = (canEllipsis: boolean) => [
-    canEllipsis && !expanded && (
+  const renderEllipsis = (showEllipsis: boolean) => [
+    showEllipsis && (
       <span aria-hidden key="ellipsis">
         {ELLIPSIS_STR}
       </span>
@@ -624,7 +624,6 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
               measureDeps={[placement]}
               miscDeps={[
                 copied,
-                expanded,
                 copyLoading,
                 enableEdit,
                 enableCopy,
@@ -633,23 +632,26 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
                 ...DECORATION_PROPS.map((key) => props[key as keyof BlockProps]),
               ]}
             >
-              {(node, canEllipsis) =>
-                wrapperDecorations(
+              {(node, canEllipsis, isExpanded = false) => {
+                const showEllipsis = canEllipsis && !isExpanded;
+                const operations = renderOperations(canEllipsis, isExpanded);
+
+                return wrapperDecorations(
                   props,
                   <>
-                    {placement === 'start' ? renderOperations(canEllipsis) : null}
-                    {node.length > 0 && canEllipsis && !expanded && topAriaLabel ? (
+                    {placement === 'start' ? operations : null}
+                    {node.length > 0 && showEllipsis && topAriaLabel ? (
                       <span key="show-content" aria-hidden>
                         {node}
                       </span>
                     ) : (
                       node
                     )}
-                    {renderEllipsis(canEllipsis)}
-                    {placement === 'start' ? null : renderOperations(canEllipsis)}
+                    {renderEllipsis(showEllipsis)}
+                    {placement === 'start' ? null : operations}
                   </>,
-                )
-              }
+                );
+              }}
             </Ellipsis>
           </InternalTypography>
         </EllipsisTooltip>
