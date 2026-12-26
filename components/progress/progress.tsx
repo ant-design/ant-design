@@ -355,6 +355,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
         'gapPlacement',
         'strokeLinecap',
         'success',
+        'rounding',
       ])}
     >
       {progress}

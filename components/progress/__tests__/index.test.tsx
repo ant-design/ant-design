@@ -210,6 +210,14 @@ describe('Progress', () => {
     expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(4);
   });
 
+  // React warns only once per prop, so this must run before other tests that use `rounding`
+  it('should not pass rounding to the DOM element', () => {
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    render(<Progress steps={5} percent={50} rounding={Math.floor} />);
+    expect(errorSpy).not.toHaveBeenCalled();
+    errorSpy.mockRestore();
+  });
+
   it('should not lose a step to float error in percent / 100', () => {
     const { container: wrapper, rerender } = render(<Progress steps={50} percent={29} />);
     // 50 * 29% is 14.5, which rounds to 15
