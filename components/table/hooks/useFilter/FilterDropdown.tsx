@@ -324,20 +324,19 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   const onReset = (
     { confirm, closeDropdown }: FilterResetProps = { confirm: false, closeDropdown: false },
   ) => {
+    const resetKeys: FilterValue = filterResetToDefaultFilteredValue
+      ? (defaultFilteredValue ?? [])
+      : [];
+
     if (confirm) {
-      internalTriggerFilter([]);
+      internalTriggerFilter(resetKeys);
     }
     if (closeDropdown) {
       triggerOpen(false);
     }
 
     setSearchValue('');
-
-    if (filterResetToDefaultFilteredValue) {
-      setFilteredKeysSync(defaultFilteredValue ?? []);
-    } else {
-      setFilteredKeysSync([]);
-    }
+    setFilteredKeysSync(resetKeys);
   };
 
   const doFilter = ({ closeDropdown } = { closeDropdown: true }) => {
