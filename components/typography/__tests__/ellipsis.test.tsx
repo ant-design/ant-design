@@ -616,6 +616,22 @@ describe('Typography.Ellipsis', () => {
     );
   });
 
+  it('js ellipsis should update aria-label with children', () => {
+    const { container, rerender } = render(
+      <Base component="p" ellipsis={{ expandable: true }}>
+        bamboo
+      </Base>,
+    );
+    expect(container.querySelector('.ant-typography')).toHaveAttribute('aria-label', 'bamboo');
+
+    rerender(
+      <Base component="p" ellipsis={{ expandable: true }}>
+        little
+      </Base>,
+    );
+    expect(container.querySelector('.ant-typography')).toHaveAttribute('aria-label', 'little');
+  });
+
   it('should display tooltip if line clamp', async () => {
     mockRectSpy = spyElementPrototypes(HTMLElement, {
       getBoundingClientRect() {
