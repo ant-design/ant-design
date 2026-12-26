@@ -51,6 +51,7 @@ const App: React.FC = () => {
   const [locale] = useLocale(locales);
   return (
     <SemanticPreview
+      clientOnly
       componentName="ColorPicker"
       semantics={[
         { name: 'root', desc: locale.root },

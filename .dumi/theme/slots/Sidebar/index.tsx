@@ -144,7 +144,7 @@ const Sidebar: React.FC = () => {
   return isMobile ? (
     <MobileMenu key="Mobile-menu">{menuChild}</MobileMenu>
   ) : (
-    <Col xxl={4} xl={5} lg={6} md={6} sm={24} xs={24} className={styles.mainMenu}>
+    <Col xxl={4} xl={5} lg={6} md={6} xs={0} className={styles.mainMenu}>
       {menuChild}
     </Col>
   );
