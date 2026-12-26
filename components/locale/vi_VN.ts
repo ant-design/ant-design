@@ -73,7 +73,7 @@ const localeValues: Locale = {
     removeCurrent: 'Gỡ bỏ trang hiện tại',
     selectAll: 'Chọn tất cả',
     removeAll: 'Gỡ bỏ tất cả',
-    selectInvert: 'Đảo ngược trang hiện tại',
+    selectInvert: 'Đảo ngược lựa chọn trang hiện tại',
     deselectAll: 'Bỏ chọn tất cả',
   },
   Upload: {
@@ -106,7 +106,7 @@ const localeValues: Locale = {
       default: '${label} không đáp ứng điều kiện quy định',
       required: 'Hãy nhập thông tin cho trường ${label}',
       enum: '${label} phải có giá trị nằm trong tập [${enum}]',
-      whitespace: '${label} không được chứa khoảng trắng',
+      whitespace: '${label} không được chỉ chứa khoảng trắng',
       date: {
         format: '${label} sai định dạng ngày tháng',
         parse: 'Không thể chuyển ${label} sang kiểu Ngày tháng',
@@ -140,9 +140,9 @@ const localeValues: Locale = {
         range: '${label} phải nằm trong khoảng ${min}-${max}',
       },
       array: {
-        len: 'Mảng ${label} phải có ${len} phần tử ',
-        min: 'Mảng ${label} phải chứa tối thiểu ${min} phần tử ',
-        max: 'Mảng ${label} phải chứa tối đa ${max} phần tử ',
+        len: 'Mảng ${label} phải có ${len} phần tử',
+        min: 'Mảng ${label} phải chứa tối thiểu ${min} phần tử',
+        max: 'Mảng ${label} phải chứa tối đa ${max} phần tử',
         range: 'Mảng ${label} phải chứa từ ${min}-${max} phần tử',
       },
       pattern: {
