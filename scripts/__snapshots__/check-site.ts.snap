@@ -256,9 +256,9 @@ exports[`site test Component components/timeline en Page 1`] = `2`;
 
 exports[`site test Component components/timeline zh Page 1`] = `2`;
 
-exports[`site test Component components/tooltip en Page 1`] = `2`;
+exports[`site test Component components/tooltip en Page 1`] = `3`;
 
-exports[`site test Component components/tooltip zh Page 1`] = `2`;
+exports[`site test Component components/tooltip zh Page 1`] = `3`;
 
 exports[`site test Component components/tour en Page 1`] = `2`;
 
