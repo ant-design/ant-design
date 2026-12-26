@@ -7,6 +7,9 @@ import genPurePanel from '../_util/PurePanel';
 import type { InputStatus } from '../_util/statusUtils';
 import type { AnyObject } from '../_util/type';
 import { devUseWarning } from '../_util/warning';
+import { ConfigContext } from '../config-provider';
+import DisabledContext from '../config-provider/DisabledContext';
+import useSize from '../config-provider/hooks/useSize';
 import DatePicker from '../date-picker';
 import type {
   GenericTimePickerProps,
@@ -15,6 +18,7 @@ import type {
 } from '../date-picker/generatePicker/interface';
 import useMergedPickerSemantic from '../date-picker/hooks/useMergedPickerSemantic';
 import useVariant from '../form/hooks/useVariants';
+import { useCompactItemContext } from '../space/Compact';
 
 export type TimePickerSemanticType = {
   classNames?: {
@@ -123,9 +127,18 @@ const TimePicker = React.forwardRef<PickerRef, TimePickerProps>((props, ref) => 
     return undefined;
   }, [addon, renderExtraFooter]);
   // =========== Merged Props for Semantic ===========
+  const { getPrefixCls, direction } = React.useContext(ConfigContext);
+  const prefixCls = getPrefixCls('picker', props.prefixCls);
+  const { compactSize } = useCompactItemContext(prefixCls, direction);
+  const mergedSize = useSize((ctx) => props.size ?? compactSize ?? ctx);
+  const disabled = React.useContext(DisabledContext);
+  const mergedDisabled = props.disabled ?? disabled;
+
   const mergedProps: TimePickerProps = {
     ...props,
     variant: mergedVariant,
+    size: mergedSize,
+    disabled: mergedDisabled,
   };
   // =========== Merged Semantic ===========
   const [mergedClassNames, mergedStyles] = useMergedPickerSemantic(
