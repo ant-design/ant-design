@@ -31,7 +31,7 @@ const localeValues: Locale = {
     emptyText: '暫無資料',
     selectAll: '選取目前頁面',
     selectInvert: '反向選取目前頁面',
-    selectNone: '清除全部資料',
+    selectNone: '取消所有選取',
     selectionAll: '選取所有資料',
     selectRow: '選取列',
     selectedRow: '列已選取',

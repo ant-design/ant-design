@@ -32,7 +32,7 @@ const localeValues: Locale = {
     emptyText: '暂无数据',
     selectAll: '全选当页',
     selectInvert: '反选当页',
-    selectNone: '清空所有',
+    selectNone: '取消所有选择',
     selectionAll: '全选所有',
     selectRow: '选择行',
     selectedRow: '行已选择',
