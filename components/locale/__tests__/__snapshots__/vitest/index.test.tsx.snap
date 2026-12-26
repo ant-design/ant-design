@@ -2532,7 +2532,7 @@ exports[`Locale Provider > should display the text as az 1`] = `
           class="ant-transfer-list-header-selected"
         >
           0
-          item
+          element
         </span>
         <span
           class="ant-transfer-list-header-title"
@@ -2766,7 +2766,7 @@ exports[`Locale Provider > should display the text as az 1`] = `
           class="ant-transfer-list-header-selected"
         >
           0
-          item
+          element
         </span>
         <span
           class="ant-transfer-list-header-title"
