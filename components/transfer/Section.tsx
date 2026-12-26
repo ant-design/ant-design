@@ -400,7 +400,9 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
         label: selectInvert,
         onClick() {
           const availablePageItemKeys = getEnabledItemKeys(
-            (listBodyRef.current?.items || []).map((entity) => entity.item),
+            pagination
+              ? (listBodyRef.current?.items || []).map((entity) => entity.item)
+              : filteredItems,
           );
           const newCheckedKeysSet = new Set(checkedKeysSet);
           availablePageItemKeys.forEach((key) => {

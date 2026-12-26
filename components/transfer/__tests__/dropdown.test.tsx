@@ -146,6 +146,37 @@ describe('Transfer.Dropdown', () => {
 
       jest.useRealTimers();
     });
+
+    it('should invert only enabled filtered items in a custom list', () => {
+      jest.useFakeTimers();
+
+      const onSelectChange = jest.fn();
+      const { container } = render(
+        <Transfer
+          dataSource={[
+            { key: 'a', title: 'Apple' },
+            { key: 'b', title: 'Apricot' },
+            { key: 'c', title: 'Avocado', disabled: true },
+            { key: 'd', title: 'Banana' },
+          ]}
+          selectedKeys={['a']}
+          showSearch={{ defaultValue: 'A' }}
+          onSelectChange={onSelectChange}
+        >
+          {({ filteredItems }) => filteredItems.map((item) => item.title)}
+        </Transfer>,
+      );
+
+      fireEvent.mouseEnter(container.querySelector('.ant-dropdown-trigger')!);
+      act(() => {
+        jest.runAllTimers();
+      });
+
+      clickItem(container, 1);
+      expect(onSelectChange).toHaveBeenCalledWith(['b'], []);
+
+      jest.useRealTimers();
+    });
   });
 
   describe('oneWay to remove', () => {
