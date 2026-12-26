@@ -213,7 +213,7 @@ export const genImageProgressStyle: GenerateStyle<ImageToken, CSSObject> = (toke
           background:
             'linear-gradient(90deg, rgba(120, 170, 255, 0.85) 0%, rgba(160, 150, 245, 0.85) 40%, rgba(130, 200, 220, 0.85) 60%, rgba(120, 170, 255, 0.85) 100%)',
           backgroundSize: '200% 100%',
-          borderRadius: token.borderRadiusXS / 2,
+          borderRadius: token.calc(token.borderRadiusXS).div(2).equal(),
           transition: `width ${motionDurationMid} ease`,
           animationName: progressActive,
           animationDuration: progressAnimationDuration,
