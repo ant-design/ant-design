@@ -15,6 +15,7 @@ import Button from '../button/Button';
 import type { ButtonHTMLType } from '../button/buttonHelpers';
 import { ConfigContext } from '../config-provider';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
+import DisabledContext from '../config-provider/DisabledContext';
 import Tooltip from '../tooltip';
 import type { TooltipProps } from '../tooltip';
 import type BackTop from './BackTop';
@@ -94,6 +95,7 @@ const InternalFloatButton = React.forwardRef<FloatButtonElement, FloatButtonProp
   } = props;
   const { getPrefixCls, direction } = React.useContext(ConfigContext);
   const groupContext = React.useContext(GroupContext);
+  const contextDisabled = React.useContext(DisabledContext);
   const prefixCls = getPrefixCls(floatButtonPrefixCls, customizePrefixCls);
   const rootCls = useCSSVarCls(prefixCls);
 
@@ -114,6 +116,7 @@ const InternalFloatButton = React.forwardRef<FloatButtonElement, FloatButtonProp
     ...props,
     type,
     shape: mergedShape,
+    disabled: props.disabled ?? contextDisabled,
   };
 
   // ============================ Styles ============================

@@ -214,4 +214,28 @@ describe('FloatButton.Semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-float-btn-group'));
   });
+
+  it('passes the disabled inherited from ConfigProvider to semantic functions', () => {
+    const renderButton = (disabled?: boolean) => (
+      <ConfigProvider componentDisabled>
+        <FloatButton
+          disabled={disabled}
+          classNames={({ props }) => ({ root: `semantic-disabled-${props.disabled}` })}
+          styles={({ props }) => ({ root: { opacity: props.disabled ? 0.5 : 1 } })}
+        />
+      </ConfigProvider>
+    );
+
+    const { container, rerender } = render(renderButton());
+    const root = container.querySelector('.ant-float-btn');
+    expect(root).toBeDisabled();
+    expect(root).toHaveClass('semantic-disabled-true');
+    expect(root).toHaveStyle({ opacity: 0.5 });
+
+    // The own disabled comes first
+    rerender(renderButton(false));
+    expect(root).toBeEnabled();
+    expect(root).toHaveClass('semantic-disabled-false');
+    expect(root).toHaveStyle({ opacity: 1 });
+  });
 });
