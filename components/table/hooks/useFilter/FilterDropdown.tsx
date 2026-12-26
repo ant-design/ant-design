@@ -130,13 +130,14 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
       };
     }
 
-    const Component = filterMultiple ? Checkbox : Radio;
+    const checked = filteredKeys.has(key);
 
     const item = {
       key: filter.value !== undefined ? key : index,
       label: (
         <>
-          <Component checked={filteredKeys.has(key)} />
+          {/* The popup still reads a Checkbox.Group around the table */}
+          {filterMultiple ? <Checkbox checked={checked} skipGroup /> : <Radio checked={checked} />}
           <span>{filter.text}</span>
         </>
       ),
@@ -452,6 +453,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
                   indeterminate={selectedKeys.length > 0 && selectedKeys.length < values.length}
                   className={`${tablePrefixCls}-filter-dropdown-checkall`}
                   onChange={onCheckAll}
+                  skipGroup
                 >
                   {locale?.filterCheckall ?? locale?.filterCheckAll}
                 </Checkbox>
