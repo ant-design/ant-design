@@ -127,6 +127,7 @@ const columns = [
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | bordered | 是否展示外边框和列边框 | boolean | false |  | - |
+| caption | 在表格内渲染原生 `<caption>` 元素。例如，`caption="订单"` 将表格的无障碍名称设为“订单”。固定表头时，只有表体所在的表格会获得此名称。启用 `virtual` 且 `dataSource` 非空时，不渲染 `caption`。 | ReactNode | - | - | - |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.1 |
 | column | 统一列配置，仅在单列未声明同名属性时生效 | Partial<[ColumnType](#column)> | - | 6.4.0 | - |
 | columns | 表格列的配置描述，具体项见下表 | [ColumnsType](#column)\[] | - |  | - |
@@ -151,7 +152,7 @@ const columns = [
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.1 |
 | summary | 总结栏 | (currentData) => ReactNode | - |  | - |
 | tableLayout | 表格元素的 [table-layout](https://developer.mozilla.org/zh-CN/docs/Web/CSS/table-layout) 属性，设为 `fixed` 表示内容不会影响列的布局 | - \| `auto` \| `fixed` | 无<hr />固定表头/列或使用了 `column.ellipsis` 时，默认值为 `fixed` |  | - |
-| title | 表格标题 | function(currentPageData) | - |  | - |
+| title | 在表格上方渲染内容。与 `caption` 不同，`title` 不会为表格提供无障碍名称。 | function(currentPageData) | - |  | - |
 | virtual | 支持虚拟列表 | boolean | - | 5.9.0 | - |
 | onChange | 分页、排序、筛选变化时触发 | function(pagination, filters, sorter, extra: { currentDataSource: \[], action: `paginate` \| `sort` \| `filter` }) | - |  | - |
 | onHeaderRow | 设置头部行属性 | function(columns, index) | - |  | - |

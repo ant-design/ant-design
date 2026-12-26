@@ -125,6 +125,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | bordered | Whether to show all table borders | boolean | false |  | - |
+| caption | Renders a native `<caption>` inside the table. For example, `caption="Orders"` gives the table the accessible name “Orders”. With a fixed header, only the body table gets this name. When `virtual` is enabled and `dataSource` is non-empty, the caption is omitted. | ReactNode | - | - | - |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.1 |
 | column | Shared props applied to columns when the same property is not defined on the column itself | Partial<[ColumnType](#column)> | - | 6.4.0 | - |
 | columns | Columns of table | [ColumnsType](#column)\[] | - |  | - |
@@ -149,7 +150,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.1 |
 | summary | Summary content | (currentData) => ReactNode | - |  | - |
 | tableLayout | The [table-layout](https://developer.mozilla.org/en-US/docs/Web/CSS/table-layout) attribute of table element | - \| `auto` \| `fixed` | -<hr />`fixed` when header/columns are fixed, or using `column.ellipsis` |  | - |
-| title | Table title renderer | function(currentPageData) | - |  | - |
+| title | Renders content above the table. Unlike `caption`, it does not name the table. | function(currentPageData) | - |  | - |
 | virtual | Support virtual list | boolean | - | 5.9.0 | - |
 | onChange | Callback executed when pagination, filters or sorter is changed | function(pagination, filters, sorter, extra: { currentDataSource: \[], action: `paginate` \| `sort` \| `filter` }) | - |  | - |
 | onHeaderRow | Set props on per header row | function(columns, index) | - |  | - |
