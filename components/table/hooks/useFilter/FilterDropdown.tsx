@@ -81,6 +81,34 @@ export function getFilterOptions(filters?: ColumnFilterItem[]) {
   return { values, getKey, byKey: typedValues };
 }
 
+function isSameFilterValue(
+  prev: FilterValue | null | undefined,
+  next: FilterValue | null | undefined,
+  custom: boolean,
+) {
+  // Custom dropdowns can give the order of selected keys meaning.
+  if (custom || !prev || !next || prev === next) {
+    return isEqual(prev, next, true);
+  }
+  if (prev.length !== next.length) {
+    return false;
+  }
+
+  // Built-in filters ignore order, but Reset must still be able to remove duplicate keys.
+  const counts = new Map<FilterValue[number], number>();
+  prev.forEach((key) => {
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  });
+  return next.every((key) => {
+    const count = counts.get(key);
+    if (!count) {
+      return false;
+    }
+    counts.set(key, count - 1);
+    return true;
+  });
+}
+
 function hasSubMenu(filters: ColumnFilterItem[]) {
   return filters.some(({ children }) => children);
 }
@@ -241,6 +269,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
 
   // ===================== Select Keys =====================
   const propFilteredKeys = filterState?.filteredKeys;
+  const customDropdown = !!column.filterDropdown;
+  const lastApplied = React.useRef({ keys: propFilteredKeys, open: false });
   const [getFilteredKeysSync, setFilteredKeysSync] = useSyncState<FilterValue>(
     propFilteredKeys ?? [],
   );
@@ -267,11 +297,14 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   };
 
   React.useEffect(() => {
-    if (!mergedVisible) {
+    // A suspended render must not change which keys we compare pending selections against.
+    const { keys, open } = lastApplied.current;
+    lastApplied.current = { keys: propFilteredKeys, open: mergedVisible };
+    if (!mergedVisible || (open && isSameFilterValue(keys, propFilteredKeys, customDropdown))) {
       return;
     }
     setFilteredKeysSync(propFilteredKeys ?? []);
-  }, [propFilteredKeys, mergedVisible]);
+  }, [propFilteredKeys, mergedVisible, customDropdown]);
 
   // ====================== Open Keys ======================
   const [openKeys, setOpenKeys] = React.useState<string[]>([]);
@@ -305,7 +338,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
       return null;
     }
 
-    if (isEqual(mergedKeys, filterState?.filteredKeys, true)) {
+    if (isSameFilterValue(mergedKeys, propFilteredKeys, customDropdown)) {
       return null;
     }
 
@@ -435,7 +468,9 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
       if ((column.filters || []).length === 0) {
         return empty;
       }
+      const selectedKeySet = new Set(selectedKeys);
       if (filterMode === 'tree') {
+        const checkedCount = values.filter((value) => selectedKeySet.has(getKey(value))).length;
         return (
           <>
             <FilterSearch<TreeColumnFilterItem>
@@ -448,8 +483,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
             <div className={`${tablePrefixCls}-filter-dropdown-tree`}>
               {filterMultiple ? (
                 <Checkbox
-                  checked={selectedKeys.length === values.length}
-                  indeterminate={selectedKeys.length > 0 && selectedKeys.length < values.length}
+                  checked={checkedCount === values.length}
+                  indeterminate={checkedCount > 0 && checkedCount < values.length}
                   className={`${tablePrefixCls}-filter-dropdown-checkall`}
                   onChange={onCheckAll}
                 >
@@ -490,7 +525,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
         filters: column.filters || [],
         filterSearch,
         prefixCls,
-        filteredKeys: new Set(selectedKeys),
+        filteredKeys: selectedKeySet,
         getKey,
         filterMultiple,
         searchValue,
@@ -531,7 +566,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
 
     const getResetDisabled = () => {
       if (filterResetToDefaultFilteredValue) {
-        return isEqual((defaultFilteredValue ?? []).map(getKey), selectedKeys, true);
+        return isSameFilterValue((defaultFilteredValue ?? []).map(getKey), selectedKeys, false);
       }
       return selectedKeys.length === 0;
     };
