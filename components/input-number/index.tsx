@@ -335,7 +335,7 @@ const InputNumber = React.forwardRef<RcInputNumberRef, InputNumberProps>((props,
     const addonAfterNode = renderAddon(addonAfter);
 
     return (
-      <Compact rootClassName={rootClassName}>
+      <Compact size={props.size} rootClassName={rootClassName}>
         {addonBeforeNode}
         {inputNumberNode}
         {addonAfterNode}
