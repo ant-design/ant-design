@@ -39,6 +39,7 @@ export interface ComponentToken {
 }
 
 export const LineStrokeColorVar = '--progress-line-stroke-color';
+export const CircleRailColorVar = '--progress-circle-rail-color';
 
 /**
  * @desc Progress 组件的 Token
@@ -250,6 +251,7 @@ const genCircleStyle: GenerateStyle<ProgressToken, CSSObject> = (token) => {
       },
 
       [`${progressCls}-body`]: {
+        [CircleRailColorVar]: token.remainingColor,
         position: 'relative',
         lineHeight: 1,
         backgroundColor: 'transparent',
