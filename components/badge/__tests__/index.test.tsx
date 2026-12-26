@@ -163,7 +163,10 @@ describe('Badge', () => {
     const { container } = render(<Badge count={1} offset={[offset, '2rem']} />);
     const badge = container.querySelector<HTMLElement>('.ant-badge-count')!;
 
-    expect(badge.style.insetInlineEnd).toBe(expected);
+    // DOM implementations serialize calc() differently.
+    const reference = document.createElement('span');
+    reference.style.insetInlineEnd = expected;
+    expect(badge.style.insetInlineEnd).toBe(reference.style.insetInlineEnd);
     expect(badge.style.marginTop).toBe('2rem');
   });
 
