@@ -127,4 +127,10 @@ describe('FloatButton', () => {
     expect(container.querySelector('.ant-float-btn-icon-only')).toBeFalsy();
     expect(container.querySelector('.ant-float-btn')?.textContent).toContain('0');
   });
+
+  it('should render numeric 0 icon without fallback icon', () => {
+    const { container } = render(<FloatButton icon={0} />);
+    expect(container.querySelector('.ant-float-btn-icon')?.textContent).toBe('0');
+    expect(container.querySelector('.ant-float-btn svg')).toBeFalsy();
+  });
 });

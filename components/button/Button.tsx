@@ -251,7 +251,9 @@ const InternalCompoundedButton = React.forwardRef<
   const mergedRef = useComposeRef(ref, buttonRef);
 
   const needInserted =
-    childNodes.length === 1 && !icon && !isUnBorderedButtonVariant(mergedVariant);
+    childNodes.length === 1 &&
+    !isReactRenderable(icon) &&
+    !isUnBorderedButtonVariant(mergedVariant);
 
   // ========================= Mount ==========================
   // Record for mount status.
@@ -390,7 +392,7 @@ const InternalCompoundedButton = React.forwardRef<
       [`${prefixCls}-variant-${mergedVariant}`]: mergedVariant,
       [`${prefixCls}-lg`]: sizeFullName === 'large',
       [`${prefixCls}-sm`]: sizeFullName === 'small',
-      [`${prefixCls}-icon-only`]: !children && children !== 0 && !!iconType,
+      [`${prefixCls}-icon-only`]: !children && children !== 0 && isReactRenderable(iconType),
       [`${prefixCls}-background-ghost`]: ghost && !isUnBorderedButtonVariant(mergedVariant),
       [`${prefixCls}-loading`]: innerLoading,
       [`${prefixCls}-two-chinese-chars`]: hasTwoCNChar && mergedInsertSpace && !innerLoading,
@@ -422,7 +424,7 @@ const InternalCompoundedButton = React.forwardRef<
 
   const defaultLoadingIconElement = (
     <DefaultLoadingIcon
-      existIcon={!!icon}
+      existIcon={isReactRenderable(icon)}
       prefixCls={prefixCls}
       loading={innerLoading}
       mount={isMountRef.current}
@@ -438,7 +440,7 @@ const InternalCompoundedButton = React.forwardRef<
    * Using if-else statements can improve code readability without affecting future expansion.
    */
   let iconNode: React.ReactNode;
-  if (icon && !innerLoading) {
+  if (isReactRenderable(icon) && !innerLoading) {
     iconNode = iconWrapperElement(icon);
   } else if (innerLoading && mergedLoadingIcon) {
     iconNode = iconWrapperElement(mergedLoadingIcon);

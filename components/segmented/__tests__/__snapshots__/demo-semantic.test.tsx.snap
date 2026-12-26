@@ -30,6 +30,7 @@ exports[`renders components/segmented/demo/_semantic.tsx correctly 1`] = `
             />
             <div
               class="ant-segmented-item-label semantic-mark-label"
+              title="List"
             >
               <span
                 class="ant-segmented-item-icon semantic-mark-icon"
@@ -69,6 +70,7 @@ exports[`renders components/segmented/demo/_semantic.tsx correctly 1`] = `
             />
             <div
               class="ant-segmented-item-label semantic-mark-label"
+              title="Kanban"
             >
               <span
                 class="ant-segmented-item-icon semantic-mark-icon"

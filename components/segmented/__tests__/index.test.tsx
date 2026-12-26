@@ -334,6 +334,39 @@ describe('Segmented', () => {
     ).toBeTruthy();
   });
 
+  it('should render numeric 0 as icon', () => {
+    const { container } = render(
+      <Segmented
+        options={[
+          { icon: 0, label: 'Map', value: 'map' },
+          { label: 'List', value: 'list' },
+        ]}
+      />,
+    );
+    const icons = container.querySelectorAll(`span.${prefixCls}-item-icon`);
+    expect(icons).toHaveLength(1);
+    expect(icons[0].textContent).toBe('0');
+    expect(container.querySelector(`.${prefixCls}-item-label`)?.textContent).toBe('0Map');
+  });
+
+  it('should keep the title of a text label when an icon is configured', () => {
+    const { container } = render(
+      <Segmented
+        options={[
+          { icon: 0, label: 'Map', value: 'map' },
+          { icon: 0, label: 12n, value: 'bigint' },
+          { icon: <AppstoreOutlined />, label: 'List', value: 'list', title: 'List view' },
+        ]}
+      />,
+    );
+    const labels = container.querySelectorAll(`.${prefixCls}-item-label`);
+    expect(labels[0]).toHaveAttribute('title', 'Map');
+    // `RcSegmented` reads the title from a bigint label as well.
+    expect(labels[1]).toHaveAttribute('title', '12');
+    // An explicit `title` wins.
+    expect(labels[2]).toHaveAttribute('title', 'List view');
+  });
+
   it('all children should have a name property', () => {
     const GROUP_NAME = 'GROUP_NAME';
     const { container } = render(

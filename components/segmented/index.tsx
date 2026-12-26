@@ -57,7 +57,9 @@ interface SegmentedLabeledOptionWithIcon<ValueType = RcSegmentedValue>
 function isSegmentedLabeledOptionWithIcon(
   option: SegmentedRawOption | SegmentedLabeledOptionWithIcon | SegmentedLabeledOptionWithoutIcon,
 ): option is SegmentedLabeledOptionWithIcon {
-  return isPlainObject(option) && !!(option as SegmentedLabeledOptionWithIcon)?.icon;
+  return (
+    isPlainObject(option) && isReactRenderable((option as SegmentedLabeledOptionWithIcon)?.icon)
+  );
 }
 
 export type SegmentedLabeledOption<ValueType = RcSegmentedValue> =
@@ -141,9 +143,14 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
     () =>
       options.map((option) => {
         if (isSegmentedLabeledOptionWithIcon(option)) {
-          const { icon, label, ...restOption } = option;
+          const { icon, label, title, ...restOption } = option;
           return {
             ...restOption,
+            // `RcSegmented` reads the native `title` from a `label` that is not an object, and
+            // the one below is a fragment. Pass the label on with the same rule, so the `title`
+            // does not depend on the icon. An explicit `title` still wins.
+            title:
+              title ?? (label != null && typeof label !== 'object' ? String(label) : undefined),
             label: (
               <>
                 <span

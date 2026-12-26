@@ -133,7 +133,8 @@ const InternalFloatButton = React.forwardRef<FloatButtonElement, FloatButtonProp
   );
 
   // ============================= Icon =============================
-  const mergedIcon = !isReactRenderable(mergedContent) && !icon ? <FileTextOutlined /> : icon;
+  const mergedIcon =
+    !isReactRenderable(mergedContent) && !isReactRenderable(icon) ? <FileTextOutlined /> : icon;
 
   // ============================ zIndex ============================
 

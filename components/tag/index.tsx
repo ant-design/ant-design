@@ -244,15 +244,26 @@ const InternalTag = React.forwardRef<HTMLSpanElement | HTMLAnchorElement, TagPro
       isFunction(restProps.onClick) ||
       (children && (children as React.ReactElement<any>).type === 'a');
 
-    const iconNode: React.ReactNode = cloneElement(icon, {
-      className: clsx(
-        React.isValidElement<{ className?: string }>(icon) ? icon.props?.className : undefined,
-        mergedClassNames.icon,
-      ),
-      style: mergedStyles.icon,
-    });
+    let iconNode: React.ReactNode = icon;
+    if (React.isValidElement<{ className?: string; style?: React.CSSProperties }>(icon)) {
+      iconNode = cloneElement(icon, {
+        className: clsx(icon.props?.className, mergedClassNames.icon),
+        style: mergedStyles.icon,
+      });
+    } else if (isReactRenderable(icon)) {
+      // A string or a number is not an element, so there is nothing to attach the icon class and
+      // style to. Wrap it like `Button` does, which also gives the icon spacing rule a target.
+      iconNode = (
+        <span
+          className={clsx(`${prefixCls}-icon`, mergedClassNames.icon)}
+          style={mergedStyles.icon}
+        >
+          {icon}
+        </span>
+      );
+    }
 
-    const child: React.ReactNode = iconNode ? (
+    const child: React.ReactNode = isReactRenderable(iconNode) ? (
       <>
         {iconNode}
         {isReactRenderable(children) && (
