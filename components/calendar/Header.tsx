@@ -23,6 +23,25 @@ interface SharedProps<DateType> {
   onChange: (year: DateType) => void;
 }
 
+// Move `date` to the closest day of `validRange`, keeping its time and locale
+function clampDate<DateType>(
+  date: DateType,
+  generateConfig: GenerateConfig<DateType>,
+  validRange?: [DateType, DateType],
+): DateType {
+  if (validRange) {
+    const [startDate, endDate] = validRange;
+    const isBefore = generateConfig.isAfter(startDate, date);
+    if (isBefore || generateConfig.isAfter(date, endDate)) {
+      const target = isBefore ? startDate : endDate;
+      const yearDate = generateConfig.setYear(date, generateConfig.getYear(target));
+      const monthDate = generateConfig.setMonth(yearDate, generateConfig.getMonth(target));
+      return generateConfig.setDate(monthDate, generateConfig.getDate(target));
+    }
+  }
+  return date;
+}
+
 function YearSelect<DateType>(props: SharedProps<DateType>) {
   const { fullscreen, validRange, generateConfig, locale, prefixCls, value, onChange, divRef } =
     props;
@@ -70,7 +89,7 @@ function YearSelect<DateType>(props: SharedProps<DateType>) {
           }
         }
 
-        onChange(newDate);
+        onChange(clampDate(newDate, generateConfig, validRange));
       }}
       getPopupContainer={() => divRef.current}
     />
@@ -112,7 +131,7 @@ function MonthSelect<DateType>(props: SharedProps<DateType>) {
       value={month}
       options={options}
       onChange={(newMonth) => {
-        onChange(generateConfig.setMonth(value, newMonth));
+        onChange(clampDate(generateConfig.setMonth(value, newMonth), generateConfig, validRange));
       }}
       getPopupContainer={() => divRef.current}
     />
