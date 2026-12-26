@@ -83,7 +83,7 @@ export default () => (
 | --- | --- | --- | --- |
 | forceAlign() | 强制重新计算弹层位置 | - | 5.3.0 |
 | nativeElement | 包裹触发节点的原生元素 | HTMLElement | 5.17.3 |
-| popupElement | 弹层的根 DOM 元素。弹层首次挂载前该属性不存在，以 `destroyOnHidden` 关闭后可能仍指向已脱离文档的节点，请仅在弹层挂载期间使用 | HTMLDivElement | 5.24.0 |
+| popupElement | 弹层的根 DOM 元素。弹层首次挂载前该属性不存在，且仅在 Tooltip 重新渲染时刷新（首次挂载后可能要到下一次渲染才有值）；以 `destroyOnHidden` 关闭后可能仍指向已脱离文档的节点。请仅在弹层挂载期间使用 | HTMLDivElement | 5.24.0 |
 
 ## Semantic DOM
 
