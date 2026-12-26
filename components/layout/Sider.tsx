@@ -11,6 +11,7 @@ import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticT
 import { isFunction } from '../_util/is';
 import type { Breakpoint } from '../_util/responsiveObserver';
 import { ConfigContext } from '../config-provider';
+import useLocale from '../locale/useLocale';
 import { LayoutContext } from './context';
 import useStyle from './style/sider';
 
@@ -127,6 +128,9 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
 
   // =========================== Prefix ===========================
   const { getPrefixCls, direction } = useContext(ConfigContext);
+  const [textLocale] = useLocale('Text');
+  const expandLabel = textLocale.expand;
+  const collapseLabel = textLocale.collapse;
   const prefixCls = getPrefixCls('layout-sider', customizePrefixCls);
 
   const [hashId, cssVarCls] = useStyle(prefixCls);
@@ -172,6 +176,15 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
     handleSetCollapsed(!collapsed, 'clickTrigger');
   };
 
+  const handleTriggerKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === ' ') {
+        e.preventDefault();
+      }
+      toggle();
+    }
+  };
+
   const divProps = omit(otherProps, ['collapsed']);
   const rawWidth = collapsed ? collapsedWidth : width;
   // use "px" as fallback unit for width
@@ -181,6 +194,11 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
     Number.parseFloat(String(collapsedWidth || 0)) === 0 ? (
       <span
         onClick={toggle}
+        role="button"
+        tabIndex={0}
+        aria-label={collapsed ? expandLabel : collapseLabel}
+        aria-expanded={!collapsed}
+        onKeyDown={handleTriggerKeyDown}
         className={clsx(
           `${prefixCls}-zero-width-trigger`,
           `${prefixCls}-zero-width-trigger-${reverseArrow ? 'right' : 'left'}`,
@@ -203,7 +221,16 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
   const triggerDom =
     trigger !== null
       ? zeroWidthTrigger || (
-          <div className={`${prefixCls}-trigger`} onClick={toggle} style={{ width: siderWidth }}>
+          <div
+            className={`${prefixCls}-trigger`}
+            onClick={toggle}
+            role="button"
+            tabIndex={0}
+            aria-label={collapsed ? expandLabel : collapseLabel}
+            aria-expanded={!collapsed}
+            onKeyDown={handleTriggerKeyDown}
+            style={{ width: siderWidth }}
+          >
             {trigger || defaultTrigger}
           </div>
         )
