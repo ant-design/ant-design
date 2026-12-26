@@ -75,13 +75,13 @@ export default () => (
 );
 ```
 
-### Methods
+## Ref
 
-| Name          | Description                                    | Parameters | Version |
-| ------------- | ---------------------------------------------- | ---------- | ------- |
-| forceAlign    | Force recalculate the position of the popup    | -          | 5.3.0   |
-| nativeElement | The native element of the wrapped trigger node | -          | 5.17.3  |
-| popupElement  | The root DOM element of the popup              | -          | 5.24.0  |
+| Name | Description | Type | Version |
+| --- | --- | --- | --- |
+| forceAlign() | Force recalculate the position of the popup | - | 5.3.0 |
+| nativeElement | The native element of the wrapped trigger node | HTMLElement | 5.17.3 |
+| popupElement | The root DOM element of the popup. It is absent until the popup first mounts, and may still reference a detached node after closing with `destroyOnHidden`, so only use it while the popup is mounted | HTMLDivElement | 5.24.0 |
 
 ## Semantic DOM
 
