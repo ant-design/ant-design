@@ -12,11 +12,10 @@ exports[`renders components/masonry/demo/_semantic.tsx correctly 1`] = `
     >
       <div
         class="ant-masonry semantic-mark-root css-var-test-id"
-        style="height: 0px; width: 100%;"
+        style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px 16px; width: 100%;"
       >
         <div
           class="ant-masonry-item semantic-mark-item"
-          style="--ant-masonry-item-width: calc((100% + 16px) / 3); inset-inline-start: calc(var(--ant-masonry-item-width) * 0); width: calc(var(--ant-masonry-item-width) - 16px); position: absolute;"
         >
           <div
             class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -31,7 +30,6 @@ exports[`renders components/masonry/demo/_semantic.tsx correctly 1`] = `
         </div>
         <div
           class="ant-masonry-item semantic-mark-item"
-          style="--ant-masonry-item-width: calc((100% + 16px) / 3); inset-inline-start: calc(var(--ant-masonry-item-width) * 0); width: calc(var(--ant-masonry-item-width) - 16px); position: absolute;"
         >
           <div
             class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -46,7 +44,6 @@ exports[`renders components/masonry/demo/_semantic.tsx correctly 1`] = `
         </div>
         <div
           class="ant-masonry-item semantic-mark-item"
-          style="--ant-masonry-item-width: calc((100% + 16px) / 3); inset-inline-start: calc(var(--ant-masonry-item-width) * 0); width: calc(var(--ant-masonry-item-width) - 16px); position: absolute;"
         >
           <div
             class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -61,7 +58,6 @@ exports[`renders components/masonry/demo/_semantic.tsx correctly 1`] = `
         </div>
         <div
           class="ant-masonry-item semantic-mark-item"
-          style="--ant-masonry-item-width: calc((100% + 16px) / 3); inset-inline-start: calc(var(--ant-masonry-item-width) * 0); width: calc(var(--ant-masonry-item-width) - 16px); position: absolute;"
         >
           <div
             class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -76,7 +72,6 @@ exports[`renders components/masonry/demo/_semantic.tsx correctly 1`] = `
         </div>
         <div
           class="ant-masonry-item semantic-mark-item"
-          style="--ant-masonry-item-width: calc((100% + 16px) / 3); inset-inline-start: calc(var(--ant-masonry-item-width) * 0); width: calc(var(--ant-masonry-item-width) - 16px); position: absolute;"
         >
           <div
             class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -91,7 +86,6 @@ exports[`renders components/masonry/demo/_semantic.tsx correctly 1`] = `
         </div>
         <div
           class="ant-masonry-item semantic-mark-item"
-          style="--ant-masonry-item-width: calc((100% + 16px) / 3); inset-inline-start: calc(var(--ant-masonry-item-width) * 0); width: calc(var(--ant-masonry-item-width) - 16px); position: absolute;"
         >
           <div
             class="ant-card ant-card-bordered ant-card-small css-var-test-id"
@@ -106,7 +100,6 @@ exports[`renders components/masonry/demo/_semantic.tsx correctly 1`] = `
         </div>
         <div
           class="ant-masonry-item semantic-mark-item"
-          style="--ant-masonry-item-width: calc((100% + 16px) / 3); inset-inline-start: calc(var(--ant-masonry-item-width) * 0); width: calc(var(--ant-masonry-item-width) - 16px); position: absolute;"
         >
           <div
             class="ant-card ant-card-bordered ant-card-small css-var-test-id"

@@ -94,6 +94,7 @@ const config: Config = {
     '!components/*/__tests__/image.test.{ts,tsx}',
     '!components/*/__tests__/demo-semantic.test.tsx',
     '!components/__tests__/node.test.tsx',
+    '!components/masonry/__tests__/node.test.tsx',
     '!components/*/demo/*.tsx',
     '!components/*/design/**',
   ],
