@@ -57,6 +57,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
 | checked | Checked status of Tag | boolean | false |  |
+| disabled | Whether the tag is disabled | boolean | false | 6.0.0 |
 | icon | Set the icon of tag | ReactNode | - | 5.27.0 |
 | onChange | Callback executed when Tag is checked/unchecked | (checked) => void | - |  |
 
