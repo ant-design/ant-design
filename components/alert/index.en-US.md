@@ -56,6 +56,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | ~~onClose~~ | Callback when Alert is closed, please use `closable.onClose` instead | (e: MouseEvent) => void | - |  | - |
 | ~~closeIcon~~ | Custom close icon, please use `closable.closeIcon` instead | ReactNode | - | - | - |
 | ~~closeText~~ | Close text to show, please use `closable.closeIcon` instead | ReactNode | - | - | - |
+| role | ARIA role of the alert container. Use `status` for non-urgent updates that can wait until a screen reader finishes speaking | string | `alert` |  | - |
 | showIcon | Whether to show icon | boolean | false, in `banner` mode default is true |  | - |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | successIcon | (Only supports global configuration) Custom success icon in Alert icon | ReactNode | - | × | 6.2.0 |
