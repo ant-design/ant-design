@@ -23,4 +23,11 @@ describe('addon', () => {
     expect(container.querySelector('.ant-space-addon-disabled')).toBeTruthy();
     expect(container.querySelector('input')).toBeDisabled();
   });
+
+  it('passes size to addons', () => {
+    const { container } = render(
+      <InputNumber size="large" addonBefore="Before" addonAfter="After" />,
+    );
+    expect(container.querySelectorAll('.ant-space-addon-large')).toHaveLength(2);
+  });
 });
