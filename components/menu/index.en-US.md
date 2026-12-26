@@ -102,7 +102,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | icon | Icon of sub menu | ReactNode | - |  |
 | key | Unique ID of the sub-menu | string | - |  |
 | label | Menu label | ReactNode | - |  |
-| title | Set display title for collapsed item | string | - | 6.6.2 |
+| title | Set the native tooltip title of the submenu trigger, shown whether the menu is collapsed or not; `label` is not replaced | string | - | 6.6.2 |
 | popupClassName | Sub-menu class name, not working when `mode="inline"` | string | - |  |
 | popupOffset | Sub-menu offset, not working when `mode="inline"` | \[number, number] | - |  |
 | theme | Color theme of the SubMenu (inherits from Menu by default) | `light` \| `dark` | - |  |
