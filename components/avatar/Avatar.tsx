@@ -183,7 +183,7 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
     : {};
 
   let childrenToRender: React.ReactNode;
-  if (typeof src === 'string' && isImgExist) {
+  if (src && typeof src === 'string' && isImgExist) {
     childrenToRender = (
       <img
         src={src}
