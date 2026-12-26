@@ -38,12 +38,12 @@ const BehaviorPattern: React.FC = () => {
               {
                 id: '707000085',
                 label: locale.understandCurrentPageLocation,
-                link: 'breadcrumb-index-tab-design-demo-basic',
+                demo: 'basic',
               },
               {
                 id: '707000086',
                 label: locale.understandSystemHierarchy,
-                link: 'breadcrumb-index-tab-design-demo-basic',
+                demo: 'basic',
               },
             ],
           },
@@ -51,13 +51,13 @@ const BehaviorPattern: React.FC = () => {
             id: '200000005',
             label: locale.upwardNavigation,
             targetType: 'mvp',
-            link: 'breadcrumb-index-tab-design-demo-basic',
+            demo: 'basic',
           },
           {
             id: '200000006',
             label: locale.quickNavigation,
             targetType: 'extension',
-            link: 'breadcrumb-index-tab-design-demo-overlay',
+            demo: 'overlay',
           },
         ],
       }}

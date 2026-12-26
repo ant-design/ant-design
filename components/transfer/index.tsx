@@ -258,12 +258,6 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
   const contextDisabled = useContext(DisabledContext);
   const mergedDisabled = disabled ?? contextDisabled;
 
-  // =========== Merged Props for Semantic ==========
-  const mergedProps: TransferProps<RecordType> = {
-    ...props,
-    disabled: mergedDisabled,
-  };
-
   const prefixCls = getPrefixCls('transfer', customizePrefixCls);
 
   const [hashId, cssVarCls] = useStyle(prefixCls);
@@ -539,6 +533,13 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
 
   const leftActive = hasEnabledSelection(rightDataSource, targetSelectedKeys);
   const rightActive = hasEnabledSelection(leftDataSource, sourceSelectedKeys);
+
+  // =========== Merged Props for Semantic ==========
+  const mergedProps: TransferProps<RecordType> = {
+    ...props,
+    disabled: mergedDisabled,
+    status: mergedStatus,
+  };
 
   // ====================== Styles ======================
   const contextStyleRoot = useSemanticRootStyle(contextStyle);

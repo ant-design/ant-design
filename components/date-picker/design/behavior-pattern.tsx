@@ -49,8 +49,7 @@ const locales = {
 };
 
 const BehaviorPattern: React.FC = () => {
-  const [locale, localeType] = useLocale(locales);
-  const anchorType = localeType === 'cn' ? 'zh-cn' : 'en-us';
+  const [locale] = useLocale(locales);
   return (
     <BehaviorMap
       data={{
@@ -65,32 +64,32 @@ const BehaviorPattern: React.FC = () => {
               {
                 id: '707000085',
                 label: locale.selectDay,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-date`,
+                demo: 'pick-date',
               },
               {
                 id: '707000086',
                 label: locale.selectWeek,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-week`,
+                demo: 'pick-week',
               },
               {
                 id: '707000087',
                 label: locale.selectMonth,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-month`,
+                demo: 'pick-month',
               },
               {
                 id: '707000088',
                 label: locale.selectQuarter,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-quarter`,
+                demo: 'pick-quarter',
               },
               {
                 id: '707000089',
                 label: locale.selectYear,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-year`,
+                demo: 'pick-year',
               },
               {
                 id: '707000090',
                 label: locale.selectTime,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-time`,
+                demo: 'pick-time',
               },
             ],
           },
@@ -102,32 +101,32 @@ const BehaviorPattern: React.FC = () => {
               {
                 id: '7070000851',
                 label: locale.selectDayRange,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-date-range`,
+                demo: 'pick-date-range',
               },
               {
                 id: '7070000861',
                 label: locale.selectWeekRange,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-week-range`,
+                demo: 'pick-week-range',
               },
               {
                 id: '7070000871',
                 label: locale.selectMonthRange,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-month-range`,
+                demo: 'pick-month-range',
               },
               {
                 id: '7070000881',
                 label: locale.selectQuarterRange,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-quarter-range`,
+                demo: 'pick-quarter-range',
               },
               {
                 id: '7070000891',
                 label: locale.selectYearRange,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-year-range`,
+                demo: 'pick-year-range',
               },
               {
                 id: '7070000901',
                 label: locale.selectTimeRangeDetailed,
-                link: `date-picker-index-tab-design-${anchorType}-demo-pick-time-range`,
+                demo: 'pick-time-range',
               },
             ],
           },
@@ -139,12 +138,12 @@ const BehaviorPattern: React.FC = () => {
               {
                 id: '70700008912',
                 label: locale.quickSelectTimePoint,
-                link: `date-picker-index-tab-design-${anchorType}-demo-preset-time`,
+                demo: 'preset-time',
               },
               {
                 id: '70700009012',
                 label: locale.quickSelectTimeRange,
-                link: `date-picker-index-tab-design-${anchorType}-demo-preset-range`,
+                demo: 'preset-range',
               },
             ],
           },
@@ -152,7 +151,7 @@ const BehaviorPattern: React.FC = () => {
             id: '200000007',
             label: locale.viewDateExtraInfo,
             targetType: 'extension',
-            link: `date-picker-index-tab-design-${anchorType}-demo-date-extra-info`,
+            demo: 'date-extra-info',
           },
         ],
       }}

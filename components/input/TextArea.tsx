@@ -116,6 +116,21 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
   } = React.useContext(FormItemInputContext);
   const mergedStatus = getMergedStatus(contextStatus, customStatus);
 
+  const prefixCls = getPrefixCls('input', customizePrefixCls);
+
+  // ================= Compact Item =================
+  const { compactSize, compactItemClassnames } = useCompactItemContext(prefixCls, direction);
+
+  // ===================== Size =====================
+  const mergedSize = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
+
+  // =========== Merged Props for Semantic ==========
+  const mergedProps: TextAreaProps = {
+    ...props,
+    size: mergedSize,
+    disabled: mergedDisabled,
+  };
+
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
   const styleRoot = useSemanticRootStyle(style);
 
@@ -124,7 +139,7 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
     TextAreaSemanticAllType['styles'],
     TextAreaProps
   >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
-    props,
+    props: mergedProps,
   });
 
   // ===================== Ref ======================
@@ -139,18 +154,10 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
     nativeElement: innerRef.current?.nativeElement || null,
   }));
 
-  const prefixCls = getPrefixCls('input', customizePrefixCls);
-
   // ==================== Style =====================
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useSharedStyle(prefixCls, rootClassName);
   useStyle(prefixCls, rootCls);
-
-  // ================= Compact Item =================
-  const { compactSize, compactItemClassnames } = useCompactItemContext(prefixCls, direction);
-
-  // ===================== Size =====================
-  const mergedSize = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
 
   const [variant, enableVariantCls] = useVariant('textArea', customVariant, bordered);
 

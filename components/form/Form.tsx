@@ -1,11 +1,6 @@
 import * as React from 'react';
 import FieldForm, { List, useWatch } from '@rc-component/form';
-import type {
-  FormRef,
-  InternalNamePath,
-  FormProps as RcFormProps,
-  ValidateErrorEntity,
-} from '@rc-component/form';
+import type { FormRef, FormProps as RcFormProps, ValidateErrorEntity } from '@rc-component/form';
 import { clsx } from 'clsx';
 
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
@@ -24,7 +19,7 @@ import { FormContext, NoFormStyle, VariantContext } from './context';
 import { FormProvider } from './FormProvider';
 import type { FeedbackIcons } from './FormItem';
 import type { FormTooltipProps } from './FormItemLabel';
-import useForm from './hooks/useForm';
+import useForm, { getFirstErrorFieldName } from './hooks/useForm';
 import type { FormInstance } from './hooks/useForm';
 import useFormWarning from './hooks/useFormWarning';
 import type { FormLabelAlign, ScrollFocusOptions } from './interface';
@@ -114,7 +109,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     labelCol,
     wrapperCol,
     layout = 'horizontal',
-    scrollToFirstError,
+    scrollToFirstError = contextScrollToFirstError,
     requiredMark,
     onFinishFailed,
     name,
@@ -232,28 +227,14 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     nativeElement: nativeElementRef.current?.nativeElement,
   }));
 
-  const scrollToField = (options: ScrollFocusOptions | boolean, fieldName: InternalNamePath) => {
-    if (options) {
-      let defaultScrollToFirstError: ScrollFocusOptions = { block: 'nearest' };
-      if (isPlainObject(options)) {
-        defaultScrollToFirstError = { ...defaultScrollToFirstError, ...options };
-      }
-      wrapForm.scrollToField(fieldName, defaultScrollToFirstError);
-    }
-  };
-
   const onInternalFinishFailed = (errorInfo: ValidateErrorEntity) => {
     onFinishFailed?.(errorInfo);
-    if (errorInfo.errorFields.length) {
-      const fieldName = errorInfo.errorFields[0].name;
-      if (scrollToFirstError !== undefined) {
-        scrollToField(scrollToFirstError, fieldName);
-        return;
-      }
-
-      if (contextScrollToFirstError !== undefined) {
-        scrollToField(contextScrollToFirstError, fieldName);
-      }
+    if (scrollToFirstError && errorInfo.errorFields.length) {
+      const fieldName = getFirstErrorFieldName(wrapForm, errorInfo.errorFields);
+      wrapForm.scrollToField(fieldName, {
+        block: 'nearest',
+        ...(isPlainObject(scrollToFirstError) ? scrollToFirstError : {}),
+      });
     }
   };
 

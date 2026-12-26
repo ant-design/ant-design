@@ -217,7 +217,7 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
           return renderSortTitle;
         },
         onHeaderCell: (col) => {
-          const cell: React.HTMLAttributes<HTMLElement> = column.onHeaderCell?.(col) || {};
+          const cell: React.HTMLAttributes<HTMLElement> = { ...column.onHeaderCell?.(col) };
           const originOnClick = cell.onClick;
           const originOKeyDown = cell.onKeyDown;
           cell.onClick = (event: React.MouseEvent<HTMLElement>) => {
