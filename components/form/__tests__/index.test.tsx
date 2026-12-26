@@ -2675,6 +2675,21 @@ describe('Form', () => {
     expect(container.querySelector('.test-warning')).toHaveTextContent('Second warning');
   });
 
+  it('preserves a fractional item margin when showing help', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item help="Required" style={{ marginBottom: 20.5 }}>
+          <Input />
+        </Form.Item>
+      </Form>,
+    );
+
+    const additional = container.querySelector<HTMLElement>('.ant-form-item-additional')!;
+    const offset = container.querySelector<HTMLElement>('.ant-form-item-margin-offset')!;
+    expect(additional.style.minHeight).toBe('20.5px');
+    expect(offset.style.marginBottom).toBe('-20.5px');
+  });
+
   it('item customize margin', async () => {
     const computeSpy = jest
       .spyOn(window, 'getComputedStyle')
