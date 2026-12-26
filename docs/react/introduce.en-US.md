@@ -102,7 +102,7 @@ export default App;
 - [Ant Design Charts](https://charts.ant.design)
 - [Ant Design Web3](https://web3.ant.design)
 - [🤖 Ant Design CLI](https://github.com/ant-design/ant-design-cli)
-- [Landing Pages](https://github.com/ant-design/ant-design-landing)
+- [Landing Pages (source repository)](https://github.com/ant-design/ant-design-landing)
 - [Ant Motion](https://motion.ant.design)
 - [Scaffold Market](https://scaffold.ant.design)
 - [Developer Instruction](https://github.com/ant-design/ant-design/wiki/Development)
