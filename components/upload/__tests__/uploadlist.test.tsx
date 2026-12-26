@@ -1206,6 +1206,15 @@ describe('Upload List', () => {
     unmount();
   });
 
+  it('should skip the preview when a 2D canvas context is unavailable', async () => {
+    mockGetCanvasContext.mockReturnValueOnce(null);
+    const canvasCount = document.body.querySelectorAll('canvas').length;
+    const file = new File([''], 'foo.png', { type: 'image/png' });
+
+    await expect(previewImage(file)).resolves.toBe('');
+    expect(document.body.querySelectorAll('canvas')).toHaveLength(canvasCount);
+  });
+
   it('should not leave a canvas after generating a GIF preview', async () => {
     const mockFile = new File([''], 'foo.gif', {
       type: 'image/gif',
