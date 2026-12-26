@@ -691,36 +691,42 @@ describe('Form', () => {
       );
     });
 
-    it('should focus the visible field when a hidden invalid field is inserted before it', async () => {
-      const renderForm = (insert: boolean) => (
-        <Form scrollToFirstError={{ focus: true }}>
-          {insert && (
-            <Form.Item name="inserted" hidden rules={[{ required: true }]}>
+    it.each(['hidden', 'collapse'] as const)(
+      'should skip visibility: %s and hidden items without checkVisibility',
+      async (visibility) => {
+        const renderForm = (insert: boolean) => (
+          <Form scrollToFirstError={{ focus: true }}>
+            {insert && (
+              <Form.Item name="inserted" hidden rules={[{ required: true }]}>
+                <input />
+              </Form.Item>
+            )}
+            <Form.Item name="hidden" style={{ visibility }} rules={[{ required: true }]}>
               <input />
             </Form.Item>
-          )}
-          <Form.Item name="hidden" hidden rules={[{ required: true }]}>
-            <input />
-          </Form.Item>
-          <Form.Item name="visible" rules={[{ required: true }]}>
-            <input />
-          </Form.Item>
-        </Form>
-      );
+            <Form.Item name="visible" rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          </Form>
+        );
 
-      const { container, rerender } = render(renderForm(false));
-      rerender(renderForm(true));
-      const visible = container.querySelector('#visible')!;
-      // jsdom does not compute layout.
-      Object.defineProperty(visible, 'offsetParent', { value: container });
+        const { container, rerender } = render(renderForm(false));
+        rerender(renderForm(true));
+        const visible = container.querySelector('#visible')!;
+        // Both controls occupy space even though only one is visible.
+        [container.querySelector('#hidden')!, visible].forEach((node) => {
+          Object.defineProperty(node, 'checkVisibility', { value: undefined });
+          Object.defineProperty(node, 'offsetParent', { value: container });
+        });
 
-      fireEvent.submit(container.querySelector('form')!);
-      await waitFakeTimer();
+        fireEvent.submit(container.querySelector('form')!);
+        await waitFakeTimer();
 
-      expect(scrollIntoView).toHaveBeenCalledTimes(1);
-      expect(scrollIntoView).toHaveBeenCalledWith(visible, expect.any(Object));
-      expect(visible).toHaveFocus();
-    });
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(scrollIntoView).toHaveBeenCalledWith(visible, expect.any(Object));
+        expect(visible).toHaveFocus();
+      },
+    );
 
     it('should fall back to DOM order when all invalid fields are hidden', async () => {
       const onFinishFailed = jest.fn();

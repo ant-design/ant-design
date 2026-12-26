@@ -59,7 +59,9 @@ export function getFirstErrorFieldName(
     }
 
     // Keep DOM order as a fallback when every invalid field is hidden.
-    const visible = node.checkVisibility?.({ visibilityProperty: true }) ?? isVisible(node);
+    const visible =
+      node.checkVisibility?.({ visibilityProperty: true }) ??
+      (isVisible(node) && getComputedStyle(node).visibility === 'visible');
     const position = firstNode?.compareDocumentPosition(node) ?? 0;
     const comesBefore =
       !(position & Node.DOCUMENT_POSITION_DISCONNECTED) &&
