@@ -98,9 +98,17 @@ const highlightKeyword = (str: string, lowerKeyword: string, prefixCls?: string)
     );
   const fillCells: React.ReactNode[] = [];
   let start = 0;
+  // `İ` is two characters long in lower case, so count the position there separately
+  let lowerStart = 0;
+  let lowerEnd = 0;
 
   cells.forEach((cell, index) => {
-    const end = start + cell.length;
+    lowerEnd += cell.length;
+    let end = start;
+    while (lowerStart < lowerEnd) {
+      lowerStart += str[end].toLowerCase().length;
+      end += 1;
+    }
     let originWorld: React.ReactNode = str.slice(start, end);
     start = end;
 

@@ -201,6 +201,26 @@ describe('Cascader', () => {
     expect(getDropdown(container)?.innerHTML).toMatchSnapshot();
   });
 
+  it.each([
+    ['İstanbul', 'bul', 'bul'],
+    ['İstanbul', 'İst', 'İst'],
+    ['İstanbul', 'İ', 'İ'],
+    // The same name with `İ` written as `I` and a combining dot
+    ['I\u0307stanbul', 'İst', 'I\u0307st'],
+  ])(
+    'should highlight the right letters in `%s` when searching `%s`',
+    (label, keyword, expected) => {
+      const { container } = render(
+        <Cascader options={[{ value: 'istanbul', label }]} showSearch />,
+      );
+      fireEvent.change(container.querySelector('input')!, { target: { value: keyword } });
+
+      const item = getDropdown(container)!.querySelector('.ant-cascader-menu-item')!;
+      expect(item.textContent).toBe(label);
+      expect(item.querySelector('.ant-cascader-menu-item-keyword')!.textContent).toBe(expected);
+    },
+  );
+
   it('should render not found content', () => {
     const { container } = render(<Cascader options={options} showSearch={{ filter }} />);
     fireEvent.change(container.querySelector('input')!, {
