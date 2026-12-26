@@ -258,6 +258,17 @@ describe('ColorPicker.gradient', () => {
     );
   });
 
+  it('should show the clear button only with allowClear', () => {
+    const { container, rerender } = render(
+      <ColorPicker mode={['single', 'gradient']} defaultValue="#123456" open />,
+    );
+    expect(container.querySelector('.ant-segmented')).toBeTruthy();
+    expect(container.querySelector('.ant-color-picker-clear')).toBeFalsy();
+
+    rerender(<ColorPicker mode={['single', 'gradient']} defaultValue="#123456" open allowClear />);
+    expect(container.querySelector('.ant-color-picker-clear')).toBeTruthy();
+  });
+
   it('invalid not crash', async () => {
     render(<ColorPicker mode={['single', 'gradient']} defaultValue={[]} open />);
   });
@@ -376,9 +387,7 @@ describe('ColorPicker.gradient', () => {
       document.querySelector('.ant-color-picker-presets .ant-color-picker-color-block-inner')!,
     );
     const color = onChange.mock.calls[0][0];
-    expect(color.toCssString()).toBe(
-      'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)',
-    );
+    expect(color.toCssString()).toBe('linear-gradient(90deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)');
     expect(document.querySelector('.ant-color-picker-presets-color-checked')).toBeTruthy();
   });
 });
