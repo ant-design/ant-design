@@ -39,7 +39,7 @@ Please find below some of the design resources and tools about Ant Design that w
 - Ant Design Landing
   - https://gw.alipayobjects.com/zos/basement_prod/b443f4be-5116-49b7-873f-a7c8502b8f0e.svg
   - Landing Templates
-  - https://landing.ant.design/docs/download-cn
+  - https://github.com/ant-design/ant-design-landing
   - Official
 - AntUIKit
   - https://www.antuikit.com/antuikit.svg
