@@ -114,6 +114,19 @@ describe('Transfer', () => {
     expect(wrapper.container.firstChild).toMatchSnapshot();
   });
 
+  it('should render a zero item count in the footer of an empty section', () => {
+    const { container } = render(
+      <Transfer dataSource={[{ key: 'a' }]} footer={({ dataSource }) => dataSource.length} />,
+    );
+
+    const footers = container.querySelectorAll(
+      '.ant-transfer-section-with-footer .ant-transfer-list-footer',
+    );
+    expect(footers).toHaveLength(2);
+    expect(footers[0]).toHaveTextContent('1');
+    expect(footers[1]).toHaveTextContent('0');
+  });
+
   it('should pass direction to footer with rest parameters', () => {
     const footer = (...args: Parameters<NonNullable<TransferProps['footer']>>) =>
       args[1]?.direction ?? 'missing';
