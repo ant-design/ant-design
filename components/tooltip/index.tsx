@@ -301,6 +301,7 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
   // =========== Merged Props for Semantic ===========
   const mergedProps: TooltipProps = {
     ...props,
+    arrow: mergedArrow.show && mergedArrow,
     trigger: mergedTrigger,
     builtinPlacements: tooltipPlacements,
     getPopupContainer: mergedGetPopupContainer,

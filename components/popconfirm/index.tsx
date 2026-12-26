@@ -129,6 +129,7 @@ const InternalPopconfirm = React.forwardRef<TooltipRef, PopconfirmProps>((props,
 
   const mergedProps: PopconfirmProps = {
     ...props,
+    arrow: mergedArrow.show && mergedArrow,
     placement,
     trigger: mergedTrigger,
     okType,

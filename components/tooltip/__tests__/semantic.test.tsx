@@ -92,4 +92,40 @@ describe('Tooltip.Semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-tooltip'));
   });
+
+  it('passes the merged arrow to semantic functions', () => {
+    const renderTooltip = (contextArrow?: boolean, arrow?: boolean) => (
+      <ConfigProvider tooltip={{ arrow: contextArrow }}>
+        <Tooltip
+          open
+          title="Test"
+          arrow={arrow}
+          classNames={({ props }) => ({
+            root: props.arrow ? 'semantic-arrow' : 'semantic-no-arrow',
+          })}
+          styles={({ props }) => ({ root: { opacity: props.arrow ? 1 : 0.5 } })}
+        >
+          <span>Test</span>
+        </Tooltip>
+      </ConfigProvider>
+    );
+
+    const { container, rerender } = render(renderTooltip());
+    const root = container.querySelector('.ant-tooltip');
+    const expectArrow = (show: boolean) => {
+      expect(root).toHaveClass(show ? 'semantic-arrow' : 'semantic-no-arrow');
+      expect(root).toHaveStyle({ opacity: show ? 1 : 0.5 });
+      expect(!!container.querySelector('.ant-tooltip-arrow')).toBe(show);
+    };
+    expectArrow(true);
+
+    rerender(renderTooltip(false));
+    expectArrow(false);
+
+    // The own arrow comes first
+    rerender(renderTooltip(false, true));
+    expectArrow(true);
+    rerender(renderTooltip(true, false));
+    expectArrow(false);
+  });
 });

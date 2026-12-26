@@ -91,6 +91,7 @@ const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) 
   // ============================= Styles =============================
   const mergedProps: PopoverProps = {
     ...props,
+    arrow: mergedArrow.show && mergedArrow,
     placement,
     trigger: mergedTrigger,
     mouseEnterDelay: mergedMouseEnterDelay,
