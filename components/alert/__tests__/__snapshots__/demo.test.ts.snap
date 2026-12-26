@@ -52,6 +52,7 @@ Array [
       </button>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       type="button"
     >
@@ -162,6 +163,7 @@ Array [
       </button>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       type="button"
     >
@@ -233,6 +235,7 @@ Array [
       </div>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       type="button"
     >
@@ -340,6 +343,7 @@ Array [
       </div>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       type="button"
     >
@@ -1011,6 +1015,7 @@ exports[`renders components/alert/demo/custom-title-alignment.tsx correctly 1`] 
       </div>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       style="margin-block-start:5px"
       type="button"
@@ -1090,6 +1095,7 @@ exports[`renders components/alert/demo/custom-title-alignment.tsx correctly 1`] 
       </button>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       style="margin-block-start:5px"
       type="button"
@@ -1354,6 +1360,7 @@ Array [
       </div>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       type="button"
     >
@@ -1551,6 +1558,7 @@ Array [
       </div>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       type="button"
     >
@@ -1641,6 +1649,7 @@ Array [
       </div>
     </div>
     <button
+      aria-label="Close"
       class="ant-alert-close-icon"
       type="button"
     >

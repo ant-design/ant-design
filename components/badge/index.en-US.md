@@ -46,10 +46,10 @@ Common props ref：[Common props](/docs/react/common-props)
 | count | Number to show in badge | ReactNode | - |  | × |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.7.0 |
 | dot | Whether to display a red dot instead of `count` | boolean | false |  | × |
-| offset | Set offset of the badge dot | \[number, number] | - |  | × |
+| offset | Set offset of the badge dot | \[number \| string, number \| string] | - |  | × |
 | overflowCount | Max count to show | number | 99 |  | × |
 | showZero | Whether to show badge when `count` is zero | boolean | false |  | × |
-| size | If `count` is set, `size` sets the size of badge | `medium` \| `small` | - | - | × |
+| size | If `count` is set, `size` sets the size of badge | `medium` \| `small` | `medium` | - | × |
 | status | Set Badge as a status dot | `success` \| `processing` \| `default` \| `error` \| `warning` | - |  | × |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.7.0 |
 | text | If `status` is set, `text` sets the display text of the status `dot` | ReactNode | - |  | × |

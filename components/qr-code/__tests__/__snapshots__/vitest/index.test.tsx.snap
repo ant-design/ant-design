@@ -70,8 +70,6 @@ exports[`QRCode test > custom status render 1`] = `
 </div>
 `;
 
-exports[`QRCode test > rtl render > component should be rendered correctly in RTL direction 1`] = `null`;
-
 exports[`QRCode test > should correct render 1`] = `
 <div>
   <div
@@ -86,5 +84,3 @@ exports[`QRCode test > should correct render 1`] = `
   </div>
 </div>
 `;
-
-exports[`QRCode test > should render \`null\` and console Error when value not exist 1`] = `null`;

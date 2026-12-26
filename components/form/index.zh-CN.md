@@ -315,10 +315,12 @@ Form.List 渲染表单相关操作函数。
 | --- | --- | --- | --- |
 | getFieldError | 获取对应字段名的错误信息 | (name: [NamePath](#namepath)) => string\[] |  |
 | getFieldInstance | 获取对应字段实例 | (name: [NamePath](#namepath)) => any | 4.4.0 |
+| getFieldWarning | 获取对应字段名的警告信息 | (name: [NamePath](#namepath)) => string\[] | 4.17.0 |
 | getFieldsError | 获取一组字段名对应的错误信息，返回为数组形式 | (nameList?: [NamePath](#namepath)\[]) => FieldError\[] |  |
 | getFieldsValue | 获取一组字段名对应的值，会按照对应结构返回。默认返回现存字段值，当调用 `getFieldsValue(true)` 时返回所有值 | [GetFieldsValue](#getfieldsvalue) |  |
 | getFieldValue | 获取对应字段名的值 | (name: [NamePath](#namepath)) => any |  |
 | isFieldsTouched | 检查一组字段是否被用户操作过，`allTouched` 为 `true` 时检查是否所有字段都被操作过 | (nameList?: [NamePath](#namepath)\[], allTouched?: boolean) => boolean |  |
+| isFieldsValidating | 检查一组字段是否正在校验 | (nameList?: [NamePath](#namepath)\[]) => boolean |  |
 | isFieldTouched | 检查对应字段是否被用户操作过 | (name: [NamePath](#namepath)) => boolean |  |
 | isFieldValidating | 检查对应字段是否正在校验 | (name: [NamePath](#namepath)) => boolean |  |
 | resetFields | 重置一组字段到 `initialValues` | (fields?: [NamePath](#namepath)\[]) => void |  |
@@ -522,7 +524,14 @@ form.getFieldsValue([
 用于过滤一些字段值，`meta` 会返回字段相关信息。例如可以用来获取仅被用户修改过的值等等。
 
 ```tsx
-type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
+type FilterFunc = (meta: {
+  touched: boolean;
+  validating: boolean;
+  errors: string[];
+  warnings: string[];
+  name: (string | number)[];
+  validated: boolean;
+} | null) => boolean;
 ```
 
 ### FieldData
@@ -533,6 +542,7 @@ type FilterFunc = (meta: { touched: boolean; validating: boolean }) => boolean;
 | warnings   | 警告信息         | string\[]                |
 | name       | 字段名称         | [NamePath](#namepath)\[] |
 | touched    | 是否被用户操作过 | boolean                  |
+| validated  | 是否已完成校验   | boolean                  |
 | validating | 是否正在校验     | boolean                  |
 | value      | 字段对应值       | any                      |
 

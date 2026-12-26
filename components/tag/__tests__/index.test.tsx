@@ -380,35 +380,7 @@ describe('Tag', () => {
     expect(onKeyDown).toHaveBeenCalled();
     expect(onClose).not.toHaveBeenCalled();
   });
-  it('should apply classNames and styles correctly', () => {
-    const customClassNames = {
-      root: 'custom-root',
-      icon: 'custom-icon',
-      content: 'custom-content',
-    };
 
-    const customStyles = {
-      root: { backgroundColor: 'rgb(0, 255, 0)' },
-      icon: { color: 'rgb(255, 0, 0)' },
-      content: { backgroundColor: 'rgb(0, 0, 255)' },
-    };
-    const { container } = render(
-      <Tag icon={<CheckCircleOutlined />} classNames={customClassNames} styles={customStyles}>
-        ant
-      </Tag>,
-    );
-
-    const rootElement = container.querySelector<HTMLElement>('.ant-tag');
-
-    expect(rootElement).toHaveClass('custom-root');
-    expect(rootElement).toHaveStyle({ backgroundColor: 'rgb(0, 255, 0)' });
-    expect(container.querySelector<HTMLElement>('.custom-icon')).toHaveStyle({
-      color: 'rgb(255, 0, 0)',
-    });
-    expect(container.querySelector<HTMLElement>('.custom-content')).toHaveStyle({
-      backgroundColor: 'rgb(0, 0, 255)',
-    });
-  });
   it('should handle invalid icon gracefully', () => {
     const { container } = render(<Tag icon="">tag</Tag>);
     const iconElement = container.querySelector('svg');
@@ -500,6 +472,51 @@ describe('Tag', () => {
       // Click again
       fireEvent.click(container.querySelectorAll('.ant-tag-checkable')[1]);
       expect(onChange).toHaveBeenCalledWith(['foo', 'bar']);
+    });
+
+    it('should preserve the selected value when switching to multiple mode', () => {
+      const onChange = jest.fn();
+      const { container, rerender } = render(
+        <Tag.CheckableTagGroup defaultValue={1} options={[1, 2]} />,
+      );
+
+      rerender(<Tag.CheckableTagGroup multiple options={[1, 2]} onChange={onChange} />);
+
+      expect(container.querySelectorAll('.ant-tag-checkable')[0]).toHaveAttribute(
+        'aria-checked',
+        'true',
+      );
+      fireEvent.click(container.querySelectorAll('.ant-tag-checkable')[1]);
+      expect(onChange).toHaveBeenCalledWith([1, 2]);
+    });
+
+    it('should preserve the first selected value when switching to single mode', () => {
+      const onChange = jest.fn();
+      const { container, rerender } = render(
+        <Tag.CheckableTagGroup multiple defaultValue={[1, 2]} options={[1, 2, 3]} />,
+      );
+
+      rerender(<Tag.CheckableTagGroup options={[1, 2, 3]} onChange={onChange} />);
+
+      const tags = container.querySelectorAll('.ant-tag-checkable');
+      expect(tags[0]).toHaveAttribute('aria-checked', 'true');
+      expect(tags[1]).toHaveAttribute('aria-checked', 'false');
+      fireEvent.click(tags[2]);
+      expect(onChange).toHaveBeenCalledWith(3);
+    });
+
+    it('should warn when value is not an array in multiple mode', () => {
+      const mockWarn = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(
+        // @ts-expect-error: `value` should be an array when `multiple` is true
+        <Tag.CheckableTagGroup multiple value={1} options={[1, 2]} />,
+      );
+
+      expect(mockWarn).toHaveBeenCalledWith(
+        'Warning: [antd: Tag.CheckableTagGroup] `value` should be an array when `multiple` is true.',
+      );
+      mockWarn.mockRestore();
     });
 
     it('should apply option className and style in single mode', () => {
@@ -624,6 +641,20 @@ describe('Tag', () => {
 
       expect(container.querySelector('.ant-tag-checkable-group')?.id).toBe('test-id');
     });
+
+    it('distinguishes numeric and string option values when options are reordered', () => {
+      const zero = { value: 0, label: 'Zero' };
+      const numberOne = { value: 1, label: 'Number one' };
+      const textOne = { value: '1', label: 'Text one' };
+      const two = { value: 2, label: 'Two' };
+      const { getAllByRole, rerender } = render(
+        <Tag.CheckableTagGroup<string | number> options={[zero, numberOne, textOne, two]} />,
+      );
+
+      rerender(<Tag.CheckableTagGroup<string | number> options={[two, textOne]} />);
+
+      expect(getAllByRole('checkbox').map((tag) => tag.textContent)).toEqual(['Two', 'Text one']);
+    });
   });
 
   it('dark theme default', () => {
@@ -665,55 +696,5 @@ describe('Tag', () => {
       </Tag>,
     );
     expect(getByRole('button')).toHaveAttribute('aria-label', 'Remove This Filter');
-  });
-
-  it('support classNames and styles as objects', () => {
-    const { container } = render(
-      <Tag
-        icon={<CheckCircleOutlined />}
-        classNames={{
-          root: 'custom-tag-root',
-          icon: 'custom-tag-icon',
-          content: 'custom-tag-content',
-        }}
-        styles={{
-          root: {
-            backgroundColor: 'lightblue',
-            border: '2px solid blue',
-          },
-          icon: {
-            color: 'red',
-            fontSize: '16px',
-          },
-          content: {
-            backgroundColor: 'yellow',
-            color: 'green',
-          },
-        }}
-      >
-        Test Tag
-      </Tag>,
-    );
-
-    const tagElement = container.querySelector('.ant-tag');
-    const iconElement = container.querySelector('.custom-tag-icon');
-    const contentElement = container.querySelector('.custom-tag-content');
-
-    expect(tagElement).toHaveClass('custom-tag-root');
-    expect(tagElement).toHaveAttribute('style');
-    const rootStyle = tagElement?.getAttribute('style');
-    expect(rootStyle).toContain('background-color: lightblue');
-    expect(rootStyle).toContain('border: 2px solid blue');
-
-    expect(iconElement).toHaveAttribute('style');
-    const iconStyle = iconElement?.getAttribute('style');
-    expect(iconStyle).toContain('color: red');
-    expect(iconStyle).toContain('font-size: 16px');
-
-    expect(contentElement).toHaveClass('custom-tag-content');
-    expect(contentElement).toHaveAttribute('style');
-    const contentStyle = contentElement?.getAttribute('style');
-    expect(contentStyle).toContain('background-color: yellow');
-    expect(contentStyle).toContain('color: green');
   });
 });

@@ -3,8 +3,8 @@ import { spyElementPrototypes } from '@rc-component/util';
 
 import Tour from '..';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, screen } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import type { TourProps } from '../interface';
 
 const mockBtnRect = (
@@ -27,7 +27,15 @@ const mockBtnRect = (
 };
 describe('Tour', () => {
   mountTest(Tour);
-  rtlTest(Tour);
+
+  it('renders the open step in RTL', () => {
+    const { getByText } = render(
+      <ConfigProvider direction="rtl">
+        <Tour open steps={[{ title: 'First step' }]} />
+      </ConfigProvider>,
+    );
+    expect(getByText('First step').closest('.ant-tour')).toHaveClass('ant-tour-rtl');
+  });
 
   it('single', () => {
     const App: React.FC = () => {

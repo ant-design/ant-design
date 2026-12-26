@@ -16,207 +16,161 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check-trust:
-    name: Check if workflow run is trusted
+  resolve-pr:
+    name: Resolve preview pull request
+    if: >-
+      github.repository == 'ant-design/ant-design' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/preview-build.yml' &&
+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
+    permissions:
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      trusted: ${{ steps.check.outputs.trusted }}
+      number: ${{ steps.pr.outputs.number }}
+      url: ${{ steps.pr.outputs.url }}
     steps:
-      - name: Check trust
-        id: check
-        env:
-          REPO: ${{ github.event.workflow_run.repository.full_name }}
-          EVENT: ${{ github.event.workflow_run.event }}
-        run: |
-          if [[ "$REPO" == "ant-design/ant-design" && "$EVENT" == "pull_request" ]]; then
-            echo "trusted=true" >> $GITHUB_OUTPUT
-          else
-            echo "trusted=false" >> $GITHUB_OUTPUT
-          fi
-
-  upstream-workflow-summary:
-    name: upstream workflow summary
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    needs: [check-trust]
-    if: fromJSON(needs.check-trust.outputs.trusted)
-    outputs:
-      jobs: ${{ steps.prep-summary.outputs.result }}
-      build-success: ${{ steps.prep-summary.outputs.build-success }}
-      build-failure: ${{ steps.prep-summary.outputs.build-failure }}
-    steps:
-      - name: summary jobs status
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
-        id: prep-summary
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        id: pr
         with:
           script: |
-            const response = await github.rest.actions.listJobsForWorkflowRun({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              run_id: ${{ github.event.workflow_run.id }},
+            const run = context.payload.workflow_run;
+            const source = run.head_repository;
+            if (!source) return;
+
+            // Fork runs may have no linked PRs. Always verify the current head.
+            const linkedNumbers = (run.pull_requests ?? []).map(pr => pr.number);
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              ...context.repo,
+              state: 'all',
+              head: `${source.owner.login}:${run.head_branch}`,
             });
 
-            // { [name]: [conclusion] }, e.g. { 'build preview': 'success' }
-            const jobs = (response.data?.jobs ?? []).reduce((acc, job) => {
-              if(job?.status === 'completed' && 'name' in job && 'conclusion' in job) {
-                acc[job.name] = job.conclusion;
-              }
-              return acc;
-            }, {});
-
-            const total = Object.keys(jobs).length;
-            if (total === 0) {
-              core.setFailed('no jobs found');
+            // Include PRs closed during the build when checking for ambiguity.
+            const matches = pulls.filter(pr => {
+              const sameHead =
+                pr.head.repo?.id === source.id &&
+                pr.head.ref === run.head_branch &&
+                pr.head.sha === run.head_sha;
+              const openAtBuild =
+                pr.created_at <= run.created_at && (!pr.closed_at || pr.closed_at >= run.created_at);
+              const linked = !linkedNumbers.length || linkedNumbers.includes(pr.number);
+              return sameHead && openAtBuild && linked;
+            });
+            if (matches.length !== 1 || matches[0].state !== 'open') {
+              core.notice('Skipping preview: no unique open PR matches this build.');
+              return;
             }
 
-            // the name here must be the same as `jobs.xxx.{name}` in preview-build.yml
-            // set output
-            core.setOutput('build-success', jobs['build preview'] === 'success');
-            core.setOutput('build-failure', jobs['build preview'] === 'failure');
-            return jobs;
+            const { number } = matches[0];
+            core.setOutput('number', number);
+            core.setOutput('url', `https://preview-${number}-ant-design.surge.sh`);
 
   deploy-preview:
-    name: deploy preview
+    name: Deploy preview
+    needs: resolve-pr
+    if: needs.resolve-pr.outputs.number != '' && github.event.workflow_run.conclusion == 'success'
     permissions:
-      actions: read # for dawidd6/action-download-artifact to query and download artifacts
-      issues: write # for actions-cool/maintain-one-comment to modify or create issue comments
-      pull-requests: write # for actions-cool/maintain-one-comment to modify or create PR comments
-      statuses: write # for syncing preview deploy result back to the PR head commit
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [check-trust, upstream-workflow-summary]
-    if: ${{ always() && needs.check-trust.outputs.trusted == 'true' }}
+    outputs:
+      failure-reason: ${{ steps.deploy.outputs.failure_reason }}
     steps:
-      # We need get PR id first
-      - name: download pr artifact
-        uses: dawidd6/action-download-artifact@5c98f0b039f36ef966fdb7dfa9779262785ecb05 # Do not upgrade.
-        with:
-          workflow: ${{ github.event.workflow_run.workflow_id }}
-          run_id: ${{ github.event.workflow_run.id }}
-          name: pr
+      # Keep the CLI and its working directory separate from the PR artifact.
+      - name: Install Surge CLI
+        run: npm install --prefix "$RUNNER_TEMP/preview-cli" --ignore-scripts --no-save surge@0.59.0
 
-      # Save PR id to output
-      - name: save PR id
-        id: pr
-        run: |
-          pr_id=$(<pr-id.txt)
-          if ! [[ "$pr_id" =~ ^[0-9]+$ ]]; then
-            echo "Error: pr-id.txt does not contain a valid numeric PR id. Please check."
-            exit 1
-          fi
-          echo "id=$pr_id" >> $GITHUB_OUTPUT
-
-      # Download site artifact
-      - name: download site artifact
-        if: ${{ needs.upstream-workflow-summary.outputs.build-success == 'true' }}
+      - name: Download site artifact
         uses: dawidd6/action-download-artifact@5c98f0b039f36ef966fdb7dfa9779262785ecb05 # Do not upgrade.
         with:
           workflow: ${{ github.event.workflow_run.workflow_id }}
           run_id: ${{ github.event.workflow_run.id }}
           name: site
+          path: ${{ runner.temp }}/preview-site
 
-      - name: upload surge service
+      - name: Deploy to Surge
         id: deploy
-        if: ${{ needs.upstream-workflow-summary.outputs.build-success == 'true' }}
-        continue-on-error: true
         env:
-          PR_ID: ${{ steps.pr.outputs.id }}
+          PREVIEW_URL: ${{ needs.resolve-pr.outputs.url }}
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
         run: |
-          set +e
-          export DEPLOY_DOMAIN=https://preview-${PR_ID}-ant-design.surge.sh
-          deploy_output=$(npx surge --project ./ --domain "$DEPLOY_DOMAIN" --token "$SURGE_TOKEN" 2>&1)
-          deploy_exit_code=$?
-          printf '%s\n' "$deploy_output"
-          if printf '%s\n' "$deploy_output" | grep -qi 'invalid token'; then
+          exit_code=0
+          output=$("$RUNNER_TEMP/preview-cli/node_modules/.bin/surge" \
+            --project "$RUNNER_TEMP/preview-site" \
+            --domain "$PREVIEW_URL" \
+            --token "$SURGE_TOKEN" 2>&1) || exit_code=$?
+          printf '%s\n' "$output"
+          if grep -qi 'invalid token' <<< "$output"; then
             echo "failure_reason=invalid-token" >> "$GITHUB_OUTPUT"
           fi
-          exit "$deploy_exit_code"
+          exit "$exit_code"
 
-      - name: success comment
+  report-preview:
+    name: Report preview result
+    needs: [resolve-pr, deploy-preview]
+    if: ${{ !cancelled() && needs.resolve-pr.outputs.number != '' }}
+    permissions:
+      issues: write
+      pull-requests: write
+      statuses: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Post success comment
         id: success-comment
+        if: needs.deploy-preview.result == 'success'
         uses: actions-cool/maintain-one-comment-backup@fbbc22ad1809c1bcf46f19b58397b6254773588c
-        if: ${{ steps.deploy.outcome == 'success' }}
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           body: |
-            [<img width="300" alt="Preview is ready" src="https://user-images.githubusercontent.com/5378891/72400743-23dbb200-3785-11ea-9d13-1a2d92743846.png">](https://preview-${{ steps.pr.outputs.id }}-ant-design.surge.sh)
+            [<img width="300" alt="Preview is ready" src="https://user-images.githubusercontent.com/5378891/72400743-23dbb200-3785-11ea-9d13-1a2d92743846.png">](${{ needs.resolve-pr.outputs.url }})
             <!-- AUTO_PREVIEW_HOOK -->
+          comment-auth: 'github-actions[bot]'
           body-include: <!-- AUTO_PREVIEW_HOOK -->
-          number: ${{ steps.pr.outputs.id }}
+          number: ${{ needs.resolve-pr.outputs.number }}
 
-      - name: failed comment
-        if: ${{ fromJSON(needs.upstream-workflow-summary.outputs.build-failure) || steps.deploy.outcome == 'failure' || failure() }}
+      - name: Post failure comment
+        if: ${{ !cancelled() && steps.success-comment.outcome != 'success' }}
         uses: actions-cool/maintain-one-comment-backup@fbbc22ad1809c1bcf46f19b58397b6254773588c
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           body: |
-            [<img width="300" alt="Preview failed" src="https://user-images.githubusercontent.com/5378891/75333447-1e63a280-58c1-11ea-975d-235367fd1522.png">](https://preview-${{ steps.pr.outputs.id }}-ant-design.surge.sh)
-            ${{ steps.deploy.outputs.failure_reason == 'invalid-token' && 'Surge returned `Invalid token`; please rotate `SURGE_TOKEN`.' || '' }}
+            [<img width="300" alt="Preview failed" src="https://user-images.githubusercontent.com/5378891/75333447-1e63a280-58c1-11ea-975d-235367fd1522.png">](${{ needs.resolve-pr.outputs.url }})
+            ${{ needs.deploy-preview.outputs.failure-reason == 'invalid-token' && 'Surge returned `Invalid token`; please rotate `SURGE_TOKEN`.' || '' }}
             <!-- AUTO_PREVIEW_HOOK -->
+          comment-auth: 'github-actions[bot]'
           body-include: <!-- AUTO_PREVIEW_HOOK -->
-          number: ${{ steps.pr.outputs.id }}
+          number: ${{ needs.resolve-pr.outputs.number }}
 
       - name: Sync preview deploy status
-        if: ${{ always() }}
+        if: always()
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         env:
-          BUILD_SUCCESS: ${{ needs.upstream-workflow-summary.outputs.build-success }}
-          BUILD_FAILURE: ${{ needs.upstream-workflow-summary.outputs.build-failure }}
-          DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
-          DEPLOY_FAILURE_REASON: ${{ steps.deploy.outputs.failure_reason }}
-          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-          SUCCESS_COMMENT_OUTCOME: ${{ steps.success-comment.outcome }}
-          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PREVIEW_READY: ${{ steps.success-comment.outcome == 'success' }}
+          FAILURE_REASON: ${{ needs.deploy-preview.outputs.failure-reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const prHeadSha = process.env.HEAD_SHA;
-            const buildSuccess = process.env.BUILD_SUCCESS === 'true';
-            const buildFailure = process.env.BUILD_FAILURE === 'true';
-            const deployOutcome = process.env.DEPLOY_OUTCOME;
-            const deployFailureReason = process.env.DEPLOY_FAILURE_REASON;
-            const successCommentOutcome = process.env.SUCCESS_COMMENT_OUTCOME;
-
-            let state = 'failure';
+            const run = context.payload.workflow_run;
+            const ready = process.env.PREVIEW_READY === 'true';
             let description = 'Preview deploy failed';
-
-            if (buildFailure) {
-              description = 'Preview build failed';
-            } else if (deployFailureReason === 'invalid-token') {
-              description = 'Preview deploy failed: rotate SURGE_TOKEN';
-            } else if (deployOutcome === 'failure') {
-              description = 'Preview deploy failed';
-            } else if (
-              buildSuccess &&
-              deployOutcome === 'success' &&
-              successCommentOutcome === 'success'
-            ) {
-              state = 'success';
+            if (ready) {
               description = 'Preview deployed successfully';
+            } else if (run.conclusion === 'failure') {
+              description = 'Preview build failed';
+            } else if (process.env.FAILURE_REASON === 'invalid-token') {
+              description = 'Preview deploy failed: rotate SURGE_TOKEN';
             }
 
             await github.rest.repos.createCommitStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              sha: prHeadSha,
-              state,
+              ...context.repo,
+              sha: run.head_sha,
+              state: ready ? 'success' : 'failure',
               context: 'Preview Deploy',
               description,
               target_url: process.env.RUN_URL,
             });
 
-      - name: Check surge deploy result and exit if failed
-        env:
-          BUILD_SUCCESS: ${{ needs.upstream-workflow-summary.outputs.build-success }}
-          DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
-        run: |
-          if [ "$BUILD_SUCCESS" != "true" ]; then
-            echo "Preview Build failed."
-            exit 1
-          fi
-          if [ "$DEPLOY_OUTCOME" != "success" ]; then
-            echo "Surge Deploy failed."
-            exit 1
-          fi
+            if (!ready) core.setFailed(description);

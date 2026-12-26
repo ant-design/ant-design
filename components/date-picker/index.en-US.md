@@ -168,10 +168,11 @@ Fields that support global configuration use component values first, then global
 
 ### Common Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name          | Description                            | Version |
+| ------------- | -------------------------------------- | ------- |
+| blur()        | Remove focus                           |         |
+| focus()       | Get focus                              |         |
+| nativeElement | Returns the DOM node of the DatePicker | 5.14.0  |
 
 ### DatePicker
 
@@ -191,7 +192,7 @@ Fields that support global configuration use component values first, then global
 | showWeek | Show week info when in DatePicker | boolean | false | 5.14.0 |
 | value | To set date | [dayjs](https://day.js.org/) | - |  |
 | onChange | Callback function, can be executed when the selected time is changing | function(date: dayjs \| null, dateString: string \| null) | - |  |
-| onOk | Callback when click ok button | function() | - |  |
+| onOk | Callback when click ok button | function(date: dayjs \| dayjs[]) | - |  |
 | onPanelChange | Callback function for panel changing | function(value, mode) | - |  |
 
 ### DatePicker\[picker=year]

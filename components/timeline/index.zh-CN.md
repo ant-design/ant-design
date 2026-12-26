@@ -20,6 +20,7 @@ demo:
 <!-- prettier-ignore -->
 <code src="./demo/basic.tsx">基本用法</code>
 <code src="./demo/variant.tsx">变体样式</code>
+<code src="./demo/filled-icon.tsx" debug>填充样式下的自定义图标</code>
 <code src="./demo/pending.tsx">等待及排序</code>
 <code src="./demo/pending-legacy.tsx" debug>最后一个及排序</code>
 <code src="./demo/alternate.tsx">交替展现</code>

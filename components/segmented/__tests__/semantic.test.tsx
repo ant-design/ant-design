@@ -172,3 +172,70 @@ describe('Segmented.Semantic', () => {
     expectSemanticRootStylePriority(container.querySelector('.ant-segmented'));
   });
 });
+
+describe('Segmented semantic inherited size', () => {
+  type TestSize = 'large' | 'small';
+  type SemanticSource = 'component' | 'provider';
+
+  const semanticProps: Pick<SegmentedProps, 'classNames' | 'styles'> = {
+    classNames: ({ props }) => ({ root: `semantic-size-${props.size}` }),
+    styles: ({ props }) => ({ root: { fontSize: props.size === 'large' ? 18 : 12 } }),
+  };
+
+  const createSegmented = (
+    origin: SemanticSource,
+    providerSize: TestSize,
+    childSize?: TestSize,
+  ) => (
+    <ConfigProvider
+      componentSize={providerSize}
+      segmented={origin === 'provider' ? semanticProps : undefined}
+    >
+      <Segmented
+        options={['Daily', 'Weekly']}
+        size={childSize}
+        {...(origin === 'component' ? semanticProps : {})}
+      />
+    </ConfigProvider>
+  );
+
+  const expectSize = (container: HTMLElement, size: TestSize) => {
+    const root = container.querySelector('.ant-segmented');
+    expect(root).toHaveClass(`semantic-size-${size}`);
+    expect(root).toHaveClass(size === 'large' ? 'ant-segmented-lg' : 'ant-segmented-sm');
+    expect(root).not.toHaveClass(size === 'large' ? 'ant-segmented-sm' : 'ant-segmented-lg');
+    expect(root).toHaveStyle({ fontSize: size === 'large' ? '18px' : '12px' });
+  };
+
+  it.each([
+    ['large', 'component'],
+    ['small', 'component'],
+    ['large', 'provider'],
+    ['small', 'provider'],
+  ] as const)('uses inherited %s size for %s semantic functions', (size, origin) => {
+    const { container } = render(createSegmented(origin, size));
+    expectSize(container, size);
+  });
+
+  it.each(['component', 'provider'] as const)(
+    'updates %s semantic functions when the provider size changes',
+    (origin) => {
+      const { container, rerender } = render(createSegmented(origin, 'large'));
+      expectSize(container, 'large');
+
+      rerender(createSegmented(origin, 'small'));
+      expectSize(container, 'small');
+    },
+  );
+
+  it.each(['component', 'provider'] as const)(
+    'keeps an explicit size for %s semantic functions when the provider changes',
+    (origin) => {
+      const { container, rerender } = render(createSegmented(origin, 'large', 'small'));
+      expectSize(container, 'small');
+
+      rerender(createSegmented(origin, 'small', 'small'));
+      expectSize(container, 'small');
+    },
+  );
+});

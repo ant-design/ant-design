@@ -11,7 +11,7 @@ import * as ts from 'typescript';
  *
  * @remark 若 Prettier 格式化失败，将返回未格式化的转换结果。
  */
-export default function tsToJs(tsCode: string): string {
+const tsToJs = (tsCode: string) => {
   // 设置编译器选项，保留 JSX 语法并避免生成辅助代码
   const compilerOptions: ts.CompilerOptions = {
     target: ts.ScriptTarget.ES2020, // 使用 ES2020 避免 async/await 转换
@@ -52,4 +52,6 @@ export default function tsToJs(tsCode: string): string {
     console.warn('Prettier 格式化出错:', error);
     return result.outputText;
   }
-}
+};
+
+export default tsToJs;

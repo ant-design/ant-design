@@ -241,12 +241,15 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   const getItemRef = useItemRef();
 
   // ======================== Render ========================
+  const skipLayout = noStyle && !hidden;
+
   function renderLayout(
     baseChildren: React.ReactNode,
     fieldId?: string,
     isRequired?: boolean,
+    controlId?: string,
   ): React.ReactNode {
-    if (noStyle && !hidden) {
+    if (skipLayout) {
       return (
         <StatusProvider
           prefixCls={prefixCls}
@@ -263,10 +266,17 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
       );
     }
 
+    // The label should point at the id the control actually renders with, which is
+    // `controlId` when children provide their own `id` and the generated `fieldId` otherwise.
+    // A user provided `htmlFor` always takes precedence, including the documented
+    // `htmlFor={null}` used to turn the association off, so only `undefined` falls back.
+    const mergedHtmlFor = props.htmlFor === undefined ? (controlId ?? fieldId) : props.htmlFor;
+
     return (
       <ItemHolder
         key="row"
         {...props}
+        htmlFor={mergedHtmlFor}
         className={clsx(className, cssVarCls, rootCls, hashId)}
         prefixCls={prefixCls}
         fieldId={fieldId}
@@ -290,7 +300,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   let variables: Record<string, string> = {};
   if (typeof label === 'string') {
     variables.label = label;
-  } else if (name) {
+  } else if (hasName) {
     variables.label = String(name);
   }
   if (messageVariables) {
@@ -334,6 +344,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
         };
 
         let childNode: React.ReactNode = null;
+        let controlId: string | undefined;
 
         warning(
           !(shouldUpdate && dependencies),
@@ -379,12 +390,21 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           if (!childProps.id) {
             childProps.id = fieldId;
           }
+          controlId = childProps.id;
 
+          // Explicit help replaces validation messages in ErrorList, even when hidden.
+          const hasHelp = isNonNullable(help)
+            ? isReactRenderable(help)
+            : mergedErrors.length > 0 || mergedWarnings.length > 0;
           const hasExtra = isReactRenderable(props.extra);
 
-          if (help || mergedErrors.length > 0 || mergedWarnings.length > 0 || hasExtra) {
+          if (!skipLayout && (hasHelp || hasExtra)) {
             const describedbyArr: string[] = [];
-            if (help || mergedErrors.length > 0 || mergedWarnings.length > 0) {
+            // The control's own `aria-describedby` comes first, Form.Item only appends to it.
+            if (childProps['aria-describedby']) {
+              describedbyArr.push(childProps['aria-describedby']);
+            }
+            if (hasHelp) {
               describedbyArr.push(`${fieldId}_help`);
             }
             if (hasExtra) {
@@ -445,7 +465,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
           childNode = mergedChildren as React.ReactNode;
         }
 
-        return renderLayout(childNode, fieldId, isRequired);
+        return renderLayout(childNode, fieldId, isRequired, controlId);
       }}
     </Field>
   );

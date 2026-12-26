@@ -15,6 +15,159 @@ tag: vVERSION
 
 ---
 
+## 6.7.5
+
+`2026-12-24`
+
+- 🐞 修复 Input.TextArea、Input.Search 和 Input.OTP 的 `classNames` 和 `styles` 回调无法获取继承的 `size` 和 `disabled` 的问题。[#60239](https://github.com/ant-design/ant-design/pull/60239) [@mubarizmuradov](https://github.com/mubarizmuradov)
+- 🐞 修复 AutoComplete 的 `classNames` 和 `styles` 回调无法获取继承的 `size`、`disabled`、`status` 和 `variant` 的问题。[#60256](https://github.com/ant-design/ant-design/pull/60256) [@exclusiveabhi](https://github.com/exclusiveabhi)
+- 🐞 修复 Mentions 和 Segmented 的 `classNames` 和 `styles` 回调无法获取从 ConfigProvider 继承的 `size` 的问题。[#60240](https://github.com/ant-design/ant-design/pull/60240) [#60207](https://github.com/ant-design/ant-design/pull/60207) [@mubarizmuradov](https://github.com/mubarizmuradov) [@cowdedroyal](https://github.com/cowdedroyal)
+- Table
+  - 🐞 修复 Table 开启 `preserveSelectedRowKeys` 且 `checkStrictly` 为 `false` 时，选中行尚未加载可能导致崩溃的问题。[#59856](https://github.com/ant-design/ant-design/pull/59856) [@Aminark](https://github.com/Aminark)
+  - 🐞 修复 Table 排序时丢失数字和布尔类型的默认筛选值及筛选菜单勾选状态异常的问题。[#59926](https://github.com/ant-design/ant-design/pull/59926) [@Aminark](https://github.com/Aminark)
+  - 🐞 修复 Table 未设置列 `key` 且 `dataIndex` 为数值 `0` 时筛选键错误，调整列顺序后排序和筛选状态丢失的问题。[#60191](https://github.com/ant-design/ant-design/pull/60191) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 修复 Table 的 `onHeaderCell` 返回同一对象时排序异常且重复触发 `onChange` 的问题。[#60272](https://github.com/ant-design/ant-design/pull/60272) [@baggelisp](https://github.com/baggelisp)
+  - 🐞 修复 Table 按住 Shift 补选区间内剩余行时 `onSelectMultiple` 返回取消选中状态的问题。[#59967](https://github.com/ant-design/ant-design/pull/59967) [@Aminark](https://github.com/Aminark)
+  - ⚡️ 优化 Table 单页数据量较大时的渲染性能。[#60155](https://github.com/ant-design/ant-design/pull/60155) [@afc163](https://github.com/afc163)
+  - ⚡️ 优化 Table 处理大量嵌套筛选项时的性能。[#60268](https://github.com/ant-design/ant-design/pull/60268) [@afc163](https://github.com/afc163)
+- Upload
+  - 🐞 修复 Upload 设置 `maxCount={1}` 并批量选择文件时已被替换的文件仍触发 `onChange` 的问题。[#59925](https://github.com/ant-design/ant-design/pull/59925) [@Aminark](https://github.com/Aminark)
+  - 🐞 修复 Upload 在 `onRemove` 返回的 Promise 被拒绝时产生未处理异常的问题。[#60213](https://github.com/ant-design/ant-design/pull/60213) [@cowdedroyal](https://github.com/cowdedroyal)
+  - 🐞 修复 Upload 读取本地 GIF 或 SVG 文件失败时缩略图一直处于加载状态的问题。[#59969](https://github.com/ant-design/ant-design/pull/59969) [@Aminark](https://github.com/Aminark)
+- Checkbox
+  - 🐞 修复 Checkbox.Group 移除多个同值选项中的一个后 `onChange` 遗漏该选中值的问题。[#59988](https://github.com/ant-design/ant-design/pull/59988) [@Aminark](https://github.com/Aminark)
+  - ⚡️ 优化 Checkbox.Group 已选项较多时的勾选性能。[#60229](https://github.com/ant-design/ant-design/pull/60229) [@poki-cpu](https://github.com/poki-cpu)
+- Form
+  - 🐞 修复 ConfigProvider 的 `form.variant` 配置对 Form 内的控件不生效的问题。[#59442](https://github.com/ant-design/ant-design/pull/59442) [@Chaoqi31](https://github.com/Chaoqi31)
+  - ♿ 修复 Form.Item 设置 `help={0}`、`help={false}` 或 `noStyle` 时 `aria-describedby` 与实际提示内容不一致的问题。[#60120](https://github.com/ant-design/ant-design/pull/60120) [@nrps9909](https://github.com/nrps9909)
+- Timeline
+  - 🐞 修复 Timeline 错误应用 ConfigProvider 中 `steps` 的 `className` 和 `style` 的问题。[#59734](https://github.com/ant-design/ant-design/pull/59734) [@nikzanda](https://github.com/nikzanda)
+  - 💄 修复 Timeline 和 Steps 在 `variant="filled"` 时自定义图标被圆点背景遮挡的问题。[#60183](https://github.com/ant-design/ant-design/pull/60183) [@QDyanbing](https://github.com/QDyanbing)
+- Transfer
+  - ⚡️ 优化 Transfer 大列表的勾选性能及选中项较多时的渲染性能。[#59762](https://github.com/ant-design/ant-design/pull/59762) [#60156](https://github.com/ant-design/ant-design/pull/60156) [#60202](https://github.com/ant-design/ant-design/pull/60202) [@Aminark](https://github.com/Aminark) [@afc163](https://github.com/afc163)
+  - ⚡️ 优化 Transfer 在 `oneWay` 模式下批量移除选项的性能。[#60157](https://github.com/ant-design/ant-design/pull/60157) [@afc163](https://github.com/afc163)
+- 🐞 修复 Masonry 根节点的 `id`、`data-*`、`aria-*` 等原生属性及事件不生效的问题。[#60257](https://github.com/ant-design/ant-design/pull/60257) [@lazerg](https://github.com/lazerg)
+- 🐞 修复 Modal.confirm 和 Popconfirm 操作回调同步抛错后按钮无法再次响应的问题。[#59730](https://github.com/ant-design/ant-design/pull/59730) [@MindOfqc](https://github.com/MindOfqc)
+- 🐞 修复 Notification 通过 `contextHolder` 外层的 ConfigProvider 设置 `closeIcon` 为 `null` 或 `false` 时仍显示空白关闭按钮的问题。[#59858](https://github.com/ant-design/ant-design/pull/59858) [@Aminark](https://github.com/Aminark)
+- 🐞 修复 Pagination 开启 `responsive` 后在窄屏下未自动切换为小尺寸的问题。[#60246](https://github.com/ant-design/ant-design/pull/60246) [@mekkyz](https://github.com/mekkyz)
+- 🐞 修复 Progress 设置 `steps` 后部分整数百分比对应的高亮步数不正确的问题。[#60219](https://github.com/ant-design/ant-design/pull/60219) [@SwastikTripathi](https://github.com/SwastikTripathi)
+- 🐞 修复 Space 在 `classNames.item` 变化时子元素重新挂载导致焦点和状态丢失的问题。[#60295](https://github.com/ant-design/ant-design/pull/60295) [@OUTATlME](https://github.com/OUTATlME)
+- 🐞 修复 Spin 的 `description` 和 Popconfirm 的 `icon` 无法正确渲染数值 `0` 的问题。[#59133](https://github.com/ant-design/ant-design/pull/59133) [@nrps9909](https://github.com/nrps9909)
+- 🐞 修复 Statistic 的 `groupSeparator` 包含 `$$` 或 `$&` 等字符组合时数值显示错误的问题。[#60198](https://github.com/ant-design/ant-design/pull/60198) [@cowdedroyal](https://github.com/cowdedroyal)
+- 🐞 修复 Steps 当前步骤的进度环和 `aria-valuenow` 可能超出 0 至 100 范围的问题。[#60134](https://github.com/ant-design/ant-design/pull/60134) [@nrps9909](https://github.com/nrps9909)
+- 🐞 修复 Tag.CheckableTagGroup 切换单选和多选模式时可能崩溃的问题。[#59290](https://github.com/ant-design/ant-design/pull/59290) [@QDyanbing](https://github.com/QDyanbing)
+- 💄 修复 Input、InputNumber、Mentions 和 DatePicker 从 `borderless` 形态切换至其他形态时闪现深色边框的问题。[#60261](https://github.com/ant-design/ant-design/pull/60261) [@kohjunhao](https://github.com/kohjunhao)
+- ⚡️ 优化 Avatar 使用固定尺寸时的性能。[#60267](https://github.com/ant-design/ant-design/pull/60267) [@afc163](https://github.com/afc163)
+- ⚡️ 减少窗口宽度跨越断点时固定布局的 Row 和 Form.Item 的重复渲染。[#60200](https://github.com/ant-design/ant-design/pull/60200) [@afc163](https://github.com/afc163)
+- ♿ 修复 Alert 默认关闭按钮和 Collapse 可交互图标的无障碍名称未使用本地化文案的问题。[#60104](https://github.com/ant-design/ant-design/pull/60104) [#59132](https://github.com/ant-design/ant-design/pull/59132) [@kami-ay1](https://github.com/kami-ay1) [@nrps9909](https://github.com/nrps9909)
+- ♿ 修复 Typography 的 `editable.tooltip` 为非字符串时编辑按钮缺少无障碍名称的问题。[#60172](https://github.com/ant-design/ant-design/pull/60172) [@josunghoon53](https://github.com/josunghoon53)
+- 🗑 废弃 Tree 中不生效的 `filterAntTreeNode` 属性，请使用 `filterTreeNode` 替代。[#60242](https://github.com/ant-design/ant-design/pull/60242) [@pengzh1](https://github.com/pengzh1)
+- 🌐 国际化
+  - 🇪🇬 修正埃及阿拉伯语 `ar_EG` 下 Form 校验提示的语序，优化 Table 排序提示及 Typography 复制成功和展开文案。[#60258](https://github.com/ant-design/ant-design/pull/60258) [@jssrom](https://github.com/jssrom)
+  - 🇦🇿 补充阿塞拜疆语 `az_AZ` 缺失的清除按钮及 Input.OTP 单元格无障碍文案。[#60238](https://github.com/ant-design/ant-design/pull/60238) [@mubarizmuradov](https://github.com/mubarizmuradov)
+  - ♿ 补充 Input.OTP 单元格缺失的土耳其语 `tr_TR`、芬兰语 `fi_FI` 和印地语 `hi_IN` 无障碍文案。[#60223](https://github.com/ant-design/ant-design/pull/60223) [@tannn86](https://github.com/tannn86)
+  - 🇹🇷 优化 Table 取消选择和 Transfer 移除当前页选项的土耳其语 `tr_TR` 文案。[#60237](https://github.com/ant-design/ant-design/pull/60237) [@ssyunuss](https://github.com/ssyunuss)
+- TypeScript
+  - 🤖 修复 Cascader 的 `classNames` 和 `styles` 类型缺少 `clear` 的问题。[#60165](https://github.com/ant-design/ant-design/pull/60165) [@pengzh1](https://github.com/pengzh1)
+  - 🤖 修复 InputNumber 的 `classNames` 和 `styles` 类型缺少 `action` 的问题。[#60161](https://github.com/ant-design/ant-design/pull/60161) [@pengzh1](https://github.com/pengzh1)
+
+## 6.7.4
+
+`2026-12-14`
+
+- ⚡️ 优化 List 的本地分页性能，渲染时仅读取当前页的数据。[#59989](https://github.com/ant-design/ant-design/pull/59989) [@Aminark](https://github.com/Aminark)
+- 📦 减小单独引入 Spin 时的打包体积。[#60093](https://github.com/ant-design/ant-design/pull/60093) [@ug-one](https://github.com/ug-one)
+- 🌐 国际化
+  - ♿ 补充 41 个语言环境中缺失的清除按钮和 Input.OTP 单元格无障碍标签。[#60059](https://github.com/ant-design/ant-design/pull/60059) [#60100](https://github.com/ant-design/ant-design/pull/60100) [@pengzh1](https://github.com/pengzh1) [@hasan2733](https://github.com/hasan2733)
+  - 🇮🇳 修正印地语（`hi_IN`）的多处翻译，包括 Modal、Popconfirm 和 Table 筛选菜单中的确认按钮文案。[#60115](https://github.com/ant-design/ant-design/pull/60115) [@karn-cyber](https://github.com/karn-cyber)
+  - 🇲🇾 修复马来语（`ms_MY`）下 Form 最小值和最大值校验提示缺少字段名、ColorPicker 的“透明”文案翻译有误的问题。[#60114](https://github.com/ant-design/ant-design/pull/60114) [@karn-cyber](https://github.com/karn-cyber)
+  - 🇮🇩 优化印尼语（`id_ID`）下 Table 的筛选重置和行折叠文案、Typography 的收起文案及 Form 校验提示。[#60084](https://github.com/ant-design/ant-design/pull/60084) [@rasidi3112](https://github.com/rasidi3112)
+- ConfigProvider
+  - 🐞 修复 ConfigProvider 开启 `theme.zeroRuntime` 后仍在运行时注入图标重置样式的问题。[#60040](https://github.com/ant-design/ant-design/pull/60040) [@semanym](https://github.com/semanym)
+  - 🤖 修复 ConfigProvider 的 `popupMatchSelectWidth` 类型不支持数字宽度的问题。[#60110](https://github.com/ant-design/ant-design/pull/60110) [@ug-one](https://github.com/ug-one)
+- 🐞 修复 Radio.Group 和 Tag.CheckableTagGroup 混用 `1` 和 `'1'` 这类选项值时，更新 `options` 后仍显示已移除选项的问题。[#60035](https://github.com/ant-design/ant-design/pull/60035) [#60032](https://github.com/ant-design/ant-design/pull/60032) [@mokshupadhyay](https://github.com/mokshupadhyay) [@aslanmuradov](https://github.com/aslanmuradov)
+- 🐞 修复 Upload 手动上传文件夹时，`onChange` 中的 `info.file` 丢失相对路径和原始修改时间的问题。[#60034](https://github.com/ant-design/ant-design/pull/60034) [@Aminark](https://github.com/Aminark)
+- ♿ 修复 Form.Item 显示 `help`、`extra` 或校验信息时覆盖子控件 `aria-describedby` 的问题。[#60096](https://github.com/ant-design/ant-design/pull/60096) [@kami-ay1](https://github.com/kami-ay1)
+- 🐞 修复 Transfer 在 RTL 模式下源列表和目标列表的 `direction` 及 `locale.notFoundContent` 内容颠倒的问题。[#60085](https://github.com/ant-design/ant-design/pull/60085) [@burrows99](https://github.com/burrows99)
+- 🐞 修复 TreeSelect 自定义 `prefixCls` 时下拉树的滚动条颜色等样式失效的问题。[#60027](https://github.com/ant-design/ant-design/pull/60027) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 修复 Layout.Sider 设置 `breakpoint="xxxl"` 后，视口宽度降至 `1920px` 以下时未按预期折叠的问题。[#60092](https://github.com/ant-design/ant-design/pull/60092) [@ug-one](https://github.com/ug-one)
+
+## 6.7.3
+
+`2026-12-07`
+
+- Table
+  - 🐞 修复 Table 在固定表头场景下横向滚动至末尾后表头与表体错位的问题。 [#59963](https://github.com/ant-design/ant-design/pull/59963) [@QDyanbing](https://github.com/QDyanbing)
+  - ⌨️ 修复 Table 隐藏测量行中的控件仍可被键盘聚焦的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/table#1525](https://github.com/react-component/table/pull/1525) [@liliang-cn](https://github.com/liliang-cn)
+  - 🐞 修复 Table 的 `summary` 返回 `0` 时未渲染的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/table#1511](https://github.com/react-component/table/pull/1511) [@QDyanbing](https://github.com/QDyanbing)
+- Steps
+  - 🐞 修复 Steps 设置 `items[].icon` 为 `0` 时图标内容和样式不正确的问题。 [#59977](https://github.com/ant-design/ant-design/pull/59977) [react-component/steps#399](https://github.com/react-component/steps/pull/399) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 修复 Steps 未传入 `onChange` 时点击设置了 `onClick` 的步骤项触发报错的问题。 [#59977](https://github.com/ant-design/ant-design/pull/59977) [react-component/steps#400](https://github.com/react-component/steps/pull/400) [@feritcemkahraman](https://github.com/feritcemkahraman)
+  - ⌨️ 修复可点击的 Steps 项会拦截内部可聚焦元素的 Enter 和 Space 按键事件的问题。 [#59995](https://github.com/ant-design/ant-design/pull/59995) [react-component/steps#402](https://github.com/react-component/steps/pull/402) [@yoyo837](https://github.com/yoyo837)
+- FloatButton
+  - 🐞 修复 FloatButton.BackTop 开启 `showProgress` 后进度环在悬停和按下时变细的问题。 [#60058](https://github.com/ant-design/ant-design/pull/60058) [@li-jia-nan](https://github.com/li-jia-nan)
+  - 🐞 修复 FloatButton.BackTop 纵向滚动目标窗口时意外改变该窗口横向位置的问题。 [#59482](https://github.com/ant-design/ant-design/pull/59482) [@cangen185-sudo](https://github.com/cangen185-sudo)
+- Form
+  - 🐞 修复 Form.Item 子控件自定义 `id` 后，标签无法正确关联该控件的问题。 [#59991](https://github.com/ant-design/ant-design/pull/59991) [@Aminark](https://github.com/Aminark)
+  - 🐞 修复 Form 表单控件显式设置 `status=""` 时无法覆盖 Form.Item 上下文校验状态的问题。 [#60001](https://github.com/ant-design/ant-design/pull/60001) [@adityajai119](https://github.com/adityajai119)
+- Drawer
+  - 🐞 修复 Drawer 在进场动画期间关闭时跳过退场动画的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/drawer#632](https://github.com/react-component/drawer/pull/632) [@Ye-YiChen](https://github.com/Ye-YiChen)
+  - 🐞 修复 Drawer 将空字符串 `width` 或 `height` 错误转为 `0px` 的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/drawer#631](https://github.com/react-component/drawer/pull/631) [@feritcemkahraman](https://github.com/feritcemkahraman)
+- Select
+  - 🐞 修复 Select 取消失焦延迟关闭后选项列表仍处于锁定状态、无法更新的问题。 [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/select#1262](https://github.com/react-component/select/pull/1262) [@clean99](https://github.com/clean99)
+  - 🐞 修复 Select 在 `notFoundContent`、`menuItemSelectedIcon` 或选项标签为 `0` 时未正常显示的问题。 [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/select#1254](https://github.com/react-component/select/pull/1254) [@QDyanbing](https://github.com/QDyanbing)
+- Tour
+  - 🐞 修复 Tour 导出静态样式时生成非法选择器导致 CSS 压缩失败的问题。 [#60026](https://github.com/ant-design/ant-design/pull/60026) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 修复 Tour 步骤级 `closeIcon` 为 `0` 时无法覆盖根配置或 `closeIcon={false}` 的问题。 [#59973](https://github.com/ant-design/ant-design/pull/59973) [react-component/tour#112](https://github.com/react-component/tour/pull/112) [@QDyanbing](https://github.com/QDyanbing)
+- ⚡️ 优化暗色主题 Design Token 生成性能，预设主题色直接复用预设暗色色板。 [#59979](https://github.com/ant-design/ant-design/pull/59979) [@g4lb](https://github.com/g4lb)
+- 🐞 修复已废弃 Component Token 的兼容映射会忽略 `0`、`""` 和 `false` 等假值的问题。 [#60048](https://github.com/ant-design/ant-design/pull/60048) [ant-design/cssinjs-util#40](https://github.com/ant-design/cssinjs-util/pull/40) [@mokshupadhyay](https://github.com/mokshupadhyay)
+- 🤖 修复在 React 18 类型环境且关闭 `skipLibCheck` 时使用 Alert.ErrorBoundary 的 TypeScript 报错。 [#60049](https://github.com/ant-design/ant-design/pull/60049) [@zherunliu](https://github.com/zherunliu)
+- 🐞 修复 Listy 未将 `data-*`、`aria-*` 等原生属性透传到根节点的问题。 [#60057](https://github.com/ant-design/ant-design/pull/60057) [react-component/listy#68](https://github.com/react-component/listy/pull/68) [@aojunhao123](https://github.com/aojunhao123)
+- 🐞 修复 Checkbox.Group 更新选项后仍显示已移除的同名数字和字符串选项的问题。 [#60018](https://github.com/ant-design/ant-design/pull/60018) [@nrps9909](https://github.com/nrps9909)
+- 🐞 修复 Transfer 嵌套在 Checkbox.Group 中时，行选择和全选会错误影响外层分组的问题。 [#59971](https://github.com/ant-design/ant-design/pull/59971) [@Aminark](https://github.com/Aminark)
+- 🐞 修复 Form.Item 和 FloatButton 的 `tooltip` 传入数组内容时无法正常显示为提示标题的问题。 [#60000](https://github.com/ant-design/ant-design/pull/60000) [@adityajai119](https://github.com/adityajai119)
+- 🐞 修复 Badge 在某位数字保持不变的计数更新后，后续滚动方向错误的问题。 [#59931](https://github.com/ant-design/ant-design/pull/59931) [@adityajai119](https://github.com/adityajai119)
+- ⌨️ 修复 Dropdown 使用自定义容器包裹菜单时键盘聚焦失效的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/dropdown#268](https://github.com/react-component/dropdown/pull/268) [@nrps9909](https://github.com/nrps9909)
+- 🐞 修复 InputNumber 在 `readOnly` 或 `disabled` 状态下仍触发 `onStep` 的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/input-number#764](https://github.com/react-component/input-number/pull/764) [@mokshupadhyay](https://github.com/mokshupadhyay)
+- 🐞 修复 Switch 使用方向键切换到当前相同状态时重复触发 `onChange` 的问题。 [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/switch#183](https://github.com/react-component/switch/pull/183) [@feritcemkahraman](https://github.com/feritcemkahraman)
+- 🐞 修复 Menu 的 `itemIcon` 和 `expandIcon` 设置为 `0` 时未正常显示的问题。 [#59973](https://github.com/ant-design/ant-design/pull/59973) [react-component/menu#897](https://github.com/react-component/menu/pull/897) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 修复 Image 预览和 Slider 拖拽在不可取消的触摸事件上调用 `preventDefault()` 触发浏览器警告的问题。 [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/image#539](https://github.com/react-component/image/pull/539) [react-component/slider#1101](https://github.com/react-component/slider/pull/1101) [@Pareder](https://github.com/Pareder)
+- 🇰🇷 完善 ConfigProvider 韩语（`ko_KR`）国际化，补充清除按钮和 Input.OTP 单元格文案，并修正 Form 校验提示的语序与助词。 [#59978](https://github.com/ant-design/ant-design/pull/59978) [#59982](https://github.com/ant-design/ant-design/pull/59982) [@wonjangcloud9](https://github.com/wonjangcloud9)
+- 🇧🇷 完善 ConfigProvider 巴西葡萄牙语（`pt_BR`）国际化，补充清除按钮和 Input.OTP 单元格文案，并修正 Form 和 Transfer 中的拼写错误。 [#60002](https://github.com/ant-design/ant-design/pull/60002) [@cgb102000](https://github.com/cgb102000)
+
+## 6.7.2
+
+`2026-11-23`
+
+- Form
+  - 🐞 修复 Form.Item 的 `name` 为 `0` 时，Form 校验信息将字段名显示为 `undefined` 的问题。 [#59679](https://github.com/ant-design/ant-design/pull/59679) [@nikzanda](https://github.com/nikzanda)
+- Table
+  - 🐞 修复 Table 分组列的 `defaultSortOrder` 不生效的问题。 [#59611](https://github.com/ant-design/ant-design/pull/59611) [@b84330808](https://github.com/b84330808)
+  - 🐞 修复 Table 在菜单筛选模式下向自定义 `filterSearch` 回调传入转小写并去除首尾空格后的搜索内容的问题。 [#59735](https://github.com/ant-design/ant-design/pull/59735) [@Aminark](https://github.com/Aminark)
+- Layout
+  - 🐞 修复 Layout.Header、Layout.Content 和 Layout.Footer 的 `rootClassName` 不生效的问题。 [#59697](https://github.com/ant-design/ant-design/pull/59697) [@nikzanda](https://github.com/nikzanda)
+  - 🐞 修复 Layout.Header、Layout.Content 和 Layout.Footer 使用自定义 `prefixCls` 时样式丢失的问题。 [#59935](https://github.com/ant-design/ant-design/pull/59935) [@li-jia-nan](https://github.com/li-jia-nan)
+- Typography
+  - 🐞 修复 Typography 同时启用 `icon` 和 `text` 编辑触发方式时，点击编辑图标会触发两次 `editable.onStart` 的问题。 [#59629](https://github.com/ant-design/ant-design/pull/59629) [@dogledogle](https://github.com/dogledogle)
+  - 🐞 修复 Typography 在部分浏览器缩放比例下，文本未截断时仍显示省略提示的问题。 [#59661](https://github.com/ant-design/ant-design/pull/59661) [@iBreaker](https://github.com/iBreaker)
+- 🤖 修复同时开启 `exactOptionalPropertyTypes` 并关闭 `skipLibCheck` 时，Button、Drawer 和 QRCode 的 TypeScript 类型声明错误。 [#59922](https://github.com/ant-design/ant-design/pull/59922) [@dreamvrutik](https://github.com/dreamvrutik)
+- 🐞 修复静态 Message 的第一条消息在渲染前被关闭时，返回的 Promise 一直挂起的问题。 [#59942](https://github.com/ant-design/ant-design/pull/59942) [@Aminark](https://github.com/Aminark)
+- 🐞 修复通过 `Modal.useModal()` 创建的弹窗关闭后仍留在 `Modal.destroyAll()` 列表中的问题。 [#59447](https://github.com/ant-design/ant-design/pull/59447) [@Chaoqi31](https://github.com/Chaoqi31)
+- 🐞 修复项目锁定 `@rc-component/drawer` 1.4.2 时，Drawer 关闭动画结束后仍需等待超时才完成关闭的问题。 [#59882](https://github.com/ant-design/ant-design/pull/59882) [react-component/drawer#633](https://github.com/react-component/drawer/pull/633) [@yoyo837](https://github.com/yoyo837)
+- 🐞 修复文件的 `linkProps` 为无效 JSON 字符串时 Upload 崩溃的问题。 [#59323](https://github.com/ant-design/ant-design/pull/59323) [@dogledogle](https://github.com/dogledogle)
+- 🐞 修复 Calendar 的 `validRange` 包含具体时刻时，起止日期可能无法选择的问题。 [#59947](https://github.com/ant-design/ant-design/pull/59947) [@Aminark](https://github.com/Aminark)
+- ⌨️ 修复 Checkbox 在 `indeterminate` 保持为 `true` 时，经鼠标或键盘操作后丢失原生半选中状态的问题。 [#59859](https://github.com/ant-design/ant-design/pull/59859) [@Aminark](https://github.com/Aminark)
+- 🐞 修复 ColorPicker 使用键盘删除渐变色标后生成无效渐变的问题。 [#59837](https://github.com/ant-design/ant-design/pull/59837) [@Aminark](https://github.com/Aminark)
+- 🐞 修复 Tabs 在 `card` 或 `editable-card` 模式下拖拽标签时跟随指针有延迟的问题。 [#59854](https://github.com/ant-design/ant-design/pull/59854) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 修复 Button 在外边距变化时意外触发位移动画的问题。 [#59886](https://github.com/ant-design/ant-design/pull/59886) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 修复 InputNumber 在拨轮模式（`mode="spinner"`）下，前后缀与步进按钮间距异常的问题。 [#59572](https://github.com/ant-design/ant-design/pull/59572) [@dogledogle](https://github.com/dogledogle)
+- 🐞 修复 Mentions 的 `getMentions` 使用默认分隔符时遗漏多行文本中提及项的问题。 [#59948](https://github.com/ant-design/ant-design/pull/59948) [@Aminark](https://github.com/Aminark)
+- 🐞 修复 Watermark 在 `font.fontStyle` 为 `none` 时忽略 `fontSize`、`fontWeight` 和 `fontFamily` 的问题。 [#59855](https://github.com/ant-design/ant-design/pull/59855) [@adityajai119](https://github.com/adityajai119)
+- ⚡️ 加快 Tree.DirectoryTree 在大量文件夹展开时通过 Shift 选择范围内节点的速度。 [#59944](https://github.com/ant-design/ant-design/pull/59944) [@Aminark](https://github.com/Aminark)
+- 🤖 修复 Slider 在单滑块模式下设置 `startPoint` 时的 TypeScript 报错。 [#59877](https://github.com/ant-design/ant-design/pull/59877) [@QDyanbing](https://github.com/QDyanbing)
+- 🤖 修复 Statistic.Timer 和 Statistic.Countdown 的 `onChange` 回调类型，将参数正确推断为必传的数字。 [#59903](https://github.com/ant-design/ant-design/pull/59903) [@SweetDianDian](https://github.com/SweetDianDian)
+- 🇺🇿 修正 Form、Table、Transfer、Typography 和 Tour 的乌兹别克语（`uz_UZ`）翻译。 [#59876](https://github.com/ant-design/ant-design/pull/59876) [@XakimovNosirbek](https://github.com/XakimovNosirbek)
+
 ## 6.7.1
 
 `2026-11-16`

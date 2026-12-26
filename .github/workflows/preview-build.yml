@@ -39,14 +39,3 @@ jobs:
             _site/.surgeignore
           include-hidden-files: true
           retention-days: 5
-      # Upload PR id for next workflow use
-      - name: Save PR number
-        if: ${{ always() }}
-        run: echo ${{ github.event.number }} > ./pr-id.txt
-
-      - name: Upload PR number
-        if: ${{ always() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: pr
-          path: ./pr-id.txt

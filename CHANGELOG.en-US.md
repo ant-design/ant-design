@@ -15,6 +15,159 @@ tag: vVERSION
 
 ---
 
+## 6.7.5
+
+`2026-12-24`
+
+- 🐞 Fix Input.TextArea, Input.Search, and Input.OTP `classNames` and `styles` callbacks not receiving inherited `size` and `disabled` values. [#60239](https://github.com/ant-design/ant-design/pull/60239) [@mubarizmuradov](https://github.com/mubarizmuradov)
+- 🐞 Fix AutoComplete `classNames` and `styles` callbacks not receiving inherited `size`, `disabled`, `status`, and `variant` values. [#60256](https://github.com/ant-design/ant-design/pull/60256) [@exclusiveabhi](https://github.com/exclusiveabhi)
+- 🐞 Fix Mentions and Segmented `classNames` and `styles` callbacks not receiving the `size` inherited from ConfigProvider. [#60240](https://github.com/ant-design/ant-design/pull/60240) [#60207](https://github.com/ant-design/ant-design/pull/60207) [@mubarizmuradov](https://github.com/mubarizmuradov) [@cowdedroyal](https://github.com/cowdedroyal)
+- Table
+  - 🐞 Fix Table crashing when `checkStrictly` is `false` and `preserveSelectedRowKeys` retains keys for unloaded rows. [#59856](https://github.com/ant-design/ant-design/pull/59856) [@Aminark](https://github.com/Aminark)
+  - 🐞 Fix Table losing numeric and boolean default filters when sorting and showing incorrect selections in the filter menu. [#59926](https://github.com/ant-design/ant-design/pull/59926) [@Aminark](https://github.com/Aminark)
+  - 🐞 Fix Table reporting an incorrect filter key and losing sort and filter state on column reorder when `dataIndex` is `0` and `key` is omitted. [#60191](https://github.com/ant-design/ant-design/pull/60191) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 Fix Table sorting incorrectly and triggering `onChange` multiple times when `onHeaderCell` returns the same object. [#60272](https://github.com/ant-design/ant-design/pull/60272) [@baggelisp](https://github.com/baggelisp)
+  - 🐞 Fix Table `onSelectMultiple` reporting deselection when Shift-clicking to complete a partially selected range. [#59967](https://github.com/ant-design/ant-design/pull/59967) [@Aminark](https://github.com/Aminark)
+  - ⚡️ Improve Table rendering performance for large page sizes. [#60155](https://github.com/ant-design/ant-design/pull/60155) [@afc163](https://github.com/afc163)
+  - ⚡️ Improve Table performance with large sets of nested filter options. [#60268](https://github.com/ant-design/ant-design/pull/60268) [@afc163](https://github.com/afc163)
+- Upload
+  - 🐞 Fix Upload firing `onChange` for replaced files when selecting multiple files with `maxCount={1}`. [#59925](https://github.com/ant-design/ant-design/pull/59925) [@Aminark](https://github.com/Aminark)
+  - 🐞 Fix unhandled promise rejections when Upload `onRemove` rejects a removal request. [#60213](https://github.com/ant-design/ant-design/pull/60213) [@cowdedroyal](https://github.com/cowdedroyal)
+  - 🐞 Fix Upload thumbnails getting stuck in the loading state when reading a local GIF or SVG file fails. [#59969](https://github.com/ant-design/ant-design/pull/59969) [@Aminark](https://github.com/Aminark)
+- Checkbox
+  - 🐞 Fix Checkbox.Group omitting a checked value from `onChange` after removing one of several options with the same value. [#59988](https://github.com/ant-design/ant-design/pull/59988) [@Aminark](https://github.com/Aminark)
+  - ⚡️ Improve Checkbox.Group selection performance when many options are checked. [#60229](https://github.com/ant-design/ant-design/pull/60229) [@poki-cpu](https://github.com/poki-cpu)
+- Form
+  - 🐞 Fix Form controls ignoring the `form.variant` setting in ConfigProvider. [#59442](https://github.com/ant-design/ant-design/pull/59442) [@Chaoqi31](https://github.com/Chaoqi31)
+  - ♿ Fix Form.Item `aria-describedby` not matching the rendered content when `help` is `0` or `false`, or when using `noStyle`. [#60120](https://github.com/ant-design/ant-design/pull/60120) [@nrps9909](https://github.com/nrps9909)
+- Timeline
+  - 🐞 Fix Timeline inheriting `className` and `style` from the ConfigProvider `steps` configuration. [#59734](https://github.com/ant-design/ant-design/pull/59734) [@nikzanda](https://github.com/nikzanda)
+  - 💄 Fix dot backgrounds obscuring custom icons in Timeline and Steps with `variant="filled"`. [#60183](https://github.com/ant-design/ant-design/pull/60183) [@QDyanbing](https://github.com/QDyanbing)
+- Transfer
+  - ⚡️ Improve Transfer selection and rendering performance in large lists with many selected items. [#59762](https://github.com/ant-design/ant-design/pull/59762) [#60156](https://github.com/ant-design/ant-design/pull/60156) [#60202](https://github.com/ant-design/ant-design/pull/60202) [@Aminark](https://github.com/Aminark) [@afc163](https://github.com/afc163)
+  - ⚡️ Improve Transfer bulk removal performance in `oneWay` mode. [#60157](https://github.com/ant-design/ant-design/pull/60157) [@afc163](https://github.com/afc163)
+- 🐞 Fix Masonry ignoring native attributes and event handlers on the root element. [#60257](https://github.com/ant-design/ant-design/pull/60257) [@lazerg](https://github.com/lazerg)
+- 🐞 Fix Modal.confirm and Popconfirm buttons becoming unresponsive after an action callback throws synchronously. [#59730](https://github.com/ant-design/ant-design/pull/59730) [@MindOfqc](https://github.com/MindOfqc)
+- 🐞 Fix Notification showing an empty close button when the ConfigProvider around `contextHolder` sets `closeIcon` to `null` or `false`. [#59858](https://github.com/ant-design/ant-design/pull/59858) [@Aminark](https://github.com/Aminark)
+- 🐞 Fix Pagination failing to switch to the small size on narrow screens when `responsive` is enabled. [#60246](https://github.com/ant-design/ant-design/pull/60246) [@mekkyz](https://github.com/mekkyz)
+- 🐞 Fix Progress highlighting an incorrect number of steps for certain integer `percent` values. [#60219](https://github.com/ant-design/ant-design/pull/60219) [@SwastikTripathi](https://github.com/SwastikTripathi)
+- 🐞 Fix Space children losing focus and state when `classNames.item` changes. [#60295](https://github.com/ant-design/ant-design/pull/60295) [@OUTATlME](https://github.com/OUTATlME)
+- 🐞 Fix numeric `0` rendering incorrectly in Spin `description` and Popconfirm `icon`. [#59133](https://github.com/ant-design/ant-design/pull/59133) [@nrps9909](https://github.com/nrps9909)
+- 🐞 Fix Statistic displaying incorrect values when `groupSeparator` contains sequences such as `$$` or `$&`. [#60198](https://github.com/ant-design/ant-design/pull/60198) [@cowdedroyal](https://github.com/cowdedroyal)
+- 🐞 Fix Steps progress ring and `aria-valuenow` values outside the 0–100 range. [#60134](https://github.com/ant-design/ant-design/pull/60134) [@nrps9909](https://github.com/nrps9909)
+- 🐞 Fix Tag.CheckableTagGroup crashing when switching between single and multiple selection. [#59290](https://github.com/ant-design/ant-design/pull/59290) [@QDyanbing](https://github.com/QDyanbing)
+- 💄 Fix a dark border flashing when switching Input, InputNumber, Mentions, or DatePicker from the `borderless` variant. [#60261](https://github.com/ant-design/ant-design/pull/60261) [@kohjunhao](https://github.com/kohjunhao)
+- ⚡️ Improve Avatar performance with a fixed `size`. [#60267](https://github.com/ant-design/ant-design/pull/60267) [@afc163](https://github.com/afc163)
+- ⚡️ Reduce unnecessary re-renders of fixed-layout Row and Form.Item components when resizing across breakpoints. [#60200](https://github.com/ant-design/ant-design/pull/60200) [@afc163](https://github.com/afc163)
+- ♿ Fix Alert default close buttons and interactive Collapse icons not using localized accessible names. [#60104](https://github.com/ant-design/ant-design/pull/60104) [#59132](https://github.com/ant-design/ant-design/pull/59132) [@kami-ay1](https://github.com/kami-ay1) [@nrps9909](https://github.com/nrps9909)
+- ♿ Fix Typography edit buttons missing an accessible name when `editable.tooltip` is not a string. [#60172](https://github.com/ant-design/ant-design/pull/60172) [@josunghoon53](https://github.com/josunghoon53)
+- 🗑 Deprecate the ineffective Tree `filterAntTreeNode` prop in favor of `filterTreeNode`. [#60242](https://github.com/ant-design/ant-design/pull/60242) [@pengzh1](https://github.com/pengzh1)
+- 🌐 Localization
+  - 🇪🇬 Correct Form validation messages and improve Table sorting hints and Typography copy and expand labels in Egyptian Arabic `ar_EG`. [#60258](https://github.com/ant-design/ant-design/pull/60258) [@jssrom](https://github.com/jssrom)
+  - 🇦🇿 Add missing Azerbaijani `az_AZ` accessible labels for clear buttons and Input.OTP cells. [#60238](https://github.com/ant-design/ant-design/pull/60238) [@mubarizmuradov](https://github.com/mubarizmuradov)
+  - ♿ Add missing Input.OTP cell labels in Turkish `tr_TR`, Finnish `fi_FI`, and Hindi `hi_IN`. [#60223](https://github.com/ant-design/ant-design/pull/60223) [@tannn86](https://github.com/tannn86)
+  - 🇹🇷 Improve Turkish `tr_TR` labels for clearing the Table selection and removing items on the current Transfer page. [#60237](https://github.com/ant-design/ant-design/pull/60237) [@ssyunuss](https://github.com/ssyunuss)
+- TypeScript
+  - 🤖 Fix missing `clear` in Cascader `classNames` and `styles` types. [#60165](https://github.com/ant-design/ant-design/pull/60165) [@pengzh1](https://github.com/pengzh1)
+  - 🤖 Fix missing `action` in InputNumber `classNames` and `styles` types. [#60161](https://github.com/ant-design/ant-design/pull/60161) [@pengzh1](https://github.com/pengzh1)
+
+## 6.7.4
+
+`2026-12-14`
+
+- ⚡️ Improve List pagination performance for large datasets by reading only the current page. [#59989](https://github.com/ant-design/ant-design/pull/59989) [@Aminark](https://github.com/Aminark)
+- 📦 Reduce the bundle size when importing Spin on its own. [#60093](https://github.com/ant-design/ant-design/pull/60093) [@ug-one](https://github.com/ug-one)
+- 🌐 Localization
+  - ♿ Add missing screen reader labels for clear buttons and Input.OTP cells across 41 locales. [#60059](https://github.com/ant-design/ant-design/pull/60059) [#60100](https://github.com/ant-design/ant-design/pull/60100) [@pengzh1](https://github.com/pengzh1) [@hasan2733](https://github.com/hasan2733)
+  - 🇮🇳 Correct Hindi (`hi_IN`) translations, including the confirmation buttons in Modal, Popconfirm, and Table filters. [#60115](https://github.com/ant-design/ant-design/pull/60115) [@karn-cyber](https://github.com/karn-cyber)
+  - 🇲🇾 Fix missing field names in Form minimum and maximum validation messages and correct the ColorPicker “Transparent” label in Malay (`ms_MY`). [#60114](https://github.com/ant-design/ant-design/pull/60114) [@karn-cyber](https://github.com/karn-cyber)
+  - 🇮🇩 Improve Indonesian (`id_ID`) translations for resetting Table filters, collapsing Table rows and Typography text, and displaying Form validation messages. [#60084](https://github.com/ant-design/ant-design/pull/60084) [@rasidi3112](https://github.com/rasidi3112)
+- ConfigProvider
+  - 🐞 Fix ConfigProvider injecting icon reset styles at runtime when `theme.zeroRuntime` is enabled. [#60040](https://github.com/ant-design/ant-design/pull/60040) [@semanym](https://github.com/semanym)
+  - 🤖 Fix the ConfigProvider `popupMatchSelectWidth` type to accept numeric widths. [#60110](https://github.com/ant-design/ant-design/pull/60110) [@ug-one](https://github.com/ug-one)
+- 🐞 Fix Radio.Group and Tag.CheckableTagGroup still showing removed options when `options` contain both numeric and string values such as `1` and `'1'`. [#60035](https://github.com/ant-design/ant-design/pull/60035) [#60032](https://github.com/ant-design/ant-design/pull/60032) [@mokshupadhyay](https://github.com/mokshupadhyay) [@aslanmuradov](https://github.com/aslanmuradov)
+- 🐞 Fix Upload losing the relative path and original modification time of `info.file` in `onChange` during manual directory uploads. [#60034](https://github.com/ant-design/ant-design/pull/60034) [@Aminark](https://github.com/Aminark)
+- ♿ Fix Form.Item overriding the child control’s `aria-describedby` when displaying `help`, `extra`, or validation messages. [#60096](https://github.com/ant-design/ant-design/pull/60096) [@kami-ay1](https://github.com/kami-ay1)
+- 🐞 Fix Transfer swapping the source and target lists’ `direction` values and `locale.notFoundContent` entries in RTL mode. [#60085](https://github.com/ant-design/ant-design/pull/60085) [@burrows99](https://github.com/burrows99)
+- 🐞 Fix missing TreeSelect dropdown tree styles, including the dark theme scrollbar color, when using a custom `prefixCls`. [#60027](https://github.com/ant-design/ant-design/pull/60027) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 Fix Layout.Sider failing to collapse below `1920px` when `breakpoint="xxxl"` is set. [#60092](https://github.com/ant-design/ant-design/pull/60092) [@ug-one](https://github.com/ug-one)
+
+## 6.7.3
+
+`2026-12-07`
+
+- Table
+  - 🐞 Fix Table header misalignment when scrolling horizontally to the end with a fixed header. [#59963](https://github.com/ant-design/ant-design/pull/59963) [@QDyanbing](https://github.com/QDyanbing)
+  - ⌨️ Fix keyboard focus landing on controls inside Table's hidden measurement row. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/table#1525](https://github.com/react-component/table/pull/1525) [@liliang-cn](https://github.com/liliang-cn)
+  - 🐞 Fix Table not rendering `summary` when it returns `0`. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/table#1511](https://github.com/react-component/table/pull/1511) [@QDyanbing](https://github.com/QDyanbing)
+- Steps
+  - 🐞 Fix Steps rendering and styling when `items[].icon` is `0`. [#59977](https://github.com/ant-design/ant-design/pull/59977) [react-component/steps#399](https://github.com/react-component/steps/pull/399) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 Fix Steps throwing an error when clicking an item with `onClick` while `onChange` is not provided. [#59977](https://github.com/ant-design/ant-design/pull/59977) [react-component/steps#400](https://github.com/react-component/steps/pull/400) [@feritcemkahraman](https://github.com/feritcemkahraman)
+  - ⌨️ Fix Steps intercepting Enter and Space keys from nested focusable elements inside a clickable step. [#59995](https://github.com/ant-design/ant-design/pull/59995) [react-component/steps#402](https://github.com/react-component/steps/pull/402) [@yoyo837](https://github.com/yoyo837)
+- FloatButton
+  - 🐞 Fix FloatButton.BackTop progress ring becoming thinner on hover or press when `showProgress` is enabled. [#60058](https://github.com/ant-design/ant-design/pull/60058) [@li-jia-nan](https://github.com/li-jia-nan)
+  - 🐞 Fix FloatButton.BackTop changing a target window's horizontal position when scrolling vertically. [#59482](https://github.com/ant-design/ant-design/pull/59482) [@cangen185-sudo](https://github.com/cangen185-sudo)
+- Form
+  - 🐞 Fix Form.Item labels not associating with controls that define an explicit `id`. [#59991](https://github.com/ant-design/ant-design/pull/59991) [@Aminark](https://github.com/Aminark)
+  - 🐞 Fix explicit empty `status` (`""`) on Form controls failing to override the validation status inherited from Form.Item context. [#60001](https://github.com/ant-design/ant-design/pull/60001) [@adityajai119](https://github.com/adityajai119)
+- Drawer
+  - 🐞 Fix Drawer skipping its exit animation when closed while the enter animation is still running. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/drawer#632](https://github.com/react-component/drawer/pull/632) [@Ye-YiChen](https://github.com/Ye-YiChen)
+  - 🐞 Fix Drawer coercing empty string `width` or `height` values to `0px`. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/drawer#631](https://github.com/react-component/drawer/pull/631) [@feritcemkahraman](https://github.com/feritcemkahraman)
+- Select
+  - 🐞 Fix Select keeping its option list locked from updating after a delayed blur close is canceled. [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/select#1262](https://github.com/react-component/select/pull/1262) [@clean99](https://github.com/clean99)
+  - 🐞 Fix Select not rendering `notFoundContent`, `menuItemSelectedIcon`, or option labels when their value is `0`. [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/select#1254](https://github.com/react-component/select/pull/1254) [@QDyanbing](https://github.com/QDyanbing)
+- Tour
+  - 🐞 Fix Tour generating invalid CSS selectors when extracting static CSS, which caused CSS minification to fail. [#60026](https://github.com/ant-design/ant-design/pull/60026) [@QDyanbing](https://github.com/QDyanbing)
+  - 🐞 Fix Tour step-level `closeIcon` set to `0` failing to override root or `closeIcon={false}` configuration. [#59973](https://github.com/ant-design/ant-design/pull/59973) [react-component/tour#112](https://github.com/react-component/tour/pull/112) [@QDyanbing](https://github.com/QDyanbing)
+- ⚡️ Improve Design Token dark theme generation performance by reusing preset dark palettes for preset theme colors. [#59979](https://github.com/ant-design/ant-design/pull/59979) [@g4lb](https://github.com/g4lb)
+- 🐞 Fix Component Token deprecation fallback ignoring falsy values such as `0`, `""`, and `false`. [#60048](https://github.com/ant-design/ant-design/pull/60048) [ant-design/cssinjs-util#40](https://github.com/ant-design/cssinjs-util/pull/40) [@mokshupadhyay](https://github.com/mokshupadhyay)
+- 🤖 Fix a TypeScript error when using Alert.ErrorBoundary with React 18 types and `skipLibCheck: false`. [#60049](https://github.com/ant-design/ant-design/pull/60049) [@zherunliu](https://github.com/zherunliu)
+- 🐞 Fix Listy not forwarding native attributes such as `data-*` and `aria-*` to its root element. [#60057](https://github.com/ant-design/ant-design/pull/60057) [react-component/listy#68](https://github.com/react-component/listy/pull/68) [@aojunhao123](https://github.com/aojunhao123)
+- 🐞 Fix Checkbox.Group keeping removed options when a numeric value and a string value share the same text. [#60018](https://github.com/ant-design/ant-design/pull/60018) [@nrps9909](https://github.com/nrps9909)
+- 🐞 Fix Transfer row and select-all checkboxes leaking selections into an enclosing Checkbox.Group. [#59971](https://github.com/ant-design/ant-design/pull/59971) [@Aminark](https://github.com/Aminark)
+- 🐞 Fix Form.Item and FloatButton `tooltip` not displaying array content as the tooltip title. [#60000](https://github.com/ant-design/ant-design/pull/60000) [@adityajai119](https://github.com/adityajai119)
+- 🐞 Fix Badge scroll number animating in the wrong direction after a count update where a digit stays unchanged. [#59931](https://github.com/ant-design/ant-design/pull/59931) [@adityajai119](https://github.com/adityajai119)
+- ⌨️ Fix Dropdown keyboard focus when the menu is wrapped in a custom container. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/dropdown#268](https://github.com/react-component/dropdown/pull/268) [@nrps9909](https://github.com/nrps9909)
+- 🐞 Fix InputNumber still firing `onStep` when `readOnly` or `disabled`. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/input-number#764](https://github.com/react-component/input-number/pull/764) [@mokshupadhyay](https://github.com/mokshupadhyay)
+- 🐞 Fix Switch firing redundant `onChange` events when arrow keys request the current checked state. [#60045](https://github.com/ant-design/ant-design/pull/60045) [react-component/switch#183](https://github.com/react-component/switch/pull/183) [@feritcemkahraman](https://github.com/feritcemkahraman)
+- 🐞 Fix Menu not rendering `itemIcon` and `expandIcon` when set to `0`. [#59973](https://github.com/ant-design/ant-design/pull/59973) [react-component/menu#897](https://github.com/react-component/menu/pull/897) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 Fix Image preview and Slider drag logging browser intervention warnings by skipping `preventDefault()` on non-cancelable touch events. [#59984](https://github.com/ant-design/ant-design/pull/59984) [react-component/image#539](https://github.com/react-component/image/pull/539) [react-component/slider#1101](https://github.com/react-component/slider/pull/1101) [@Pareder](https://github.com/Pareder)
+- 🇰🇷 Improve ConfigProvider Korean (`ko_KR`) translations by adding missing clear button and Input.OTP cell labels and fixing Form validation message word order and particles. [#59978](https://github.com/ant-design/ant-design/pull/59978) [#59982](https://github.com/ant-design/ant-design/pull/59982) [@wonjangcloud9](https://github.com/wonjangcloud9)
+- 🇧🇷 Improve ConfigProvider Brazilian Portuguese (`pt_BR`) translations by adding missing clear button and Input.OTP cell labels and fixing typos in Form and Transfer. [#60002](https://github.com/ant-design/ant-design/pull/60002) [@cgb102000](https://github.com/cgb102000)
+
+## 6.7.2
+
+`2026-11-23`
+
+- Form
+  - 🐞 Fix Form validation messages showing `undefined` as the field label when Form.Item `name` is `0`. [#59679](https://github.com/ant-design/ant-design/pull/59679) [@nikzanda](https://github.com/nikzanda)
+- Table
+  - 🐞 Fix Table `defaultSortOrder` being ignored on grouping columns. [#59611](https://github.com/ant-design/ant-design/pull/59611) [@b84330808](https://github.com/b84330808)
+  - 🐞 Fix Table custom `filterSearch` callbacks receiving a lowercased and trimmed query in menu mode. [#59735](https://github.com/ant-design/ant-design/pull/59735) [@Aminark](https://github.com/Aminark)
+- Layout
+  - 🐞 Fix Layout.Header, Layout.Content, and Layout.Footer failing to apply `rootClassName`. [#59697](https://github.com/ant-design/ant-design/pull/59697) [@nikzanda](https://github.com/nikzanda)
+  - 🐞 Fix Layout.Header, Layout.Content, and Layout.Footer losing styles when using a custom `prefixCls`. [#59935](https://github.com/ant-design/ant-design/pull/59935) [@li-jia-nan](https://github.com/li-jia-nan)
+- Typography
+  - 🐞 Fix Typography calling `editable.onStart` twice on edit icon clicks when both `icon` and `text` triggers are enabled. [#59629](https://github.com/ant-design/ant-design/pull/59629) [@dogledogle](https://github.com/dogledogle)
+  - 🐞 Fix Typography showing an ellipsis tooltip for text that fits at certain browser zoom levels. [#59661](https://github.com/ant-design/ant-design/pull/59661) [@iBreaker](https://github.com/iBreaker)
+- 🤖 Fix Button, Drawer, and QRCode declaration errors when TypeScript checks optional properties with `exactOptionalPropertyTypes` and `skipLibCheck: false`. [#59922](https://github.com/ant-design/ant-design/pull/59922) [@dreamvrutik](https://github.com/dreamvrutik)
+- 🐞 Fix static Message leaving its promise pending when the first notice is closed before rendering. [#59942](https://github.com/ant-design/ant-design/pull/59942) [@Aminark](https://github.com/Aminark)
+- 🐞 Fix Modal retaining closed dialogs created with `Modal.useModal()` in the `Modal.destroyAll()` list. [#59447](https://github.com/ant-design/ant-design/pull/59447) [@Chaoqi31](https://github.com/Chaoqi31)
+- 🐞 Fix Drawer waiting for a timeout after its closing animation ends in projects locked to `@rc-component/drawer` 1.4.2. [#59882](https://github.com/ant-design/ant-design/pull/59882) [react-component/drawer#633](https://github.com/react-component/drawer/pull/633) [@yoyo837](https://github.com/yoyo837)
+- 🐞 Fix Upload crashing when a file’s `linkProps` is an invalid JSON string. [#59323](https://github.com/ant-design/ant-design/pull/59323) [@dogledogle](https://github.com/dogledogle)
+- 🐞 Fix Calendar disabling boundary dates when `validRange` includes times of day. [#59947](https://github.com/ant-design/ant-design/pull/59947) [@Aminark](https://github.com/Aminark)
+- ⌨️ Fix Checkbox losing its native mixed state after mouse or keyboard activation while `indeterminate` remains `true`. [#59859](https://github.com/ant-design/ant-design/pull/59859) [@Aminark](https://github.com/Aminark)
+- 🐞 Fix ColorPicker producing invalid gradients when deleting gradient stops with the keyboard. [#59837](https://github.com/ant-design/ant-design/pull/59837) [@Aminark](https://github.com/Aminark)
+- 🐞 Fix Tabs lagging behind the pointer when dragging tabs in `card` or `editable-card` mode. [#59854](https://github.com/ant-design/ant-design/pull/59854) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 Fix Button animating unintentionally when its margin changes. [#59886](https://github.com/ant-design/ant-design/pull/59886) [@QDyanbing](https://github.com/QDyanbing)
+- 🐞 Fix InputNumber spacing between its prefix, suffix, and step buttons in spinner mode (`mode="spinner"`). [#59572](https://github.com/ant-design/ant-design/pull/59572) [@dogledogle](https://github.com/dogledogle)
+- 🐞 Fix Mentions missing mentions across line breaks when `getMentions` uses the default separator. [#59948](https://github.com/ant-design/ant-design/pull/59948) [@Aminark](https://github.com/Aminark)
+- 🐞 Fix Watermark ignoring `fontSize`, `fontWeight`, and `fontFamily` when `font.fontStyle` is `none`. [#59855](https://github.com/ant-design/ant-design/pull/59855) [@adityajai119](https://github.com/adityajai119)
+- ⚡️ Speed up Shift range selection in Tree.DirectoryTree when many folders are expanded. [#59944](https://github.com/ant-design/ant-design/pull/59944) [@Aminark](https://github.com/Aminark)
+- 🤖 Fix a TypeScript error when setting `startPoint` on a single-handle Slider. [#59877](https://github.com/ant-design/ant-design/pull/59877) [@QDyanbing](https://github.com/QDyanbing)
+- 🤖 Fix Statistic.Timer and Statistic.Countdown `onChange` callback types to infer a required numeric value. [#59903](https://github.com/ant-design/ant-design/pull/59903) [@SweetDianDian](https://github.com/SweetDianDian)
+- 🇺🇿 Correct Uzbek (`uz_UZ`) translations in Form, Table, Transfer, Typography, and Tour. [#59876](https://github.com/ant-design/ant-design/pull/59876) [@XakimovNosirbek](https://github.com/XakimovNosirbek)
+
 ## 6.7.1
 
 `2026-11-16`

@@ -2,9 +2,8 @@ import React, { useEffect } from 'react';
 
 import type { ModalProps } from '..';
 import Modal from '..';
-import type { MaskType } from '../../_util/hooks';
+import maskTest from '../../../tests/shared/maskTest';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { act, createEvent, fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import zhTW from '../../locale/zh_TW';
@@ -29,7 +28,17 @@ const ModalTester: React.FC<ModalProps> = (props) => {
 
 describe('Modal', () => {
   mountTest(Modal);
-  rtlTest(Modal);
+
+  it('applies RTL to the open dialog', () => {
+    const { getByRole } = render(
+      <ConfigProvider direction="rtl">
+        <Modal open>Content</Modal>
+      </ConfigProvider>,
+    );
+    const dialog = getByRole('dialog');
+    expect(dialog).toHaveTextContent('Content');
+    expect(dialog.closest('.ant-modal-wrap')).toHaveClass('ant-modal-wrap-rtl');
+  });
 
   it('support closeIcon', () => {
     render(<Modal closeIcon={<a>closeIcon</a>} open />);
@@ -472,47 +481,11 @@ describe('Modal', () => {
   });
 
   describe('Modal mask blur className', () => {
-    const testCases: [
-      mask?: MaskType,
-      contextMask?: MaskType,
-      expectedBlurClass?: boolean,
-      openMask?: boolean,
-    ][] = [
-      // Format: [modalMask, configMask,  expectedBlurClass, openMask]
-      [undefined, true, false, true],
-      [true, undefined, false, true],
-      [undefined, undefined, false, true],
-      [false, true, false, false],
-      [true, false, false, true],
-      [{ enabled: false }, { blur: true }, true, false],
-      [{ enabled: true }, { blur: false }, false, true],
-      [{ blur: true }, { enabled: false }, true, false],
-      [{ blur: false }, { enabled: true, blur: true }, false, true],
-      [{ blur: true, enabled: false }, { enabled: true, blur: false }, true, false],
-    ];
-
-    it.each(
-      testCases,
-    )('modalMask = %s configMask = %s ,mask blur = %s', (modalMask, configMask, expectedBlurClass, openMask) => {
-      render(
-        <ConfigProvider modal={configMask ? { mask: configMask } : undefined}>
-          <Modal open mask={modalMask} />
-        </ConfigProvider>,
-      );
-
-      const maskElement = document.querySelector('.ant-modal-mask');
-      if (!openMask) {
-        expect(maskElement).toBeNull();
-        return;
-      }
-
-      expect(maskElement).toBeInTheDocument();
-      if (expectedBlurClass) {
-        expect(maskElement!.className).toContain('ant-modal-mask-blur');
-      } else {
-        expect(maskElement!.className).not.toContain('ant-modal-mask-blur');
-      }
-    });
+    maskTest('ant-modal', (mask, contextMask) => (
+      <ConfigProvider modal={{ mask: contextMask }}>
+        <Modal open mask={mask} />
+      </ConfigProvider>
+    ));
   });
 
   it('focusable default config should pass to classNames', () => {

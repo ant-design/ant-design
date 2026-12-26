@@ -59,3 +59,24 @@ describe('Mentions.Semantic', () => {
     expectSemanticRootStylePriority(container.querySelector('.ant-mentions'));
   });
 });
+
+describe('Mentions semantic inherited size', () => {
+  it.each(['large', 'small'] as const)(
+    'passes the %s size inherited from ConfigProvider to semantic functions',
+    (size) => {
+      const { container } = render(
+        <ConfigProvider componentSize={size}>
+          <Mentions
+            classNames={({ props }) => ({ root: `semantic-size-${props.size}` })}
+            styles={({ props }) => ({ root: { fontSize: props.size === 'large' ? 18 : 12 } })}
+          />
+        </ConfigProvider>,
+      );
+
+      const root = container.querySelector('.ant-mentions');
+      expect(root).toHaveClass(`semantic-size-${size}`);
+      expect(root).toHaveClass(size === 'large' ? 'ant-mentions-lg' : 'ant-mentions-sm');
+      expect(root).toHaveStyle({ fontSize: size === 'large' ? '18px' : '12px' });
+    },
+  );
+});

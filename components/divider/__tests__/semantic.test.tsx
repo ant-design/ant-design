@@ -37,7 +37,7 @@ describe('Divider.Semantic', () => {
     expect(content).toHaveStyle(testStyles.content);
   });
 
-  it('should support function classNames/styles with merged props', () => {
+  it('updates classNames and styles when props change', () => {
     const classNames: DividerProps['classNames'] = (info) => {
       if (info.props.titlePlacement === 'start') {
         return { root: 'divider-start' };

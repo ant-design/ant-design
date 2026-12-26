@@ -99,7 +99,7 @@ const App: React.FC = () => {
       componentName="Dropdown"
       semantics={[
         { name: 'root', desc: locale.root },
-        { name: 'menu', desc: locale.menu, version: '6.6.0' },
+        { name: 'menu', desc: locale.menu, version: '6.7.0' },
         { name: 'itemTitle', desc: locale.itemTitle },
         { name: 'item', desc: locale.item },
         { name: 'itemContent', desc: locale.itemContent },

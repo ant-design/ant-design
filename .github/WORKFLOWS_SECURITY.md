@@ -87,7 +87,7 @@ jobs:
 
 Critical actions are pinned to specific commit SHAs:
 
-- `actions-cool/verify-files-modify@9f38a3b3d324d4d92c88c8a946001522e17ad554`
+- `actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3`
 
 This prevents supply chain attacks via compromised action updates.
 
@@ -105,6 +105,7 @@ When adding or modifying workflows, ensure:
 
 - [ ] If using `pull_request_target`, NEVER check out PR code
 - [ ] If using `pull_request_target`, NEVER run untrusted code
+- [ ] Before editing or deleting a PR comment, match both the bot author and the workflow's comment marker
 - [ ] If using `issue_comment` with code execution, check `author_association`
 - [ ] If using `workflow_run`, only download artifacts or check out base branch
 - [ ] Permissions are explicitly set to minimum required

@@ -43,7 +43,7 @@ const getStackblitzConfig = (options: StackblitzConfigOptions) => {
       'eslint-plugin-react-hooks': '^7.0.0',
       'eslint-plugin-react-refresh': '^0.4.20',
       globals: '^16.3.0',
-      typescript: '~5.8.3',
+      typescript: '^6.0.3',
       'typescript-eslint': '^8.39.0',
       vite: '^7.0.6',
       ...devDependencies,

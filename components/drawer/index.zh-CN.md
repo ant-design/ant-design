@@ -55,6 +55,7 @@ demo:
 | classNames | 用于自定义 Drawer 组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.10.0 |
 | closable | 是否显示关闭按钮。可通过 `placement` 配置其位置 | boolean \| { closeIcon?: React.ReactNode; disabled?: boolean; placement?: 'start' \| 'end' } | true | placement: 5.28.0 | 5.15.0，placement: 6.1.1 |
 | ~~contentWrapperStyle~~ | 抽屉包裹层样式，请使用 `styles.wrapper` 替代 | CSSProperties | - | - | × |
+| defaultSize | 未设置 `size` 时抽屉的初始尺寸（宽度或高度，取决于 `placement`） | number \| string | 378 | 6.0.0 | × |
 | ~~destroyOnClose~~ | 关闭时销毁 Drawer 里的子元素，请使用 `destroyOnHidden` 替代 | boolean | false |  | × |
 | destroyOnHidden | 关闭时销毁 Drawer 里的子元素 | boolean | false | 5.25.0 | × |
 | ~~drawerStyle~~ | 抽屉面板样式，请使用 `styles.section` 替代 | CSSProperties | - | - | × |
@@ -69,7 +70,7 @@ demo:
 | keyboard | 是否支持键盘 esc 关闭 | boolean | true |  | × |
 | loading | 显示骨架屏 | boolean | false | 5.17.0 | × |
 | mask | 遮罩效果 | boolean \| `{ enabled?: boolean, blur?: boolean, closable?: boolean }` | true | mask.closable: 6.3.0 | 6.0.0，mask.closable: 6.3.0 |
-| ~~maskClosable~~ | 点击蒙层是否允许关闭 | boolean | true |  | × |
+| ~~maskClosable~~ | 点击蒙层是否允许关闭，请使用 `mask.closable` 替代 | boolean | true |  | × |
 | ~~maskStyle~~ | 抽屉遮罩样式，请使用 `styles.mask` 替代 | CSSProperties | - | - | × |
 | maxSize | 可拖拽的最大尺寸（宽度或高度，取决于 `placement`） | number | - | 6.0.0 | × |
 | open | Drawer 是否可见 | boolean | false |  | × |

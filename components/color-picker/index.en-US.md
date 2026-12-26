@@ -44,7 +44,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | :-- | :-- | :-- | :-- | :-- | --- |
 | allowClear | 	Allow clearing color selected | boolean | false |  | × |
-| arrow | Configuration for popup arrow | `boolean \| { pointAtCenter: boolean }` | true |  | 6.3.0 |
+| arrow | Configuration for popup arrow | `boolean \| { pointAtCenter?: boolean }` | true |  | 6.3.0 |
 | children | Trigger of ColorPicker | React.ReactNode | - |  | × |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | defaultValue | Default value of color | [ColorType](#colortype) | - |  | × |
@@ -57,7 +57,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | format | Format of color | `rgb` \| `hex` \| `hsb` | - |  | × |
 | mode | Configure single or gradient color | `'single' \| 'gradient' \| ('single' \| 'gradient')[]` | `single` | 5.20.0 | × |
 | open | Whether to show popup | boolean | - |  | × |
-| presets | Preset colors | [PresetColorType](#presetcolortype) | - |  | × |
+| presets | Preset colors | [PresetColorType](#presetcolortype)\[] | - |  | × |
 | placement | Placement of popup | The design of the [placement](/components/tooltip/#api) parameter is the same as the `Tooltips` component. | `bottomLeft` |  | × |
 | panelRender | Custom Render Panel | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |
 | showText | Show color text | boolean \| `(color: Color) => React.ReactNode` | - | 5.7.0 | × |

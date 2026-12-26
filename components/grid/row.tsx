@@ -78,7 +78,11 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
 
   const { getPrefixCls, direction } = React.useContext(ConfigContext);
 
-  const screens = useBreakpoint(true, null);
+  const needsBreakpoints =
+    isPlainObject(align) ||
+    isPlainObject(justify) ||
+    (Array.isArray(gutter) ? gutter.some(isPlainObject) : isPlainObject(gutter));
+  const screens = useBreakpoint(true, null, needsBreakpoints);
 
   const mergedAlign = getMergedPropByScreen(align, screens);
   const mergedJustify = getMergedPropByScreen(justify, screens);

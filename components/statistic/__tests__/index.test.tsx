@@ -45,6 +45,16 @@ describe('Statistic', () => {
     expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe('93');
   });
 
+  it.each([
+    ['$$', '1$$128'],
+    ['$&', '1$&128'],
+    ['$`', '1$`128'],
+    ["$'", "1$'128"],
+  ])('uses the groupSeparator %s literally', (groupSeparator, expected) => {
+    const { container } = render(<Statistic value={1128} groupSeparator={groupSeparator} />);
+    expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(expected);
+  });
+
   it('groupSeparator', () => {
     const { container } = render(<Statistic value={1128} groupSeparator="__TEST__" />);
     expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(

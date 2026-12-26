@@ -3,13 +3,11 @@ import React, { useState } from 'react';
 import Space from '..';
 import type { Orientation } from '../../_util/hooks';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 describe('Space', () => {
   mountTest(Space);
-  rtlTest(Space);
 
   it('should render width empty children', () => {
     const { container } = render(<Space />);
@@ -164,6 +162,24 @@ describe('Space', () => {
     fireEvent.click(container.querySelector('p')!);
 
     expect(container.querySelector('#demo')).toHaveTextContent('2');
+  });
+
+  it('should keep children mounted when classNames.item changes', () => {
+    const renderSpace = (item: string) => (
+      <Space classNames={{ item }}>
+        <input />
+      </Space>
+    );
+
+    const { container, rerender } = render(renderSpace('valid'));
+    const input = container.querySelector('input')!;
+    input.focus();
+
+    rerender(renderSpace('invalid'));
+
+    expect(container.querySelector('.ant-space-item')).toHaveClass('invalid');
+    expect(container.querySelector('input')).toBe(input);
+    expect(input).toHaveFocus();
   });
 
   it('separator', () => {

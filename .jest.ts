@@ -13,6 +13,7 @@ const compileModules = [
   // jsdom 27+ pulls ESM dependencies that need transform
   'parse5',
   'entities',
+  'character-entities',
   '@exodus',
   'jsdom',
   '@csstools',
@@ -33,15 +34,17 @@ const transformIgnorePatterns = [
   // Ignore modules without es dir.
   // Update: @babel/runtime should also be transformed
   `[/\\\\]node_modules[/\\\\](?!${ignoreList.join('|')})[^/\\\\]+?[/\\\\](?!(es)[/\\\\])`,
+  // The CommonJS icon builds can run directly in Jest.
+  '[/\\\\]node_modules[/\\\\]@ant-design[/\\\\]icons(-svg)?[/\\\\]lib[/\\\\]',
   // Ignore antd umd js file
   '[/\\\\]dist[/\\\\]antd.*\\.js$',
 ];
 
 const getTestRegex = (libDir = '') => {
-  if (libDir === 'dist') {
+  if (libDir === 'dist' || libDir === 'dist-min') {
     return '(demo|dist)\\.test\\.(j|t)sx?$';
   }
-  if (['lib', 'es', 'dist-min'].includes(libDir)) {
+  if (['lib', 'es'].includes(libDir)) {
     return 'demo\\.test\\.(j|t)sx?$';
   }
   return '.*\\.test\\.(j|t)sx?$';
@@ -57,7 +60,7 @@ const config: Config = {
   setupFiles: ['./tests/setup.ts', 'jest-canvas-mock'],
   setupFilesAfterEnv: ['./tests/setupAfterEnv.ts'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'md'],
-  modulePathIgnorePatterns: ['/_site/', '/__snapshots__/vitest/'],
+  modulePathIgnorePatterns: ['<rootDir>/[.]worktrees/', '/_site/', '/__snapshots__/vitest/'],
   moduleNameMapper: {
     '/\\.(css|less)$/': 'identity-obj-proxy',
     '^antd$': '<rootDir>/components/index',
@@ -74,8 +77,9 @@ const config: Config = {
     ...(shouldIgnoreSemantic ? ['demo-semantic.test'] : []),
   ],
   transform: {
-    '\\.tsx?$': './node_modules/@ant-design/tools/lib/jest/codePreprocessor',
-    '\\.(m?)js(m)?$': './node_modules/@ant-design/tools/lib/jest/codePreprocessor',
+    // Keep Babel for TypeScript demo imports and exports mocked with jest.spyOn.
+    '\\.tsx?$': './tests/codePreprocessor.cjs',
+    '\\.(m?)js(m)?$': '@swc/jest',
     '\\.md$': './node_modules/@ant-design/tools/lib/jest/demoPreprocessor',
     '\\.(jpg|png|gif|svg)$': './node_modules/@ant-design/tools/lib/jest/imagePreprocessor',
   },

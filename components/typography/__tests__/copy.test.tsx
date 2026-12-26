@@ -146,25 +146,25 @@ describe('Typography copy', () => {
         ],
         iconClassNames: ['.anticon-smile', '.anticon-like'],
       });
-      copyTest({
-        name: 'icon custom icon4',
-        icon: (
+      it('replaces both icons in a fragment after copying', async () => {
+        const icon = (
           <>
             <SmileOutlined />
             <LikeOutlined />
           </>
-        ),
-        iconClassNames: ['.anticon-smile', check],
-      });
-      copyTest({
-        name: 'icon custom icon5',
-        icon: (
-          <>
-            <SmileOutlined />
-            <LikeOutlined />
-          </>
-        ),
-        iconClassNames: ['.anticon-like', check],
+        );
+        const { getByRole } = render(
+          <Base component="p" copyable={{ icon }}>
+            test copy
+          </Base>,
+        );
+        const button = getByRole('button', { name: 'Copy' });
+        expect(button.querySelector('.anticon-smile')).toBeInTheDocument();
+        expect(button.querySelector('.anticon-like')).toBeInTheDocument();
+
+        fireEvent.click(button);
+        await waitFor(() => expect(button.querySelector(check)).toBeInTheDocument());
+        expect(button.querySelector('.anticon-smile, .anticon-like')).toBeNull();
       });
       copyTest({
         name: 'tooltips true',
@@ -213,30 +213,23 @@ describe('Typography copy', () => {
       });
     });
 
-    it('copy click event stopPropagation', () => {
+    it('passes the click event to onCopy without bubbling to the parent', async () => {
       const onDivClick = jest.fn();
-      const { container: wrapper } = render(
+      const onCopy = jest.fn();
+      const { getByRole } = render(
         <div onClick={onDivClick}>
-          <Base component="p" copyable>
+          <Base component="p" copyable={{ onCopy }}>
             test copy
           </Base>
         </div>,
       );
-      fireEvent.click(wrapper.querySelectorAll('.ant-typography-copy')[0]);
-      expect(onDivClick).not.toHaveBeenCalled();
-    });
-
-    it('the first parameter of onCopy is the click event', () => {
-      function onCopy(e?: React.MouseEvent<HTMLButtonElement>) {
-        expect(e).not.toBeUndefined();
-      }
-
-      const { container: wrapper } = render(
-        <Base component="p" copyable={{ onCopy }}>
-          test copy
-        </Base>,
+      const button = getByRole('button', { name: 'Copy' });
+      fireEvent.click(button);
+      await waitFor(() => expect(onCopy).toHaveBeenCalledTimes(1));
+      expect(onCopy).toHaveBeenCalledWith(
+        expect.objectContaining({ type: 'click', target: button }),
       );
-      fireEvent.click(wrapper.querySelectorAll('.ant-typography-copy')[0]);
+      expect(onDivClick).not.toHaveBeenCalled();
     });
 
     it('copy to clipboard', async () => {

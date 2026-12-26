@@ -23,6 +23,7 @@ const App: React.FC = () => (
     items={items}
     height={400}
     scrollWidth={1000}
+    style={{ maxWidth: 600 }}
     rowKey="id"
     sticky
     group={{

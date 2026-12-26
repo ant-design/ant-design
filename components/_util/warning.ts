@@ -56,9 +56,9 @@ export const WarningContext = React.createContext<WarningContextProps>({});
  * This is a hook only used in development.
  * We should always wrap this in `if (process.env.NODE_ENV !== 'production')` condition.
  */
-export const useDevWarning: (component: string) => TypeWarning =
+export const useDevWarning =
   process.env.NODE_ENV !== 'production'
-    ? (component) => {
+    ? (component: string) => {
         const { strict } = React.useContext(WarningContext);
 
         const typeWarning: TypeWarning = (valid, type, message) => {

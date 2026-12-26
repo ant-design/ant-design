@@ -22,7 +22,6 @@ describe('TimeLine', () => {
   mountTest(TimeLine);
   mountTest(TimeLine.Item);
   rtlTest(TimeLine);
-  rtlTest(TimeLine.Item);
 
   beforeEach(() => {
     resetWarned();
@@ -134,19 +133,22 @@ describe('TimeLine', () => {
   });
 
   describe('render TimeLine.Item', () => {
-    it('TimeLine.Item should correctly', () => {
+    it('renders legacy items in reverse order in RTL', () => {
       const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
       const { container } = render(
-        <TimeLine reverse>
-          <TimeLine.Item>foo</TimeLine.Item>
-          <TimeLine.Item>bar</TimeLine.Item>
-          <TimeLine.Item>baz</TimeLine.Item>
-        </TimeLine>,
+        <ConfigProvider direction="rtl">
+          <TimeLine reverse>
+            <TimeLine.Item>foo</TimeLine.Item>
+            <TimeLine.Item>bar</TimeLine.Item>
+            <TimeLine.Item>baz</TimeLine.Item>
+          </TimeLine>
+        </ConfigProvider>,
       );
 
-      // has 3 timeline item
-      expect(container.querySelectorAll('li.ant-timeline-item')).toHaveLength(3);
+      expect(container.querySelector('.ant-timeline')).toHaveClass('ant-timeline-rtl');
+      const items = container.querySelectorAll('li.ant-timeline-item');
+      expect(Array.from(items, (item) => item.textContent)).toEqual(['baz', 'bar', 'foo']);
 
       expect(errSpy).toHaveBeenCalledWith(
         'Warning: [antd: Timeline] `Timeline.Item` is deprecated. Please use `items` instead.',

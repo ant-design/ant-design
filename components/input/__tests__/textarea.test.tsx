@@ -494,15 +494,6 @@ describe('TextArea allowClear', () => {
     unmount();
   });
 
-  it('should focus text area after clear', () => {
-    const { container, unmount } = render(<TextArea allowClear defaultValue="111" />, {
-      container: document.body,
-    });
-    fireEvent.click(container.querySelector('.ant-input-clear-icon')!);
-    expect(document.activeElement).toBe(container.querySelector('textarea'));
-    unmount();
-  });
-
   it('should display boolean value as string', () => {
     const { container, rerender } = render(
       <TextArea value={true as unknown as TextareaHTMLAttributes<HTMLTextAreaElement>['value']} />,

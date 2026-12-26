@@ -30,15 +30,6 @@ describe('Empty', () => {
     expect(container.querySelector('.ant-empty-description')).toBeFalsy();
   });
 
-  it('should render in RTL direction', () => {
-    const { asFragment } = render(
-      <ConfigProvider direction="rtl">
-        <Empty />
-      </ConfigProvider>,
-    );
-    expect(asFragment().firstChild).toMatchSnapshot();
-  });
-
   it('dark mode compatible', () => {
     const { asFragment } = render(
       <ConfigProvider

@@ -1,5 +1,9 @@
 name: Publish Any Commit
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [master, feature, next]
+  pull_request:
 
 permissions:
   contents: read
@@ -10,6 +14,11 @@ concurrency:
 
 jobs:
   build:
+    # pkg.pr.new rejects a second publish of the same commit on branch sync PRs.
+    if: >-
+      github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      !contains(fromJSON('["master", "feature", "next"]'), github.head_ref)
     runs-on: ubuntu-latest
     timeout-minutes: 30
 

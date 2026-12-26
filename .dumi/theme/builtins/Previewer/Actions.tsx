@@ -57,7 +57,6 @@ const Actions: React.FC<ActionsProps> = ({
   const isZhCN = lang === 'cn';
   const { pkg } = useSiteData();
   const { codeType } = React.use(DemoContext);
-  const codeSandboxIconRef = useRef<HTMLFormElement>(null);
   const codepenIconRef = useRef<HTMLFormElement>(null);
   const handleCodeExpand = () => {
     track({ type: 'expand', demo: assetId });
@@ -178,7 +177,7 @@ createRoot(document.getElementById('container')).render(<Demo />);
     devDependencies: {
       ...runtimeDevDependencies,
       '@types/node': '^24.0.0',
-      typescript: '^5.0.2',
+      typescript: '^6.0.3',
     },
     scripts: {
       start: 'react-scripts start',
@@ -228,17 +227,15 @@ createRoot(document.getElementById('container')).render(<Demo />);
         method="POST"
         target="_blank"
         rel="noopener noreferrer"
-        ref={codeSandboxIconRef}
-        onClick={() => {
+        onClick={({ currentTarget }) => {
           track({ type: 'codesandbox', demo: assetId });
-          codeSandboxIconRef.current?.submit();
+          // Keep the compressed project out of the server-rendered HTML for every demo.
+          const input = currentTarget.elements.namedItem('parameters') as HTMLInputElement;
+          input.value = compress(JSON.stringify(codesanboxPrefillConfig));
+          currentTarget.submit();
         }}
       >
-        <input
-          type="hidden"
-          name="parameters"
-          value={compress(JSON.stringify(codesanboxPrefillConfig))}
-        />
+        <input type="hidden" name="parameters" />
         <Tooltip title={<FormattedMessage id="app.demo.codesandbox" />}>
           <CodeSandboxIcon className="code-box-codesandbox" />
         </Tooltip>

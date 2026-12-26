@@ -2,6 +2,7 @@ import React from 'react';
 import { spyElementPrototypes } from '@rc-component/util';
 
 import { fireEvent, render } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import Base from '../Base';
 
 jest.mock('copy-to-clipboard');
@@ -99,6 +100,28 @@ describe('Typography.Editable', () => {
     );
 
     expect(getAllByRole('button')).toHaveLength(1);
+  });
+
+  it('names the edit button from the locale when the tooltip is not a string', () => {
+    const { container } = render(
+      <Base component="p" editable={{ tooltip: <span>Click to edit</span> }}>
+        test
+      </Base>,
+    );
+
+    expect(container.querySelector('.ant-typography-edit')).toHaveAttribute('aria-label', 'Edit');
+  });
+
+  it('does not name the edit button from a locale that is not a string', () => {
+    const { container } = render(
+      <ConfigProvider locale={{ locale: 'en', Text: { edit: <span>Edit</span> } }}>
+        <Base component="p" editable={{ tooltip: <span>Click to edit</span> }}>
+          test
+        </Base>
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-typography-edit')).toHaveAttribute('aria-label', '');
   });
 
   it('tabIndex of edit button', () => {

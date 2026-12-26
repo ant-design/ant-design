@@ -164,6 +164,8 @@ const useResponsiveObserver = () => {
           }
         });
         subscribers.clear();
+        // A later subscription needs a fresh snapshot if the viewport changed in the meantime.
+        screens = undefined;
       },
     };
   }, [xs, sm, md, lg, xl, xxl, xxxl]);

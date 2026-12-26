@@ -34,7 +34,7 @@ Please find below some of the design resources and tools about Ant Design that w
 - Kitchen
   - https://gw.alipayobjects.com/zos/basement_prod/d475d063-2754-4442-b9db-5d164e06acc9.svg
   - A Sketch plugin collection
-  - http://kitchen.alipay.com
+  - https://kitchen.alipay.com
   - Official
 - Ant Design Landing
   - https://gw.alipayobjects.com/zos/basement_prod/b443f4be-5116-49b7-873f-a7c8502b8f0e.svg

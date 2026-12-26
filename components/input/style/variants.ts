@@ -203,7 +203,9 @@ export const genBorderlessStyle = (token: InputToken, extraStyles?: CSSObject): 
   return {
     '&-borderless': {
       background: 'transparent',
-      border: 'none',
+      // `border: none` alone resets the width to `medium` and the color to `currentColor`, so a dark
+      // border flashes when transitioning to another variant.
+      border: `${unit(token.lineWidth)} none transparent`,
       // Compensate for the removed border to maintain consistent height with other components
       // (e.g. Select borderless) that keep a transparent border.
       paddingBlock: token.calc(token.paddingBlock).add(token.lineWidth).equal(),

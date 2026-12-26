@@ -41,6 +41,7 @@ We provide comprehensive design guidelines, best practices, resources, and tools
 - [San UI Toolkit for Ant Design](https://ecomfe.github.io/santd) (community implementation)
 - [antizer (ClojureScript)](https://github.com/priornix/antizer) (community implementation)
 - [AtomUI - Ant Design of Avalonia/.NET](https://github.com/atomui/atomui) (community implementation)
+- [Ant Design for Svelte](https://woodger.org/ant-design) (community implementation)
 
 ## Who's using Ant Design
 

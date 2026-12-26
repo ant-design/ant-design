@@ -278,15 +278,17 @@ describe('Directory Tree', () => {
     expect(asFragment().firstChild).toMatchSnapshot();
   });
 
-  it('defaultExpandParent', () => {
-    const { asFragment } = render(createTree({ defaultExpandParent: true }));
-    expect(asFragment().firstChild).toMatchSnapshot();
-  });
-
-  it('defaultExpandParent with false', () => {
-    const { asFragment } = render(createTree({ defaultExpandParent: false }));
-    expect(asFragment().firstChild).toMatchSnapshot();
-  });
+  it.each([true, false])(
+    'respects defaultExpandParent=%s for a nested key',
+    (defaultExpandParent) => {
+      const { getAllByRole } = render(
+        createTree({ defaultExpandedKeys: ['0-0-0'], defaultExpandParent }),
+      );
+      const nodes = getAllByRole('treeitem');
+      expect(nodes[0]).toHaveAttribute('aria-expanded', String(defaultExpandParent));
+      expect(nodes).toHaveLength(defaultExpandParent ? 4 : 2);
+    },
+  );
 
   it('expandedKeys update', async () => {
     const { rerender, asFragment } = render(createTree());

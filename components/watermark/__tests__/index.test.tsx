@@ -66,6 +66,31 @@ describe('Watermark', () => {
     expect(container).toMatchSnapshot();
   });
 
+  it('should use a valid canvas font when fontStyle is none', async () => {
+    const fonts: string[] = [];
+    const spyCanvas = spyElementPrototypes(CanvasRenderingContext2D, {
+      font: {
+        set(this: CanvasRenderingContext2D, ...args: any[]) {
+          const [originDescriptor, value] = args as [PropertyDescriptor, string];
+          fonts.push(value);
+          return originDescriptor.set?.call(this, value);
+        },
+      },
+    });
+
+    try {
+      render(<Watermark content="Ant Design" font={{ fontStyle: 'none', fontSize: 20 }} />);
+      await waitFakeTimer();
+
+      expect(fonts.length).toBeGreaterThan(0);
+      fonts.forEach((font) => {
+        expect(font).toMatch(/^normal normal 400 20px/);
+      });
+    } finally {
+      spyCanvas.mockRestore();
+    }
+  });
+
   it('supports custom font for each content line', async () => {
     const fillText = jest.spyOn(CanvasRenderingContext2D.prototype, 'fillText');
     const fonts: string[] = [];
@@ -221,6 +246,13 @@ describe('Watermark', () => {
       'Modal',
       <Modal open />,
       () => document.body.querySelector('.ant-modal-container')!.lastChild!,
+    );
+
+    // https://github.com/ant-design/ant-design/issues/55381
+    test(
+      'Modal with custom content via modalRender',
+      <Modal open modalRender={() => <div className="custom-modal">Content</div>} />,
+      () => document.body.querySelector('.custom-modal')!.nextElementSibling!,
     );
 
     test(

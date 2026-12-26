@@ -5,7 +5,7 @@ import Masonry from '..';
 import type { MasonryProps } from '..';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { render, triggerResize, waitFakeTimer } from '../../../tests/utils';
+import { fireEvent, render, triggerResize, waitFakeTimer } from '../../../tests/utils';
 import { defaultPrefixCls } from '../../config-provider';
 import { genCssVar } from '../../theme/util/genStyleUtils';
 
@@ -203,6 +203,65 @@ describe('Masonry', () => {
     render(<Masonry />);
     await resizeMasonry();
   });
+
+  it('should pass native attributes to root element', () => {
+    const onClick = jest.fn();
+    const props: MasonryProps = {
+      id: 'masonry',
+      'data-testid': 'masonry',
+      'aria-label': 'masonry',
+      onClick,
+    };
+    const { container } = render(<Masonry {...props} />);
+
+    const root = container.querySelector('.ant-masonry')!;
+    expect(root).toHaveAttribute('id', 'masonry');
+    expect(root).toHaveAttribute('data-testid', 'masonry');
+    expect(root).toHaveAttribute('aria-label', 'masonry');
+
+    fireEvent.click(root);
+    expect(onClick).toHaveBeenCalled();
+  });
+
+  it('should not pass dangerouslySetInnerHTML to root element', () => {
+    const props = { dangerouslySetInnerHTML: { __html: 'test' } } as MasonryProps;
+    const { container } = render(<Masonry {...props} />);
+
+    expect(container.querySelector('.ant-masonry')).not.toHaveTextContent('test');
+  });
+
+  it.each(['load', 'error'] as const)(
+    'should relayout and call user handler on image %s',
+    async (type) => {
+      const onLoad = jest.fn();
+      const onError = jest.fn();
+      const { container } = render(
+        <Masonry
+          columns={1}
+          items={[{ key: 0, data: 100 }]}
+          itemRender={({ data }) => (
+            <div className="bamboo" data-height={data}>
+              <img alt="" />
+            </div>
+          )}
+          onLoad={onLoad}
+          onError={onError}
+        />,
+      );
+      await resizeMasonry();
+
+      const root = container.querySelector('.ant-masonry')!;
+      expect(root).toHaveStyle({ height: '100px' });
+
+      container.querySelector('.bamboo')!.setAttribute('data-height', '200');
+      fireEvent[type](container.querySelector('img')!);
+      await waitFakeTimer();
+
+      expect(root).toHaveStyle({ height: '200px' });
+      expect(type === 'load' ? onLoad : onError).toHaveBeenCalledTimes(1);
+      expect(type === 'load' ? onError : onLoad).not.toHaveBeenCalled();
+    },
+  );
 
   describe('gutter', () => {
     const [varName] = genCssVar(defaultPrefixCls, 'masonry');

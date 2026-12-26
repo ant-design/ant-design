@@ -8,7 +8,7 @@ Shadow originates from the physical phenomenon of reflecting the distance betwee
 
 ## Height
 
-Shadows are produced by two surfaces at different levels, and the intensity is determined by the distance between them. Therefore, the height of an object directly affects its shadow. The farther an object is from the ground, the larger and blurrier the shadow becomes. We will divide the system into four UI levels: none, low, medium, and high, each distributed across different height levels, with varying shadow properties.
+The farther an object is from the surface below it, the larger and softer its shadow appears. The four elevations below describe how elements sit and move relative to each other. Elements at different elevations can share the same shadow.
 
 <div>
 <img class="preview-img no-padding" src="https://gw.alipayobjects.com/mdn/rms_08e378/afts/img/A*o-OFQK5hJP0AAAAAAAAAAABkARQnAQ" alt="height levels">
@@ -61,13 +61,23 @@ In Ant Design, different shadow directions are used in various contexts:
 - Leftwards Shadow: mainly used in right-side navigation bars, drawer components, or fixed table headers.
 - Rightwards Shadow: mainly used in left-side navigation bars, drawer components, or fixed table headers.
 
-Shadow simulates real-world feedback. To make shadows more realistic, Ant Design adopted a three-layer shadow expression method in version 4.0, making shadows softer and more realistic.
+### Common Shadow Usage Design Table
+
+Since Ant Design 5, there are two shadow styles for common uses. A subtle shadow separates a component from the page, while a stronger shadow lifts a popup above its trigger or the surrounding content. Each CSS value combines three shadows to produce soft edges.
+
+| Use | Design Token | Default light theme value |
+| --- | --- | --- |
+| On the page, such as a borderless Card | `boxShadowTertiary` | `0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px 0 rgba(0, 0, 0, 0.03)` |
+| In a popup, such as a Dropdown or Modal | `boxShadowSecondary` (Dropdown), `boxShadow` (Modal) | `0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05)` |
+
+The table shows the current defaults. Use the [theme tokens](/docs/react/customize-theme#aliastoken) to get the values for your theme.
+
+<details>
+<summary>Ant Design 4 shadow levels and Less variables</summary>
 
 <div>
 <img class="preview-img no-padding" src="https://gw.alipayobjects.com/mdn/rms_08e378/afts/img/A*1oijTJh2HEIAAAAAAAAAAABkARQnAQ" alt="shadow value">
 </div>
-
-### Common Shadow Usage Design Table
 
 **Layer One:**
 
@@ -344,3 +354,5 @@ Shadow simulates real-world feedback. To make shadows more realistic, Ant Design
     </tr>
   </tbody>
 </table>
+
+</details>

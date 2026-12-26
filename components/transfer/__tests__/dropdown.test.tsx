@@ -188,7 +188,7 @@ describe('Transfer.Dropdown', () => {
 
         const onChange = jest.fn();
         const { container } = render(
-          <Transfer {...props} targetKeys={['b', 'c']} oneWay onChange={onChange} />,
+          <Transfer {...props} targetKeys={['d', 'a', 'c', 'b']} oneWay onChange={onChange} />,
         );
 
         // Right dropdown
@@ -198,7 +198,7 @@ describe('Transfer.Dropdown', () => {
         });
 
         clickItem(container, 0);
-        expect(onChange).toHaveBeenCalledWith([], 'left', ['b', 'c']);
+        expect(onChange).toHaveBeenCalledWith(['a'], 'left', ['d', 'c', 'b']);
 
         jest.useRealTimers();
       });

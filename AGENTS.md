@@ -37,6 +37,7 @@ ant-design/
 
 - 判断数据类型时，优先使用 `@rc-component/util` 中的 `isNonNullable`、`isReactRenderable`，或 `components/_util/is.ts` 中已有的方法，例如 `isNumber`、`isString`、`isPlainObject`、`isFunction`、`isThenable`、`isPrimitive`。
 - 仅当 `components/_util/is.ts` 中没有合适方法，或当前场景需要更严格、更特殊的判断逻辑时，再使用内联 `typeof`、`instanceof` 等判断方式。
+- CSS-in-JS 样式覆盖使用类选择器。没有父选择器时，拼接组件类名应写完整选择器（如 `` `${componentCls}-placement-left` ``）。`&-suffix` 仅用于父选择器以可拼接的类名结尾的嵌套规则。
 
 ## 样式优先级规范
 
@@ -76,7 +77,7 @@ ant-design/
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| disabled | Whether the component is disabled | boolean | false | - | × |
+| disabled | Whether the component is disabled | boolean | false | - | - |
 | loadingIcon | (Only supports global configuration) Custom loading icon | ReactNode | - | - | 6.2.0 |
 | type | Button type | `primary` \| `default` | `default` | - | ✔ |
 
@@ -84,7 +85,7 @@ ant-design/
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| disabled | 是否禁用 | boolean | false | - | × |
+| disabled | 是否禁用 | boolean | false | - | - |
 | loadingIcon | (仅支持全局配置) 自定义加载图标 | ReactNode | - | × | 6.2.0 |
 | type | 按钮类型 | `primary` \| `default` | `default` | - | ✔ |
 
@@ -95,7 +96,7 @@ ant-design/
 - 类型：使用 TypeScript 定义的类型
 - 默认值：字符串用反引号，布尔/数字直接写，无默认值用 `-`
 - 版本：新增属性需声明引入的版本号；上个大版本已存在属性标注 `-`；仅支持全局配置的属性标注 `×`
-- 全局配置：支持全局配置的属性需标注版本号；上个大版本已支持的标注 `✔`；不支持全局配置的属性标注 `×`
+- 全局配置：支持全局配置的属性需标注版本号；上个大版本已支持的标注 `✔`；不支持全局配置的属性标注 `-`
 
 ### 文档锚点 ID 规范
 

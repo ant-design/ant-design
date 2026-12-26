@@ -1,12 +1,9 @@
 import type { ComponentProps } from 'react';
-import React, { useEffect, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import type { Tab } from '@rc-component/tabs';
 import { Tabs, Typography } from 'antd';
 import { createStyles } from 'antd-style';
-import toReactElement from 'jsonml-to-react-element';
-import JsonML from 'jsonml.js/lib/utils';
-import Prism from 'prismjs';
-import 'prismjs/components/prism-jsx';
+import SourceCode from 'dumi/theme-default/builtins/SourceCode';
 
 import DemoContext from '../slots/DemoContext';
 import LiveCode from './LiveCode';
@@ -18,6 +15,12 @@ const useStyle = createStyles(({ cssVar, token, css }) => {
     code: css`
       position: relative;
       margin-top: calc(-1 * ${cssVar.margin});
+
+      // 由 CodePreview 自己渲染复制按钮，并移除 dumi 源码块自带的复制按钮与语言标签
+      .dumi-default-source-code-copy,
+      .dumi-default-source-code-language {
+        display: none;
+      }
     `,
 
     copyButton: css`
@@ -64,32 +67,14 @@ const LANGS = {
   style: 'CSS',
 };
 
-interface CodePreviewProps extends Omit<
-  ComponentProps<typeof LiveCode>,
-  'initialValue' | 'lang' | 'onChange'
-> {
+interface CodePreviewProps
+  extends Omit<ComponentProps<typeof LiveCode>, 'initialValue' | 'lang' | 'onChange'> {
   sourceCode?: string;
   jsxCode?: string;
   styleCode?: string;
   entryName: string;
   onSourceChange?: (source: Record<string, string>) => void;
 }
-
-const toReactComponent = (jsonML: any[]) => {
-  return toReactElement(jsonML, [
-    [
-      (node: any) => JsonML.isElement(node) && JsonML.getTagName(node) === 'pre',
-      (node: any, index: number) => {
-        const attr = JsonML.getAttributes(node);
-        return (
-          <pre key={index} className={`language-${attr.lang}`}>
-            <code dangerouslySetInnerHTML={{ __html: attr.highlighted }} />
-          </pre>
-        );
-      },
-    ],
-  ]);
-};
 
 type CodeType = 'tsx' | 'jsx' | 'style';
 
@@ -128,22 +113,6 @@ const CodePreview: React.FC<CodePreviewProps> = (props) => {
     return types;
   }, [sourceCodes]);
 
-  const [highlightedCodes, setHighlightedCodes] = React.useState<Codes>({});
-
-  useEffect(() => {
-    const codes: Codes = {};
-    if (sourceCodes.tsx) {
-      codes.tsx = Prism.highlight(sourceCodes.tsx, Prism.languages.jsx || Prism.languages.javascript, 'jsx');
-    }
-    if (sourceCodes.jsx) {
-      codes.jsx = Prism.highlight(sourceCodes.jsx, Prism.languages.jsx || Prism.languages.javascript, 'jsx');
-    }
-    if (sourceCodes.style) {
-      codes.style = Prism.highlight(sourceCodes.style, Prism.languages.css, 'css');
-    }
-    setHighlightedCodes(codes);
-  }, [sourceCodes]);
-
   const { styles } = useStyle();
 
   const memoizedItems = useMemo<Tab[]>(() => {
@@ -162,10 +131,9 @@ const CodePreview: React.FC<CodePreviewProps> = (props) => {
               }}
             />
           ) : (
-            toReactComponent([
-              'pre',
-              { lang, highlighted: highlightedCodes[lang] ?? sourceCodes[lang] },
-            ])
+            <SourceCode lang={lang === 'style' ? 'css' : 'jsx'}>
+              {sourceCodes[lang] ?? ''}
+            </SourceCode>
           )}
           {/* button 嵌套 button 会导致水合失败，这里需要用 div 标签，不能用 button */}
           <div className={styles.copyButton}>
@@ -174,16 +142,7 @@ const CodePreview: React.FC<CodePreviewProps> = (props) => {
         </div>
       ),
     }));
-  }, [
-    entryName,
-    error,
-    highlightedCodes,
-    codeTypes,
-    sourceCodes,
-    styles.code,
-    styles.copyButton,
-    styles.copyIcon,
-  ]);
+  }, [entryName, error, codeTypes, sourceCodes, styles.code, styles.copyButton, styles.copyIcon]);
 
   if (!codeTypes.length) {
     return null;
