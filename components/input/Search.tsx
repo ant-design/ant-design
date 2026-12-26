@@ -7,11 +7,13 @@ import fallbackProp from '../_util/fallbackProp';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { cloneElement } from '../_util/reactNode';
+import { getMergedStatus } from '../_util/statusUtils';
 import Button from '../button/Button';
 import type { ButtonProps, ButtonSemanticType } from '../button/Button';
 import { useComponentConfig } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
 import useSize from '../config-provider/hooks/useSize';
+import { FormItemInputContext } from '../form/context';
 import useVariant from '../form/hooks/useVariants';
 import Compact, { useCompactItemContext } from '../space/Compact';
 import type { InputProps, InputRef } from './Input';
@@ -111,12 +113,15 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
 
   const size = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
 
+  const { status: contextStatus } = React.useContext(FormItemInputContext);
+
   const mergedProps: SearchProps = {
     ...props,
     enterButton,
-    variant,
+    variant: inputVariant,
     size,
     disabled: mergedDisabled,
+    status: getMergedStatus(contextStatus, props.status),
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
