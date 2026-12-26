@@ -421,7 +421,15 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       return undefined;
     }
     return [editConfig.text, children, title, tooltipProps.title].find(isValidText);
-  }, [enableEllipsis, cssEllipsis, title, tooltipProps.title, isMergedEllipsis, editConfig.text]);
+  }, [
+    enableEllipsis,
+    cssEllipsis,
+    children,
+    title,
+    tooltipProps.title,
+    isMergedEllipsis,
+    editConfig.text,
+  ]);
 
   // =========================== Render ===========================
   // >>>>>>>>>>> Editing input
