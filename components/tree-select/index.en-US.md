@@ -145,6 +145,7 @@ Supports global configuration through `ConfigProvider.treeSelect.allowClear` (6.
 | checkable | When Tree is checkable, set TreeNode display Checkbox or not | boolean | - |  |
 | disableCheckbox | Disables the checkbox of the treeNode | boolean | false |  |
 | disabled | Disabled or not | boolean | false |  |
+| icon | Customize icon of the node, shown only when `treeIcon` is set. A function is called with the node's props and returns the icon | ReactNode \| (props) => ReactNode | - |  |
 | isLeaf | Leaf node or not | boolean | false |  |
 | key | Required property (unless using `treeDataSimpleMode`), should be unique in the tree | string | - |  |
 | selectable | Whether can be selected | boolean | true |  |

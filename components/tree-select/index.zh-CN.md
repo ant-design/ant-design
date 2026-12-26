@@ -146,6 +146,7 @@ demo:
 | checkable       | 当树为 Checkbox 时，设置独立节点是否展示 Checkbox  | boolean   | -      |      |
 | disableCheckbox | 禁掉 Checkbox                                      | boolean   | false  |      |
 | disabled        | 是否禁用                                           | boolean   | false  |      |
+| icon           | 自定义节点的图标，仅在设置了 `treeIcon` 时展示。传入函数时以当前节点 props 为参数调用，返回图标 | ReactNode \| (props) => ReactNode | -      |      |
 | isLeaf          | 是否是叶子节点                                     | boolean   | false  |      |
 | key             | 此项必须设置（其值在整个树范围内唯一）             | string    | -      |      |
 | selectable      | 是否可选                                           | boolean   | true   |      |
