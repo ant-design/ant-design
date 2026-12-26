@@ -401,16 +401,16 @@ describe('Anchor Render', () => {
     expect(onChange).toHaveBeenLastCalledWith(href);
   });
 
-  it('tracks encoded fragments on scroll and ignores malformed escapes', () => {
-    const href = '#section%201';
+  it('decodes valid escapes alongside literal percent signs when tracking scroll', () => {
+    const href = '#a%20b%ZZ';
     const onChange = jest.fn();
     const { getByText } = render(
       <>
-        <h1 id="section 1">Section</h1>
+        <h1 id="a b%ZZ">Section</h1>
         <Anchor
           onChange={onChange}
           items={[
-            { key: 'bad', href: '#bad%ZZ', title: 'Missing' },
+            { key: 'bad', href: '#bad%FF', title: 'Missing' },
             { key: 'good', href, title: 'Go' },
           ]}
         />

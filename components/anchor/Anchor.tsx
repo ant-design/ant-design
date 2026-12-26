@@ -62,7 +62,9 @@ function getTargetElement(link: string) {
   }
 
   try {
-    return document.getElementById(decodeURIComponent(id));
+    // A literal percent sign should not prevent other escapes from decoding.
+    const encodedId = id.replace(/%(?![\da-f]{2})/gi, '%25');
+    return document.getElementById(decodeURIComponent(encodedId));
   } catch {
     return null;
   }
