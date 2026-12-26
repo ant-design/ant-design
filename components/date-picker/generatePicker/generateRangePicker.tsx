@@ -133,13 +133,18 @@ const generateRangePicker = <DateType extends AnyObject = AnyObject>(
     const disabled = React.useContext(DisabledContext);
     const mergedDisabled = customDisabled ?? disabled;
 
+    // ===================== FormItemInput =====================
+    const formItemContext = useContext(FormItemInputContext);
+    const { hasFeedback, status: contextStatus, feedbackIcon } = formItemContext;
+    const mergedStatus = getMergedStatus(contextStatus, customStatus);
+
     // =========== Merged Props for Semantic ===========
     const mergedProps: DateRangePickerProps = {
       ...props,
       size: mergedSize,
       disabled: mergedDisabled,
-      status: customStatus,
-      variant: customVariant,
+      status: mergedStatus,
+      variant,
     };
 
     const [mergedClassNames, mergedStyles] = useMergedPickerSemantic<DateRangePickerProps>(
@@ -152,9 +157,6 @@ const generateRangePicker = <DateType extends AnyObject = AnyObject>(
       rangePicker?.style ?? null,
     );
 
-    // ===================== FormItemInput =====================
-    const formItemContext = useContext(FormItemInputContext);
-    const { hasFeedback, status: contextStatus, feedbackIcon } = formItemContext;
     const mergedSuffix = useSuffix({
       picker,
       hasFeedback,
@@ -203,11 +205,7 @@ const generateRangePicker = <DateType extends AnyObject = AnyObject>(
               [`${prefixCls}-small`]: mergedSize === 'small',
               [`${prefixCls}-${variant}`]: enableVariantCls,
             },
-            getStatusClassNames(
-              prefixCls,
-              getMergedStatus(contextStatus, customStatus),
-              hasFeedback,
-            ),
+            getStatusClassNames(prefixCls, mergedStatus, hasFeedback),
             compactItemClassnames,
             className,
             rangePicker?.className,
