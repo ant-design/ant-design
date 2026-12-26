@@ -26,7 +26,7 @@ const localeValues: Locale = {
     filterConfirm: 'تأكيد',
     filterReset: 'إعادة ضبط',
     selectAll: 'اختيار الكل',
-    selectInvert: 'إلغاء الاختيار',
+    selectInvert: 'عكس تحديد الصفحة الحالية',
     selectionAll: 'حدد جميع البيانات',
     selectRow: 'تحديد الصف',
     selectedRow: 'تم تحديد الصف',
@@ -43,7 +43,7 @@ const localeValues: Locale = {
     filterCheckAll: 'حدد كافة العناصر',
     filterSearchPlaceholder: 'البحث في المرشحات',
     emptyText: 'لا توجد بيانات',
-    selectNone: 'مسح كافة البيانات',
+    selectNone: 'إلغاء تحديد كافة البيانات',
   },
   Tour: {
     Next: 'التالي',
@@ -79,7 +79,7 @@ const localeValues: Locale = {
   Upload: {
     uploading: 'جاري الرفع...',
     removeFile: 'احذف الملف',
-    uploadError: 'مشكلة فى الرفع',
+    uploadError: 'مشكلة في الرفع',
     previewFile: 'استعرض الملف',
     downloadFile: 'تحميل الملف',
   },

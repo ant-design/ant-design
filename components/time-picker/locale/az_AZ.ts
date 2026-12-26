@@ -2,7 +2,7 @@ import type { TimePickerLocale } from '..';
 
 const locale: TimePickerLocale = {
   placeholder: 'Vaxtı seç',
-  rangePlaceholder: ['Başlama tarixi', 'Bitmə tarixi'],
+  rangePlaceholder: ['Başlama vaxtı', 'Bitmə vaxtı'],
 };
 
 export default locale;

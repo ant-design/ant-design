@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
+import type { IRouteMeta } from 'dumi';
 
 import type { BehaviorMapItem } from './BehaviorMap';
 
-const generateMermaidCode = (root: BehaviorMapItem) => {
+const generateMermaidCode = (root: BehaviorMapItem, toc?: IRouteMeta['toc']) => {
   const lines: string[] = [];
 
   lines.push('graph LR');
@@ -25,8 +26,9 @@ const generateMermaidCode = (root: BehaviorMapItem) => {
     }
     lines.push(`${safeId}["${labelText}"]:::baseNode`);
 
-    if (node.link) {
-      lines.push(`click ${safeId} "#${node.link}"`);
+    const target = node.demo && toc?.find(({ id }) => id.endsWith(`-demo-${node.demo}`));
+    if (target) {
+      lines.push(`click ${safeId} "#${target.id}"`);
     }
 
     if (parentId) {
@@ -43,6 +45,5 @@ const generateMermaidCode = (root: BehaviorMapItem) => {
   return lines.join('\n');
 };
 
-export const useMermaidCode = (data: BehaviorMapItem) => {
-  return useMemo(() => generateMermaidCode(data), [data]);
-};
+export const useMermaidCode = (data: BehaviorMapItem, toc?: IRouteMeta['toc']) =>
+  useMemo(() => generateMermaidCode(data, toc), [data, toc]);

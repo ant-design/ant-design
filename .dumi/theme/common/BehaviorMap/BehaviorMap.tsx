@@ -10,7 +10,7 @@ export interface BehaviorMapItem {
   label: string;
   targetType?: 'mvp' | 'extension';
   children?: BehaviorMapItem[];
-  link?: string;
+  demo?: string;
 }
 
 export interface BehaviorMapProps {
@@ -103,7 +103,8 @@ const BehaviorMap: React.FC<BehaviorMapProps> = ({ data }) => {
   const [locale] = useLocale(locales);
   const meta = useRouteMeta();
 
-  const mermaidCode = useMermaidCode(data);
+  const designToc = meta.tabs?.find((tab) => tab.key === 'design')?.meta.toc;
+  const mermaidCode = useMermaidCode(data, designToc);
 
   const cancelledRef = useRef<boolean>(false);
 
@@ -116,18 +117,22 @@ const BehaviorMap: React.FC<BehaviorMapProps> = ({ data }) => {
       }
 
       try {
-        const mermaid = (await import('mermaid')).default;
+        const [{ default: mermaid }, { htmlLabels }] = await Promise.all([
+          import('mermaid'),
+          import('@mermaid-js/plugin-html-labels'),
+        ]);
 
         if (cancelledRef.current) {
           return;
         }
 
+        await mermaid.registerPlugins([htmlLabels]);
         mermaid.initialize({
           startOnLoad: false,
           theme: 'base',
           securityLevel: 'strict',
           flowchart: {
-            htmlLabels: true,
+            markdownAlwaysOn: true,
             curve: 'linear',
             rankSpacing: 150,
             nodeSpacing: 10,
@@ -136,10 +141,11 @@ const BehaviorMap: React.FC<BehaviorMapProps> = ({ data }) => {
 
         const id = `mermaid-${Date.now()}`;
 
-        const { svg } = await mermaid.render(id, mermaidCode);
+        const { svg, bindFunctions } = await mermaid.render(id, mermaidCode);
 
         if (!cancelledRef.current && chartRef.current) {
           chartRef.current.innerHTML = svg;
+          bindFunctions?.(chartRef.current);
         }
       } catch {
         if (!cancelledRef.current && chartRef.current) {
