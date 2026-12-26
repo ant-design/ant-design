@@ -164,18 +164,18 @@ modal.destroy();
 `Modal.destroyAll()` could destroy all confirmation modal dialogs(`Modal.confirm|success|info|error|warning`). Usually, you can use it in router change event to destroy confirm modal dialog automatically without use modal reference to close( it's too complex to use for all modal dialogs)
 
 ```jsx
-import { useEffect } from 'react';
-import { useLocation } from 'react-router';
+import { createBrowserRouter } from 'react-router';
 
-// Render this inside your router
-const CloseModalsOnNavigate = () => {
-  const { pathname } = useLocation();
+const router = createBrowserRouter(routes);
+let locationKey = router.state.location.key;
 
-  // router change
-  useEffect(() => () => Modal.destroyAll(), [pathname]);
-
-  return null;
-};
+// router change, subscribe before rendering <RouterProvider router={router} />
+router.subscribe(({ location }) => {
+  if (location.key !== locationKey) {
+    locationKey = location.key;
+    Modal.destroyAll();
+  }
+});
 ```
 
 ### Modal.useModal()
