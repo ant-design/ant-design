@@ -11,7 +11,7 @@ import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
 import type { AbstractTooltipProps, TooltipRef, TooltipSemanticAllType } from '../tooltip';
 import Tooltip from '../tooltip';
-import useMergedArrow from '../tooltip/hook/useMergedArrow';
+import useMergedArrow, { getSemanticArrow } from '../tooltip/hook/useMergedArrow';
 import PurePanel, { Overlay } from './PurePanel';
 // CSSINJS
 import useStyle from './style';
@@ -91,6 +91,7 @@ const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) 
   // ============================= Styles =============================
   const mergedProps: PopoverProps = {
     ...props,
+    arrow: getSemanticArrow(mergedArrow),
     placement,
     trigger: mergedTrigger,
     mouseEnterDelay: mergedMouseEnterDelay,
