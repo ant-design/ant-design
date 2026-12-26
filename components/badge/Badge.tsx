@@ -130,6 +130,10 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>((props, ref) => {
     }
 
     const [horizontal, vertical] = offset;
+    if (isString(horizontal) && !horizontal.trim()) {
+      return { marginTop: vertical };
+    }
+
     const insetInlineEnd =
       isString(horizontal) && Number.isNaN(Number(horizontal))
         ? `calc(-1 * ${horizontal})`

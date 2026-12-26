@@ -170,6 +170,14 @@ describe('Badge', () => {
     expect(badge.style.marginTop).toBe('2rem');
   });
 
+  it.each(['', '   '])('leaves the inline inset unset for a blank offset %j', (horizontal) => {
+    const { container } = render(<Badge count={1} offset={[horizontal, 4]} />);
+    const badge = container.querySelector<HTMLElement>('.ant-badge-count')!;
+
+    expect(badge.style.insetInlineEnd).toBe('');
+    expect(badge.style.marginTop).toBe('4px');
+  });
+
   it('should preserve fractional offset values', () => {
     const { container } = render(<Badge count={1} offset={[10.5, 20.5]} />);
     const badge = container.querySelector<HTMLElement>('.ant-badge-count')!;
