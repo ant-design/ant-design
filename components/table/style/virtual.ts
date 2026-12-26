@@ -5,7 +5,7 @@ import type { GenerateStyle } from '../../theme/internal';
 import type { TableToken } from './index';
 
 const genVirtualStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
-  const { componentCls, motionDurationMid, lineWidth, lineType, tableBorderColor } = token;
+  const { componentCls, lineWidth, lineType, tableBorderColor } = token;
 
   const tableBorder = `${unit(lineWidth)} ${lineType} ${tableBorderColor}`;
 
@@ -40,7 +40,6 @@ const genVirtualStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
 
         [`${componentCls}-cell`]: {
           borderBottom: tableBorder,
-          transition: `background-color ${motionDurationMid}`,
         },
 
         [`${componentCls}-expanded-row`]: {
