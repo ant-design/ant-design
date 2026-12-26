@@ -476,6 +476,7 @@ exports[`renders components/tag/demo/_semantic_group.tsx correctly 1`] = `
     >
       <div
         class="ant-tag-checkable-group css-var-test-id semantic-mark-root"
+        role="group"
       >
         <span
           aria-checked="false"

@@ -430,6 +430,24 @@ describe('Tag', () => {
   });
 
   describe('CheckableTagGroup', () => {
+    it('should expose a named group for its checkable tags', () => {
+      const { getByRole } = render(
+        <Tag.CheckableTagGroup aria-label="Filters" options={['Open', 'Closed']} />,
+      );
+
+      expect(getByRole('group', { name: 'Filters' })).toContainElement(
+        getByRole('checkbox', { name: 'Open' }),
+      );
+    });
+
+    it('should pass a custom role to the group', () => {
+      const { getByRole } = render(
+        <Tag.CheckableTagGroup role="region" aria-label="Filters" options={['Open']} />,
+      );
+
+      expect(getByRole('region', { name: 'Filters' })).toBeInTheDocument();
+    });
+
     it('should check single tag in group', async () => {
       const onChange = jest.fn();
 

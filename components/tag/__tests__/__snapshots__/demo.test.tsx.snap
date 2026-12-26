@@ -290,6 +290,7 @@ exports[`renders components/tag/demo/checkable.tsx correctly 1`] = `
           >
             <div
               class="ant-tag-checkable-group css-var-test-id"
+              role="group"
             >
               <span
                 aria-checked="false"
@@ -364,6 +365,7 @@ exports[`renders components/tag/demo/checkable.tsx correctly 1`] = `
           >
             <div
               class="ant-tag-checkable-group css-var-test-id"
+              role="group"
             >
               <span
                 aria-checked="true"
@@ -2239,6 +2241,7 @@ exports[`renders components/tag/demo/style-class.tsx correctly 1`] = `
     >
       <div
         class="ant-tag-checkable-group css-var-test-id acss-1cdgefp"
+        role="group"
         style="gap:12px;padding:8px 12px;background-color:rgba(82, 196, 26, 0.08);border-radius:8px"
       >
         <span
@@ -2277,6 +2280,7 @@ exports[`renders components/tag/demo/style-class.tsx correctly 1`] = `
       </div>
       <div
         class="ant-tag-checkable-group css-var-test-id acss-1cdgefp"
+        role="group"
         style="gap:16px;padding:8px 12px;background-color:rgba(143, 135, 241, 0.08);border-radius:8px"
       >
         <span
