@@ -2168,7 +2168,7 @@ exports[`renders components/timeline/demo/pending-legacy.tsx extend context corr
       </div>
     </li>
     <li
-      class="ant-steps-item ant-steps-item-process ant-steps-item-custom ant-steps-item-active ant-steps-item-empty-header ant-timeline-item"
+      class="ant-steps-item ant-steps-item-process ant-steps-item-custom ant-steps-item-active ant-steps-item-empty-header ant-timeline-item-placement-start ant-timeline-item"
     >
       <div
         class="ant-steps-item-wrapper ant-timeline-item-wrapper"
@@ -2243,7 +2243,7 @@ exports[`renders components/timeline/demo/pending-legacy.tsx extend context corr
       </div>
     </li>
     <li
-      class="ant-steps-item ant-steps-item-process ant-steps-item-custom ant-steps-item-active ant-steps-item-empty-header ant-timeline-item"
+      class="ant-steps-item ant-steps-item-process ant-steps-item-custom ant-steps-item-active ant-steps-item-empty-header ant-timeline-item-placement-start ant-timeline-item"
     >
       <div
         class="ant-steps-item-wrapper ant-timeline-item-wrapper"
