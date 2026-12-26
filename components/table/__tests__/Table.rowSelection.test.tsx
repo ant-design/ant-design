@@ -1024,7 +1024,7 @@ describe('Table.rowSelection', () => {
       };
 
       invert();
-      expect(onChange.mock.lastCall![0].sort()).toEqual(['b', 'c', 'other']);
+      expect([...onChange.mock.lastCall![0]].sort()).toEqual(['b', 'c', 'other']);
       expect(getSelections(container)).toEqual(['b', 'other', 'c']);
 
       invert();
