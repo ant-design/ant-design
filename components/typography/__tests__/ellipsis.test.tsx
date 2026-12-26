@@ -254,9 +254,7 @@ describe('Typography.Ellipsis', () => {
     triggerResize(ref.current!);
     await waitFakeTimer();
 
-    expect(wrapper.querySelector('p')?.textContent).toBe(
-      '...--The information is very important',
-    );
+    expect(wrapper.querySelector('p')?.textContent).toBe('...--The information is very important');
 
     rerender(
       <Base ellipsis={{ rows: 2, suffix }} component="p">
@@ -340,6 +338,25 @@ describe('Typography.Ellipsis', () => {
 
     fireEvent.click(wrapper.querySelector('.ant-typography-collapse')!);
     expect(wrapper.querySelector('p')?.textContent).toBe(`Bamboo is L...OpenIt`);
+  });
+
+  it('should expose enabled expand and collapse actions on disabled shimmer text', async () => {
+    const ref = React.createRef<HTMLElement>();
+    const { container } = render(
+      <Base disabled shimmer ellipsis={{ expandable: 'collapsible' }} component="p" ref={ref}>
+        {fullStr}
+      </Base>,
+    );
+    triggerResize(ref.current!);
+    await waitFakeTimer();
+
+    const expand = container.querySelector('.ant-typography-expand')!;
+    expect(expand).toHaveAttribute('aria-disabled', 'false');
+    fireEvent.click(expand);
+    expect(container.querySelector('.ant-typography-collapse')).toHaveAttribute(
+      'aria-disabled',
+      'false',
+    );
   });
 
   it('should have custom expand style', async () => {

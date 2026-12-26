@@ -10,6 +10,7 @@ import Tooltip from '../../tooltip';
 import { getNode, toCopyConfigList } from './util';
 
 export interface CopyBtnProps extends Omit<CopyConfig, 'onCopy'> {
+  'aria-disabled'?: boolean;
   prefixCls: string;
   copied: boolean;
   locale: Locale['Text'];
@@ -53,6 +54,7 @@ const CopyBtn: React.FC<CopyBtnProps> = (props) => {
         style={style}
         onClick={onCopy}
         aria-label={ariaLabel}
+        aria-disabled={props['aria-disabled']}
         tabIndex={tabIndex}
       >
         {copied
