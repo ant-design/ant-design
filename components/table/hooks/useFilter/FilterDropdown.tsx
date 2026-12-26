@@ -85,6 +85,14 @@ function hasSubMenu(filters: ColumnFilterItem[]) {
   return filters.some(({ children }) => children);
 }
 
+// The menu item carries the checkbox/radio role, so its content is presentational and must not
+// hold a focusable control. `inert` removes the input from the tab order and the accessibility
+// tree. It is set on the element because React 18 drops a boolean `inert` prop and React 19 reads
+// `inert=""` as false.
+const setIndicatorInert = (indicator: { nativeElement: HTMLElement | null } | null) => {
+  indicator?.nativeElement?.setAttribute('inert', '');
+};
+
 const searchValueMatched = (normalizedSearchValue: string, text: React.ReactNode) => {
   if (typeof text === 'string' || isNumber(text)) {
     return text.toString().toLowerCase().includes(normalizedSearchValue);
@@ -131,15 +139,18 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
     }
 
     const Component = filterMultiple ? Checkbox : Radio;
+    const checked = filteredKeys.has(key);
 
     const item = {
       key: filter.value !== undefined ? key : index,
       label: (
         <>
-          <Component checked={filteredKeys.has(key)} />
+          <Component checked={filteredKeys.has(key)} ref={setIndicatorInert} />
           <span>{filter.text}</span>
         </>
       ),
+      role: filterMultiple ? 'menuitemcheckbox' : 'menuitemradio',
+      'aria-checked': checked,
     };
     if (normalizedSearchValue) {
       if (isFunction(filterSearch)) {
