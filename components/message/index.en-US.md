@@ -110,6 +110,7 @@ message.config({
 | duration | Time before auto-dismiss, in seconds | number | 3 |  | × |
 | getContainer | Return the mount node for Message, but still display at fullScreen | () => HTMLElement | () => document.body |  | × |
 | maxCount | Max message show, drop oldest if exceed limit | number | - |  | × |
+| pauseOnHover | keep the timer running or not on hover | boolean | true | 6.0.0 | × |
 | prefixCls | The prefix className of message node | string | `ant-message` | 4.5.0 | × |
 | rtl | Whether to enable RTL mode | boolean | false |  | × |
 | stack | Messages will be stacked when amount is over threshold. Only the latest message is shown in the collapsed stack | boolean \| `{ threshold?: number }` | false | 6.4.0 | × |

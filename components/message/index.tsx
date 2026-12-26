@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { render } from '@rc-component/util';
 
+import { isPlainObject } from '../_util/is';
 import { AppConfigContext } from '../app/context';
 import ConfigProvider, { ConfigContext, globalConfig, warnContext } from '../config-provider';
 import type {
@@ -51,10 +52,29 @@ let taskQueue: Task[] = [];
 let defaultGlobalConfig: ConfigOptions = {};
 
 function getGlobalContext() {
-  const { getContainer, duration, rtl, maxCount, top, stack } = defaultGlobalConfig;
+  const { getContainer, duration, rtl, maxCount, top, stack, transitionName, pauseOnHover } =
+    defaultGlobalConfig;
   const mergedContainer = getContainer?.() || document.body;
 
-  return { getContainer: () => mergedContainer, duration, rtl, maxCount, top, stack };
+  return {
+    getContainer: () => mergedContainer,
+    duration,
+    rtl,
+    maxCount,
+    top,
+    stack,
+    // No per-notice counterpart in @rc-component/notification, so the holder is
+    // the only place these can take effect and per-call values always win.
+    transitionName,
+    pauseOnHover,
+    // Global `classNames` / `styles` are intentionally not passed to the holder:
+    // rc-notification merges holder and per-notice values per slot (clsx for
+    // classNames, Object.assign for styles), which would let a global value
+    // survive an explicit per-call replacement or show up twice. They are
+    // merged into each message config instead:
+    // - `open()` spreads `defaultGlobalConfig` into the call config;
+    // - shortcut methods get it merged in `flushMessageQueue`.
+  };
 }
 
 interface GlobalHolderRef {
@@ -182,7 +202,35 @@ const flushMessageQueue = () => {
         // Other type open
         default: {
           act(() => {
-            const closeFn = message!.instance![type](...task.args);
+            // Shortcut methods do not merge the global config like `open()` does.
+            // Merge the plain-object global `classNames` / `styles` into the
+            // per-call config instead, so a per-call value - including an empty
+            // object - fully replaces the global one instead of being clsx
+            // merged at the holder level. Function form is still resolved per
+            // message in `open()` only.
+            const globalClassNames = isPlainObject(defaultGlobalConfig.classNames)
+              ? defaultGlobalConfig.classNames
+              : undefined;
+            const globalStyles = isPlainObject(defaultGlobalConfig.styles)
+              ? defaultGlobalConfig.styles
+              : undefined;
+
+            let args: Parameters<TypeOpen> = task.args;
+            if (globalClassNames || globalStyles) {
+              const [jointContent, ...restArgs] = task.args;
+              let config: ArgsProps;
+              if (isPlainObject(jointContent) && 'content' in jointContent) {
+                config = jointContent;
+              } else {
+                config = { content: jointContent };
+              }
+              args = [
+                { classNames: globalClassNames, styles: globalStyles, ...config },
+                ...restArgs,
+              ];
+            }
+
+            const closeFn = message!.instance![type](...args);
 
             closeFn?.then(task.resolve);
             task.setCloseFn(closeFn);
