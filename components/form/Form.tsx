@@ -187,6 +187,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     {
       [`${prefixCls}-hide-required-mark`]: mergedRequiredMark === false, // todo: remove in next major version
       [`${prefixCls}-rtl`]: direction === 'rtl',
+      [`${prefixCls}-ltr`]: direction === 'ltr',
       [`${prefixCls}-large`]: mergedSize === 'large',
       [`${prefixCls}-small`]: mergedSize === 'small',
     },

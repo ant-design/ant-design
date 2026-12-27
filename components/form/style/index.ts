@@ -163,6 +163,10 @@ const genFormStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
       ...resetComponent(token),
       ...resetForm(token),
 
+      '&-ltr:not([dir])': {
+        direction: 'ltr',
+      },
+
       '&-rtl:not([dir])': {
         direction: 'rtl',
       },

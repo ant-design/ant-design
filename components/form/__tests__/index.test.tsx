@@ -62,6 +62,31 @@ describe('Form', () => {
     expect(forms[1]).not.toHaveStyle({ direction: 'rtl' });
   });
 
+  it('respects an explicit LTR provider inside an RTL Form', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Form>
+          <ConfigProvider direction="ltr">
+            <Form component="div" />
+            <Form component="div" dir="rtl" />
+            <Form component="div" style={{ direction: 'rtl' }} />
+          </ConfigProvider>
+        </Form>
+      </ConfigProvider>,
+    );
+
+    const forms = container.querySelectorAll('div.ant-form');
+    expect(forms[0]).toHaveStyle({ direction: 'ltr' });
+    expect(forms[1]).not.toHaveStyle({ direction: 'ltr' });
+    expect(forms[2]).toHaveStyle({ direction: 'rtl' });
+  });
+
+  it('leaves direction unset without a configured direction', () => {
+    const { container } = render(<Form />);
+    expect(container.firstChild).not.toHaveStyle({ direction: 'ltr' });
+    expect(container.firstChild).not.toHaveStyle({ direction: 'rtl' });
+  });
+
   (scrollIntoView as any).mockImplementation(() => {});
   const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
   const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
