@@ -2,6 +2,7 @@ import * as React from 'react';
 import { raf, useEvent } from '@rc-component/util';
 
 export default function useDelay(callback: VoidFunction) {
+  const onFrame = useEvent(callback);
   const idRef = React.useRef<number>(0);
 
   const clearRaf = () => {
@@ -12,7 +13,7 @@ export default function useDelay(callback: VoidFunction) {
 
   const triggerFn = useEvent(() => {
     clearRaf();
-    idRef.current = raf(callback);
+    idRef.current = raf(onFrame);
   });
 
   return triggerFn;
