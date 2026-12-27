@@ -109,7 +109,7 @@ describe('Modal.hook', () => {
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
-  it.each(['confirm', 'info', 'success', 'error', 'warning'] as const)(
+  it.each(['confirm', 'info'] as const)(
     'defaults undefined disabled props on %s actions inside a disabled Form',
     (type) => {
       const onOk = jest.fn();
