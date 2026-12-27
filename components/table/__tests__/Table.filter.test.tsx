@@ -647,6 +647,35 @@ describe('Table.filter', () => {
     expect(onChange.mock.calls[1][1]).toEqual({ name: ['0'] });
   });
 
+  it('checks all current tree options when a selected filter is no longer available', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      createTable({
+        columns: [
+          {
+            dataIndex: 'name',
+            filters: [
+              { text: 'Alice', value: 'Alice' },
+              { text: 'Bob', value: 'Bob' },
+            ],
+            filteredValue: ['Alice', 'Carol'],
+            filterMode: 'tree',
+          },
+        ],
+        onChange,
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    const checkAll = container.querySelector<HTMLInputElement>(
+      '.ant-table-filter-dropdown-checkall input',
+    )!;
+    expect(checkAll.indeterminate).toBe(true);
+    fireEvent.click(checkAll);
+    fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ name: ['Alice', 'Bob'] });
+  });
+
   it('keeps a controlled boolean distinct from its string in tree filters', () => {
     const onChange = jest.fn();
     const { container } = render(
