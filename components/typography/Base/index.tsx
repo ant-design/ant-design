@@ -346,8 +346,10 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     mergedEnableEllipsis &&
     (cssEllipsis ? needNativeEllipsisMeasure && isNativeEllipsis : isJsEllipsis);
 
-  const cssTextOverflow = mergedEnableEllipsis && rows === 1 && cssEllipsis;
-  const cssLineClamp = mergedEnableEllipsis && rows > 1 && cssEllipsis;
+  const [ellipsisWidth, setEllipsisWidth] = React.useState(0);
+  const showCssEllipsis = mergedEnableEllipsis && !expanded && (cssEllipsis || !ellipsisWidth);
+  const cssTextOverflow = showCssEllipsis && rows === 1;
+  const cssLineClamp = showCssEllipsis && rows > 1;
 
   // >>>>> Expand
   const onExpandClick: EllipsisConfig['onExpand'] = (e, info) => {
@@ -355,7 +357,6 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     ellipsisConfig.onExpand?.(e, info);
   };
 
-  const [ellipsisWidth, setEllipsisWidth] = React.useState(0);
   const [isHoveringOperations, setIsHoveringOperations] = useDelayState(false);
   const isHoveringTypographyRef = React.useRef(false);
 
