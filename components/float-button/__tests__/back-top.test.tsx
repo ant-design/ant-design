@@ -2,7 +2,6 @@ import React from 'react';
 
 import FloatButton from '..';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
@@ -36,7 +35,6 @@ describe('BackTop', () => {
     window.matchMedia = originalMatchMedia;
   });
   mountTest(BackTop);
-  rtlTest(BackTop);
 
   it('should scroll to top after click it', async () => {
     const { container } = render(<BackTop visibilityHeight={0} />);
@@ -76,20 +74,17 @@ describe('BackTop', () => {
     scrollToSpy.mockRestore();
   });
 
-  it('support onClick', () => {
+  it('supports clicks in RTL with the default scroll target', () => {
     const onClick = jest.fn();
-    const { container } = render(<BackTop onClick={onClick} visibilityHeight={0} />);
-    fireEvent.click(container.querySelector<HTMLButtonElement>('.ant-float-btn')!);
-    expect(onClick).toHaveBeenCalled();
-  });
-
-  it('support invalid target', () => {
-    const onClick = jest.fn();
-    const { container } = render(
-      <BackTop onClick={onClick} visibilityHeight={0} target={undefined} />,
+    const { getByRole } = render(
+      <ConfigProvider direction="rtl">
+        <BackTop onClick={onClick} visibilityHeight={0} target={undefined} />
+      </ConfigProvider>,
     );
-    fireEvent.click(container.querySelector<HTMLButtonElement>('.ant-float-btn')!);
-    expect(onClick).toHaveBeenCalled();
+    const button = getByRole('button');
+    expect(button).toHaveClass('ant-float-btn-rtl');
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 
   it('pass style to float button', () => {

@@ -124,6 +124,38 @@ describe('Transfer', () => {
     expect(footers[1]).toHaveTextContent('right');
   });
 
+  it('should describe the source list as left and the target list as right in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Transfer
+          dataSource={[{ key: 'a' }, { key: 'b' }]}
+          targetKeys={['b']}
+          footer={(_, info) => info?.direction}
+        >
+          {({ direction, filteredItems }) => `${direction}: ${filteredItems[0].key}`}
+        </Transfer>
+      </ConfigProvider>,
+    );
+    const [source, target] = container.querySelectorAll('.ant-transfer-section');
+
+    expect(source).toHaveTextContent('left: a');
+    expect(source.querySelector('.ant-transfer-list-footer')).toHaveTextContent('left');
+    expect(target).toHaveTextContent('right: b');
+    expect(target.querySelector('.ant-transfer-list-footer')).toHaveTextContent('right');
+  });
+
+  it('should keep the order of notFoundContent in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Transfer dataSource={[]} locale={{ notFoundContent: ['No source', 'No target'] }} />
+      </ConfigProvider>,
+    );
+    const [source, target] = container.querySelectorAll('.ant-transfer-section');
+
+    expect(source).toHaveTextContent('No source');
+    expect(target).toHaveTextContent('No target');
+  });
+
   it('should only forward data and aria attributes to root element', () => {
     const { container } = render(
       <Transfer
@@ -799,6 +831,20 @@ describe('Transfer', () => {
     );
 
     expect(handleSelectChange).toHaveBeenLastCalledWith(['b'], []);
+  });
+
+  it('reuses item labels on selection changes and refreshes them when data changes', () => {
+    const renderItem = jest.fn((item: { key: string; title: string }) => item.title);
+    const props = { ...listCommonProps, render: renderItem };
+    const { getByText, rerender } = render(<Transfer {...props} />);
+
+    renderItem.mockClear();
+    rerender(<Transfer {...props} selectedKeys={['b']} />);
+    expect(getByText('b').closest('li')?.querySelector('input')).toBeChecked();
+    expect(renderItem).not.toHaveBeenCalled();
+
+    rerender(<Transfer {...props} dataSource={[{ key: 'b', title: 'Updated' }]} />);
+    expect(getByText('Updated')).toBeInTheDocument();
   });
 
   it('should show sorted targetKey', () => {

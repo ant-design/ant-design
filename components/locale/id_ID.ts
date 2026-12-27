@@ -24,7 +24,7 @@ const localeValues: Locale = {
   Table: {
     filterTitle: 'Menu filter',
     filterConfirm: 'OK',
-    filterReset: 'Reset',
+    filterReset: 'Atur ulang',
     filterEmptyText: 'Tidak ada filter',
     filterCheckAll: 'Pilih semua item',
     filterSearchPlaceholder: 'Cari di filter',
@@ -38,9 +38,9 @@ const localeValues: Locale = {
     selectionMenu: 'Menu pilihan',
     sortTitle: 'Urutkan',
     expand: 'Perluas baris',
-    collapse: 'Perkecil baris',
+    collapse: 'Ciutkan baris',
     expandAll: 'Perluas semua baris',
-    collapseAll: 'Perkecil semua baris',
+    collapseAll: 'Ciutkan semua baris',
     triggerDesc: 'Klik untuk mengurutkan secara menurun',
     triggerAsc: 'Klik untuk mengurutkan secara menaik',
     cancelSort: 'Klik untuk membatalkan pengurutan',
@@ -94,7 +94,7 @@ const localeValues: Locale = {
     copy: 'Salin',
     copied: 'Disalin',
     expand: 'Perluas',
-    collapse: 'Perkecil',
+    collapse: 'Ciutkan',
   },
   Carousel: {
     prevSlide: 'Slide sebelumnya',
@@ -104,11 +104,11 @@ const localeValues: Locale = {
     optional: '(opsional)',
     defaultValidateMessages: {
       default: 'Kesalahan validasi untuk ${label}',
-      required: 'Tolong masukkan ${label}',
+      required: 'Silakan masukkan ${label}',
       enum: '${label} harus menjadi salah satu dari [${enum}]',
       whitespace: '${label} tidak boleh berupa karakter kosong',
       date: {
-        format: '${label} format tanggal tidak valid',
+        format: 'Format tanggal ${label} tidak valid',
         parse: '${label} tidak dapat diubah menjadi tanggal',
         invalid: '${label} adalah tanggal yang tidak valid',
       },

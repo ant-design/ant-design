@@ -28,7 +28,6 @@ describe('Space.Compact', () => {
     </Space.Compact>
   ));
 
-  rtlTest(Space.Compact);
   rtlTest(() => (
     <Space.Compact>
       <Button type="primary">Submit</Button>

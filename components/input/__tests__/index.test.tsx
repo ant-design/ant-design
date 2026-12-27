@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { FastColor } from '@ant-design/fast-color';
 import { createPortal } from 'react-dom';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
+import { FastColor } from '@ant-design/fast-color';
 
 import type { InputProps, InputRef } from '..';
 import Input from '..';
@@ -28,17 +29,34 @@ describe('Input', () => {
   mountTest(Input.Group);
 
   rtlTest(Input);
-  rtlTest(Input.Group);
+
+  it('renders the grouped input in RTL', () => {
+    const { getByRole } = render(
+      <ConfigProvider direction="rtl">
+        <Input.Group>
+          <Input />
+        </Input.Group>
+      </ConfigProvider>,
+    );
+    const input = getByRole('textbox');
+    expect(input.closest('.ant-input-group')).toHaveClass('ant-input-group-rtl');
+    expect(input).toHaveClass('ant-input-rtl');
+  });
 
   it('should support maxLength', () => {
     const { asFragment } = render(<Input maxLength={3} />);
     expect(asFragment().firstChild).toMatchSnapshot();
   });
 
-  it('select()', () => {
+  it('select() selects the entire value', () => {
     const ref = React.createRef<InputRef>();
-    render(<Input ref={ref} />);
-    ref.current?.select();
+    const value = 'Ant Design';
+    const { container } = render(<Input ref={ref} defaultValue={value} />);
+    const input = container.querySelector('input')!;
+    input.setSelectionRange(1, 3);
+    ref.current!.select();
+    expect(input.selectionStart).toBe(0);
+    expect(input.selectionEnd).toBe(value.length);
   });
 
   it('should support size', () => {
@@ -625,6 +643,20 @@ describe('Input allowClear', () => {
     errSpy.mockRestore();
   });
 
+  // https://github.com/ant-design/ant-design/issues/60260
+  it('borderless should not start border transitions from the default border', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Input variant="borderless" />
+      </StyleProvider>,
+    );
+    const [, rule] = extractStyle(cache, { plain: true }).match(
+      /\.ant-input-borderless\{([^}]*)\}/,
+    )!;
+    expect(rule).toContain('border:var(--ant-line-width) none transparent;');
+  });
+
   it('legacy addon should work', () => {
     const errSpy = jest.spyOn(console, 'error');
     render(<Input addonAfter="addonAfter" addonBefore="addonBefore" />);
@@ -682,30 +714,51 @@ describe('Input allowClear a11y', () => {
   });
 
   describe('clear icon contrast (WCAG 1.4.11)', () => {
-    // Contrast ratio of `color` (may be translucent) over the opaque `background`
-    const contrast = (color: string, background: string) => {
-      const fg = new FastColor(color).onBackground(background).getLuminance();
-      const bg = new FastColor(background).getLuminance();
+    const contrast = (color: FastColor, background: FastColor) => {
+      const fg = color.onBackground(background).getLuminance();
+      const bg = background.getLuminance();
       return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
     };
 
     it.each([
-      ['light', theme.defaultAlgorithm],
-      ['dark', theme.darkAlgorithm],
-    ])('uses a color with at least 3:1 against the input background (%s)', (_name, algorithm) => {
-      const token = theme.getDesignToken({ algorithm });
-      expect(contrast(token.colorIcon, token.colorBgContainer)).toBeGreaterThanOrEqual(3);
-    });
+      ['light', theme.defaultAlgorithm, undefined],
+      ['dark', theme.darkAlgorithm, undefined],
+      ['custom', theme.defaultAlgorithm, { colorIcon: '#234567', colorFillTertiary: '#ede7df' }],
+    ])(
+      'renders a clear icon with at least 3:1 contrast on a filled input (%s)',
+      (_name, algorithm, token) => {
+        const cache = createCache();
+        const { colorBgContainer } = theme.getDesignToken({ algorithm, token });
+        const { getByRole } = render(
+          <StyleProvider cache={cache}>
+            <ConfigProvider theme={{ algorithm, token }}>
+              <Input allowClear defaultValue="a" variant="filled" />
+            </ConfigProvider>
+          </StyleProvider>,
+        );
 
-    it('does not use the translucent quaternary text color in the default state', () => {
-      render(<Input allowClear defaultValue="a" />);
-      const css = Array.from(document.querySelectorAll('style'))
-        .map((style) => style.innerHTML)
-        .join('');
-      const rule = css.match(/.ant-input-clear-icon{[^}]*}/)?.[0] ?? '';
-      expect(rule).toContain('color:var(--ant-color-icon)');
-      expect(rule).not.toContain('--ant-color-text-quaternary');
-    });
+        const icon = getByRole('button', { name: 'Clear' });
+        expect(icon).toHaveClass('ant-input-clear-icon');
+        expect(icon.closest('.ant-input-affix-wrapper')).toHaveClass('ant-input-filled');
+
+        // JSDOM does not resolve the CSS variables used by the input and its icon.
+        const css = extractStyle(cache, { plain: true });
+        expect(css.match(/\.ant-input-clear-icon\{[^}]*\}/)?.[0]).toContain(
+          'color:var(--ant-color-icon)',
+        );
+        expect(css.match(/\.ant-input-filled\{[^}]*\}/)?.[0]).toContain(
+          'background:var(--ant-color-fill-tertiary)',
+        );
+        const [, colorIcon] = css.match(/--ant-color-icon:([^;}]+)/)!;
+        const [, colorFillTertiary] = css.match(/--ant-color-fill-tertiary:([^;}]+)/)!;
+        if (token) {
+          expect(colorIcon).toBe(token.colorIcon);
+          expect(colorFillTertiary).toBe(token.colorFillTertiary);
+        }
+        const background = new FastColor(colorFillTertiary).onBackground(colorBgContainer);
+        expect(contrast(new FastColor(colorIcon), background)).toBeGreaterThanOrEqual(3);
+      },
+    );
   });
 
   it('should keep a custom clearIcon', () => {

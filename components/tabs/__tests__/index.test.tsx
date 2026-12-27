@@ -22,6 +22,30 @@ describe('Tabs', () => {
     </Tabs>
   ));
 
+  it.each([undefined, true])('switches tabs with destroyOnHidden=%s', (destroyOnHidden) => {
+    const { getByRole } = render(
+      <Tabs
+        animated={false}
+        destroyOnHidden={destroyOnHidden}
+        items={[
+          { key: 'edit', label: 'Edit', children: <input aria-label="Note" /> },
+          { key: 'preview', label: 'Preview', children: 'Preview content' },
+        ]}
+      />,
+    );
+    const input = getByRole('textbox');
+    fireEvent.change(input, { target: { value: 'draft' } });
+    expect(input).toHaveValue('draft');
+
+    const preview = getByRole('tab', { name: 'Preview' });
+    fireEvent.click(preview);
+    expect(preview).toHaveAttribute('aria-selected', 'true');
+    expect(input.isConnected).toBe(!destroyOnHidden);
+
+    fireEvent.click(getByRole('tab', { name: 'Edit' }));
+    expect(getByRole('textbox')).toHaveValue(destroyOnHidden ? '' : 'draft');
+  });
+
   describe('editable-card', () => {
     let handleEdit: jest.Mock;
     let wrapper: ReturnType<typeof render>['container'];
@@ -278,7 +302,7 @@ describe('Tabs', () => {
       ['legacy right (with warning)', { tabPosition: 'right' }, 'ltr', '.ant-tabs-right', true],
       [
         'placement priority',
-        { tabPlacement: 'end', tabPosition: 'left' },
+        { tabPlacement: 'end', tabPosition: 'right' },
         'rtl',
         '.ant-tabs-left',
         true,

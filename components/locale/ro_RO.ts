@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Arată',
     hide: 'Ascunde',
     sortable: 'sortabil',
+    clear: 'Șterge',
   },
   Table: {
     filterTitle: 'Filtrează',
@@ -159,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Transparent',
     singleColor: 'O singură culoare',
     gradientColor: 'Culoare gradient',
+  },
+  Input: {
+    otpCell: 'Caracterul ${index} din ${total}',
   },
 };
 

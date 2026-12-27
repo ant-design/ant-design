@@ -87,7 +87,7 @@ config 参数如下：
 | showProgress | 显示自动关闭通知框的进度条 | boolean |  | 5.18.0 | × |
 | pauseOnHover | 悬停时是否暂停计时器 | boolean | true | 5.18.0 | × |
 | rtl | 是否开启 RTL 模式 | boolean | false |  | × |
-| stack | 堆叠模式，超过阈值时会将所有消息收起 | boolean \| `{ threshold: number }` | `{ threshold: 3 }` | 5.10.0 | × |
+| stack | 堆叠模式，超过阈值时会将所有消息收起 | boolean \| `{ threshold?: number }` | `{ threshold: 3 }` | 5.10.0 | × |
 | top | 消息从顶部弹出时，距离顶部的位置，单位像素 | number | 24 |  | × |
 | maxCount | 最大显示数，超过限制时，最早的消息会被自动关闭 | number | - | 4.17.0 | × |
 

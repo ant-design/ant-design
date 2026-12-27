@@ -59,6 +59,7 @@ demo:
 | goTo(slideNumber, dontAnimate) | 切换到指定面板, dontAnimate = true 时，不使用动画 |
 | next()                         | 切换到下一面板                                    |
 | prev()                         | 切换到上一面板                                    |
+| nativeElement                  | 返回 Carousel 的 DOM 节点                         |
 
 ## 主题变量（Design Token）{#design-token}
 

@@ -228,7 +228,7 @@ export interface ConfigProviderProps {
   virtual?: boolean;
   /** @deprecated Please use `popupMatchSelectWidth` instead */
   dropdownMatchSelectWidth?: boolean;
-  popupMatchSelectWidth?: boolean;
+  popupMatchSelectWidth?: boolean | number;
   popupOverflow?: PopupOverflow;
   theme?: ThemeConfig;
   warning?: WarningContextProps;
@@ -656,7 +656,7 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
 
   let childNode = (
     <>
-      <IconStyle iconPrefixCls={iconPrefixCls} csp={csp} />
+      {!mergedTheme?.zeroRuntime && <IconStyle iconPrefixCls={iconPrefixCls} csp={csp} />}
       <PropWarning dropdownMatchSelectWidth={dropdownMatchSelectWidth} />
       {children}
     </>

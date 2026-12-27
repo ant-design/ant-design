@@ -54,7 +54,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | --- | --- | --- | --- | --- | --- |
 | ~~addonAfter~~ | The label text displayed after (on the right side of) the input field, please use Space.Compact instead | ReactNode | - |  | × |
 | ~~addonBefore~~ | The label text displayed before (on the left side of) the input field, please use Space.Compact instead | ReactNode | - |  | × |
-| allowClear | Whether to show a clear button | boolean \| [AllowClearConfig](#allowclearconfig) | - | - | ✔ |
+| allowClear | Whether to show a clear button | boolean \| [AllowClearConfig](#allowclearconfig) | false | - | ✔ |
 | ~~bordered~~ | Whether has border style, please use `variant` instead | boolean | true | 4.5.0 | × |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-input), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-input), string> | - | 5.4.0 | 5.7.0 |
 | count | Character count config | [CountConfig](#countconfig) | - | 5.10.0 | × |
@@ -162,6 +162,7 @@ Added in `5.16.0`.
 | length | The number of input elements | number | 6 |  | × |
 | status | Set validation status | 'error' \| 'warning' | - |  | × |
 | size | The size of the input box | `small` \| `medium` \| `large` | `medium` |  | × |
+| type | The type of input, see: [MDN](https://developer.mozilla.org/docs/Web/HTML/Element/input#Form_%3Cinput%3E_types). `password` instead when `mask` is set | string | `text` | 5.21.0 | × |
 | variant | Variants of Input | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | `underlined`: 5.24.0 | 6.6.0 |
 | value | The input content value | string | - |  | × |
 | onChange | Trigger when all the fields are filled | (value: string) => void | - |  | × |
@@ -181,6 +182,27 @@ Added in `5.16.0`.
 | --- | --- | --- | --- |
 | blur | Remove focus | - |  |
 | focus | Get focus | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| setSelectionRange | Set the start and end position of the text selection | (start: number, end: number, direction?: 'forward' \| 'backward' \| 'none') | 4.9.0 |
+| select | Select the contents of the input | - | 3.9.0 |
+| input | The native `input` element | - |  |
+| nativeElement | The native DOM element | - | 5.17.3 |
+
+#### TextArea Methods
+
+| Name | Description | Parameters | Version |
+| --- | --- | --- | --- |
+| blur | Remove focus | - |  |
+| focus | Get focus | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| resizableTextArea | The resizable textarea instance, whose `textArea` property is the native `textarea` element | - |  |
+| nativeElement | The wrapper element, or the native `textarea` element when no wrapper | - | 6.2.3 |
+
+#### OTP Methods
+
+| Name          | Description                 | Parameters | Version |
+| ------------- | --------------------------- | ---------- | ------- |
+| blur          | Remove focus                | -          |         |
+| focus         | Get focus                   | -          |         |
+| nativeElement | The outermost `div` element | -          |         |
 
 ## Semantic DOM
 

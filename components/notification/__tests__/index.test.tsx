@@ -413,10 +413,13 @@ describe('notification', () => {
       });
     });
     await awaitPromise();
-    expect(document.querySelectorAll('.normal .ant-notification-notice-close').length).toBe(1);
-    expect(document.querySelectorAll('.custom .custom-close-icon').length).toBe(1);
-    expect(document.querySelectorAll('.with-null .ant-notification-notice-close').length).toBe(0);
-    expect(document.querySelectorAll('.with-false .ant-notification-notice-close').length).toBe(0);
+    expect(document.querySelectorAll('.normal .ant-notification-notice-close')).toHaveLength(1);
+    expect(document.querySelectorAll('.custom .custom-close-icon')).toHaveLength(1);
+    for (const selector of ['.with-null', '.with-false']) {
+      const notice = document.querySelector(selector);
+      expect(notice).toHaveTextContent('Notification Title');
+      expect(notice?.querySelector('.ant-notification-notice-close')).toBeNull();
+    }
   });
 
   it('style.width could be override', async () => {
@@ -502,35 +505,36 @@ describe('notification', () => {
     errSpy.mockRestore();
   });
 
-  it('dom should be correct when description is null', () => {
+  it('omits the description node when description is null', async () => {
     act(() => {
       notification.open({
-        title: 'Notification title',
-        message: 'Notification message',
+        title: 'With description',
+        description: 'Details',
+        className: 'with-description',
+      });
+      notification.open({
+        title: 'Without description',
+        description: null,
+        className: 'without-description',
       });
     });
-    expect(document.querySelectorAll('.ant-notification-description').length).toBe(0);
+    await awaitPromise();
+
+    const description = '.ant-notification-notice-description';
+    expect(document.querySelector(`.with-description ${description}`)).toHaveTextContent('Details');
+    const notice = document.querySelector('.without-description');
+    expect(notice?.querySelector('.ant-notification-notice-title')).toHaveTextContent(
+      'Without description',
+    );
+    expect(notice?.querySelector(description)).toBeNull();
   });
 
-  describe('When closeIcon is null, there is no close button', () => {
-    it('Notification method', async () => {
-      act(() => {
-        notification.open({
-          title: 'Notification title',
-          closeIcon: null,
-        });
-      });
-      await awaitPromise();
-      expect(document.querySelector('.ant-notification')).toBeTruthy();
-      expect(document.querySelector('.ant-notification-notice-close')).toBeFalsy();
-    });
-
-    it('PurePanel', () => {
-      const Holder = notification._InternalPanelDoNotUseOrYouWillBeFired;
-      render(<Holder closeIcon={null} title="Notification title" />);
-      expect(document.querySelector('.ant-notification-notice-pure-panel')).toBeTruthy();
-      expect(document.querySelector('.ant-notification-notice-close')).toBeFalsy();
-    });
+  it('hides the PurePanel close button when closeIcon is null', () => {
+    const Holder = notification._InternalPanelDoNotUseOrYouWillBeFired;
+    const { container } = render(<Holder closeIcon={null} title="Notification title" />);
+    const panel = container.querySelector('.ant-notification-notice-pure-panel');
+    expect(panel).toHaveTextContent('Notification title');
+    expect(panel?.querySelector('.ant-notification-notice-close')).toBeNull();
   });
 
   it('should render numeric 0 closeIcon and icon', async () => {
