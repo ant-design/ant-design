@@ -47,6 +47,12 @@ group:
 <Affix style={{ position: 'absolute', top: y, left: x }}>...</Affix>
 ```
 
+### 方法 {#methods}
+
+| 名称             | 说明                      | 版本 |
+| ---------------- | ------------------------- | ---- |
+| updatePosition() | 手动重新计算 Affix 的位置 |      |
+
 ## FAQ
 
 ### Affix 使用 `target` 绑定容器时，元素会跑到容器外。 {#faq-target-container}

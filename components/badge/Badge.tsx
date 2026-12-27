@@ -137,11 +137,6 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>((props, ref) => {
     };
   }, [offset]);
 
-  const mergedStyle = useMemo<React.CSSProperties>(
-    () => ({ ...offsetStyle, ...contextStyle, ...style }),
-    [offsetStyle, style, contextStyle],
-  );
-
   const legacyStyleKey = isStatusBadge ? 'root' : 'indicator';
   const contextLegacyStyle = useSemanticRootStyle(contextStyle, legacyStyleKey);
   const componentLegacyStyle = useSemanticRootStyle(style, legacyStyleKey);
@@ -207,7 +202,8 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>((props, ref) => {
   // >>> Display Component
   const displayNode = isPlainObject(livingCount)
     ? cloneElement(livingCount, (oriProps) => ({
-        style: { ...mergedStyle, ...oriProps.style },
+        className: clsx(oriProps.className, mergedClassNames.indicator),
+        style: { ...offsetStyle, ...mergedStyles.indicator, ...oriProps.style },
       }))
     : undefined;
 

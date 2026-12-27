@@ -217,6 +217,8 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
         compactItemClassnames,
         contextClassName,
         mergedClassNames.root,
+        // On the root element, so that `style.direction` can override it
+        { [`${prefixCls}-rtl`]: direction === 'rtl' && !props.dir },
         // Only for wrapper
         {
           [`${prefixCls}-textarea-affix-wrapper-resize-dirty`]: resizeDirty,
