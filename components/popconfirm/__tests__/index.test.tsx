@@ -582,4 +582,27 @@ describe('Popconfirm', () => {
     const arrow = container.querySelector('.ant-popover-arrow');
     expect(arrow).not.toHaveStyle({ background: 'red' });
   });
+
+  it('ConfigProvider popover config should not leak into Popconfirm', () => {
+    const { container } = render(
+      <ConfigProvider
+        popover={{
+          className: 'custom-popover-root',
+          styles: {
+            arrow: { background: 'red' },
+          },
+        }}
+      >
+        <Popconfirm title="Are you sure?" open>
+          <span>Delete</span>
+        </Popconfirm>
+      </ConfigProvider>,
+    );
+
+    const popconfirm = container.querySelector('.ant-popover');
+    expect(popconfirm).not.toHaveClass('custom-popover-root');
+
+    const arrow = container.querySelector('.ant-popover-arrow');
+    expect(arrow).not.toHaveStyle({ background: 'red' });
+  });
 });

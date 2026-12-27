@@ -37,7 +37,11 @@ export interface PopoverProps extends AbstractTooltipProps {
   styles?: PopoverSemanticAllType['stylesAndFn'];
 }
 
-const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) => {
+interface InternalPopoverProps extends PopoverProps {
+  'data-popover-inject'?: boolean;
+}
+
+const InternalPopover = React.forwardRef<TooltipRef, InternalPopoverProps>((props, ref) => {
   const {
     prefixCls: customizePrefixCls,
     title,
@@ -56,8 +60,11 @@ const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) 
     arrow: popoverArrow,
     ...restProps
   } = props;
+  const { getPrefixCls, ...semanticConfig } = useComponentConfig('popover');
+
+  // When injected from Popconfirm, skip popover-specific config
+  // to prevent ConfigProvider popover config from leaking into it
   const {
-    getPrefixCls,
     className: contextClassName,
     style: contextStyle,
     classNames: contextClassNames,
@@ -66,7 +73,7 @@ const InternalPopover = React.forwardRef<TooltipRef, PopoverProps>((props, ref) 
     trigger: contextTrigger,
     mouseEnterDelay: contextMouseEnterDelay,
     mouseLeaveDelay: contextMouseLeaveDelay,
-  } = useComponentConfig('popover');
+  }: Partial<typeof semanticConfig> = props['data-popover-inject'] ? {} : semanticConfig;
 
   const mergedMouseEnterDelay = mouseEnterDelay ?? contextMouseEnterDelay ?? 0.1;
   const mergedMouseLeaveDelay = mouseLeaveDelay ?? contextMouseLeaveDelay ?? 0.1;
