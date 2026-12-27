@@ -52,6 +52,15 @@ describe('TextArea', () => {
     expect(container.querySelector('textarea')).toHaveClass('ant-input-rtl');
   });
 
+  it('should not override the dir attribute in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <TextArea dir="ltr" />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('textarea')).not.toHaveClass('ant-input-rtl');
+  });
+
   it('should auto calculate height according to content length', async () => {
     jest.useFakeTimers();
 
