@@ -44,7 +44,9 @@ const genClsAlign = (prefixCls: string, props: FlexProps) => {
   alignItemsValues.forEach((cssKey) => {
     alignCls[`${prefixCls}-align-${cssKey}`] = props.align === cssKey;
   });
-  alignCls[`${prefixCls}-align-stretch`] = !props.align && !!props.vertical;
+  if (!props.align && props.vertical) {
+    alignCls[`${prefixCls}-align-stretch`] = true;
+  }
   return alignCls;
 };
 

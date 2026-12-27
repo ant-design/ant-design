@@ -15,6 +15,25 @@ describe('Flex', () => {
   ));
 
   describe('align', () => {
+    it('keeps an explicit stretch alignment in either orientation', () => {
+      const { getByText, rerender } = render(<Flex align="stretch">Content</Flex>);
+      expect(getByText('Content')).toHaveStyle({ alignItems: 'stretch' });
+      rerender(
+        <Flex orientation="vertical" align="stretch">
+          Content
+        </Flex>,
+      );
+      expect(getByText('Content')).toHaveStyle({ alignItems: 'stretch' });
+      rerender(
+        <Flex orientation="vertical" align="center">
+          Content
+        </Flex>,
+      );
+      expect(getByText('Content')).toHaveStyle({ alignItems: 'center' });
+      rerender(<Flex orientation="vertical">Content</Flex>);
+      expect(getByText('Content')).toHaveStyle({ alignItems: 'stretch' });
+    });
+
     it('stretches items in a vertical layout unless align is specified', () => {
       const { getByText, rerender } = render(<Flex vertical>Content</Flex>);
       expect(getByText('Content')).toHaveStyle({ flexDirection: 'column', alignItems: 'stretch' });
