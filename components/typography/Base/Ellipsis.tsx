@@ -230,7 +230,10 @@ export default function EllipsisMeasure(props: EllipsisProps) {
       const content = children(nodeList, false);
       // Limit the max line count to avoid scrollbar blink unless no need ellipsis
       // https://github.com/ant-design/ant-design/issues/42958
-      if ([STATUS_MEASURE_NO_NEED_ELLIPSIS, STATUS_MEASURE_NONE].includes(needEllipsis)) {
+      if (
+        needEllipsis === STATUS_MEASURE_NO_NEED_ELLIPSIS ||
+        (needEllipsis === STATUS_MEASURE_NONE && (width || expanded))
+      ) {
         return content;
       }
       return (
@@ -246,7 +249,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     }
 
     return children(expanded ? nodeList : sliceNodes(nodeList, ellipsisCutIndex[0]), canEllipsis);
-  }, [expanded, needEllipsis, ellipsisCutIndex, nodeList, ...miscDeps]);
+  }, [enableMeasure, expanded, needEllipsis, ellipsisCutIndex, nodeList, width, ...miscDeps]);
 
   // ============================ Render ============================
   const measureStyle: React.CSSProperties = {

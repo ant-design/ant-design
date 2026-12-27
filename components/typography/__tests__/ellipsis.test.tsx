@@ -151,7 +151,7 @@ describe('Typography.Ellipsis', () => {
       </Base>,
     );
 
-    expect(ref.current!.clientHeight).toBe(2 * LINE_HEIGHT);
+    expect(ref.current!.querySelector('span')!.style.WebkitLineClamp).toBe('2');
     triggerResize(ref.current!);
     await waitFakeTimer();
 
