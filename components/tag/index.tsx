@@ -244,13 +244,10 @@ const InternalTag = React.forwardRef<HTMLSpanElement | HTMLAnchorElement, TagPro
       isFunction(restProps.onClick) ||
       (children && (children as React.ReactElement<any>).type === 'a');
 
-    const iconNode: React.ReactNode = cloneElement(icon, {
-      className: clsx(
-        React.isValidElement<{ className?: string }>(icon) ? icon.props?.className : undefined,
-        mergedClassNames.icon,
-      ),
-      style: mergedStyles.icon,
-    });
+    const iconNode: React.ReactNode = cloneElement(icon, (originProps) => ({
+      className: clsx(originProps.className, mergedClassNames.icon),
+      style: { ...mergedStyles.icon, ...originProps.style },
+    }));
 
     const child: React.ReactNode = iconNode ? (
       <>
