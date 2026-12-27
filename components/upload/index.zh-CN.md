@@ -87,9 +87,9 @@ demo:
 
 ## Ref
 
-| 名称          | 说明                    | 类型            | 版本   |
-| ------------- | ----------------------- | --------------- | ------ |
-| nativeElement | 返回 Upload 的 DOM 节点 | HTMLSpanElement | 5.17.0 |
+| 名称          | 说明                    | 类型                    | 版本   |
+| ------------- | ----------------------- | ----------------------- | ------ |
+| nativeElement | 返回 Upload 的 DOM 节点 | HTMLSpanElement \| null | 5.17.0 |
 
 ## Interface
 

@@ -86,9 +86,9 @@ Common props ref：[Common props](/docs/react/common-props)
 
 ## Ref
 
-| Name          | Description                        | Type            | Version |
-| ------------- | ---------------------------------- | --------------- | ------- |
-| nativeElement | Returns the DOM node of the Upload | HTMLSpanElement | 5.17.0  |
+| Name          | Description                        | Type                    | Version |
+| ------------- | ---------------------------------- | ----------------------- | ------- |
+| nativeElement | Returns the DOM node of the Upload | HTMLSpanElement \| null | 5.17.0  |
 
 ## Interface
 
