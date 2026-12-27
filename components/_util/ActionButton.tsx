@@ -92,11 +92,14 @@ const ActionButton: React.FC<ActionButtonProps> = (props) => {
     }
     clickedRef.current = true;
     if (!actionFn) {
-      if (emitEvent && quitOnNullishReturnValue) {
-        clickedRef.current = false;
+      try {
+        onInternalClose();
+        buttonOnClick?.(e);
+      } finally {
+        if (emitEvent && quitOnNullishReturnValue) {
+          clickedRef.current = false;
+        }
       }
-      onInternalClose();
-      buttonOnClick?.(e);
       return;
     }
     let returnValueOfOnOk: PromiseLike<any>;

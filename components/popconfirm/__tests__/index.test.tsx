@@ -428,6 +428,27 @@ describe('Popconfirm', () => {
     expect(onPopupClick).toHaveBeenCalledTimes(2);
   });
 
+  it('allows a reused PurePanel to close again without onConfirm', () => {
+    const PurePanel = Popconfirm._InternalPanelDoNotUseOrYouWillBeFired;
+    const onClick = jest.fn();
+    const first = jest.fn();
+    const second = jest.fn();
+    const props = { okText: 'Apply', okButtonProps: { onClick } };
+    const { getByText, rerender } = render(<PurePanel {...props} title="First" close={first} />);
+    const button = getByText('Apply');
+    first.mockImplementationOnce(() => {
+      fireEvent.click(button);
+    });
+    fireEvent.click(button);
+    expect(first).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(1);
+
+    rerender(<PurePanel {...props} title="Second" close={second} />);
+    fireEvent.click(getByText('Apply'));
+    expect(second).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
   it('should trigger onPopupClick in PurePanel', () => {
     const onPopupClick = jest.fn();
     const PurePanel = Popconfirm._InternalPanelDoNotUseOrYouWillBeFired;
