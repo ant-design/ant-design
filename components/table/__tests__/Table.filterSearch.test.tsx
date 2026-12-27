@@ -57,6 +57,42 @@ describe('Table custom filter search input', () => {
     );
   });
 
+  it('only shows submenus with matching descendants during a filter search', async () => {
+    const { container, queryByText } = render(
+      <Table
+        columns={[
+          {
+            dataIndex: 'city',
+            filterSearch: true,
+            filters: [
+              { text: 'Tokyo', value: 'tokyo' },
+              {
+                text: 'Europe',
+                value: 'eu',
+                children: [
+                  { text: 'France', value: 'fr', children: [{ text: 'Paris', value: 'paris' }] },
+                ],
+              },
+            ],
+          },
+        ]}
+      />,
+    );
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    await waitFakeTimer();
+    const input = document.querySelector('.ant-table-filter-dropdown-search input')!;
+
+    fireEvent.change(input, { target: { value: 'Tokyo' } });
+    expect(queryByText('Europe')).toBeNull();
+    fireEvent.change(input, { target: { value: 'Rome' } });
+    expect(document.querySelector('.ant-table-filter-dropdown .ant-empty')).toBeTruthy();
+    fireEvent.change(input, { target: { value: 'Paris' } });
+    expect(queryByText('Europe')).toBeInTheDocument();
+    expect(queryByText('Tokyo')).toBeNull();
+    fireEvent.change(input, { target: { value: '' } });
+    expect(queryByText('Tokyo')).toBeInTheDocument();
+  });
+
   it('keeps built-in search case insensitive', async () => {
     const { container } = render(
       <Table

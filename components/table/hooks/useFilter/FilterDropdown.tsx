@@ -119,14 +119,15 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
     const key = getKey(filter.value);
 
     if (filter.children) {
+      const children = renderFilterItems({ ...options, filters: filter.children });
+      if (normalizedSearchValue && children.every((child) => child === null)) {
+        return null;
+      }
       return {
         key: key || index,
         label: filter.text,
         popupClassName: `${prefixCls}-dropdown-submenu`,
-        children: renderFilterItems({
-          ...options,
-          filters: filter.children,
-        }),
+        children,
       };
     }
 
