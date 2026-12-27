@@ -333,10 +333,13 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
   }, [closeIcon, closable, contextClosable, closeText, contextCloseIcon]);
 
   const mergedAriaProps = React.useMemo<React.AriaAttributes>(() => {
-    const merged = closable ?? contextClosable;
-    const ariaProps: React.AriaAttributes = isPlainObject(merged)
-      ? pickAttrs(merged, { data: true, aria: true })
-      : {};
+    const ariaProps: React.AriaAttributes = pickAttrs(
+      {
+        ...(isPlainObject(contextClosable) ? contextClosable : {}),
+        ...(isPlainObject(closable) ? closable : {}),
+      },
+      { data: true, aria: true },
+    );
     // Only the default icon is named here. A custom close icon or text is named by its content.
     // `undefined` and `true` are what `CloseIconNode` replaces with the default icon.
     const isDefaultIcon = mergedCloseIcon === undefined || mergedCloseIcon === true;
