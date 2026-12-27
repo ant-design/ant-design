@@ -26,14 +26,33 @@ export default function useSizes(items: PanelProps[], containerSize?: number) {
 
   // We do not need care the size state match the `items` length in `useState`.
   // It will calculate later.
-  const [innerSizes, setInnerSizes] = React.useState<(string | number | undefined)[]>(() =>
+  const [initSizes] = React.useState<(string | number | undefined)[]>(() =>
     items.map((item) => item.defaultSize),
   );
+  const [innerSizes, setInnerSizes] = React.useState(initSizes);
   const sizes = React.useMemo(() => {
     // If any panel has a `size` passed as a prop, use `propSizes` and calculate all other panel sizes that don't have a `size` defined by the prop.
+    if (propSizes.some(isNonNullable)) {
+      return propSizes;
+    }
+
     // If no panel has received a value for the `size` prop, use `innerSizes`.
-    return propSizes.some(isNonNullable) ? propSizes : innerSizes;
-  }, [itemsCount, innerSizes, propSizes]);
+    if (itemsCount <= innerSizes.length) {
+      return innerSizes;
+    }
+
+    // Panels added later are not in `innerSizes`, start them from `defaultSize`.
+    // Resized panels already fill the container, so fall back to their average size
+    // instead of the empty rest space.
+    const fallbackSize =
+      innerSizes !== initSizes
+        ? (innerSizes as number[]).reduce((sum, size) => sum + size, 0) / innerSizes.length
+        : undefined;
+
+    return items.map((item, index) =>
+      index < innerSizes.length ? innerSizes[index] : (item.defaultSize ?? fallbackSize),
+    );
+  }, [items, itemsCount, innerSizes, initSizes, propSizes]);
 
   const postPercentMinSizes = React.useMemo(
     () =>
