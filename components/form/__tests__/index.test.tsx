@@ -49,6 +49,19 @@ describe('Form', () => {
   rtlTest(Form);
   rtlTest(Form.Item);
 
+  it('applies RTL direction to Form unless dir is set', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Form />
+        <Form dir="ltr" />
+      </ConfigProvider>,
+    );
+
+    const forms = container.querySelectorAll('form');
+    expect(forms[0]).toHaveStyle({ direction: 'rtl' });
+    expect(forms[1]).not.toHaveStyle({ direction: 'rtl' });
+  });
+
   (scrollIntoView as any).mockImplementation(() => {});
   const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
   const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});

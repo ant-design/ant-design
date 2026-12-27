@@ -163,6 +163,10 @@ const genFormStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
       ...resetComponent(token),
       ...resetForm(token),
 
+      '&-rtl:not([dir])': {
+        direction: 'rtl',
+      },
+
       [`${componentCls}-text`]: {
         display: 'inline-block',
         paddingInlineEnd: token.paddingSM,
