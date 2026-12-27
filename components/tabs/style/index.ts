@@ -926,9 +926,10 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token) => {
 
       [`&${componentCls}-left, &${componentCls}-right`]: {
         [`> ${componentCls}-nav, > div > ${componentCls}-nav`]: {
-          [`${componentCls}-tab:first-child`]: {
-            margin: 0,
-          },
+          [`> ${componentCls}-nav-wrap > ${componentCls}-nav-list > ${componentCls}-tab:first-child`]:
+            {
+              margin: 0,
+            },
         },
       },
 
@@ -943,7 +944,8 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token) => {
             marginLeft: { _skip_check_: true, value: 0 },
           },
 
-          [`${componentCls}-nav-add`]: {
+          [`> ${componentCls}-nav-wrap > ${componentCls}-nav-list > ${componentCls}-nav-add,
+            > ${componentCls}-nav-operations > ${componentCls}-nav-add`]: {
             marginRight: {
               _skip_check_: true,
               value: cardGutter,

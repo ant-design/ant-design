@@ -334,6 +334,22 @@ describe('Tabs', () => {
     },
   );
 
+  it('should not change the margin of tabs nested in the extra content in RTL', () => {
+    const items = [{ label: 'Tab 1', key: '1' }];
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Tabs
+          tabPlacement="start"
+          items={items}
+          tabBarExtraContent={<Tabs className="nested" items={items} />}
+        />
+      </ConfigProvider>,
+    );
+    expect(getComputedStyle(container.querySelector('.nested .ant-tabs-tab')!).marginLeft).not.toBe(
+      '0px',
+    );
+  });
+
   it('should keep the gutter between the last card and the add button in RTL', () => {
     const { container } = render(
       <ConfigProvider direction="rtl">
