@@ -98,6 +98,31 @@ describe('Test copy', () => {
     expect(result).toBe(false);
   });
 
+  it('writes both formats after a rejected clipboard write and releases the copy handler', async () => {
+    navigator.clipboard.write = jest.fn().mockRejectedValue(new Error('Denied'));
+    const clipboardData = { clearData: jest.fn(), setData: jest.fn() };
+    document.execCommand = jest.fn(() => fireEvent.copy(document.body, { clipboardData }));
+    const text = '<b>Content</b>';
+    expect(await copy(text, { format: 'text/html' })).toBe(true);
+    expect(clipboardData.setData.mock.calls).toEqual([
+      ['text/plain', text],
+      ['text/html', text],
+    ]);
+    fireEvent.copy(document.body, { clipboardData });
+    expect(clipboardData.clearData).toHaveBeenCalledTimes(1);
+    expect(clipboardData.setData).toHaveBeenCalledTimes(2);
+  });
+  it('also releases the handler when the fallback throws', async () => {
+    navigator.clipboard.writeText = jest.fn().mockRejectedValue(new Error('Denied'));
+    document.execCommand = jest.fn(() => {
+      throw new Error('Unavailable');
+    });
+    expect(await copy('first')).toBe(false);
+    const clipboardData = { clearData: jest.fn(), setData: jest.fn() };
+    fireEvent.copy(document.body, { clipboardData });
+    expect(clipboardData.setData).not.toHaveBeenCalled();
+  });
+
   afterEach(() => {
     delete (global as any).navigator;
     delete (global as any).ClipboardItem;
