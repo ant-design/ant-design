@@ -3,7 +3,7 @@ import { isReactRenderable, mergeProps } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { isFunction, isPlainObject } from '../_util/is';
-import { responsiveArray } from '../_util/responsiveObserver';
+import { matchScreen, responsiveArray } from '../_util/responsiveObserver';
 import type { Breakpoint } from '../_util/responsiveObserver';
 import { devUseWarning } from '../_util/warning';
 import { ConfigContext } from '../config-provider';
@@ -250,29 +250,19 @@ const InternalList = <T,>(props: ListProps<T>, ref: React.ForwardedRef<HTMLDivEl
     responsiveArray.includes(key as Breakpoint),
   );
   const screens = useBreakpoint(needResponsive);
-  const currentBreakpoint = React.useMemo(() => {
-    for (let i = 0; i < responsiveArray.length; i += 1) {
-      const breakpoint = responsiveArray[i];
-      if (screens[breakpoint]) {
-        return breakpoint;
-      }
-    }
-    return undefined;
-  }, [screens]);
 
   const colStyle = React.useMemo(() => {
     if (!grid) {
       return undefined;
     }
-    const columnCount =
-      currentBreakpoint && grid[currentBreakpoint] ? grid[currentBreakpoint] : grid.column;
+    const columnCount = matchScreen(screens, grid) || grid.column;
     if (columnCount) {
       return {
         width: `${100 / columnCount}%`,
         maxWidth: `${100 / columnCount}%`,
       };
     }
-  }, [JSON.stringify(grid), currentBreakpoint]);
+  }, [JSON.stringify(grid), screens]);
 
   let childrenContent: React.ReactNode = isLoading && <div style={{ minHeight: 53 }} />;
   if (splitDataSource.length > 0) {

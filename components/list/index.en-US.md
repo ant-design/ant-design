@@ -85,6 +85,8 @@ More about pagination, please check [`Pagination`](/components/pagination/).
 | xxl      | `≥1600px` column of grid | number | -       |         |
 | xxxl     | `≥1920px` column of grid | number | -       | 6.3.0   |
 
+Responsive columns use the largest configured breakpoint that matches the screen width. Larger unspecified breakpoints inherit that value; `column` is used when no configured breakpoint matches. For example, `grid={{ sm: 2 }}` keeps two columns from 576px upwards until another configured breakpoint applies.
+
 ### List.Item
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
