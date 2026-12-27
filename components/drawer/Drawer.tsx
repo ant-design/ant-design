@@ -279,13 +279,13 @@ const Drawer: React.FC<DrawerProps> & {
           {...rest}
           classNames={{
             mask: clsx(mergedClassNames.mask, maskBlurClassName.mask),
-            section: mergedClassNames.section,
+            section: clsx(mergedClassNames.content, mergedClassNames.section),
             wrapper: mergedClassNames.wrapper,
             dragger: mergedClassNames.dragger,
           }}
           styles={{
             mask: { ...mergedStyles.mask, ...maskStyle },
-            section: mergedStyles.section,
+            section: { ...mergedStyles.content, ...mergedStyles.section },
             wrapper: { ...mergedStyles.wrapper, ...contentWrapperStyle },
             dragger: mergedStyles.dragger,
           }}
