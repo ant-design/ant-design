@@ -146,6 +146,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -153,6 +154,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 1
                 </span>
@@ -168,6 +170,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -175,6 +178,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 2
                 </span>
@@ -190,6 +194,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -197,6 +202,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 3
                 </span>
@@ -212,6 +218,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -219,6 +226,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 5
                 </span>
@@ -234,6 +242,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -241,6 +250,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 6
                 </span>
@@ -256,6 +266,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -263,6 +274,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 7
                 </span>
@@ -278,6 +290,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -285,6 +298,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 8
                 </span>
@@ -300,6 +314,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -307,6 +322,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 9
                 </span>
@@ -322,6 +338,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -329,6 +346,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 11
                 </span>
@@ -344,6 +362,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -351,6 +370,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 12
                 </span>
@@ -366,6 +386,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -373,6 +394,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 13
                 </span>
@@ -388,6 +410,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -395,6 +418,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 14
                 </span>
@@ -410,6 +434,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -417,6 +442,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 15
                 </span>
@@ -432,6 +458,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -439,6 +466,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 16
                 </span>
@@ -454,6 +482,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -461,6 +490,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 17
                 </span>
@@ -476,6 +506,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -483,6 +514,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 18
                 </span>
@@ -498,6 +530,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -505,6 +538,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 19
                 </span>
@@ -520,6 +554,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -527,6 +562,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-source-itemContent"
+                  id="test-id"
                 >
                   content 20
                 </span>
@@ -738,6 +774,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -745,6 +782,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-target-itemContent"
+                  id="test-id"
                 >
                   content 4
                 </span>
@@ -760,6 +798,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                     class="ant-checkbox ant-wave-target"
                   >
                     <input
+                      aria-labelledby="test-id"
                       class="ant-checkbox-input"
                       type="checkbox"
                     />
@@ -767,6 +806,7 @@ exports[`renders components/transfer/demo/_semantic.tsx correctly 1`] = `
                 </label>
                 <span
                   class="ant-transfer-list-content-item-text semantic-mark-itemContent semantic-mark-target-itemContent"
+                  id="test-id"
                 >
                   content 10
                 </span>

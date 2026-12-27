@@ -70,6 +70,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -77,6 +78,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 1
           </span>
@@ -92,6 +94,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -99,6 +102,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 2
           </span>
@@ -114,6 +118,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -121,6 +126,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 3
           </span>
@@ -136,6 +142,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -143,6 +150,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 4
           </span>
@@ -158,6 +166,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -165,6 +174,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 5
           </span>
@@ -180,6 +190,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -187,6 +198,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 6
           </span>
@@ -202,6 +214,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -209,6 +222,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 7
           </span>
@@ -224,6 +238,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -231,6 +246,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 8
           </span>
@@ -246,6 +262,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -253,6 +270,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 9
           </span>
@@ -268,6 +286,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -275,6 +294,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 10
           </span>
@@ -290,6 +310,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -297,6 +318,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 11
           </span>
@@ -438,6 +460,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -445,6 +468,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 12
           </span>
@@ -460,6 +484,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -467,6 +492,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 13
           </span>
@@ -482,6 +508,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -489,6 +516,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 14
           </span>
@@ -504,6 +532,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -511,6 +540,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 15
           </span>
@@ -526,6 +556,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -533,6 +564,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 16
           </span>
@@ -548,6 +580,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -555,6 +588,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 17
           </span>
@@ -570,6 +604,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -577,6 +612,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 18
           </span>
@@ -592,6 +628,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -599,6 +636,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 19
           </span>
@@ -614,6 +652,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -621,6 +660,7 @@ exports[`renders components/transfer/demo/actions.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             Content 20
           </span>
@@ -1154,6 +1194,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1161,6 +1202,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content1
           </span>
@@ -1176,6 +1218,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1183,6 +1226,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content2
           </span>
@@ -1198,6 +1242,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1205,6 +1250,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content3
           </span>
@@ -1220,6 +1266,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1227,6 +1274,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content4
           </span>
@@ -1242,6 +1290,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1249,6 +1298,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content5
           </span>
@@ -1264,6 +1314,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1271,6 +1322,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content6
           </span>
@@ -1286,6 +1338,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1293,6 +1346,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content7
           </span>
@@ -1308,6 +1362,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1315,6 +1370,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content8
           </span>
@@ -1330,6 +1386,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1337,6 +1394,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content9
           </span>
@@ -1352,6 +1410,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1359,6 +1418,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content10
           </span>
@@ -1374,6 +1434,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1381,6 +1442,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content11
           </span>
@@ -1518,6 +1580,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1525,6 +1588,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content12
           </span>
@@ -1540,6 +1604,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1547,6 +1612,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content13
           </span>
@@ -1562,6 +1628,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1569,6 +1636,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content14
           </span>
@@ -1584,6 +1652,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1591,6 +1660,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content15
           </span>
@@ -1606,6 +1676,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1613,6 +1684,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content16
           </span>
@@ -1628,6 +1700,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1635,6 +1708,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content17
           </span>
@@ -1650,6 +1724,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1657,6 +1732,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content18
           </span>
@@ -1672,6 +1748,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1679,6 +1756,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content19
           </span>
@@ -1694,6 +1772,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -1701,6 +1780,7 @@ exports[`renders components/transfer/demo/basic.tsx correctly 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content20
           </span>
@@ -1784,6 +1864,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -1792,6 +1873,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content1
             </span>
@@ -1807,6 +1889,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -1814,6 +1897,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content2
             </span>
@@ -1829,6 +1913,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -1836,6 +1921,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content3
             </span>
@@ -1851,6 +1937,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -1858,6 +1945,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content4
             </span>
@@ -1873,6 +1961,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -1881,6 +1970,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content5
             </span>
@@ -1896,6 +1986,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -1903,6 +1994,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content6
             </span>
@@ -1918,6 +2010,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -1925,6 +2018,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content7
             </span>
@@ -1940,6 +2034,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -1947,6 +2042,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content8
             </span>
@@ -1962,6 +2058,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -1970,6 +2067,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content9
             </span>
@@ -1985,6 +2083,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -1992,6 +2091,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content10
             </span>
@@ -2007,6 +2107,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -2014,6 +2115,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content11
             </span>
@@ -2151,6 +2253,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -2158,6 +2261,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content12
             </span>
@@ -2173,6 +2277,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -2181,6 +2286,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content13
             </span>
@@ -2196,6 +2302,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -2203,6 +2310,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content14
             </span>
@@ -2218,6 +2326,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -2225,6 +2334,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content15
             </span>
@@ -2240,6 +2350,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -2247,6 +2358,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content16
             </span>
@@ -2262,6 +2374,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -2270,6 +2383,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content17
             </span>
@@ -2285,6 +2399,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -2292,6 +2407,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content18
             </span>
@@ -2307,6 +2423,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -2314,6 +2431,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content19
             </span>
@@ -2329,6 +2447,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -2336,6 +2455,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content20
             </span>
@@ -4631,6 +4751,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4638,6 +4759,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content1
           </span>
@@ -4653,6 +4775,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4660,6 +4783,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content2
           </span>
@@ -4675,6 +4799,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4682,6 +4807,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content4
           </span>
@@ -4697,6 +4823,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4704,6 +4831,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content5
           </span>
@@ -4719,6 +4847,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4726,6 +4855,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content7
           </span>
@@ -4741,6 +4871,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4748,6 +4879,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content8
           </span>
@@ -4763,6 +4895,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4770,6 +4903,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content10
           </span>
@@ -4902,6 +5036,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4909,6 +5044,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content3
           </span>
@@ -4924,6 +5060,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4931,6 +5068,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content6
           </span>
@@ -4946,6 +5084,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -4953,6 +5092,7 @@ exports[`renders components/transfer/demo/custom-select-all-labels.tsx correctly
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             content9
           </span>
@@ -5321,6 +5461,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -5329,6 +5470,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content1
             </span>
@@ -5344,6 +5486,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -5351,6 +5494,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content2
             </span>
@@ -5366,6 +5510,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -5374,6 +5519,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content4
             </span>
@@ -5389,6 +5535,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -5396,6 +5543,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content5
             </span>
@@ -5411,6 +5559,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -5419,6 +5568,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content7
             </span>
@@ -5434,6 +5584,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -5441,6 +5592,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content8
             </span>
@@ -5456,6 +5608,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -5464,6 +5617,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content10
             </span>
@@ -5479,6 +5633,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -5486,6 +5641,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content11
             </span>
@@ -5501,6 +5657,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -5509,6 +5666,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content13
             </span>
@@ -5524,6 +5682,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -5531,6 +5690,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content14
             </span>
@@ -5546,6 +5706,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -5554,6 +5715,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content16
             </span>
@@ -5569,6 +5731,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -5576,6 +5739,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content17
             </span>
@@ -5591,6 +5755,7 @@ Array [
                 class="ant-checkbox ant-wave-target ant-checkbox-disabled"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   disabled=""
                   type="checkbox"
@@ -5599,6 +5764,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content19
             </span>
@@ -5614,6 +5780,7 @@ Array [
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -5621,6 +5788,7 @@ Array [
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content20
             </span>
@@ -7140,6 +7308,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7147,6 +7316,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content1
             </span>
@@ -7162,6 +7332,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7169,6 +7340,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content2
             </span>
@@ -7184,6 +7356,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7191,6 +7364,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content3
             </span>
@@ -7206,6 +7380,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7213,6 +7388,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content4
             </span>
@@ -7228,6 +7404,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7235,6 +7412,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content5
             </span>
@@ -7250,6 +7428,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7257,6 +7436,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content6
             </span>
@@ -7272,6 +7452,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7279,6 +7460,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content7
             </span>
@@ -7294,6 +7476,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7301,6 +7484,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content8
             </span>
@@ -7316,6 +7500,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7323,6 +7508,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content9
             </span>
@@ -7338,6 +7524,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7345,6 +7532,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content10
             </span>
@@ -7360,6 +7548,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7367,6 +7556,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content11
             </span>
@@ -7503,6 +7693,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7510,6 +7701,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content12
             </span>
@@ -7525,6 +7717,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7532,6 +7725,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content13
             </span>
@@ -7547,6 +7741,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7554,6 +7749,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content14
             </span>
@@ -7569,6 +7765,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7576,6 +7773,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content15
             </span>
@@ -7591,6 +7789,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7598,6 +7797,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content16
             </span>
@@ -7613,6 +7813,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7620,6 +7821,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content17
             </span>
@@ -7635,6 +7837,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7642,6 +7845,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content18
             </span>
@@ -7657,6 +7861,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7664,6 +7869,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content19
             </span>
@@ -7679,6 +7885,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7686,6 +7893,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content20
             </span>
@@ -7765,6 +7973,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7772,6 +7981,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content1
             </span>
@@ -7787,6 +7997,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7794,6 +8005,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content2
             </span>
@@ -7809,6 +8021,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7816,6 +8029,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content3
             </span>
@@ -7831,6 +8045,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7838,6 +8053,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content4
             </span>
@@ -7853,6 +8069,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7860,6 +8077,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content5
             </span>
@@ -7875,6 +8093,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7882,6 +8101,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content6
             </span>
@@ -7897,6 +8117,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7904,6 +8125,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content7
             </span>
@@ -7919,6 +8141,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7926,6 +8149,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content8
             </span>
@@ -7941,6 +8165,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7948,6 +8173,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content9
             </span>
@@ -7963,6 +8189,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7970,6 +8197,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content10
             </span>
@@ -7985,6 +8213,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -7992,6 +8221,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content11
             </span>
@@ -8129,6 +8359,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8136,6 +8367,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content12
             </span>
@@ -8151,6 +8383,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8158,6 +8391,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content13
             </span>
@@ -8173,6 +8407,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8180,6 +8415,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content14
             </span>
@@ -8195,6 +8431,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8202,6 +8439,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content15
             </span>
@@ -8217,6 +8455,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8224,6 +8463,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content16
             </span>
@@ -8239,6 +8479,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8246,6 +8487,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content17
             </span>
@@ -8261,6 +8503,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8268,6 +8511,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content18
             </span>
@@ -8283,6 +8527,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8290,6 +8535,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content19
             </span>
@@ -8305,6 +8551,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
                 class="ant-checkbox ant-wave-target"
               >
                 <input
+                  aria-labelledby="test-id"
                   class="ant-checkbox-input"
                   type="checkbox"
                 />
@@ -8312,6 +8559,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
             </label>
             <span
               class="ant-transfer-list-content-item-text"
+              id="test-id"
             >
               content20
             </span>

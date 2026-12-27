@@ -1,5 +1,6 @@
 import * as React from 'react';
 import DeleteOutlined from '@ant-design/icons/DeleteOutlined';
+import { isReactRenderable, useId } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { KeyWiseTransferItem, TransferSemanticAllType } from '.';
@@ -50,6 +51,8 @@ const ListItem = <RecordType extends KeyWiseTransferItem>(props: ListItemProps<R
   }
 
   const [contextLocale] = useLocale('Transfer', defaultLocale.Transfer);
+  const id = useId();
+  const labelId = !showRemove && isReactRenderable(renderedEl) ? id : undefined;
 
   const liProps: React.HTMLAttributes<HTMLLIElement> = {
     className: classes,
@@ -59,6 +62,7 @@ const ListItem = <RecordType extends KeyWiseTransferItem>(props: ListItemProps<R
 
   const labelNode = (
     <span
+      id={labelId}
       className={clsx(`${prefixCls}-content-item-text`, classNames.itemContent)}
       style={styles.itemContent}
     >
@@ -90,6 +94,7 @@ const ListItem = <RecordType extends KeyWiseTransferItem>(props: ListItemProps<R
     <li {...liProps}>
       <Checkbox
         skipGroup
+        aria-labelledby={labelId}
         className={clsx(`${prefixCls}-checkbox`, classNames.itemIcon)}
         style={styles.itemIcon}
         checked={checked}
