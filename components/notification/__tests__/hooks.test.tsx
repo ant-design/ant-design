@@ -224,6 +224,46 @@ describe('notification.hooks', () => {
     expect(document.querySelector('.ant-notification-notice-close')).toHaveTextContent('Dismiss');
   });
 
+  it('should open with the committed config while a transition is suspended', () => {
+    const pending = new Promise<void>(() => {});
+    const Suspender = ({ suspend }: { suspend: boolean }) => {
+      if (suspend) {
+        throw pending;
+      }
+      return null;
+    };
+    const Demo = ({ suspend = false, ...config }: NotificationConfig & { suspend?: boolean }) => {
+      const [api, holder] = notification.useNotification(config);
+      return (
+        <>
+          {holder}
+          <button type="button" onClick={() => api.open({ title: 'notice', duration: 0 })}>
+            Open
+          </button>
+          <Suspender suspend={suspend} />
+        </>
+      );
+    };
+    const getDemo = (props: React.ComponentProps<typeof Demo>) => (
+      <React.Suspense fallback="loading">
+        <Demo {...props} />
+      </React.Suspense>
+    );
+
+    const { container, rerender } = pureRender(getDemo({ placement: 'topLeft', closeIcon: 'Old' }));
+    act(() => {
+      React.startTransition(() => {
+        rerender(getDemo({ placement: 'bottomRight', closeIcon: 'New', suspend: true }));
+      });
+    });
+    expect(container).not.toHaveTextContent('loading');
+
+    fireEvent.click(container.querySelector('button')!);
+    expect(document.querySelector('.ant-notification-notice-close')).toHaveTextContent('Old');
+    expect(document.querySelector('.ant-notification-topLeft')).toHaveTextContent('notice');
+    expect(document.querySelector('.ant-notification-bottomRight')).toBeNull();
+  });
+
   describe('not break in effect', () => {
     it('basic', () => {
       const Demo = () => {
