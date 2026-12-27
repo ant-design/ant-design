@@ -109,6 +109,31 @@ describe('Modal.hook', () => {
     expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
+  it.each(['confirm', 'info', 'success', 'error', 'warning'] as const)(
+    'defaults undefined disabled props on %s actions inside a disabled Form',
+    (type) => {
+      const onOk = jest.fn();
+      const Demo = () => {
+        const [modal, holder] = Modal.useModal();
+        const open = () => modal[type]({ okButtonProps: { disabled: undefined }, onOk });
+        return (
+          <ConfigProvider modal={{ cancelButtonProps: { disabled: undefined } }}>
+            <Button onClick={open}>Open</Button>
+            <Form disabled>{holder}</Form>
+          </ConfigProvider>
+        );
+      };
+
+      const { getByRole } = render(<Demo />);
+      fireEvent.click(getByRole('button', { name: 'Open' }));
+      if (type === 'confirm') {
+        expect(getByRole('button', { name: 'Cancel' })).toBeEnabled();
+      }
+      fireEvent.click(getByRole('button', { name: 'OK' }));
+      expect(onOk).toHaveBeenCalledTimes(1);
+    },
+  );
+
   it('support falsy button text', async () => {
     jest.useFakeTimers();
 
