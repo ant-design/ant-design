@@ -1,5 +1,6 @@
 import * as React from 'react';
 import type { StackConfig } from '@rc-component/notification';
+import { mergeProps } from '@rc-component/util';
 
 import { isPlainObject } from '../../_util/is';
 
@@ -16,10 +17,10 @@ const useStackConfig = (
       return false;
     }
 
-    return {
-      ...(isPlainObject(defaultStackConfig) ? defaultStackConfig : {}),
-      ...(isPlainObject(mergedStackConfig) ? mergedStackConfig : {}),
-    };
+    return mergeProps(
+      isPlainObject(defaultStackConfig) ? defaultStackConfig : {},
+      isPlainObject(mergedStackConfig) ? mergedStackConfig : {},
+    );
   }, [stackConfig, defaultStackConfig]);
 
 export default useStackConfig;
