@@ -103,7 +103,7 @@ export const Overlay: React.FC<OverlayProps> = (props) => {
       <div className={`${prefixCls}-buttons`}>
         {showCancel && (
           <Button size="small" {...cancelButtonProps} onClick={onInternalCancel}>
-            {cancelText || contextLocale?.cancelText}
+            {isReactRenderable(cancelText) ? cancelText : contextLocale?.cancelText}
           </Button>
         )}
         <ActionButton
@@ -118,7 +118,7 @@ export const Overlay: React.FC<OverlayProps> = (props) => {
           quitOnNullishReturnValue
           emitEvent
         >
-          {okText || contextLocale?.okText}
+          {isReactRenderable(okText) ? okText : contextLocale?.okText}
         </ActionButton>
       </div>
     </div>
