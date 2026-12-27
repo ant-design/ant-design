@@ -8,7 +8,7 @@ import type {
   NotificationAPI,
   NotificationConfig as RcNotificationConfig,
 } from '@rc-component/notification';
-import { isReactRenderable } from '@rc-component/util';
+import { isReactRenderable, useEvent } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { computeClosable, pickClosable } from '../_util/hooks';
@@ -156,6 +156,10 @@ export function useInternalNotification(
 ): readonly [NotificationInstance, React.ReactElement] {
   const holderRef = React.useRef<HolderRef>(null);
   const warning = devUseWarning('Notification');
+
+  // Read the latest config on open, so that an inline config object does not change the api
+  const getNotificationConfig = useEvent(() => notificationConfig);
+
   // ================================ API ================================
   const wrapAPI = React.useMemo<NotificationInstance>(() => {
     // Wrap with notification content
@@ -173,6 +177,7 @@ export function useInternalNotification(
 
       const { open: originOpen, prefixCls, notification, closeLabel } = holderRef.current;
       const contextClassName = notification?.className || {};
+      const latestConfig = getNotificationConfig();
 
       const noticePrefixCls = `${prefixCls}-notice`;
       const {
@@ -206,10 +211,10 @@ export function useInternalNotification(
 
       const realCloseIcon = getCloseIcon(
         noticePrefixCls,
-        getCloseIconConfig(closeIcon, notificationConfig, notification),
+        getCloseIconConfig(closeIcon, latestConfig, notification),
       );
       const [rawClosable, mergedCloseIcon, , ariaProps] = computeClosable(
-        pickClosable({ ...(notificationConfig || {}), ...config }),
+        pickClosable({ ...(latestConfig || {}), ...config }),
         pickClosable(notification),
         {
           closable: true,
@@ -234,7 +239,7 @@ export function useInternalNotification(
 
       return originOpen({
         // use placement from props instead of hard-coding "topRight"
-        placement: notificationConfig?.placement ?? DEFAULT_PLACEMENT,
+        placement: latestConfig?.placement ?? DEFAULT_PLACEMENT,
         ...restConfig,
         title: hasTitle ? mergedTitle : null,
         description,
@@ -269,7 +274,7 @@ export function useInternalNotification(
     });
 
     return clone;
-  }, [notificationConfig]);
+  }, []);
 
   // ============================== Return ===============================
   return [

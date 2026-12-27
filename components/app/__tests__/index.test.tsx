@@ -5,7 +5,7 @@ import { SmileOutlined } from '@ant-design/icons';
 import App from '..';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { render, waitFakeTimer } from '../../../tests/utils';
+import { pureRender, render, waitFakeTimer } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import type { NotificationConfig } from '../../notification/interface';
 import type { AppConfig } from '../context';
@@ -126,6 +126,24 @@ describe('App', () => {
 
     expect(config?.message).toStrictEqual({ maxCount: 11, top: 20 });
     expect(config?.notification).toStrictEqual({ maxCount: 30, bottom: 41 });
+  });
+
+  it('should keep the notification instance stable with an inline notification config', () => {
+    const instances = new Set<ReturnType<typeof App.useApp>['notification']>();
+    const Consumer = () => {
+      instances.add(App.useApp().notification);
+      return null;
+    };
+    const Demo = () => (
+      <App notification={{ placement: 'bottomLeft' }}>
+        <Consumer />
+      </App>
+    );
+
+    const { rerender } = pureRender(<Demo />);
+    rerender(<Demo />);
+    rerender(<Demo />);
+    expect(instances.size).toBe(1);
   });
 
   it('should respect notification placement config from props in priority', async () => {

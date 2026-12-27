@@ -6,6 +6,7 @@ import notification from '..';
 import { act, fireEvent, pureRender, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import zhTW from '../../locale/zh_TW';
+import type { NotificationConfig, NotificationInstance } from '../interface';
 
 describe('notification.hooks', () => {
   beforeEach(() => {
@@ -178,6 +179,49 @@ describe('notification.hooks', () => {
     };
 
     pureRender(<Demo />);
+  });
+
+  it('should keep the api stable when the config is an inline object', () => {
+    const Demo = ({ error }: { error: string }) => {
+      const [api, holder] = notification.useNotification({ placement: 'bottomRight' });
+
+      React.useEffect(() => {
+        api.error({ title: error, duration: 0 });
+      }, [api, error]);
+
+      return holder;
+    };
+
+    const { rerender } = pureRender(<Demo error="first" />);
+    rerender(<Demo error="first" />);
+    rerender(<Demo error="first" />);
+    expect(document.querySelectorAll('.ant-notification-notice')).toHaveLength(1);
+
+    rerender(<Demo error="second" />);
+    expect(document.querySelectorAll('.ant-notification-notice')).toHaveLength(2);
+  });
+
+  it('should open with the latest config', () => {
+    let firstApi: NotificationInstance | undefined;
+    const Demo = (config: NotificationConfig) => {
+      const [api, holder] = notification.useNotification(config);
+      firstApi ??= api;
+      return holder;
+    };
+
+    const { rerender } = render(<Demo placement="topLeft" closeIcon={null} />);
+    act(() => {
+      firstApi!.open({ title: 'first', duration: 0 });
+    });
+    expect(document.querySelector('.ant-notification-topLeft')).toHaveTextContent('first');
+    expect(document.querySelector('.ant-notification-notice-close')).toBeNull();
+
+    rerender(<Demo placement="bottomRight" closeIcon="Dismiss" />);
+    act(() => {
+      firstApi!.open({ title: 'second', duration: 0 });
+    });
+    expect(document.querySelector('.ant-notification-bottomRight')).toHaveTextContent('second');
+    expect(document.querySelector('.ant-notification-notice-close')).toHaveTextContent('Dismiss');
   });
 
   describe('not break in effect', () => {
