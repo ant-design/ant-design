@@ -150,6 +150,55 @@ describe('Modal.hook', () => {
     expect(document.body.querySelectorAll('.ant-modal')).toHaveLength(0);
   });
 
+  it('keeps the newer confirmation usable when the older one closes first', async () => {
+    jest.useFakeTimers();
+    try {
+      let first: ReturnType<ModalFunc>;
+      let second: ReturnType<ModalFunc>;
+      const Demo = () => {
+        const [modal, contextHolder] = Modal.useModal();
+        return (
+          <ConfigWarp>
+            <Button
+              onClick={() => {
+                first = modal.confirm({ content: 'First request' });
+                second = modal.confirm({ content: 'Second request' });
+              }}
+            >
+              Open both
+            </Button>
+            {contextHolder}
+          </ConfigWarp>
+        );
+      };
+
+      const { getByText, queryByText } = render(<Demo />);
+      fireEvent.click(getByText('Open both'));
+      await waitFakeTimer();
+      expect(getByText('First request')).toBeInTheDocument();
+      expect(getByText('Second request')).toBeInTheDocument();
+
+      act(() => {
+        first.destroy();
+      });
+      await waitFakeTimer();
+      expect(queryByText('First request')).toBeNull();
+      expect(getByText('Second request')).toBeInTheDocument();
+
+      act(() => {
+        second.update({ content: 'Updated request' });
+      });
+      expect(getByText('Updated request')).toBeInTheDocument();
+      act(() => {
+        second.destroy();
+      });
+      await waitFakeTimer();
+      expect(queryByText('Updated request')).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('destroyFns should reduce when hook modal is closed', async () => {
     jest.useFakeTimers();
 
@@ -337,9 +386,7 @@ describe('Modal.hook', () => {
     const { container } = render(<Demo />);
     fireEvent.click(container.querySelectorAll('.open-hook-modal-btn')[0]);
     expect(document.body.querySelector('.ant-modal-confirm-title')!.textContent).toBe('Bamboo');
-    expect(document.body.querySelector('.ant-modal-confirm-content')!.textContent).toBe(
-      'Little',
-    );
+    expect(document.body.querySelector('.ant-modal-confirm-content')!.textContent).toBe('Little');
   });
 
   it('support update config', () => {
@@ -370,9 +417,7 @@ describe('Modal.hook', () => {
     const { container } = render(<Demo />);
     fireEvent.click(container.querySelector('.open-hook-modal-btn')!);
     expect(document.body.querySelector('.ant-modal-confirm-title')!.textContent).toBe('Bamboo');
-    expect(document.body.querySelector('.ant-modal-confirm-content')!.textContent).toBe(
-      'Little',
-    );
+    expect(document.body.querySelector('.ant-modal-confirm-content')!.textContent).toBe('Little');
   });
 
   it('destroy before render', () => {
