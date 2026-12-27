@@ -440,6 +440,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
 
           // List of props that need to be watched for changes -> if changes are detected in MemoInput -> rerender
           const watchingChildProps = [
+            childProps.id,
             childProps['aria-required'],
             childProps['aria-invalid'],
             childProps['aria-describedby'],

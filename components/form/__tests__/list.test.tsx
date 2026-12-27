@@ -116,6 +116,30 @@ describe('Form.List', () => {
     </Form.Item>
   ));
 
+  it('should keep labels associated with reused inputs after removing a list item', () => {
+    const input = <Input />;
+    const { getByLabelText, getByText } = render(
+      <Form initialValues={{ items: ['first', 'second'] }}>
+        <Form.List name="items">
+          {(fields, { remove }) => (
+            <>
+              {fields.map(({ key, name }) => (
+                <Form.Item key={key} name={name} label={`Item ${name + 1}`}>
+                  {input}
+                </Form.Item>
+              ))}
+              <Button onClick={() => remove(0)}>Remove first</Button>
+            </>
+          )}
+        </Form.List>
+      </Form>,
+    );
+
+    expect(getByLabelText('Item 2')).toHaveValue('second');
+    fireEvent.click(getByText('Remove first'));
+    expect(getByLabelText('Item 1')).toHaveValue('second');
+  });
+
   it('correct onFinish values', async () => {
     async function click(wrapper: ReturnType<typeof render>['container'], className: string) {
       fireEvent.click(wrapper.querySelector(className)!);
