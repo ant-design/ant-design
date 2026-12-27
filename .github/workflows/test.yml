@@ -176,7 +176,7 @@ jobs:
             --reporter text --reporter json-summary --report-dir "$RUNNER_TEMP"
           rm -rf persist-coverage
       - name: Upload coverage to codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         with:
           # use own token to upload coverage reports
           token: ${{ secrets.CODECOV_TOKEN }}
