@@ -61,6 +61,16 @@ describe('TextArea', () => {
     expect(container.querySelector('textarea')).not.toHaveClass('ant-input-rtl');
   });
 
+  it('should not override the direction of the wrapper style in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <TextArea showCount style={{ direction: 'ltr' }} />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-input-affix-wrapper')).toHaveStyle({ direction: 'ltr' });
+    expect(container.querySelector('textarea')).not.toHaveClass('ant-input-rtl');
+  });
+
   it('should auto calculate height according to content length', async () => {
     jest.useFakeTimers();
 
