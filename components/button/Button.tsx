@@ -469,6 +469,7 @@ const InternalCompoundedButton = React.forwardRef<
       >
         {iconNode}
         {contentNode}
+        {compactItemClassnames && <Compact prefixCls={prefixCls} />}
       </a>
     );
   }
