@@ -108,7 +108,7 @@ const QRCode = React.forwardRef<QRCodeRef, QRCodeProps>((props, ref) => {
     level: errorLevel,
     bgColor,
     fgColor: color,
-    style: { width: mergedStyles.root?.width, height: mergedStyles.root?.height },
+    style: { width: style?.width, height: style?.height },
     imageSettings: icon ? imageSettings : undefined,
     marginSize,
     boostLevel,
