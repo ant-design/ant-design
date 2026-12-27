@@ -367,7 +367,7 @@ describe('Image', () => {
 
   describe('placeholder', () => {
     it('supports a list of placeholder nodes while waiting for a source', () => {
-      const { container, rerender } = render(
+      const { container, rerender, getByRole, queryByText } = render(
         <Image
           width={100}
           height={100}
@@ -380,7 +380,8 @@ describe('Image', () => {
       expect(container).toHaveTextContent('0');
       expect(container.querySelector('img')).toBeNull();
       rerender(<Image width={100} height={100} placeholder={{ progress: { percent: 25 } }} />);
-      expect(container).not.toHaveTextContent('Loading preview');
+      expect(getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25');
+      expect(queryByText('0')).toBeNull();
     });
 
     it('should show ReactNode placeholder when src is not provided', () => {
