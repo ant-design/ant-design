@@ -1856,6 +1856,21 @@ describe('Form', () => {
     );
   });
 
+  it('should not wrap the item row in vertical layout', () => {
+    const { container } = render(
+      <Form layout="vertical">
+        <Form.Item label="Text">
+          <Input.TextArea />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('.ant-form-item-row')).toHaveStyle({
+      flexDirection: 'column',
+      flexWrap: 'nowrap',
+    });
+  });
+
   // https://github.com/ant-design/ant-design/issues/51630
   it('should preserve label offset margin in vertical layout', () => {
     const cache = createCache();

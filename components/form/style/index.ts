@@ -549,6 +549,7 @@ const genVerticalStyle: GenerateStyle<FormToken, CSSObject> = (token) => {
     [`${formItemCls}-vertical`]: {
       [`${formItemCls}-row`]: {
         flexDirection: 'column',
+        flexWrap: 'nowrap',
       },
 
       [`${formItemCls}-label > label`]: {
