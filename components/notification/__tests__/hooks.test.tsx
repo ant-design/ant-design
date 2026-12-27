@@ -209,7 +209,7 @@ describe('notification.hooks', () => {
       return holder;
     };
 
-    const { rerender } = render(<Demo placement="topLeft" closeIcon={null} />);
+    const { rerender } = pureRender(<Demo placement="topLeft" closeIcon={null} />);
     act(() => {
       firstApi!.open({ title: 'first', duration: 0 });
     });
