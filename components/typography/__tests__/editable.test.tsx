@@ -92,6 +92,31 @@ describe('Typography.Editable', () => {
     expect(container.querySelector('.ant-typography-edit')).toBeTruthy();
   });
 
+  it('should update the edit button when the editable config changes', () => {
+    const onStartA = jest.fn();
+    const onStartB = jest.fn();
+    const renderDemo = (name: string, onStart: () => void) => (
+      <Base
+        component="p"
+        editable={{ icon: <span className={`icon-${name}`} />, tooltip: name, onStart }}
+      >
+        test
+      </Base>
+    );
+
+    const { container, rerender } = render(renderDemo('a', onStartA));
+    rerender(renderDemo('b', onStartB));
+
+    const editBtn = container.querySelector('.ant-typography-edit')!;
+    expect(editBtn).toHaveAttribute('aria-label', 'b');
+    expect(container.querySelector('.icon-a')).toBeFalsy();
+    expect(container.querySelector('.icon-b')).toBeTruthy();
+
+    fireEvent.click(editBtn);
+    expect(onStartA).not.toHaveBeenCalled();
+    expect(onStartB).toHaveBeenCalledTimes(1);
+  });
+
   it('does not expose the default edit icon as a second button', () => {
     const { getAllByRole } = render(
       <Base component="p" editable>

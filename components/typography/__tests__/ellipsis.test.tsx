@@ -616,6 +616,22 @@ describe('Typography.Ellipsis', () => {
     );
   });
 
+  it('should update suffix when it changes', () => {
+    const { container, rerender } = render(
+      <Base component="p" ellipsis={{ suffix: '--A' }}>
+        test
+      </Base>,
+    );
+    expect(container.textContent).toBe('test--A');
+
+    rerender(
+      <Base component="p" ellipsis={{ suffix: '--B' }}>
+        test
+      </Base>,
+    );
+    expect(container.textContent).toBe('test--B');
+  });
+
   it('js ellipsis should update aria-label with children', () => {
     const { container, rerender } = render(
       <Base component="p" ellipsis={{ expandable: true }}>
