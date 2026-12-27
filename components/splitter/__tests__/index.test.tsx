@@ -1328,7 +1328,7 @@ describe('Splitter', () => {
         root: { background: 'red' },
         panel: { background: 'blue' },
         // dragger: { background: 'green' },
-        dragger: { default: { background: 'green' } },
+        dragger: { default: { background: 'green' }, active: { background: 'yellow' } },
       };
       const customClassNames: SplitterSemanticAllType['classNamesNoString'] = {
         root: 'custom-root',
@@ -1357,6 +1357,7 @@ describe('Splitter', () => {
       fireEvent.mouseDown(dragger!);
       expect(dragger).toHaveClass(customClassNames.dragger?.default as string);
       expect(dragger).toHaveClass(customClassNames.dragger?.active as string);
+      expect(dragger).toHaveStyle(customStyles.dragger?.active as Record<string, string>);
     });
   });
 

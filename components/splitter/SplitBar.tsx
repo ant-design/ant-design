@@ -264,7 +264,7 @@ const SplitBar: React.FC<SplitBarProps> = (props) => {
       )}
 
       <div
-        style={draggerStyle?.default}
+        style={{ ...draggerStyle?.default, ...(active && draggerStyle?.active) }}
         className={clsx(
           `${splitBarPrefixCls}-dragger`,
           {
