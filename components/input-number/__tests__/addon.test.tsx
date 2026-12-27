@@ -2,6 +2,7 @@ import React from 'react';
 
 import InputNumber from '..';
 import { render } from '../../../tests/utils';
+import Button from '../../button';
 
 describe('addon', () => {
   it('disabled status when prefix is active', () => {
@@ -29,5 +30,13 @@ describe('addon', () => {
       <InputNumber size="large" addonBefore="Before" addonAfter="After" />,
     );
     expect(container.querySelectorAll('.ant-space-addon-large')).toHaveLength(2);
+  });
+
+  it('does not pass size to controls inside addons', () => {
+    const { container } = render(
+      <InputNumber size="large" addonBefore={<Button>Before</Button>} addonAfter="After" />,
+    );
+    expect(container.querySelectorAll('.ant-space-addon-large')).toHaveLength(2);
+    expect(container.querySelector('.ant-btn')).not.toHaveClass('ant-btn-lg');
   });
 });
