@@ -12,7 +12,8 @@ import { prepareComponentToken, prepareToken } from './token';
 const genButtonCompactStyle: GenerateStyle<ButtonToken> = (token) => {
   const { antCls, componentCls, lineWidth, calc, colorBgContainer } = token;
 
-  const solidSelector = `${componentCls}-variant-solid:not([disabled])`;
+  // A disabled link has no `disabled` attribute
+  const solidSelector = `${componentCls}-variant-solid:not([disabled]):not(${componentCls}-disabled)`;
   const insetOffset = calc(lineWidth).mul(-1).equal();
 
   const [varName, varRef] = genCssVar(antCls, 'btn');
