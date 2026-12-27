@@ -12,6 +12,7 @@ import {
   waitFakeTimer,
   waitFakeTimer19,
 } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import type { TextAreaProps, TextAreaRef } from '../TextArea';
 
 const { TextArea } = Input;
@@ -40,6 +41,15 @@ describe('TextArea', () => {
 
   afterAll(() => {
     Object.defineProperty(window, 'getComputedStyle', { value: originalGetComputedStyle });
+  });
+
+  it('should support RTL direction', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <TextArea />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('textarea')).toHaveClass('ant-input-rtl');
   });
 
   it('should auto calculate height according to content length', async () => {

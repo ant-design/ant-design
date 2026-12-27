@@ -228,6 +228,7 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
           {
             [`${prefixCls}-sm`]: mergedSize === 'small',
             [`${prefixCls}-lg`]: mergedSize === 'large',
+            [`${prefixCls}-rtl`]: direction === 'rtl',
           },
           hashId,
           mergedClassNames.textarea,
