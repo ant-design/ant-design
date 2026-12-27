@@ -46,6 +46,12 @@ Common props ref：[Common props](/docs/react/common-props)
 <Affix style={{ position: 'absolute', top: y, left: x }}>...</Affix>
 ```
 
+### Methods
+
+| Name             | Description                                | Version |
+| ---------------- | ------------------------------------------ | ------- |
+| updatePosition() | Recalculate the position of Affix manually |         |
+
 ## FAQ
 
 ### When binding container with `target` in Affix, elements sometimes move out of the container. {#faq-target-container}
