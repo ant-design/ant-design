@@ -2048,6 +2048,43 @@ describe('Form', () => {
     await switchStatus('warning', 'error');
   });
 
+  it.each([[[0, '0', '0-fallback-0']], [['a', 'a', 'a-fallback-0']]])(
+    'ErrorList should keep keys unique when %j switch status',
+    async (messages) => {
+      const { container, rerender } = render(<Form.ErrorList errors={messages} />);
+      const getTexts = (status: 'error' | 'warning') =>
+        Array.from(container.querySelectorAll(`[class*="item-explain-${status}"]`)).map(
+          (node) => node.textContent,
+        );
+      const texts = messages.map(String);
+      await waitFakeTimer(100, 20);
+      expect(getTexts('error')).toEqual(texts);
+
+      for (const [prev, next] of [
+        ['error', 'warning'],
+        ['warning', 'error'],
+      ] as const) {
+        rerender(
+          <Form.ErrorList
+            errors={next === 'error' ? messages : undefined}
+            warnings={next === 'warning' ? messages : undefined}
+          />,
+        );
+
+        // The previous list is cleared with a delay, so both exist for a short time
+        await waitFakeTimer(1, 5);
+        expect(getTexts(prev)).toEqual(texts);
+        expect(getTexts(next)).toEqual(texts);
+
+        await waitFakeTimer(100, 20);
+        expect(getTexts(prev)).toEqual([]);
+        expect(getTexts(next)).toEqual(texts);
+      }
+
+      expect(errorSpy).not.toHaveBeenCalled();
+    },
+  );
+
   it('not warning when remove on validate', async () => {
     let rejectFn: (reason?: any) => void = jest.fn();
 

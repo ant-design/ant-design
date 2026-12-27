@@ -27,7 +27,8 @@ function toErrorEntity(
   index = 0,
 ): ErrorEntity {
   return {
-    key: `${prefix}-${isString(error) ? error : index}`,
+    // JSON keeps an index `0` apart from a message '0'
+    key: JSON.stringify([prefix, isString(error) ? error : index]),
     error,
     errorStatus,
   };
@@ -85,13 +86,10 @@ const ErrorList: React.FC<ErrorListProps> = ({
 
   const filledKeyFullKeyList = React.useMemo<ErrorEntity[]>(() => {
     const keysCount: Record<string, number> = {};
-    fullKeyList.forEach(({ key }) => {
-      keysCount[key] = (keysCount[key] || 0) + 1;
+    return fullKeyList.map((entity) => {
+      keysCount[entity.key] = (keysCount[entity.key] || 0) + 1;
+      return { ...entity, key: JSON.stringify([entity.key, keysCount[entity.key]]) };
     });
-    return fullKeyList.map((entity, index) => ({
-      ...entity,
-      key: keysCount[entity.key] > 1 ? `${entity.key}-fallback-${index}` : entity.key,
-    }));
   }, [fullKeyList]);
 
   const helpProps: { id?: string } = {};
