@@ -45,6 +45,7 @@ group:
 | --- | --- | --- | --- | --- | --- |
 | affix | 固定模式 | boolean \| Omit<AffixProps, 'offsetTop' \| 'target' \| 'children'> | true | object: 5.19.0 | × |
 | bounds | 锚点区域边界 | number | 5 |  | × |
+| ~~children~~ | 嵌套的 Anchor.Link 元素。请使用 `items` | ReactNode | - |  | × |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | getContainer | 指定滚动的容器 | () => HTMLElement | () => window |  | × |
 | getCurrentAnchor | 自定义高亮的锚点 | (activeLink: string) => string | - |  | × |

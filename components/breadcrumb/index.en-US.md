@@ -41,6 +41,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | items | The routing stack information of router (>=5.3.0 recommended, use `Breadcrumb.Item` children for older versions) | [ItemType\[\]](#itemtype) | - | 5.3.0 | × |
 | itemRender | Custom item renderer, work with react-router, see [example](#use-with-browserhistory) | (route, params, routes, paths) => ReactNode | - |  | × |
 | params | Routing parameters | object | - |  | × |
+| ~~routes~~ | The routing stack information of router. Please use `items` instead | [ItemType\[\]](#itemtype) | - |  | × |
 | separator | Custom separator | ReactNode | `/` |  | 6.0.0 |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |
 
@@ -52,6 +53,7 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
+| ~~breadcrumbName~~ | Name of the route item. Please use `title` instead | string | - |  |
 | className | The additional css class | string | - |  |
 | dropdownProps | The dropdown props | [Dropdown](/components/dropdown) | - |  |
 | href | Target of hyperlink. Can not work with `path` | string | - |  |
