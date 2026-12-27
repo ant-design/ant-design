@@ -283,6 +283,9 @@ const InputNumber = React.forwardRef<RcInputNumberRef, InputNumberProps>((props,
 
   const hasLegacyAddon = addonBefore || addonAfter;
 
+  const contextDisabled = React.useContext(DisabledContext);
+  const [variant] = useVariant('inputNumber', props.variant, props.bordered);
+
   // ======================= Warn =======================
   if (process.env.NODE_ENV !== 'production') {
     const typeWarning = devUseWarning('InputNumber');
@@ -321,8 +324,8 @@ const InputNumber = React.forwardRef<RcInputNumberRef, InputNumberProps>((props,
       return (
         <SpaceAddon
           className={clsx(`${prefixCls}-addon`, cssVarCls, hashId)}
-          variant={props.variant}
-          disabled={props.disabled}
+          variant={variant}
+          disabled={props.disabled ?? contextDisabled}
           status={mergedStatus}
         >
           <ContextIsolator form>{node}</ContextIsolator>
