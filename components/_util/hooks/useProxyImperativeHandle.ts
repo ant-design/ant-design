@@ -17,8 +17,8 @@ export const useProxyImperativeHandle = <
 
     return new Proxy(nativeElement, {
       get(obj: any, prop: any) {
-        if ((refObj as any)[prop]) {
-          return (refObj as any)[prop];
+        if (Object.prototype.hasOwnProperty.call(refObj, prop)) {
+          return Reflect.get(refObj, prop);
         }
 
         return Reflect.get(obj, prop);
