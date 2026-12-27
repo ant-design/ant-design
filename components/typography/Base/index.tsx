@@ -629,7 +629,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
               width={ellipsisWidth}
               onEllipsis={onJsEllipsis}
               expanded={expanded}
-              measureDeps={[placement]}
+              measureDeps={[placement, ellipsisConfig.suffix]}
               miscDeps={[
                 copied,
                 expanded,
