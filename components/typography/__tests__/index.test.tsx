@@ -538,6 +538,22 @@ describe('Typography', () => {
         expect(queryByRole('textbox')).not.toBeInTheDocument();
       });
 
+      it.each<[string, React.ReactNode, string]>([
+        ['number', 0, '0'],
+        ['text with a variable', ['Hello ', 'Ant', ' ', 5], 'Hello Ant 5'],
+        ['empty nodes', ['Hello', null, false], 'Hello'],
+      ])('should edit children of %s', (_, children, text) => {
+        const onChange = jest.fn();
+        const { container } = render(<Text editable={{ onChange }}>{children}</Text>);
+
+        fireEvent.click(container.querySelector('.ant-typography-edit')!);
+        expect(container.querySelector('textarea')).toHaveValue(text);
+
+        // Leaving without typing should not clear the text
+        fireEvent.blur(container.querySelector('textarea')!);
+        expect(onChange).toHaveBeenCalledWith(text);
+      });
+
       it('should trigger onEnd when type Enter', () => {
         const onEnd = jest.fn();
         const { container: wrapper } = render(<Paragraph editable={{ onEnd }}>Bamboo</Paragraph>);
