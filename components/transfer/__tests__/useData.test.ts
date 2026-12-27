@@ -5,9 +5,9 @@ import useData from '../hooks/useData';
 describe('Transfer useData', () => {
   it('inserts late records in target order without changing source records', () => {
     type Row = { id: string | number; title: string };
-    const numeric = Object.freeze({ id: 1, title: 'Numeric' });
-    const text = Object.freeze({ id: '1', title: 'Text' });
-    const pending = Object.freeze({ id: 2, title: 'Pending' });
+    const numeric: Row = Object.freeze({ id: 1, title: 'Numeric' });
+    const text: Row = Object.freeze({ id: '1', title: 'Text' });
+    const pending: Row = Object.freeze({ id: 2, title: 'Pending' });
     const rowKey = (row: Row) => row.id;
     const { result, rerender } = renderHook(
       ({ rows, targets }: { rows: Row[]; targets: Row['id'][] }) => useData(rows, rowKey, targets),
