@@ -67,6 +67,7 @@ const genFixedStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
 
         '&:before, &:after': {
           ...sharedShadowStyle,
+          bottom: 0,
           zIndex: `calc(var(--columns-count) * 2 + ${zIndexTableFixed} + 1)`,
         },
 

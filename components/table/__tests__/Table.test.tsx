@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 
 import type { TableProps, TableRef } from '..';
 import Table from '..';
@@ -426,6 +427,26 @@ describe('Table', () => {
     const { container } = render(<Table aria-label="label" data-number="123" />);
     expect(container.querySelector('table')?.getAttribute('aria-label')).toBe('label');
     expect(container.querySelector('.ant-table')?.getAttribute('data-number')).toBe('123');
+  });
+
+  // https://github.com/ant-design/ant-design/issues/56357
+  it('keeps the scroll shadows inside the table container', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Table
+          columns={[{ dataIndex: 'name' }]}
+          dataSource={[{ key: 1, name: 'John' }]}
+          pagination={false}
+        />
+      </StyleProvider>,
+    );
+
+    const css = extractStyle(cache, { plain: true });
+    const rule = css.match(
+      /\.ant-table-container:before,[^{]*\.ant-table-container:after\{([^}]*)\}/,
+    );
+    expect(rule?.[1]).toMatch(/(^|;)bottom:0(;|$)/);
   });
 
   // https://github.com/ant-design/ant-design/issues/44802
