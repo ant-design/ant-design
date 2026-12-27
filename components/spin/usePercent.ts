@@ -12,37 +12,27 @@ export default function usePercent(
   percent?: number | 'auto',
 ): number | undefined {
   const [mockPercent, setMockPercent] = React.useState(0);
-  const mockIntervalRef = React.useRef<ReturnType<typeof setInterval>>(null);
-
   const isAuto = percent === 'auto';
 
   React.useEffect(() => {
-    if (isAuto && spinning) {
-      setMockPercent(0);
-
-      mockIntervalRef.current = setInterval(() => {
-        setMockPercent((prev) => {
-          const restPTG = 100 - prev;
-
-          for (let i = 0; i < STEP_BUCKETS.length; i += 1) {
-            const [limit, stepPtg] = STEP_BUCKETS[i];
-
-            if (prev <= limit) {
-              return prev + restPTG * stepPtg;
-            }
-          }
-
-          return prev;
-        });
-      }, AUTO_INTERVAL);
+    if (!isAuto || !spinning) {
+      return;
     }
 
-    return () => {
-      if (mockIntervalRef.current) {
-        clearInterval(mockIntervalRef.current);
-        mockIntervalRef.current = null;
+    let current = 0;
+    setMockPercent(current);
+
+    const timer = setInterval(() => {
+      const bucket = STEP_BUCKETS.find(([limit]) => current <= limit);
+      if (!bucket) {
+        clearInterval(timer);
+        return;
       }
-    };
+      current += (100 - current) * bucket[1];
+      setMockPercent(current);
+    }, AUTO_INTERVAL);
+
+    return () => clearInterval(timer);
   }, [isAuto, spinning]);
 
   return isAuto ? mockPercent : percent;
