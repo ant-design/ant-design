@@ -760,4 +760,16 @@ describe('Descriptions', () => {
       expect(contentCell.style.color).toBe('green');
     });
   });
+
+  it('should keep classNames.label when classNames.content is the same', () => {
+    const { container } = render(
+      <Descriptions
+        bordered
+        classNames={{ label: 'same-class', content: 'same-class' }}
+        items={[{ key: '1', label: 'Name', children: 'Tom' }]}
+      />,
+    );
+    expect(container.querySelector('th')).toHaveClass('same-class');
+    expect(container.querySelector('td')).toHaveClass('same-class');
+  });
 });
