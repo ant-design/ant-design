@@ -312,6 +312,10 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   };
 
   // ======================== Focus ========================
+  // Tabbing to a later cell would send focus back to the first empty cell.
+  const firstEmptyIndex = valueCells.findIndex((cell) => !cell);
+  const lastTabStop = firstEmptyIndex === -1 ? valueCells.length : firstEmptyIndex;
+
   const onInputFocus = (event: React.FocusEvent<HTMLInputElement>, index: number) => {
     // keep focus on the first empty cell
     for (let i = 0; i < index; i += 1) {
@@ -368,6 +372,7 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
                   inputsRef.current[index] = inputEle;
                 }}
                 index={index}
+                tabIndex={index > lastTabStop ? -1 : undefined}
                 aria-label={inputLocale.otpCell
                   ?.replace(/\$\{index\}/g, String(index + 1))
                   .replace(/\$\{total\}/g, String(length))}

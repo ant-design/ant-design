@@ -1,4 +1,5 @@
 import React from 'react';
+import userEvent from '@testing-library/user-event';
 
 import Input from '..';
 import focusTest from '../../../tests/shared/focusTest';
@@ -347,6 +348,30 @@ describe('Input.OTP', () => {
 
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowLeft' });
     expect(document.activeElement).toEqual(inputList[0]);
+  });
+
+  it('should let Tab leave an empty or partially filled OTP', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const { getAllByRole, getByRole } = render(
+      <>
+        <OTP />
+        <button type="button">Resend</button>
+      </>,
+    );
+    const inputs = getAllByRole('textbox');
+    const resend = getByRole('button');
+
+    await user.tab();
+    expect(inputs[0]).toHaveFocus();
+    await user.tab();
+    expect(resend).toHaveFocus();
+
+    await user.tab({ shift: true });
+    expect(inputs[0]).toHaveFocus();
+    await user.paste('12');
+    expect(inputs[2]).toHaveFocus();
+    await user.tab();
+    expect(resend).toHaveFocus();
   });
 
   it('should not switch to next input when value is empty', () => {

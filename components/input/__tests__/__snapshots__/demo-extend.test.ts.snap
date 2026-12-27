@@ -7403,6 +7403,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 2 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7415,6 +7416,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 3 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7427,6 +7429,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 4 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7439,6 +7442,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 5 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7451,6 +7455,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 6 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7487,6 +7492,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         class="ant-input ant-input-disabled ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         disabled=""
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7500,6 +7506,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         class="ant-input ant-input-disabled ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         disabled=""
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7513,6 +7520,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         class="ant-input ant-input-disabled ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         disabled=""
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7526,6 +7534,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         class="ant-input ant-input-disabled ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         disabled=""
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7539,6 +7548,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         class="ant-input ant-input-disabled ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         disabled=""
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7573,6 +7583,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 2 of 8"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7585,6 +7596,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 3 of 8"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7597,6 +7609,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 4 of 8"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7609,6 +7622,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 5 of 8"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7621,6 +7635,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 6 of 8"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7633,6 +7648,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 7 of 8"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7645,6 +7661,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 8 of 8"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7679,6 +7696,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 2 of 6"
         class="ant-input ant-input-filled ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7691,6 +7709,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 3 of 6"
         class="ant-input ant-input-filled ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7703,6 +7722,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 4 of 6"
         class="ant-input ant-input-filled ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7715,6 +7735,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 5 of 6"
         class="ant-input ant-input-filled ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7727,6 +7748,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 6 of 6"
         class="ant-input ant-input-filled ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7761,6 +7783,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 2 of 6"
         class="ant-input ant-input-outlined ant-otp-input ant-otp-mask-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="password"
         value=""
       />
@@ -7773,6 +7796,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 3 of 6"
         class="ant-input ant-input-outlined ant-otp-input ant-otp-mask-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="password"
         value=""
       />
@@ -7785,6 +7809,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 4 of 6"
         class="ant-input ant-input-outlined ant-otp-input ant-otp-mask-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="password"
         value=""
       />
@@ -7797,6 +7822,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 5 of 6"
         class="ant-input ant-input-outlined ant-otp-input ant-otp-mask-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="password"
         value=""
       />
@@ -7809,6 +7835,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 6 of 6"
         class="ant-input ant-input-outlined ant-otp-input ant-otp-mask-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="password"
         value=""
       />
@@ -7850,6 +7877,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 2 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7869,6 +7897,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 3 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7888,6 +7917,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 4 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7907,6 +7937,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 5 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7926,6 +7957,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 6 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7969,6 +8001,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 2 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -7990,6 +8023,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 3 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -8011,6 +8045,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 4 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -8032,6 +8067,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 5 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -8053,6 +8089,7 @@ exports[`renders components/input/demo/otp.tsx extend context correctly 1`] = `
         aria-label="Character 6 of 6"
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -9974,6 +10011,7 @@ exports[`renders components/input/demo/style-class.tsx extend context correctly 
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
         style="border-color: rgb(110, 140, 251); width: 32px;"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -9992,6 +10030,7 @@ exports[`renders components/input/demo/style-class.tsx extend context correctly 
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
         style="border-color: rgb(110, 140, 251); width: 32px;"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -10010,6 +10049,7 @@ exports[`renders components/input/demo/style-class.tsx extend context correctly 
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
         style="border-color: rgb(110, 140, 251); width: 32px;"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -10028,6 +10068,7 @@ exports[`renders components/input/demo/style-class.tsx extend context correctly 
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
         style="border-color: rgb(110, 140, 251); width: 32px;"
+        tabindex="-1"
         type="text"
         value=""
       />
@@ -10046,6 +10087,7 @@ exports[`renders components/input/demo/style-class.tsx extend context correctly 
         class="ant-input ant-input-outlined ant-otp-input css-var-test-id ant-input-css-var"
         size="1"
         style="border-color: rgb(110, 140, 251); width: 32px;"
+        tabindex="-1"
         type="text"
         value=""
       />
