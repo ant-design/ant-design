@@ -351,8 +351,31 @@ describe('Calendar', () => {
     const elements = Array.from(container.querySelectorAll<HTMLElement>('.ant-select-item-option'));
     const lastIndex = elements.length - 1;
     fireEvent.click(elements[lastIndex]);
-    expect(onValueChange).toHaveBeenCalledWith(value.year(2019).month(2), 'year');
+    expect(onValueChange).toHaveBeenCalledWith(value.year(2019).month(2).date(1), 'year');
   });
+
+  it.each([
+    ['year', '2018-05-20', ['2018-02-10', '2019-05-18'], '2019', '2019-05-18'],
+    ['year', '2019-02-05', ['2018-02-10', '2019-05-18'], '2018', '2018-02-10'],
+    ['month', '2018-04-20', ['2018-02-02', '2018-05-18'], 'May', '2018-05-18'],
+    ['month', '2018-04-01', ['2018-02-02', '2018-05-18'], 'Feb', '2018-02-02'],
+    ['month', '2018-04-10', ['2018-02-02', '2018-05-18'], 'May', '2018-05-10'],
+  ])(
+    'should keep the date in validRange when %s changes from %s in %j to %s',
+    (type, value, range, label, expected) => {
+      const onChange = jest.fn();
+      const { container } = render(
+        <Calendar
+          defaultValue={Dayjs(value)}
+          validRange={[Dayjs(range[0]), Dayjs(range[1])]}
+          onChange={onChange}
+        />,
+      );
+      openSelect(container, `.ant-picker-calendar-${type}-select`);
+      fireEvent.click(container.querySelector(`.ant-select-item-option[title="${label}"]`)!);
+      expect(onChange.mock.calls[0][0].format('YYYY-MM-DD')).toBe(expected);
+    },
+  );
 
   it('onMonthChange should work correctly', () => {
     const start = Dayjs('2018-11-01');

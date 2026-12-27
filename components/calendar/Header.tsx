@@ -156,7 +156,17 @@ export interface CalendarHeaderProps<DateType> {
 }
 
 function CalendarHeader<DateType>(props: CalendarHeaderProps<DateType>) {
-  const { prefixCls, fullscreen, mode, onChange, onModeChange, className, style } = props;
+  const {
+    prefixCls,
+    fullscreen,
+    mode,
+    validRange,
+    generateConfig,
+    onChange,
+    onModeChange,
+    className,
+    style,
+  } = props;
   const divRef = React.useRef<HTMLDivElement>(null!);
 
   const formItemInputContext = useContext(FormItemInputContext);
@@ -175,20 +185,39 @@ function CalendarHeader<DateType>(props: CalendarHeaderProps<DateType>) {
     divRef,
   };
 
+  // The selects only change the year or month, so the day can still be out of `validRange`
+  const limitDay = (date: DateType) => {
+    if (!validRange) {
+      return date;
+    }
+    const { getYear, getMonth, getDate, setDate } = generateConfig;
+    const [startDate, endDate] = validRange;
+    const isSameMonth = (target: DateType) =>
+      getYear(date) === getYear(target) && getMonth(date) === getMonth(target);
+
+    if (isSameMonth(endDate) && getDate(date) > getDate(endDate)) {
+      return setDate(date, getDate(endDate));
+    }
+    if (isSameMonth(startDate) && getDate(date) < getDate(startDate)) {
+      return setDate(date, getDate(startDate));
+    }
+    return date;
+  };
+
   return (
     <div className={clsx(`${prefixCls}-header`, className)} style={style} ref={divRef}>
       <FormItemInputContext.Provider value={mergedFormItemInputContext}>
         <YearSelect
           {...sharedProps}
           onChange={(v) => {
-            onChange(v, 'year');
+            onChange(limitDay(v), 'year');
           }}
         />
         {mode === 'month' && (
           <MonthSelect
             {...sharedProps}
             onChange={(v) => {
-              onChange(v, 'month');
+              onChange(limitDay(v), 'month');
             }}
           />
         )}
