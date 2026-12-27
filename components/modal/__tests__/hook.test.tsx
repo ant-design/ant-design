@@ -5,6 +5,7 @@ import { act, fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
 import type { ConfigProviderProps } from '../../config-provider';
+import Form from '../../form';
 import Input from '../../input';
 import zhCN from '../../locale/zh_CN';
 import type { ModalFunc } from '../confirm';
@@ -86,6 +87,26 @@ describe('Modal.hook', () => {
     expect(document.body.querySelectorAll('Modal')).toHaveLength(0);
 
     jest.useRealTimers();
+  });
+
+  it('keeps confirm actions usable inside a disabled Form', () => {
+    const onCancel = jest.fn();
+    const Demo = () => {
+      const [modal, holder] = Modal.useModal();
+      return (
+        <>
+          <Button onClick={() => modal.confirm({ content: <Input />, onCancel })}>Open</Button>
+          <Form disabled>{holder}</Form>
+        </>
+      );
+    };
+
+    const { getByRole } = render(<Demo />);
+    fireEvent.click(getByRole('button', { name: 'Open' }));
+    expect(getByRole('textbox')).toBeDisabled();
+    expect(getByRole('button', { name: 'OK' })).toBeEnabled();
+    fireEvent.click(getByRole('button', { name: 'Cancel' }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
   it('support falsy button text', async () => {

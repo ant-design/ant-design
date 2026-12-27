@@ -295,8 +295,12 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
           <ConfirmContent
             {...props}
             confirmPrefixCls={confirmPrefixCls}
-            okButtonProps={{ ...contextOkButtonProps, ...okButtonProps }}
-            cancelButtonProps={{ ...contextCancelButtonProps, ...cancelButtonProps }}
+            okButtonProps={{ disabled: false, ...contextOkButtonProps, ...okButtonProps }}
+            cancelButtonProps={{
+              disabled: false,
+              ...contextCancelButtonProps,
+              ...cancelButtonProps,
+            }}
             contentClassName={mergedClassNames.body}
             contentStyle={mergedStyles.body}
           />
