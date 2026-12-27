@@ -97,6 +97,48 @@ describe('Splitter', () => {
     expect(container.querySelector('.ant-splitter-bar')).toBeTruthy();
   });
 
+  it.each<[string, (showMenu: boolean) => React.ReactNode]>([
+    [
+      'panels with key',
+      (showMenu) => [
+        showMenu && (
+          <Splitter.Panel key="menu">
+            <input aria-label="menu" />
+          </Splitter.Panel>
+        ),
+        <Splitter.Panel key="editor">
+          <input aria-label="editor" />
+        </Splitter.Panel>,
+      ],
+    ],
+    [
+      'panels without key in a fragment',
+      (showMenu) => (
+        <>
+          {showMenu && (
+            <Splitter.Panel>
+              <input aria-label="menu" />
+            </Splitter.Panel>
+          )}
+          <Splitter.Panel>
+            <input aria-label="editor" />
+          </Splitter.Panel>
+        </>
+      ),
+    ],
+  ])('should keep the content of a panel when another one is removed: %s', (_, getPanels) => {
+    const { getByLabelText, rerender } = render(<Splitter>{getPanels(true)}</Splitter>);
+    const editor = getByLabelText('editor');
+    fireEvent.change(editor, { target: { value: 'typed text' } });
+
+    rerender(<Splitter>{getPanels(false)}</Splitter>);
+    expect(getByLabelText('editor')).toBe(editor);
+
+    rerender(<Splitter>{getPanels(true)}</Splitter>);
+    expect(getByLabelText('editor')).toBe(editor);
+    expect(editor).toHaveValue('typed text');
+  });
+
   it('should correct render panel size', async () => {
     const { container } = render(<SplitterDemo items={[{ size: 20 }, { size: '45%' }, {}]} />);
 

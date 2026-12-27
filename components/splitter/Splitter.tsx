@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 import React, { useState } from 'react';
 import ResizeObserver from '@rc-component/resize-observer';
 import { useEvent } from '@rc-component/util';
@@ -287,7 +286,7 @@ const InternalSplitter = (
           }
 
           return (
-            <React.Fragment key={`split-panel-${idx}`}>
+            <React.Fragment key={item.panelKey}>
               {panel}
               {splitBar}
             </React.Fragment>
