@@ -42,6 +42,7 @@ title: 介绍
 - [antizer (ClojureScript)](https://github.com/priornix/antizer)（社区实现）
 - [AtomUI - Ant Design of Avalonia/.NET](https://github.com/atomui/atomui)（社区实现）
 - [Ant Design for Svelte](https://woodger.org/zh/ant-design)（社区实现）
+- [Rune-Antd-Kit - Ant Design for Rust](https://github.com/GrenAnHao/rune-antd-kit)（社区实现）
 
 ## 谁在使用 {#whos-using-ant-design}
 

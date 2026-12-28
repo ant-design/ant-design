@@ -42,6 +42,7 @@ We provide comprehensive design guidelines, best practices, resources, and tools
 - [antizer (ClojureScript)](https://github.com/priornix/antizer) (community implementation)
 - [AtomUI - Ant Design of Avalonia/.NET](https://github.com/atomui/atomui) (community implementation)
 - [Ant Design for Svelte](https://woodger.org/ant-design) (community implementation)
+- [Rune-Antd-Kit - Ant Design for Rust](https://github.com/GrenAnHao/rune-antd-kit) (community implementation)
 
 ## Who's using Ant Design
 
