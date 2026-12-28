@@ -79,6 +79,28 @@ describe('Slider.Tooltip', () => {
     expect(tooltipProps().open).toBeFalsy();
   });
 
+  it('tooltip should not display when formatter returns null', async () => {
+    const formatter = (value?: number) => (value === 30 ? null : value);
+
+    const { container: container1, rerender } = render(
+      <Slider value={30} tooltip={{ formatter }} />,
+    );
+    const { container: container2 } = render(
+      <Slider range defaultValue={[30, 60]} tooltip={{ formatter }} />,
+    );
+
+    fireEvent.mouseEnter(container1.querySelector('.ant-slider-handle')!);
+    fireEvent.mouseEnter(container2.querySelector('.ant-slider-handle')!);
+    await waitFakeTimer();
+    expect(container1.querySelector('.ant-tooltip-open')).toBeFalsy();
+    expect(container2.querySelector('.ant-tooltip-open')).toBeFalsy();
+
+    // Still displays when the formatter returns content
+    rerender(<Slider value={60} tooltip={{ formatter }} />);
+    await waitFakeTimer();
+    expect(container1.querySelector('.ant-tooltip-open')).toBeTruthy();
+  });
+
   it('tooltip should not display when formatter is null or open is false', async () => {
     // https://github.com/ant-design/ant-design/issues/48668
     const { container: container1 } = render(

@@ -33,15 +33,13 @@ jobs:
 
   check-changelog:
     permissions:
-      pull-requests: write  # for actions-cool/pr-check-fill to create or update PR comments
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
-      - name: check fill
-        uses: actions-cool/pr-check-fill@18b3dfd7f633f77b28f31b0a89ec9e8996fdbf5c
-        with:
-          filter-start: '|'
-          require-include: '🇺🇸 English, 🇨🇳 Chinese, 🇺🇸 英文, 🇨🇳 中文'
-          comment-body: |
+      - name: Check changelog entries
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        env:
+          REMINDER: |
             - 🚨 @${{ github.event.pull_request.user.login }}, Please fill changelog in PR content
               > - Read [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) like a cat tracks a laser pointer.
               > - Describe the impact of the changes on developers, not the solution approach.
@@ -53,4 +51,24 @@ jobs:
               > - 可参考：https://ant.design/changelog-cn
 
             ![](https://github.com/ant-design/ant-design/assets/507615/14c767db-e40f-42a1-9aab-553037eb1ab6)
-          skip-title-start: 'docs, chore, test, ci'
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const issue = { ...context.repo, issue_number: pr.number };
+            const marker = '<!-- Created by actions-cool/pr-check-fill. Do not remove. -->';
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              ...issue, per_page: 100,
+            });
+            const reminders = comments.filter(comment =>
+              comment.user?.login === 'github-actions[bot]' && comment.body?.endsWith(marker)
+            );
+
+            const skip = /^(docs|chore|test|ci)/.test(pr.title);
+            const emptyRow = /^\|[\s|]*(🇺🇸 English|🇨🇳 Chinese|🇺🇸 英文|🇨🇳 中文)[\s|]*$/;
+            const missing = !skip && (pr.body ?? '').split(/\r?\n/).some(line => emptyRow.test(line));
+            if (missing && !reminders.length) {
+              await github.rest.issues.createComment({ ...issue, body: process.env.REMINDER + marker });
+              core.setFailed('Please fill in the changelog in the PR description.');
+            } else if (!missing && reminders.length === 1) {
+              await github.rest.issues.deleteComment({ ...context.repo, comment_id: reminders[0].id });
+            }

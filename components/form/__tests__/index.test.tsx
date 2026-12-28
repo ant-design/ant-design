@@ -1,5 +1,6 @@
 import type { ChangeEventHandler } from 'react';
 import React, { version as ReactVersion, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertFilled } from '@ant-design/icons';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { clsx } from 'clsx';
@@ -639,6 +640,166 @@ describe('Form', () => {
   });
 
   describe('scrollToFirstError', () => {
+    // https://github.com/ant-design/ant-design/issues/30055
+    it('should scroll to the first invalid field in DOM order after replacing a field', async () => {
+      const onFinishFailed = jest.fn();
+      const renderForm = (first: string) => (
+        <Form scrollToFirstError={{ focus: true }} onFinishFailed={onFinishFailed}>
+          {[first, 'second'].map((name) => (
+            <Form.Item key={name} name={name} rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          ))}
+        </Form>
+      );
+
+      const { container, rerender } = render(renderForm('first'));
+      rerender(renderForm('third'));
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(onFinishFailed.mock.calls[0][0].errorFields).toMatchObject([
+        { name: ['second'] },
+        { name: ['third'] },
+      ]);
+      const firstInput = container.querySelector('input');
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(firstInput, expect.any(Object));
+      expect(firstInput).toHaveFocus();
+    });
+
+    it('should skip invalid fields without a DOM node', async () => {
+      const NoInput = () => null;
+      const { container } = render(
+        <Form scrollToFirstError>
+          <Form.Item name="missing" rules={[{ required: true }]}>
+            <NoInput />
+          </Form.Item>
+          <Form.Item name="visible" rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+        </Form>,
+      );
+
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(
+        container.querySelector('input'),
+        expect.any(Object),
+      );
+    });
+
+    it.each(['hidden', 'collapse'] as const)(
+      'should skip visibility: %s and hidden items without checkVisibility',
+      async (visibility) => {
+        const renderForm = (insert: boolean) => (
+          <Form scrollToFirstError={{ focus: true }}>
+            {insert && (
+              <Form.Item name="inserted" hidden rules={[{ required: true }]}>
+                <input />
+              </Form.Item>
+            )}
+            <Form.Item name="hidden" style={{ visibility }} rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+            <Form.Item name="visible" rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          </Form>
+        );
+
+        const { container, rerender } = render(renderForm(false));
+        rerender(renderForm(true));
+        const visible = container.querySelector('#visible')!;
+        // Both controls occupy space even though only one is visible.
+        [container.querySelector('#hidden')!, visible].forEach((node) => {
+          Object.defineProperty(node, 'checkVisibility', { value: undefined });
+          Object.defineProperty(node, 'offsetParent', { value: container });
+        });
+
+        fireEvent.submit(container.querySelector('form')!);
+        await waitFakeTimer();
+
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(scrollIntoView).toHaveBeenCalledWith(visible, expect.any(Object));
+        expect(visible).toHaveFocus();
+      },
+    );
+
+    it('should fall back to DOM order when all invalid fields are hidden', async () => {
+      const onFinishFailed = jest.fn();
+      const renderForm = (showHidden: boolean) => (
+        <Form scrollToFirstError onFinishFailed={onFinishFailed}>
+          {showHidden && (
+            <Form.Item name="hidden" hidden rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          )}
+          <Form.Item name="existing" hidden rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+        </Form>
+      );
+
+      const { container, rerender } = render(renderForm(false));
+      rerender(renderForm(true));
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(onFinishFailed.mock.calls[0][0].errorFields).toMatchObject([
+        { name: ['existing'] },
+        { name: ['hidden'] },
+      ]);
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(
+        container.querySelector('#hidden'),
+        expect.any(Object),
+      );
+    });
+
+    it.each([
+      {
+        target: 'a detached container',
+        createHolder: () => document.createElement('div'),
+        expected: 'local',
+      },
+      {
+        // Nodes in different documents have no shared DOM order, so keep the first candidate.
+        target: 'another document',
+        createHolder: () => document.implementation.createHTMLDocument().body,
+        expected: 'portal',
+      },
+    ])(
+      'should scroll to the $expected field when the first error is in $target',
+      async ({ createHolder, expected }) => {
+        const holder = createHolder();
+        const { container } = render(
+          <Form scrollToFirstError>
+            {createPortal(
+              <Form.Item name="portal" rules={[{ required: true }]}>
+                <input />
+              </Form.Item>,
+              holder,
+            )}
+            <Form.Item name="local" rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          </Form>,
+        );
+
+        fireEvent.submit(container.querySelector('form')!);
+        await waitFakeTimer();
+
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(scrollIntoView).toHaveBeenCalledWith(
+          expect.objectContaining({ id: expected }),
+          expect.any(Object),
+        );
+      },
+    );
+
     it('should work with scrollToFirstError', async () => {
       const onFinishFailed = jest.fn();
 

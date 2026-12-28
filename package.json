@@ -1,6 +1,6 @@
 {
   "name": "antd",
-  "version": "6.7.4",
+  "version": "6.7.5",
   "description": "An enterprise-class UI design language and React components implementation",
   "license": "MIT",
   "funding": {
@@ -184,6 +184,7 @@
     "@inquirer/prompts": "^10.0.0",
     "@jest/test-sequencer": "30.5.2",
     "@madccc/duplicate-package-checker-webpack-plugin": "^1.0.0",
+    "@mermaid-js/plugin-html-labels": "^13.0.0",
     "@microflash/rehype-figure": "^2.1.4",
     "@npmcli/run-script": "^11.0.0",
     "@octokit/rest": "^22.0.1",
@@ -278,7 +279,7 @@
     "lodash": "^4.18.1",
     "lunar-typescript": "^1.8.6",
     "lz-string": "^1.5.0",
-    "mermaid": "^12.0.0",
+    "mermaid": "^13.0.0",
     "minimist": "^1.2.8",
     "mockdate": "^3.0.5",
     "motion": "^15.0.0",
