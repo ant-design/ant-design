@@ -108,6 +108,15 @@ describe('Result', () => {
     expect(container2.querySelectorAll('.ant-result-icon')).toHaveLength(0);
   });
 
+  it('should hide exception icon by setting icon to false or null', () => {
+    (['403', '404', '500'] as const).forEach((status) => {
+      ([null, false] as const).forEach((icon) => {
+        const { container } = render(<Result status={status} icon={icon} />);
+        expect(container.querySelectorAll('.ant-result-icon')).toHaveLength(0);
+      });
+    });
+  });
+
   it('should pass data-* attributes to root element', () => {
     const { getByTestId } = render(
       <Result status="success" title="Success" data-testid="my-result" data-track-id="track-123" />,
