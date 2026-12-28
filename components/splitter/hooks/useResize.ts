@@ -143,6 +143,11 @@ export default function useResize(
 
       const limitStart = Math.max(currentSizeMin, totalSize - targetSizeMax);
       const limitEnd = Math.min(currentSizeMax, totalSize - targetSizeMin);
+
+      if (limitStart > limitEnd) {
+        return currentSizes;
+      }
+
       const halfOffset = targetSizeMin || (limitEnd - limitStart) / 2;
 
       const targetCacheCollapsedSize = cacheCollapsedSizeRef.current[index];
@@ -159,8 +164,9 @@ export default function useResize(
         currentSizes[targetIndex] = targetCacheCollapsedSize;
         currentSizes[currentIndex] = currentCacheCollapsedSize;
       } else {
-        currentSizes[currentIndex] -= halfOffset;
-        currentSizes[targetIndex] += halfOffset;
+        const nextCurrentSize = Math.min(limitEnd, Math.max(limitStart, totalSize - halfOffset));
+        currentSizes[currentIndex] = nextCurrentSize;
+        currentSizes[targetIndex] = totalSize - nextCurrentSize;
       }
     }
 
