@@ -58,7 +58,7 @@ Find more APIs in react-slick [documentation](https://react-slick.neostack.com/d
 | goTo(slideNumber, dontAnimate) | Go to slide index, if dontAnimate=true, it happens without animation | (slide: number, dontAnimate?: boolean) |  |
 | next() | Change current slide to next slide | - |  |
 | prev() | Change current slide to previous slide | - |  |
-| autoPlay(playType) | Restart the autoplay timer according to the given type (`update`, `leave` or `blur`); it takes no effect if the current autoplaying state does not allow resuming | (playType?: 'update' \| 'leave' \| 'blur') | 6.7.3 |
+| autoPlay(playType) | Restart the autoplay timer; without `playType` the timer restarts unconditionally, while the named types (`update`, `leave` or `blur`) only restart when the paused / hovered / focused autoplaying state allows resuming. `playType` is available since 4.17.3 | (playType?: 'update' \| 'leave' \| 'blur') | 4.8.3 |
 | nativeElement | Returns the DOM node of the Carousel | HTMLDivElement |  |
 
 ## Design Token
