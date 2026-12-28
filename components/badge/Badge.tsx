@@ -244,7 +244,7 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>((props, ref) => {
       <span
         ref={ref}
         {...restProps}
-        title={title || undefined}
+        title={typeof title === 'string' ? title : undefined}
         className={badgeClassName}
         style={{ ...offsetStyle, ...mergedStyles.root }}
       >

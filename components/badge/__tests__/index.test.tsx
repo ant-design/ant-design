@@ -331,4 +331,9 @@ describe('Badge', () => {
     const { container } = render(<Badge status="success" text="Online" title="Last seen" />);
     expect(container.querySelector('.ant-badge')).toHaveAttribute('title', 'Last seen');
   });
+
+  it('should keep an empty title on a status badge', () => {
+    const { container } = render(<Badge status="success" text="Online" title="" />);
+    expect(container.querySelector('.ant-badge')).toHaveAttribute('title', '');
+  });
 });
