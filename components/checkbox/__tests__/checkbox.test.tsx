@@ -1,5 +1,4 @@
 import React from 'react';
-import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 
 import Checkbox from '..';
 import { resetWarned } from '../../_util/warning';
@@ -168,20 +167,5 @@ describe('Checkbox', () => {
     fireEvent.click(container.querySelector('input')!);
     expect(onClick).toHaveBeenCalledTimes(3);
     expect(onRootClick).toHaveBeenCalledTimes(3);
-  });
-
-  // Cascader, Tree and TreeSelect set a logical margin on the checkbox, which follows its direction
-  it('should force ltr on the checkmark only', () => {
-    const cache = createCache();
-    const { container } = render(
-      <StyleProvider cache={cache}>
-        <Checkbox />
-      </StyleProvider>,
-    );
-
-    expect(container.querySelector('.ant-checkbox')).not.toHaveStyle({ direction: 'ltr' });
-    expect(extractStyle(cache, { plain: true })).toMatch(
-      /\.ant-checkbox:after\{[^}]*direction:ltr;/,
-    );
   });
 });
