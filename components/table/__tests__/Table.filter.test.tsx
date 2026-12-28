@@ -873,6 +873,27 @@ describe('Table.filter', () => {
     await waitFor(() => expect(handleChange).not.toHaveBeenCalled());
   });
 
+  it('keeps the parent filter highlighted while its submenu is open', () => {
+    const { container } = render(createTable());
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    const title = container.querySelector('.ant-dropdown-menu-submenu-title')!;
+    const initialBackground = getComputedStyle(title).backgroundColor;
+
+    fireEvent.mouseEnter(title);
+    refreshTimer();
+    const child = container.querySelector(
+      '.ant-table-filter-dropdown-submenu .ant-dropdown-menu-item',
+    )!;
+    fireEvent.mouseEnter(child);
+    refreshTimer();
+    expect(getComputedStyle(title).backgroundColor).not.toBe(initialBackground);
+
+    fireEvent.mouseLeave(child);
+    fireEvent.mouseEnter(container.querySelector('.ant-dropdown-menu-item')!);
+    refreshTimer();
+    expect(getComputedStyle(title).backgroundColor).toBe(initialBackground);
+  });
+
   it('three levels menu', () => {
     const onChange = jest.fn();
     const filters = [

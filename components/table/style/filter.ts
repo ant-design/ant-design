@@ -162,6 +162,10 @@ const genFilterStyle: GenerateStyle<TableToken> = (token) => {
       // submenu of table filter dropdown
       [`${antCls}-dropdown ${tableFilterDropdownPrefixCls}, ${tableFilterDropdownPrefixCls}-submenu`]:
         {
+          [`${dropdownPrefixCls}-menu-submenu-open > ${dropdownPrefixCls}-menu-submenu-title`]: {
+            backgroundColor: controlItemBgHover,
+          },
+
           // Checkbox
           [`${antCls}-checkbox-wrapper + span`]: {
             paddingInlineStart: paddingXS,
