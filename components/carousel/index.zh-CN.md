@@ -52,6 +52,10 @@ demo:
 
 更多 API 可参考：<https://react-slick.neostack.com/docs/api>
 
+<!-- keep the legacy `#methods` anchor: this section was "Methods" (zh: 方法 {#methods}) before #60424 -->
+
+<a id="methods"></a>
+
 ## Ref
 
 | 名称 | 描述 | 类型 | 版本 |
@@ -59,7 +63,7 @@ demo:
 | goTo(slideNumber, dontAnimate) | 切换到指定面板, dontAnimate = true 时，不使用动画 | (slide: number, dontAnimate?: boolean) |  |
 | next() | 切换到下一面板 | - |  |
 | prev() | 切换到上一面板 | - |  |
-| autoPlay(playType) | 重新启动自动播放计时器；不传 `playType` 时会无条件重启，传入命名类型（`update`、`leave` 或 `blur`）时仅在暂停、悬停、聚焦状态允许恢复时才重启。`playType` 参数自 4.17.3 起支持 | (playType?: 'update' \| 'leave' \| 'blur') | 4.8.3 |
+| autoPlay(playType) | 重新启动自动播放计时器。不传 `playType` 时会无条件重启，传入指定类型（`update`、`leave` 或 `blur`）时仅在当前自动播放状态允许恢复时才重启 | (playType?: 'update' \| 'leave' \| 'blur') | - |
 | nativeElement | 返回 Carousel 的 DOM 节点 | HTMLDivElement |  |
 
 ## 主题变量（Design Token）{#design-token}
