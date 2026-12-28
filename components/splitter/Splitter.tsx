@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import ResizeObserver from '@rc-component/resize-observer';
-import { useEvent } from '@rc-component/util';
+import { useEvent, useLayoutEffect } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useOrientation } from '../_util/hooks';
@@ -143,6 +143,15 @@ const InternalSplitter = (
     }
   });
 
+  // Indexes and cached sizes of the drag are outdated once panels are added, removed or reordered
+  const panelsKey = items.map((item) => item.panelKey).join();
+
+  useLayoutEffect(() => {
+    if (isNumber(movingIndex)) {
+      onInternalResizeEnd();
+    }
+  }, [panelsKey]);
+
   const onInternalCollapse = useEvent((index: number, type: 'start' | 'end') => {
     const nextSizes = onCollapse(index, type);
     onResize?.(nextSizes);
@@ -251,6 +260,8 @@ const InternalSplitter = (
 
             splitBar = (
               <SplitBar
+                // Remount to drop the drag state when panels change
+                key={panelsKey}
                 lazy={lazy}
                 index={idx}
                 active={movingIndex === idx}

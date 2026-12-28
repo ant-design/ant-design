@@ -34,20 +34,26 @@ function getCollapsible(collapsible?: PanelProps['collapsible']): ItemType['coll
  * Convert `children` into `items`.
  * `React.Children.toArray` gives a panel the same key when other panels are added or removed.
  */
-function getItems(children: React.ReactNode, parentKey = ''): ItemType[] {
+function getItems(children: React.ReactNode, parentPath: React.Key[] = []): ItemType[] {
   // eslint-disable-next-line react/no-children-to-array
   return React.Children.toArray(children).flatMap((node) => {
     if (!React.isValidElement<React.PropsWithChildren<PanelProps>>(node)) {
       return [];
     }
 
-    const panelKey = `${parentKey}${node.key}`;
+    const path = [...parentPath, node.key!];
     if (isFragment(node)) {
-      return getItems(node.props.children, panelKey);
+      return getItems(node.props.children, path);
     }
 
     const { collapsible, ...restProps } = node.props;
-    return [{ ...restProps, panelKey, collapsible: getCollapsible(collapsible) }];
+    return [
+      {
+        ...restProps,
+        panelKey: JSON.stringify(path),
+        collapsible: getCollapsible(collapsible),
+      },
+    ];
   });
 }
 

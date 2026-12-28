@@ -139,6 +139,51 @@ describe('Splitter', () => {
     expect(editor).toHaveValue('typed text');
   });
 
+  it('should not mix up the key of a panel in a fragment and a top level one', () => {
+    render(
+      <Splitter>
+        <React.Fragment key="group">
+          <Splitter.Panel>First</Splitter.Panel>
+        </React.Fragment>
+        <Splitter.Panel key="group.0">Second</Splitter.Panel>
+      </Splitter>,
+    );
+
+    expect(errSpy).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['the dragged bar', 0],
+    ['another bar', 1],
+  ])('should end dragging when a panel next to %s is removed', async (_, barIndex) => {
+    const onError = jest.fn();
+    window.addEventListener('error', onError);
+
+    const onResize = jest.fn();
+    const onResizeEnd = jest.fn();
+    const items = ['a', 'b', 'c'].map((key) => <Splitter.Panel key={key}>{key}</Splitter.Panel>);
+    const props: SplitterProps = { onResize, onResizeEnd };
+    const { container, rerender } = render(<Splitter {...props}>{items}</Splitter>);
+    await resizeSplitter();
+
+    fireEvent.mouseDown(container.querySelectorAll('.ant-splitter-bar-dragger')[barIndex]);
+    fireEvent.mouseMove(window, { clientX: 10 });
+    expect(container.querySelector('.ant-splitter-mask')).toBeInTheDocument();
+    onResize.mockReset();
+
+    rerender(<Splitter {...props}>{items.slice(1)}</Splitter>);
+    expect(container.querySelector('.ant-splitter-mask')).not.toBeInTheDocument();
+    expect(onResizeEnd).toHaveBeenCalledTimes(1);
+
+    fireEvent.mouseMove(window, { clientX: 20 });
+    fireEvent.mouseUp(window);
+    expect(onResize).not.toHaveBeenCalled();
+    expect(onResizeEnd).toHaveBeenCalledTimes(1);
+    expect(onError).not.toHaveBeenCalled();
+
+    window.removeEventListener('error', onError);
+  });
+
   it('should correct render panel size', async () => {
     const { container } = render(<SplitterDemo items={[{ size: 20 }, { size: '45%' }, {}]} />);
 
