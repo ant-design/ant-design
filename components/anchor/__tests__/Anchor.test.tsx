@@ -435,6 +435,30 @@ describe('Anchor Render', () => {
     expect(scrollToSpy).toHaveBeenLastCalledWith(0, 600);
   });
 
+  it.each([true, false])(
+    'uses the serialized ID first for a Unicode href (encoded target: %s)',
+    async (hasEncodedTarget) => {
+      const href = '#café';
+      const onChange = jest.fn();
+      const { getByRole, getByText } = render(
+        <>
+          <h1 id="café">Decoded</h1>
+          {hasEncodedTarget && <h1 id="caf%C3%A9">Serialized</h1>}
+          <Anchor onChange={onChange} items={[{ key: 'link', href, title: 'Go' }]} />
+        </>,
+      );
+      getByText('Decoded').getBoundingClientRect = () => new DOMRect(0, 800, 100, 100);
+      if (hasEncodedTarget) {
+        getByText('Serialized').getBoundingClientRect = () => new DOMRect(0, 1400, 100, 100);
+      }
+
+      fireEvent.click(getByRole('link'));
+      await waitFakeTimer(500, 1);
+      expect(scrollToSpy).toHaveBeenLastCalledWith(0, hasEncodedTarget ? 1400 : 800);
+      expect(onChange).toHaveBeenLastCalledWith(href);
+    },
+  );
+
   it('uses the link offset before the global offset when detecting the active link', () => {
     const hash1 = getHashUrl();
     const hash2 = getHashUrl();

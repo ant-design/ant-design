@@ -50,12 +50,16 @@ function getOffsetTop(element: HTMLElement, container: AnchorContainer): number 
 const sharpMatcherRegex = /#([^\t\r\n\f\v]+)$/;
 
 function getTargetElement(link: string) {
-  const id = sharpMatcherRegex.exec(link)?.[1];
-  if (!id) {
+  const fragment = sharpMatcherRegex.exec(link)?.[1];
+  if (!fragment) {
     return null;
   }
 
-  // Native fragment navigation tries the literal ID before decoding it.
+  const url = new URL(document.baseURI);
+  url.hash = `#${fragment}`;
+  const id = url.hash.slice(1);
+
+  // Native fragment navigation tries the serialized ID before decoding it.
   const target = document.getElementById(id);
   if (target || !id.includes('%')) {
     return target;
