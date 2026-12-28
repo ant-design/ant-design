@@ -133,6 +133,32 @@ describe('CheckboxGroup', () => {
     expect(getByRole('checkbox')).not.toBeDisabled();
   });
 
+  it('should keep options disabled when group is disabled even if option.disabled is false', () => {
+    const onChange = jest.fn();
+    const { getByLabelText } = render(
+      <Checkbox.Group
+        disabled
+        options={[{ label: 'Apple', value: 'Apple', disabled: false }]}
+        onChange={onChange}
+      />,
+    );
+
+    const apple = getByLabelText('Apple');
+    expect(apple).toBeDisabled();
+    fireEvent.click(apple);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('should keep options disabled by ConfigProvider even if option.disabled is false', () => {
+    const { getByLabelText } = render(
+      <ConfigProvider componentDisabled>
+        <Checkbox.Group options={[{ label: 'Apple', value: 'Apple', disabled: false }]} />
+      </ConfigProvider>,
+    );
+
+    expect(getByLabelText('Apple')).toBeDisabled();
+  });
+
   it('all children should have a name property', () => {
     const { container } = render(<Checkbox.Group name="checkboxgroup" options={['Yes', 'No']} />);
     Array.from(container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')).forEach(

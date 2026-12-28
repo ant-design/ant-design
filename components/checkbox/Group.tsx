@@ -185,7 +185,7 @@ const CheckboxGroup = React.forwardRef(
             <Checkbox
               prefixCls={prefixCls}
               key={`${typeof option.value}:${String(option.value)}`}
-              disabled={'disabled' in option ? option.disabled : restProps.disabled}
+              disabled={option.disabled || restProps.disabled}
               value={option.value}
               checked={mergedValue.includes(option.value)}
               onChange={option.onChange}
