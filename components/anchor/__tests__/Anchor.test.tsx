@@ -384,6 +384,23 @@ describe('Anchor Render', () => {
     expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
   });
 
+  it('updates the active link when the offset or bounds change without scrolling', () => {
+    const hash = getHashUrl();
+    const { getByText } = render(<h1 id={hash}>Heading</h1>);
+    getByText('Heading').getBoundingClientRect = () => new DOMRect(0, 60, 100, 100);
+    const items = [{ key: hash, href: `#${hash}`, title: 'Section' }];
+    const { getByRole, rerender } = render(<Anchor items={items} offsetTop={10} />);
+    const link = getByRole('link');
+    expect(link).not.toHaveClass('ant-anchor-link-title-active');
+
+    rerender(<Anchor items={items} offsetTop={60} />);
+    expect(link).toHaveClass('ant-anchor-link-title-active');
+    rerender(<Anchor items={items} offsetTop={60} targetOffset={50} />);
+    expect(link).not.toHaveClass('ant-anchor-link-title-active');
+    rerender(<Anchor items={items} offsetTop={60} targetOffset={50} bounds={10} />);
+    expect(link).toHaveClass('ant-anchor-link-title-active');
+  });
+
   it('uses the link offset before the global offset when detecting the active link', () => {
     const hash1 = getHashUrl();
     const hash2 = getHashUrl();
