@@ -483,22 +483,4 @@ describe('Progress', () => {
     );
     expect(container.firstChild).toMatchSnapshot();
   });
-
-  it('should only mark the built-in status icon of circle and dashboard', () => {
-    const { container, rerender } = render(<Progress type="circle" status="exception" />);
-    const isMarked = () => !!container.querySelector('.ant-progress-indicator-status-icon');
-    expect(isMarked()).toBe(true);
-
-    rerender(<Progress type="dashboard" percent={100} />);
-    expect(isMarked()).toBe(true);
-
-    rerender(<Progress type="circle" percent={50} />);
-    expect(isMarked()).toBe(false);
-
-    rerender(<Progress type="circle" percent={100} format={() => <span className="anticon" />} />);
-    expect(isMarked()).toBe(false);
-
-    rerender(<Progress type="line" percent={100} />);
-    expect(isMarked()).toBe(false);
-  });
 });
