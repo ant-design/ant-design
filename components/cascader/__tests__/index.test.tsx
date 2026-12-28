@@ -954,6 +954,25 @@ describe('Cascader', () => {
       errSpy.mockRestore();
     });
 
+    it('does not warn for a spread showCheckedStrategy: undefined', () => {
+      resetWarned();
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(
+        <Cascader
+          options={multipleCheckStrictlyOptions}
+          multiple={{ checkStrictly: true }}
+          {...({ showCheckedStrategy: undefined } as Record<string, unknown>)}
+        />,
+      );
+
+      expect(errSpy).not.toHaveBeenCalledWith(
+        'Warning: [antd: Cascader] `showCheckedStrategy` is ignored when `checkStrictly` is enabled.',
+      );
+
+      errSpy.mockRestore();
+    });
+
     it('legacy top-level checkStrictly still works with multiple', () => {
       const { container } = render(
         <Cascader options={multipleCheckStrictlyOptions} multiple checkStrictly />,
@@ -1127,9 +1146,7 @@ describe('Cascader', () => {
     });
 
     it('legacy top-level checkStrictly still works with multiple', () => {
-      const { container } = render(
-        <CascaderPanel options={panelOptions} multiple checkStrictly />,
-      );
+      const { container } = render(<CascaderPanel options={panelOptions} multiple checkStrictly />);
 
       clickPanelCheckbox(container, 0, 0);
       // Expand `zhejiang` — without conduction, both children stay unchecked.
@@ -1137,6 +1154,25 @@ describe('Cascader', () => {
 
       expect(container.querySelectorAll('.ant-cascader-checkbox-indeterminate')).toHaveLength(0);
       expect(container.querySelectorAll('.ant-cascader-checkbox-checked')).toHaveLength(1);
+    });
+
+    it('warns when showCheckedStrategy is used together with checkStrictly on Panel', () => {
+      resetWarned();
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      render(
+        <CascaderPanel
+          options={panelOptions}
+          multiple={{ checkStrictly: true }}
+          showCheckedStrategy={SHOW_PARENT}
+        />,
+      );
+
+      expect(errSpy).toHaveBeenCalledWith(
+        'Warning: [antd: Cascader] `showCheckedStrategy` is ignored when `checkStrictly` is enabled.',
+      );
+
+      errSpy.mockRestore();
     });
 
     it('multiple={{ checkStrictly: true }} checks parent independently, no conduction to children', () => {

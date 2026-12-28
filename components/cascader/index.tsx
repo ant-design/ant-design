@@ -40,6 +40,7 @@ import { useCompactItemContext } from '../space/CompactContext';
 import useBase from './hooks/useBase';
 import useCheckable from './hooks/useCheckable';
 import useIcons from './hooks/useIcons';
+import useMultiple from './hooks/useMultiple';
 import CascaderPanel from './Panel';
 import useStyle from './style';
 
@@ -141,12 +142,20 @@ const defaultSearchRender: SearchConfig['render'] = (inputValue, path, prefixCls
 
 export type MultipleObject = { checkStrictly?: boolean };
 
+type MultipleFlag<Multiple> = Multiple extends true
+  ? true
+  : Multiple extends false
+    ? false
+    : Multiple extends MultipleObject
+      ? true
+      : boolean;
+
 export interface CascaderProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,
   Multiple extends boolean | MultipleObject = boolean | MultipleObject,
 > extends Omit<
-    RcCascaderProps<OptionType, ValueField, Extract<boolean, Multiple>>,
+    RcCascaderProps<OptionType, ValueField, MultipleFlag<Multiple>>,
     'checkable' | 'classNames' | 'styles' | 'popupRender'
   > {
   multiple?: Multiple;
@@ -161,7 +170,7 @@ export interface CascaderProps<
   bordered?: boolean;
   placement?: SelectCommonPlacement;
   /** @since 6.7.0 */
-  suffix?: RcCascaderProps<OptionType, ValueField, Extract<boolean, Multiple>>['suffix'];
+  suffix?: RcCascaderProps<OptionType, ValueField, MultipleFlag<Multiple>>['suffix'];
   /** @deprecated Please use `suffix` instead. */
   suffixIcon?: React.ReactNode;
   showSearch?:
@@ -249,18 +258,13 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     loadingIcon,
     clearIcon,
     removeIcon,
-    checkStrictly: topCheckStrictly,
     suffix: customSuffix,
     suffixIcon: customSuffixIcon,
     ...restProps
   } = props;
 
   // =================== Multiple ====================
-  const multipleObj = isPlainObject(multiple) ? (multiple as MultipleObject) : undefined;
-  const mergedMultiple = !!multiple;
-  // Explicit `multiple.checkStrictly` takes priority (including `false`),
-  // falling back to the legacy top-level `checkStrictly` for compatibility.
-  const checkStrictly = multipleObj?.checkStrictly ?? topCheckStrictly;
+  const { mergedMultiple, checkStrictly } = useMultiple(props);
   const [locale] = useLocale('global');
 
   const {
@@ -316,13 +320,6 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
       !('showArrow' in props),
       'deprecated',
       '`showArrow` is deprecated which will be removed in next major version. It will be a default behavior, you can hide it by setting `suffix` to null.',
-    );
-
-    // `showCheckedStrategy` is ignored when `checkStrictly` is enabled
-    warning(
-      !(checkStrictly && 'showCheckedStrategy' in props),
-      'usage',
-      '`showCheckedStrategy` is ignored when `checkStrictly` is enabled.',
     );
   }
 

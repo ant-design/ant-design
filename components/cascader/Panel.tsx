@@ -8,12 +8,12 @@ import { useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
-import { isPlainObject } from '../_util/is';
 import useBase from './hooks/useBase';
 import useCheckable from './hooks/useCheckable';
 import useStyle from './style';
 import usePanelStyle from './style/panel';
 import useIcons from './hooks/useIcons';
+import useMultiple from './hooks/useMultiple';
 
 type RcPanelProps = React.ComponentProps<typeof Panel>;
 type RcPanelPickType = Extract<keyof RcPanelProps, keyof RcCascaderProps>;
@@ -43,8 +43,6 @@ function CascaderPanel<
   const {
     prefixCls: customizePrefixCls,
     className,
-    multiple,
-    checkStrictly: topCheckStrictly,
     rootClassName,
     notFoundContent,
     direction,
@@ -86,11 +84,7 @@ function CascaderPanel<
       : renderEmpty?.('Cascader') || <DefaultRenderEmpty componentName="Cascader" />;
 
   // =================== Multiple ====================
-  const multipleObj = isPlainObject(multiple) ? (multiple as MultipleObject) : undefined;
-  const mergedMultiple = !!multiple;
-  // Explicit `multiple.checkStrictly` takes priority (including `false`),
-  // falling back to the legacy top-level `checkStrictly` for compatibility.
-  const checkStrictly = multipleObj?.checkStrictly ?? topCheckStrictly;
+  const { mergedMultiple, checkStrictly } = useMultiple(props);
 
   const checkable = useCheckable(cascaderPrefixCls, mergedMultiple);
 

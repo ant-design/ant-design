@@ -155,6 +155,12 @@ describe('Cascader.typescript', () => {
       onChange: (value: SingleValueType[]) => value,
     };
     expect(panelTyped).toBeTruthy();
+
+    const objectTyped: CascaderProps<BaseOptionType, 'value', MultipleObject> = {
+      multiple: { checkStrictly: false },
+      onChange: (value: SingleValueType[]) => value,
+    };
+    expect(objectTyped).toBeTruthy();
   });
 
   it('semantic callback sees the multiple object type', () => {
@@ -164,7 +170,7 @@ describe('Cascader.typescript', () => {
           multiple: { checkStrictly: true },
           classNames: (info) => {
             const multiple: boolean | MultipleObject | undefined = info.props.multiple;
-            return { root: typeof multiple === "object" ? "object" : "boolean" };
+            return { root: typeof multiple === 'object' ? 'object' : 'boolean' };
           },
         },
       },
