@@ -12,7 +12,13 @@ import { theme as antdTheme, App, ConfigProvider } from 'antd';
 import type { MappingAlgorithm } from 'antd';
 import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
-import { useOutlet, usePrefersColor, useSearchParams, useServerInsertedHTML } from 'dumi';
+import {
+  useLocation,
+  useOutlet,
+  usePrefersColor,
+  useSearchParams,
+  useServerInsertedHTML,
+} from 'dumi';
 
 import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
@@ -41,6 +47,7 @@ const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
 };
 
 const GlobalLayout: React.FC = () => {
+  const location = useLocation();
   const outlet = useOutlet();
   const [searchParams, setSearchParams] = useSearchParams();
   const isMobile = useIsMobile();
@@ -232,7 +239,7 @@ const GlobalLayout: React.FC = () => {
     );
   });
 
-  return (
+  const layout = (
     <DarkContext value={isDark}>
       <StyleProvider
         cache={styleCache}
@@ -251,6 +258,10 @@ const GlobalLayout: React.FC = () => {
       </StyleProvider>
     </DarkContext>
   );
+
+  // Keep prerendered content during hydration only while we're on the same route.
+  const initial = React.useDeferredValue(activeColor ? null : { location, layout });
+  return initial?.location === location ? initial.layout : layout;
 };
 
 export default GlobalLayout;
