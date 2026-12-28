@@ -628,6 +628,7 @@ exports[`renders components/splitter/demo/debug.tsx extend context correctly 1`]
     </div>
     <div
       class="ant-splitter-panel ant-splitter-panel-hidden"
+      inert=""
       style="flex-basis: 0px; flex-grow: 0;"
     >
       <div
@@ -712,6 +713,7 @@ exports[`renders components/splitter/demo/debug.tsx extend context correctly 1`]
     </div>
     <div
       class="ant-splitter-panel ant-splitter-panel-hidden"
+      inert=""
       style="flex-basis: 0px; flex-grow: 0;"
     >
       <div

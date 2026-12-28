@@ -1,7 +1,12 @@
 import React, { forwardRef } from 'react';
 import { clsx } from 'clsx';
 
+import getReactVersion from '../_util/getReactVersionCanDelMe';
 import type { InternalPanelProps, PanelProps } from './interface';
+
+// React 18 forwards `inert` as a string, while React 19 expects a boolean.
+const [reactMajor] = getReactVersion();
+const inertProps = { inert: reactMajor >= 19 ? true : '' } as React.HTMLAttributes<HTMLDivElement>;
 
 export const InternalPanel = forwardRef<
   HTMLDivElement,
@@ -33,6 +38,7 @@ export const InternalPanel = forwardRef<
   return (
     <div
       ref={ref}
+      {...(isCollapsed && inertProps)}
       className={panelClassName}
       style={{
         ...style,
