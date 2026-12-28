@@ -118,7 +118,7 @@ export default () => (
 );
 ```
 
-If your app pins `@ant-design/cssinjs` to `2.1.2`, upgrade it to `~2.2.0` when upgrading to an antd version that depends on `~2.2.0`. With two copies installed, `StyleProvider` and antd may use different React contexts, so `layer` has no effect. Run `npm ls @ant-design/cssinjs` to check which versions are installed.
+Make sure your app and antd share a single copy of `@ant-design/cssinjs`. Otherwise, `StyleProvider` and antd may use different React contexts and ignore the `layer` setting. For example, if antd depends on `~2.2.1` and your app pins `2.1.2` or `2.2.0`, upgrade the app dependency to `~2.2.1` as well. Run `npm ls @ant-design/cssinjs` to check which versions are installed.
 
 antd styles will be encapsulated in `@layer` to lower the priority:
 
