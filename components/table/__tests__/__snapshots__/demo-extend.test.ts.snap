@@ -15867,7 +15867,7 @@ exports[`renders components/table/demo/head.tsx extend context correctly 1`] = `
                               />
                             </div>
                             <li
-                              class="ant-dropdown-menu-submenu ant-dropdown-menu-submenu-vertical"
+                              class="ant-dropdown-menu-submenu ant-dropdown-menu-submenu-vertical ant-table-filter-dropdown-submenu-item"
                               role="none"
                             >
                               <div

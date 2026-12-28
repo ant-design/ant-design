@@ -122,6 +122,7 @@ const renderFilterItems = (options: RenderFilterItemsOptions): Required<MenuProp
       return {
         key: key || index,
         label: filter.text,
+        className: `${prefixCls}-dropdown-submenu-item`,
         popupClassName: `${prefixCls}-dropdown-submenu`,
         children: renderFilterItems({
           ...options,

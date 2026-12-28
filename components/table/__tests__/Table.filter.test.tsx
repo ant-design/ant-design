@@ -6,6 +6,7 @@ import { resetWarned } from '../../_util/warning';
 import { act, fireEvent, render, waitFakeTimer, waitFor } from '../../../tests/utils';
 import Button from '../../button';
 import ConfigProvider from '../../config-provider';
+import Dropdown from '../../dropdown';
 import Input from '../../input';
 import Menu from '../../menu';
 import type { SelectProps } from '../../select';
@@ -874,7 +875,12 @@ describe('Table.filter', () => {
   });
 
   it('keeps the parent filter highlighted while its submenu is open', () => {
-    const { container } = render(createTable());
+    const controlItemBgHover = 'rgb(12, 34, 56)';
+    const { container } = render(
+      <ConfigProvider theme={{ hashed: true, token: { controlItemBgHover } }}>
+        {createTable()}
+      </ConfigProvider>,
+    );
     fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
     const title = container.querySelector('.ant-dropdown-menu-submenu-title')!;
     const initialBackground = getComputedStyle(title).backgroundColor;
@@ -886,9 +892,36 @@ describe('Table.filter', () => {
     )!;
     fireEvent.mouseEnter(child);
     refreshTimer();
-    expect(getComputedStyle(title).backgroundColor).not.toBe(initialBackground);
+    expect(['var(--ant-control-item-bg-hover)', controlItemBgHover]).toContain(
+      getComputedStyle(title).backgroundColor,
+    );
 
     fireEvent.mouseLeave(child);
+    fireEvent.mouseEnter(container.querySelector('.ant-dropdown-menu-item')!);
+    refreshTimer();
+    expect(getComputedStyle(title).backgroundColor).toBe(initialBackground);
+  });
+
+  it.each(['Menu', 'Dropdown'])('does not highlight a custom %s inside a filter', (component) => {
+    const items = [{ key: 'group', label: 'Group', children: [{ key: 'child', label: 'Child' }] }];
+    const filterDropdown =
+      component === 'Menu' ? (
+        <Menu items={items} />
+      ) : (
+        <Dropdown open getPopupContainer={(trigger) => trigger.parentElement!} menu={{ items }}>
+          <Button>Custom filter</Button>
+        </Dropdown>
+      );
+    const { container } = render(createTable({ columns: [{ ...column, filterDropdown }] }));
+    fireEvent.click(container.querySelector('.ant-table-filter-trigger')!);
+    const title = container.querySelector(
+      '.ant-table-filter-dropdown .ant-dropdown-menu-submenu-title',
+    )!;
+    const initialBackground = getComputedStyle(title).backgroundColor;
+
+    fireEvent.mouseEnter(title);
+    refreshTimer();
+    expect(title.parentElement).toHaveClass('ant-dropdown-menu-submenu-open');
     fireEvent.mouseEnter(container.querySelector('.ant-dropdown-menu-item')!);
     refreshTimer();
     expect(getComputedStyle(title).backgroundColor).toBe(initialBackground);
