@@ -54,10 +54,14 @@ export function getOverflowOptions(
       baseOverflow.adjustY = true;
   }
 
-  return {
-    ...baseOverflow,
-    ...overflow,
-  };
+  const resolved: AlignType['overflow'] = { ...baseOverflow };
+  if (overflow.adjustX !== undefined) {
+    resolved.adjustX = overflow.adjustX === 1;
+  }
+  if (overflow.adjustY !== undefined) {
+    resolved.adjustY = overflow.adjustY === 1;
+  }
+  return resolved;
 }
 
 type PlacementType = keyof BuildInPlacements;
