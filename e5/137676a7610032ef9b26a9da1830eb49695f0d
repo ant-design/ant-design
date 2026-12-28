@@ -1,0 +1,33 @@
+.dumi/theme/slots/Header/Navigation.tsx
+  s_c5c99878936d1a::t_bd83ec91fb92cf 71,127
+  s_c5c99878936d1a::t_2fdb611ca3aca1 132
+  s_c5c99878936d1a::t_dc0c4c394af559 78-79
+.dumi/theme/slots/Header/index.tsx
+  s_c5c99878936d1a::t_2fdb611ca3aca1 1,121-122,124-126,133,135-137,220,249,390-400
+  s_c5c99878936d1a::t_6813c0bec2c4bc 53
+  s_c5c99878936d1a::t_bd83ec91fb92cf 28,123,134,221,250,252,254-259,325,333,447-448
+.dumi/theme/common/styles/Responsive.tsx
+  s_c5c99878936d1a::t_6813c0bec2c4bc 16,20-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "e5137676a7610032ef9b26a9da1830eb49695f0d",
+  "prompts": {},
+  "sessions": {
+    "s_c5c99878936d1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc0c-fbcc-7893-aee4-73843425888d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2fdb611ca3aca1": 6,
+    "t_6813c0bec2c4bc": 6,
+    "t_bd83ec91fb92cf": 6,
+    "t_dc0c4c394af559": 6
+  }
+}
