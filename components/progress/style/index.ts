@@ -276,21 +276,21 @@ const genCircleStyle: GenerateStyle<ProgressToken, CSSObject> = (token) => {
 
       // Browsers snap the ring and the icon to the pixel grid separately, so an icon at a fractional
       // offset looks off-center. Resize the icon by up to 1px to leave whole pixels on each side.
-      // `:where` keeps the specificity of the rules above, so custom styles still override these.
       '@supports (top: round(down, 50%, 1px))': {
-        [`&:where(${progressCls}-circle-status-icon) ${progressCls}-indicator`]: {
+        [`&${progressCls}-status-exception ${progressCls}-indicator:has(> ${iconPrefixCls}-close),
+        &${progressCls}-status-success ${progressCls}-indicator:has(> ${iconPrefixCls}-check)`]: {
           insetBlockStart: 'round(down, 50%, 1px)',
           transform: 'translateY(round(up, -50%, 1px))',
 
           // As a block, the icon is not affected by the line height of the indicator
-          [`:where(${iconPrefixCls})`]: {
+          [`> ${iconPrefixCls}`]: {
             display: 'block',
             textAlign: 'inherit',
-          },
 
-          [`:where(${iconPrefixCls} svg)`]: {
-            width: 'calc(100% - round(100% - 1em, 2px))',
-            height: 'auto',
+            svg: {
+              width: 'calc(100% - round(100% - 1em, 2px))',
+              height: 'auto',
+            },
           },
         },
       },

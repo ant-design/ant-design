@@ -62,7 +62,7 @@ exports[`renders components/progress/demo/circle.tsx correctly 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="70"
-    class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+    class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
     role="progressbar"
   >
     <div
@@ -134,7 +134,7 @@ exports[`renders components/progress/demo/circle.tsx correctly 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="100"
-    class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+    class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
     role="progressbar"
   >
     <div
@@ -325,7 +325,7 @@ exports[`renders components/progress/demo/circle-mini.tsx correctly 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="70"
-    class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+    class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
     role="progressbar"
   >
     <div
@@ -397,7 +397,7 @@ exports[`renders components/progress/demo/circle-mini.tsx correctly 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="100"
-    class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+    class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
     role="progressbar"
   >
     <div
@@ -634,7 +634,7 @@ Array [
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-steps ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-steps ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -1912,7 +1912,7 @@ exports[`renders components/progress/demo/gradient-line.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -2155,7 +2155,7 @@ exports[`renders components/progress/demo/gradient-line.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -3801,7 +3801,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-inline-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-inline-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -3849,7 +3849,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -3921,7 +3921,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -3993,7 +3993,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4065,7 +4065,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4137,7 +4137,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4209,7 +4209,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4281,7 +4281,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4353,7 +4353,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4401,7 +4401,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4472,7 +4472,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4543,7 +4543,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4614,7 +4614,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4685,7 +4685,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4756,7 +4756,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4827,7 +4827,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -4905,7 +4905,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="30"
-        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-inline-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-inline-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -4953,7 +4953,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="30"
-        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5025,7 +5025,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="30"
-        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5097,7 +5097,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="30"
-        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5169,7 +5169,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="30"
-        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5241,7 +5241,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="30"
-        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5313,7 +5313,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="30"
-        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5385,7 +5385,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="30"
-        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5457,7 +5457,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="100"
-        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5505,7 +5505,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="100"
-        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5576,7 +5576,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="100"
-        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5647,7 +5647,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="100"
-        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5718,7 +5718,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="100"
-        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5789,7 +5789,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="100"
-        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5860,7 +5860,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="100"
-        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -5931,7 +5931,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="100"
-        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info ant-progress-rtl css-var-test-id"
+        class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info ant-progress-rtl css-var-test-id"
         role="progressbar"
       >
         <div
@@ -6007,7 +6007,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -6079,7 +6079,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="30"
-      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-exception ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -6151,7 +6151,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -6222,7 +6222,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -6293,7 +6293,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -6365,7 +6365,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
@@ -6437,7 +6437,7 @@ exports[`renders components/progress/demo/status-icon.tsx correctly 1`] = `
       aria-valuemax="100"
       aria-valuemin="0"
       aria-valuenow="100"
-      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-circle-status-icon ant-progress-show-info css-var-test-id"
+      class="ant-progress ant-progress-status-success ant-progress-circle ant-progress-show-info css-var-test-id"
       role="progressbar"
     >
       <div
