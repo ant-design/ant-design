@@ -275,7 +275,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
           triggerFileObj = clone;
         }
 
-        triggerChange(triggerFileObj, cloneList, { validUidSet });
+        triggerChange(triggerFileObj, [...cloneList], { validUidSet });
       });
     });
   };
