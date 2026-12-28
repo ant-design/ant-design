@@ -36,7 +36,6 @@ const AnchorLink: React.FC<AnchorLinkProps> = (props) => {
 
   const {
     registerLink,
-    unregisterLink,
     scrollTo,
     onClick,
     activeLink,
@@ -45,12 +44,7 @@ const AnchorLink: React.FC<AnchorLinkProps> = (props) => {
     styles: mergedStyles,
   } = context || {};
 
-  React.useEffect(() => {
-    registerLink?.(href, targetOffset);
-    return () => {
-      unregisterLink?.(href);
-    };
-  }, [href, targetOffset]);
+  React.useEffect(() => registerLink?.(href, targetOffset), [href, targetOffset]);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     onClick?.(e, { title, href });
