@@ -21,9 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 26
+      - name: Check dependency range prefixes
+        if: github.event_name == 'pull_request'
+        # The first parent of the PR merge commit is the target branch.
+        run: node scripts/check-dependency-ranges.mjs HEAD^1
       - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
       - run: ut
       - run: ut lint
