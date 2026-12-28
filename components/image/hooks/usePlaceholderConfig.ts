@@ -6,7 +6,7 @@ import { isPlainObject } from '../../_util/is';
 export function isPlaceholderConfig(
   placeholder: unknown,
 ): placeholder is { progress?: boolean | ImageProgressConfig } {
-  return isPlainObject(placeholder) && !isValidElement(placeholder);
+  return isPlainObject(placeholder) && !Array.isArray(placeholder) && !isValidElement(placeholder);
 }
 
 export default function usePlaceholderConfig(placeholder?: PlaceholderType) {
