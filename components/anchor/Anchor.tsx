@@ -61,17 +61,25 @@ function getTargetElement(link: string) {
 
   // Native fragment navigation tries the serialized ID before decoding it.
   const target = document.getElementById(id);
-  if (target || !id.includes('%')) {
+  if (target) {
     return target;
   }
 
-  try {
-    // A literal percent sign should not prevent other escapes from decoding.
-    const encodedId = id.replace(/%(?![\da-f]{2})/gi, '%25');
-    return document.getElementById(decodeURIComponent(encodedId));
-  } catch {
-    return null;
+  if (id.includes('%')) {
+    try {
+      // A literal percent sign should not prevent other escapes from decoding.
+      const encodedId = id.replace(/%(?![\da-f]{2})/gi, '%25');
+      const decodedTarget = document.getElementById(decodeURIComponent(encodedId));
+      if (decodedTarget) {
+        return decodedTarget;
+      }
+    } catch {
+      // Invalid UTF-8 must not prevent looking up the original fragment.
+    }
   }
+
+  // Preserve existing Anchor links that use a literal, unencoded fragment ID.
+  return fragment !== id ? document.getElementById(fragment) : null;
 }
 
 interface Section {

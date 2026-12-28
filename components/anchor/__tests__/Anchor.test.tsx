@@ -459,6 +459,51 @@ describe('Anchor Render', () => {
     },
   );
 
+  it.each(['café%20x', 'café%FF'])('falls back to the original fragment ID %s', async (id) => {
+    const href = `#${id}`;
+    const onChange = jest.fn();
+    const { getByRole, getByText } = render(
+      <>
+        <h1 id={id}>Original</h1>
+        <Anchor onChange={onChange} items={[{ key: 'link', href, title: 'Go' }]} />
+      </>,
+    );
+
+    const heading = getByText('Original');
+    heading.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+    fireEvent.scroll(window);
+    expect(onChange).toHaveBeenLastCalledWith(href);
+
+    heading.getBoundingClientRect = () => new DOMRect(0, 800, 100, 100);
+    fireEvent.click(getByRole('link'));
+    await waitFakeTimer(500, 1);
+    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
+  });
+
+  it.each([true, false])(
+    'prefers serialized and decoded IDs to the original mixed fragment (serialized target: %s)',
+    async (hasSerializedTarget) => {
+      const href = '#café%20x';
+      const { getByRole, getByText } = render(
+        <>
+          <h1 id="café%20x">Original</h1>
+          <h1 id="café x">Decoded</h1>
+          {hasSerializedTarget && <h1 id="caf%C3%A9%20x">Serialized</h1>}
+          <Anchor items={[{ key: 'link', href, title: 'Go' }]} />
+        </>,
+      );
+      getByText('Original').getBoundingClientRect = () => new DOMRect(0, 600, 100, 100);
+      getByText('Decoded').getBoundingClientRect = () => new DOMRect(0, 800, 100, 100);
+      if (hasSerializedTarget) {
+        getByText('Serialized').getBoundingClientRect = () => new DOMRect(0, 1400, 100, 100);
+      }
+
+      fireEvent.click(getByRole('link'));
+      await waitFakeTimer(500, 1);
+      expect(scrollToSpy).toHaveBeenLastCalledWith(0, hasSerializedTarget ? 1400 : 800);
+    },
+  );
+
   it('uses the link offset before the global offset when detecting the active link', () => {
     const hash1 = getHashUrl();
     const hash2 = getHashUrl();
