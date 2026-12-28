@@ -14,6 +14,7 @@ import type { SplitterProps, SplitterSemanticAllType } from './interface';
 export type ShowCollapsibleIconMode = boolean | 'auto';
 
 export interface SplitBarProps {
+  panelsKey: string;
   index: number;
   active: boolean;
   draggerStyle?: NonNullable<SplitterSemanticAllType['styles']>['dragger'];
@@ -54,6 +55,7 @@ const DOUBLE_CLICK_TIME_GAP = 300;
 
 const SplitBar: React.FC<SplitBarProps> = (props) => {
   const {
+    panelsKey,
     prefixCls,
     rootPrefixCls,
     vertical,
@@ -92,6 +94,12 @@ const SplitBar: React.FC<SplitBarProps> = (props) => {
 
   const constrainedOffsetX = vertical ? 0 : constrainedOffset;
   const constrainedOffsetY = vertical ? constrainedOffset : 0;
+
+  // Drop the drag when panels change
+  useLayoutEffect(() => {
+    setStartPos(null);
+    setConstrainedOffset(0);
+  }, [panelsKey]);
 
   const onMouseDown: React.MouseEventHandler<HTMLDivElement> = (e) => {
     e.stopPropagation();

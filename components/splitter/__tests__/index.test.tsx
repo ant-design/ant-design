@@ -184,6 +184,24 @@ describe('Splitter', () => {
     window.removeEventListener('error', onError);
   });
 
+  it('should keep the focus of a collapse button when a panel is added', async () => {
+    const items = ['a', 'b', 'c'].map((key) => (
+      <Splitter.Panel key={key} collapsible>
+        {key}
+      </Splitter.Panel>
+    ));
+    const { container, rerender } = render(<Splitter>{items.slice(0, 2)}</Splitter>);
+    await resizeSplitter();
+
+    const button = container.querySelector<HTMLElement>('.ant-splitter-bar-collapse-bar-start')!;
+    button.focus();
+    expect(button).toHaveFocus();
+
+    rerender(<Splitter>{items}</Splitter>);
+    expect(container.querySelectorAll('.ant-splitter-panel')).toHaveLength(3);
+    expect(button).toHaveFocus();
+  });
+
   it('should correct render panel size', async () => {
     const { container } = render(<SplitterDemo items={[{ size: 20 }, { size: '45%' }, {}]} />);
 
@@ -294,6 +312,7 @@ describe('Splitter', () => {
 
       const { container } = render(
         <SplitBar
+          panelsKey=""
           index={0}
           active={false}
           prefixCls="ant-splitter"

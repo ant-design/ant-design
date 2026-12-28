@@ -129,6 +129,8 @@ const InternalSplitter = (
     const nextSizes = onOffsetUpdate(index, offset);
 
     if (lazyEnd) {
+      // End the drag first since `onResizeEnd` may change panels
+      onOffsetEnd();
       onResizeEnd?.(nextSizes);
     } else {
       onResize?.(nextSizes);
@@ -260,8 +262,7 @@ const InternalSplitter = (
 
             splitBar = (
               <SplitBar
-                // Remount to drop the drag state when panels change
-                key={panelsKey}
+                panelsKey={panelsKey}
                 lazy={lazy}
                 index={idx}
                 active={movingIndex === idx}
