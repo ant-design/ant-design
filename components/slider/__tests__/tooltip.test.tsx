@@ -79,6 +79,34 @@ describe('Slider.Tooltip', () => {
     expect(tooltipProps().open).toBeFalsy();
   });
 
+  it('range tooltip should follow the handle when formatter returns the same content', async () => {
+    // Each percent of the slider is 10px wide
+    const rectSpy = jest
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function mockRect(this: HTMLElement) {
+        const isHandle = this.classList.contains('ant-slider-handle');
+        return new DOMRect(isHandle ? Number.parseFloat(this.style.left) * 10 : 0, 100, 10, 10);
+      });
+
+    const renderSlider = (value: number[]) => (
+      <Slider range value={value} tooltip={{ formatter: () => 'fixed' }} />
+    );
+    const getTooltipLeft = () =>
+      Number.parseFloat(document.querySelector<HTMLElement>('.ant-tooltip')!.style.left);
+
+    const { container, rerender } = render(renderSlider([10, 90]));
+    fireEvent.focus(container.querySelector('.ant-slider-handle')!);
+    await waitFakeTimer();
+    const originLeft = getTooltipLeft();
+
+    rerender(renderSlider([40, 90]));
+    await waitFakeTimer();
+    const movedLeft = getTooltipLeft();
+    rectSpy.mockRestore();
+
+    expect(movedLeft - originLeft).toBe(300);
+  });
+
   it('tooltip should not display when formatter returns null', async () => {
     const formatter = (value?: number) => (value === 30 ? null : value);
 
