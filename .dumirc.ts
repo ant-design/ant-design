@@ -64,6 +64,12 @@ export default defineConfig({
     // to avoid generate routes for .dumi/pages/index/components/xx
     exclude: [/index\/components\//],
   },
+  themeConfig: {
+    codeHighlight: {
+      light: 'github',
+      dark: 'nightOwl',
+    },
+  },
   ssr:
     process.env.NODE_ENV === 'production'
       ? {
@@ -133,6 +139,28 @@ export default defineConfig({
       crossorigin: 'anonymous',
     })),
   headScripts: [
+    // SSR 输出的是亮色 HTML，在浏览器首次绘制前应用与 useColorPreference 一致的偏好。
+    `
+    (function () {
+      const isColor = val => {
+        return val === 'light' || val === 'dark';
+      };
+      let color = new URLSearchParams(location.search).getAll('theme').find(isColor);
+      if (!color) {
+        try {
+          color = JSON.parse(localStorage.getItem('ant-design-site-theme'));
+        } catch {
+          // 存储不可用或数据无效时跟随系统。
+        }
+      }
+      if (!isColor(color)) {
+        color = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      if (color === 'dark') {
+        document.documentElement.setAttribute('data-antd-initial-dark', '');
+      }
+    })();
+    `,
     `
     (function () {
       // 优先级提高到所有静态资源的前面，语言不对，加载其他静态资源没意义

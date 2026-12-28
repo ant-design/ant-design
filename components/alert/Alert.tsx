@@ -15,6 +15,7 @@ import { isPlainObject } from '../_util/is';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
 import useVariant from '../form/hooks/useVariants';
+import { useLocale } from '../locale';
 import useStyle from './style';
 
 export interface AlertRef {
@@ -224,6 +225,8 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
 
   const prefixCls = getPrefixCls('alert', customizePrefixCls);
 
+  const [contextLocale] = useLocale('global');
+
   const [hashId, cssVarCls] = useStyle(prefixCls);
 
   const {
@@ -331,11 +334,17 @@ const Alert = React.forwardRef<AlertRef, AlertProps>((props, ref) => {
 
   const mergedAriaProps = React.useMemo<React.AriaAttributes>(() => {
     const merged = closable ?? contextClosable;
-    if (isPlainObject(merged)) {
-      return pickAttrs(merged, { data: true, aria: true });
+    const ariaProps: React.AriaAttributes = isPlainObject(merged)
+      ? pickAttrs(merged, { data: true, aria: true })
+      : {};
+    // Only the default icon is named here. A custom close icon or text is named by its content.
+    // `undefined` and `true` are what `CloseIconNode` replaces with the default icon.
+    const isDefaultIcon = mergedCloseIcon === undefined || mergedCloseIcon === true;
+    if (isDefaultIcon && ariaProps['aria-label'] === undefined) {
+      return { ...ariaProps, 'aria-label': contextLocale.close };
     }
-    return {};
-  }, [closable, contextClosable]);
+    return ariaProps;
+  }, [closable, contextClosable, contextLocale, mergedCloseIcon]);
 
   return (
     <CSSMotion

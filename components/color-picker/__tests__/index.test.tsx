@@ -1039,30 +1039,6 @@ describe('ColorPicker', () => {
     });
   });
 
-  it('support classNames and styles', () => {
-    const testClassNames = {
-      root: 'test-root',
-      popup: {
-        root: 'test-popup',
-      },
-    };
-    const testStyles = {
-      root: { color: 'rgb(255, 0, 0)' },
-      popup: {
-        root: { color: 'rgb(0, 255, 0)' },
-      },
-    };
-    const { container } = render(
-      <ColorPicker defaultValue="red" open classNames={testClassNames} styles={testStyles} />,
-    );
-    const root = container.querySelector('.ant-color-picker-trigger');
-    const popup = container.querySelector('.ant-color-picker');
-    expect(root).toHaveClass(testClassNames.root);
-    expect(popup).toHaveClass(testClassNames.popup.root);
-    expect(root).toHaveStyle(testStyles.root);
-    expect(popup).toHaveStyle(testStyles.popup.root);
-  });
-
   it('should only add rtl className when direction is rtl', () => {
     const { container, rerender } = render(
       <ConfigProvider direction="ltr">

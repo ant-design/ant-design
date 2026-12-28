@@ -1,129 +1,54 @@
 import React from 'react';
 
-import { fireEvent, render, sleep } from '../utils';
+import { act, render, waitFor } from '../utils';
 
 type FocusableRef = {
   focus: () => void;
   blur: () => void;
 };
 
-const focusTest = (
-  Component: React.ComponentType<any>,
-  { refFocus = false, blurDelay = 0 } = {},
-) => {
+const focusTest = (Component: React.ComponentType<any>, { refFocus = false } = {}) => {
   describe('focus and blur', () => {
-    let focused = false;
-    let blurred = false;
-    const mockFocus = jest.spyOn(HTMLElement.prototype, 'focus');
-    const mockBlur = jest.spyOn(HTMLElement.prototype, 'blur');
-
-    beforeAll(() => {
-      if (refFocus) {
-        mockFocus.mockImplementation(() => {
-          focused = true;
-        });
-        mockBlur.mockImplementation(() => {
-          blurred = true;
-        });
-      }
-    });
-
-    let containerHtml: HTMLDivElement;
-    beforeEach(() => {
-      containerHtml = document.createElement('div');
-      document.body.appendChild(containerHtml);
-      focused = false;
-      blurred = false;
-    });
-
-    afterAll(() => {
-      mockFocus.mockRestore();
-      mockBlur.mockRestore();
-    });
-
-    afterEach(() => {
-      document.body.removeChild(containerHtml);
-    });
-
     const getElement = (container: HTMLElement): HTMLElement => {
       const element =
         container.querySelector<HTMLElement>('input') ||
         container.querySelector<HTMLElement>('button') ||
         container.querySelector<HTMLElement>('textarea') ||
-        container.querySelector<HTMLElement>('div[tabIndex]');
+        container.querySelector<HTMLElement>('[tabindex]');
 
       expect(element).not.toBeNull();
       return element!;
     };
 
-    if (refFocus) {
-      it('Ref: focus() and onFocus', () => {
-        const onFocus = jest.fn();
-        const ref = React.createRef<FocusableRef>();
-        const { container } = render(
-          <div>
-            <Component onFocus={onFocus} ref={ref} />
-          </div>,
-        );
-        ref.current!.focus();
-        expect(focused).toBeTruthy();
+    it('focuses and blurs the control and fires both callbacks', async () => {
+      const onFocus = jest.fn();
+      const onBlur = jest.fn();
+      const ref = React.createRef<FocusableRef>();
+      const { container } = render(
+        <Component onFocus={onFocus} onBlur={onBlur} ref={refFocus ? ref : undefined} />,
+      );
+      const element = getElement(container);
+      const target = refFocus ? ref.current! : element;
 
-        fireEvent.focus(getElement(container));
-        expect(onFocus).toHaveBeenCalled();
-      });
+      expect(element).not.toHaveFocus();
+      expect(onFocus).not.toHaveBeenCalled();
+      act(() => target.focus());
+      expect(element).toHaveFocus();
+      expect(onFocus).toHaveBeenCalled();
+      expect(onBlur).not.toHaveBeenCalled();
 
-      it('Ref: blur() and onBlur', async () => {
-        jest.useRealTimers();
-        const onBlur = jest.fn();
-        const ref = React.createRef<FocusableRef>();
-        const { container } = render(
-          <div>
-            <Component onBlur={onBlur} ref={ref} />
-          </div>,
-        );
+      act(() => target.blur());
+      expect(element).not.toHaveFocus();
+      await waitFor(() => expect(onBlur).toHaveBeenCalled());
+    });
 
-        ref.current!.blur();
-        expect(blurred).toBeTruthy();
+    it('autoFocus focuses the control on mount', () => {
+      const onFocus = jest.fn();
+      const { container } = render(<Component autoFocus onFocus={onFocus} />);
 
-        fireEvent.blur(getElement(container));
-        await sleep(blurDelay);
-        expect(onBlur).toHaveBeenCalled();
-      });
-
-      it('Ref: autoFocus', () => {
-        const onFocus = jest.fn();
-        const { container } = render(<Component autoFocus onFocus={onFocus} />);
-
-        expect(focused).toBeTruthy();
-
-        fireEvent.focus(getElement(container));
-        expect(onFocus).toHaveBeenCalled();
-      });
-    } else {
-      it('focus() and onFocus', () => {
-        const handleFocus = jest.fn();
-        const { container } = render(<Component onFocus={handleFocus} />);
-        fireEvent.focus(getElement(container));
-        expect(handleFocus).toHaveBeenCalled();
-      });
-
-      it('blur() and onBlur', async () => {
-        jest.useRealTimers();
-        const handleBlur = jest.fn();
-        const { container } = render(<Component onBlur={handleBlur} />);
-        fireEvent.focus(getElement(container));
-        await sleep(0);
-        fireEvent.blur(getElement(container));
-        await sleep(0);
-        expect(handleBlur).toHaveBeenCalled();
-      });
-
-      it('autoFocus', () => {
-        const handleFocus = jest.fn();
-        render(<Component autoFocus onFocus={handleFocus} />);
-        expect(handleFocus).toHaveBeenCalled();
-      });
-    }
+      expect(getElement(container)).toHaveFocus();
+      expect(onFocus).toHaveBeenCalled();
+    });
   });
 };
 

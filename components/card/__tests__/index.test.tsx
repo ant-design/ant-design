@@ -176,6 +176,49 @@ describe('Card', () => {
     expect(onTabChange).toHaveBeenCalledWith('tab2');
   });
 
+  // https://github.com/ant-design/ant-design/issues/59687
+  it('should merge tabProps.className into the tabs className', () => {
+    const { container } = render(
+      <Card tabList={[{ key: 'tab1', label: 'Tab 1' }]} tabProps={{ className: 'custom-tabs' }} />,
+    );
+
+    expect(container.querySelector('.ant-tabs')).toHaveClass('ant-card-head-tabs', 'custom-tabs');
+  });
+
+  it('should render tabProps.tabBarExtraContent', () => {
+    render(
+      <Card
+        tabList={[{ key: 'tab1', label: 'Tab 1' }]}
+        tabProps={{ tabBarExtraContent: 'Tab extra' }}
+      />,
+    );
+
+    expect(screen.getByText('Tab extra')).toBeInTheDocument();
+  });
+
+  it('should prioritize tabBarExtraContent over tabProps.tabBarExtraContent', () => {
+    const renderCard = (tabBarExtraContent?: React.ReactNode) => (
+      <Card
+        tabList={[{ key: 'tab1', label: 'Tab 1' }]}
+        tabBarExtraContent={tabBarExtraContent}
+        tabProps={{ tabBarExtraContent: 'Tab extra' }}
+      />
+    );
+    const { rerender } = render(renderCard('Card extra'));
+
+    expect(screen.getByText('Card extra')).toBeInTheDocument();
+    expect(screen.queryByText('Tab extra')).not.toBeInTheDocument();
+
+    // Only `undefined` falls back to tabProps
+    [null, false, 0].forEach((tabBarExtraContent) => {
+      rerender(renderCard(tabBarExtraContent));
+      expect(screen.queryByText('Tab extra')).not.toBeInTheDocument();
+    });
+
+    rerender(renderCard(undefined));
+    expect(screen.getByText('Tab extra')).toBeInTheDocument();
+  });
+
   it('tab size extend card size', () => {
     const { container: largeContainer } = render(
       <Card

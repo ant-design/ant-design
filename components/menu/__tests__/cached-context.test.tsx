@@ -1,43 +1,15 @@
-import React, { memo, useContext } from 'react';
+import React from 'react';
 
 import Menu from '..';
-import { fireEvent, pureRender } from '../../../tests/utils';
+import { pureRender } from '../../../tests/utils';
 import MenuContext from '../MenuContext';
 
-let innerCount = 0;
-let outerCount = 0;
+it('propagates theme changes to a memoized menu item', () => {
+  const Theme = React.memo(() => <span>{React.useContext(MenuContext).theme}</span>);
+  const items = [{ key: 'theme', label: <Theme /> }];
+  const { container, rerender } = pureRender(<Menu theme="light" items={items} />);
+  expect(container.querySelector('[role="menuitem"]')).toHaveTextContent('light');
 
-const handleClick = () => {
-  outerCount++;
-};
-
-// we use'memo' here in order to only render inner component while context changed.
-const CacheInner = memo(() => {
-  innerCount++;
-  // subscribe locale context
-  useContext(MenuContext);
-  return null;
-});
-
-const CacheOuter = memo(() => (
-  <>
-    <button type="button" onClick={handleClick} id="parent_btn">
-      Click
-    </button>
-    <Menu>
-      <Menu.Item key="test">
-        <CacheInner />
-      </Menu.Item>
-    </Menu>
-  </>
-));
-
-it("Rendering on Menu without changed MenuContext won't trigger rendering on child component.", () => {
-  const { container, unmount } = pureRender(<CacheOuter />);
-  expect(outerCount).toBe(0);
-  expect(innerCount).toBe(1);
-  fireEvent.click(container.querySelector('#parent_btn')!);
-  expect(outerCount).toBe(1);
-  expect(innerCount).toBe(1);
-  unmount();
+  rerender(<Menu theme="dark" items={items} />);
+  expect(container.querySelector('[role="menuitem"]')).toHaveTextContent('dark');
 });

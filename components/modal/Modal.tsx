@@ -173,8 +173,10 @@ const Modal: React.FC<ModalProps> = (props) => {
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
 
+  const mergedCentered = centered ?? contextCentered;
+
   const wrapClassNameExtended = clsx(wrapClassName, {
-    [`${prefixCls}-centered`]: centered ?? contextCentered,
+    [`${prefixCls}-centered`]: mergedCentered,
     [`${prefixCls}-wrap-rtl`]: direction === 'rtl',
   });
 
@@ -224,6 +226,7 @@ const Modal: React.FC<ModalProps> = (props) => {
   const mergedProps: ModalProps = {
     ...props,
     width,
+    centered: mergedCentered,
     panelRef,
     focusTriggerAfterClose: mergedFocusable.focusTriggerAfterClose,
     focusable: mergedFocusable,

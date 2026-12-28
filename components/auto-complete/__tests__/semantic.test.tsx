@@ -1,7 +1,11 @@
 import React from 'react';
 
 import AutoComplete from '..';
+import type { AutoCompleteProps } from '..';
 import { render } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
+import Form from '../../form';
+import Space from '../../space';
 
 describe('AutoComplete.Semantic', () => {
   it('should support classNames and styles', () => {
@@ -93,5 +97,75 @@ describe('AutoComplete.Semantic', () => {
     expect(container.querySelector('.custom-error-root')).toHaveStyle({
       backgroundColor: 'rgb(0, 255, 255)',
     });
+  });
+});
+
+describe('AutoComplete semantic merged props', () => {
+  const semanticProps: Pick<AutoCompleteProps, 'classNames' | 'styles'> = {
+    classNames: ({ props: { size, disabled, status, variant } }) => ({
+      root: `semantic-${size}-${disabled}-${status}-${variant}`,
+    }),
+    styles: ({ props }) => ({ root: { fontSize: props.size === 'large' ? 18 : 12 } }),
+  };
+
+  const getRoot = (container: HTMLElement) => container.querySelector('.ant-select');
+
+  it('passes size, disabled and variant inherited from ConfigProvider to semantic functions', () => {
+    const { container } = render(
+      <ConfigProvider componentSize="large" componentDisabled variant="filled">
+        <AutoComplete {...semanticProps} />
+      </ConfigProvider>,
+    );
+
+    expect(getRoot(container)).toHaveClass(
+      'semantic-large-true-undefined-filled',
+      'ant-select-lg',
+      'ant-select-disabled',
+      'ant-select-filled',
+    );
+    expect(getRoot(container)).toHaveStyle({ fontSize: '18px' });
+  });
+
+  it('passes the status inherited from Form.Item to semantic functions', () => {
+    const { container } = render(
+      <Form.Item validateStatus="error">
+        <AutoComplete {...semanticProps} />
+      </Form.Item>,
+    );
+
+    expect(getRoot(container)?.className).toMatch(/semantic-\S+-error-outlined/);
+    expect(getRoot(container)).toHaveClass('ant-select-status-error');
+  });
+
+  it('passes the size inherited from Space.Compact to semantic functions', () => {
+    const { container } = render(
+      <Space.Compact size="small">
+        <AutoComplete {...semanticProps} />
+      </Space.Compact>,
+    );
+
+    expect(getRoot(container)?.className).toMatch(/semantic-small-/);
+    expect(getRoot(container)).toHaveClass('ant-select-sm');
+  });
+
+  it('prefers its own props over the inherited ones', () => {
+    const { container } = render(
+      <ConfigProvider componentSize="large" componentDisabled variant="filled">
+        <Form.Item validateStatus="error">
+          <Space.Compact size="middle">
+            <AutoComplete
+              {...semanticProps}
+              size="small"
+              disabled={false}
+              status="warning"
+              variant="borderless"
+            />
+          </Space.Compact>
+        </Form.Item>
+      </ConfigProvider>,
+    );
+
+    expect(getRoot(container)).toHaveClass('semantic-small-false-warning-borderless');
+    expect(getRoot(container)).toHaveStyle({ fontSize: '12px' });
   });
 });

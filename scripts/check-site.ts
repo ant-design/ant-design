@@ -64,8 +64,8 @@ describe('site test', () => {
 
         // Handle complex selectors that domparser-rs might not support
         if (selector === '.markdown table') {
-          // Find all .markdown elements and then find tables within them
-          const markdownElements = document.querySelectorAll<HTMLElement>('.markdown');
+          // Hidden React stream chunks outside #root are not visible before JavaScript runs.
+          const markdownElements = document.querySelectorAll<HTMLElement>('#root .markdown');
           const tables: HTMLTableElement[] = [];
           for (const markdown of Array.from(markdownElements)) {
             const tablesInMarkdown = markdown.querySelectorAll<HTMLTableElement>('table');

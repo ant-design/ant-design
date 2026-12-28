@@ -497,16 +497,13 @@ describe('DatePicker', () => {
     ).toBe(60);
   });
 
-  it('allows or prohibits clearing as applicable', async () => {
+  it('updates the clear button and its icon when allowClear changes', () => {
     const somePoint = dayjs('2023-08-01');
-    const { rerender, container } = render(<DatePicker value={somePoint} />);
-    expect(getClearButton()).toBeTruthy();
+    const { rerender, getByTestId, queryByTestId } = render(<DatePicker value={somePoint} />);
+    expect(getClearButton()).toBeInTheDocument();
 
     rerender(<DatePicker value={somePoint} allowClear={false} />);
-    expect(getClearButton()).toBeFalsy();
-
-    rerender(<DatePicker value={somePoint} allowClear={{ clearIcon: <CloseCircleFilled /> }} />);
-    expect(getClearButton()).toBeTruthy();
+    expect(getClearButton()).not.toBeInTheDocument();
 
     rerender(
       <DatePicker
@@ -514,11 +511,11 @@ describe('DatePicker', () => {
         allowClear={{ clearIcon: <div data-testid="custom-clear" /> }}
       />,
     );
-    expect(getClearButton()).toBeTruthy();
-    expect(container.querySelector('[data-testid="custom-clear"]')).toBeTruthy();
+    expect(getClearButton()).toContainElement(getByTestId('custom-clear'));
 
     rerender(<DatePicker value={somePoint} allowClear={{}} />);
-    expect(getClearButton()).toBeTruthy();
+    expect(getClearButton()).toBeInTheDocument();
+    expect(queryByTestId('custom-clear')).not.toBeInTheDocument();
   });
 
   it('suffix', () => {
@@ -571,11 +568,6 @@ describe('DatePicker', () => {
         'Warning: [antd: DatePicker] `suffixIcon` is deprecated. Please use `suffix` instead.',
       );
       errSpy.mockRestore();
-    });
-
-    it('should support suffix prop', () => {
-      const { container } = render(<DatePicker suffix="foobar" />);
-      expect(container.querySelector('.ant-picker-suffix')).toHaveTextContent('foobar');
     });
 
     it('should prefer suffix prop over suffixIcon prop', () => {
@@ -653,33 +645,23 @@ describe('DatePicker', () => {
   });
 
   describe('allowClear', () => {
-    it('should support allowClear prop', () => {
+    it('should update the clear icon when ConfigProvider enables clearing', () => {
       const somePoint = dayjs('2023-08-01');
-      const { container } = render(<DatePicker value={somePoint} allowClear={false} />);
-      expect(getClearButton()).toBeFalsy();
-
-      render(<DatePicker value={somePoint} allowClear={{ clearIcon: <CloseCircleFilled /> }} />, {
-        container,
-      });
-      expect(getClearButton()).toBeTruthy();
-    });
-
-    it('should support allowClear prop in config provider', () => {
-      const somePoint = dayjs('2023-08-01');
-      const { container } = render(
+      const { rerender, getByTestId } = render(
         <ConfigProvider datePicker={{ allowClear: false }}>
           <DatePicker value={somePoint} />
         </ConfigProvider>,
       );
-      expect(getClearButton()).toBeFalsy();
+      expect(getClearButton()).not.toBeInTheDocument();
 
-      render(
-        <ConfigProvider datePicker={{ allowClear: { clearIcon: <CloseCircleFilled /> } }}>
+      rerender(
+        <ConfigProvider
+          datePicker={{ allowClear: { clearIcon: <div data-testid="config-clear" /> } }}
+        >
           <DatePicker value={somePoint} />
         </ConfigProvider>,
-        { container },
       );
-      expect(getClearButton()).toBeTruthy();
+      expect(getClearButton()).toContainElement(getByTestId('config-clear'));
     });
 
     it('should prefer allowClear prop over config provider', () => {
@@ -705,27 +687,6 @@ describe('DatePicker', () => {
   });
 
   describe('clearIcon', () => {
-    it('should support clearIcon prop', () => {
-      const somePoint = dayjs('2023-08-01');
-      render(
-        <DatePicker
-          value={somePoint}
-          allowClear={{ clearIcon: <div data-testid="custom-clear" /> }}
-        />,
-      );
-      expect(getClearButton()).toBeTruthy();
-    });
-    it('should support clearIcon prop in config provider', () => {
-      const somePoint = dayjs('2023-08-01');
-      render(
-        <ConfigProvider
-          datePicker={{ allowClear: { clearIcon: <div data-testid="custom-clear" /> } }}
-        >
-          <DatePicker value={somePoint} />
-        </ConfigProvider>,
-      );
-      expect(getClearButton()).toBeTruthy();
-    });
     it('should prefer clearIcon prop over config provider', () => {
       const somePoint = dayjs('2023-08-01');
       const { container } = render(

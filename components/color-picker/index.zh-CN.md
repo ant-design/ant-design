@@ -45,7 +45,7 @@ group:
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | :-- | :-- | :-- | :-- | :-- | --- |
 | allowClear | 允许清除选择的颜色 | boolean | false |  | × |
-| arrow | 配置弹出的箭头 | `boolean \| { pointAtCenter: boolean }` | true |  | 6.3.0 |
+| arrow | 配置弹出的箭头 | `boolean \| { pointAtCenter?: boolean }` | true |  | 6.3.0 |
 | children | 颜色选择器的触发器 | React.ReactNode | - |  | × |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | defaultValue | 颜色默认的值 | [ColorType](#colortype) | - |  | × |
@@ -58,7 +58,7 @@ group:
 | format | 颜色格式 | `rgb` \| `hex` \| `hsb` | - |  | × |
 | mode | 选择器模式，用于配置单色与渐变 | `'single' \| 'gradient' \| ('single' \| 'gradient')[]` | `single` | 5.20.0 | × |
 | open | 是否显示弹出窗口 | boolean | - |  | × |
-| presets | 预设的颜色 | [PresetColorType](#presetcolortype) | - |  | × |
+| presets | 预设的颜色 | [PresetColorType](#presetcolortype)\[] | - |  | × |
 | placement | 弹出窗口的位置 | 同 `Tooltips` 组件的 [placement](/components/tooltip/#api) 参数设计 | `bottomLeft` |  | × |
 | panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |
 | showText | 显示颜色文本 | boolean \| `(color: Color) => React.ReactNode` | - | 5.7.0 | × |

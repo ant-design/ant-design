@@ -150,6 +150,7 @@ const InternalMentions = React.forwardRef<MentionsRef, MentionProps>((props, ref
   // =========== Merged Props for Semantic ===========
   const mergedProps: MentionProps = {
     ...props,
+    size: mergedSize,
     disabled: mergedDisabled,
     status: mergedStatus,
     variant: customVariant,

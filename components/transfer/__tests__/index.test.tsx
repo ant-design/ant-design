@@ -833,6 +833,20 @@ describe('Transfer', () => {
     expect(handleSelectChange).toHaveBeenLastCalledWith(['b'], []);
   });
 
+  it('reuses item labels on selection changes and refreshes them when data changes', () => {
+    const renderItem = jest.fn((item: { key: string; title: string }) => item.title);
+    const props = { ...listCommonProps, render: renderItem };
+    const { getByText, rerender } = render(<Transfer {...props} />);
+
+    renderItem.mockClear();
+    rerender(<Transfer {...props} selectedKeys={['b']} />);
+    expect(getByText('b').closest('li')?.querySelector('input')).toBeChecked();
+    expect(renderItem).not.toHaveBeenCalled();
+
+    rerender(<Transfer {...props} dataSource={[{ key: 'b', title: 'Updated' }]} />);
+    expect(getByText('Updated')).toBeInTheDocument();
+  });
+
   it('should show sorted targetKey', () => {
     const sortedTargetKeyProps = {
       dataSource: [

@@ -2,13 +2,32 @@ import React from 'react';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { renderToString } from 'react-dom/server';
 
-import ConfigProvider from '../../config-provider';
 import Table from '..';
-import { imageDemoTest } from '../../../tests/shared/imageTest';
+import imageTest, { imageDemoTest } from '../../../tests/shared/imageTest';
+import ConfigProvider from '../../config-provider';
 
 describe('Table image', () => {
   imageDemoTest('table', {
     skip: ['virtual-list.tsx', 'row-selection-debug.tsx', 'sticky.tsx', 'auto-height.tsx'],
+  });
+
+  describe('tree expand icons in forced colors', () => {
+    beforeAll(() => page.emulateMediaFeatures([{ name: 'forced-colors', value: 'active' }]));
+    afterAll(() => page.emulateMediaFeatures([]));
+
+    imageTest(
+      React.createElement(Table, {
+        columns: [{ title: 'Name', dataIndex: 'key' }],
+        dataSource: [
+          { key: 'Design', children: [{ key: 'Components', children: [{ key: 'Table' }] }] },
+        ],
+        expandable: { defaultExpandedRowKeys: ['Design'] },
+        pagination: false,
+      }),
+      'table-expand-icons-forced-colors',
+      __filename,
+      { onlyViewport: true },
+    );
   });
 });
 

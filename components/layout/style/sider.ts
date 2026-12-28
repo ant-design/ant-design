@@ -86,7 +86,9 @@ const genSiderStyle: GenerateStyle<LayoutToken, CSSObject> = (token) => {
         alignItems: 'center',
         justifyContent: 'center',
         background: siderBg,
-        borderRadius: `0 ${unit(borderRadiusLG)} ${unit(borderRadiusLG)} 0`,
+        borderRadius: 0,
+        borderStartEndRadius: borderRadiusLG,
+        borderEndEndRadius: borderRadiusLG,
         cursor: 'pointer',
         transition: `background-color ${motionDurationSlow} ease`,
 
@@ -104,7 +106,9 @@ const genSiderStyle: GenerateStyle<LayoutToken, CSSObject> = (token) => {
 
         '&-right': {
           insetInlineStart: token.calc(zeroTriggerWidth).mul(-1).equal(),
-          borderRadius: `${unit(borderRadiusLG)} 0 0 ${unit(borderRadiusLG)}`,
+          borderRadius: 0,
+          borderStartStartRadius: borderRadiusLG,
+          borderEndStartRadius: borderRadiusLG,
         },
       },
 
@@ -122,6 +126,11 @@ const genSiderStyle: GenerateStyle<LayoutToken, CSSObject> = (token) => {
           background: lightTriggerBg,
           border: `${unit(token.lineWidth)} ${token.lineType} ${bodyBg}`, // Safe to modify to any other color
           borderInlineStart: 0,
+
+          '&-right': {
+            borderInlineStart: `${unit(token.lineWidth)} ${token.lineType} ${bodyBg}`,
+            borderInlineEnd: 0,
+          },
         },
       },
     },

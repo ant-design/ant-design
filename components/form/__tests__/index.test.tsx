@@ -1,5 +1,6 @@
 import type { ChangeEventHandler } from 'react';
 import React, { version as ReactVersion, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertFilled } from '@ant-design/icons';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { clsx } from 'clsx';
@@ -20,7 +21,6 @@ import ColorPicker from '../../color-picker';
 import ConfigProvider from '../../config-provider';
 import DatePicker from '../../date-picker';
 import Drawer from '../../drawer';
-import type { ColProps } from '../../grid';
 import Input from '../../input';
 import type { InputProps } from '../../input';
 import InputNumber from '../../input-number';
@@ -96,6 +96,32 @@ describe('Form', () => {
   });
 
   describe('noStyle Form.Item', () => {
+    it('keeps all field errors when updates span several frames before a render', async () => {
+      const formRef = React.createRef<FormInstance>();
+      const batches = [['A', 'B'], ['C'], ['D']];
+      const { container } = render(
+        <Form ref={formRef}>
+          <Form.Item>
+            {batches.flat().map((name) => (
+              <Form.Item key={name} name={name} noStyle>
+                <input />
+              </Form.Item>
+            ))}
+          </Form.Item>
+        </Form>,
+      );
+
+      act(() => {
+        batches.forEach((names) => {
+          formRef.current!.setFields(names.map((name) => ({ name, errors: [name] })));
+          jest.advanceTimersToNextFrame();
+        });
+      });
+      await waitFakeTimer();
+
+      expect(container).toHaveTextContent('ABCD');
+    });
+
     it('should show error when form field is required but empty', async () => {
       const onChange = jest.fn();
 
@@ -390,6 +416,36 @@ describe('Form', () => {
     expect(container.querySelector('.ant-form-item-extra')?.id).toBe('test_extra');
   });
 
+  it('keeps only the control description when noStyle omits the description elements', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="test" noStyle help={0} extra="More">
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('#test_help')).toBeNull();
+    expect(container.querySelector('#test_extra')).toBeNull();
+    expect(container.querySelector('input')).toHaveAttribute('aria-describedby', 'custom');
+  });
+
+  it('links numeric help to the control alongside its own description and extra', () => {
+    const { container } = render(
+      <Form>
+        <Form.Item name="test" help={0} extra="More">
+          <input aria-describedby="custom" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(container.querySelector('#test_help')).toHaveTextContent('0');
+    expect(container.querySelector('input')).toHaveAttribute(
+      'aria-describedby',
+      'custom test_help test_extra',
+    );
+  });
+
   it('renders numeric zero as extra content and links it with aria-describedby', () => {
     const { container } = render(
       <Form>
@@ -515,39 +571,57 @@ describe('Form', () => {
       };
     });
 
-    it('should work with id', () => {
+    it('scrolls to the field in the correct form and only moves focus when requested', () => {
       const MyComponent = ({ id }: { id?: string }) => <input type="text" id={id} />;
 
-      let formInstance: any;
+      let formInstance!: FormInstance;
       const Demo = () => {
         const [form] = Form.useForm();
         formInstance = form;
         return (
-          <Form>
-            <Form.Item name="test">
-              <MyComponent />
-            </Form.Item>
-          </Form>
+          <>
+            <Form name="first">
+              <Form.Item name="test">
+                <MyComponent />
+              </Form.Item>
+            </Form>
+            <Form name="second" form={form}>
+              <Form.Item name="test">
+                <MyComponent />
+              </Form.Item>
+            </Form>
+          </>
         );
       };
 
-      const { getByRole } = render(<Demo />);
-      const input = getByRole('textbox');
+      const { getAllByRole } = render(<Demo />);
+      const [first, second] = getAllByRole('textbox');
 
-      expect(input.id).toBe('test');
+      expect(first.id).toBe('first_test');
+      expect(second.id).toBe('second_test');
+      first.focus();
       formInstance.scrollToField('test');
-      expect(scrollIntoView).toHaveBeenCalledWith(input, expect.any(Object));
+      expect(scrollIntoView).toHaveBeenCalledWith(second, {
+        block: 'nearest',
+        scrollMode: 'if-needed',
+      });
+      expect(first).toHaveFocus();
+
+      formInstance.scrollToField('test', { focus: true });
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+      expect(scrollIntoView).toHaveBeenLastCalledWith(second, expect.any(Object));
+      expect(second).toHaveFocus();
     });
   });
 
   describe('scrollToField with focus', () => {
     it('focusField should work', () => {
-      let formInstance: any;
+      let formInstance!: FormInstance;
       const Demo = () => {
         const [form] = Form.useForm();
         formInstance = form;
         return (
-          <Form>
+          <Form form={form} name="focus">
             <Form.Item name="test">
               <input type="text" />
             </Form.Item>
@@ -592,6 +666,166 @@ describe('Form', () => {
   });
 
   describe('scrollToFirstError', () => {
+    // https://github.com/ant-design/ant-design/issues/30055
+    it('should scroll to the first invalid field in DOM order after replacing a field', async () => {
+      const onFinishFailed = jest.fn();
+      const renderForm = (first: string) => (
+        <Form scrollToFirstError={{ focus: true }} onFinishFailed={onFinishFailed}>
+          {[first, 'second'].map((name) => (
+            <Form.Item key={name} name={name} rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          ))}
+        </Form>
+      );
+
+      const { container, rerender } = render(renderForm('first'));
+      rerender(renderForm('third'));
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(onFinishFailed.mock.calls[0][0].errorFields).toMatchObject([
+        { name: ['second'] },
+        { name: ['third'] },
+      ]);
+      const firstInput = container.querySelector('input');
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(firstInput, expect.any(Object));
+      expect(firstInput).toHaveFocus();
+    });
+
+    it('should skip invalid fields without a DOM node', async () => {
+      const NoInput = () => null;
+      const { container } = render(
+        <Form scrollToFirstError>
+          <Form.Item name="missing" rules={[{ required: true }]}>
+            <NoInput />
+          </Form.Item>
+          <Form.Item name="visible" rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+        </Form>,
+      );
+
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(
+        container.querySelector('input'),
+        expect.any(Object),
+      );
+    });
+
+    it.each(['hidden', 'collapse'] as const)(
+      'should skip visibility: %s and hidden items without checkVisibility',
+      async (visibility) => {
+        const renderForm = (insert: boolean) => (
+          <Form scrollToFirstError={{ focus: true }}>
+            {insert && (
+              <Form.Item name="inserted" hidden rules={[{ required: true }]}>
+                <input />
+              </Form.Item>
+            )}
+            <Form.Item name="hidden" style={{ visibility }} rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+            <Form.Item name="visible" rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          </Form>
+        );
+
+        const { container, rerender } = render(renderForm(false));
+        rerender(renderForm(true));
+        const visible = container.querySelector('#visible')!;
+        // Both controls occupy space even though only one is visible.
+        [container.querySelector('#hidden')!, visible].forEach((node) => {
+          Object.defineProperty(node, 'checkVisibility', { value: undefined });
+          Object.defineProperty(node, 'offsetParent', { value: container });
+        });
+
+        fireEvent.submit(container.querySelector('form')!);
+        await waitFakeTimer();
+
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(scrollIntoView).toHaveBeenCalledWith(visible, expect.any(Object));
+        expect(visible).toHaveFocus();
+      },
+    );
+
+    it('should fall back to DOM order when all invalid fields are hidden', async () => {
+      const onFinishFailed = jest.fn();
+      const renderForm = (showHidden: boolean) => (
+        <Form scrollToFirstError onFinishFailed={onFinishFailed}>
+          {showHidden && (
+            <Form.Item name="hidden" hidden rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          )}
+          <Form.Item name="existing" hidden rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+        </Form>
+      );
+
+      const { container, rerender } = render(renderForm(false));
+      rerender(renderForm(true));
+      fireEvent.submit(container.querySelector('form')!);
+      await waitFakeTimer();
+
+      expect(onFinishFailed.mock.calls[0][0].errorFields).toMatchObject([
+        { name: ['existing'] },
+        { name: ['hidden'] },
+      ]);
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView).toHaveBeenCalledWith(
+        container.querySelector('#hidden'),
+        expect.any(Object),
+      );
+    });
+
+    it.each([
+      {
+        target: 'a detached container',
+        createHolder: () => document.createElement('div'),
+        expected: 'local',
+      },
+      {
+        // Nodes in different documents have no shared DOM order, so keep the first candidate.
+        target: 'another document',
+        createHolder: () => document.implementation.createHTMLDocument().body,
+        expected: 'portal',
+      },
+    ])(
+      'should scroll to the $expected field when the first error is in $target',
+      async ({ createHolder, expected }) => {
+        const holder = createHolder();
+        const { container } = render(
+          <Form scrollToFirstError>
+            {createPortal(
+              <Form.Item name="portal" rules={[{ required: true }]}>
+                <input />
+              </Form.Item>,
+              holder,
+            )}
+            <Form.Item name="local" rules={[{ required: true }]}>
+              <input />
+            </Form.Item>
+          </Form>,
+        );
+
+        fireEvent.submit(container.querySelector('form')!);
+        await waitFakeTimer();
+
+        expect(scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(scrollIntoView).toHaveBeenCalledWith(
+          expect.objectContaining({ id: expected }),
+          expect.any(Object),
+        );
+      },
+    );
+
     it('should work with scrollToFirstError', async () => {
       const onFinishFailed = jest.fn();
 
@@ -867,6 +1101,8 @@ describe('Form', () => {
       expect(container.querySelector('.ant-form-item')).toHaveClass('ant-form-item-has-error');
       expect(container.querySelector('.ant-form-item-with-help')).toBeTruthy();
       expect(container.querySelector('.ant-form-item-explain')?.textContent).toBe('');
+      expect(container.querySelector('input')).toHaveAttribute('aria-invalid', 'true');
+      expect(container.querySelector('input')).not.toHaveAttribute('aria-describedby');
     });
   });
 
@@ -2245,33 +2481,36 @@ describe('Form', () => {
   it('should not affect Popup children style', () => {
     const Demo: React.FC = () => (
       <Form>
-        <Form.Item labelCol={4 as ColProps} validateStatus="error">
+        <Form.Item labelCol={{ span: 4 }} validateStatus="error">
+          <Select className="inline-select" />
           <Modal open>
             <Select className="modal-select" />
           </Modal>
-        </Form.Item>
-        <Form.Item validateStatus="error">
           <Drawer open>
             <Select className="drawer-select" />
           </Drawer>
-        </Form.Item>
-        <Form.Item validateStatus="error">
           <Popover open content={<Input className="custom-popup-input" />}>
             <span>issue#56615</span>
           </Popover>
         </Form.Item>
       </Form>
     );
-    const { container } = render(<Demo />, { container: document.body });
-    expect(container.querySelector('.modal-select')).not.toHaveClass('in-form-item');
-    expect(container.querySelector('.modal-select')).not.toHaveClass('status-error');
-    expect(container.querySelector('.drawer-select')).not.toHaveClass('in-form-item');
-    expect(container.querySelector('.drawer-select')).not.toHaveClass('status-error');
+    const { baseElement } = render(<Demo />);
+    expect(baseElement.querySelector('.inline-select')).toHaveClass(
+      'ant-select-in-form-item',
+      'ant-select-status-error',
+    );
+    for (const selector of ['.modal-select', '.drawer-select']) {
+      const select = baseElement.querySelector(selector);
+      expect(select).toBeInTheDocument();
+      expect(select).not.toHaveClass('ant-select-in-form-item');
+      expect(select).not.toHaveClass('ant-select-status-error');
+    }
 
     // https://github.com/ant-design/ant-design/issues/56615
-    expect(container.querySelector('.custom-popup-input')).not.toHaveClass(
-      'ant-input-status-error',
-    );
+    const input = baseElement.querySelector('.custom-popup-input');
+    expect(input).toBeInTheDocument();
+    expect(input).not.toHaveClass('ant-input-status-error');
   });
 
   // https://github.com/ant-design/ant-design/issues/52581

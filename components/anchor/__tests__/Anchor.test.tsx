@@ -32,7 +32,7 @@ describe('Anchor Render', () => {
     'getBoundingClientRect',
   );
   const getClientRectsMock = jest.spyOn(HTMLHeadingElement.prototype, 'getClientRects');
-  const scrollIntoViewMock = jest.createMockFromModule<any>('scroll-into-view-if-needed');
+  const scrollToSpy = jest.spyOn(window, 'scrollTo');
 
   beforeAll(() => {
     jest.useFakeTimers();
@@ -46,7 +46,8 @@ describe('Anchor Render', () => {
 
   beforeEach(() => {
     jest.useFakeTimers();
-    scrollIntoViewMock.mockReset();
+    scrollToSpy.mockClear();
+    jest.mocked(scrollIntoView).mockClear();
   });
 
   afterEach(() => {
@@ -60,6 +61,7 @@ describe('Anchor Render', () => {
     jest.useRealTimers();
     getBoundingClientRectMock.mockRestore();
     getClientRectsMock.mockRestore();
+    scrollToSpy.mockRestore();
   });
 
   it('renders items correctly', () => {
@@ -180,17 +182,23 @@ describe('Anchor Render', () => {
     expect(link).toHaveClass('ant-anchor-link-title-active');
   });
 
-  it('scrolls the page when clicking a link', async () => {
-    const root = createDiv();
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
-    render(<div id="/faq?locale=en#Q1">Q1</div>, { container: root });
-    const { container } = render(
-      <Anchor items={[{ key: 'Q1', title: 'Q1', href: '/#/faq?locale=en#Q1' }]} />,
+  it.each(['items', 'children'])('scrolls to a hash route using %s', async (api) => {
+    const href = '/#/faq?locale=en#Q1';
+    const { getByRole } = render(
+      <>
+        <h1 id="/faq?locale=en#Q1">Section</h1>
+        {api === 'items' ? (
+          <Anchor items={[{ key: 'Q1', title: 'Q1', href }]} />
+        ) : (
+          <Anchor>
+            <Link href={href} title="Q1" />
+          </Anchor>
+        )}
+      </>,
     );
-    const link = container.querySelector(`a[href="/#/faq?locale=en#Q1"]`)!;
-    fireEvent.click(link);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenCalled();
+    fireEvent.click(getByRole('link', { name: 'Q1' }));
+    await waitFakeTimer(500, 1);
+    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
   });
 
   it.each([true, false])(
@@ -286,94 +294,68 @@ describe('Anchor Render', () => {
     expect(container.querySelector(`a[href="#${hash}_1"]`)).toBeTruthy();
   });
 
-  it('should not proceed when event is default prevented', () => {
+  it('scrolls without updating history when the click is prevented', async () => {
     const hash = getHashUrl();
-    const handleClick = (e: React.MouseEvent<HTMLElement>) => {
-      e.preventDefault();
+    const pushStateSpy = jest.spyOn(window.history, 'pushState').mockClear();
+    const replaceStateSpy = jest.spyOn(window.history, 'replaceState').mockClear();
+    try {
+      const { getByText } = render(
+        <>
+          <h1 id={hash}>Section</h1>
+          <Anchor
+            items={[{ key: hash, href: `#${hash}`, title: hash }]}
+            onClick={(event) => event.preventDefault()}
+          />
+        </>,
+      );
+      fireEvent.click(getByText(hash));
+      await waitFakeTimer();
+
+      expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
+      expect(pushStateSpy).not.toHaveBeenCalled();
+      expect(replaceStateSpy).not.toHaveBeenCalled();
+    } finally {
+      pushStateSpy.mockRestore();
+      replaceStateSpy.mockRestore();
+    }
+  });
+
+  it.each([
+    ['vertical', 'standard'],
+    // https://github.com/ant-design/ant-design/issues/31941
+    ['vertical', 'spaces in hash'],
+    ['vertical', 'zero size'],
+    ['horizontal', 'standard'],
+  ] as const)('applies scroll offsets in %s mode with %s', async (direction, scenario) => {
+    const hash = getHashUrl() + (scenario === 'spaces in hash' ? ' s p a c e s' : '');
+    const { getByText } = render(<h1 id={hash}>Section</h1>);
+    if (scenario === 'zero size') {
+      getByText('Section').getBoundingClientRect = () => new DOMRect(0, 1000, 0, 0);
+    }
+    const items = [{ key: hash, href: `#${hash}`, title: hash }];
+    const { getByRole, rerender } = render(<Anchor direction={direction} items={items} />);
+    const clickLink = async (expectedTop: number) => {
+      const link = getByRole('link');
+      scrollToSpy.mockClear();
+      fireEvent.click(link);
+      await waitFakeTimer(500, 1);
+      expect(scrollToSpy).toHaveBeenLastCalledWith(0, expectedTop);
     };
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
-    const pushStateSpy = jest.spyOn(window.history, 'pushState');
-    const replaceStateSpy = jest.spyOn(window.history, 'replaceState');
-    const { container } = render(
-      <Anchor items={[{ key: hash, href: `#${hash}`, title: hash }]} onClick={handleClick} />,
-    );
 
-    const link = container.querySelector(`a[href="#${hash}"]`)!;
-
-    fireEvent.click(link);
-
-    expect(scrollToSpy).toHaveBeenCalled();
-    expect(pushStateSpy).not.toHaveBeenCalled();
-    expect(replaceStateSpy).not.toHaveBeenCalled();
-    scrollToSpy.mockRestore();
-    pushStateSpy.mockRestore();
-    replaceStateSpy.mockRestore();
-  });
-
-  it('targetOffset prop', async () => {
-    const hash = getHashUrl();
-
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
-    const root = createDiv();
-    render(<h1 id={hash}>Hello</h1>, { container: root });
-    const { container, rerender } = render(
-      <Anchor items={[{ key: hash, href: `#${hash}`, title: hash }]} />,
-    );
-
-    const setProps = (props: Record<string, any>) =>
-      rerender(<Anchor {...props} items={[{ key: hash, href: `#${hash}`, title: hash }]} />);
-
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
-
-    setProps({ offsetTop: 100 });
-
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 900);
-
-    setProps({ targetOffset: 200 });
-
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
-  });
-
-  // https://github.com/ant-design/ant-design/issues/31941
-  it('targetOffset prop when contain spaces', async () => {
-    const hash = `${getHashUrl()} s p a c e s`;
-
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
-    const root = createDiv();
-    render(<h1 id={hash}>Hello</h1>, { container: root });
-    const { container, rerender } = render(
-      <Anchor items={[{ key: hash, href: `#${hash}`, title: hash }]} />,
-    );
-
-    const setProps = (props: Record<string, any>) =>
-      rerender(<Anchor {...props} items={[{ key: hash, href: `#${hash}`, title: hash }]} />);
-
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
-
-    setProps({ offsetTop: 100 });
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 900);
-
-    setProps({ targetOffset: 200 });
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
+    await clickLink(1000);
+    if (direction === 'horizontal') {
+      expect(scrollIntoView).toHaveBeenCalledWith(getByRole('link'), expect.any(Object));
+    }
+    rerender(<Anchor direction={direction} items={items} offsetTop={100} />);
+    await clickLink(900);
+    rerender(<Anchor direction={direction} items={items} offsetTop={100} targetOffset={200} />);
+    await clickLink(800);
   });
 
   // https://github.com/ant-design/ant-design/issues/45634
   it('targetOffset can be set per Anchor.Link and fallback to global', async () => {
     const hash = getHashUrl();
 
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
     const root = createDiv();
     render(<h1 id={hash}>Hello</h1>, { container: root });
     const { container } = render(
@@ -382,52 +364,38 @@ describe('Anchor Render', () => {
         items={[
           { key: 'link1', href: `#${hash}`, title: 'Link 1', targetOffset: 50 },
           { key: 'link2', href: `#${hash}`, title: 'Link 2' },
-          { key: 'link3', href: `#${hash}`, title: 'Link 3' },
         ]}
       />,
     );
 
     fireEvent.click(container.querySelector('a[title="Link 1"]')!);
-    await waitFakeTimer();
+    await waitFakeTimer(500, 1);
     expect(scrollToSpy).toHaveBeenLastCalledWith(0, 950);
 
     fireEvent.click(container.querySelector('a[title="Link 2"]')!);
-    await waitFakeTimer();
+    await waitFakeTimer(500, 1);
     expect(scrollToSpy).toHaveBeenLastCalledWith(0, 900);
 
     const { container: container3 } = render(
       <Anchor items={[{ key: 'link3', href: `#${hash}`, title: 'Link 3' }]} />,
     );
     fireEvent.click(container3.querySelector('a[title="Link 3"]')!);
-    await waitFakeTimer();
+    await waitFakeTimer(500, 1);
     expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
   });
 
-  it('should use link-level targetOffset when detecting active link during scroll', async () => {
+  it('uses the link offset before the global offset when detecting the active link', () => {
     const hash1 = getHashUrl();
     const hash2 = getHashUrl();
-
-    const root = createDiv();
-    render(
-      <div>
+    const { getByText } = render(
+      <>
         <h1 id={hash1}>Section 1</h1>
         <h1 id={hash2}>Section 2</h1>
-      </div>,
-      { container: root },
+      </>,
     );
-
-    const originalGetBoundingClientRect = HTMLHeadingElement.prototype.getBoundingClientRect;
-    HTMLHeadingElement.prototype.getBoundingClientRect = jest.fn().mockImplementation(function (
-      this: HTMLElement,
-    ) {
-      if (this.id === hash1) {
-        return { width: 100, height: 100, top: 60 } as DOMRect;
-      }
-      if (this.id === hash2) {
-        return { width: 100, height: 100, top: 160 } as DOMRect;
-      }
-      return { width: 100, height: 100, top: 1000 } as DOMRect;
-    });
+    let scrollTop = 0;
+    getByText('Section 1').getBoundingClientRect = () => new DOMRect(0, 60 - scrollTop, 100, 100);
+    getByText('Section 2').getBoundingClientRect = () => new DOMRect(0, 160 - scrollTop, 100, 100);
 
     const onChange = jest.fn();
     render(
@@ -441,15 +409,17 @@ describe('Anchor Render', () => {
       />,
     );
 
-    expect(onChange).toHaveBeenCalled();
+    // The first heading is within the global offset, but outside its own offset.
+    expect(onChange).toHaveBeenLastCalledWith('');
+    onChange.mockClear();
 
+    scrollTop = 10;
     fireEvent.scroll(window);
+    expect(onChange).toHaveBeenLastCalledWith(`#${hash1}`);
 
-    await waitFakeTimer();
-
-    expect(onChange).toHaveBeenCalled();
-
-    HTMLHeadingElement.prototype.getBoundingClientRect = originalGetBoundingClientRect;
+    scrollTop = 60;
+    fireEvent.scroll(window);
+    expect(onChange).toHaveBeenLastCalledWith(`#${hash2}`);
   });
 
   it('onClick event', () => {
@@ -587,80 +557,31 @@ describe('Anchor Render', () => {
     expect(container.querySelector(`.ant-anchor-link-title-active`)?.textContent).toBe('title');
   });
 
-  it('test edge case when getBoundingClientRect return zero size', async () => {
-    getBoundingClientRectMock.mockReturnValue({ width: 0, height: 0, top: 1000 } as DOMRect);
+  it('scrolls the configured container relative to its own position', async () => {
     const hash = getHashUrl();
-
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
-    const root = createDiv();
-    render(<h1 id={hash}>Hello</h1>, { container: root });
-    const { container, rerender } = render(
-      <Anchor>
+    const { container: root } = render(<h1 id={hash}>Hello</h1>);
+    root.getBoundingClientRect = () => new DOMRect(0, 100, 400, 300);
+    const getContainer = () => root;
+    const anchor = (offsetTop?: number, targetOffset?: number) => (
+      <Anchor getContainer={getContainer} offsetTop={offsetTop} targetOffset={targetOffset}>
         <Link href={`#${hash}`} title={hash} />
-      </Anchor>,
+      </Anchor>
     );
+    const { getByRole, rerender } = render(anchor());
+    const clickLink = async (expectedTop: number) => {
+      root.scrollTop = 50;
+      fireEvent.click(getByRole('link'));
+      await waitFakeTimer(500, 1);
+      expect(root.scrollTop).toBe(expectedTop);
+    };
 
-    const setProps = (props: Record<string, any>) =>
-      rerender(
-        <Anchor {...props}>
-          <Link href={`#${hash}`} title={hash} />
-        </Anchor>,
-      );
-
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
-
-    setProps({ offsetTop: 100 });
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 900);
-
-    setProps({ targetOffset: 200 });
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
-
-    getBoundingClientRectMock.mockReturnValue({
-      width: 100,
-      height: 100,
-      top: 1000,
-    } as DOMRect);
-  });
-
-  it('test edge case when container is not windows', async () => {
-    const hash = getHashUrl();
-
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
-    const root = createDiv();
-    render(<h1 id={hash}>Hello</h1>, { container: root });
-
-    const { container, rerender } = render(
-      <Anchor getContainer={() => document.body}>
-        <Link href={`#${hash}`} title={hash} />
-      </Anchor>,
-    );
-
-    const setProps = (props: Record<string, any>) =>
-      rerender(
-        <Anchor getContainer={() => document.body} {...props}>
-          <Link href={`#${hash}`} title={hash} />
-        </Anchor>,
-      );
-
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
-
-    setProps({ offsetTop: 100 });
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
-
-    setProps({ targetOffset: 200 });
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    await waitFakeTimer();
-    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
+    // The heading is 900px below the container top before applying offsets.
+    await clickLink(950);
+    rerender(anchor(100));
+    await clickLink(850);
+    rerender(anchor(100, 200));
+    await clickLink(750);
+    expect(scrollToSpy).not.toHaveBeenCalled();
   });
 
   describe('getCurrentAnchor', () => {
@@ -855,57 +776,6 @@ describe('Anchor Render', () => {
   });
 
   describe('horizontal anchor', () => {
-    describe('scroll x', () => {
-      it('targetOffset horizontal', async () => {
-        const hash = getHashUrl();
-        const scrollToSpy = jest.spyOn(window, 'scrollTo');
-        const root = createDiv();
-        render(<h1 id={hash}>Hello</h1>, { container: root });
-        const { container, rerender } = render(
-          <Anchor
-            direction="horizontal"
-            items={[
-              {
-                key: hash,
-                href: `#${hash}`,
-                title: hash,
-              },
-            ]}
-          />,
-        );
-        const setProps = (props: Record<string, any>) =>
-          rerender(
-            <Anchor
-              {...props}
-              direction="horizontal"
-              items={[
-                {
-                  key: hash,
-                  href: `#${hash}`,
-                  title: hash,
-                },
-              ]}
-            />,
-          );
-        fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-        await waitFakeTimer();
-
-        expect(scrollIntoView).toHaveBeenCalled();
-        expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
-
-        setProps({ offsetTop: 100 });
-
-        fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-        await waitFakeTimer();
-        expect(scrollToSpy).toHaveBeenLastCalledWith(0, 900);
-
-        setProps({ targetOffset: 200 });
-        fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-        await waitFakeTimer();
-        expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
-      });
-    });
-
     it('test direction prop', () => {
       const { container } = render(
         <Anchor
@@ -1012,21 +882,6 @@ describe('Anchor Render', () => {
       expect(link).toHaveClass('ant-anchor-link-title-active');
     });
 
-    it('scrolls the page when clicking a link', async () => {
-      const root = createDiv();
-      const scrollToSpy = jest.spyOn(window, 'scrollTo');
-      render(<div id="/faq?locale=en#Q1">Q1</div>, { container: root });
-      const { container } = render(
-        <Anchor>
-          <Link href="/#/faq?locale=en#Q1" title="Q1" />
-        </Anchor>,
-      );
-      const link = container.querySelector(`a[href="/#/faq?locale=en#Q1"]`)!;
-      fireEvent.click(link);
-      await waitFakeTimer();
-      expect(scrollToSpy).toHaveBeenCalled();
-    });
-
     it('handleScroll should not be triggered when scrolling caused by clicking a link', async () => {
       const hash1 = getHashUrl();
       const hash2 = getHashUrl();
@@ -1103,70 +958,72 @@ describe('Anchor Render', () => {
     });
   });
 
-  it('should cancel previous scroll animation when clicking different links rapidly', async () => {
-    const hash1 = getHashUrl();
-    const hash2 = getHashUrl();
-    const hash3 = getHashUrl();
-    const root = createDiv();
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
-    render(
-      <div>
-        <div id={hash1}>Section 1</div>
-        <div id={hash2}>Section 2</div>
-        <div id={hash3}>Section 3</div>
-      </div>,
-      { container: root },
-    );
+  describe('scroll animation', () => {
+    const renderLinks = (getCurrentAnchor?: () => string) => {
+      const first = getHashUrl();
+      const second = getHashUrl();
+      return render(
+        <>
+          <h1 id={first}>Section 1</h1>
+          <h1 id={second}>Section 2</h1>
+          <Anchor
+            affix={false}
+            getCurrentAnchor={getCurrentAnchor}
+            items={[
+              { key: first, href: `#${first}`, title: 'First' },
+              { key: second, href: `#${second}`, title: 'Second', targetOffset: 800 },
+            ]}
+          />
+        </>,
+      );
+    };
 
-    const { container } = render(
-      <Anchor
-        items={[
-          { key: hash1, href: `#${hash1}`, title: hash1 },
-          { key: hash2, href: `#${hash2}`, title: hash2 },
-          { key: hash3, href: `#${hash3}`, title: hash3 },
-        ]}
-      />,
-    );
+    it('cancels the previous animation when switching targets', async () => {
+      const { getByText } = renderLinks();
+      fireEvent.click(getByText('First'));
+      await waitFakeTimer(100, 1);
+      expect(scrollToSpy).toHaveBeenCalled();
+      scrollToSpy.mockClear();
 
-    fireEvent.click(container.querySelector(`a[href="#${hash1}"]`)!);
-    fireEvent.click(container.querySelector(`a[href="#${hash2}"]`)!);
-    fireEvent.click(container.querySelector(`a[href="#${hash3}"]`)!);
-    await waitFakeTimer();
+      fireEvent.click(getByText('Second'));
+      await waitFakeTimer();
+      // The first animation would keep scrolling past the new destination.
+      expect(scrollToSpy).toHaveBeenLastCalledWith(0, 200);
+      expect(Math.max(...scrollToSpy.mock.calls.map(([, top]) => top))).toBe(200);
+    });
 
-    expect(scrollToSpy).toHaveBeenCalled();
-  });
+    it('does not restart the animation when clicking the active link again', async () => {
+      const { getByText } = renderLinks();
+      const link = getByText('First');
+      fireEvent.click(link);
+      await waitFakeTimer(250, 1);
+      expect(scrollToSpy).toHaveBeenCalled();
+      expect(scrollToSpy).not.toHaveBeenLastCalledWith(0, 1000);
 
-  it('should not scroll when clicking the same active link during animation', async () => {
-    const hash = getHashUrl();
-    const root = createDiv();
-    const scrollToSpy = jest.spyOn(window, 'scrollTo');
-    render(<div id={hash}>Section</div>, { container: root });
+      fireEvent.click(link);
+      // The original 450 ms animation should finish before a restarted one could.
+      await waitFakeTimer(250, 1);
+      expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
+      scrollToSpy.mockClear();
+      await waitFakeTimer();
+      expect(scrollToSpy).not.toHaveBeenCalled();
+    });
 
-    const { container } = render(<Anchor items={[{ key: hash, href: `#${hash}`, title: hash }]} />);
+    it('removes the scroll listener when unmounted during an animation', async () => {
+      const getCurrentAnchor = jest.fn(() => '');
+      const { getByText, unmount } = renderLinks(getCurrentAnchor);
+      getCurrentAnchor.mockClear();
+      fireEvent.scroll(window);
+      expect(getCurrentAnchor).toHaveBeenCalled();
 
-    const link = container.querySelector(`a[href="#${hash}"]`)!;
-
-    fireEvent.click(link);
-    const firstCallCount = scrollToSpy.mock.calls.length;
-    fireEvent.click(link);
-    expect(scrollToSpy).toHaveBeenCalledTimes(firstCallCount);
-
-    await waitFakeTimer();
-  });
-
-  it('should properly cleanup scroll animation on unmount', async () => {
-    const hash = getHashUrl();
-    const root = createDiv();
-
-    render(<div id={hash}>Section</div>, { container: root });
-
-    const { container, unmount } = render(
-      <Anchor items={[{ key: hash, href: `#${hash}`, title: hash }]} />,
-    );
-
-    fireEvent.click(container.querySelector(`a[href="#${hash}"]`)!);
-    unmount();
-    await waitFakeTimer();
+      fireEvent.click(getByText('First'));
+      await waitFakeTimer(100, 1);
+      unmount();
+      await waitFakeTimer();
+      getCurrentAnchor.mockClear();
+      fireEvent.scroll(window);
+      expect(getCurrentAnchor).not.toHaveBeenCalled();
+    });
   });
 
   describe('warning', () => {

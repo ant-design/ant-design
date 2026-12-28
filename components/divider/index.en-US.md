@@ -44,7 +44,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | size | The size of divider. Only valid for horizontal layout | `small` \| `medium` \| `large` | - | 5.25.0 | × |
 | titlePlacement | The position of title inside divider | `start` \| `end` \| `center` | `center` | - | × |
-| ~~type~~ | The direction type of divider | `horizontal` \| `vertical` | `horizontal` | - | × |
+| ~~type~~ | The direction type of divider, please use `orientation` instead | `horizontal` \| `vertical` | `horizontal` | - | × |
 | variant | Whether line is dashed, dotted or solid | `dashed` \| `dotted` \| `solid` | solid | 5.20.0 | 6.7.0 |
 | vertical | Orientation, Simultaneously configure with `orientation` and prioritize `orientation` | boolean | false | - | × |
 

@@ -68,13 +68,10 @@ describe('Result', () => {
     expect(container.querySelectorAll('.ant-result-500')).toHaveLength(1);
   });
 
-  it('🙂  When status = 404, the icon is an image', () => {
+  it('renders the 404 image without empty title or extra elements', () => {
     const { container } = render(<Result status="404" />);
     expect(container.querySelectorAll('.ant-result-404 .ant-result-image')).toHaveLength(1);
-  });
-
-  it('🙂  When extra is undefined, the extra dom is undefined', () => {
-    const { container } = render(<Result status="404" />);
+    expect(container.querySelectorAll('.ant-result-title')).toHaveLength(0);
     expect(container.querySelectorAll('.ant-result-extra')).toHaveLength(0);
   });
 
@@ -83,11 +80,6 @@ describe('Result', () => {
     const extraNode = container.querySelector('.ant-result-extra');
     expect(extraNode).not.toBe(null);
     expect(extraNode?.textContent).toBe('0');
-  });
-
-  it('🙂  When title is undefined, the title dom is not rendered', () => {
-    const { container } = render(<Result status="404" />);
-    expect(container.querySelectorAll('.ant-result-title')).toHaveLength(0);
   });
 
   it('🙂  result should support className', () => {

@@ -6,5 +6,3 @@ exports[`TimeLine rtl render component should be rendered correctly in RTL direc
   style="--ant-cmp-steps-items-offset: 0;"
 />
 `;
-
-exports[`TimeLine rtl render component should be rendered correctly in RTL direction 2`] = `null`;

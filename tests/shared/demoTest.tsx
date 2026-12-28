@@ -16,8 +16,12 @@ import rootPropsTest from './rootPropsTest';
 
 export { rootPropsTest };
 
+const mockNow = Date.parse('2016-11-22');
+
 export type Options = {
   skip?: boolean | string[];
+  /** Inject component styles for extended demos that measure computed styles. */
+  injectStyles?: boolean;
   testingLib?: boolean;
   testRootProps?: false | object;
   /**
@@ -32,6 +36,13 @@ export type Options = {
 };
 
 function baseTest(doInject: boolean, component: string, options: Options = {}) {
+  let errSpy: jest.SpyInstance | undefined;
+  afterEach(() => {
+    jest.useRealTimers();
+    errSpy?.mockRestore();
+    errSpy = undefined;
+  });
+
   const files = globSync(`./components/${component}/demo/*.tsx`).filter(
     (file) => !file.includes('_semantic'),
   );
@@ -44,17 +55,14 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
         ? test.skip
         : test;
 
-    // function doTest(name: string, openTrigger = false) {
     testMethod(
       doInject ? `renders ${file} extend context correctly` : `renders ${file} correctly`,
       () => {
         resetWarned();
 
-        const errSpy = doInject ? jest.spyOn(console, 'error') : undefined;
+        errSpy = doInject ? jest.spyOn(console, 'error') : undefined;
 
-        const mockNow = new Date('2016-11-22').getTime();
-        Date.now = jest.fn(() => mockNow);
-        jest.useFakeTimers().setSystemTime(mockNow);
+        jest.useFakeTimers({ now: mockNow });
 
         let Demo = jest.requireActual(`../../${file}`).default;
         // Inject Trigger status unless skipped
@@ -67,10 +75,13 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
           );
         }
 
-        // Inject cssinjs cache to avoid create <style /> element
+        // Most extended demos only snapshot popup markup.
+        const mock = doInject && !options.injectStyles ? 'server' : undefined;
         Demo = (
           <ConfigProvider theme={{ hashed: false }}>
-            <StyleProvider cache={createCache()}>{Demo}</StyleProvider>
+            <StyleProvider cache={createCache()} mock={mock}>
+              {Demo}
+            </StyleProvider>
           </ConfigProvider>
         );
 
@@ -96,8 +107,6 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
           }
         }
 
-        jest.clearAllTimers();
-
         // Snapshot of warning info
         if (errSpy) {
           const errorMessageSet = new Set(errSpy.mock.calls.map((args) => args[0]));
@@ -109,11 +118,9 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
           }
 
           expect(errorMessages).toMatchSnapshot();
-          errSpy.mockRestore();
         }
       },
     );
-    jest.useRealTimers();
   });
 }
 
@@ -183,6 +190,10 @@ export function semanticDemoTest(component: string, options: Options = {}) {
     });
   });
 
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   const files = globSync(`./components/${component}/demo/_semantic*.tsx`);
   files.forEach((file) => {
     // to compatible windows path
@@ -196,9 +207,7 @@ export function semanticDemoTest(component: string, options: Options = {}) {
     testMethod(`renders ${file} correctly`, async () => {
       resetWarned();
 
-      const mockNow = new Date('2016-11-22').getTime();
-      Date.now = jest.fn(() => mockNow);
-      jest.useFakeTimers().setSystemTime(mockNow);
+      jest.useFakeTimers({ now: mockNow });
 
       let Demo = jest.requireActual(`../../${file}`).default;
       Demo = typeof Demo === 'function' ? <Demo /> : Demo;
@@ -219,9 +228,6 @@ export function semanticDemoTest(component: string, options: Options = {}) {
       }
 
       expect({ type: 'demo', html: container.innerHTML }).toMatchSnapshot();
-
-      jest.clearAllTimers();
     });
-    jest.useRealTimers();
   });
 }
