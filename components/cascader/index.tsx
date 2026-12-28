@@ -144,9 +144,9 @@ export type MultipleObject = { checkStrictly?: boolean };
 export interface CascaderProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,
-  Multiple extends boolean = boolean,
+  Multiple extends boolean | MultipleObject = boolean | MultipleObject,
 > extends Omit<
-    RcCascaderProps<OptionType, ValueField, Multiple>,
+    RcCascaderProps<OptionType, ValueField, Extract<boolean, Multiple>>,
     'checkable' | 'classNames' | 'styles' | 'popupRender'
   > {
   multiple?: Multiple;
@@ -161,7 +161,7 @@ export interface CascaderProps<
   bordered?: boolean;
   placement?: SelectCommonPlacement;
   /** @since 6.7.0 */
-  suffix?: RcCascaderProps<OptionType, ValueField, Multiple>['suffix'];
+  suffix?: RcCascaderProps<OptionType, ValueField, Extract<boolean, Multiple>>['suffix'];
   /** @deprecated Please use `suffix` instead. */
   suffixIcon?: React.ReactNode;
   showSearch?:

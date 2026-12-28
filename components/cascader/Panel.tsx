@@ -23,7 +23,7 @@ export type PanelPickType = Exclude<RcPanelPickType, 'checkable'> | 'multiple' |
 export type CascaderPanelProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,
-  Multiple extends boolean = boolean,
+  Multiple extends boolean | MultipleObject = boolean | MultipleObject,
 > = Pick<CascaderProps<OptionType, ValueField, Multiple>, PanelPickType>;
 
 export type CascaderPanelAutoProps<

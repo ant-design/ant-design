@@ -968,6 +968,18 @@ describe('Cascader', () => {
       expect(container.querySelectorAll('.ant-cascader-checkbox-checked')).toHaveLength(1);
     });
 
+    it('empty multiple object keeps parent/child conduction', () => {
+      const { container } = render(
+        <Cascader options={multipleCheckStrictlyOptions} multiple={{}} />,
+      );
+
+      toggleOpen(container);
+      clickCheckbox(container, 0, 0);
+      clickOption(container, 0, 0);
+
+      expect(container.querySelectorAll('.ant-cascader-checkbox-checked')).toHaveLength(2);
+    });
+
     it('explicit multiple.checkStrictly=false takes priority over top-level checkStrictly', () => {
       const { container } = render(
         <Cascader

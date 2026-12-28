@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import type { BaseOptionType, CascaderAutoProps, CascaderProps } from '..';
+import type { BaseOptionType, CascaderAutoProps, CascaderProps, MultipleObject } from '..';
 import Cascader from '..';
 import { render } from '../../../tests/utils';
 import type { CascaderPanelAutoProps, CascaderPanelProps } from '../Panel';
@@ -136,5 +136,39 @@ describe('Cascader.typescript', () => {
       },
     ];
     expect(list2).toBeTruthy();
+  });
+
+  it('explicitly typed props accept the multiple object form', () => {
+    const multiTyped: CascaderProps<BaseOptionType, 'value', true | MultipleObject> = {
+      multiple: { checkStrictly: true },
+      onChange: (value: SingleValueType[]) => value,
+    };
+    expect(multiTyped).toBeTruthy();
+
+    const singleTyped: CascaderProps<BaseOptionType, 'value', false> = {
+      onChange: (value: SingleValueType) => value,
+    };
+    expect(singleTyped).toBeTruthy();
+
+    const panelTyped: CascaderPanelProps<BaseOptionType, 'value', true | MultipleObject> = {
+      multiple: { checkStrictly: true },
+      onChange: (value: SingleValueType[]) => value,
+    };
+    expect(panelTyped).toBeTruthy();
+  });
+
+  it('semantic callback sees the multiple object type', () => {
+    const list: { props?: CascaderProps }[] = [
+      {
+        props: {
+          multiple: { checkStrictly: true },
+          classNames: (info) => {
+            const multiple: boolean | MultipleObject | undefined = info.props.multiple;
+            return { root: typeof multiple === "object" ? "object" : "boolean" };
+          },
+        },
+      },
+    ];
+    expect(list).toBeTruthy();
   });
 });
