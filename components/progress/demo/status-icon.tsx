@@ -43,6 +43,16 @@ const App: React.FC = () => (
       <Progress type="circle" percent={100} size={60} styles={{ body: { padding: 8 } }} />
       <Progress type="circle" percent={100} size={60} format={() => 'Done'} />
       <Progress type="circle" percent={100} size={60} format={() => <CheckOutlined />} />
+      <Progress
+        type="circle"
+        percent={100}
+        format={() => (
+          <>
+            <CheckOutlined />
+            <span>Done</span>
+          </>
+        )}
+      />
     </Flex>
   </Flex>
 );

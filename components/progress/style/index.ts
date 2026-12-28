@@ -277,8 +277,7 @@ const genCircleStyle: GenerateStyle<ProgressToken, CSSObject> = (token) => {
       // Browsers snap the ring and the icon to the pixel grid separately, so an icon at a fractional
       // offset looks off-center. Resize the icon by up to 1px to leave whole pixels on each side.
       '@supports (top: round(down, 50%, 1px))': {
-        [`&${progressCls}-status-exception ${progressCls}-indicator:has(> ${iconPrefixCls}-close),
-        &${progressCls}-status-success ${progressCls}-indicator:has(> ${iconPrefixCls}-check)`]: {
+        [`${progressCls}-indicator-status-icon`]: {
           insetBlockStart: 'round(down, 50%, 1px)',
           transform: 'translateY(round(up, -50%, 1px))',
 
