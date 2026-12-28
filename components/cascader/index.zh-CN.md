@@ -100,7 +100,7 @@ demo:
 | ~~onPopupVisibleChange~~ | 显示或隐藏浮层的回调，请使用 `onOpenChange` 替代 | (value) => void | - | - | - |
 | multiple | 支持多选节点。可设置为 `{ checkStrictly: true }` 开启独立勾选模式，此时父子节点勾选状态不再联动、不展示半选状态，且 `showCheckedStrategy` 不生效 | boolean \| { checkStrictly?: boolean } | - | 4.17.0 \| `{ checkStrictly }`: 6.8.0 | - |
 | removeIcon | 自定义的多选框清除图标 | ReactNode | - |  | 6.4.0 |
-| showCheckedStrategy | 定义选中项回填的方式（仅在 `multiple` 为 `true` 时生效）。`Cascader.SHOW_CHILD`: 只显示选中的子节点。`Cascader.SHOW_PARENT`: 只显示父节点（当父节点下所有子节点都选中时）。 | `Cascader.SHOW_PARENT` \| `Cascader.SHOW_CHILD` | `Cascader.SHOW_PARENT` | 4.20.0 | - |
+| showCheckedStrategy | 定义选中项回填的方式（仅在多选模式且未开启 `checkStrictly` 时生效）。`Cascader.SHOW_CHILD`: 只显示选中的子节点。`Cascader.SHOW_PARENT`: 只显示父节点（当父节点下所有子节点都选中时）。 | `Cascader.SHOW_PARENT` \| `Cascader.SHOW_CHILD` | `Cascader.SHOW_PARENT` | 4.20.0 | - |
 | ~~searchValue~~ | 设置搜索的值，需要与 `showSearch` 配合使用 | string | - | 4.17.0 | - |
 | ~~onSearch~~ | 监听搜索，返回输入的值 | (search: string) => void | - | 4.17.0 | - |
 | ~~dropdownMenuColumnStyle~~ | 下拉菜单列的样式，请使用 `styles.popup.listItem` 替换 | CSSProperties | - |  | - |

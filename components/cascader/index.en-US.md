@@ -99,7 +99,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | ~~onPopupVisibleChange~~ | Callback when popup shown or hidden, please use `onOpenChange` instead | (value) => void | - | - | - |
 | multiple | Support multiple or not. Set to `{ checkStrictly: true }` to enable independent checking mode, where the checked state of parent and child nodes no longer conducts, no indeterminate state is shown, and `showCheckedStrategy` is ignored | boolean \| { checkStrictly?: boolean } | - | 4.17.0 \| `{ checkStrictly }`: 6.8.0 | - |
 | removeIcon | The custom remove icon | ReactNode | - |  | 6.4.0 |
-| showCheckedStrategy | The way to show selected items in the box (only effective when `multiple` is `true`). `Cascader.SHOW_CHILD`: just show child treeNode. `Cascader.SHOW_PARENT`: just show parent treeNode (when all child treeNode under the parent treeNode are checked) | `Cascader.SHOW_PARENT` \| `Cascader.SHOW_CHILD` | `Cascader.SHOW_PARENT` | 4.20.0 | - |
+| showCheckedStrategy | The way to show selected items in the box (only effective when `multiple` is enabled and `checkStrictly` is not). `Cascader.SHOW_CHILD`: just show child treeNode. `Cascader.SHOW_PARENT`: just show parent treeNode (when all child treeNode under the parent treeNode are checked) | `Cascader.SHOW_PARENT` \| `Cascader.SHOW_CHILD` | `Cascader.SHOW_PARENT` | 4.20.0 | - |
 | ~~searchValue~~ | Set search value, Need work with `showSearch` | string | - | 4.17.0 | - |
 | ~~onSearch~~ | The callback function triggered when input changed | (search: string) => void | - | 4.17.0 | - |
 | ~~dropdownMenuColumnStyle~~ | The style of the drop-down menu column, use `styles.popup.listItem` instead | CSSProperties | - |  | - |
