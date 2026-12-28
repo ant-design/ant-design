@@ -1,0 +1,26 @@
+components/typography/__tests__/ellipsis.test.tsx
+  s_da55ce0379d18c::t_82ac8df15e42da 545-552
+  s_da55ce0379d18c::t_844078786586ef 4
+  s_da55ce0379d18c::t_7d9dcaca11db79 553-554
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "485e857389603f226e895bb42d8b05d95c5aa059",
+  "prompts": {},
+  "sessions": {
+    "s_da55ce0379d18c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc0b-b1d4-7121-adfa-83c8a93db5f0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_82ac8df15e42da": 1,
+    "t_844078786586ef": 1,
+    "t_a36027692e6efd": 1
+  }
+}
