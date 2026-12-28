@@ -96,6 +96,32 @@ describe('Form', () => {
   });
 
   describe('noStyle Form.Item', () => {
+    it('keeps all field errors when updates span several frames before a render', async () => {
+      const formRef = React.createRef<FormInstance>();
+      const batches = [['A', 'B'], ['C'], ['D']];
+      const { container } = render(
+        <Form ref={formRef}>
+          <Form.Item>
+            {batches.flat().map((name) => (
+              <Form.Item key={name} name={name} noStyle>
+                <input />
+              </Form.Item>
+            ))}
+          </Form.Item>
+        </Form>,
+      );
+
+      act(() => {
+        batches.forEach((names) => {
+          formRef.current!.setFields(names.map((name) => ({ name, errors: [name] })));
+          jest.advanceTimersToNextFrame();
+        });
+      });
+      await waitFakeTimer();
+
+      expect(container).toHaveTextContent('ABCD');
+    });
+
     it('should show error when form field is required but empty', async () => {
       const onChange = jest.fn();
 
