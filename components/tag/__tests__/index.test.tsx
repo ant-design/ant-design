@@ -711,4 +711,12 @@ describe('Tag', () => {
     expect(icon.style.color).toBe('red');
     expect(icon.style.fontSize).toBe('20px');
   });
+
+  it('should not override the default style of a custom icon', () => {
+    const CustomIcon: React.FC<{ style?: React.CSSProperties }> = ({ style = { color: 'red' } }) => (
+      <span className="custom-icon" style={style} />
+    );
+    const { container } = render(<Tag icon={<CustomIcon />}>success</Tag>);
+    expect(container.querySelector<HTMLElement>('.custom-icon')!.style.color).toBe('red');
+  });
 });

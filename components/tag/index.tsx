@@ -246,7 +246,11 @@ const InternalTag = React.forwardRef<HTMLSpanElement | HTMLAnchorElement, TagPro
 
     const iconNode: React.ReactNode = cloneElement(icon, (originProps) => ({
       className: clsx(originProps.className, mergedClassNames.icon),
-      style: { ...mergedStyles.icon, ...originProps.style },
+      // Stay `undefined` without styles, so the default style of a custom icon still applies
+      style:
+        mergedStyles.icon || originProps.style
+          ? { ...mergedStyles.icon, ...originProps.style }
+          : undefined,
     }));
 
     const child: React.ReactNode = iconNode ? (
