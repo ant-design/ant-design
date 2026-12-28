@@ -17,6 +17,7 @@ Use when you want to guide users through a product.
 
 <!-- prettier-ignore -->
 <code src="./demo/basic.tsx">Basic</code>
+<code src="./demo/hooks.tsx">Hook</code>
 <code src="./demo/non-modal.tsx">Non-modal</code>
 <code src="./demo/placement.tsx">Placement</code>
 <code src="./demo/mask.tsx">Custom mask style</code>
@@ -55,6 +56,28 @@ Common props ref：[Common props](/docs/react/common-props)
 | actionsRender | custom action | `(originNode: ReactNode, info: { current: number, total: number }) => ReactNode` | - | 5.25.0 | - |
 | zIndex | Tour's zIndex | number | 1001 | 5.3.0 | - |
 | getPopupContainer | Set the rendering node of Tour floating layer | `(node: HTMLElement) => HTMLElement` | body | 5.12.0 | - |
+
+### Tour.useTour
+
+`Tour.useTour` returns an API and a `contextHolder` node. Place the holder in the component tree and call `open` from an event handler to start a tour with the current React context.
+
+Opening a new tour replaces the current tour.
+
+```tsx
+const [tour, contextHolder] = Tour.useTour();
+
+return (
+  <>
+    <Button onClick={() => tour.open({ steps })}>Open tour</Button>
+    {contextHolder}
+  </>
+);
+```
+
+| Property | Description            | Type                                                        |
+| -------- | ---------------------- | ----------------------------------------------------------- |
+| open     | Open a tour            | `(props: Omit<TourProps, 'open' \| 'defaultOpen'>) => void` |
+| close    | Close the current tour | `() => void`                                                |
 
 ### TourStep
 

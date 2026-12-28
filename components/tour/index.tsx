@@ -13,16 +13,23 @@ import getPlacements from '../_util/placements';
 import ZIndexContext from '../_util/zindexContext';
 import { useComponentConfig } from '../config-provider/context';
 import { useToken } from '../theme/internal';
-import type { TourProps, TourSemanticAllType, TourStepProps } from './interface';
+import type {
+  TourHookAPI,
+  TourHookProps,
+  TourProps,
+  TourSemanticAllType,
+  TourStepProps,
+} from './interface';
 import TourPanel from './panelRender';
 import PurePanel from './PurePanel';
 import useStyle from './style';
 
-export type { TourProps, TourStepProps };
+export type { TourHookAPI, TourHookProps, TourProps, TourStepProps };
 
-const Tour: React.FC<TourProps> & { _InternalPanelDoNotUseOrYouWillBeFired: typeof PurePanel } = (
-  props,
-) => {
+const Tour: React.FC<TourProps> & {
+  useTour: typeof useTour;
+  _InternalPanelDoNotUseOrYouWillBeFired: typeof PurePanel;
+} = (props) => {
   const {
     prefixCls: customizePrefixCls,
     type,
@@ -152,6 +159,38 @@ if (process.env.NODE_ENV !== 'production') {
   Tour.displayName = 'Tour';
 }
 
+function useTour(): readonly [TourHookAPI, React.ReactElement] {
+  const [tourProps, setTourProps] = React.useState<TourHookProps | null>(null);
+
+  const open = React.useCallback((props: TourHookProps) => {
+    setTourProps(props);
+  }, []);
+
+  const close = React.useCallback(() => {
+    setTourProps(null);
+  }, []);
+
+  const api = React.useMemo<TourHookAPI>(() => ({ open, close }), [open, close]);
+
+  const contextHolder = (
+    <>
+      {tourProps ? (
+        <Tour
+          {...tourProps}
+          open
+          onClose={(current) => {
+            close();
+            tourProps.onClose?.(current);
+          }}
+        />
+      ) : null}
+    </>
+  );
+
+  return [api, contextHolder];
+}
+
+Tour.useTour = useTour;
 Tour._InternalPanelDoNotUseOrYouWillBeFired = PurePanel;
 
 export default Tour;

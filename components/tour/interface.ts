@@ -54,6 +54,13 @@ export interface TourProps extends Omit<RCTourProps, 'renderPanel' | 'classNames
   style?: React.CSSProperties;
 }
 
+export type TourHookProps = Omit<TourProps, 'open' | 'defaultOpen'>;
+
+export interface TourHookAPI {
+  open: (props: TourHookProps) => void;
+  close: VoidFunction;
+}
+
 export interface TourStepProps extends Omit<RCTourStepProps, 'styles' | 'classNames'> {
   cover?: ReactNode; // Display pictures or videos
   nextButtonProps?: {
