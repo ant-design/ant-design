@@ -164,6 +164,24 @@ describe('Space', () => {
     expect(container.querySelector('#demo')).toHaveTextContent('2');
   });
 
+  it('should keep children mounted when classNames.item changes', () => {
+    const renderSpace = (item: string) => (
+      <Space classNames={{ item }}>
+        <input />
+      </Space>
+    );
+
+    const { container, rerender } = render(renderSpace('valid'));
+    const input = container.querySelector('input')!;
+    input.focus();
+
+    rerender(renderSpace('invalid'));
+
+    expect(container.querySelector('.ant-space-item')).toHaveClass('invalid');
+    expect(container.querySelector('input')).toBe(input);
+    expect(input).toHaveFocus();
+  });
+
   it('separator', () => {
     const { container } = render(
       <Space separator="-">

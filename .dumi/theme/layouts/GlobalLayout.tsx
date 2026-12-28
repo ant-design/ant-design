@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect } from 'react';
 import {
   createCache,
   extractStyle,
@@ -12,16 +12,15 @@ import { theme as antdTheme, App, ConfigProvider } from 'antd';
 import type { MappingAlgorithm } from 'antd';
 import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
-import { createSearchParams, useOutlet, useSearchParams, useServerInsertedHTML } from 'dumi';
+import { useOutlet, usePrefersColor, useSearchParams, useServerInsertedHTML } from 'dumi';
 
 import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
 import useLayoutState from '../../hooks/useLayoutState';
 import useLocalStorage from '../../hooks/useLocalStorage';
-import useTheme from '../../hooks/useTheme';
-import type { Theme, ThemePreference } from '../../hooks/useTheme';
+import useTheme, { isThemePreference, useColorPreference } from '../../hooks/useTheme';
+import type { Theme } from '../../hooks/useTheme';
 import { getBannerData } from '../../pages/index/components/util';
-import { ANT_DESIGN_SITE_THEME } from '../common/ThemeSwitch';
 import type { ThemeName } from '../common/ThemeSwitch';
 import SiteThemeProvider from '../SiteThemeProvider';
 import type { SimpleComponentClassNames, SiteContextProps, SiteState } from '../slots/SiteContext';
@@ -29,36 +28,17 @@ import SiteContext from '../slots/SiteContext';
 
 export const ANT_DESIGN_NOT_SHOW_BANNER = 'ANT_DESIGN_NOT_SHOW_BANNER';
 
-// Compatible with old anchors
-if (typeof window !== 'undefined') {
-  const hashId = location.hash.slice(1);
-  if (hashId.startsWith('components-')) {
-    if (!document.querySelector(`#${hashId}`)) {
-      location.hash = `#${hashId.replace(/^components-/, '')}`;
-    }
+// 暗色算法由 resolvedTheme 决定，已包含 auto 跟随系统的情况。
+const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
+  const algorithms: MappingAlgorithm[] = [];
+  if (themes.includes('compact')) {
+    algorithms.push(antdTheme.compactAlgorithm);
   }
-}
-
-const isColorTheme = (value?: string): value is ThemePreference => {
-  return value === 'light' || value === 'dark' || value === 'auto';
+  if (resolvedTheme === 'dark') {
+    algorithms.push(antdTheme.darkAlgorithm);
+  }
+  return algorithms;
 };
-
-const getAlgorithm = (themes: ThemeName[] = [], resolvedTheme: Theme) =>
-  themes
-    .map((theme) => {
-      // auto 模式下根据系统主题切换
-      if (theme === 'auto' && resolvedTheme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'dark') {
-        return antdTheme.darkAlgorithm;
-      }
-      if (theme === 'compact') {
-        return antdTheme.compactAlgorithm;
-      }
-      return null as unknown as MappingAlgorithm;
-    })
-    .filter(Boolean);
 
 const GlobalLayout: React.FC = () => {
   const outlet = useOutlet();
@@ -72,20 +52,17 @@ const GlobalLayout: React.FC = () => {
       dynamicTheme: undefined,
     });
 
-  const [storedTheme] = useLocalStorage<ThemeName | undefined>(ANT_DESIGN_SITE_THEME, {
-    initialValue: undefined,
-  });
-
   const [bannerLastTime] = useLocalStorage<string | undefined>(ANT_DESIGN_NOT_SHOW_BANNER, {
     initialValue: undefined,
   });
 
-  // 颜色模式优先级：URL Query > Local Storage > auto。
-  const urlColor = searchParams.getAll('theme').find((t) => t === 'light' || t === 'dark');
+  const [, , setDumiPrefersColor] = usePrefersColor();
 
-  const colorTheme = urlColor || (isColorTheme(storedTheme) ? storedTheme : 'auto');
+  const colorTheme = useColorPreference();
 
-  const resolvedTheme = useTheme(theme.find(isColorTheme) ?? 'light');
+  // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
+  const activeColor = theme.find(isThemePreference);
+  const resolvedTheme = useTheme(activeColor ?? colorTheme);
 
   const isDark = resolvedTheme === 'dark';
 
@@ -95,9 +72,7 @@ const GlobalLayout: React.FC = () => {
     (props: SiteState) => {
       setSiteState((prev) => ({ ...prev, ...props }));
 
-      const oldSearchStr = searchParams.toString();
-
-      let nextSearchParams: URLSearchParams = searchParams;
+      const nextSearchParams = new URLSearchParams(searchParams);
       Object.entries(props).forEach((kv) => {
         const [key, value] = kv as [string, string];
 
@@ -112,25 +87,39 @@ const GlobalLayout: React.FC = () => {
           const arr = Array.isArray(value) ? value : [value];
           const base = arr.filter((t) => !['light', 'dark', 'auto'].includes(t));
           const color = arr.find((t) => t === 'light' || t === 'dark');
+          nextSearchParams.delete('theme');
           if (color) {
-            nextSearchParams = createSearchParams({ ...nextSearchParams, theme: [...base, color] });
-          } else {
-            nextSearchParams.delete('theme');
+            [...base, color].forEach((item) => {
+              nextSearchParams.append('theme', item);
+            });
           }
         }
       });
 
-      if (nextSearchParams.toString() !== oldSearchStr) {
+      if (nextSearchParams.toString() !== searchParams.toString()) {
         setSearchParams(nextSearchParams);
       }
     },
     [searchParams, setSearchParams],
   );
 
-  // 设置 data-prefers-color 属性
-  useEffect(() => {
+  // 设置 data-prefers-color 属性，在绘制前执行以避免闪烁
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
-  }, [resolvedTheme]);
+    // Hydration 首次渲染仍使用服务端的亮色快照，等颜色偏好同步后再移除首屏样式。
+    if (activeColor) {
+      document.documentElement.removeAttribute('data-antd-initial-dark');
+    }
+  }, [resolvedTheme, activeColor]);
+
+  // 同步颜色模式给 dumi，代码高亮主题会跟随站点亮暗模式切换
+  useEffect(() => {
+    try {
+      setDumiPrefersColor(resolvedTheme);
+    } catch {
+      // dumi 会先写入 localStorage 再更新内部状态，存储不可用时忽略这次同步
+    }
+  }, [resolvedTheme, setDumiPrefersColor]);
 
   // 主题初始化
   useEffect(() => {

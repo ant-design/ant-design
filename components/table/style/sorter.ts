@@ -14,6 +14,14 @@ const genSorterStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
         // https://github.com/ant-design/ant-design/issues/50588
         transition: `all ${token.motionDurationSlow}, left 0s`,
 
+        // Keep the expand-all control, including a custom icon, above the sorter overlay.
+        [`&${componentCls}-cell-with-append > :not(:last-child)`]: {
+          position: 'relative',
+          zIndex: 1,
+          float: 'inline-start',
+          marginInlineEnd: token.paddingXS,
+        },
+
         '&:hover': {
           background: token.tableHeaderSortHoverBg,
 

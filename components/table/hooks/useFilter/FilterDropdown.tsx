@@ -43,13 +43,16 @@ interface FilterResetProps {
 }
 
 export function flattenKeys(filters?: ColumnFilterItem[]) {
-  let keys: FilterValue = [];
-  (filters || []).forEach(({ value, children }) => {
-    keys.push(value);
-    if (children) {
-      keys = [...keys, ...flattenKeys(children)];
-    }
-  });
+  const keys: FilterValue = [];
+  const visit = (items?: ColumnFilterItem[]) => {
+    items?.forEach(({ value, children }) => {
+      keys.push(value);
+      if (children) {
+        visit(children);
+      }
+    });
+  };
+  visit(filters);
   return keys;
 }
 

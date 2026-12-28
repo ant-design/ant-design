@@ -130,15 +130,29 @@ const CheckboxGroup = React.forwardRef(
         newValue.splice(optionIndex, 1);
       }
       setValue(newValue);
-      onChange?.(
-        newValue
-          .filter((val) => registeredValues.current.has(val))
-          .sort((a, b) => {
-            const indexA = memoizedOptions.findIndex((opt) => opt.value === a);
-            const indexB = memoizedOptions.findIndex((opt) => opt.value === b);
-            return indexA - indexB;
-          }),
-      );
+      if (!onChange) {
+        return;
+      }
+
+      const checkedValues = newValue.filter((val) => registeredValues.current.has(val));
+      if (memoizedOptions.length > 0 && checkedValues.length > 1) {
+        const optionOrder = new Map<T, number>();
+        for (const val of checkedValues) {
+          optionOrder.set(val, -1);
+        }
+
+        // Stop once each checked value has its first matching option index.
+        let remaining = optionOrder.size;
+        for (let i = 0; i < memoizedOptions.length && remaining > 0; i += 1) {
+          const { value: val } = memoizedOptions[i];
+          if (optionOrder.get(val) === -1 && !Number.isNaN(val)) {
+            optionOrder.set(val, i);
+            remaining -= 1;
+          }
+        }
+        checkedValues.sort((a, b) => optionOrder.get(a)! - optionOrder.get(b)!);
+      }
+      onChange(checkedValues);
     };
 
     const prefixCls = getPrefixCls('checkbox', customizePrefixCls);

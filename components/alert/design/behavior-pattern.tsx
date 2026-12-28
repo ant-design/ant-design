@@ -36,12 +36,12 @@ const BehaviorPattern: React.FC = () => {
               {
                 id: '707000085',
                 label: locale.understandAlertContent,
-                link: 'alert-index-tab-design-demo-content',
+                demo: 'content',
               },
               {
                 id: '707000086',
                 label: locale.understandAlertType,
-                link: 'alert-index-tab-design-demo-type',
+                demo: 'type',
               },
             ],
           },
@@ -49,7 +49,7 @@ const BehaviorPattern: React.FC = () => {
             id: '200000005',
             label: locale.performAlertOperations,
             targetType: 'extension',
-            link: 'alert-index-tab-design-demo-action',
+            demo: 'action',
           },
         ],
       }}

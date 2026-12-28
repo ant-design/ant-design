@@ -65,6 +65,7 @@ export type CascaderSemanticType = {
     item?: string;
     itemContent?: string;
     itemRemove?: string;
+    clear?: string;
     popup?: NonNullable<SelectSemanticType['classNames']>['popup'];
   };
   styles?: {
@@ -77,6 +78,7 @@ export type CascaderSemanticType = {
     item?: React.CSSProperties;
     itemContent?: React.CSSProperties;
     itemRemove?: React.CSSProperties;
+    clear?: React.CSSProperties;
     popup?: NonNullable<SelectSemanticType['styles']>['popup'];
   };
 };
