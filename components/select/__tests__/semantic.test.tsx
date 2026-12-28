@@ -41,7 +41,7 @@ describe('Select.Semantic', () => {
           open
           options={options}
           classNames={{ popup: { list: 'global-style-list' } }}
-          styles={{ popup: { root: { color: 'rgb(0, 0, 255)' } } }}
+          styles={{ popup: { root: { color: 'rgb(0, 0, 255)' }, list: { padding: 4 } } }}
         />
       </ConfigProvider>,
     );
@@ -49,7 +49,10 @@ describe('Select.Semantic', () => {
       color: 'rgb(0, 0, 255)',
       padding: '12px',
     });
-    expect(container.querySelector('.global-style-list')).toHaveStyle({ margin: '8px' });
+    expect(container.querySelector('.global-style-list')).toHaveStyle({
+      margin: '8px',
+      padding: '4px',
+    });
     expect(getPopupStyles(container)).toMatchInlineSnapshot(`
       {
         "color": "rgb(0, 0, 255)",

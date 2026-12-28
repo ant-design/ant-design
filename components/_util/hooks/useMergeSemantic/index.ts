@@ -35,7 +35,7 @@ export const mergeClassNames = <
             if (defaultField) {
               acc[key] = acc[key] || {};
               acc[key][defaultField] = clsx(acc[key][defaultField], curVal);
-            } else {
+            } else if (curVal) {
               acc[key] = clsx(acc[key], curVal);
             }
           }

@@ -101,6 +101,16 @@ describe('Transfer.Semantic', () => {
     });
   });
 
+  it('preserves global source class names when the local source is undefined', () => {
+    const { container } = render(
+      <ConfigProvider transfer={{ classNames: { source: { header: 'global-header' } } }}>
+        <Transfer classNames={{ source: undefined }} />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-transfer-list-header')).toHaveClass('global-header');
+  });
+
   it('semantic source and target sections', () => {
     const mockData = Array.from({ length: 20 }).map((_, i) => ({
       key: i,
