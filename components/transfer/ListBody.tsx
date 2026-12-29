@@ -78,10 +78,6 @@ const TransferListBody = <RecordType extends KeyWiseTransferItem>(
     }
   }, [filteredRenderItems, mergedPagination, pageSize]);
 
-  const onInternalClick = (item: KeyWiseTransferItem, e: React.MouseEvent<Element, MouseEvent>) => {
-    onItemSelect(item.key, !selectedKeysSet.has(item.key), e, filteredItems);
-  };
-
   const onRemove = (item: KeyWiseTransferItem) => {
     onItemRemove?.([item.key]);
   };
@@ -101,6 +97,11 @@ const TransferListBody = <RecordType extends KeyWiseTransferItem>(
       : filteredRenderItems;
     return displayItems;
   }, [current, filteredRenderItems, mergedPagination, pageSize]);
+
+  const onInternalClick = (item: KeyWiseTransferItem, e: React.MouseEvent<Element, MouseEvent>) => {
+    const pageItems = mergedPagination ? memoizedItems.map((entry) => entry.item) : filteredItems;
+    onItemSelect(item.key, !selectedKeysSet.has(item.key), e, pageItems);
+  };
 
   React.useImperativeHandle(ref, () => ({ items: memoizedItems }));
 

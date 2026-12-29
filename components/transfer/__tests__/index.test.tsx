@@ -312,6 +312,29 @@ describe('Transfer', () => {
     expect(handleSelectChange).toHaveBeenLastCalledWith(['a'], []);
   });
 
+  it('should start a new shift selection range after changing pages', () => {
+    const onSelectChange = jest.fn();
+    const onChange = jest.fn();
+    const { container, getByText } = render(
+      <Transfer
+        dataSource={['A', 'B', 'C', 'D', 'E', 'F'].map((key) => ({ key }))}
+        pagination={{ pageSize: 3 }}
+        render={(item) => item.key}
+        onSelectChange={onSelectChange}
+        onChange={onChange}
+      />,
+    );
+
+    fireEvent.click(getByText('A'));
+    fireEvent.click(container.querySelector('.ant-pagination-next .ant-pagination-item-link')!);
+    fireEvent.click(getByText('D'), { shiftKey: true });
+    expect(onSelectChange).toHaveBeenLastCalledWith(['A', 'D'], []);
+
+    fireEvent.click(getByText('F'), { shiftKey: true });
+    fireEvent.click(container.querySelector('.ant-transfer-actions button')!);
+    expect(onChange).toHaveBeenLastCalledWith(['A', 'D', 'E', 'F'], 'right', ['A', 'D', 'E', 'F']);
+  });
+
   it('multiple select targetKeys by hold down the shift key', () => {
     const handleSelectChange = jest.fn();
     const { getByText } = render(
