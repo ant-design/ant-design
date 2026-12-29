@@ -44,23 +44,23 @@ function top20(totals) {
 
 export async function rank(now, query = graphql) {
   const year = now.getUTCFullYear();
-  const start = new Date(Date.UTC(year - 1, 0)).toISOString();
+  const years = [year, year - 1, year - 2];
+  const start = new Date(Date.UTC(years.at(-1), 0)).toISOString();
   const end = now.toISOString();
-  const current = new Map();
-  const previous = new Map();
+  const byYear = new Map(years.map((y) => [y, new Map()]));
 
   function count(user, date, key) {
+    const timestamp = new Date(date);
+    const totals = byYear.get(timestamp.getUTCFullYear());
     if (
-      !date ||
-      date < start ||
-      Date.parse(date) > now.getTime() ||
+      !totals ||
+      timestamp > now ||
       user?.__typename !== 'User' ||
       user.login.endsWith('[bot]') ||
       ['ant-design-bot', 'copilot', 'copilot-swe-agent', 'ghost'].includes(user.login.toLowerCase())
     ) {
       return;
     }
-    const totals = date.startsWith(String(year)) ? current : previous;
     if (!totals.has(user.login)) {
       totals.set(user.login, {
         login: user.login,
@@ -94,7 +94,7 @@ export async function rank(now, query = graphql) {
     }
   }
 
-  // Include activity on threads opened before the previous calendar year.
+  // Include activity on threads opened before the reporting period.
   async function* threads(field, details) {
     const seen = new Set();
     const items = paginate(async (after) => {
@@ -165,7 +165,7 @@ export async function rank(now, query = graphql) {
 
   const replies = (after) =>
     `replies(first: 20, after: ${after}) { ${pageInfo} nodes { ${comment} } }`;
-  const comments = (after) => `comments(first: 30, after: ${after}) {
+  const comments = (after) => `comments(first: 10, after: ${after}) {
     ${pageInfo} nodes { id ${comment} ${replies(null)} }
   }`;
   for await (const item of threads(
@@ -182,5 +182,5 @@ export async function rank(now, query = graphql) {
     }
   }
 
-  return { current: top20(current), previous: top20(previous) };
+  return years.map((y) => ({ year: y, rows: top20(byYear.get(y)) }));
 }

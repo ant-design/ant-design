@@ -215,6 +215,34 @@ $ npm start
 
 </details>
 
+<details>
+<summary>2024 · 全年榜单</summary>
+
+| # | 贡献者 | 合计 | 提交 | PR | 评审 | 合并 | PR 处理 | Issue | Issue 处理 | 讨论 |
+| --: | --- | --: | --: | --: | --: | --: | --: | --: | --: | --: |
+| 1 | [<img src="https://avatars.githubusercontent.com/afc163?s=48" width="20" alt="" /> afc163](https://github.com/afc163) | **6632** | 258 | 325 | 1880 | 909 | 1078 | 42 | 2026 | 114 |
+| 2 | [<img src="https://avatars.githubusercontent.com/li-jia-nan?s=48" width="20" alt="" /> li-jia-nan](https://github.com/li-jia-nan) | **3308** | 238 | 322 | 1533 | 440 | 630 | 7 | 104 | 34 |
+| 3 | [<img src="https://avatars.githubusercontent.com/zombieJ?s=48" width="20" alt="" /> zombieJ](https://github.com/zombieJ) | **2929** | 173 | 177 | 609 | 227 | 156 | 5 | 1477 | 105 |
+| 4 | [<img src="https://avatars.githubusercontent.com/MadCcc?s=48" width="20" alt="" /> MadCcc](https://github.com/MadCcc) | **1481** | 67 | 68 | 377 | 119 | 93 | 0 | 699 | 58 |
+| 5 | [<img src="https://avatars.githubusercontent.com/crazyair?s=48" width="20" alt="" /> crazyair](https://github.com/crazyair) | **1277** | 48 | 80 | 490 | 22 | 198 | 62 | 284 | 93 |
+| 6 | [<img src="https://avatars.githubusercontent.com/yoyo837?s=48" width="20" alt="" /> yoyo837](https://github.com/yoyo837) | **835** | 10 | 21 | 250 | 42 | 242 | 3 | 242 | 25 |
+| 7 | [<img src="https://avatars.githubusercontent.com/Wxh16144?s=48" width="20" alt="" /> Wxh16144](https://github.com/Wxh16144) | **750** | 43 | 64 | 120 | 8 | 149 | 3 | 282 | 81 |
+| 8 | [<img src="https://avatars.githubusercontent.com/kiner-tang?s=48" width="20" alt="" /> kiner-tang](https://github.com/kiner-tang) | **408** | 38 | 43 | 211 | 22 | 41 | 3 | 30 | 20 |
+| 9 | [<img src="https://avatars.githubusercontent.com/thinkasany?s=48" width="20" alt="" /> thinkasany](https://github.com/thinkasany) | **390** | 107 | 117 | 72 | 1 | 70 | 0 | 17 | 6 |
+| 10 | [<img src="https://avatars.githubusercontent.com/wanpan11?s=48" width="20" alt="" /> wanpan11](https://github.com/wanpan11) | **372** | 44 | 51 | 58 | 0 | 58 | 7 | 139 | 15 |
+| 11 | [<img src="https://avatars.githubusercontent.com/aojunhao123?s=48" width="20" alt="" /> aojunhao123](https://github.com/aojunhao123) | **199** | 23 | 31 | 33 | 0 | 62 | 1 | 44 | 5 |
+| 12 | [<img src="https://avatars.githubusercontent.com/coding-ice?s=48" width="20" alt="" /> coding-ice](https://github.com/coding-ice) | **191** | 33 | 39 | 39 | 1 | 34 | 5 | 39 | 1 |
+| 13 | [<img src="https://avatars.githubusercontent.com/linxianxi?s=48" width="20" alt="" /> linxianxi](https://github.com/linxianxi) | **166** | 11 | 18 | 15 | 0 | 20 | 32 | 59 | 11 |
+| 14 | [<img src="https://avatars.githubusercontent.com/vagusX?s=48" width="20" alt="" /> vagusX](https://github.com/vagusX) | **134** | 28 | 36 | 28 | 18 | 20 | 0 | 2 | 2 |
+| 15 | [<img src="https://avatars.githubusercontent.com/CooperHash?s=48" width="20" alt="" /> CooperHash](https://github.com/CooperHash) | **132** | 9 | 17 | 14 | 0 | 45 | 4 | 41 | 2 |
+| 16 | [<img src="https://avatars.githubusercontent.com/nova1751?s=48" width="20" alt="" /> nova1751](https://github.com/nova1751) | **97** | 10 | 15 | 13 | 0 | 31 | 1 | 27 | 0 |
+| 17 | [<img src="https://avatars.githubusercontent.com/guoyunhe?s=48" width="20" alt="" /> guoyunhe](https://github.com/guoyunhe) | **78** | 8 | 13 | 7 | 0 | 12 | 16 | 15 | 7 |
+| 18 | [<img src="https://avatars.githubusercontent.com/arvinxx?s=48" width="20" alt="" /> arvinxx](https://github.com/arvinxx) | **74** | 3 | 3 | 3 | 0 | 3 | 3 | 19 | 40 |
+| 19 | [<img src="https://avatars.githubusercontent.com/PeachScript?s=48" width="20" alt="" /> PeachScript](https://github.com/PeachScript) | **67** | 11 | 11 | 16 | 12 | 10 | 0 | 7 | 0 |
+| 20 | [<img src="https://avatars.githubusercontent.com/LonelySnowman?s=48" width="20" alt="" /> LonelySnowman](https://github.com/LonelySnowman) | **57** | 4 | 6 | 24 | 0 | 18 | 0 | 5 | 0 |
+
+</details>
+
 <!-- contributors:end -->
 
 ## 👥 社区互助

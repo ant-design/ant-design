@@ -4,9 +4,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { rank } from './contributor-ranking.mjs';
 
 const now = new Date();
-const year = now.getUTCFullYear();
-const { current, previous } = await rank(now);
-assert.equal(previous.length, 20, 'Incomplete ranking for the previous year');
+const [{ year, rows: current }, ...previous] = await rank(now);
+for (const ranking of previous) {
+  assert.equal(ranking.rows.length, 20, `Incomplete ranking for ${ranking.year}`);
+}
 
 function formatRow(row, index) {
   const { login, total } = row;
@@ -50,9 +51,11 @@ const updates = Object.entries(headers).map(([file, header]) => {
   const sections = [
     `**${year} · ${zh ? '截至' : 'As of'} ${asOf} UTC**`,
     current.length ? table(current) : zh ? '今年暂无贡献记录。' : 'No contributions yet this year.',
-    `<details>\n<summary>${year - 1} · ${zh ? '全年榜单' : 'Full year'}</summary>`,
-    table(previous),
-    '</details>',
+    ...previous.flatMap((ranking) => [
+      `<details>\n<summary>${ranking.year} · ${zh ? '全年榜单' : 'Full year'}</summary>`,
+      table(ranking.rows),
+      '</details>',
+    ]),
   ].join('\n\n');
   return [file, `${before[0]}${start}\n\n${sections}\n\n${end}${after[1]}`];
 });

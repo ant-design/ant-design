@@ -10,6 +10,8 @@ const thread = { ...comment, updatedAt: createdAt };
 const commit = { committedDate: createdAt, parents: { totalCount: 1 }, author: { user: author } };
 const history = page(
   commit,
+  { ...commit, committedDate: '2023-12-31T23:59:59Z' },
+  { ...commit, committedDate: '2024-01-01T00:00:00Z' },
   { ...commit, committedDate: '2024-12-31T23:59:59Z' },
   { ...commit, committedDate: '2025-01-01T00:00:00.000Z' },
   { ...commit, committedDate: '2026-02-01T00:00:00Z' },
@@ -50,8 +52,13 @@ const queryGitHub = async (query) => {
   }
   return { repository };
 };
-const { current, previous } = await rank(new Date('2026-01-01T03:17:00Z'), queryGitHub);
-assert.deepEqual(current, [
+const rankings = await rank(new Date('2026-01-01T03:17:00Z'), queryGitHub);
+assert.deepEqual(
+  rankings.map((item) => item.year),
+  [2026, 2025, 2024],
+);
+const [current, previous, oldest] = rankings;
+assert.deepEqual(current.rows, [
   {
     login: 'alex',
     commits: 1,
@@ -65,11 +72,17 @@ assert.deepEqual(current, [
     total: 8,
   },
 ]);
-assert.equal(previous.length, 1);
-assert.equal(previous[0].commits, 1);
-assert.equal(previous[0].prs, 1);
-assert.equal(previous[0].total, 2);
+assert.equal(previous.rows.length, 1);
+assert.equal(previous.rows[0].commits, 1);
+assert.equal(previous.rows[0].prs, 1);
+assert.equal(previous.rows[0].total, 2);
+assert.equal(oldest.rows[0].commits, 2);
 
 const next = await rank(new Date('2027-01-01T03:17:00Z'), queryGitHub);
-assert.deepEqual(next.current, []);
-assert.equal(next.previous[0].total, 9);
+assert.deepEqual(
+  next.map((item) => item.year),
+  [2027, 2026, 2025],
+);
+assert.deepEqual(next[0].rows, []);
+assert.equal(next[1].rows[0].total, 9);
+assert.deepEqual(next[2], previous);
