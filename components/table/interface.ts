@@ -18,7 +18,8 @@ import type { TooltipProps } from '../tooltip';
 import type { INTERNAL_SELECTION_ITEM } from './hooks/useSelection';
 import type { InternalTableProps, TableProps } from './InternalTable';
 
-export interface TableRef<RecordType = any> extends Reference {
+// A ref must not promise fields that are missing from the table's records.
+export interface TableRef<in out RecordType = any> extends Reference {
   getCurrentDataSource: (options?: { currentPage?: boolean }) => readonly RecordType[];
 }
 
@@ -29,11 +30,16 @@ type LegacyTableRef = Reference & { getCurrentDataSource?: never };
 type RefRecord<T> = unknown extends T ? any : [T] extends [never] ? any : T;
 
 export interface RefTable {
+  // Forwarded refs can be objects or callbacks. Keep the full handle for callback inference.
   <RecordType = AnyObject>(
     props: React.PropsWithChildren<TableProps<RecordType>> & {
-      ref: React.RefObject<LegacyTableRef | null>;
+      ref?:
+        | React.RefObject<LegacyTableRef | null>
+        | React.Ref<TableRef<RefRecord<RecordType>>>
+        | undefined;
     },
   ): React.ReactElement;
+  // Keep GetRef<typeof Table> on the full handle.
   <RecordType = AnyObject>(
     props: React.PropsWithChildren<TableProps<RecordType>> &
       React.RefAttributes<TableRef<RefRecord<RecordType>>>,

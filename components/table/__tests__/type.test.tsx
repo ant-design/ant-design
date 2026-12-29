@@ -1,7 +1,6 @@
 import * as React from 'react';
-import type { Reference } from '@rc-component/table';
 
-import type { ColumnProps, TableRef } from '..';
+import type { ColumnProps, TableProps, TableRef } from '..';
 import Table from '..';
 import type { GetRef } from '../../_util/type';
 
@@ -68,14 +67,43 @@ describe('Table.typescript', () => {
     expect(byKey).toBeTruthy();
   });
 
-  it('accepts legacy object refs while rejecting incompatible typed refs', () => {
+  it('accepts legacy table handles in object, optional and forwarded refs', () => {
+    type Row = { key: number };
+    type ScrollHandle = Pick<TableRef, 'nativeElement' | 'scrollTo'>;
+    type PublicHandle = { nativeElement: HTMLDivElement; scrollTo: TableRef['scrollTo'] };
+    const data = [{ key: 1 }];
+    const legacy = React.createRef<ScrollHandle>();
+    const optional = (ref?: typeof legacy) => <Table dataSource={data} ref={ref} />;
+    const byProp = (ref: React.Ref<PublicHandle>) => <Table dataSource={data} ref={ref} />;
+    const Wrapped = React.forwardRef<ScrollHandle, TableProps<Row>>((props, ref) => (
+      <Table<Row> {...props} ref={ref} />
+    ));
+    expect(optional(legacy)).toBeTruthy();
+    expect(byProp(legacy)).toBeTruthy();
+    expect(<Wrapped ref={legacy} dataSource={data} />).toBeTruthy();
+  });
+
+  it('keeps the full getter in callbacks and rejects incompatible or narrower row refs', () => {
     const data = [{ key: 1, age: 20 }];
-    const legacy = React.createRef<Reference>();
-    expect(<Table dataSource={data} ref={legacy} />).toBeTruthy();
+    const table = (
+      <Table
+        dataSource={data}
+        ref={(instance) => {
+          const rows = instance?.getCurrentDataSource();
+          // @ts-expect-error: The callback must infer the dataSource row type.
+          rows?.map((row) => row.missing);
+        }}
+      />
+    );
+    expect(table).toBeTruthy();
 
     const ref = React.createRef<TableRef<{ name: string }>>();
     // @ts-expect-error: The getter must return records matching the data.
     expect(<Table dataSource={data} ref={ref} />).toBeTruthy();
+
+    const narrower = React.createRef<TableRef<{ key: number; age: number; name: string }>>();
+    // @ts-expect-error: Rows in dataSource do not have a name.
+    expect(<Table dataSource={data} ref={narrower} />).toBeTruthy();
   });
 
   it('ColumnProps', () => {
