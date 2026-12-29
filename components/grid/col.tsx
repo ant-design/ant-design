@@ -69,7 +69,11 @@ function getContainerSize(props: ColProps, screens: ScreenMap) {
       if (isNonNullable(next.span)) {
         merged.flex = undefined;
       }
-      Object.assign(merged, next);
+      for (const key of Object.keys(next) as (keyof ColSize)[]) {
+        if (isNonNullable(next[key])) {
+          merged[key] = next[key];
+        }
+      }
     }
   }
   return merged;

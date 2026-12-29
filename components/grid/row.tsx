@@ -11,7 +11,7 @@ import useBreakpoint from './hooks/useBreakpoint';
 import useGutter from './hooks/useGutter';
 import RowContext from './RowContext';
 import type { RowContextState } from './RowContext';
-import { getMediaSize, useRowStyle } from './style';
+import { useRowStyle } from './style';
 
 const _RowAligns = ['top', 'middle', 'bottom', 'stretch'] as const;
 const _RowJustify = [
@@ -42,19 +42,53 @@ export interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
   wrap?: boolean;
 }
 
+function getContentWidth(element: Element) {
+  const style = getComputedStyle(element);
+  let width = Number.parseFloat(style.width);
+  if (style.boxSizing === 'border-box') {
+    for (const key of [
+      'paddingLeft',
+      'paddingRight',
+      'borderLeftWidth',
+      'borderRightWidth',
+    ] as const) {
+      width -= Number.parseFloat(style[key]) || 0;
+    }
+  }
+  return width;
+}
+
 function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivElement | null>) {
   const [, token] = useToken();
-  const [width, setWidth] = React.useState(0);
+  const [active, setActive] = React.useState<Breakpoint>('xs');
   useLayoutEffect(() => {
     const row = ref.current;
     if (!enabled || !row) {
       return;
     }
 
+    // Gutters can expand an auto-sized row but leave an explicit width unchanged.
+    const parent = row.parentElement;
+    let rowWidth: number;
+    let parentWidth = Infinity;
+    let current: Breakpoint | undefined;
+    const update = () => {
+      const width = Math.min(rowWidth, parentWidth);
+      const next =
+        responsiveArray.find(
+          (size) => width >= token[`screen${size.toUpperCase() as Uppercase<Breakpoint>}`],
+        ) ?? 'xs';
+      if (next !== current) {
+        current = next;
+        setActive(next);
+      }
+    };
     const measure = () => {
-      // Negative gutter margins widen the row and must not move its own breakpoints.
-      const margin = Number.parseFloat(getComputedStyle(row).marginInline) || 0;
-      setWidth(row.offsetWidth + Math.min(margin, 0) * 2);
+      rowWidth = getContentWidth(row);
+      if (parent) {
+        parentWidth = getContentWidth(parent) || Infinity;
+      }
+      update();
     };
     measure();
 
@@ -62,15 +96,25 @@ function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivEleme
       window.addEventListener('resize', measure);
       return () => window.removeEventListener('resize', measure);
     }
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver((entries) => {
+      for (const { target, contentRect } of entries) {
+        if (target === row) {
+          rowWidth = contentRect.width;
+        } else {
+          parentWidth = contentRect.width;
+        }
+      }
+      update();
+    });
     observer.observe(row);
+    if (parent) {
+      observer.observe(parent);
+    }
     return () => observer.disconnect();
-  }, [enabled, ref]);
+  }, [enabled, ref, token]);
 
-  const sizes = enabled && getMediaSize(token);
-  const active = sizes && responsiveArray.find((size) => size === 'xs' || width >= sizes[size]);
   return React.useMemo(() => {
-    if (!active) {
+    if (!enabled) {
       return undefined;
     }
     const screens: ScreenMap = {};
@@ -81,7 +125,7 @@ function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivEleme
       }
     }
     return screens;
-  }, [active]);
+  }, [enabled, active]);
 }
 
 const getMergedPropByScreen = (

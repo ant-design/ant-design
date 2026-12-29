@@ -5,24 +5,29 @@ import { Col, Row } from '..';
 import { act, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
-const observers = new Map<Element, () => void>();
+const observers = new Map<Element, (width: number) => void>();
 
 function mockObserver(callback: ResizeObserverCallback) {
-  let target: Element;
+  const targets = new Set<Element>();
   const observer: ResizeObserver = {
     observe(node) {
-      target = node;
-      observers.set(node, () => callback([], observer));
+      targets.add(node);
+      observers.set(node, (width) =>
+        callback([{ target: node, contentRect: { width } } as ResizeObserverEntry], observer),
+      );
     },
     unobserve: jest.fn(),
-    disconnect: () => observers.delete(target),
+    disconnect: () => {
+      targets.forEach((node) => {
+        observers.delete(node);
+      });
+    },
   };
   return observer;
 }
 
 function resize(element: Element, width: number) {
-  Object.defineProperty(element, 'offsetWidth', { configurable: true, value: width });
-  act(() => observers.get(element)!());
+  act(() => observers.get(element)!(width));
 }
 
 describe('Grid container breakpoints', () => {
@@ -49,7 +54,7 @@ describe('Grid container breakpoints', () => {
         align={{ xs: 'top', sm: 'middle' }}
         justify={{ xs: 'start', md: 'end' }}
       >
-        <Col xs={{ span: 24, offset: 2 }} sm={12} md={{ offset: 0 }} lg={0} />
+        <Col xs={{ span: 24, offset: 2 }} sm={12} md={{ span: undefined, offset: 0 }} lg={0} />
       </Row>,
     );
     const row = ref.current!;
@@ -57,18 +62,58 @@ describe('Grid container breakpoints', () => {
     expect(row).toHaveClass('ant-row-top', 'ant-row-start');
     expect(col).toHaveStyle({ maxWidth: '100%' });
 
-    resize(row, 768 + 8);
+    resize(row, 768);
     expect(row).toHaveClass('ant-row-middle', 'ant-row-end');
     expect(row).toHaveStyle({ rowGap: '24px' });
     expect(col).toHaveStyle({ maxWidth: '50%', paddingInline: '8px' });
     expect(col).toHaveClass('ant-col-xs-offset-0');
 
-    resize(row, 992 + 16);
+    resize(row, 992);
     expect(col).toHaveStyle({ display: 'none' });
-    resize(row, 575 + 16);
+    resize(row, 575);
     expect(col).toHaveStyle({ maxWidth: '100%', paddingInline: '4px' });
     expect(row).toHaveClass('ant-row-top', 'ant-row-start');
     expect(matchMedia).not.toHaveBeenCalled();
+  });
+
+  it('keeps fixed-width rows stable as the responsive gutter and row height change', () => {
+    const commits = jest.fn();
+    const { container } = render(
+      <React.Profiler id="row" onRender={commits}>
+        <Row responsiveMode="container" gutter={{ xs: 8, sm: 16 }} style={{ width: '100%' }}>
+          <Col xs={24} sm={12}>
+            A
+          </Col>
+          <Col xs={24} sm={12}>
+            B
+          </Col>
+        </Row>
+      </React.Profiler>,
+    );
+    const row = container.firstElementChild!;
+    resize(container, 586);
+    resize(row, 586);
+    expect(row).toHaveStyle({ marginInline: '-8px' });
+    commits.mockClear();
+    resize(row, 586);
+    resize(row, 585);
+    expect(commits).not.toHaveBeenCalled();
+    resize(row, 575.625);
+    expect(row).toHaveStyle({ marginInline: '-4px' });
+  });
+
+  it('limits expanded rows to the parent content width regardless of the margin side', () => {
+    const { container } = render(
+      <Row responsiveMode="container" style={{ marginInlineEnd: -20 }}>
+        <Col sm={12} md={8} />
+      </Row>,
+    );
+    const row = container.firstElementChild!;
+    resize(row, 780);
+    resize(container, 760);
+    expect(row.firstElementChild).toHaveStyle({ maxWidth: '50%' });
+    resize(container, 768);
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-8');
   });
 
   it('observes only while container mode is enabled', () => {
@@ -83,9 +128,16 @@ describe('Grid container breakpoints', () => {
     const original = window.ResizeObserver;
     Reflect.deleteProperty(window, 'ResizeObserver');
     try {
-      const { container } = render(<Row responsiveMode="container" align={{ sm: 'middle' }} />);
-      const row = container.firstElementChild!;
-      Object.defineProperty(row, 'offsetWidth', { value: 600 });
+      const { container } = render(
+        <Row
+          responsiveMode="container"
+          align={{ sm: 'middle' }}
+          style={{ width: 600, boxSizing: 'border-box', padding: 16 }}
+        />,
+      );
+      const row = container.querySelector<HTMLElement>('.ant-row')!;
+      expect(row).not.toHaveClass('ant-row-middle');
+      row.style.width = '608px';
       act(() => {
         window.dispatchEvent(new Event('resize'));
       });
@@ -121,8 +173,12 @@ describe('Grid container breakpoints', () => {
 
   it('updates responsive flex and span precedence when theme breakpoints change', () => {
     const demo = (screenMD: number) => (
-      <ConfigProvider theme={{ token: { screenMD, screenMDMin: screenMD } }}>
-        <Row responsiveMode="container">
+      <ConfigProvider theme={{ token: { screenMD } }}>
+        <Row
+          responsiveMode="container"
+          style={{ width: 790 }}
+          align={{ sm: 'middle', md: 'bottom' }}
+        >
           <Col xs={{ flex: 1 }} sm={{ flex: 0 }} md={12} />
         </Row>
       </ConfigProvider>
@@ -130,23 +186,24 @@ describe('Grid container breakpoints', () => {
     const { container, rerender } = render(demo(800));
     const col = container.querySelector('.ant-col')!;
     resize(container.firstElementChild!, 790);
+    expect(container.firstElementChild).toHaveClass('ant-row-middle');
     expect(col).toHaveStyle({ '--ant-col-xs-flex': '0 0 auto' });
     rerender(demo(768));
+    expect(container.firstElementChild).toHaveClass('ant-row-bottom');
     expect(col).not.toHaveClass('ant-col-xs-flex');
     expect(col).toHaveStyle({ maxWidth: '50%' });
   });
 
   it('hydrates from the xs layout before measuring the container', () => {
     const demo = (
-      <Row responsiveMode="container" gutter={{ xs: 8, sm: 16 }}>
+      <Row responsiveMode="container" gutter={{ xs: 8, sm: 16 }} style={{ width: 700 }}>
         <Col xs={24} sm={12} />
       </Row>
     );
-    const container = document.createElement('div');
+    const container = document.body.appendChild(document.createElement('div'));
     container.innerHTML = renderToString(demo);
     const row = container.querySelector<HTMLDivElement>('.ant-row')!;
     expect(row.style.marginInline).toBe('-4px');
-    Object.defineProperty(row, 'offsetWidth', { value: 700 });
     const onRecoverableError = jest.fn();
     render(demo, { container, hydrate: true, onRecoverableError });
     expect(onRecoverableError).not.toHaveBeenCalled();
