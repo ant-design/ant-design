@@ -22,11 +22,23 @@ export interface TableRef<RecordType = any> extends Reference {
   getCurrentDataSource: (options?: { currentPage?: boolean }) => readonly RecordType[];
 }
 
-export type RefTable = <RecordType = AnyObject>(
-  props: React.PropsWithChildren<TableProps<RecordType>> &
-    // Keep GetRef<typeof Table> usable with any typed table.
-    React.RefAttributes<unknown extends RecordType ? TableRef : TableRef<RecordType>>,
-) => React.ReactElement;
+// Legacy object refs must not accept a TableRef with a mismatched record type.
+type LegacyTableRef = Reference & { getCurrentDataSource?: never };
+
+// GetRef<typeof Table> and an empty dataSource infer unknown and never respectively.
+type RefRecord<T> = unknown extends T ? any : [T] extends [never] ? any : T;
+
+export interface RefTable {
+  <RecordType = AnyObject>(
+    props: React.PropsWithChildren<TableProps<RecordType>> & {
+      ref: React.RefObject<LegacyTableRef | null>;
+    },
+  ): React.ReactElement;
+  <RecordType = AnyObject>(
+    props: React.PropsWithChildren<TableProps<RecordType>> &
+      React.RefAttributes<TableRef<RefRecord<RecordType>>>,
+  ): React.ReactElement;
+}
 
 export type RefInternalTable = <RecordType = AnyObject>(
   props: React.PropsWithChildren<InternalTableProps<RecordType>> &

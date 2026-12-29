@@ -615,10 +615,11 @@ describe('Table', () => {
         />,
       );
 
-      expect(ref.current?.getCurrentDataSource()).toEqual([data[2], data[0]]);
-      expect(ref.current?.getCurrentDataSource({ currentPage: true })).toEqual([data[2]]);
+      const { getCurrentDataSource } = ref.current!;
+      expect(getCurrentDataSource()).toEqual([data[2], data[0]]);
+      expect(getCurrentDataSource({ currentPage: true })).toEqual([data[2]]);
       fireEvent.click(container.querySelector('.ant-pagination-next button')!);
-      expect(ref.current?.getCurrentDataSource({ currentPage: true })).toEqual([data[0]]);
+      expect(getCurrentDataSource({ currentPage: true })).toEqual([data[0]]);
       expect(ref.current?.getCurrentDataSource()).toEqual([data[2], data[0]]);
     });
 
@@ -626,6 +627,8 @@ describe('Table', () => {
       const ref = React.createRef<TableRef<Row>>();
       const onChange = jest.fn();
       const { rerender } = render(<Table ref={ref} dataSource={[]} onChange={onChange} />);
+      const { getCurrentDataSource } = ref.current!;
+      expect(getCurrentDataSource()).toEqual([]);
       rerender(
         <Table
           ref={ref}
@@ -635,7 +638,7 @@ describe('Table', () => {
           onChange={onChange}
         />,
       );
-      const rows = ref.current!.getCurrentDataSource();
+      const rows = getCurrentDataSource();
       expect(rows).toEqual([data[2], data[0]]);
       expect(ref.current?.getCurrentDataSource()).not.toBe(rows);
       expect(onChange).not.toHaveBeenCalled();

@@ -194,6 +194,28 @@ export interface InternalTableProps<RecordType = AnyObject> extends TableProps<R
   _renderTimes: number;
 }
 
+function useTableRef<RecordType>(
+  ref: React.Ref<TableRef<RecordType>>,
+  mergedData: RecordType[],
+  pageData: RecordType[],
+) {
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const tblRef = React.useRef<RcReference>(null);
+  const readRows = React.useRef<TableRef<RecordType>['getCurrentDataSource'] | null>(null);
+
+  useProxyImperativeHandle(ref, (): TableRef<RecordType> => {
+    // Cached getters should only see committed rows.
+    readRows.current = (options) => (options?.currentPage ? pageData : mergedData).slice();
+    return {
+      ...tblRef.current!,
+      nativeElement: rootRef.current!,
+      getCurrentDataSource: (options) => readRows.current!(options),
+    };
+  });
+
+  return [rootRef, tblRef] as const;
+}
+
 const InternalTable = <RecordType extends AnyObject = AnyObject>(
   props: InternalTableProps<RecordType>,
   ref: React.Ref<TableRef<RecordType>>,
@@ -561,18 +583,7 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     return mergedData.slice((current - 1) * pageSize, current * pageSize);
   }, [mergedData, current, pageSize, total]);
 
-  // ============================= Refs =============================
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const tblRef = React.useRef<RcReference>(null);
-
-  useProxyImperativeHandle(
-    ref,
-    (): TableRef<RecordType> => ({
-      ...tblRef.current!,
-      nativeElement: rootRef.current!,
-      getCurrentDataSource: (options) => (options?.currentPage ? pageData : mergedData).slice(),
-    }),
-  );
+  const [rootRef, tblRef] = useTableRef(ref, mergedData, pageData);
 
   // ========================== Selections ==========================
   const [transformSelectionColumns, selectedKeySet] = useSelection<RecordType>(
@@ -662,7 +673,7 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
 
   let topPaginationNode: React.ReactNode;
   let bottomPaginationNode: React.ReactNode;
-  if (pagination !== false && mergedPagination?.total) {
+  if (total) {
     const paginationSize = getPaginationSize(mergedPagination.size, mergedSize);
 
     const renderPagination = (placement: 'start' | 'end' | 'center' = 'end') => (
