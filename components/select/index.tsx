@@ -375,6 +375,7 @@ const InternalSelect = <
     {
       popup: {
         _default: 'root',
+        root: {},
       },
     },
   );

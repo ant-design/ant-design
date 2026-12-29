@@ -322,6 +322,45 @@ describe('Tabs', () => {
     });
   });
 
+  it.each(['start', 'end'] as const)(
+    'should not add a horizontal margin to %s tabs in RTL',
+    (tabPlacement) => {
+      const { container } = render(
+        <ConfigProvider direction="rtl">
+          <Tabs tabPlacement={tabPlacement} items={[{ label: 'Tab 1', key: '1' }]} />
+        </ConfigProvider>,
+      );
+      expect(getComputedStyle(container.querySelector('.ant-tabs-tab')!).marginLeft).toBe('0px');
+    },
+  );
+
+  it('should not change the margin of tabs nested in the extra content in RTL', () => {
+    const items = [{ label: 'Tab 1', key: '1' }];
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Tabs
+          tabPlacement="start"
+          items={items}
+          tabBarExtraContent={<Tabs className="nested" items={items} />}
+        />
+      </ConfigProvider>,
+    );
+    expect(getComputedStyle(container.querySelector('.nested .ant-tabs-tab')!).marginLeft).not.toBe(
+      '0px',
+    );
+  });
+
+  it('should keep the gutter between the last card and the add button in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <Tabs type="editable-card" items={[{ label: 'Tab 1', key: '1' }]} />
+      </ConfigProvider>,
+    );
+    expect(getComputedStyle(container.querySelector('.ant-tabs-nav-add')!).marginRight).toBe(
+      'var(--ant-tabs-card-gutter)',
+    );
+  });
+
   it('should support ref', () => {
     const tabsRef = React.createRef<TabsRef>();
     const { unmount } = render(<Tabs ref={tabsRef} />);

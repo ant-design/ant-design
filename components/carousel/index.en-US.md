@@ -51,14 +51,15 @@ Common props ref：[Common props](/docs/react/common-props)
 
 Find more APIs in react-slick [documentation](https://react-slick.neostack.com/docs/api).
 
-## Methods
+## Ref
 
-| Name | Description |
-| --- | --- |
-| goTo(slideNumber, dontAnimate) | Go to slide index, if dontAnimate=true, it happens without animation |
-| next() | Change current slide to next slide |
-| prev() | Change current slide to previous slide |
-| nativeElement | Returns the DOM node of the Carousel |
+| Name | Description | Type | Version |
+| --- | --- | --- | --- |
+| goTo(slideNumber, dontAnimate) | Go to slide index, if dontAnimate=true, it happens without animation | (slide: number, dontAnimate?: boolean) |  |
+| next() | Change current slide to next slide | - |  |
+| prev() | Change current slide to previous slide | - |  |
+| autoPlay(playType) | Restart the autoplay timer according to the given type (`update`, `leave` or `blur`); it takes no effect if the current autoplaying state does not allow resuming | (playType?: 'update' \| 'leave' \| 'blur') | 6.7.3 |
+| nativeElement | Returns the DOM node of the Carousel | HTMLDivElement |  |
 
 ## Design Token
 

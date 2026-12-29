@@ -166,16 +166,17 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
   const listPrefixCls = `${prefixCls}-list`;
 
   const searchOptions = getShowSearchOption(showSearch);
-  const [filterValue, setFilterValue] = useState<string>(searchOptions.defaultValue ?? '');
+  const [searchValue, setSearchValue] = useState<string>(searchOptions.defaultValue ?? '');
+  const filterValue = showSearch ? searchValue : '';
   const listBodyRef = useRef<ListBodyRef<RecordType>>({});
 
   const internalHandleFilter = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFilterValue(e.target.value);
+    setSearchValue(e.target.value);
     handleFilter(e);
   };
 
   const internalHandleClear = () => {
-    setFilterValue('');
+    setSearchValue('');
     handleClear();
   };
 

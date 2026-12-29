@@ -148,6 +148,8 @@ export default () => (
 );
 ```
 
+请确保应用和 antd 共用同一份 `@ant-design/cssinjs`，否则 `StyleProvider` 和 antd 可能使用不同的 React Context，导致 `layer` 配置失效。例如，当 antd 依赖 `~2.2.1` 时，如果应用仍固定使用 `2.1.2` 或 `2.2.0`，请将应用侧的依赖同步升级到 `~2.2.1`。可运行 `npm ls @ant-design/cssinjs` 检查已安装的版本。
+
 antd 的样式会被封装在 `@layer` 中，以降低优先级：
 
 ```diff
