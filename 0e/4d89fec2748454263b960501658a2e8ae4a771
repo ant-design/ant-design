@@ -1,0 +1,52 @@
+components/config-provider/colorScheme.tsx
+  s_2b0d1d274b7819::t_736446e108acd5 8-13
+  s_2b0d1d274b7819::t_f3eb25ba5f6cf2 34-36,42,47,57-59
+  s_2b0d1d274b7819::t_767ce35c632582 2,5,14,33,37,49-51,53-55,92-97
+  s_2b0d1d274b7819::t_4a34bcb588c2e7 65-85
+.size-limit.ts
+  s_2b0d1d274b7819::t_ba2b7d10efc520 24,50
+components/theme/util/genStyleUtils.ts
+  s_2b0d1d274b7819::t_4a34bcb588c2e7 61-63
+docs/react/customize-theme.zh-CN.md
+  s_2b0d1d274b7819::t_4c079295882c15 56
+docs/react/customize-theme.en-US.md
+  s_2b0d1d274b7819::t_4c079295882c15 56
+components/config-provider/__tests__/colorScheme.test.tsx
+  s_2b0d1d274b7819::t_b9cec10a2c64ff 21-22,24,31,73,81,86,108-111,130
+  s_2b0d1d274b7819::t_97c1eee9660e7e 8,87-104,106-107,114-129,131-142
+  s_2b0d1d274b7819::t_ba2b7d10efc520 105,112-113
+  s_2b0d1d274b7819::t_f3eb25ba5f6cf2 82,143-145
+components/config-provider/index.tsx
+  s_2b0d1d274b7819::t_3c5629ea7d7116 750
+  s_2b0d1d274b7819::t_4a34bcb588c2e7 107,761
+  s_2b0d1d274b7819::t_767ce35c632582 741-742,758,774-775
+  s_2b0d1d274b7819::t_f3eb25ba5f6cf2 749,751-752,757,759
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "0e4d89fec2748454263b960501658a2e8ae4a771",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3638f0267429ab": 4,
+    "t_3c5629ea7d7116": 4,
+    "t_4a34bcb588c2e7": 4,
+    "t_4c079295882c15": 4,
+    "t_736446e108acd5": 4,
+    "t_767ce35c632582": 4,
+    "t_97c1eee9660e7e": 4,
+    "t_b9cec10a2c64ff": 4,
+    "t_ba2b7d10efc520": 4,
+    "t_f3eb25ba5f6cf2": 4
+  }
+}
