@@ -1,9 +1,13 @@
 ---
 version: alpha
 name: Ant Design
-description: Enterprise-grade React UI design system from Ant Group, built around the values Natural, Certain, Meaningful, and Growing.
+description: Ant Design v6 default light theme for enterprise applications, with design tokens and patterns for tables, forms, and dashboards.
 colors:
   primary: '#1677FF'
+  primary-hover: '#4096FF'
+  primary-active: '#0958D9'
+  primary-bg: '#E6F4FF'
+  primary-bg-hover: '#BAE0FF'
   success: '#52C41A'
   warning: '#FAAD14'
   error: '#FF4D4F'
@@ -24,6 +28,7 @@ colors:
   surface: '#FFFFFF'
   surface-container: '#FAFAFA'
   surface-layout: '#F5F5F5'
+  surface-elevated: '#FFFFFF'
   on-surface: '#1F1F1F'
   on-surface-variant: '#595959'
   on-surface-disabled: '#BFBFBF'
@@ -77,9 +82,9 @@ typography:
     lineHeight: 20px
   code:
     fontFamily: "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace"
-    fontSize: 13px
+    fontSize: 0.85em
     fontWeight: '400'
-    lineHeight: 20px
+    lineHeight: 1.5714
 rounded:
   none: 0px
   sm: 2px
@@ -95,58 +100,84 @@ spacing:
   md: 16px
   lg: 24px
   xl: 32px
+  control-height-sm: 24px
   control-height: 32px
+  control-height-lg: 40px
+motion:
+  tooltip-enter:
+    duration: 100ms
+    timingFunction: cubic-bezier(0.08, 0.82, 0.17, 1)
+  button-state-change:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.645, 0.045, 0.355, 1)
+  dropdown-enter:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
+  dropdown-exit:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.755, 0.05, 0.855, 0.06)
+  drawer-slide:
+    duration: 300ms
+    timingFunction: ease
 components:
+  layout:
+    backgroundColor: '{colors.surface-layout}'
   button-primary:
     backgroundColor: '{colors.primary}'
     textColor: '#FFFFFF'
     typography: '{typography.body-md}'
     rounded: '{rounded.DEFAULT}'
-    height: 32px
+    height: '{spacing.control-height}'
     padding: 0 15px
   button-primary-hover:
-    backgroundColor: '#4096FF'
+    backgroundColor: '{colors.primary-hover}'
   button-primary-active:
-    backgroundColor: '#0958D9'
+    backgroundColor: '{colors.primary-active}'
   button-default:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.on-surface}'
     typography: '{typography.body-md}'
     rounded: '{rounded.DEFAULT}'
-    height: 32px
+    height: '{spacing.control-height}'
     padding: 0 15px
   button-default-hover:
-    textColor: '#4096FF'
+    textColor: '{colors.primary-hover}'
+  button-default-active:
+    textColor: '{colors.primary-active}'
   input-field:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.on-surface}'
     typography: '{typography.body-md}'
     rounded: '{rounded.DEFAULT}'
-    height: 32px
+    height: '{spacing.control-height}'
     padding: 4px 11px
   input-field-focus:
     backgroundColor: '{colors.surface}'
+  input-placeholder:
+    textColor: '{colors.on-surface-disabled}'
   select-field:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.on-surface}'
     typography: '{typography.body-md}'
     rounded: '{rounded.DEFAULT}'
-    height: 32px
-    padding: 0 11px
+    height: '{spacing.control-height}'
+    padding: 4px 11px
   card:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.on-surface}'
     rounded: '{rounded.lg}'
-    padding: 24px
+    padding: '{spacing.lg}'
   modal:
-    backgroundColor: '{colors.surface}'
+    backgroundColor: '{colors.surface-elevated}'
     textColor: '{colors.on-surface}'
     rounded: '{rounded.lg}'
     padding: 20px 24px
   menu-item-selected:
-    backgroundColor: '#E6F4FF'
+    backgroundColor: '{colors.primary-bg}'
     textColor: '{colors.primary}'
     typography: '{typography.body-md}'
+    rounded: '{rounded.lg}'
+    height: 40px
   tabs-tab-active:
     textColor: '{colors.primary}'
     typography: '{typography.body-md}'
@@ -154,9 +185,19 @@ components:
     backgroundColor: '{colors.surface-container}'
     textColor: '{colors.on-surface}'
     typography: '{typography.title-md}'
-    padding: 16px
-  tag:
+    padding: '{spacing.md}'
+  table-cell:
+    textColor: '{colors.on-surface}'
+    typography: '{typography.body-md}'
+    padding: '{spacing.md}'
+  table-row-hover:
     backgroundColor: '{colors.surface-container}'
+  table-row-selected:
+    backgroundColor: '{colors.primary-bg}'
+  table-row-selected-hover:
+    backgroundColor: '{colors.primary-bg-hover}'
+  tag:
+    backgroundColor: '#F5F5F5'
     textColor: '{colors.on-surface}'
     typography: '{typography.body-sm}'
     rounded: '{rounded.md}'
@@ -165,11 +206,13 @@ components:
     backgroundColor: 'rgba(0, 0, 0, 0.85)'
     textColor: '#FFFFFF'
     typography: '{typography.body-md}'
-    rounded: '{rounded.md}'
+    rounded: '{rounded.DEFAULT}'
     padding: 6px 8px
   dropdown-item-hover:
-    backgroundColor: '{colors.surface-container}'
+    backgroundColor: '#F5F5F5'
     textColor: '{colors.on-surface}'
+    rounded: '{rounded.md}'
+    padding: 5px 12px
   alert-success:
     backgroundColor: '#F6FFED'
     textColor: '{colors.on-surface}'
@@ -195,6 +238,21 @@ components:
     rounded: '{rounded.full}'
     width: 6px
     height: 6px
+  badge-status-success:
+    backgroundColor: '{colors.success}'
+    rounded: '{rounded.full}'
+    width: 6px
+    height: 6px
+  badge-status-warning:
+    backgroundColor: '{colors.warning}'
+    rounded: '{rounded.full}'
+    width: 6px
+    height: 6px
+  badge-status-processing:
+    backgroundColor: '{colors.info}'
+    rounded: '{rounded.full}'
+    width: 6px
+    height: 6px
   tag-blue:
     backgroundColor: '#E6F4FF'
     textColor: '{colors.blue-7}'
@@ -205,128 +263,101 @@ components:
 
 ## Overview
 
-This document describes the default light theme of **Ant Design v6**. The system follows semantic versioning: major releases (v5 → v6) signal an overhaul of the design language, while minor and patch releases keep this document stable. Refer to [CHANGELOG.en-US.md](https://github.com/ant-design/ant-design/blob/master/CHANGELOG.en-US.md) for the per-release token drift inside a major.
+**Ant Design v6** helps people scan records, compare values, and act on them. In the default light theme, dark text and fine dividers organize a white work area. Blue draws the eye to the current selection and the next action. Keep enough rows visible to compare records at a glance.
 
-Ant Design is the open-source design system Ant Group uses to ship enterprise software — primarily mid- and back-office consoles, dashboards, and operational tools. The system was created in 2015 to give large product teams a shared, opinionated foundation so they could ship dense, data-rich interfaces without re-deciding the basics on every screen.
+Apply the four [design values](https://ant.design/docs/spec/values) to the task. On an orders page, put filters above the records they affect (**Natural**), show how many orders are selected (**Certain**), name the action “Export selected orders” (**Meaningful**), and reveal advanced filters as people need them (**Growing**).
 
-Four values guide every decision in the system:
-
-- **Natural.** The interface follows established conventions; nothing surprises a returning user. Patterns that already exist in operating systems and prior generations of enterprise software are preferred over novel inventions.
-- **Certain.** Users always know what state they're in, what their inputs did, and what the next step is. Hover, focus, loading, and error states are explicit and consistent.
-- **Meaningful.** Visual emphasis is reserved for action. Decoration that does not communicate is removed.
-- **Growing.** The system scales from small forms to dense tables to multi-tenant admin consoles without losing coherence.
+The YAML describes the default light theme using names local to this file. In an existing product, follow the application's theme, component variants, and locale.
 
 ## Colors
 
-The palette is built from one **primary** brand seed, four semantic state seeds (`success`, `warning`, `error`, `info`), and neutral base colors for text and surfaces. Color seeds expand automatically through `@ant-design/colors` into gradient steps covering background tint, hover, active, and outline variants — change the seed, and the entire derived palette moves with it.
+- **Actions and selection.** A primary Button uses `colorPrimary` (`#1677FF`), `colorPrimaryHover` (`#4096FF`) on hover, and `colorPrimaryActive` (`#0958D9`) while pressed. A default Button stays white and changes its text and border together. A selected row uses the much lighter `colorPrimaryBg` (`#E6F4FF`).
+- **Text.** Use black at 88% opacity for content, 65% for secondary information, 45% for descriptions, and 25% for placeholders and disabled controls. The neutral text colors in the YAML show their appearance on white. Use the runtime alpha values on tinted surfaces.
+- **Borders.** Outline fields with a 1 px `colorBorder` (`#D9D9D9`) stroke. Use the lighter `colorBorderSecondary` (`#F0F0F0`) for card edges and row dividers.
+- **Status and categories.** Pair success, warning, error, and info colors with a word or icon. Use preset hues for categories such as sales channels. Keep each category's color consistent across Tags, charts, and legends.
 
-`#1677FF` was chosen as the primary because blue reads as trustworthy and focused without the corporate flatness of a darker navy or the playfulness of a saturated cyan. It is the default brand color for actions, links, focus rings, selected navigation, and active tabs.
-
-Accessibility note: this file records Ant Design's default visual tokens. Some brand-color pairs, especially white text on `#1677FF` and primary text on pale selected backgrounds, are below WCAG AA's 4.5:1 contrast threshold for small text. For strict accessibility targets, darken `colorPrimary` through `ConfigProvider` or use component-specific token overrides rather than inventing one-off colors.
-
-Neutral text and overlays in the runtime token system are expressed as `rgba(0, 0, 0, α)` rather than flat grey hex values. The reason is overlay: when text sits above a tinted card or a colored cell highlight, an opaque grey breaks the tint, while a transparent black blends naturally. The four standard alpha steps are `0.88` (primary text, exported here as `#1F1F1F`), `0.65` (secondary text, `#595959`), `0.45` (tertiary / description text), and `0.25` (placeholder / disabled, `#BFBFBF`). The hex values listed in this document are the equivalent composited result on a white surface, suitable for static export targets that require hex; downstream consumers that support alpha should prefer the `rgba()` form from `@ant-design/cssinjs`.
-
-The preset colors (`blue`, `purple`, `cyan`, `green`, `magenta`, `red`, `orange`, `yellow`, `volcano`, `geekblue`, `gold`, `lime`; `pink` is a deprecated alias of `magenta` in runtime tokens) are reserved for tags, charts, and categorical visualization — never for primary UI affordances. Use functional colors (`success`/`warning`/`error`/`info`) for status, and reserve `primary` for the single most important action on each screen.
+White text on the default primary blue and blue text on the selected Menu background fall below 4.5:1. For WCAG AA normal text, check each foreground and background pair, including hover and selected states, and adjust the theme where needed.
 
 ## Typography
 
-The base font size is **14 px**, not 16. Enterprise consoles trade legibility headroom for information density — a 1440 px-wide window has to comfortably fit a sidebar, a header, a data table with eight columns, and a detail pane. At 14 px, a row of body copy reaches the eye-saccade sweet spot of ~75 characters at the column widths these layouts demand.
+Use the system UI font at **14 px with a 22 px line height** for body text, field labels, and table cells. Use regular weight (400) for values and semibold (600) for column headings and titles. Reserve 12/20 px for short labels such as Tags. Inline code uses the monospace stack at 85% of the surrounding font size.
 
-The font stack prioritizes the OS UI font in order: Apple's `-apple-system`, then `BlinkMacSystemFont`, then Windows' `Segoe UI`, then Android/ChromeOS' `Roboto`, then `Helvetica Neue`, then `Arial`, with `Noto Sans` covering Linux. Emoji fallbacks are kept short. The code font uses `SFMono-Regular`, `Consolas`, `Liberation Mono`, `Menlo`, and `Courier` in the same order.
-
-Only **two font weights** appear in product UI: 400 (body, controls, menu items, tab labels) and 600 (`fontWeightStrong` — headings, table headers, and any title-grade typography). Thin (100–300), bold (700+), and italics are not used in interface chrome — they fight the calm, certain tone the system targets. Italics are acceptable only inside long-form documentation prose. Visual emphasis on selected/active states comes from color and stroke (border, underline), not weight.
+For a typical console, start with a 20/28 px page title and 16/24 px section titles. Reserve the larger heading sizes for pages that need more levels. Align amounts to the end of the column, match the header alignment, and keep currency and decimal precision consistent.
 
 ## Layout
 
-All spacing snaps to a **4 px grid**. The six-step spacing scale (`unit`, `xs`, `sm`, `md`, `lg`, `xl` → 4 / 4 / 8 / 16 / 24 / 32 px) covers every gap, gutter, and inset in the system. Magic numbers — `padding: 11px`, `gap: 13px` — do not appear in token-driven code; the input field's 11 px horizontal padding exists only because the design pre-dates the 4 px grid and a one-pixel migration would shift millions of existing screens.
+Use an **8 px rhythm** for page layout. Start with 8 px between related controls, 16 px between a toolbar and its results, and 24 px around a work area. Component sizes use a 4 px base unit. Insets account for borders, so a field with 11 px of padding and a 1 px border places text 12 px from the edge.
 
-Surfaces use a **three-layer model**:
-
-1. **`bg-layout`** (`#F5F5F5`) — the page background. It surrounds and contains everything else.
-2. **`bg-container`** (`#FFFFFF`) — the surface for cards, panels, tables, and forms. This is where most content lives.
-3. **`bg-elevated`** (`#FFFFFF`, same hex as `bg-container`) — the surface for modals, dropdowns, popovers. Distinguished from `bg-container` not by color but by shadow.
-
-Never hard-code `#FFF` or `#FAFAFA` in product code. Read the token. The three-layer model is what lets a dark-mode algorithm flip the surface ladder without breaking layouts.
+Use the 24-column Grid for proportional layouts. On a sales dashboard, put the date range above the metrics it controls. Give the trend chart 16 columns and the breakdown by channel 8. Stack them at full width on a narrow screen. In a table view, wrap filters and move secondary columns into row details to keep the text readable.
 
 ## Elevation & Depth
 
-Ant Design is **flat-first**. Borders and tonal contrast carry hierarchy. Shadows appear only on surfaces that genuinely float above their context.
+- **Page.** `surface-layout` maps to `colorBgLayout` (`#F5F5F5`) and separates work areas.
+- **Content.** `surface` maps to `colorBgContainer` (white). A default Card has a fine border, 24 px body padding, and no shadow. Keep filters and results on the same surface. Use `surface-container` (`#FAFAFA`) for table headers and hovered rows.
+- **Overlays.** `colorBgElevated` is also white. Use the component's shadow to show what floats above the page. A Modal uses `boxShadow` and a 45% black mask. A Drawer casts a directional shadow along its open edge.
 
-Shadow tokens are generated from `colorShadow`, so the same names adapt across light and dark themes. The core tiers are:
-
-- **Tertiary** (`boxShadowTertiary`) — the light raised-surface shadow: `0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 6px -1px rgba(0,0,0,0.03), 0 2px 4px 0 rgba(0,0,0,0.03)`.
-- **Popup** (`boxShadow` and `boxShadowSecondary`) — the standard floating-layer shadow: `0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05)`.
-- **Card** (`boxShadowCard`) — a card-specific raised shadow with tighter spread, used when cards need separation from the container.
-- **Directional drawer and overflow shadows** (`boxShadowDrawer*`, `boxShadowTabsOverflow*`) — specialized tokens for edge-attached surfaces and scroll affordances.
-- **Popover arrow** (`boxShadowPopoverArrow`) — used only for the small triangular pointer on tooltip and popover arrows.
-
-Motion uses three durations and a small library of cubic-bezier easings, all exposed as tokens:
-
-- `motionDurationFast` — 0.1 s, for state changes (hover, focus, press).
-- `motionDurationMid` — 0.2 s, for component-internal transitions (collapse, fade).
-- `motionDurationSlow` — 0.3 s, for surface-level changes (modal enter, drawer slide).
-
-Easings are pre-defined: `motionEaseInOut`, `motionEaseOut`, `motionEaseIn`, `motionEaseOutBack`, `motionEaseOutCirc`, etc. Do not pick a `transition-timing-function` arbitrarily. If the design need does not match an existing easing, use `motionEaseInOut` and move on.
+For a static mockup, the default popup shadow is `0 6px 16px rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05)`.
 
 ## Shapes
 
-The default corner radius is **6 px**. It is round enough to read as modern and friendly, but small enough that a 32-pixel-tall button still presents a clean, almost-rectangular silhouette suitable for dense forms.
+Use **6 px** corners for standard Buttons, Inputs, Selects, and Tooltips. Tags and Dropdown items use 4 px. Cards, Modals, Popovers, and the outer top corners of a default Table use 8 px. Keep the inside edges of adjoining controls flush.
 
-By component class:
+## Motion & Micro-interaction
 
-- **Controls** (button, input, select, dropdown trigger) — 6 px (`rounded.DEFAULT`).
-- **Surfaces** (card, modal, drawer, notification) — 8 px (`rounded.lg`).
-- **Tags and small chips** — 4 px (`rounded.md`).
-- **Tooltip and popover** — 4 px (`rounded.md`).
+Give feedback on the control that changed. A Tooltip zooms in over 100 ms, a Button changes color over 200 ms, and a Drawer slides in over 300 ms. A Dropdown eases out as it opens and in as it closes. Keep keyboard focus visible throughout. Respect reduced-motion preferences and keep state changes understandable with motion disabled.
 
-Full-pill (`rounded.full`, 9999 px) is reserved for circular avatars, badges, and dots — not for buttons or tags. Square (0 px) is reserved for tables and the inner edges of segmented controls. Mixing radii on adjacent elements is a smell: a card with 8 px corners should not contain a button with 16 px corners.
+## Voice & Content Strategy
+
+Use sentence case in English. Name the object and the outcome. “Archive 3 orders” tells people what will happen before they confirm. Use the product locale for dates, numbers, and currency.
+
+| Situation | Message | Action |
+| --- | --- | --- |
+| No orders created | No orders yet | Create order |
+| Filters exclude all records | No orders match these filters | Clear filters |
+| Request failed | Couldn’t load orders | Retry |
+| Invalid quantity | Enter a quantity of at least 1 | Keep the value and focus the field |
+| Save succeeded | Order saved | Return to the updated row |
 
 ## Components
 
-Component archetypes capture the system's most common surfaces and states. Each entry below maps to the token references in the YAML front-matter.
+### Browse and act on orders
 
-- **Button (primary)** — the single dominant action per screen. Solid `primary` fill, white text, 32 px tall, 6 px radius. Hover lightens the fill to `#4096FF`; active darkens to `#0958D9`. Do not stack two `primary` buttons in one decision.
-- **Button (default)** — secondary actions. Transparent background on a white surface, dark text, 1 px outline border. Hover changes text color to `#4096FF`; the border tints to match.
-- **Input field** — 32 px tall to match buttons. Subtle 1 px outline border; focus state thickens the border to `primary` and adds an inset glow. Placeholder text uses `on-surface-disabled`.
-- **Select** — visually identical to Input. The trigger reads as an input until interacted with.
-- **Card** — the workhorse container. White surface, 8 px radius, optional `boxShadowCard` elevation. Internal padding is 24 px on all sides; nested controls maintain 16 px gaps.
-- **Modal** — same surface and radius as Card, but uses the secondary shadow tier and is centered on a `rgba(0, 0, 0, 0.45)` mask. Body padding is 20 px top/bottom × 24 px left/right.
-- **Menu (selected item)** — `#E6F4FF` background, `primary` text. This is the single visual cue for "you are here" in navigation.
-- **Tabs (active tab)** — `primary` text and a 2 px `primary` underline. Inactive tabs are `on-surface-variant`. No background fill on tabs at any state.
-- **Table (header row)** — `surface-container` background, `title-md` typography (14 px / 600). Body rows alternate on hover only, not by default — the system trusts users to read dense data without zebra striping.
-- **Tag** — small categorical label. 4 px radius, 12 px font, low-saturation pastel fills from the preset palette. Never use a tag for a critical state — use Alert or Badge.
-- **Alert** — semantic feedback surface. Success, warning, error, and info alerts use pale semantic backgrounds with normal text color; the status is communicated by icon and tint, not by low-contrast colored body text.
-- **Badge status dot** — compact status indicator. Critical status may use `error` fill, but the dot is not a substitute for text in accessibility-critical flows.
-- **Tooltip** — high-contrast inverse surface: `rgba(0,0,0,0.85)` background, white text. Always positioned by the framework, never manually pinned.
-- **Dropdown menu (item hover)** — `surface-container` fill on hover, no text-color change. The hover affordance is enough.
+1. **Orient the user.** Use Menu for destinations and Tabs for views within a destination. A selected item in a light inline Menu has a pale blue fill. Default horizontal Tabs use dark labels and mark the active tab with blue text and a 2 px underline.
+2. **Set the scope.** Pair the “Orders” heading with a primary “Create order” Button. Place an order search Input, a status Select, and a date range picker above the Table. Use a default Button for secondary actions. Keep at most one primary Button per action group.
+3. **Make rows comparable.** Use a pale gray header, white rows, and horizontal dividers. Lead with the order number, then customer, date, status, and amount. Pair each Badge dot with status text. Keep dates and short actions on one line. Use `-` for missing values and preserve real zeroes.
+4. **Show selection.** Keep selected rows blue even on hover, when the fill deepens to `#BAE0FF`. Pair the highlight with a checked checkbox and place the selection count beside bulk actions. Put Pagination below the results.
+5. **Keep context.** Use a text Button for “Edit” and a Dropdown for infrequent actions. Expand a row for a few extra details. Open a Drawer for an edit that needs the list in view. Preserve filters, page, and scroll position on return.
+
+### Enter and validate data
+
+Group related fields in a Form with persistent labels. Match standard single-line Input, Select, and Button heights at 32 px. Small and large controls are 24 and 40 px tall. A focused outlined Input keeps its 1 px border, changes it to primary blue, and adds a 2 px outer ring. No surrounding content moves.
+
+Show the correction beside the invalid field. Keep entered values on failure. While saving, show loading on the submit Button and prevent a second submission. Use a brief success message for a completed save and a persistent Alert for an issue that still needs attention.
+
+### Choose an overlay
+
+Use Tooltip for a short hint, Popover for richer related content, and Modal for a decision that must be resolved before continuing. A standard desktop Modal starts 100 px from the top unless centered. Its container has 20 px vertical and 24 px horizontal padding. The body adds no further padding by default.
+
+### Customize the theme
+
+Pass a [theme configuration](https://ant.design/docs/react/customize-theme) to ConfigProvider. Set seeds such as `colorPrimary` under `token` to derive related states. Use `components` for a single component or nest ConfigProvider to limit the change to part of a page.
+
+```tsx
+<ConfigProvider
+  theme={{ token: { colorPrimary: '#0958D9' }, components: { Table: { cellPaddingBlock: 12 } } }}
+>
+  <Orders />
+</ConfigProvider>
+```
+
+The `theme` export from `antd` provides `theme.defaultAlgorithm` and alternatives. For a dense dark interface, set `algorithm: [theme.darkAlgorithm, theme.compactAlgorithm]` in the configuration. Read tokens with `theme.useToken()` in React or `theme.getDesignToken(config)` outside it.
+
+Use `App.useApp()` inside an App wrapped by ConfigProvider for feedback that inherits the theme. Configure CSS variables through `cssVar`. With `zeroRuntime`, supply prebuilt or extracted component CSS.
 
 ## Do's and Don'ts
 
-- **Do** use the four design values as a tie-breaker. When two approaches conflict, the one that produces a more certain, more legible state for the user wins.
-- **Don't** stack two `primary`-colored buttons on the same surface. Pick one. Demote the rest to `default`.
-- **Do** read surfaces from `colors.surface`, `colors.surface-container`, and `colors.surface-layout`. They reflect the three-layer model.
-- **Don't** hard-code `#FFFFFF` or `#FAFAFA`. The hex is incidental; the role is what matters.
-- **Do** use `motionDurationMid` (0.2 s) for any component-level transition you cannot find a more specific token for.
-- **Don't** invent custom `cubic-bezier` curves. Use the named easings.
-- **Do** reserve the preset color palette (`blue` through `lime`) for tags, charts, and categorical visualization.
-- **Don't** mint accent colors outside the preset palette for one-off UI surfaces. If a screen seems to need one, the design probably needs a different layout instead.
-- **Do** snap every gap, inset, and gutter to the 4 px grid through the spacing scale.
-- **Don't** use magic numbers in product code. If the scale lacks a step you need, the design needs revisiting, not a one-pixel override.
-
-## Customization
-
-Every value in the YAML front-matter above is a **default** produced by `defaultAlgorithm` — the light theme. Ant Design theming is broader than Design Token replacement: it includes algorithmic derivation, component-scoped overrides, dynamic switching, nested theme scopes, CSS variable output, static token consumption, and zero-runtime CSS extraction. See [Customize Theme](https://ant.design/docs/react/customize-theme.md) for the complete runtime API and examples.
-
-The primary theme configuration entry is `ConfigProvider`'s `theme` prop:
-
-1. **Seed token overrides.** Pass `theme.token` to `ConfigProvider` to replace any seed. The primary and semantic color seeds (`colorPrimary`, `colorSuccess`, `colorWarning`, `colorError`, `colorInfo`) expand into derived gradients, while `colorBgBase` and `colorTextBase` drive neutral surfaces and text. Spacing, radius, and font-size seeds work the same way.
-
-2. **Algorithm switching.** Set `theme.algorithm` to swap the derivation logic. `defaultAlgorithm`, `darkAlgorithm`, and `compactAlgorithm` can be used alone or composed as an array — do not invert colors manually; the algorithms account for non-linear palette, surface, shadow, and size relationships.
-
-3. **Component-level overrides.** `theme.components.Button` (or any component's token namespace) can override a single component's Component Token and consumed Alias Token without affecting others. In component config, `algorithm` can opt that component into token derivation when the override should still follow seed-token relationships.
-
-4. **Runtime scope.** Themes can switch dynamically by changing `ConfigProvider.theme`, and nested `ConfigProvider` instances create local themes that inherit unchanged tokens from their parent. Static APIs such as `message.xxx`, `Modal.xxx`, and `notification.xxx` do not automatically receive the surrounding context; use hook-based APIs, `App`, or explicit context holders when themed static feedback is required.
-
-5. **Token consumption and output.** Use `theme.useToken()` inside React and `theme.getDesignToken()` outside React to consume resolved tokens. Use `theme.cssVar` when CSS variables are needed, and `theme.zeroRuntime` with prebuilt or extracted CSS when runtime style generation must be disabled.
-
-For custom theme generation, keep Ant Design's interaction structure, density, state feedback, and component semantics first. Then change the smallest necessary seed set: usually `colorPrimary`, status colors, `borderRadius`, `fontFamily`, `fontSize`, and neutral surface bases. Brand pages may look distinct, but forms, tables, navigation, overlays, focus states, and validation feedback should still feel like Ant Design. Avoid generating custom CSS rules that bypass tokens, algorithms, `theme.components`, CSS variables, or extracted static styles; if a theme cannot be expressed through those official layers, treat that as a design-system extension rather than a one-off page style.
+- **Do** check a narrow viewport, long translated labels, keyboard focus, and a selected row under the pointer.
+- **Do** keep the existing table visible during a refresh when its data is still useful. Mark the results as loading.
+- **Don't** turn every field or metric into a separate elevated Card. Group related values with alignment and spacing.
+- **Don't** hide essential instructions in a Tooltip or use a colored dot as the only status indicator.
+- **Don't** show an empty list while a request is pending or after it fails. Give each state its own feedback.

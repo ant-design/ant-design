@@ -326,4 +326,14 @@ describe('Badge', () => {
     expect(hundredsDigit.style.transform).toBe('translateY(-100%)');
     expect(hundredsDigit.querySelectorAll('.ant-scroll-number-only-unit')).toHaveLength(2);
   });
+
+  it('should show the title of a status badge', () => {
+    const { container } = render(<Badge status="success" text="Online" title="Last seen" />);
+    expect(container.querySelector('.ant-badge')).toHaveAttribute('title', 'Last seen');
+  });
+
+  it('should keep an empty title on a status badge', () => {
+    const { container } = render(<Badge status="success" text="Online" title="" />);
+    expect(container.querySelector('.ant-badge')).toHaveAttribute('title', '');
+  });
 });

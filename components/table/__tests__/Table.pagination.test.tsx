@@ -664,6 +664,18 @@ describe('Table.pagination', () => {
   });
 
   describe('Table pagination placement', () => {
+    it('keeps explicit placements when ConfigProvider sets a default alignment', () => {
+      const { container } = render(
+        <ConfigProvider pagination={{ align: 'end' }}>
+          {createTable({ pagination: { placement: ['topStart', 'bottomCenter'], pageSize: 1 } })}
+        </ConfigProvider>,
+      );
+
+      const [top, bottom] = container.querySelectorAll('.ant-pagination');
+      expect(top).toHaveStyle({ justifyContent: 'flex-start' });
+      expect(bottom).toHaveStyle({ justifyContent: 'center' });
+    });
+
     it('should accept placement prop and pass to pagination', () => {
       const { container } = render(
         <Table

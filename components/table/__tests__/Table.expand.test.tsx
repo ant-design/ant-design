@@ -126,6 +126,34 @@ describe('Table.expand', () => {
   describe('expand all', () => {
     const expandedRowRender = () => <div>Expanded content</div>;
 
+    it('expands and collapses all tree levels without sorting the column', () => {
+      const onChange = jest.fn();
+      const { getByRole, getByText, queryByText } = render(
+        <Table
+          columns={[{ title: 'Name', dataIndex: 'firstName', sorter: true }]}
+          dataSource={[{ key: 'root', firstName: 'Root', children: data }]}
+          classNames={{ header: { cell: 'tree-header' } }}
+          expandable={{ showExpandAll: true }}
+          onChange={onChange}
+        />,
+      );
+
+      const expandAll = getByRole('button', { name: 'Expand all rows' });
+      expect(expandAll.parentElement).toBe(getByRole('columnheader'));
+      expect(expandAll.parentElement).toHaveClass('tree-header');
+
+      fireEvent.keyDown(expandAll, { key: 'Enter', keyCode: 13 });
+      fireEvent.click(expandAll);
+      expect(getByText('Jim')).toBeInTheDocument();
+
+      fireEvent.click(getByRole('button', { name: 'Collapse all rows' }));
+      expect(queryByText('Jim')).toBeNull();
+      expect(onChange).not.toHaveBeenCalled();
+
+      fireEvent.click(getByText('Name'));
+      expect(onChange).toHaveBeenCalledTimes(1);
+    });
+
     it('expands and collapses all rows on the current page', () => {
       const onExpandAll = jest.fn();
       const onExpandedRowsChange = jest.fn();

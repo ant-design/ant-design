@@ -28,6 +28,9 @@ const useItems = (
 
   // convert legacy type
   return React.useMemo(() => {
+    const getModePlacement = (index: number) =>
+      mode === 'alternate' ? (index % 2 === 0 ? 'start' : 'end') : mode;
+
     const mergedItems = parseItems.map<TimelineItemType>((item, index) => {
       const {
         label,
@@ -60,10 +63,7 @@ const useItems = (
       }
 
       // Placement
-      const mergedPlacement =
-        placement ??
-        position ??
-        (mode === 'alternate' ? (index % 2 === 0 ? 'start' : 'end') : mode);
+      const mergedPlacement = placement ?? position ?? getModePlacement(index);
 
       mergedClassName = clsx(mergedClassName, `${itemCls}-placement-${mergedPlacement}`);
 
@@ -88,6 +88,7 @@ const useItems = (
       mergedItems.push({
         icon: pendingDot ?? <LoadingOutlined />,
         content: pending,
+        className: `${itemCls}-placement-${getModePlacement(mergedItems.length)}`,
         status: 'process',
       } as TimelineItemType);
     }

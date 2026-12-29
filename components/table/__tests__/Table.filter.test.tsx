@@ -406,34 +406,37 @@ describe('Table.filter', () => {
     expect(container.querySelectorAll('tbody tr').length).toBe(4);
   });
 
-  it('controlled filteredValue still applies when column is hidden by responsive', () => {
-    const columns: ColumnType<any>[] = [
-      { title: 'Name', dataIndex: 'name' },
-      {
-        title: 'Status',
-        dataIndex: 'status',
-        responsive: ['md'],
-        filteredValue: ['enabled'],
-        filters: [
-          { text: 'Enabled', value: 'enabled' },
-          { text: 'Disabled', value: 'disabled' },
-        ],
-        onFilter: (value, record) => record.status === value,
-      },
-    ];
-    const dataSource = [
-      { key: '1', name: 'Alice', status: 'enabled' },
-      { key: '2', name: 'Bob', status: 'disabled' },
-      { key: '3', name: 'Carol', status: 'enabled' },
-    ];
+  it.each(['defaultFilteredValue', 'filteredValue'] as const)(
+    '%s still applies when column is hidden by responsive',
+    (filterProp) => {
+      const columns: ColumnType<any>[] = [
+        { title: 'Name', dataIndex: 'name' },
+        {
+          title: 'Status',
+          dataIndex: 'status',
+          responsive: ['md'],
+          [filterProp]: ['enabled'],
+          filters: [
+            { text: 'Enabled', value: 'enabled' },
+            { text: 'Disabled', value: 'disabled' },
+          ],
+          onFilter: (value, record) => record.status === value,
+        },
+      ];
+      const dataSource = [
+        { key: '1', name: 'Alice', status: 'enabled' },
+        { key: '2', name: 'Bob', status: 'disabled' },
+        { key: '3', name: 'Carol', status: 'enabled' },
+      ];
 
-    const { container } = render(
-      <Table columns={columns} dataSource={dataSource} pagination={false} />,
-    );
+      const { container } = render(
+        <Table columns={columns} dataSource={dataSource} pagination={false} />,
+      );
 
-    expect(container.querySelectorAll('thead th')).toHaveLength(1);
-    expect(renderedNames(container)).toEqual(['Alice', 'Carol']);
-  });
+      expect(container.querySelectorAll('thead th')).toHaveLength(1);
+      expect(renderedNames(container)).toEqual(['Alice', 'Carol']);
+    },
+  );
 
   it('should handle filteredValue and non-array filterValue as expected', () => {
     let filterKeys = new Set();
@@ -673,6 +676,34 @@ describe('Table.filter', () => {
     fireEvent.click(items[0]);
     fireEvent.click(container.querySelector('.ant-table-filter-dropdown-btns .ant-btn-primary')!);
     expect(onChange.mock.calls[0][1]).toEqual({ name: ['false', false] });
+  });
+
+  it('keeps filtering and sorting when a column with dataIndex 0 moves', () => {
+    const onChange = jest.fn();
+    const name: ColumnType<string[]> = {
+      dataIndex: 0,
+      filters: [{ text: 'Starts with J', value: 'J' }],
+      defaultFilteredValue: ['J'],
+      onFilter: (value, row) => row[0].startsWith(String(value)),
+      sorter: (a, b) => a[0].localeCompare(b[0]),
+    };
+    const city = { dataIndex: 1 };
+    const props = {
+      dataSource: [
+        ['Jerry', 'Paris'],
+        ['Lucy', 'Tokyo'],
+        ['Jack', 'London'],
+      ],
+      rowKey: (row: string[]) => row[0],
+      onChange,
+    };
+    const { container, rerender } = render(createTable({ ...props, columns: [city, name] }));
+
+    fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
+    expect(onChange.mock.calls[0][1]).toEqual({ 0: ['J'] });
+
+    rerender(createTable({ ...props, columns: [name, city] }));
+    expect(renderedNames(container)).toEqual(['Jack', 'Jerry']);
   });
 
   it('can read defaults from defaultFilteredValue', () => {

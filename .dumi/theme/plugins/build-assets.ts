@@ -118,6 +118,17 @@ export default async function buildAssetsPlugin(api: IApi) {
   });
 
   if (process.env.NODE_ENV === 'production') {
+    api.onBeforeCompiler({
+      before: 'ssr',
+      fn() {
+        // Umi has already copied the client config. Only override the server build.
+        api.config.alias = {
+          'react-dom/server': require.resolve('./static-render.ts'),
+          ...(api.config.alias || {}),
+        };
+      },
+    });
+
     // `addEntryImportsAhead` do not support compile,
     // so it will build file content directly without compile.
     // We add additional pre-site script for this,
