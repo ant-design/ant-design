@@ -394,7 +394,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
     return () => {
       scrollContainer?.removeEventListener('scroll', handleScroll);
     };
-  }, [getCurrentContainer, handleScroll]);
+  }, [dependencyListItem, getCurrentContainer, handleScroll]);
 
   React.useEffect(() => {
     handleScroll();

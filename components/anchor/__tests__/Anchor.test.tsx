@@ -384,6 +384,34 @@ describe('Anchor Render', () => {
     expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
   });
 
+  it('moves the scroll listener when the container remounts with new links', () => {
+    const scrollRef = React.createRef<HTMLDivElement>();
+    const getContainer = () => scrollRef.current!;
+    const view = (hash: string) => (
+      <>
+        <div key={hash} ref={scrollRef}>
+          <h1 id={hash}>Heading</h1>
+        </div>
+        <Anchor
+          affix={false}
+          getContainer={getContainer}
+          items={[{ key: hash, href: `#${hash}`, title: 'Section' }]}
+        />
+      </>
+    );
+
+    const { getByRole, rerender } = render(view(getHashUrl()));
+    const previous = getContainer();
+    rerender(view(getHashUrl()));
+    const link = getByRole('link');
+    getByRole('heading').getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+
+    fireEvent.scroll(previous);
+    expect(link).not.toHaveClass('ant-anchor-link-title-active');
+    fireEvent.scroll(getContainer());
+    expect(link).toHaveClass('ant-anchor-link-title-active');
+  });
+
   it('updates the active link when the offset or bounds change without scrolling', () => {
     const hash = getHashUrl();
     const { getByText } = render(<h1 id={hash}>Heading</h1>);
