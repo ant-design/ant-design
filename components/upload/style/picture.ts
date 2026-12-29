@@ -2,7 +2,7 @@ import type { CSSObject } from '@ant-design/cssinjs';
 import { unit } from '@ant-design/cssinjs';
 
 import type { UploadToken } from '.';
-import { clearFix, textEllipsis } from '../../style';
+import { clearFix, genFocusStyle, textEllipsis } from '../../style';
 import type { GenerateStyle } from '../../theme/internal';
 
 const genPictureStyle: GenerateStyle<UploadToken, CSSObject> = (token) => {
@@ -196,6 +196,11 @@ const genPictureCardStyle: GenerateStyle<UploadToken, CSSObject> = (token) => {
           textAlign: 'center',
           opacity: 0,
           transition: `all ${token.motionDurationSlow}`,
+
+          '> a': {
+            borderRadius: token.borderRadiusSM,
+            ...genFocusStyle(token),
+          },
 
           [`
             ${iconCls}-eye,
