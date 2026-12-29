@@ -1399,6 +1399,32 @@ describe('Upload', () => {
       expect(container.querySelectorAll('.ant-upload-list-item')).toHaveLength(60);
     });
 
+    it('should not hit maximum update depth with >50 files in uncontrolled mode', async () => {
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const onChange = jest.fn();
+      const files = createFiles(60);
+
+      try {
+        const { container } = render(
+          <Upload multiple customRequest={() => {}} onChange={onChange}>
+            <button type="button">upload</button>
+          </Upload>,
+        );
+
+        fireEvent.change(container.querySelector('input')!, {
+          target: { files },
+        });
+
+        await waitFakeTimer();
+
+        expect(errorSpy).not.toHaveBeenCalled();
+        expect(onChange).toHaveBeenCalledTimes(60);
+        expect(container.querySelectorAll('.ant-upload-list-item-uploading')).toHaveLength(60);
+      } finally {
+        errorSpy.mockRestore();
+      }
+    });
+
     it('should read latest fileList from ref in onChange during batch', () => {
       const ref = React.createRef<UploadRef>();
       const refFileListLengths: number[] = [];
