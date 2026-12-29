@@ -1,0 +1,24 @@
+components/form/__tests__/schema.test.tsx
+  s_2b0d1d274b7819::t_9eaa959edd976a 117-121,125-132
+  s_2b0d1d274b7819::t_3f1d1ec533f5dd 122-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "942110ef3d51ac1d737de0c690c2385131961777",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3f1d1ec533f5dd": 1,
+    "t_9eaa959edd976a": 1
+  }
+}
