@@ -20,6 +20,7 @@ const localeValues: Locale = {
     show: 'காட்டு',
     hide: 'மறை',
     sortable: 'வரிசைப்படுத்தக்கூடிய',
+    clear: 'அழி',
   },
   Table: {
     filterTitle: 'பட்டியலை மூடு',
@@ -100,6 +101,9 @@ const localeValues: Locale = {
   Carousel: {
     prevSlide: 'முந்தைய ஸ்லைடு',
     nextSlide: 'அடுத்த ஸ்லைடு',
+  },
+  Input: {
+    otpCell: '${total} எழுத்துகளில் ${index}-வது எழுத்து',
   },
   Form: {
     optional: '(optional)',
