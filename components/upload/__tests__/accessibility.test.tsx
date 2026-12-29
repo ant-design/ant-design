@@ -126,10 +126,13 @@ describe('Upload accessibility', () => {
         .join('');
 
       expect(cssText).toMatch(
-        /\.ant-upload-list-item:focus-within(?:::before|\s+\.ant-upload-list-item-actions)[^{]*\{[^}]*opacity:\s*1/,
+        /\.ant-upload-list-item:focus-within::before[^{]*\{[^}]*opacity:\s*1/,
       );
       expect(cssText).toMatch(
-        /\.ant-upload-list-item:focus-within\s+\.ant-upload-list-item-action[^{]*\{[^}]*opacity:\s*1/,
+        /\.ant-upload-list-item:focus-within\s+\.ant-upload-list-item-actions(?![\w-])[^{]*\{[^}]*opacity:\s*1/,
+      );
+      expect(cssText).toMatch(
+        /\.ant-upload-list-item:focus-within\s+\.ant-upload-list-item-action(?![\w-])[^{]*\{[^}]*opacity:\s*1/,
       );
       expect(cssText).toMatch(/\.ant-upload-list-item-actions\s*>\s*a[^{]*\{[^}]*border-radius:/);
       expect(cssText).toMatch(
