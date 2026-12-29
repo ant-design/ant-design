@@ -114,6 +114,22 @@ describe('Form schema', () => {
     );
   });
 
+  it.each([new Error('Unavailable'), 'Unavailable'])(
+    'reports a rejected schema validator as a form-level error (%p)',
+    async (reason) => {
+      const [form] = renderHook(() => Form.useForm()).result.current;
+      const validate = jest.fn().mockRejectedValue(reason);
+      render(
+        <Form form={form} schema={{ '~standard': { version: 1, vendor: 'test', validate } }} />,
+      );
+
+      await expect(form.validateFields()).rejects.toMatchObject({
+        errorFields: [{ name: [], errors: ['Unavailable'] }],
+        outOfDate: false,
+      });
+    },
+  );
+
   it('does not submit unchecked values when fields change during an async rule', async () => {
     let resolve!: () => void;
     const validator = jest.fn(
