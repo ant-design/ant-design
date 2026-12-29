@@ -49,6 +49,15 @@ You can switch algorithms by modifying the `algorithm` property of `theme` in Co
 <!-- prettier-ignore -->
 <code src="./_demo/preset-algorithm.tsx">Use Preset Algorithms</code>
 
+### Follow the System Color Scheme {#color-scheme}
+
+Set `theme={{ colorScheme: 'system' }}` to follow the system preference. When set, `colorScheme` chooses the default or dark algorithm before running any compact or custom algorithms in `algorithm`. Omitting it preserves your existing algorithm configuration.
+
+During server rendering, `system` uses light tokens and a media query applies dark CSS variables before hydration. Use CSS variables for custom styles that need to reflect the system preference on first paint. Your app controls the page background.
+
+<!-- prettier-ignore -->
+<code src="./_demo/color-scheme.tsx">Color Scheme</code>
+
 ### Customize Component Token
 
 In addition to Design Token, each component will also have its own Component Token to achieve style customization capabilities for components, and different components will not affect each other. Similarly, other Design Token of components can also be overridden in this way.
@@ -253,6 +262,7 @@ const config = {
 | token | Modify Design Token | `AliasToken` | - |  |
 | inherit | Inherit theme configured in upper ConfigProvider | boolean | true |  |
 | algorithm | Modify the algorithms of theme | `(token: SeedToken) => MapToken` \| `((token: SeedToken) => MapToken)[]` | `defaultAlgorithm` |  |
+| colorScheme | Set the color scheme or follow the system preference | `light` \| `dark` \| `system` | - | 6.8.0 |
 | components | Modify Component Token and Alias Token applied to components | `ComponentsConfig` | - |  |
 | cssVar | CSS Variables Configuration | [cssVar](#css-var) | - |  |
 | hashed | Style patch on the hash className | boolean | true |  |

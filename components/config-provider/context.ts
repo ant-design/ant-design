@@ -115,6 +115,12 @@ export interface ThemeConfig {
    */
   algorithm?: MappingAlgorithm | MappingAlgorithm[];
   /**
+   * @descCN 明暗主题，设为 `system` 时跟随系统偏好。
+   * @descEN Set the color scheme or follow the system preference.
+   * @since 6.8.0
+   */
+  colorScheme?: 'light' | 'dark' | 'system';
+  /**
    * @descCN 是否继承外层 `ConfigProvider` 中配置的主题。
    * @descEN Whether to inherit the theme configured in the outer layer `ConfigProvider`.
    * @default true

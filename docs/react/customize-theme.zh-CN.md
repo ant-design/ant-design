@@ -49,6 +49,15 @@ Ant Design 设计规范和技术上支持灵活的样式定制，以满足业务
 <!-- prettier-ignore -->
 <code src="./_demo/preset-algorithm.tsx">使用预设算法</code>
 
+### 跟随系统明暗主题 {#color-scheme}
+
+设置 `theme={{ colorScheme: 'system' }}` 可以跟随系统切换明暗主题。设置 `colorScheme` 后，它会选择默认或暗色算法，再依次执行 `algorithm` 中的紧凑算法和自定义算法。未设置时保留原有的算法配置。
+
+服务端渲染时，`system` 使用浅色 Token，并通过媒体查询提前应用深色 CSS 变量。需要在首屏跟随系统的自定义样式，请使用 CSS 变量。应用自身的页面背景需要单独设置。
+
+<!-- prettier-ignore -->
+<code src="./_demo/color-scheme.tsx">明暗主题</code>
+
 ### 修改组件变量 {#customize-component-token}
 
 除了整体的 Design Token，各个组件也会开放自己的 Component Token 来实现针对组件的样式定制能力，不同的组件之间不会相互影响。同样地，也可以通过这种方式来覆盖组件的其他 Design Token。
@@ -253,6 +262,7 @@ const config = {
 | token | 用于修改 Design Token | `AliasToken` | - |  |
 | inherit | 继承上层 ConfigProvider 中配置的主题。 | boolean | true |  |
 | algorithm | 用于修改 Seed Token 到 Map Token 的算法 | `(token: SeedToken) => MapToken` \| `((token: SeedToken) => MapToken)[]` | `defaultAlgorithm` |  |
+| colorScheme | 指定明暗主题或跟随系统 | `light` \| `dark` \| `system` | - | 6.8.0 |
 | components | 用于修改各个组件的 Component Token 以及覆盖该组件消费的 Alias Token | `ComponentsConfig` | - |  |
 | cssVar | CSS 变量配置 | [cssVar](#css-var) | - |  |
 | hashed | 将样式添加至 hash className 上 | boolean | true |  |
