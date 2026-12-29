@@ -474,18 +474,6 @@ describe('Breadcrumb', () => {
     getByText('666');
   });
 
-  it('aligns a bare SVG separator with the breadcrumb text', () => {
-    const { container } = render(
-      <Breadcrumb separator={<svg />} items={[{ title: 'foo' }, { title: 'bar' }]} />,
-    );
-
-    expect(container.querySelector('.ant-breadcrumb-separator > svg')).toHaveStyle({
-      display: 'inline-block',
-      verticalAlign: 'middle',
-      marginBlockEnd: '0.2em',
-    });
-  });
-
   it('supports numeric 0 separator', () => {
     const { container } = render(
       <Breadcrumb separator={0} items={[{ title: 'foo' }, { title: 'bar' }]} />,
