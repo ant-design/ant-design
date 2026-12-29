@@ -1,0 +1,31 @@
+components/config-provider/colorScheme.tsx
+  s_2b0d1d274b7819::t_32f586b2390134 39,41
+  s_2b0d1d274b7819::t_0d00ef4069bcc8 19-24
+components/config-provider/__tests__/colorScheme.test.tsx
+  s_2b0d1d274b7819::t_29ca624e9c4019 69-71,160
+  s_2b0d1d274b7819::t_1f1cc734865bcf 174-176
+  s_2b0d1d274b7819::t_6a98bbf2a38603 9,53-68,72-77,159,167,172-173,177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "59bd23b5ae575c29afc218d92e0205a8eb74fc74",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0d00ef4069bcc8": 1,
+    "t_1f1cc734865bcf": 1,
+    "t_29ca624e9c4019": 1,
+    "t_32f586b2390134": 1,
+    "t_6a98bbf2a38603": 1
+  }
+}
