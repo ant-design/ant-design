@@ -51,6 +51,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | src | Image URL | string | - |  | × |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | width | Image width | string \| number | - |  | × |
+| ~~wrapperStyle~~ | The style of the image wrapper. Please use `styles.root` instead | CSSProperties | - |  | × |
 | onError | Callback when loading error occurs | (event: Event) => void | - |  | × |
 
 Other Property ref [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes)

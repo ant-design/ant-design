@@ -56,6 +56,7 @@ demo:
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |
 | success | 成功进度条相关配置 | { percent: number, strokeColor: string } | - | - | × |
 | ~~trailColor~~ | 未完成的分段的颜色。已废弃，请使用 `railColor` | string | - | - | × |
+| ~~width~~ | 进度条的宽度。已废弃，请使用 `size` | number | - | - | × |
 | type | 类型，可选 `line` `circle` `dashboard` | string | `line` | - | × |
 | size | 进度条的尺寸 | number \| \[number \| string, number] \| { width: number, height: number } \| "small" \| "medium" | "medium" | 5.3.0, Object: 5.18.0 | × |
 
