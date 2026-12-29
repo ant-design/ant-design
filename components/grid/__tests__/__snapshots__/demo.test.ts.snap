@@ -81,21 +81,25 @@ exports[`renders components/grid/demo/container.tsx correctly 1`] = `
   >
     <div
       class="ant-col ant-col-xs-24 css-var-test-id"
+      style="padding-block:12px;text-align:center;color:rgba(0,0,0,0.88);background:#e6f4ff"
     >
       Col 1
     </div>
     <div
       class="ant-col ant-col-xs-24 css-var-test-id"
+      style="padding-block:12px;text-align:center;color:rgba(0,0,0,0.88);background:#bae0ff"
     >
       Col 2
     </div>
     <div
       class="ant-col ant-col-xs-24 css-var-test-id"
+      style="padding-block:12px;text-align:center;color:rgba(0,0,0,0.88);background:#e6f4ff"
     >
       Col 3
     </div>
     <div
       class="ant-col ant-col-xs-24 css-var-test-id"
+      style="padding-block:12px;text-align:center;color:rgba(0,0,0,0.88);background:#bae0ff"
     >
       Col 4
     </div>
