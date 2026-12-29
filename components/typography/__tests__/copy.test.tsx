@@ -398,4 +398,23 @@ describe('Typography copy', () => {
 
     spy.mockRestore();
   });
+
+  it('should only copy the displayed text of children', () => {
+    const spy = jest.spyOn(copyObj, 'default');
+    const isPaid = false;
+
+    const { container } = render(
+      <Base component="p" copyable>
+        {isPaid && 'Paid '}
+        {['A', 'B']}
+        <>C{1}</>
+      </Base>,
+    );
+    fireEvent.click(container.querySelector('.ant-typography-copy')!);
+
+    expect(container.querySelector('p')).toHaveTextContent('ABC1');
+    expect(spy.mock.calls[0][0]).toBe('ABC1');
+
+    spy.mockRestore();
+  });
 });
