@@ -1,12 +1,13 @@
 import { runInNewContext } from 'node:vm';
 import config from '../.dumirc';
+import { isString } from '../components/_util/is';
 
 jest.mock('dumi', () => ({ defineConfig: (config: unknown) => config }));
 jest.mock('../.dumi/rehypeChangelog', () => ({}));
 
 describe('site locale redirects', () => {
   const script = config.headScripts?.find(
-    (entry: unknown) => typeof entry === 'string' && entry.includes('ANT_LOCAL_TYPE_KEY'),
+    (entry: unknown) => isString(entry) && entry.includes('ANT_LOCAL_TYPE_KEY'),
   );
 
   function redirect(pathname: string) {
