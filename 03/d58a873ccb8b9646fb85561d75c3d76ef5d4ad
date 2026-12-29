@@ -1,0 +1,22 @@
+.github/workflows/visual-regression-persist-start.yml
+  s_118d8fcd0c43ce::t_693783d7696c18 1,36,41,43-61,63,65-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "03d58a873ccb8b9646fb85561d75c3d76ef5d4ad",
+  "prompts": {},
+  "sessions": {
+    "s_118d8fcd0c43ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c096-9713-7271-8351-e04779b88f2c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_693783d7696c18": 2
+  }
+}
