@@ -1,0 +1,24 @@
+scripts/pre-publish.ts
+  s_344e591279b132::t_77d3799aad05b8 42,75,77,171-173,198,205-206,213,222,226
+  s_344e591279b132::t_2cbc5a0eb4291e 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "26d6699f1ae02410ee22a3ee05fb2837ffd3c2d5",
+  "prompts": {},
+  "sessions": {
+    "s_344e591279b132": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfb1-35bb-7081-935b-8fa15ae72b82",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2cbc5a0eb4291e": 3,
+    "t_77d3799aad05b8": 3
+  }
+}
