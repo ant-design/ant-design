@@ -1,217 +1,257 @@
-# Each PR will visual-regression diff that help to check code is work as expect.
-
 name: 👀 Visual Regression Diff Finish
 
 on:
   workflow_run:
     workflows: [👀 Visual Regression Diff Build]
-    types:
-      - completed
+    types: [completed]
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.workflow_run.id }}
   cancel-in-progress: true
 
 jobs:
-  check-trust:
-    name: Check if workflow run is trusted
+  resolve-pr:
+    if: >-
+      github.repository == 'ant-design/ant-design' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/visual-regression-diff-build.yml' &&
+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
+    permissions:
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      trusted: ${{ steps.check.outputs.trusted }}
+      number: ${{ steps.pr.outputs.number }}
+      base-ref: ${{ steps.pr.outputs.base-ref }}
+      base-sha: ${{ steps.pr.outputs.base-sha }}
     steps:
-      - name: Check trust
-        id: check
-        env:
-          REPO: ${{ github.event.workflow_run.repository.full_name }}
-          EVENT: ${{ github.event.workflow_run.event }}
-        run: |
-          if [[ "$REPO" == "ant-design/ant-design" && "$EVENT" == "pull_request" ]]; then
-            echo "trusted=true" >> $GITHUB_OUTPUT
-          else
-            echo "trusted=false" >> $GITHUB_OUTPUT
-          fi
-
-  upstream-workflow-summary:
-    name: upstream workflow summary
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    needs: [check-trust]
-    if: fromJSON(needs.check-trust.outputs.trusted)
-    outputs:
-      jobs: ${{ steps.visual_diff_build_job_status.outputs.result }}
-      upstream-job-link: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}/job/${{ steps.visual_diff_build_job_status.outputs.job-id }}
-      build-status: ${{ steps.visual_diff_build_job_status.outputs.build-status }}
-    steps:
-      - name: summary jobs status
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
-        id: visual_diff_build_job_status
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        id: pr
         with:
           script: |
-            const response = await github.rest.actions.listJobsForWorkflowRun({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              run_id: ${{ github.event.workflow_run.id }},
+            const run = context.payload.workflow_run;
+            const source = run.head_repository;
+            if (!source) return;
+
+            // Fork runs can have an empty pull_requests list. Never take the PR number from an artifact.
+            const linked = run.pull_requests ?? [];
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              ...context.repo,
+              state: 'all',
+              head: source.owner.login + ':' + run.head_branch,
             });
-
-            // { [name]: [conclusion] }, e.g. { 'test image': 'success' }
-            const jobs = (response.data?.jobs ?? []).reduce((acc, job) => {
-              if(job?.status === 'completed' && 'name' in job && 'conclusion' in job) {
-                acc[job.name] = {
-                  id: job.id,
-                  status: job.conclusion,
-                };
-              }
-              return acc;
-            }, {});
-
-            const total = Object.keys(jobs).length;
-            if (total === 0) {
-              core.setFailed('no jobs found');
+            const matches = pulls.filter(pr =>
+              pr.head.repo?.id === source.id &&
+              pr.head.ref === run.head_branch &&
+              pr.head.sha === run.head_sha &&
+              pr.created_at <= run.created_at && (!pr.closed_at || pr.closed_at >= run.created_at) &&
+              (!linked.length || linked.some(item => item.number === pr.number))
+            );
+            if (matches.length !== 1 || matches[0].state !== 'open') {
+              core.notice('Skipping visual diff: no unique open PR matches this build.');
+              return;
             }
 
-            // the name here must be the same as `jobs.xxx.{name}`
-            console.log('visual-diff report job status: %s', jobs['visual-diff report'].status);
+            const { number, base } = matches[0];
+            if (!['master', 'feature', 'next'].includes(base.ref)) return;
+            const originalBase = linked.find(item => item.number === number)?.base;
+            if (originalBase && originalBase.ref !== base.ref) return;
+            core.setOutput('number', number);
+            core.setOutput('base-ref', base.ref);
+            core.setOutput('base-sha', originalBase?.sha || base.sha);
 
-            // set output
-            core.setOutput('job-id', jobs['visual-diff report'].id);
-            core.setOutput('build-status', jobs['visual-diff report'].status);
-            return jobs;
-
-  download-visual-regression-report:
-    name: download visual-regression report
+  generate-report:
+    needs: resolve-pr
+    if: needs.resolve-pr.outputs.number != '' && github.event.workflow_run.conclusion == 'success'
     permissions:
-      actions: read # for dawidd6/action-download-artifact to query and download artifacts
-      issues: write  # for actions-cool/maintain-one-comment to modify or create issue comments
-      pull-requests: write  # for actions-cool/maintain-one-comment to modify or create PR comments
-      statuses: write
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [check-trust, upstream-workflow-summary]
-    if: fromJSON(needs.check-trust.outputs.trusted)
+    outputs:
+      comment: ${{ steps.report.outputs.comment }}
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      # Use the default branch's scripts and templates, never the PR's report archive.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
+      - run: ut
+
+      - name: Download snapshot archives without extracting them
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          pattern: snapshot-artifacts-[0-2]
+          path: ${{ runner.temp }}/snapshots
+          skip-decompress: true
+
+      - name: Copy only regular PNG files into a fresh directory
+        shell: python
+        run: |
+          import os
+          import re
+          import stat
+          import zipfile
+          from pathlib import Path
+
+          snapshots = Path(os.environ['RUNNER_TEMP']) / 'snapshots'
+          target = Path('imageSnapshots')
+          target.mkdir()
+          snapshot_name = re.compile(r'[\w-]+\.(default|dark|compact|mobile)\.png', re.ASCII)
+          total_size = 0
+          for index in range(3):
+              archive, = (snapshots / f'snapshot-artifacts-{index}').iterdir()
+              with zipfile.ZipFile(archive) as shard:
+                  if not shard.infolist():
+                      raise ValueError('Empty snapshot shard')
+                  for entry in shard.infolist():
+                      total_size += entry.file_size
+                      if (
+                          not snapshot_name.fullmatch(entry.filename)
+                          or stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG)
+                          or entry.file_size > 32 * 1024 * 1024
+                          or total_size > 512 * 1024 * 1024
+                      ):
+                          raise ValueError('Invalid snapshot entry')
+                      data = shard.read(entry)
+                      if not data.startswith(b'\x89PNG\r\n\x1a\n'):
+                          raise ValueError('Invalid PNG signature')
+                      with (target / entry.filename).open('xb') as image:
+                          image.write(data)
+
+      - name: Generate visual regression report
+        env:
+          PR_ID: ${{ needs.resolve-pr.outputs.number }}
+          BASE_REF: ${{ needs.resolve-pr.outputs.base-ref }}
+          BASE_SHA: ${{ needs.resolve-pr.outputs.base-sha }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          ut test:visual-regression -- --pr-id="$PR_ID" --base-ref="$BASE_REF" --base-sha="$BASE_SHA" --max-workers=2
+          # The checkout is the default branch. Cache screenshot URLs by the tested PR commit.
+          sed -i "s/?ref=${GITHUB_SHA:0:8}/?ref=${HEAD_SHA:0:8}/g" visualRegressionReport/report.{md,html}
+
+      - name: Read the locally generated comment
+        id: report
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: |
+            const fs = require('node:fs');
+            core.setOutput('comment', fs.readFileSync('visualRegressionReport/report.md', 'utf8'));
+
+      - name: Stage public report files for the upload job
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: visual-report-${{ github.run_attempt }}
+          path: |
+            visualRegressionReport/report.html
+            visualRegressionReport/index.html
+            visualRegressionReport/images/*/*.png
+          if-no-files-found: error
+          retention-days: 1
+
+  upload-report:
+    needs: [resolve-pr, generate-report]
+    if: needs.generate-report.outputs.artifact-id != '' && needs.generate-report.outputs.comment != ''
+    concurrency: ${{ github.workflow }}-upload-${{ needs.resolve-pr.outputs.number }}
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 26
-      - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
+      - name: Install OSS client
+        run: npm install --prefix "$RUNNER_TEMP/oss" --no-save --ignore-scripts ali-oss@6.23.0
 
-      # We need get persist-index first
-      - name: download image snapshot artifact
-        uses: dawidd6/action-download-artifact@5c98f0b039f36ef966fdb7dfa9779262785ecb05 # Do not upgrade.
+      # Only accept the artifact created by this workflow run.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          workflow: ${{ github.event.workflow_run.workflow_id }}
-          run_id: ${{ github.event.workflow_run.id }}
-          name: visual-regression-diff-ref
-          path: ./tmp
-
-      # Save PR id to output
-      - name: save PR id
-        id: pr
+          artifact-ids: ${{ needs.generate-report.outputs.artifact-id }}
+          path: visualRegressionReport
+      - name: Check report files before granting OSS access
         run: |
-          pr_id=$(<tmp/visual-regression-pr-id.txt)
-          if ! [[ "$pr_id" =~ ^[0-9]+$ ]]; then
-            echo "Error: pr-id.txt does not contain a valid numeric PR id. Please check."
-            exit 1
-          fi
-          echo "id=$pr_id" >> $GITHUB_OUTPUT
+          test -f visualRegressionReport/report.html
+          invalid=$(find visualRegressionReport ! -type d ! \( -type f -links 1 \) -print -quit)
+          test -z "$invalid"
 
-      # Download report artifact
-      - name: download report artifact
-        id: download_report
-        if: ${{ needs.upstream-workflow-summary.outputs.build-status == 'success' || needs.upstream-workflow-summary.outputs.build-status == 'failure' }}
-        uses: dawidd6/action-download-artifact@5c98f0b039f36ef966fdb7dfa9779262785ecb05 # Do not upgrade.
-        with:
-          workflow: ${{ github.event.workflow_run.workflow_id }}
-          run_id: ${{ github.event.workflow_run.id }}
-          name: visual-regression-report
-          path: ./tmp
-
-      # unzip report and then upload them to oss
-      - name: upload visual-regression report
-        id: report
+      - &check-current-pr
+        name: Check that the PR still points to this build
+        id: current
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         env:
+          PR_ID: ${{ needs.resolve-pr.outputs.number }}
+          BASE_REF: ${{ needs.resolve-pr.outputs.base-ref }}
+        with:
+          script: |
+            const { data: pr } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: Number(process.env.PR_ID),
+            });
+            return pr.state === 'open' && pr.base.ref === process.env.BASE_REF &&
+              pr.head.sha === context.payload.workflow_run.head_sha;
+
+      - name: Upload visual regression report
+        if: steps.current.outputs.result == 'true'
+        env:
+          NODE_PATH: ${{ runner.temp }}/oss/node_modules
           ALI_OSS_AK_ID: ${{ secrets.ALI_OSS_AK_ID }}
           ALI_OSS_AK_SECRET: ${{ secrets.ALI_OSS_AK_SECRET }}
-          PR_ID: ${{ steps.pr.outputs.id }}
-        run: |
-          mkdir ./visualRegressionReport
-          tar -xzvf tmp/visualRegressionReport.tar.gz -C ./visualRegressionReport
-          echo "✅ Uncompress Finished"
+          PR_ID: ${{ needs.resolve-pr.outputs.number }}
+        run: node scripts/visual-regression/upload.ts ./visualRegressionReport --ref="pr-$PR_ID"
 
-          rm package.json
-          npm i ali-oss --no-save
-          echo "✅ Install `ali-oss` Finished"
+  comment:
+    needs: [resolve-pr, generate-report, upload-report]
+    if: ${{ !cancelled() && needs.resolve-pr.outputs.number != '' }}
+    permissions:
+      issues: write
+      pull-requests: write
+      statuses: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *check-current-pr
 
-          echo "🤖 Uploading"
-          node scripts/visual-regression/upload.ts ./visualRegressionReport --ref=pr-$PR_ID
-          echo "✅ Uploaded"
-
-          delimiter="$(openssl rand -hex 8)"
-          echo "content<<${delimiter}" >> "${GITHUB_OUTPUT}"
-          echo "$(<visualRegressionReport/report.md)" >> "${GITHUB_OUTPUT}"
-          echo "${delimiter}" >> "${GITHUB_OUTPUT}"
-
-      - name: success comment
-        uses: actions-cool/maintain-one-comment-backup@fbbc22ad1809c1bcf46f19b58397b6254773588c
-        if: ${{ steps.report.outcome == 'success' }}
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          body: |
-            ${{ steps.report.outputs.content }}
-            <!-- VISUAL_DIFF_REGRESSION_HOOK -->
-          comment-auth: 'github-actions[bot]'
-          body-include: <!-- VISUAL_DIFF_REGRESSION_HOOK -->
-          number: ${{ steps.pr.outputs.id }}
-
-      - name: failed comment
-        if: ${{ steps.download_report.outcome == 'failure' || steps.report.outcome == 'failure' || failure() }}
-        uses: actions-cool/maintain-one-comment-backup@fbbc22ad1809c1bcf46f19b58397b6254773588c
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          body: |
-            ## Visual Regression Build for PR #${{ steps.pr.outputs.id }} Failed ❌
-            Potential causes:
-              - `upstream workflow` status: ${{ needs.upstream-workflow-summary.outputs.build-status }} [upstream job link](${{ needs.upstream-workflow-summary.outputs.upstream-job-link }})
-              - `current workflow` summary:
-                - `download report artifact` status: ${{ steps.download_report.outcome }}
-                - `report upload` status: ${{ steps.report.outcome }}
-                - workflow url: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
-            <!-- VISUAL_DIFF_REGRESSION_HOOK -->
-          comment-auth: 'github-actions[bot]'
-          body-include: <!-- VISUAL_DIFF_REGRESSION_HOOK -->
-          number: ${{ steps.pr.outputs.id }}
-
-      # Resync commit status. This will be also reset by `visual-regression-diff-approver`
-      - name: Reset Commit Status
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
-        if: ${{ steps.report.outcome == 'success' }}
+      - name: Update visual regression comment
+        if: steps.current.outputs.result == 'true'
         env:
-          PR_ID: ${{ steps.pr.outputs.id }}
+          FAILED_REPORT: |
+            ## Visual Regression Build for PR #${{ needs.resolve-pr.outputs.number }} Failed ❌
+            [Build](${{ github.event.workflow_run.html_url }}) · [Finish](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+        uses: actions-cool/maintain-one-comment-backup@fbbc22ad1809c1bcf46f19b58397b6254773588c
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          body: |
+            ${{ needs.upload-report.result == 'success' && needs.generate-report.outputs.comment || env.FAILED_REPORT }}
+            <!-- VISUAL_DIFF_REGRESSION_HOOK -->
+          comment-auth: 'github-actions[bot]'
+          body-include: <!-- VISUAL_DIFF_REGRESSION_HOOK -->
+          number: ${{ needs.resolve-pr.outputs.number }}
+
+      - name: Reset Commit Status
+        if: steps.current.outputs.result == 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        env:
+          REPORT_READY: ${{ needs.upload-report.result == 'success' }}
+          REPORT: ${{ needs.generate-report.outputs.comment }}
+        with:
           script: |
-            const prResponse = await github.rest.pulls.get({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: process.env.PR_ID,
-            });
-            const prHeadSha = prResponse.data.head.sha;
-
-            const fullContent = ${{ toJSON(steps.report.outputs.content) }};
-            const hasVisualDiffSuccess = fullContent.includes('VISUAL_DIFF_SUCCESS');
-            const hasVisualDiffFailed = fullContent.includes('VISUAL_DIFF_FAILED');
-
-            const mergedStatus = hasVisualDiffSuccess ? 'success' : hasVisualDiffFailed ? 'failure' : 'pending';
-
+            const passed = process.env.REPORT_READY === 'true' &&
+              process.env.REPORT.startsWith('<!-- VISUAL_DIFF_SUCCESS -->');
             await github.rest.repos.createCommitStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              sha: prHeadSha,
-              state: mergedStatus,
+              ...context.repo,
+              sha: context.payload.workflow_run.head_sha,
+              state: passed ? 'success' : 'failure',
               context: 'Visual Regression Diff Wait Approve',
-              description: hasVisualDiffSuccess ? 'Visual diff check pass' : 'Visual diff check failed',
+              description: passed ? 'Visual diff check pass' : 'Visual diff check failed',
             });
