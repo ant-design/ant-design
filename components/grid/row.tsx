@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { composeRef, useLayoutEffect } from '@rc-component/util';
+import { useLayoutEffect } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { isNumber, isPlainObject, isString } from '../_util/is';
@@ -42,23 +42,34 @@ export interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
   wrap?: boolean;
 }
 
-function getContentWidth(element: Element) {
-  const style = getComputedStyle(element);
-  let width = Number.parseFloat(style.width);
-  if (style.boxSizing === 'border-box') {
-    for (const key of [
-      'paddingLeft',
-      'paddingRight',
-      'borderLeftWidth',
-      'borderRightWidth',
-    ] as const) {
-      width -= Number.parseFloat(style[key]) || 0;
-    }
+function getHorizontalInsets(style: CSSStyleDeclaration) {
+  let insets = 0;
+  for (const key of [
+    'paddingLeft',
+    'paddingRight',
+    'borderLeftWidth',
+    'borderRightWidth',
+  ] as const) {
+    insets += Number.parseFloat(style[key]) || 0;
   }
-  return width;
+  return insets;
 }
 
-function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivElement | null>) {
+function getContentWidth(element: Element) {
+  const style = getComputedStyle(element);
+  // A display: contents wrapper has no box, even if it specifies a width.
+  if (style.display === 'contents') {
+    return Infinity;
+  }
+  const width = Number.parseFloat(style.width);
+  return style.boxSizing === 'border-box' ? width - getHorizontalInsets(style) : width;
+}
+
+function useContainerScreens(
+  enabled: boolean,
+  ref: React.RefObject<HTMLDivElement | null>,
+  responsiveGutter: boolean,
+) {
   const [, token] = useToken();
   const [active, setActive] = React.useState<Breakpoint>('xs');
   useLayoutEffect(() => {
@@ -67,13 +78,32 @@ function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivEleme
       return;
     }
 
-    // Gutters can expand an auto-sized row but leave an explicit width unchanged.
     const parent = row.parentElement;
     let rowWidth: number;
     let parentWidth = Infinity;
     let current: Breakpoint | undefined;
     const update = () => {
-      const width = Math.min(rowWidth, parentWidth);
+      let available = rowWidth;
+      let limit = parentWidth;
+      if (responsiveGutter && parent) {
+        // A gutter can expand a row, but cannot create space inside its parent.
+        const style = getComputedStyle(row);
+        limit -= getHorizontalInsets(style);
+        // A flex item or a grid track can share that space with siblings.
+        const layout = getComputedStyle(parent);
+        const sharesWidth = layout.display.endsWith('grid')
+          ? (row.computedStyleMap?.().get('width')?.toString() ?? (row.style.width || 'auto')) ===
+            'auto'
+          : layout.display.endsWith('flex') &&
+            !layout.flexDirection.startsWith('column') &&
+            Number(style.flexGrow) > 0;
+        if (sharesWidth && style.width !== style.maxWidth && style.width !== style.minWidth) {
+          for (const key of ['marginInlineStart', 'marginInlineEnd'] as const) {
+            available += Math.min(0, Number.parseFloat(style[key] || style.marginInline) || 0);
+          }
+        }
+      }
+      const width = Math.min(available, limit);
       const next =
         responsiveArray.find(
           (size) => width >= token[`screen${size.toUpperCase() as Uppercase<Breakpoint>}`],
@@ -101,7 +131,7 @@ function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivEleme
         if (target === row) {
           rowWidth = contentRect.width;
         } else {
-          parentWidth = contentRect.width;
+          parentWidth = contentRect.width || getContentWidth(target) || 0;
         }
       }
       update();
@@ -111,7 +141,7 @@ function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivEleme
       observer.observe(parent);
     }
     return () => observer.disconnect();
-  }, [enabled, ref, token]);
+  }, [enabled, ref, responsiveGutter, token]);
 
   return React.useMemo(() => {
     if (!enabled) {
@@ -168,16 +198,19 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
 
   const { getPrefixCls, direction } = React.useContext(ConfigContext);
 
+  const responsiveGutter = isPlainObject(Array.isArray(gutter) ? gutter[0] : gutter);
   const needsBreakpoints =
     isPlainObject(align) ||
     isPlainObject(justify) ||
-    (Array.isArray(gutter) ? gutter.some(isPlainObject) : isPlainObject(gutter));
+    responsiveGutter ||
+    (Array.isArray(gutter) && isPlainObject(gutter[1]));
   const rowRef = React.useRef<HTMLDivElement>(null);
-  const containerScreens = useContainerScreens(responsiveMode === 'container', rowRef);
-  const mergedRef = React.useMemo(
-    () => (responsiveMode === 'container' ? composeRef(ref, rowRef) : ref),
-    [ref, responsiveMode],
+  const containerScreens = useContainerScreens(
+    responsiveMode === 'container',
+    rowRef,
+    responsiveGutter,
   );
+  React.useImperativeHandle(containerScreens ? ref : null, () => rowRef.current!, []);
   const viewportScreens = useBreakpoint(true, null, !containerScreens && needsBreakpoints);
   const screens = containerScreens ?? viewportScreens;
 
@@ -209,7 +242,13 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
     const horizontalGutter = isNumber(gutters[0])
       ? `${gutters[0] / -2}px`
       : `calc(${gutters[0]} / -2)`;
-    rowStyle.marginInline = horizontalGutter;
+    // Updating a shorthand in React can overwrite an unchanged longhand.
+    if (containerScreens && (style?.marginInlineStart != null || style?.marginInlineEnd != null)) {
+      rowStyle.marginInlineStart = horizontalGutter;
+      rowStyle.marginInlineEnd = horizontalGutter;
+    } else {
+      rowStyle.marginInline = horizontalGutter;
+    }
   }
 
   // "gutters" is a new array in each rendering phase, it'll make 'React.useMemo' effectless.
@@ -225,7 +264,12 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
 
   return (
     <RowContext.Provider value={rowContext}>
-      <div {...others} className={classes} style={{ ...rowStyle, ...style }} ref={mergedRef}>
+      <div
+        {...others}
+        className={classes}
+        style={{ ...rowStyle, ...style }}
+        ref={containerScreens ? rowRef : ref}
+      >
         {children}
       </div>
     </RowContext.Provider>

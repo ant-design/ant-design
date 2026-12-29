@@ -104,7 +104,11 @@ describe('Grid container breakpoints', () => {
 
   it('limits expanded rows to the parent content width regardless of the margin side', () => {
     const { container } = render(
-      <Row responsiveMode="container" style={{ marginInlineEnd: -20 }}>
+      <Row
+        responsiveMode="container"
+        gutter={{ xs: 8, sm: 16 }}
+        style={{ marginInlineStart: 0, marginInlineEnd: -20 }}
+      >
         <Col sm={12} md={8} />
       </Row>,
     );
@@ -112,8 +116,85 @@ describe('Grid container breakpoints', () => {
     resize(row, 780);
     resize(container, 760);
     expect(row.firstElementChild).toHaveStyle({ maxWidth: '50%' });
+    const { style } = row as HTMLElement;
+    expect(Number.parseFloat(style.marginInlineStart)).toBe(0);
+    expect(style.marginInlineEnd).toBe('-20px');
     resize(container, 768);
     expect(row.firstElementChild).toHaveClass('ant-col-xs-8');
+  });
+
+  it.each([
+    { xs: 16, sm: 8 },
+    { xs: 8, sm: 16 },
+  ])('does not let the responsive gutter determine its own breakpoint (%j)', (gutter) => {
+    const { container } = render(
+      <div style={{ display: 'flex' }}>
+        <div style={{ width: 36 }} />
+        <Row responsiveMode="container" gutter={gutter} style={{ flex: 1, width: 'auto' }}>
+          <Col xs={24} sm={12} />
+        </Row>
+      </div>,
+    );
+    const row = container.querySelector('.ant-row')!;
+    resize(row.parentElement!, 600);
+    resize(row, 564 + gutter.xs);
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-24');
+    resize(row, 580 + gutter.xs);
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-12');
+    resize(row, 564 + gutter.sm);
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-24');
+    expect(row).toHaveStyle({ marginInline: `${-gutter.xs / 2}px` });
+  });
+
+  it('excludes the row padding from the space available for columns', () => {
+    const { container } = render(
+      <Row responsiveMode="container" gutter={{ xs: 16, sm: 8 }} style={{ padding: 8 }}>
+        <Col xs={24} sm={12} />
+      </Row>,
+    );
+    const row = container.firstElementChild!;
+    resize(container, 580);
+    resize(row, 580);
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-24');
+    resize(container, 592);
+    resize(row, 584);
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-12');
+  });
+
+  it('ignores display: contents both on mount and when the parent loses its box', () => {
+    const { container } = render(
+      <div style={{ display: 'contents', width: 700 }}>
+        <Row responsiveMode="container" style={{ width: 900 }}>
+          <Col xs={24} md={12} />
+        </Row>
+      </div>,
+    );
+    const parent = container.firstElementChild as HTMLElement;
+    const row = parent.firstElementChild!;
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-12');
+    parent.style.display = 'block';
+    resize(parent, 700);
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-24');
+    parent.style.display = 'contents';
+    resize(parent, 0);
+    expect(row.firstElementChild).toHaveClass('ant-col-xs-12');
+  });
+
+  it('forwards callback ref cleanup just like a viewport row', () => {
+    const supportsCleanup = Number.parseInt(React.version, 10) >= 19;
+    const cleanup = jest.fn();
+    const ref = jest.fn((node: HTMLDivElement | null) =>
+      node && supportsCleanup ? cleanup : undefined,
+    );
+    const { unmount } = render(<Row responsiveMode="container" ref={ref} />);
+    cleanup.mockClear();
+    ref.mockClear();
+    unmount();
+    if (supportsCleanup) {
+      expect(cleanup).toHaveBeenCalledTimes(1);
+    } else {
+      expect(ref).toHaveBeenCalledWith(null);
+    }
   });
 
   it('observes only while container mode is enabled', () => {
