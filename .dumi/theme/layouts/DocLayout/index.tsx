@@ -6,7 +6,7 @@ import 'dayjs/locale/zh-cn';
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { ConfigProvider, theme } from 'antd';
 import zhCN from 'antd/es/locale/zh_CN';
-import { Helmet, useOutlet, useSearchParams, useSiteData } from 'dumi';
+import { Helmet, useOutlet, useRouteMeta, useSearchParams, useSiteData, useTabMeta } from 'dumi';
 
 import useLocale from '../../../hooks/useLocale';
 import useLocation from '../../../hooks/useLocation';
@@ -38,6 +38,8 @@ const DocLayout: React.FC = () => {
   const timerRef = useRef<ReturnType<typeof setTimeout>>(null!);
   const { direction } = React.use(SiteContext);
   const { loading } = useSiteData();
+  const meta = useRouteMeta();
+  const toc = useTabMeta()?.toc ?? meta.toc;
   const { token } = theme.useToken();
   const [searchParams] = useSearchParams();
   const hideLayout = searchParams.get('layout') === 'false';
@@ -60,11 +62,22 @@ const DocLayout: React.FC = () => {
 
   // handle hash change or visit page hash from Link component, and jump after async chunk loaded
   useEffect(() => {
-    const id = hash.replace('#', '');
-    if (id) {
-      document.getElementById(decodeURIComponent(id))?.scrollIntoView();
+    const id = decodeURIComponent(hash.slice(1));
+    if (!id) {
+      return;
     }
-  }, [loading, hash]);
+
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView();
+    } else if (id.startsWith('components-') && !toc.some((item) => item.id === id)) {
+      // Lazy demos can be listed in the table of contents before they mount.
+      const shortId = id.slice('components-'.length);
+      if (document.getElementById(shortId) || toc.some((item) => item.id === shortId)) {
+        window.location.replace(`#${shortId}`);
+      }
+    }
+  }, [loading, hash, toc]);
 
   useEffect(() => {
     if (typeof (window as any).ga !== 'undefined') {
@@ -97,11 +110,6 @@ const DocLayout: React.FC = () => {
           lang={lang === 'cn' ? 'zh-CN' : lang}
           data-direction={direction}
           className={clsx({ rtl: direction === 'rtl' })}
-        />
-        <link
-          rel="icon"
-          sizes="144x144"
-          href="https://gw.alipayobjects.com/zos/antfincdn/UmVnt3t4T0/antd.png"
         />
         <meta property="og:description" content={locale.description} />
         <meta property="og:type" content="website" />

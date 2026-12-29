@@ -1,7 +1,9 @@
 import React from 'react';
+import { renderHook } from '@testing-library/react';
 
 import { render } from '../../../tests/utils';
-import { useMergeSemantic } from '../hooks/useMergeSemantic';
+import { mergeStyles, useMergeSemantic } from '../hooks/useMergeSemantic';
+import type { SemanticSchema } from '../hooks/useMergeSemantic';
 import { fillObjectBySchema } from '../hooks/useMergeSemantic/utils';
 
 type DemoSemanticType = {
@@ -18,6 +20,75 @@ type DemoSemanticType = {
 };
 
 describe('useMergeSemantic,', () => {
+  it('preserves the exported flat merge interface and explicit CSS resets', () => {
+    const contextStyles = Object.freeze({ root: Object.freeze({ color: 'red', padding: 12 }) });
+    const localStyles = { root: { color: undefined, padding: 0 } };
+
+    expect(
+      mergeStyles<{ root?: React.CSSProperties }>(contextStyles, undefined, localStyles, {
+        root: undefined,
+      }),
+    ).toStrictEqual({
+      root: { color: undefined, padding: 0 },
+    });
+    expect(mergeStyles()).toEqual({});
+    expect(contextStyles.root).toEqual({ color: 'red', padding: 12 });
+  });
+
+  it('merges multiple semantic levels and preserves explicit CSS property resets', () => {
+    const { result } = renderHook(() =>
+      useMergeSemantic<NonNullable<DemoSemanticType['classNames']>, DemoSemanticType['styles']>(
+        [],
+        [
+          {
+            root: { color: 'red', padding: 12 },
+            dragger: { default: { color: 'red', margin: 4 } },
+            level1: { level2: { level3: { color: 'red', margin: 4, opacity: 0.5 } } },
+          },
+          undefined,
+          {
+            root: { padding: 0 },
+            dragger: { default: undefined },
+            level1: { level2: { level3: { color: undefined, opacity: 0 } } },
+          },
+        ],
+        { props: {} },
+        {
+          dragger: { _default: 'default', default: {} },
+          level1: { level2: { level3: {} } },
+        },
+      ),
+    );
+
+    expect(result.current[1]).toStrictEqual({
+      root: { color: 'red', padding: 0 },
+      dragger: { default: { color: 'red', margin: 4 } },
+      level1: { level2: { level3: { color: undefined, margin: 4, opacity: 0 } } },
+    });
+  });
+
+  it('recomputes nested styles when only the schema changes', () => {
+    const root = Object.freeze({ color: 'red', padding: 12 });
+    const contextStyles = Object.freeze({
+      popup: Object.freeze({ root, list: Object.freeze({ margin: 8 }) }),
+    });
+    const localStyles = Object.freeze({
+      popup: Object.freeze({ root: Object.freeze({ color: 'blue' }) }),
+    });
+    const initialSchema: SemanticSchema = { popup: { _default: 'root' } };
+    const { result, rerender } = renderHook(
+      (schema) => useMergeSemantic([], [contextStyles, localStyles], { props: {} }, schema),
+      { initialProps: initialSchema },
+    );
+    expect(result.current[1].popup.root).toEqual({ color: 'blue' });
+
+    rerender({ popup: { _default: 'root', root: {} } });
+    expect(result.current[1].popup).toEqual({
+      root: { color: 'blue', padding: 12 },
+      list: { margin: 8 },
+    });
+  });
+
   it('utils fillObjectBySchema', () => {
     const schema = { dragger: { _default: 'default' }, level1: { level2: {} } };
     // test 1

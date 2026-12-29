@@ -6,19 +6,19 @@ export default function useRemovePasswordTimeout(
   inputRef: React.RefObject<InputRef | null>,
   triggerOnMount?: boolean,
 ) {
-  const removePasswordTimeoutRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const removePasswordTimeout = () => {
-    removePasswordTimeoutRef.current.push(
-      setTimeout(() => {
-        if (
-          inputRef.current?.input &&
-          inputRef.current?.input.getAttribute('type') === 'password' &&
-          inputRef.current?.input.hasAttribute('value')
-        ) {
-          inputRef.current?.input.removeAttribute('value');
-        }
-      }),
-    );
+    if (timerRef.current !== null) {
+      return;
+    }
+
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      const input = inputRef.current?.input;
+      if (input?.getAttribute('type') === 'password' && input.hasAttribute('value')) {
+        input.removeAttribute('value');
+      }
+    });
   };
 
   useEffect(() => {
@@ -26,12 +26,12 @@ export default function useRemovePasswordTimeout(
       removePasswordTimeout();
     }
 
-    return () =>
-      removePasswordTimeoutRef.current.forEach((timer) => {
-        if (timer) {
-          clearTimeout(timer);
-        }
-      });
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
   }, [triggerOnMount]);
 
   return removePasswordTimeout;

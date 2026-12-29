@@ -117,9 +117,8 @@ export interface ShimmerConfig {
   duration?: number | [motionTime: number, waitTime: number];
 }
 
-export interface BlockProps<
-  C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements,
-> extends TypographyProps<C> {
+export interface BlockProps<C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements>
+  extends TypographyProps<C> {
   /**
    * @since 6.4.0
    */
@@ -421,14 +420,25 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       return undefined;
     }
     return [editConfig.text, children, title, tooltipProps.title].find(isValidText);
-  }, [enableEllipsis, cssEllipsis, title, tooltipProps.title, isMergedEllipsis, editConfig.text]);
+  }, [
+    enableEllipsis,
+    cssEllipsis,
+    children,
+    title,
+    tooltipProps.title,
+    isMergedEllipsis,
+    editConfig.text,
+  ]);
 
   // =========================== Render ===========================
   // >>>>>>>>>>> Editing input
   if (editing) {
+    const childList = toArray(children);
+    const childrenText = childList.every(isValidText) ? childList.join('') : '';
+
     return (
       <Editable
-        value={editConfig.text ?? (typeof children === 'string' ? children : '')}
+        value={editConfig.text ?? childrenText}
         onSave={onEditChange}
         onCancel={onEditCancel}
         onEnd={editConfig.onEnd}

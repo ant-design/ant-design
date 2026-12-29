@@ -166,16 +166,17 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
   const listPrefixCls = `${prefixCls}-list`;
 
   const searchOptions = getShowSearchOption(showSearch);
-  const [filterValue, setFilterValue] = useState<string>(searchOptions.defaultValue ?? '');
+  const [searchValue, setSearchValue] = useState<string>(searchOptions.defaultValue ?? '');
+  const filterValue = showSearch ? searchValue : '';
   const listBodyRef = useRef<ListBodyRef<RecordType>>({});
 
   const internalHandleFilter = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFilterValue(e.target.value);
+    setSearchValue(e.target.value);
     handleFilter(e);
   };
 
   const internalHandleClear = () => {
-    setFilterValue('');
+    setSearchValue('');
     handleClear();
   };
 
@@ -399,9 +400,9 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
         key: 'selectInvert',
         label: selectInvert,
         onClick() {
-          const availablePageItemKeys = getEnabledItemKeys(
-            (listBodyRef.current?.items || []).map((entity) => entity.item),
-          );
+          const itemsToInvert =
+            listBodyRef.current?.items?.map((entity) => entity.item) ?? filteredItems;
+          const availablePageItemKeys = getEnabledItemKeys(itemsToInvert);
           const newCheckedKeysSet = new Set(checkedKeysSet);
           availablePageItemKeys.forEach((key) => {
             if (checkedKeysSet.has(key)) {
