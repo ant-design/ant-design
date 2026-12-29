@@ -206,7 +206,7 @@ One of the Table `columns` prop for describing the table's columns, Column has t
 | filterIcon | Customized filter icon | ReactNode \| (filtered: boolean) => ReactNode | - |  |
 | filterOnClose | Whether to trigger filter when the filter menu closes | boolean | true | 5.15.0 |
 | filterMultiple | Whether multiple filters can be selected | boolean | true |  |
-| filterMode | To specify the filter interface | 'menu' \| 'tree' | 'menu' | 4.17.0 |
+| filterMode | To specify the filter interface | 'menu' \| 'tree' | `menu` | 4.17.0 |
 | filterSearch | Whether to be searchable for filter menu | boolean \| function(input, record):boolean | false | boolean:4.17.0 function:4.19.0 |
 | filters | Filter menu config | object\[] | - |  |
 | filterDropdownProps | Customized dropdown props, `filterDropdownOpen` and `onFilterDropdownOpenChange` were available before `<5.22.0` | [DropdownProps](/components/dropdown#api) | - | 5.22.0 |
