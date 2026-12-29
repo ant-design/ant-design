@@ -40,7 +40,7 @@ import useFilledColumns from './hooks/useFilledColumns';
 import type { FilterConfig, FilterState } from './hooks/useFilter';
 import useFilter, { getFilterData } from './hooks/useFilter';
 import useLazyKVMap from './hooks/useLazyKVMap';
-import usePagination, { DEFAULT_PAGE_SIZE, getPaginationParam } from './hooks/usePagination';
+import usePagination, { getPaginationParam } from './hooks/usePagination';
 import useSelection from './hooks/useSelection';
 import type { SortState } from './hooks/useSorter';
 import useSorter, { getSortData } from './hooks/useSorter';
@@ -538,35 +538,28 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   changeEventInfo.resetPagination = resetPagination;
 
   // ============================= Data =============================
+  const { current = 1, total, pageSize } = mergedPagination;
   const pageData = React.useMemo<RecordType[]>(() => {
-    if (pagination === false || !mergedPagination.pageSize) {
+    if (!pageSize) {
       return mergedData;
     }
 
-    const { current = 1, total, pageSize = DEFAULT_PAGE_SIZE } = mergedPagination;
     warning(current > 0, 'usage', '`current` should be positive number.');
 
-    // Dynamic table data
+    // Server-side pagination already provides the current page.
     if (mergedData.length < total!) {
-      if (mergedData.length > pageSize) {
-        warning(
-          false,
-          'usage',
-          '`dataSource` length is less than `pagination.total` but large than `pagination.pageSize`. Please make sure your config correct data with async mode.',
-        );
-        return mergedData.slice((current - 1) * pageSize, current * pageSize);
+      if (mergedData.length <= pageSize) {
+        return mergedData;
       }
-      return mergedData;
+      warning(
+        false,
+        'usage',
+        '`dataSource` length is less than `pagination.total` but large than `pagination.pageSize`. Please make sure your config correct data with async mode.',
+      );
     }
 
     return mergedData.slice((current - 1) * pageSize, current * pageSize);
-  }, [
-    !!pagination,
-    mergedData,
-    mergedPagination?.current,
-    mergedPagination?.pageSize,
-    mergedPagination?.total,
-  ]);
+  }, [mergedData, current, pageSize, total]);
 
   // ============================= Refs =============================
   const rootRef = React.useRef<HTMLDivElement>(null);
