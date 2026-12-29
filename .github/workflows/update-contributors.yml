@@ -2,7 +2,7 @@ name: Update contributor ranking
 
 on:
   schedule:
-    - cron: '17 3 1 * *'
+    - cron: '17 3 * * 1'
   workflow_dispatch:
 
 jobs:
