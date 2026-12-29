@@ -75,6 +75,17 @@ describe('Steps maxCount', () => {
     errorSpy.mockRestore();
   });
 
+  it('does not match the ellipsis sentinel before the first step', () => {
+    const { container, rerender } = render(
+      <Steps current={0} initial={1} maxCount={5} items={items} />,
+    );
+    expect(container.querySelector('.ant-steps-item-ellipsis')).toBeInTheDocument();
+    expect(container.querySelector('.ant-steps-item-active')).not.toBeInTheDocument();
+    expect(container.querySelector('.ant-steps-item-finish')).not.toBeInTheDocument();
+    rerender(<Steps current={1} initial={1} maxCount={5} items={items} />);
+    expect(container.querySelector('.ant-steps-item-active')).toHaveTextContent('Step 1');
+  });
+
   it('renders collapsed steps when current is out of range', () => {
     const { container } = render(<Steps current={9} maxCount={5} items={items} />);
 

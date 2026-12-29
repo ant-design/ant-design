@@ -1,6 +1,7 @@
 import React from 'react';
 import { spyElementPrototypes } from '@rc-component/util';
 
+import Typography from '..';
 import {
   act,
   fireEvent,
@@ -539,6 +540,16 @@ describe('Typography.Ellipsis', () => {
         expect(container.querySelector('.tooltip-class-name')).toBeTruthy();
         expect(baseElement.querySelector('.ant-tooltip-open')).not.toBeNull();
       });
+    });
+
+    it('shows an array of nodes as the ellipsis tooltip', async () => {
+      const tooltip = [<strong key="label">Status</strong>, ' ready'];
+      const { getByText, findByRole } = render(
+        <Typography.Paragraph ellipsis={{ tooltip }}>{fullStr}</Typography.Paragraph>,
+      );
+
+      fireEvent.mouseEnter(getByText(fullStr));
+      expect(await findByRole('tooltip')).toHaveTextContent('Status ready');
     });
 
     describe('precision', () => {
