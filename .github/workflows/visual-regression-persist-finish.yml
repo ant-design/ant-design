@@ -1,0 +1,94 @@
+name: 👁️ Visual Regression Persist Finish
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Persist Start run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  persist-image-snapshots:
+    name: persist image-snapshots
+    if: github.repository == 'ant-design/ant-design'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Verify snapshot source
+        id: source
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: |
+            const { repository, inputs } = context.payload;
+            if (context.ref !== 'refs/heads/' + repository.default_branch) {
+              throw new Error('Persist Finish must run on the default branch');
+            }
+            if (!/^[1-9]\d*$/.test(inputs.run_id)) {
+              throw new Error('Invalid Persist Start run ID');
+            }
+            const params = { ...context.repo, run_id: inputs.run_id };
+            const { data: run } = await github.rest.actions.getWorkflowRun(params);
+            if (
+              run.path !== '.github/workflows/visual-regression-persist-start.yml' ||
+              run.head_repository?.id !== repository.id ||
+              !['push', 'workflow_dispatch'].includes(run.event) ||
+              !['master', 'feature', 'next'].includes(run.head_branch)
+            ) {
+              throw new Error('Untrusted snapshot source');
+            }
+
+            // Start may still be running its dispatch job.
+            const { data } = await github.rest.actions.listJobsForWorkflowRun(params);
+            if (!data.jobs.some(job => job.name === 'test image' && job.conclusion === 'success')) {
+              throw new Error('Snapshot generation did not succeed');
+            }
+            core.setOutput('sha', run.head_sha);
+            core.setOutput('branch', run.head_branch);
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+      - name: Install OSS client
+        run: npm install --prefix "$RUNNER_TEMP/oss" --no-save --ignore-scripts ali-oss@6.23.0
+
+      - name: Check that the branch still points to this snapshot
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.source.outputs.branch }}
+          SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" --jq .object.sha)
+          if [[ "$head" == "$SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping outdated snapshot for $BRANCH at $SHA"
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: steps.current.outputs.current == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+          name: image-snapshots
+          path: snapshots
+      - name: Persist image snapshots to OSS
+        if: steps.current.outputs.current == 'true'
+        working-directory: snapshots
+        env:
+          NODE_PATH: ${{ runner.temp }}/oss/node_modules
+          ALI_OSS_AK_ID: ${{ secrets.ALI_OSS_AK_ID }}
+          ALI_OSS_AK_SECRET: ${{ secrets.ALI_OSS_AK_SECRET }}
+          BRANCH: ${{ steps.source.outputs.branch }}
+          SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          node ../scripts/visual-regression/upload.ts imageSnapshots.tar.gz --ref="$SHA"
+          echo "$SHA" > visual-regression-ref.txt
+          node ../scripts/visual-regression/upload.ts visual-regression-ref.txt --ref="$BRANCH"
