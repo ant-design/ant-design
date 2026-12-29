@@ -1,0 +1,75 @@
+components/form/hooks/schemaValidation.ts
+  s_2b0d1d274b7819::t_a725150bd959f3 34,80,114
+  s_2b0d1d274b7819::t_c302e74132560a 1,11-12,30,32,36-41,46,51,58,89,91-92
+  s_2b0d1d274b7819::t_c14698ab6eff16 2-9,14-15,25,27-29,31,33,35,42-44,59-60,68-72,79,86-87,99-101,109,111-113,115-117
+  s_2b0d1d274b7819::t_dbe7f2523015b7 47-50,52-57,64-66
+  s_2b0d1d274b7819::t_854264b1bc5fdb 10,13,16-24,26,62-63,67,78,88,90,93-98,102-108,110
+  s_2b0d1d274b7819::t_89ed4dd7b9104e 45,61,73-77,81-85
+components/form/Form.tsx
+  s_2b0d1d274b7819::t_c14698ab6eff16 5,76,115,245
+  s_2b0d1d274b7819::t_dbe7f2523015b7 248,261-263
+  s_2b0d1d274b7819::t_c302e74132560a 260,264-265
+  s_2b0d1d274b7819::t_650fb739145c94 268
+  s_2b0d1d274b7819::t_5daec2d451472d 21,246,249-259
+  s_2b0d1d274b7819::t_854264b1bc5fdb 4,247,266-267
+components/form/index.zh-CN.md
+  s_2b0d1d274b7819::t_418b728cd76ff7 32,88
+components/form/__tests__/__snapshots__/demo-extend.test.ts.snap
+  s_2b0d1d274b7819::t_061fd2cbf61388 12928-13020
+components/form/index.en-US.md
+  s_2b0d1d274b7819::t_418b728cd76ff7 31,87
+components/form/__tests__/schema.test.tsx
+  s_2b0d1d274b7819::t_02bba7eebad3cf 70
+  s_2b0d1d274b7819::t_a687886a8e7314 1-15,17-18,20-54,60-64,67-69,71,73-82,86-89,114-115,158-163,168-170,172-191
+  s_2b0d1d274b7819::t_363ec5d7a56b2c 117-157
+  s_2b0d1d274b7819::t_dbe7f2523015b7 16,19,55-59
+  s_2b0d1d274b7819::t_418b728cd76ff7 164-167,171
+  s_2b0d1d274b7819::t_c35938ecb5e748 65-66,72,83-85,90-113
+  s_2b0d1d274b7819::t_7db60ce42b12d4 116
+package.json
+  s_2b0d1d274b7819::t_a687886a8e7314 159,338-339
+components/form/FormProvider.tsx
+  s_2b0d1d274b7819::t_89ed4dd7b9104e 15-18,20-21,25-31
+  s_2b0d1d274b7819::t_5daec2d451472d 3,14,19,23-24,32-33
+components/form/demo/schema.tsx
+  s_2b0d1d274b7819::t_418b728cd76ff7 1-36
+components/form/hooks/useForm.ts
+  s_2b0d1d274b7819::t_c35938ecb5e748 79-82
+  s_2b0d1d274b7819::t_c14698ab6eff16 10,19,89-90,92,132
+components/form/demo/schema.md
+  s_2b0d1d274b7819::t_418b728cd76ff7 1-11
+.size-limit.ts
+  s_2b0d1d274b7819::t_dbe7f2523015b7 41
+components/form/__tests__/__snapshots__/demo.test.tsx.snap
+  s_2b0d1d274b7819::t_c3b61a148dc2ef 8675-8765
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "a8ed15ba0889735b2d28d86d4d0a4289323662ca",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_02bba7eebad3cf": 1,
+    "t_363ec5d7a56b2c": 1,
+    "t_418b728cd76ff7": 1,
+    "t_5daec2d451472d": 1,
+    "t_854264b1bc5fdb": 1,
+    "t_89ed4dd7b9104e": 1,
+    "t_a687886a8e7314": 1,
+    "t_a725150bd959f3": 1,
+    "t_c14698ab6eff16": 1,
+    "t_c302e74132560a": 1,
+    "t_c35938ecb5e748": 1,
+    "t_dbe7f2523015b7": 1
+  }
+}
