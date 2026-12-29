@@ -1,0 +1,29 @@
+components/grid/row.tsx
+  s_2b0d1d274b7819::t_8aba9d688ca277 2,48-54,57-68
+components/grid/__tests__/container.test.tsx
+  s_2b0d1d274b7819::t_8aba9d688ca277 5,8-9,25,29,31-37,147-149,153
+  s_2b0d1d274b7819::t_2c7f3c1bf0592c 72,74-95
+  s_2b0d1d274b7819::t_8e627b9727a6c9 10-22,30
+  s_2b0d1d274b7819::t_33a1bd343eb269 73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "a5412a73390feafe931734191da0d80fc3ca8ce4",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2c7f3c1bf0592c": 1,
+    "t_8aba9d688ca277": 1,
+    "t_8e627b9727a6c9": 1
+  }
+}
