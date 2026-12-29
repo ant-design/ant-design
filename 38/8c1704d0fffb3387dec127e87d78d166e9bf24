@@ -1,0 +1,40 @@
+components/grid/col.tsx
+  s_2b0d1d274b7819::t_aab5aa608878c2 72-76
+components/grid/demo/container.md
+  s_2b0d1d274b7819::t_67d8b207069076 3-5,9-11
+components/grid/row.tsx
+  s_2b0d1d274b7819::t_0b5b5a9bb61aca 49-54
+  s_2b0d1d274b7819::t_aab5aa608878c2 14,63,70-71,75,85,88,90-91,99-100,106-108,110-112,114,117,128
+  s_2b0d1d274b7819::t_8d5b88d9b58bc4 45-48,55-60,72-73,76,87,89,101-105
+  s_2b0d1d274b7819::t_67d8b207069076 74,77-84
+components/grid/__tests__/container.test.tsx
+  s_2b0d1d274b7819::t_d2f8fd7066dfc4 8,11,14-17,20-24,30,57,65,71,73,79-83,90-117,176,189,192,199
+  s_2b0d1d274b7819::t_bfba7327414c1c 131-140
+  s_2b0d1d274b7819::t_422574561827d3 84-89,177-181,203
+  s_2b0d1d274b7819::t_9abe5996c1c3b7 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "388c1704d0fffb3387dec127e87d78d166e9bf24",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0b5b5a9bb61aca": 1,
+    "t_422574561827d3": 1,
+    "t_67d8b207069076": 1,
+    "t_8d5b88d9b58bc4": 1,
+    "t_aab5aa608878c2": 1,
+    "t_bfba7327414c1c": 1,
+    "t_d2f8fd7066dfc4": 1
+  }
+}
