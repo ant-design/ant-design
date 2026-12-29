@@ -429,6 +429,22 @@ describe('Anchor Render', () => {
     expect(link).toHaveClass('ant-anchor-link-title-active');
   });
 
+  it('applies a targetOffset change after the scroll animation ends', async () => {
+    const hash = getHashUrl();
+    const { getByText } = render(<h1 id={hash}>Heading</h1>);
+    getByText('Heading').getBoundingClientRect = () => new DOMRect(0, 60, 100, 100);
+    const items = [{ key: hash, href: `#${hash}`, title: 'Section' }];
+    const { getByRole, rerender } = render(<Anchor items={items} targetOffset={60} />);
+    const link = getByRole('link');
+
+    fireEvent.click(link);
+    rerender(<Anchor items={items} targetOffset={50} />);
+    expect(link).toHaveClass('ant-anchor-link-title-active');
+
+    await waitFakeTimer(500, 1);
+    expect(link).not.toHaveClass('ant-anchor-link-title-active');
+  });
+
   it('uses the link offset before the global offset when detecting the active link', () => {
     const hash1 = getHashUrl();
     const hash2 = getHashUrl();
