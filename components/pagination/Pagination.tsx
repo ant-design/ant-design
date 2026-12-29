@@ -10,6 +10,7 @@ import type {
 } from '@rc-component/pagination';
 import RcPagination from '@rc-component/pagination';
 import enUS from '@rc-component/pagination/locale/en_US';
+import { isNonNullable } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
@@ -184,8 +185,11 @@ const Pagination: React.FC<PaginationProps> = (props) => {
       );
     }
 
-    const { className: propSizeChangerClassName, onChange: propSizeChangerOnChange } =
-      mergedShowSizeChangerSelectProps || {};
+    const {
+      className: propSizeChangerClassName,
+      onChange: propSizeChangerOnChange,
+      labelInValue,
+    } = mergedShowSizeChangerSelectProps || {};
 
     // Origin Select is using Select.Option,
     // So it make the option value must be string
@@ -203,9 +207,14 @@ const Pagination: React.FC<PaginationProps> = (props) => {
         aria-label={ariaLabel}
         options={options}
         {...mergedShowSizeChangerSelectProps}
-        value={selectedValue}
+        value={
+          labelInValue && isNonNullable(selectedValue) ? { value: selectedValue } : selectedValue
+        }
         onChange={(nextSize, option) => {
-          onSizeChange?.(nextSize);
+          const nextPageSize = labelInValue ? nextSize?.value : nextSize;
+          if (isNonNullable(nextPageSize)) {
+            onSizeChange?.(nextPageSize);
+          }
           propSizeChangerOnChange?.(nextSize, option);
         }}
         size={mergedSize}
