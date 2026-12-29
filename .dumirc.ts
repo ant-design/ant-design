@@ -182,15 +182,6 @@ export default defineConfig({
         return pathname + '-cn';
       }
 
-      // 兼容旧的 URL， \`?locale=...\`
-      const queryString = location.search;
-      if (queryString) {
-        const isZhCNConfig = queryString.indexOf('zh-CN') > -1;
-        if (isZhCNConfig && !isZhCN(pathname)) {
-          location.pathname = getLocalizedPathname(pathname, isZhCNConfig);
-        }
-      }
-
       // 首页无视链接里面的语言设置 https://github.com/ant-design/ant-design/issues/4552
       const normalizedPathname = pathname || '/';
       if (normalizedPathname === '/' || normalizedPathname === '/index-cn') {
@@ -211,6 +202,9 @@ export default defineConfig({
         if ((lang === 'zh-CN') !== isZhCN(normalizedPathname)) {
           location.pathname = getLocalizedPathname(normalizedPathname, lang === 'zh-CN');
         }
+      } else if (location.search.includes('zh-CN') && !isZhCN(pathname)) {
+        // 兼容旧的 URL， \`?locale=...\`
+        location.pathname = getLocalizedPathname(pathname, true);
       }
       document.documentElement.className += isZhCN(normalizedPathname) ? 'zh-cn' : 'en-us';
     })();
