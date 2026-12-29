@@ -256,15 +256,27 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
       };
     }
   }, [providers, name, wrapForm]);
-  useLayoutEffect(() => {
-    schemaValidation.configure(schema, onInternalFinishFailed, (values) => {
-      providers.forEach(({ forms, onFormFinish }) => {
-        onFormFinish(name!, { forms: { ...forms }, values });
-      });
-      restFormProps.onFinish?.(values);
-    });
+  // Bind before ref callbacks and descendant layout effects can submit the form.
+  React.useInsertionEffect(() => {
+    schemaValidation.configure(
+      schema && {
+        schema,
+        onFinishFailed: onInternalFinishFailed,
+        onFinish: (values) => {
+          providers.forEach(({ forms, onFormFinish }) => {
+            onFormFinish(name!, { forms: { ...forms }, values });
+          });
+          restFormProps.onFinish?.(values);
+        },
+      },
+    );
   });
-  useLayoutEffect(() => () => schemaValidation.configure(), [schemaValidation]);
+  React.useInsertionEffect(() => () => schemaValidation.configure(), [schemaValidation]);
+  useLayoutEffect(() => {
+    if (!schema) {
+      schemaValidation.clear();
+    }
+  }, [schemaValidation, schema]);
 
   return (
     <VariantContext.Provider value={mergedVariant}>

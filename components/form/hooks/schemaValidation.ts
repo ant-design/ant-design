@@ -1,15 +1,20 @@
 import type { FormInstance, FormProps, NamePath, ValidateErrorEntity } from '@rc-component/form';
+import { isEqual } from '@rc-component/util';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 
 import { isPlainObject } from '../../_util/is';
 
 type ValidateOptions = Parameters<FormInstance['validateFields']>[1];
 
+interface SchemaConfig {
+  schema: StandardSchemaV1;
+  onFinish: NonNullable<FormProps['onFinish']>;
+  onFinishFailed: NonNullable<FormProps['onFinishFailed']>;
+}
+
 export default function createSchemaValidation(form: FormInstance) {
   let sequence = 0;
-  let schema: StandardSchemaV1 | undefined;
-  let onFinishFailed: FormProps['onFinishFailed'];
-  let onFinish: FormProps['onFinish'];
+  let active: SchemaConfig | undefined;
   const displayed = new Map<string[], string[]>();
 
   function clear() {
@@ -35,7 +40,7 @@ export default function createSchemaValidation(form: FormInstance) {
     }
   }
 
-  async function validate(current: StandardSchemaV1, options?: ValidateOptions) {
+  async function validate(current: SchemaConfig, options?: ValidateOptions) {
     const request = ++sequence;
     const store = form.getFieldsValue(true);
     const values = form.getFieldsValue();
@@ -43,7 +48,7 @@ export default function createSchemaValidation(form: FormInstance) {
       clear();
     }
     const [issues, failure] = await Promise.all([
-      getIssues(current, values),
+      getIssues(current.schema, values),
       form.validateFields(options).then(
         () => null,
         (error: ValidateErrorEntity) => error,
@@ -52,13 +57,15 @@ export default function createSchemaValidation(form: FormInstance) {
     if (
       failure?.outOfDate ||
       request !== sequence ||
+      current !== active ||
       store !== form.getFieldsValue(true) ||
-      current !== schema
+      // Preserved fields can mount or unmount without changing the store.
+      !isEqual(values, form.getFieldsValue())
     ) {
       const stale = { values, errorFields: [], outOfDate: true };
       return Promise.reject(stale);
     }
-    if (!issues?.length && !failure) {
+    if (!issues && !failure) {
       return values;
     }
     const fields = new Map(
@@ -74,25 +81,22 @@ export default function createSchemaValidation(form: FormInstance) {
       const errors = previous.concat(issue.message);
       fields.set(key, { name, errors });
       if (!options?.validateOnly && name.length) {
-        displayed.set(errors, displayed.get(previous) ?? previous);
+        displayed.set(errors, displayed.get(previous) ?? form.getFieldError(name));
       }
     }
     const errorFields = Array.from(fields.values());
     if (!options?.validateOnly && displayed.size) {
       form.setFields(errorFields.filter(({ errors }) => displayed.has(errors)));
     }
-    const error = { message: errorFields[0].errors[0], values, errorFields, outOfDate: false };
+    const error = { message: errorFields[0]?.errors[0], values, errorFields, outOfDate: false };
     return Promise.reject(error);
   }
 
   return {
-    configure(next?: StandardSchemaV1, failure?: typeof onFinishFailed, success?: typeof onFinish) {
-      schema = next;
-      onFinishFailed = failure;
-      onFinish = success;
-      if (!schema) {
-        clear();
-      }
+    clear,
+    configure(next?: SchemaConfig) {
+      // Keep the binding live across rerenders, but detach pending submissions on unmount.
+      active = next && Object.assign(active ?? {}, next);
     },
     validateFields(names?: NamePath[] | ValidateOptions, options?: ValidateOptions) {
       if (Array.isArray(names)) {
@@ -100,18 +104,30 @@ export default function createSchemaValidation(form: FormInstance) {
         return form.validateFields(names, options);
       }
       const config = names ?? options;
-      if (!schema || config?.dirty) {
+      if (!active || config?.dirty) {
         sequence += 1;
         return form.validateFields(config);
       }
-      return validate(schema, config);
+      return validate(active, config);
     },
     submit() {
-      if (!schema) {
+      const current = active;
+      if (!current) {
         form.submit();
         return;
       }
-      validate(schema).then(onFinish, onFinishFailed);
+      validate(current).then(
+        (values) => {
+          if (active === current) {
+            current.onFinish(values);
+          }
+        },
+        (error) => {
+          if (active === current) {
+            current.onFinishFailed(error);
+          }
+        },
+      );
     },
   };
 }
