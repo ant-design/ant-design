@@ -6,17 +6,16 @@
  *   Usage: SKIP_CI_CHECK=1 npm run prepublishOnly
  */
 
-import fs from 'node:fs';
 import runScript from '@npmcli/run-script';
 import { Octokit } from '@octokit/rest';
-import AdmZip from 'adm-zip';
-import axios from 'axios';
 import chalk from 'chalk';
 import dotnev from 'dotenv';
 import { simpleGit } from 'simple-git';
 import Spinnies from 'spinnies';
+import { extract } from 'tar';
 
 import checkRepo from './check-repo';
+import downloadBuildArtifact, { repository } from './download-build-artifact';
 
 dotnev.config({ override: true });
 
@@ -70,25 +69,6 @@ process.on('SIGINT', () => {
   process.exit(1);
 });
 
-const toMB = (bytes: number) => (bytes / 1024 / 1024).toFixed(2);
-
-async function downloadArtifact(url: string, filepath: string) {
-  const response = await axios.get(url, {
-    headers: { Authorization: `token ${process.env.GITHUB_ACCESS_TOKEN}` },
-    responseType: 'arraybuffer',
-    onDownloadProgress: (progressEvent) => {
-      const { loaded, total = 0 } = progressEvent;
-
-      showMessage(
-        `下载进度 ${toMB(loaded)}MB/${toMB(total)}MB (${((loaded / total) * 100).toFixed(2)}%)`,
-        true,
-      );
-    },
-  });
-
-  fs.writeFileSync(filepath, Buffer.from(response.data));
-}
-
 const runPrePublish = async () => {
   await checkRepo();
   showMessage(chalk.black.bgGreenBright('本次发布将跳过本地 CI 检查，远程 CI 通过后方可发布'));
@@ -118,8 +98,7 @@ const runPrePublish = async () => {
   showMessage(chalk.cyan(`  message: ${latest.message}`));
   showMessage(chalk.cyan(`  author_name: ${latest.author_name}`));
 
-  const owner = 'ant-design';
-  const repo = 'ant-design';
+  const { owner, repo } = repository;
 
   // Check if CI check should be skipped
   if (process.env.SKIP_CI_CHECK) {
@@ -168,63 +147,26 @@ const runPrePublish = async () => {
   await runScript({ event: 'clean', path: '.', stdio: 'inherit' });
   showMessage(`成功清理构建产物目录`, 'succeed');
 
-  const artifactFile = 'artifacts.zip';
+  let artifact: Buffer;
   try {
     showMessage('开始查找 GitHub 构建产物', true);
-
-    const {
-      data: { workflow_runs },
-    } = await octokit.rest.actions.listWorkflowRunsForRepo({
-      owner,
-      repo,
-      head_sha: sha,
-      per_page: 100,
-      exclude_pull_requests: true,
-      event: 'push',
-      status: 'completed',
-      conclusion: 'success',
-      head_branch: currentBranch,
-    });
-    const testWorkflowRun = workflow_runs.find((run) => run.name === '✅ test');
-    if (!testWorkflowRun) {
-      throw new Error('找不到远程构建工作流');
-    }
-
-    const {
-      data: { artifacts },
-    } = await octokit.actions.listWorkflowRunArtifacts({
-      owner,
-      repo,
-      run_id: testWorkflowRun.id,
-    });
-    const artifact = artifacts.find((item) => item.name === 'build artifacts');
-    if (!artifact) {
-      throw new Error('找不到远程构建产物');
-    }
-
-    showMessage('准备从 GitHub 下载构建产物', true);
-    const { url } = octokit.rest.actions.downloadArtifact.endpoint({
-      owner,
-      repo,
-      artifact_id: artifact.id,
-      archive_format: 'zip',
-    });
-
-    await downloadArtifact(url, artifactFile);
+    artifact = await downloadBuildArtifact(octokit.rest.actions, sha, showMessage);
   } catch (error) {
-    showMessage(
-      chalk.bgRedBright(`下载失败 ${error}，请确认你当前 ${sha.slice(0, 6)} 位于 master 分支中`),
-      'fail',
-    );
+    showMessage(chalk.bgRedBright(`构建产物下载失败 ${error}`), 'fail');
     process.exit(1);
   }
 
-  showMessage('成功从 GitHub 下载构建产物', 'succeed');
-
-  // unzip
+  // Keep the local release manifest and restore only the generated directories.
   showMessage(`正在解压构建产物`, true);
-  const zip = new AdmZip(artifactFile);
-  zip.extractAllTo('./', true);
+  await extract(
+    {
+      input: artifact,
+      strip: 1,
+      strict: true,
+      filter: (path, entry) => path.startsWith('package/') && entry.type === 'File',
+    },
+    ['package/dist', 'package/locale', 'package/es', 'package/lib'],
+  );
   showMessage(`成功解压构建产物`, 'succeed');
   await runScript({ event: 'test:dekko', path: '.', stdio: 'inherit' });
   await runScript({ event: 'test:package-diff', path: '.', stdio: 'inherit' });
