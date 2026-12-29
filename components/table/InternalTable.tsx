@@ -62,6 +62,7 @@ import type {
   TableCurrentDataSource,
   TableLocale,
   TablePaginationConfig,
+  TableRef,
   TableRowSelection,
 } from './interface';
 import RcTable from './RcTable';
@@ -195,7 +196,7 @@ export interface InternalTableProps<RecordType = AnyObject> extends TableProps<R
 
 const InternalTable = <RecordType extends AnyObject = AnyObject>(
   props: InternalTableProps<RecordType>,
-  ref: React.Ref<HTMLDivElement>,
+  ref: React.Ref<TableRef<RecordType>>,
 ) => {
   const {
     prefixCls: customizePrefixCls,
@@ -365,15 +366,6 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
 
   // ============================ Width =============================
   const getContainerWidth = useContainerWidth(prefixCls);
-
-  // ============================= Refs =============================
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const tblRef = React.useRef<RcReference>(null);
-
-  useProxyImperativeHandle(ref, () => ({
-    ...tblRef.current!,
-    nativeElement: rootRef.current!,
-  }));
 
   // ============================ RowKey ============================
   const rowKey = customizeRowKey || table?.rowKey || 'key';
@@ -575,6 +567,19 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     mergedPagination?.pageSize,
     mergedPagination?.total,
   ]);
+
+  // ============================= Refs =============================
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const tblRef = React.useRef<RcReference>(null);
+
+  useProxyImperativeHandle(
+    ref,
+    (): TableRef<RecordType> => ({
+      ...tblRef.current!,
+      nativeElement: rootRef.current!,
+      getCurrentDataSource: (options) => (options?.currentPage ? pageData : mergedData).slice(),
+    }),
+  );
 
   // ========================== Selections ==========================
   const [transformSelectionColumns, selectedKeySet] = useSelection<RecordType>(

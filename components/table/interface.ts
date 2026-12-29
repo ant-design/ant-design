@@ -18,12 +18,19 @@ import type { TooltipProps } from '../tooltip';
 import type { INTERNAL_SELECTION_ITEM } from './hooks/useSelection';
 import type { InternalTableProps, TableProps } from './InternalTable';
 
+export interface TableRef<RecordType = any> extends Reference {
+  getCurrentDataSource: (options?: { currentPage?: boolean }) => readonly RecordType[];
+}
+
 export type RefTable = <RecordType = AnyObject>(
-  props: React.PropsWithChildren<TableProps<RecordType>> & React.RefAttributes<Reference>,
+  props: React.PropsWithChildren<TableProps<RecordType>> &
+    // Keep GetRef<typeof Table> usable with any typed table.
+    React.RefAttributes<unknown extends RecordType ? TableRef : TableRef<RecordType>>,
 ) => React.ReactElement;
 
 export type RefInternalTable = <RecordType = AnyObject>(
-  props: React.PropsWithChildren<InternalTableProps<RecordType>> & React.RefAttributes<Reference>,
+  props: React.PropsWithChildren<InternalTableProps<RecordType>> &
+    React.RefAttributes<TableRef<RecordType>>,
 ) => React.ReactElement;
 
 export type { ExpandableConfig, GetRowKey };

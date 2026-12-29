@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import type { TableColumnsType, TableProps } from 'antd';
-import { Button, Space, Table } from 'antd';
+import React, { useRef, useState } from 'react';
+import type { TableColumnsType, TableProps, TableRef } from 'antd';
+import { Button, Space, Table, Typography } from 'antd';
 
 type OnChange = NonNullable<TableProps<DataType>['onChange']>;
 type Filters = Parameters<OnChange>[1];
@@ -43,6 +43,7 @@ const data: DataType[] = [
 ];
 
 const App: React.FC = () => {
+  const tableRef = useRef<TableRef<DataType>>(null);
   const [filteredInfo, setFilteredInfo] = useState<Filters>({});
   const [sortedInfo, setSortedInfo] = useState<Sorts>({});
 
@@ -66,6 +67,11 @@ const App: React.FC = () => {
       order: 'descend',
       columnKey: 'age',
     });
+  };
+
+  const copyNames = () => {
+    const rows = tableRef.current!.getCurrentDataSource();
+    return rows.map((row) => row.name).join('\n');
   };
 
   const columns: TableColumnsType<DataType> = [
@@ -109,12 +115,13 @@ const App: React.FC = () => {
 
   return (
     <>
-      <Space style={{ marginBottom: 16 }}>
+      <Space wrap style={{ marginBottom: 16 }}>
         <Button onClick={setAgeSort}>Sort age</Button>
         <Button onClick={clearFilters}>Clear filters</Button>
         <Button onClick={clearAll}>Clear filters and sorters</Button>
+        <Typography.Text copyable={{ text: copyNames }}>Copy filtered names</Typography.Text>
       </Space>
-      <Table<DataType> columns={columns} dataSource={data} onChange={handleChange} />
+      <Table<DataType> ref={tableRef} columns={columns} dataSource={data} onChange={handleChange} />
     </>
   );
 };
