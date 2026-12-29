@@ -14,6 +14,7 @@ import DisabledContext from '../config-provider/DisabledContext';
 import { useLocale } from '../locale';
 import defaultLocale from '../locale/en_US';
 import type {
+  InternalUploadFile,
   RcFile,
   ShowUploadListInterface,
   UploadChangeParam,
@@ -236,48 +237,69 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     });
 
     const { cloneList, validUidSet } = getNextFileList(newFileList);
-    // eslint-disable-next-line react-dom/no-flush-sync
-    flushSync(() => {
-      setMergedFileList(cloneList);
-    });
+    const isControlled = fileList !== undefined;
 
-    // eslint-disable-next-line react-dom/no-flush-sync
-    flushSync(() => {
-      objectFileList.forEach((fileObj, index) => {
-        // Repeat trigger `onChange` event for compatible
-        let triggerFileObj: UploadFile = fileObj;
+    const triggerFileChange = (fileObj: InternalUploadFile, index: number) => {
+      // Repeat trigger `onChange` event for compatible
+      let triggerFileObj: UploadFile = fileObj;
 
-        if (!filteredFileInfoList[index].parsedFile) {
-          // `beforeUpload` return false
-          const { originFileObj } = fileObj;
-          let clone: UploadFile;
+      if (!filteredFileInfoList[index].parsedFile) {
+        // `beforeUpload` return false
+        const { originFileObj } = fileObj;
+        let clone: UploadFile;
 
-          try {
-            clone = new File([originFileObj], originFileObj.name, {
-              lastModified: originFileObj.lastModified,
-              type: originFileObj.type,
-            }) as any as UploadFile;
-          } catch {
-            clone = new Blob([originFileObj], {
-              type: originFileObj.type,
-            }) as any as UploadFile;
-            clone.name = originFileObj.name;
-            clone.lastModified = originFileObj.lastModified ?? Date.now();
-            clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
-          }
-
-          if (originFileObj.webkitRelativePath) {
-            Object.defineProperty(clone, 'webkitRelativePath', {
-              value: originFileObj.webkitRelativePath,
-            });
-          }
-          clone.uid = fileObj.uid;
-          triggerFileObj = clone;
+        try {
+          clone = new File([originFileObj], originFileObj.name, {
+            lastModified: originFileObj.lastModified,
+            type: originFileObj.type,
+          }) as any as UploadFile;
+        } catch {
+          clone = new Blob([originFileObj], {
+            type: originFileObj.type,
+          }) as any as UploadFile;
+          clone.name = originFileObj.name;
+          clone.lastModified = originFileObj.lastModified ?? Date.now();
+          clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
         }
 
-        triggerChange(triggerFileObj, [...cloneList], { validUidSet });
+        if (originFileObj.webkitRelativePath) {
+          Object.defineProperty(clone, 'webkitRelativePath', {
+            value: originFileObj.webkitRelativePath,
+          });
+        }
+        clone.uid = fileObj.uid;
+        triggerFileObj = clone;
+      }
+
+      triggerChange(triggerFileObj, [...cloneList], { validUidSet });
+    };
+
+    if (isControlled) {
+      // Preserve per-file synchronous commit order in controlled mode,
+      // and keep `setMergedFileList` inside the loop to avoid hitting
+      // `Maximum update depth exceeded` when uploading >50 files.
+      objectFileList.forEach((fileObj, index) => {
+        // eslint-disable-next-line react-dom/no-flush-sync
+        flushSync(() => {
+          setMergedFileList(cloneList);
+        });
+
+        // eslint-disable-next-line react-dom/no-flush-sync
+        flushSync(() => {
+          triggerFileChange(fileObj, index);
+        });
       });
-    });
+    } else {
+      // eslint-disable-next-line react-dom/no-flush-sync
+      flushSync(() => {
+        setMergedFileList(cloneList);
+      });
+
+      // eslint-disable-next-line react-dom/no-flush-sync
+      flushSync(() => {
+        objectFileList.forEach(triggerFileChange);
+      });
+    }
   };
 
   const onSuccess = (response: any, file: RcFile, xhr: any) => {

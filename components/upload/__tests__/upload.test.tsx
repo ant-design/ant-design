@@ -1316,40 +1316,87 @@ describe('Upload', () => {
       expect(onRender.mock.calls.length).toBeLessThan(10);
     });
 
-    it('should commit batch together in controlled mode', () => {
+    it('should commit each onChange synchronously in controlled mode', async () => {
+      const domNamesPerCallback: string[][] = [];
+
+      const Demo: React.FC = () => {
+        const wrapRef = React.useRef<HTMLDivElement>(null);
+        const [fileList, setFileList] = React.useState<UploadFile[]>([]);
+        return (
+          <div ref={wrapRef}>
+            <Upload
+              multiple
+              fileList={fileList}
+              beforeUpload={() => false}
+              onChange={(info) => {
+                domNamesPerCallback.push(
+                  Array.from(
+                    wrapRef.current?.querySelectorAll('.ant-upload-list-item-name') ?? [],
+                    (el) => el.textContent || '',
+                  ),
+                );
+                if (info.file.name === 'a.txt') {
+                  setFileList(info.fileList.filter((item) => item.name !== 'a.txt'));
+                }
+              }}
+            >
+              <button type="button">upload</button>
+            </Upload>
+          </div>
+        );
+      };
+
+      const { container } = render(<Demo />);
+
+      const fileA = new File(['a'], 'a.txt', { type: 'text/plain' });
+      const fileB = new File(['b'], 'b.txt', { type: 'text/plain' });
+
+      fireEvent.change(container.querySelector('input')!, {
+        target: { files: [fileA, fileB] },
+      });
+
+      await waitFakeTimer();
+
+      expect(domNamesPerCallback).toEqual([[], ['b.txt']]);
+      expect(
+        Array.from(
+          container.querySelectorAll('.ant-upload-list-item-name'),
+          (el) => el.textContent,
+        ),
+      ).toEqual(['b.txt']);
+    });
+
+    it('should not hit maximum update depth with >50 files in controlled mode', async () => {
       const onChange = jest.fn();
-      const onRender = jest.fn();
-      const ref = React.createRef<UploadRef>();
+      const files = createFiles(60);
 
       const Demo: React.FC = () => {
         const [fileList, setFileList] = React.useState<UploadFile[]>([]);
         return (
           <Upload
-            ref={ref}
+            multiple
             fileList={fileList}
+            beforeUpload={() => false}
             onChange={(info) => {
               onChange(info);
               setFileList(info.fileList);
             }}
-          />
+          >
+            <button type="button">upload</button>
+          </Upload>
         );
       };
 
-      const { container } = render(
-        <React.Profiler id="upload" onRender={onRender}>
-          <Demo />
-        </React.Profiler>,
-      );
-      const files = createFiles();
-      onRender.mockReset();
+      const { container } = render(<Demo />);
 
-      act(() => {
-        ref.current?.onBatchStart?.(files.map((file) => ({ file, parsedFile: file })));
+      fireEvent.change(container.querySelector('input')!, {
+        target: { files },
       });
 
-      expect(onChange).toHaveBeenCalledTimes(FILE_COUNT);
-      expect(container.querySelectorAll('.ant-upload-list-item')).toHaveLength(FILE_COUNT);
-      expect(onRender.mock.calls.length).toBeLessThan(10);
+      await waitFakeTimer();
+
+      expect(onChange).toHaveBeenCalledTimes(60);
+      expect(container.querySelectorAll('.ant-upload-list-item')).toHaveLength(60);
     });
 
     it('should read latest fileList from ref in onChange during batch', () => {
