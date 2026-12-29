@@ -1,0 +1,37 @@
+components/form/Form.tsx
+  s_2b0d1d274b7819::t_baea8921fcdb57 259-272,274-279
+components/form/__tests__/schema.test.tsx
+  s_2b0d1d274b7819::t_3f021558486b0b 9-151
+  s_2b0d1d274b7819::t_9db417f55bca25 208,210-215,238,240-242
+components/form/demo/schema.md
+  s_2b0d1d274b7819::t_7cc65a76186d0b 7-8,14-15
+components/form/hooks/schemaValidation.ts
+  s_2b0d1d274b7819::t_baea8921fcdb57 2,9-14,17,43,51,60,62-63,68,84,91,96-99,107,111,114-115,119-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "e461cf6c8bb52c59809ea63cb2d5006a20750296",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_33a1a9820edf87": 1,
+    "t_3c3515069d0af4": 1,
+    "t_3f021558486b0b": 1,
+    "t_56a9611c3ab632": 1,
+    "t_7cc65a76186d0b": 1,
+    "t_9db417f55bca25": 1,
+    "t_b5d5a4d7eb8763": 1,
+    "t_baea8921fcdb57": 1,
+    "t_f12a9f0d88eebc": 1
+  }
+}
