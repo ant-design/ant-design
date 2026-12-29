@@ -38,12 +38,12 @@ const StatisticTimer: React.FC<StatisticTimerProps> = (props) => {
     const timestamp = getTime(value);
 
     setShowTime({});
-    const timeDiff = !down ? now - timestamp : timestamp - now;
+    const timeDiff = down ? Math.max(timestamp - now, 0) : now - timestamp;
 
     onChange?.(timeDiff);
 
     // Only countdown will trigger `onFinish`
-    if (down && timestamp < now) {
+    if (down && timeDiff === 0) {
       onFinish?.();
       return false;
     }
