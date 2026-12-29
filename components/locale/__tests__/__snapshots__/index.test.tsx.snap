@@ -212785,7 +212785,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
       <input
         aria-invalid="false"
         autocomplete="off"
-        placeholder="Select date"
+        placeholder="मिति चयन गर्नुहोस्"
         size="12"
         value=""
       />
@@ -212839,7 +212839,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 class="ant-picker-header"
               >
                 <button
-                  aria-label="Last year"
+                  aria-label="गत वर्ष"
                   class="ant-picker-header-super-prev-btn"
                   tabindex="-1"
                   type="button"
@@ -212849,7 +212849,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   />
                 </button>
                 <button
-                  aria-label="Previous month"
+                  aria-label="अघिल्लो महिना"
                   class="ant-picker-header-prev-btn"
                   tabindex="-1"
                   type="button"
@@ -212862,15 +212862,15 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   class="ant-picker-header-view"
                 >
                   <button
-                    aria-label="Choose a month"
+                    aria-label="एक महिना छान्नुहोस्"
                     class="ant-picker-month-btn"
                     tabindex="-1"
                     type="button"
                   >
-                    Sep
+                    सेप्ट.
                   </button>
                   <button
-                    aria-label="Choose a year"
+                    aria-label="एक वर्ष छान्नुहोस्"
                     class="ant-picker-year-btn"
                     tabindex="-1"
                     type="button"
@@ -212879,7 +212879,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </button>
                 </div>
                 <button
-                  aria-label="Next month"
+                  aria-label="अर्को महिना"
                   class="ant-picker-header-next-btn"
                   tabindex="-1"
                   type="button"
@@ -212889,7 +212889,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   />
                 </button>
                 <button
-                  aria-label="Next year"
+                  aria-label="आउने साल"
                   class="ant-picker-header-super-next-btn"
                   tabindex="-1"
                   type="button"
@@ -212908,25 +212908,25 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   <thead>
                     <tr>
                       <th>
-                        Su
+                        आ.
                       </th>
                       <th>
-                        Mo
+                        सो.
                       </th>
                       <th>
-                        Tu
+                        मं.
                       </th>
                       <th>
-                        We
+                        बु.
                       </th>
                       <th>
-                        Th
+                        बि.
                       </th>
                       <th>
-                        Fr
+                        शु.
                       </th>
                       <th>
-                        Sa
+                        श.
                       </th>
                     </tr>
                   </thead>
@@ -213378,7 +213378,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 class="ant-picker-now"
                 type="button"
               >
-                Today
+                आज
               </button>
             </div>
           </div>
@@ -213395,7 +213395,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
       <input
         aria-invalid="false"
         autocomplete="off"
-        placeholder="Select time"
+        placeholder="समय चयन गर्नुहोस्"
         size="10"
         value=""
       />
@@ -213459,7 +213459,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 >
                   <li
                     aria-disabled="false"
-                    aria-label="0 hours"
+                    aria-label="० घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="0"
@@ -213474,7 +213474,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="1 hour"
+                    aria-label="१ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="1"
@@ -213489,7 +213489,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="2 hours"
+                    aria-label="२ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="2"
@@ -213504,7 +213504,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="3 hours"
+                    aria-label="३ घण्टा"
                     aria-selected="true"
                     class="ant-picker-time-panel-cell ant-picker-time-panel-cell-selected"
                     data-value="3"
@@ -213519,7 +213519,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="4 hours"
+                    aria-label="४ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="4"
@@ -213534,7 +213534,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="5 hours"
+                    aria-label="५ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="5"
@@ -213549,7 +213549,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="6 hours"
+                    aria-label="६ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="6"
@@ -213564,7 +213564,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="7 hours"
+                    aria-label="७ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="7"
@@ -213579,7 +213579,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="8 hours"
+                    aria-label="८ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="8"
@@ -213594,7 +213594,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="9 hours"
+                    aria-label="९ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="9"
@@ -213609,7 +213609,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="10 hours"
+                    aria-label="१० घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="10"
@@ -213624,7 +213624,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="11 hours"
+                    aria-label="११ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="11"
@@ -213639,7 +213639,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="12 hours"
+                    aria-label="१२ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="12"
@@ -213654,7 +213654,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="13 hours"
+                    aria-label="१३ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="13"
@@ -213669,7 +213669,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="14 hours"
+                    aria-label="१४ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="14"
@@ -213684,7 +213684,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="15 hours"
+                    aria-label="१५ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="15"
@@ -213699,7 +213699,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="16 hours"
+                    aria-label="१६ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="16"
@@ -213714,7 +213714,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="17 hours"
+                    aria-label="१७ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="17"
@@ -213729,7 +213729,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="18 hours"
+                    aria-label="१८ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="18"
@@ -213744,7 +213744,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="19 hours"
+                    aria-label="१९ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="19"
@@ -213759,7 +213759,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="20 hours"
+                    aria-label="२० घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="20"
@@ -213774,7 +213774,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="21 hours"
+                    aria-label="२१ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="21"
@@ -213789,7 +213789,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="22 hours"
+                    aria-label="२२ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="22"
@@ -213804,7 +213804,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="23 hours"
+                    aria-label="२३ घण्टा"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="23"
@@ -213826,7 +213826,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 >
                   <li
                     aria-disabled="false"
-                    aria-label="0 minutes"
+                    aria-label="० मिनेट"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="0"
@@ -213841,7 +213841,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="1 minute"
+                    aria-label="१ मिनेट"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="1"
@@ -213856,7 +213856,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="2 minutes"
+                    aria-label="२ मिनेट"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="2"
@@ -213871,7 +213871,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="3 minutes"
+                    aria-label="३ मिनेट"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="3"
@@ -213886,7 +213886,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="7 minutes"
+                    aria-label="७ मिनेट"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="7"
@@ -213901,7 +213901,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="11 minutes"
+                    aria-label="११ मिनेट"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="11"
@@ -213916,7 +213916,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="21 minutes"
+                    aria-label="२१ मिनेट"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="21"
@@ -213931,7 +213931,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="30 minutes"
+                    aria-label="३० मिनेट"
                     aria-selected="true"
                     class="ant-picker-time-panel-cell ant-picker-time-panel-cell-selected"
                     data-value="30"
@@ -213946,7 +213946,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="59 minutes"
+                    aria-label="५९ मिनेट"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="59"
@@ -213968,7 +213968,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 >
                   <li
                     aria-disabled="false"
-                    aria-label="0 seconds"
+                    aria-label="० सेकेन्ड"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="0"
@@ -213983,7 +213983,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="1 second"
+                    aria-label="१ सेकेन्ड"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="1"
@@ -213998,7 +213998,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="2 seconds"
+                    aria-label="२ सेकेन्ड"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="2"
@@ -214013,7 +214013,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="3 seconds"
+                    aria-label="३ सेकेन्ड"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="3"
@@ -214028,7 +214028,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="7 seconds"
+                    aria-label="७ सेकेन्ड"
                     aria-selected="true"
                     class="ant-picker-time-panel-cell ant-picker-time-panel-cell-selected"
                     data-value="7"
@@ -214043,7 +214043,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="11 seconds"
+                    aria-label="११ सेकेन्ड"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="11"
@@ -214058,7 +214058,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="21 seconds"
+                    aria-label="२१ सेकेन्ड"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="21"
@@ -214073,7 +214073,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="30 seconds"
+                    aria-label="३० सेकेन्ड"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="30"
@@ -214088,7 +214088,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </li>
                   <li
                     aria-disabled="false"
-                    aria-label="59 seconds"
+                    aria-label="५९ सेकेन्ड"
                     aria-selected="false"
                     class="ant-picker-time-panel-cell"
                     data-value="59"
@@ -214115,14 +214115,14 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 class="ant-picker-now"
                 type="button"
               >
-                Now
+                अब
               </button>
               <button
                 class="ant-btn css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
                 type="button"
               >
                 <span>
-                  OK
+                  ठिक छ
                 </span>
               </button>
             </div>
@@ -214250,7 +214250,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                     class="ant-picker-header"
                   >
                     <button
-                      aria-label="Last year"
+                      aria-label="गत वर्ष"
                       class="ant-picker-header-super-prev-btn"
                       tabindex="-1"
                       type="button"
@@ -214260,7 +214260,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       />
                     </button>
                     <button
-                      aria-label="Previous month"
+                      aria-label="अघिल्लो महिना"
                       class="ant-picker-header-prev-btn"
                       tabindex="-1"
                       type="button"
@@ -214273,15 +214273,15 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       class="ant-picker-header-view"
                     >
                       <button
-                        aria-label="Choose a month"
+                        aria-label="एक महिना छान्नुहोस्"
                         class="ant-picker-month-btn"
                         tabindex="-1"
                         type="button"
                       >
-                        Sep
+                        सेप्ट.
                       </button>
                       <button
-                        aria-label="Choose a year"
+                        aria-label="एक वर्ष छान्नुहोस्"
                         class="ant-picker-year-btn"
                         tabindex="-1"
                         type="button"
@@ -214290,7 +214290,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       </button>
                     </div>
                     <button
-                      aria-label="Next month"
+                      aria-label="अर्को महिना"
                       class="ant-picker-header-next-btn"
                       style="visibility: hidden;"
                       tabindex="-1"
@@ -214301,7 +214301,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       />
                     </button>
                     <button
-                      aria-label="Next year"
+                      aria-label="आउने साल"
                       class="ant-picker-header-super-next-btn"
                       style="visibility: hidden;"
                       tabindex="-1"
@@ -214321,25 +214321,25 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       <thead>
                         <tr>
                           <th>
-                            Su
+                            आ.
                           </th>
                           <th>
-                            Mo
+                            सो.
                           </th>
                           <th>
-                            Tu
+                            मं.
                           </th>
                           <th>
-                            We
+                            बु.
                           </th>
                           <th>
-                            Th
+                            बि.
                           </th>
                           <th>
-                            Fr
+                            शु.
                           </th>
                           <th>
-                            Sa
+                            श.
                           </th>
                         </tr>
                       </thead>
@@ -214792,7 +214792,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                     class="ant-picker-header"
                   >
                     <button
-                      aria-label="Last year"
+                      aria-label="गत वर्ष"
                       class="ant-picker-header-super-prev-btn"
                       style="visibility: hidden;"
                       tabindex="-1"
@@ -214803,7 +214803,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       />
                     </button>
                     <button
-                      aria-label="Previous month"
+                      aria-label="अघिल्लो महिना"
                       class="ant-picker-header-prev-btn"
                       style="visibility: hidden;"
                       tabindex="-1"
@@ -214817,15 +214817,15 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       class="ant-picker-header-view"
                     >
                       <button
-                        aria-label="Choose a month"
+                        aria-label="एक महिना छान्नुहोस्"
                         class="ant-picker-month-btn"
                         tabindex="-1"
                         type="button"
                       >
-                        Oct
+                        अक्टो.
                       </button>
                       <button
-                        aria-label="Choose a year"
+                        aria-label="एक वर्ष छान्नुहोस्"
                         class="ant-picker-year-btn"
                         tabindex="-1"
                         type="button"
@@ -214834,7 +214834,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       </button>
                     </div>
                     <button
-                      aria-label="Next month"
+                      aria-label="अर्को महिना"
                       class="ant-picker-header-next-btn"
                       tabindex="-1"
                       type="button"
@@ -214844,7 +214844,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       />
                     </button>
                     <button
-                      aria-label="Next year"
+                      aria-label="आउने साल"
                       class="ant-picker-header-super-next-btn"
                       tabindex="-1"
                       type="button"
@@ -214863,25 +214863,25 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       <thead>
                         <tr>
                           <th>
-                            Su
+                            आ.
                           </th>
                           <th>
-                            Mo
+                            सो.
                           </th>
                           <th>
-                            Tu
+                            मं.
                           </th>
                           <th>
-                            We
+                            बु.
                           </th>
                           <th>
-                            Th
+                            बि.
                           </th>
                           <th>
-                            Fr
+                            शु.
                           </th>
                           <th>
-                            Sa
+                            श.
                           </th>
                         </tr>
                       </thead>
@@ -215885,9 +215885,9 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
       >
         <div
           class="ant-select-content ant-select-content-has-value"
-          title="Sep"
+          title="सेप्ट."
         >
-          Sep
+          सेप्ट.
           <input
             aria-autocomplete="list"
             aria-expanded="false"
@@ -215947,7 +215947,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
           <span
             class="ant-radio-button-label"
           >
-            Month
+            महिना
           </span>
         </label>
         <label
@@ -215966,7 +215966,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
           <span
             class="ant-radio-button-label"
           >
-            Year
+            वर्ष
           </span>
         </label>
       </div>
@@ -215987,25 +215987,25 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
             <thead>
               <tr>
                 <th>
-                  Su
+                  आ.
                 </th>
                 <th>
-                  Mo
+                  सो.
                 </th>
                 <th>
-                  Tu
+                  मं.
                 </th>
                 <th>
-                  We
+                  बु.
                 </th>
                 <th>
-                  Th
+                  बि.
                 </th>
                 <th>
-                  Fr
+                  शु.
                 </th>
                 <th>
-                  Sa
+                  श.
                 </th>
               </tr>
             </thead>

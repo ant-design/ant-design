@@ -92515,7 +92515,7 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
       <input
         aria-invalid="false"
         autocomplete="off"
-        placeholder="Select date"
+        placeholder="मिति चयन गर्नुहोस्"
         size="12"
         value=""
       />
@@ -92554,7 +92554,7 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
       <input
         aria-invalid="false"
         autocomplete="off"
-        placeholder="Select time"
+        placeholder="समय चयन गर्नुहोस्"
         size="10"
         value=""
       />
@@ -93145,9 +93145,9 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
       >
         <div
           class="ant-select-content ant-select-content-has-value"
-          title="Sep"
+          title="सेप्ट."
         >
-          Sep
+          सेप्ट.
           <input
             aria-autocomplete="list"
             aria-expanded="false"
@@ -93207,7 +93207,7 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
           <span
             class="ant-radio-button-label"
           >
-            Month
+            महिना
           </span>
         </label>
         <label
@@ -93226,7 +93226,7 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
           <span
             class="ant-radio-button-label"
           >
-            Year
+            वर्ष
           </span>
         </label>
       </div>
@@ -93247,25 +93247,25 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
             <thead>
               <tr>
                 <th>
-                  Su
+                  आ.
                 </th>
                 <th>
-                  Mo
+                  सो.
                 </th>
                 <th>
-                  Tu
+                  मं.
                 </th>
                 <th>
-                  We
+                  बु.
                 </th>
                 <th>
-                  Th
+                  बि.
                 </th>
                 <th>
-                  Fr
+                  शु.
                 </th>
                 <th>
-                  Sa
+                  श.
                 </th>
               </tr>
             </thead>
