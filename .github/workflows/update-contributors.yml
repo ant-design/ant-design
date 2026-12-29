@@ -1,0 +1,56 @@
+name: Update contributor ranking
+
+on:
+  schedule:
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    if: github.repository == 'ant-design/ant-design' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+      discussions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+      - run: node scripts/check-contributor-ranking.mjs
+      - run: node scripts/update-contributors.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+        with:
+          branch: docs/update-contributor-ranking
+          title: 'docs: update the annual contributor ranking'
+          commit-message: 'docs: update the annual contributor ranking'
+          add-paths: |
+            README.md
+            README-zh_CN.md
+          body: |
+            ### 🤔 This is a ...
+
+            - [x] 📝 Site / documentation improvement
+
+            ### 🔗 Related Issues
+
+            N/A
+
+            ### 💡 Background and Solution
+
+            Refresh the top 20 contributors for the current and previous calendar years in both READMEs.
+
+            ### 📝 Change Log
+
+            | Language | Changelog |
+            | --- | --- |
+            | 🇺🇸 English | No changelog required |
+            | 🇨🇳 Chinese | 无需更新日志 |
