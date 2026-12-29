@@ -1137,4 +1137,52 @@ describe('Menu', () => {
       }),
     );
   });
+
+  it('should use non-collapsing flex layout for inline menu to avoid accordion jitter', () => {
+    const { container } = render(
+      <Menu
+        mode="inline"
+        openKeys={['sub1']}
+        items={[
+          {
+            key: 'sub1',
+            label: 'Navigation One',
+            children: [
+              { key: '1', label: 'Option 1' },
+              { key: '2', label: 'Option 2' },
+            ],
+          },
+          {
+            key: 'g1',
+            type: 'group',
+            label: 'Group',
+            children: [
+              {
+                key: 'sub2',
+                label: 'Navigation Two',
+                children: [{ key: '3', label: 'Option 3' }],
+              },
+            ],
+          },
+        ]}
+      />,
+    );
+
+    const rootMenu = container.querySelector<HTMLElement>('.ant-menu-root.ant-menu-inline')!;
+    const openSub = container.querySelector<HTMLElement>('.ant-menu-sub.ant-menu-inline')!;
+    const submenu = container.querySelector<HTMLElement>('.ant-menu-submenu-inline')!;
+    const groupList = container.querySelector<HTMLElement>('.ant-menu-item-group-list')!;
+
+    expect(getComputedStyle(rootMenu).display).toBe('flex');
+    expect(getComputedStyle(rootMenu).flexDirection).toBe('column');
+    expect(getComputedStyle(openSub).display).toBe('flex');
+    expect(getComputedStyle(openSub).flexDirection).toBe('column');
+    expect(getComputedStyle(submenu).display).toBe('flex');
+    expect(getComputedStyle(submenu).flexDirection).toBe('column');
+    expect(getComputedStyle(groupList).display).toBe('flex');
+    expect(getComputedStyle(groupList).flexDirection).toBe('column');
+
+    openSub.classList.add('ant-menu-hidden');
+    expect(getComputedStyle(openSub).display).toBe('none');
+  });
 });
