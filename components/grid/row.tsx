@@ -1,6 +1,5 @@
 import * as React from 'react';
-import { useResizeObserver } from '@rc-component/resize-observer';
-import { composeRef } from '@rc-component/util';
+import { composeRef, useLayoutEffect } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { isNumber, isPlainObject, isString } from '../_util/is';
@@ -46,16 +45,27 @@ export interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
 function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivElement | null>) {
   const [, token] = useToken();
   const [width, setWidth] = React.useState(0);
-  useResizeObserver(
-    enabled,
-    () => ref.current!,
-    undefined,
-    ({ offsetWidth }, row) => {
+  useLayoutEffect(() => {
+    const row = ref.current;
+    if (!enabled || !row) {
+      return;
+    }
+
+    const measure = () => {
       // Negative gutter margins widen the row and must not move its own breakpoints.
       const margin = Number.parseFloat(getComputedStyle(row).marginInline) || 0;
-      setWidth(offsetWidth + Math.min(margin, 0) * 2);
-    },
-  );
+      setWidth(row.offsetWidth + Math.min(margin, 0) * 2);
+    };
+    measure();
+
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [enabled, ref]);
 
   const sizes = enabled && getMediaSize(token);
   const active = sizes && responsiveArray.find((size) => size === 'xs' || width >= sizes[size]);

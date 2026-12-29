@@ -2,15 +2,39 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 
 import { Col, Row } from '..';
-import { render, triggerResize } from '../../../tests/utils';
+import { act, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
+
+const observers = new Map<Element, () => void>();
+
+function mockObserver(callback: ResizeObserverCallback) {
+  let target: Element;
+  const observer: ResizeObserver = {
+    observe(node) {
+      target = node;
+      observers.set(node, () => callback([], observer));
+    },
+    unobserve: jest.fn(),
+    disconnect: () => observers.delete(target),
+  };
+  return observer;
+}
 
 function resize(element: Element, width: number) {
   Object.defineProperty(element, 'offsetWidth', { configurable: true, value: width });
-  triggerResize(element);
+  act(() => observers.get(element)!());
 }
 
 describe('Grid container breakpoints', () => {
+  beforeEach(() => {
+    jest.spyOn(window, 'ResizeObserver').mockImplementation(mockObserver);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    observers.clear();
+  });
+
   it('updates the row and columns together without subscribing to viewport changes', () => {
     const matchMedia = jest.spyOn(window, 'matchMedia');
     const ref = React.createRef<HTMLDivElement>();
@@ -45,7 +69,30 @@ describe('Grid container breakpoints', () => {
     expect(col).toHaveStyle({ maxWidth: '100%', paddingInline: '4px' });
     expect(row).toHaveClass('ant-row-top', 'ant-row-start');
     expect(matchMedia).not.toHaveBeenCalled();
-    matchMedia.mockRestore();
+  });
+
+  it('observes only while container mode is enabled', () => {
+    const { container, rerender } = render(<Row responsiveMode="container" />);
+    const row = container.firstElementChild!;
+    expect(observers.has(row)).toBe(true);
+    rerender(<Row responsiveMode="screen" />);
+    expect(observers.has(row)).toBe(false);
+  });
+
+  it('falls back to window resize when ResizeObserver is unavailable', () => {
+    const original = window.ResizeObserver;
+    Reflect.deleteProperty(window, 'ResizeObserver');
+    try {
+      const { container } = render(<Row responsiveMode="container" align={{ sm: 'middle' }} />);
+      const row = container.firstElementChild!;
+      Object.defineProperty(row, 'offsetWidth', { value: 600 });
+      act(() => {
+        window.dispatchEvent(new Event('resize'));
+      });
+      expect(row).toHaveClass('ant-row-middle');
+    } finally {
+      window.ResizeObserver = original;
+    }
   });
 
   it('isolates nested rows and keeps viewport classes on default rows', () => {
@@ -97,9 +144,12 @@ describe('Grid container breakpoints', () => {
     );
     const container = document.createElement('div');
     container.innerHTML = renderToString(demo);
-    expect(container.firstElementChild).toHaveStyle({ marginInline: '-4px' });
+    const row = container.querySelector<HTMLDivElement>('.ant-row')!;
+    expect(row.style.marginInline).toBe('-4px');
+    Object.defineProperty(row, 'offsetWidth', { value: 700 });
     const onRecoverableError = jest.fn();
     render(demo, { container, hydrate: true, onRecoverableError });
     expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(row.style.marginInline).toBe('-8px');
   });
 });
