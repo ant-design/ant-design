@@ -185,6 +185,33 @@ describe('Affix Render', () => {
       expect(container.querySelector('.ant-affix')?.getAttribute('style')).toBeTruthy();
     });
 
+    it('remeasures pinned content without keeping the old spacer size', async () => {
+      const onChange = jest.fn();
+      const { container } = render(<AffixMounter onChange={onChange} />);
+      const placeholder = container.querySelector<HTMLElement>('.placeholder')!;
+      let size = { width: 250, height: 72 };
+      placeholder.getBoundingClientRect = jest.fn(() => {
+        // In a flex: none column, the spacer sets the size while the content is fixed.
+        const spacer = placeholder.querySelector<HTMLElement>('[aria-hidden="true"]');
+        return {
+          top: -100,
+          width: spacer ? Number.parseFloat(spacer.style.width) : size.width,
+          height: spacer ? Number.parseFloat(spacer.style.height) : size.height,
+        } as DOMRect;
+      });
+      await waitFakeTimer();
+      expect(container.querySelector('.ant-affix')).toHaveStyle({ width: '250px', height: '72px' });
+
+      size = { width: 60, height: 152 };
+      triggerResize(container.querySelector('.ant-btn')!);
+      await waitFakeTimer();
+
+      const nextSize = { width: '60px', height: '152px' };
+      expect(container.querySelector('.ant-affix')).toHaveStyle(nextSize);
+      expect(placeholder.querySelector('[aria-hidden="true"]')).toHaveStyle(nextSize);
+      expect(onChange).toHaveBeenCalledTimes(1);
+    });
+
     // Trigger inner and outer element for the two <ResizeObserver>s.
     ['.ant-btn', '.placeholder'].forEach((selector) => {
       it(`trigger listener when size change: ${selector}`, async () => {

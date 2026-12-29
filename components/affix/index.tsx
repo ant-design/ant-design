@@ -1,5 +1,6 @@
 import React from 'react';
 import ResizeObserver from '@rc-component/resize-observer';
+import { useLayoutEffect } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import throttleByAnimationFrame from '../_util/throttleByAnimationFrame';
@@ -76,6 +77,7 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
 
   const affixPrefixCls = getPrefixCls('affix', prefixCls);
 
+  const [measuring, setMeasuring] = React.useState(false);
   const [lastAffix, setLastAffix] = React.useState(false);
   const [affixStyle, setAffixStyle] = React.useState<React.CSSProperties>();
   const [placeholderStyle, setPlaceholderStyle] = React.useState<React.CSSProperties>();
@@ -148,8 +150,21 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
   };
 
   const updatePosition = throttleByAnimationFrame(() => {
-    prepareMeasure();
+    if (affixStyle) {
+      // The spacer still has the previous size. Measure the content in flow
+      // before paint on resize, but keep the fixed dimensions while scrolling.
+      setMeasuring(true);
+    } else {
+      prepareMeasure();
+    }
   });
+
+  useLayoutEffect(() => {
+    if (measuring) {
+      prepareMeasure();
+      setMeasuring(false);
+    }
+  }, [measuring]);
 
   const lazyUpdatePosition = throttleByAnimationFrame(() => {
     // Check position change before measure to make Safari smooth
@@ -231,7 +246,8 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
 
   const rootCls = clsx(rootClassName, hashId, affixPrefixCls, cssVarCls);
 
-  const mergedCls = clsx({ [rootCls]: affixStyle });
+  const fixedStyle = measuring ? undefined : affixStyle;
+  const mergedCls = clsx({ [rootCls]: fixedStyle });
 
   return (
     <ResizeObserver onResize={updatePosition}>
@@ -241,8 +257,8 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
         ref={placeholderNodeRef}
         {...restProps}
       >
-        {affixStyle && <div style={placeholderStyle} aria-hidden="true" />}
-        <div className={mergedCls} ref={fixedNodeRef} style={affixStyle}>
+        {fixedStyle && <div style={placeholderStyle} aria-hidden="true" />}
+        <div className={mergedCls} ref={fixedNodeRef} style={fixedStyle}>
           <ResizeObserver onResize={updatePosition}>{children}</ResizeObserver>
         </div>
       </div>
