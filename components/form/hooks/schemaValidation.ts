@@ -3,6 +3,7 @@ import { isEqual } from '@rc-component/util';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 
 import { isPlainObject } from '../../_util/is';
+import { noop } from '../../_util/warning';
 
 type ValidateOptions = Parameters<FormInstance['validateFields']>[1];
 
@@ -47,20 +48,33 @@ export default function createSchemaValidation(form: FormInstance) {
     if (!options?.validateOnly) {
       clear();
     }
-    const [issues, failure] = await Promise.all([
-      getIssues(current.schema, values),
-      form.validateFields(options).then(
-        () => null,
-        (error: ValidateErrorEntity) => error,
-      ),
-    ]);
+    const schemaResult = getIssues(current.schema, values);
+    const ruleResult = form.validateFields(options).then(
+      () => null,
+      (error: ValidateErrorEntity) => error,
+    );
+    // Rules clear their own errors synchronously. Preserve other fields' existing errors.
+    const initialErrors =
+      !options?.validateOnly &&
+      new Map(form.getFieldsError().map(({ name, errors }) => [JSON.stringify(name), errors]));
+    const [issues, failure] = await Promise.all([schemaResult, ruleResult]);
+    const fields = new Map(
+      failure?.errorFields.map((field) => [JSON.stringify(field.name), field]),
+    );
     if (
       failure?.outOfDate ||
       request !== sequence ||
       current !== active ||
       store !== form.getFieldsValue(true) ||
       // Preserved fields can mount or unmount without changing the store.
-      !isEqual(values, form.getFieldsValue())
+      !isEqual(values, form.getFieldsValue()) ||
+      // A blur rule or setFields can supersede this submission without changing a value.
+      (initialErrors &&
+        (form.isFieldsValidating() ||
+          form.getFieldsError().some(({ name, errors }) => {
+            const key = JSON.stringify(name);
+            return !isEqual(errors, fields.get(key)?.errors ?? initialErrors.get(key));
+          })))
     ) {
       const stale = { values, errorFields: [], outOfDate: true };
       return Promise.reject(stale);
@@ -68,9 +82,6 @@ export default function createSchemaValidation(form: FormInstance) {
     if (!issues && !failure) {
       return values;
     }
-    const fields = new Map(
-      failure?.errorFields.map((field) => [JSON.stringify(field.name), field]),
-    );
     for (const issue of issues ?? []) {
       const name = (issue.path ?? []).map((segment) => {
         const key = isPlainObject(segment) ? segment.key : segment;
@@ -99,7 +110,7 @@ export default function createSchemaValidation(form: FormInstance) {
       active = next && Object.assign(active ?? {}, next);
     },
     validateFields(names?: NamePath[] | ValidateOptions, options?: ValidateOptions) {
-      if (Array.isArray(names)) {
+      if (Array.isArray(names) || (!active && names === undefined)) {
         sequence += 1;
         return form.validateFields(names, options);
       }
@@ -108,7 +119,10 @@ export default function createSchemaValidation(form: FormInstance) {
         sequence += 1;
         return form.validateFields(config);
       }
-      return validate(active, config);
+      const result = validate(active, config);
+      // Like rc-form, expose the rejection to callers without requiring them to await it.
+      result.catch(noop);
+      return result;
     },
     submit() {
       const current = active;
@@ -119,7 +133,11 @@ export default function createSchemaValidation(form: FormInstance) {
       validate(current).then(
         (values) => {
           if (active === current) {
-            current.onFinish(values);
+            try {
+              current.onFinish(values);
+            } catch (error) {
+              console.error(error);
+            }
           }
         },
         (error) => {

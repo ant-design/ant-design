@@ -1,5 +1,5 @@
 import * as React from 'react';
-import FieldForm, { List, useWatch } from '@rc-component/form';
+import FieldForm, { Field, List, useWatch } from '@rc-component/form';
 import type { FormRef, FormProps as RcFormProps, ValidateErrorEntity } from '@rc-component/form';
 import { useLayoutEffect } from '@rc-component/util';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
@@ -7,7 +7,7 @@ import { clsx } from 'clsx';
 
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
-import { isPlainObject } from '../_util/is';
+import { isFunction, isPlainObject } from '../_util/is';
 import type { Variant } from '../config-provider';
 import { useComponentConfig } from '../config-provider/context';
 import DisabledContext, { DisabledContextProvider } from '../config-provider/DisabledContext';
@@ -18,9 +18,9 @@ import SizeContext from '../config-provider/SizeContext';
 import type { ColProps } from '../grid/col';
 import type { FormContextProps } from './context';
 import { FormContext, NoFormStyle, VariantContext } from './context';
-import { FormFinishContext, FormProvider } from './FormProvider';
 import type { FeedbackIcons } from './FormItem';
 import type { FormTooltipProps } from './FormItemLabel';
+import { FormFinishContext, FormProvider } from './FormProvider';
 import useForm, { getFirstErrorFieldName } from './hooks/useForm';
 import type { FormInstance } from './hooks/useForm';
 import useFormWarning from './hooks/useFormWarning';
@@ -106,6 +106,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     size,
     disabled = contextDisabled,
     form,
+    children,
     colon,
     labelAlign,
     labelWrap,
@@ -243,6 +244,9 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   };
 
   const { schemaValidation } = __INTERNAL__;
+  if (schema && !schemaValidation) {
+    throw new Error('[antd: Form] Use a form instance that supports schema validation.');
+  }
   const providers = React.useContext(FormFinishContext);
   useLayoutEffect(() => {
     if (name && providers.length) {
@@ -258,7 +262,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   }, [providers, name, wrapForm]);
   // Bind before ref callbacks and descendant layout effects can submit the form.
   React.useInsertionEffect(() => {
-    schemaValidation.configure(
+    schemaValidation?.configure(
       schema && {
         schema,
         onFinishFailed: onInternalFinishFailed,
@@ -271,10 +275,10 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
       },
     );
   });
-  React.useInsertionEffect(() => () => schemaValidation.configure(), [schemaValidation]);
+  React.useInsertionEffect(() => () => schemaValidation?.configure(), [schemaValidation]);
   useLayoutEffect(() => {
     if (!schema) {
-      schemaValidation.clear();
+      schemaValidation?.clear();
     }
   }, [schemaValidation, schema]);
 
@@ -299,7 +303,16 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
                   ref={nativeElementRef}
                   style={mergedStyles?.root}
                   className={formClassName}
-                />
+                >
+                  {/* Keep subscriptions and field identity when toggling schema. */}
+                  {isFunction(children) ? (
+                    <Field shouldUpdate>
+                      {() => children(wrapForm.getFieldsValue(true), wrapForm)}
+                    </Field>
+                  ) : (
+                    children
+                  )}
+                </FieldForm>
               </NoFormStyle>
             </FormContext.Provider>
           </FormProvider>
@@ -310,7 +323,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
 };
 
 const Form = React.forwardRef<FormRef, FormProps>(InternalForm) as (<Values = any>(
-  props: React.PropsWithChildren<FormProps<Values>> & React.RefAttributes<FormRef<Values>>,
+  props: FormProps<Values> & React.RefAttributes<FormRef<Values>>,
 ) => React.ReactElement) &
   Pick<React.FC, 'displayName'>;
 

@@ -5,7 +5,73 @@ import Form from '..';
 import type { FormInstance, FormProps } from '..';
 import { act, fireEvent, render, renderHook, waitFor } from '../../../tests/utils';
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+
 describe('Form schema', () => {
+  it('accepts forms created before schema support when no schema is provided', async () => {
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    Reflect.deleteProperty(form.__INTERNAL__, 'schemaValidation');
+    const onFinish = jest.fn();
+    render(<Form form={form} onFinish={onFinish} />);
+    await act(async () => form.submit());
+    expect(onFinish).toHaveBeenCalledWith({});
+    expect(() => render(<Form form={form} schema={z.object({})} />)).toThrow(
+      'Use a form instance that supports schema validation',
+    );
+  });
+
+  it('shows schema errors and updated values with a render function', async () => {
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    const schema = z.object({ code: z.string().min(2, 'Too short') });
+    const demo = (enabled: boolean) => (
+      <Form form={form} schema={enabled ? schema : undefined} initialValues={{ code: 'A' }}>
+        {({ code }) => (
+          <Form.Item name="code" label={`Code: ${code}`} preserve={false}>
+            <input />
+          </Form.Item>
+        )}
+      </Form>
+    );
+    const { findByText, getByRole, getByText, rerender } = render(demo(true));
+    void form.validateFields();
+    expect(await findByText('Too short')).toBeInTheDocument();
+    fireEvent.change(getByRole('textbox'), { target: { value: 'ABC' } });
+    expect(getByText('Code: ABC')).toBeInTheDocument();
+    await act(async () => {
+      await expect(form.validateFields()).resolves.toEqual({ code: 'ABC' });
+    });
+    expect(form.getFieldError('code')).toEqual([]);
+    rerender(demo(false));
+    expect(getByRole('textbox')).toHaveValue('ABC');
+  });
+
+  it('reports errors thrown by submit callbacks without treating them as validation failures', async () => {
+    const error = new Error('Failed to save');
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const onFinishFailed = jest.fn();
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    render(
+      <Form
+        form={form}
+        schema={z.object({})}
+        onFinish={() => {
+          throw error;
+        }}
+        onFinishFailed={onFinishFailed}
+      />,
+    );
+    await act(async () => form.submit());
+    expect(log).toHaveBeenCalledWith(error);
+    expect(onFinishFailed).not.toHaveBeenCalled();
+    log.mockRestore();
+  });
+
   it.each(['ref', 'layout effect'])('validates a submission from a %s on mount', async (source) => {
     const onFinish = jest.fn();
     const onFinishFailed = jest.fn();
@@ -284,13 +350,8 @@ describe('Form schema', () => {
   );
 
   it('does not submit unchecked values when fields change during an async rule', async () => {
-    let resolve!: () => void;
-    const validator = jest.fn(
-      () =>
-        new Promise<void>((done) => {
-          resolve = done;
-        }),
-    );
+    const { promise, resolve } = deferred<void>();
+    const validator = jest.fn(() => promise);
     const schema = z.object({ code: z.literal('A') });
     const [form] = renderHook(() => Form.useForm()).result.current;
     const onFinish = jest.fn();
@@ -324,15 +385,70 @@ describe('Form schema', () => {
     expect(onFinishFailed).toHaveBeenCalledWith(expect.objectContaining({ outOfDate: true }));
   });
 
-  it('ignores stale async results and clears errors on successful revalidation', async () => {
-    let resolve!: () => void;
-    const pending = new Promise<void>((done) => {
-      resolve = done;
+  it.each(['pending', 'failed'])(
+    'does not submit when a newer blur validation is %s',
+    async (state) => {
+      const [form] = renderHook(() => Form.useForm()).result.current;
+      const check = deferred<boolean>();
+      const blur = deferred<void>();
+      const schema = z.object({}).refine(() => check.promise);
+      const validator = jest
+        .fn()
+        .mockResolvedValueOnce(undefined)
+        .mockImplementation(() =>
+          state === 'failed' ? Promise.reject(new Error('Already taken')) : blur.promise,
+        );
+      const onFinish = jest.fn();
+      const onFinishFailed = jest.fn();
+      const { getByRole } = render(
+        <Form form={form} schema={schema} onFinish={onFinish} onFinishFailed={onFinishFailed}>
+          <Form.Item name="code" validateTrigger="onBlur" rules={[{ validator }]}>
+            <input />
+          </Form.Item>
+        </Form>,
+      );
+      await act(async () => form.submit());
+      await waitFor(() => expect(form.isFieldsValidating()).toBe(false));
+      fireEvent.blur(getByRole('textbox'));
+      await waitFor(() => expect(validator).toHaveBeenCalledTimes(2));
+      if (state === 'failed') {
+        await waitFor(() => expect(form.getFieldError('code')).toEqual(['Already taken']));
+      }
+      await act(async () => check.resolve(true));
+      expect(onFinish).not.toHaveBeenCalled();
+      expect(onFinishFailed).toHaveBeenCalledWith(expect.objectContaining({ outOfDate: true }));
+      await act(async () => blur.resolve());
+    },
+  );
+
+  it('does not replace a newer server error with an async schema issue', async () => {
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    const check = deferred<boolean>();
+    const schema = z.object({
+      code: z.string().refine(() => check.promise, 'Invalid code'),
     });
+    render(
+      <Form form={form} schema={schema} initialValues={{ code: 'ABC' }}>
+        <Form.Item name="code">
+          <input />
+        </Form.Item>
+      </Form>,
+    );
+    const validation = form.validateFields();
+    act(() => form.setFields([{ name: 'code', errors: ['Already taken'] }]));
+    await act(async () => {
+      check.resolve(false);
+      await expect(validation).rejects.toMatchObject({ outOfDate: true });
+    });
+    expect(form.getFieldError('code')).toEqual(['Already taken']);
+  });
+
+  it('ignores stale async results and clears errors on successful revalidation', async () => {
+    const { promise, resolve } = deferred<void>();
     const invalid = { issues: [{ path: [{ key: 'code' }], message: 'Invalid' }] };
     const validate = jest
       .fn()
-      .mockReturnValueOnce(pending.then(() => invalid))
+      .mockReturnValueOnce(promise.then(() => invalid))
       .mockReturnValue(invalid);
     const schema: FormProps['schema'] = { '~standard': { version: 1, vendor: 'test', validate } };
     const ref = React.createRef<FormInstance>();
