@@ -37,6 +37,7 @@ export function autoPtgSizes(
   ptgSizes: SizeUnit[],
   minPtgSizes: SizeUnit[],
   maxPtgSizes: SizeUnit[],
+  fitPercentSizes = false,
 ): number[] {
   // Static current data
   let currentTotalPtg = 0;
@@ -52,8 +53,8 @@ export function autoPtgSizes(
   const restPtg = 1 - currentTotalPtg;
   const undefinedCount = undefinedIndexes.length;
 
-  // If all sizes are defined but don't sum to 1, scale them.
-  if (ptgSizes.length && !undefinedIndexes.length && currentTotalPtg !== 1) {
+  // Percentage sizes can still violate pixel limits even when they sum to 1.
+  if (ptgSizes.length && !undefinedCount && (currentTotalPtg !== 1 || fitPercentSizes)) {
     // Handle the case when all sizes are 0
     if (currentTotalPtg === 0) {
       const avg = 1 / ptgSizes.length;

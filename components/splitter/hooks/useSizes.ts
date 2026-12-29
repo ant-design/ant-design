@@ -80,8 +80,9 @@ export default function useSizes(items: PanelProps[], containerSize?: number) {
       }
     }
 
-    // Use autoPtgSizes to handle the undefined sizes
-    return autoPtgSizes(ptgList, postPercentMinSizes, postPercentMaxSizes);
+    // Keep exact pixel sizes from a drag or collapse. Percentage sizes need the measured width or height.
+    const fitPercentSizes = mergedContainerSize > 0 && sizes.some(isPtg);
+    return autoPtgSizes(ptgList, postPercentMinSizes, postPercentMaxSizes, fitPercentSizes);
   }, [itemsCount, sizes, mergedContainerSize, postPercentMinSizes, postPercentMaxSizes]);
 
   const postPxSizes = React.useMemo(

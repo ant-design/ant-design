@@ -92,6 +92,24 @@ describe('useSizes', () => {
     expect(sizes).toEqual([400, 600]);
   });
 
+  it('should respect pixel limits when percentage sizes total 100%', () => {
+    const items = [{ defaultSize: '25%', min: 200, max: 300 }, { defaultSize: '75%' }];
+
+    const { result: small } = renderHook(() => useSizes(items, 400));
+    const { result: large } = renderHook(() => useSizes(items, 1600));
+
+    expect(small.current[1]).toEqual([200, 200]);
+    expect(large.current[1]).toEqual([300, 1300]);
+  });
+
+  it('should keep percentage sizes before the container is measured', () => {
+    const items = [{ size: '25%' }, { size: '75%' }];
+    const { result } = renderHook(() => useSizes(items));
+    const [, , postPercentSizes] = result.current;
+
+    expect(postPercentSizes).toEqual([0.25, 0.75]);
+  });
+
   it('should respect min when container shrinks', () => {
     const items = [
       {
