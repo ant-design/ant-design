@@ -29,8 +29,6 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*ylFATY6w-ygAAA
 <code src="./demo/validate-trigger.tsx">Validate Trigger</code>
 <code src="./demo/validate-only.tsx">Validate Only</code>
 <code src="./demo/schema.tsx" version="6.8.0">Standard Schema validation</code>
-<code src="./demo/schema-list.tsx" version="6.8.0">Check for duplicate invitations</code>
-<code src="./demo/schema-async.tsx" version="6.8.0">Check room availability asynchronously</code>
 <code src="./demo/form-item-path.tsx">Path Prefix</code>
 <code src="./demo/dynamic-form-item.tsx">Dynamic Form Item</code>
 <code src="./demo/dynamic-form-items.tsx">Dynamic Form nest Items</code>
@@ -86,7 +84,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | name | Form name. Will be the prefix of Field `id` | string | - |  | - |
 | preserve | Keep field value even when field removed. You can get the preserve field value by `getFieldsValue(true)` | boolean | true | 4.4.0 | - |
 | requiredMark | Required mark style. Can use required mark or optional mark. You can not config to single Form.Item since this is a Form level config | boolean \| `optional` \| ((label: ReactNode, info: { required: boolean }) => ReactNode) | true | `renderProps`: 5.9.0 | 4.8.0 |
-| schema | Validate the entire form on submit or when calling `validateFields()`. See [cross-field validation](#form-demo-schema), [dynamic lists](#form-demo-schema-list) and [async validation](#form-demo-schema-async) | [StandardSchemaV1](https://standardschema.dev/) | - | 6.8.0 | × |
+| schema | Validate the entire form on submit or when calling `validateFields()`. [Room booking example](#form-demo-schema) | [StandardSchemaV1](https://standardschema.dev/) | - | 6.8.0 | × |
 | scrollToFirstError | Auto scroll to first failed field when submit | boolean \| [Options](https://github.com/stipsan/scroll-into-view-if-needed/tree/ece40bd9143f48caf4b99503425ecb16b0ad8249#options) \| { focus: boolean } | false | focus: 5.24.0 | 5.2.0 |
 | size | Set field component size (antd components only) | `small` \| `medium` \| `large` | - |  | - |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |

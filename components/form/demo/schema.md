@@ -1,15 +1,19 @@
 ## zh-CN
 
-使用支持 [Standard Schema](https://standardschema.dev/) 的校验库，例如 Zod 或 Valibot。此示例需要安装 `zod@^4`。两次输入不一致时，`path: ['confirm']` 会将错误显示在确认邮箱字段上。修改后再次提交即可更新校验结果。
+`schema` 接受符合 [Standard Schema](https://standardschema.dev/) 规范的校验器。只需本地校验时，直接传入 Zod 或 Valibot 的 schema 即可。本例使用 `zod@^4` 校验参会名单，再模拟查询会议室是否可用。
 
-提交或整表校验时，`schema` 与字段的 `rules` 一起生效，返回值保留用户的原始输入。指定字段或使用 `dirty: true` 时只执行字段规则。没有路径的错误可在 `onFinishFailed` 的 `errorFields` 中读取。
+- 直接提交，Oak 的 10:00 已被预订。改到 11:00 再提交即可通过。在查询期间切换时段，旧结果会标记为 `outOfDate`。
+- 新增第三位参会人，Oak 只有两个座位，错误显示在会议室选项下。换成 Maple，再试试重复邮箱或清空名单。重复邮箱定位到对应行，列表错误由 `Form.ErrorList` 展示。
+- 清空会议主题，字段的 `rules` 仍会检查必填项。没有字段路径的预约冲突由 `onFinishFailed` 统一展示。
 
-异步校验使用开始时的 `schema`。如果表单在校验期间重新渲染，提交结果会交给最新的回调。移除 `schema` 或卸载表单后，尚未完成的提交不会触发回调。
+提交或调用 `validateFields()` 时，`schema` 与字段规则并行校验，成功后返回原始输入值。指定字段或使用 `dirty: true` 时仅执行字段规则。
 
 ## en-US
 
-Use a [Standard Schema](https://standardschema.dev/) library such as Zod or Valibot. This example requires `zod@^4`. If the addresses differ, `path: ['confirm']` displays the error on the confirmation field. Submit again after editing to revalidate.
+`schema` accepts a [Standard Schema](https://standardschema.dev/) validator. For local checks, pass a Zod or Valibot schema directly. This example uses `zod@^4` to validate the attendees before simulating a room availability check.
 
-Submitting or validating the entire form runs both `schema` and field `rules` and returns the original input values. Validating named fields or using `dirty: true` runs only field rules. Issues without a path are available in `errorFields` in `onFinishFailed`.
+- Submit the prefilled form. Oak is booked at 10:00. Switch to 11:00 and submit again. Changing the time during a check marks the previous result as `outOfDate`.
+- Add a third attendee. Oak only seats two, so the room field shows an error. Switch to Maple, then try a duplicate email or remove everyone. Duplicates appear on the affected row. `Form.ErrorList` displays the list error.
+- Clear the meeting title to trigger the required field rule. The booking conflict has no field path, so `onFinishFailed` displays it in an alert.
 
-Async validation uses the `schema` in effect when it starts. If the form re-renders during validation, the latest callbacks receive the submission result. Removing the `schema` or unmounting the form cancels pending submission callbacks.
+Submitting or calling `validateFields()` runs `schema` and field rules in parallel and returns the original input values. Validating named fields or using `dirty: true` runs only field rules.
