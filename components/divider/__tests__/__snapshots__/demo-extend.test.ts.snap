@@ -137,11 +137,13 @@ Array [
     />
   </div>,
   <div
+    aria-orientation="vertical"
     class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail"
     role="separator"
     style="height: 60px; border-color: rgb(124, 179, 5);"
   />,
   <div
+    aria-orientation="vertical"
     class="ant-divider css-var-test-id ant-divider-vertical ant-divider-dashed ant-divider-rail"
     role="separator"
     style="height: 60px; border-color: rgb(124, 179, 5);"
@@ -444,6 +446,7 @@ exports[`renders components/divider/demo/vertical.tsx extend context correctly 1
 Array [
   Text,
   <div
+    aria-orientation="vertical"
     class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail"
     role="separator"
   />,
@@ -454,6 +457,7 @@ Array [
     Link
   </a>,
   <div
+    aria-orientation="vertical"
     class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail"
     role="separator"
   />,

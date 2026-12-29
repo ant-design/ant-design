@@ -18694,6 +18694,7 @@ exports[`renders components/space/demo/separator.tsx extend context correctly 1`
     class="ant-space-item-separator"
   >
     <div
+      aria-orientation="vertical"
       class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail"
       role="separator"
     />
@@ -18711,6 +18712,7 @@ exports[`renders components/space/demo/separator.tsx extend context correctly 1`
     class="ant-space-item-separator"
   >
     <div
+      aria-orientation="vertical"
       class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail"
       role="separator"
     />
