@@ -5,7 +5,7 @@ import Calendar from '../calendar/locale/ar_EG';
 import DatePicker from '../date-picker/locale/ar_EG';
 import TimePicker from '../time-picker/locale/ar_EG';
 
-const typeTemplate = 'ليس ${label} من نوع ${type} صالحًا';
+const typeTemplate = '${label} لا يطابق النوع ${type}';
 
 const localeValues: Locale = {
   locale: 'ar',
@@ -14,7 +14,7 @@ const localeValues: Locale = {
   TimePicker,
   Calendar,
   global: {
-    placeholder: 'يرجى التحديد',
+    placeholder: 'يرجى الاختيار',
     close: 'إغلاق',
     show: 'إظهار',
     hide: 'إخفاء',
@@ -22,12 +22,12 @@ const localeValues: Locale = {
     clear: 'مسح',
   },
   Table: {
-    filterTitle: 'الفلاتر',
+    filterTitle: 'قائمة عوامل التصفية',
     filterConfirm: 'تأكيد',
     filterReset: 'إعادة ضبط',
-    selectAll: 'تحديد صفوف الصفحة الحالية',
-    selectInvert: 'عكس التحديد في الصفحة الحالية',
-    selectionAll: 'حدد جميع البيانات',
+    selectAll: 'تحديد الصفحة الحالية',
+    selectInvert: 'عكس تحديد الصفحة الحالية',
+    selectionAll: 'تحديد جميع البيانات',
     selectRow: 'تحديد الصف',
     selectedRow: 'تم تحديد الصف',
     selectionMenu: 'قائمة التحديد',
@@ -39,11 +39,11 @@ const localeValues: Locale = {
     triggerDesc: 'انقر للفرز تنازليًا',
     triggerAsc: 'انقر للفرز تصاعديًا',
     cancelSort: 'انقر لإلغاء الفرز',
-    filterEmptyText: 'لا مرشحات',
-    filterCheckAll: 'حدد كافة العناصر',
-    filterSearchPlaceholder: 'البحث في المرشحات',
+    filterEmptyText: 'لا توجد عوامل تصفية',
+    filterCheckAll: 'تحديد جميع العناصر',
+    filterSearchPlaceholder: 'البحث في عوامل التصفية',
     emptyText: 'لا توجد بيانات',
-    selectNone: 'إلغاء تحديد كافة البيانات',
+    selectNone: 'مسح جميع البيانات',
   },
   Tour: {
     Next: 'التالي',
@@ -60,8 +60,8 @@ const localeValues: Locale = {
     cancelText: 'إلغاء',
   },
   Splitter: {
-    toggleStartPanel: 'تبديل لوحة البداية',
-    toggleEndPanel: 'تبديل لوحة النهاية',
+    toggleStartPanel: 'تبديل حالة لوحة البداية',
+    toggleEndPanel: 'تبديل حالة لوحة النهاية',
   },
   Transfer: {
     titles: ['', ''],
@@ -71,17 +71,17 @@ const localeValues: Locale = {
     remove: 'إزالة',
     selectCurrent: 'تحديد عناصر الصفحة الحالية',
     removeCurrent: 'إزالة عناصر الصفحة الحالية',
-    selectAll: 'حدد كافة البيانات',
-    deselectAll: 'إلغاء تحديد كافة البيانات',
-    removeAll: 'إزالة كافة البيانات',
-    selectInvert: 'عكس التحديد في الصفحة الحالية',
+    selectAll: 'تحديد جميع البيانات',
+    deselectAll: 'إلغاء تحديد جميع البيانات',
+    removeAll: 'إزالة جميع البيانات',
+    selectInvert: 'عكس تحديد الصفحة الحالية',
   },
   Upload: {
     uploading: 'جاري الرفع...',
-    removeFile: 'احذف الملف',
-    uploadError: 'مشكلة في الرفع',
-    previewFile: 'استعرض الملف',
-    downloadFile: 'تحميل الملف',
+    removeFile: 'إزالة الملف',
+    uploadError: 'خطأ في الرفع',
+    previewFile: 'معاينة الملف',
+    downloadFile: 'تنزيل الملف',
   },
   Empty: {
     description: 'لا توجد بيانات',
@@ -103,14 +103,14 @@ const localeValues: Locale = {
   Form: {
     optional: '(اختياري)',
     defaultValidateMessages: {
-      default: 'خطأ في حقل الإدخال ${label}',
+      default: 'خطأ في التحقق من ${label}',
       required: 'يرجى إدخال ${label}',
-      enum: '${label} يجب أن يكون واحدا من [${enum}]',
-      whitespace: '${label} لا يمكن أن يكون حرفًا فارغًا',
+      enum: 'يجب أن يكون ${label} واحدًا من [${enum}]',
+      whitespace: 'لا يجوز أن يكون ${label} فارغًا',
       date: {
-        format: 'تنسيق التاريخ في ${label} غير صحيح',
-        parse: '${label} لا يمكن تحويلها إلى تاريخ',
-        invalid: 'تاريخ ${label} غير صحيح',
+        format: 'تنسيق تاريخ ${label} غير صالح',
+        parse: 'لا يمكن تحويل ${label} إلى تاريخ',
+        invalid: '${label} ليس تاريخًا صالحًا',
       },
       types: {
         string: typeTemplate,
@@ -128,38 +128,38 @@ const localeValues: Locale = {
         hex: typeTemplate,
       },
       string: {
-        len: 'يجب أن يكون ${label} ${len} أحرف',
-        min: 'يجب أن يكون ${label} ${min} أحرف على الأقل',
-        max: 'يجب ألا يزيد ${label} عن ${max} أحرف',
-        range: 'يجب أن يكون ${label} بين ${min} و${max} أحرف',
+        len: 'يجب أن يتكون ${label} من ${len} حرفًا',
+        min: 'يجب ألا يقل ${label} عن ${min} حرفًا',
+        max: 'يجب ألا يتجاوز ${label} ${max} حرفًا',
+        range: 'يجب أن يتراوح ${label} بين ${min} و${max} حرفًا',
       },
       number: {
-        len: '${label} يجب أن يساوي ${len}',
-        min: 'الحد الأدنى لـ${label} هو ${min}',
-        max: 'الحد الأقصى لـ${label} هو ${max}',
-        range: 'يجب أن يكون ${label} بين ${min} و${max}',
+        len: 'يجب أن تساوي قيمة ${label} ${len}',
+        min: 'يجب ألا تقل قيمة ${label} عن ${min}',
+        max: 'يجب ألا تزيد قيمة ${label} عن ${max}',
+        range: 'يجب أن تتراوح قيمة ${label} بين ${min} و${max}',
       },
       array: {
-        len: 'يجب أن يكون ${label} طوله ${len}',
-        min: 'يجب أن يكون ${label} طوله الأدنى ${min}',
-        max: 'يجب أن يكون ${label} طوله الأقصى ${max}',
-        range: 'يجب أن يكون ${label} طوله مابين ${min}-${max}',
+        len: 'يجب أن يحتوي ${label} على ${len} عنصرًا',
+        min: 'يجب أن يحتوي ${label} على ${min} عنصرًا على الأقل',
+        max: 'يجب أن يحتوي ${label} على ${max} عنصرًا كحد أقصى',
+        range: 'يجب أن يتراوح عدد عناصر ${label} بين ${min} و${max}',
       },
       pattern: {
-        mismatch: 'لا يتطابق ${label} مع ${pattern}',
+        mismatch: 'لا يطابق ${label} النمط ${pattern}',
       },
     },
   },
   QRCode: {
     expired: 'انتهت صلاحية رمز الاستجابة السريعة',
-    refresh: 'انقر للتحديث',
-    scanned: 'تم المسح',
+    refresh: 'تحديث',
+    scanned: 'تم مسح الرمز',
   },
   ColorPicker: {
-    presetEmpty: 'لا يوجد',
+    presetEmpty: 'فارغ',
     transparent: 'شفاف',
-    singleColor: 'لون واحد',
-    gradientColor: 'تدرج لوني',
+    singleColor: 'لون مفرد',
+    gradientColor: 'تدرّج',
   },
   Input: {
     otpCell: 'الحرف ${index} من ${total}',
