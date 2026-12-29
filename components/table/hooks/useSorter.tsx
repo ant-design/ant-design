@@ -250,7 +250,7 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
           }
           // Inform the screen-reader so it can tell the visually impaired user that this column can be sorted
           cell['aria-description'] = a11yLocale?.sortable;
-          cell['aria-label'] = displayTitle || '';
+          cell['aria-label'] ??= displayTitle || '';
           cell.className = clsx(cell.className, `${prefixCls}-column-has-sorters`);
           cell.tabIndex = 0;
           if (column.ellipsis) {
