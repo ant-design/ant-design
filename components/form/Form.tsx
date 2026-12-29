@@ -1,6 +1,8 @@
 import * as React from 'react';
 import FieldForm, { List, useWatch } from '@rc-component/form';
 import type { FormRef, FormProps as RcFormProps, ValidateErrorEntity } from '@rc-component/form';
+import { useLayoutEffect } from '@rc-component/util';
+import type { StandardSchemaV1 } from '@standard-schema/spec';
 import { clsx } from 'clsx';
 
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
@@ -16,7 +18,7 @@ import SizeContext from '../config-provider/SizeContext';
 import type { ColProps } from '../grid/col';
 import type { FormContextProps } from './context';
 import { FormContext, NoFormStyle, VariantContext } from './context';
-import { FormProvider } from './FormProvider';
+import { FormFinishContext, FormProvider } from './FormProvider';
 import type { FeedbackIcons } from './FormItem';
 import type { FormTooltipProps } from './FormItemLabel';
 import useForm, { getFirstErrorFieldName } from './hooks/useForm';
@@ -71,6 +73,7 @@ export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form
   feedbackIcons?: FeedbackIcons;
   size?: SizeType;
   disabled?: boolean;
+  schema?: StandardSchemaV1;
   scrollToFirstError?: ScrollFocusOptions | boolean;
   requiredMark?: RequiredMark;
   rootClassName?: string;
@@ -109,6 +112,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     labelCol,
     wrapperCol,
     layout = 'horizontal',
+    schema,
     scrollToFirstError = contextScrollToFirstError,
     requiredMark,
     onFinishFailed,
@@ -237,6 +241,30 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
       });
     }
   };
+
+  const { schemaValidation } = __INTERNAL__;
+  const providers = React.useContext(FormFinishContext);
+  useLayoutEffect(() => {
+    if (name && providers.length) {
+      providers.forEach(({ forms }) => {
+        forms[name] = wrapForm;
+      });
+      return () => {
+        providers.forEach(({ forms }) => {
+          delete forms[name];
+        });
+      };
+    }
+  }, [providers, name, wrapForm]);
+  useLayoutEffect(() => {
+    schemaValidation.configure(schema, onInternalFinishFailed, (values) => {
+      providers.forEach(({ forms, onFormFinish }) => {
+        onFormFinish(name!, { forms: { ...forms }, values });
+      });
+      restFormProps.onFinish?.(values);
+    });
+  });
+  useLayoutEffect(() => () => schemaValidation.configure(), [schemaValidation]);
 
   return (
     <VariantContext.Provider value={mergedVariant}>
