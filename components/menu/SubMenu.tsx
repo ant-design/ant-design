@@ -29,16 +29,19 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
 
   const parentPath = useFullPath();
 
-  const subItemClassName = firstLevel ? classNames?.subItem : classNames?.subMenu?.subItem;
-  const subItemStyle = firstLevel ? styles?.subItem : styles?.subMenu?.subItem;
-  const subItemTitleClassName = firstLevel
-    ? classNames?.subItemTitle
-    : classNames?.subMenu?.subItemTitle;
-  const subItemTitleStyle = firstLevel ? styles?.subItemTitle : styles?.subMenu?.subItemTitle;
-  const subItemContentClassName = firstLevel
-    ? classNames?.subItemContent
-    : classNames?.subMenu?.subItemContent;
-  const subItemContentStyle = firstLevel ? styles?.subItemContent : styles?.subMenu?.subItemContent;
+  const semanticClassNames = firstLevel ? classNames : classNames?.subMenu;
+  const semanticStyles = firstLevel ? styles : styles?.subMenu;
+  const subItemContentClassName = semanticClassNames?.subItemContent;
+  const subItemContentStyle = semanticStyles?.subItemContent;
+
+  const titleContent = (
+    <span
+      className={clsx(`${prefixCls}-title-content`, subItemContentClassName)}
+      style={subItemContentStyle}
+    >
+      {title}
+    </span>
+  );
 
   let titleNode: React.ReactNode;
 
@@ -47,12 +50,7 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
       inlineCollapsed && !parentPath.length && title && typeof title === 'string' ? (
         <div className={`${prefixCls}-inline-collapsed-noicon`}>{title.charAt(0)}</div>
       ) : (
-        <span
-          className={clsx(`${prefixCls}-title-content`, subItemContentClassName)}
-          style={subItemContentStyle}
-        >
-          {title}
-        </span>
+        titleContent
       );
   } else {
     // inline-collapsed.md demo 依赖 span 来隐藏文字,有 icon 属性，则内部包裹一个 span
@@ -64,21 +62,16 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
           className: clsx(oriProps.className, `${prefixCls}-item-icon`, classNames?.itemIcon),
           style: { ...oriProps.style, ...styles?.itemIcon },
         }))}
-        {titleIsSpan ? (
-          // Merge semantic config onto the caller-provided span, keeping their
-          // className and style.
-          cloneElement(title, (oriProps) => ({
-            className: clsx(`${prefixCls}-title-content`, subItemContentClassName, oriProps.className),
-            style: { ...subItemContentStyle, ...oriProps.style },
-          }))
-        ) : (
-          <span
-            className={clsx(`${prefixCls}-title-content`, subItemContentClassName)}
-            style={subItemContentStyle}
-          >
-            {title}
-          </span>
-        )}
+        {titleIsSpan
+          ? cloneElement(title, (oriProps) => ({
+              className: clsx(
+                `${prefixCls}-title-content`,
+                subItemContentClassName,
+                oriProps.className,
+              ),
+              style: { ...subItemContentStyle, ...oriProps.style },
+            }))
+          : titleContent}
       </>
     );
   }
@@ -99,14 +92,14 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
         classNames={{
           list: classNames?.subMenu?.list,
           listTitle: classNames?.subMenu?.itemTitle,
-          subItem: subItemClassName,
-          subItemTitle: subItemTitleClassName,
+          subItem: semanticClassNames?.subItem,
+          subItemTitle: semanticClassNames?.subItemTitle,
         }}
         styles={{
           list: styles?.subMenu?.list,
           listTitle: styles?.subMenu?.itemTitle,
-          subItem: subItemStyle,
-          subItemTitle: subItemTitleStyle,
+          subItem: semanticStyles?.subItem,
+          subItemTitle: semanticStyles?.subItemTitle,
         }}
         popupClassName={clsx(
           prefixCls,
