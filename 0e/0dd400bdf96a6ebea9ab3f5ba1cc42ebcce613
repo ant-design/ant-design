@@ -1,0 +1,71 @@
+components/form/hooks/schemaValidation.ts
+  s_2b0d1d274b7819::t_18ce72a347f16d 57-58,72-77
+  s_2b0d1d274b7819::t_d654195e39da00 6,51-56,59-63,70-71,113,122-125,136-140
+components/form/demo/schema-async.md
+  s_2b0d1d274b7819::t_9241ae0f6e0e0c 9
+  s_2b0d1d274b7819::t_5d07b4ca7145f8 1-2,4-8,10-11
+  s_2b0d1d274b7819::t_89ae8c01555d5e 3
+components/form/index.zh-CN.md
+  s_2b0d1d274b7819::t_5d07b4ca7145f8 33-34
+  s_2b0d1d274b7819::t_89ae8c01555d5e 90
+components/form/demo/schema.md
+  s_2b0d1d274b7819::t_9241ae0f6e0e0c 3,11
+components/form/demo/schema.tsx
+  s_2b0d1d274b7819::t_9241ae0f6e0e0c 2,15-17,37-38
+  s_2b0d1d274b7819::t_18ce72a347f16d 18-36
+components/form/Form.tsx
+  s_2b0d1d274b7819::t_18ce72a347f16d 23,312-314
+  s_2b0d1d274b7819::t_5b22723b6b3d53 2,10,109,247-249,265,278,281,306,309-311,315
+  s_2b0d1d274b7819::t_7f6857cfaf4fde 307-308
+  s_2b0d1d274b7819::t_939b475b61ec5b 326
+components/form/index.en-US.md
+  s_2b0d1d274b7819::t_89ae8c01555d5e 89
+  s_2b0d1d274b7819::t_5d07b4ca7145f8 32-33
+components/form/__tests__/schema.test.tsx
+  s_2b0d1d274b7819::t_ebabe0e2b5e902 388-391,401-416,418-419,421-425,427,430-439,441-445
+  s_2b0d1d274b7819::t_7f6857cfaf4fde 32-33,35,39,41,50-51
+  s_2b0d1d274b7819::t_5b22723b6b3d53 24-26
+  s_2b0d1d274b7819::t_4e6353b03c90c5 8-15,17-23,27-31,34,36-38,40,42-49,52-62,66-74,353-354,392-394,417,420,426,428,440,447,451
+  s_2b0d1d274b7819::t_18ce72a347f16d 63-65,395-400
+  s_2b0d1d274b7819::t_671484a23d7ba6 446
+components/form/demo/schema-list.tsx
+  s_2b0d1d274b7819::t_5d07b4ca7145f8 1-60
+components/form/demo/schema-async.tsx
+  s_2b0d1d274b7819::t_5d07b4ca7145f8 1-2,4,27-31,33-73
+  s_2b0d1d274b7819::t_9241ae0f6e0e0c 3,5-26,32
+components/form/demo/schema-list.md
+  s_2b0d1d274b7819::t_9241ae0f6e0e0c 5,11
+  s_2b0d1d274b7819::t_5d07b4ca7145f8 1-4,6-10
+components/form/__tests__/__snapshots__/demo-extend.test.ts.snap
+  s_2b0d1d274b7819::t_1e465c69a0b133 13021-13377
+components/form/__tests__/__snapshots__/demo.test.tsx.snap
+  s_2b0d1d274b7819::t_1fe54d8012fa17 8766-9118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "0e0dd400bdf96a6ebea9ab3f5ba1cc42ebcce613",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_18ce72a347f16d": 5,
+    "t_4e6353b03c90c5": 5,
+    "t_5b22723b6b3d53": 5,
+    "t_5d07b4ca7145f8": 5,
+    "t_7f6857cfaf4fde": 5,
+    "t_89ae8c01555d5e": 5,
+    "t_9241ae0f6e0e0c": 5,
+    "t_939b475b61ec5b": 5,
+    "t_d654195e39da00": 5,
+    "t_ebabe0e2b5e902": 5
+  }
+}
