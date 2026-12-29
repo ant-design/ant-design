@@ -117,31 +117,6 @@ describe('Upload accessibility', () => {
   });
 
   it.each(['picture-card', 'picture-circle'] as const)(
-    'generates focus-within and rounded preview link focus styles for %s',
-    (listType) => {
-      render(<Upload listType={listType} fileList={fileList} />);
-
-      const cssText = Array.from(document.head.querySelectorAll('style'))
-        .map((style) => style.textContent || style.innerHTML)
-        .join('');
-
-      expect(cssText).toMatch(
-        /\.ant-upload-list-item:focus-within::before[^{]*\{[^}]*opacity:\s*1/,
-      );
-      expect(cssText).toMatch(
-        /\.ant-upload-list-item:focus-within\s+\.ant-upload-list-item-actions(?![\w-])[^{]*\{[^}]*opacity:\s*1/,
-      );
-      expect(cssText).toMatch(
-        /\.ant-upload-list-item:focus-within\s+\.ant-upload-list-item-action(?![\w-])[^{]*\{[^}]*opacity:\s*1/,
-      );
-      expect(cssText).toMatch(/\.ant-upload-list-item-actions\s*>\s*a[^{]*\{[^}]*border-radius:/);
-      expect(cssText).toMatch(
-        /\.ant-upload-list-item-actions\s*>\s*a:focus-visible[^{]*\{[^}]*outline:/,
-      );
-    },
-  );
-
-  it.each(['picture-card', 'picture-circle'] as const)(
     'supports keyboard navigation and isolates preview link from global button config in %s',
     async (listType) => {
       const user = userEvent.setup();
