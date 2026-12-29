@@ -16,8 +16,12 @@ import useToken, { unitless } from '../theme/useToken';
 const getMedia = () => (canUseDom() ? window.matchMedia?.(darkQuery) : undefined);
 const subscribe = (notify: () => void) => {
   const media = getMedia();
-  media?.addEventListener('change', notify);
-  return () => media?.removeEventListener('change', notify);
+  if (media?.addEventListener) {
+    media.addEventListener('change', notify);
+    return () => media.removeEventListener('change', notify);
+  }
+  media?.addListener?.(notify);
+  return () => media?.removeListener?.(notify);
 };
 const getSnapshot = () => getMedia()?.matches ?? false;
 const getServerSnapshot = () => null;
@@ -32,8 +36,9 @@ export const useSystemDark = (enabled: boolean) =>
 
 const isCSSValue = (value: unknown) => isNumber(value) || isString(value);
 type Unitless = Partial<Record<string, boolean>>;
+// cssinjs-utils treats zIndexPopup as unitless for every component.
 const cssValue = (value: string | number, key: string, noUnit: Unitless = unitless) =>
-  noUnit[key] ? value : unit(value);
+  key === 'zIndexPopup' || noUnit[key] ? value : unit(value);
 
 // An empty custom property hides one value, while initial selects the fallback.
 export function getSystemToken<T extends object>(

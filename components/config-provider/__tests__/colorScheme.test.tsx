@@ -6,6 +6,7 @@ import ConfigProvider from '..';
 import { act, render } from '../../../tests/utils';
 import Button from '../../button';
 import Card from '../../card';
+import Select from '../../select';
 import theme from '../../theme';
 
 const Colors = () => {
@@ -47,6 +48,31 @@ describe('ConfigProvider theme.colorScheme', () => {
     expect(container.textContent).toBe('#ffffff/28');
     rerender(demo('dark'));
     expect(container.textContent).toBe('#141414/28');
+  });
+
+  it('updates and cleans up legacy media query listeners', () => {
+    const listeners = new Set<() => void>();
+    const media = {
+      matches: false,
+      addListener: (notify: () => void) => listeners.add(notify),
+      removeListener: (notify: () => void) => listeners.delete(notify),
+    };
+    window.matchMedia = () => media as unknown as MediaQueryList;
+    const { container, unmount } = render(
+      <ConfigProvider theme={{ colorScheme: 'system' }}>
+        <Colors />
+      </ConfigProvider>,
+    );
+    expect(container.textContent).toBe('#ffffff/32');
+    act(() => {
+      media.matches = true;
+      listeners.forEach((notify) => {
+        notify();
+      });
+    });
+    expect(container.textContent).toBe('#141414/32');
+    unmount();
+    expect(listeners.size).toBe(0);
   });
 
   it('shares the scheme with nested themes and static tokens, but respects local overrides', () => {
@@ -130,17 +156,25 @@ describe('ConfigProvider theme.colorScheme', () => {
             algorithm: (_seed, map) => ({
               ...map!,
               controlHeight: map!.colorBgContainer === '#141414' ? 50 : 30,
+              zIndexPopupBase: map!.colorBgContainer === '#141414' ? 2000 : 1000,
+              lineHeight: map!.colorBgContainer === '#141414' ? 1.6 : 1.5,
             }),
             components: { Card: { colorBgContainer: '#ffffff' } },
           }}
         >
           <Card />
           <Button />
+          <Select />
         </ConfigProvider>
       </StyleProvider>,
     );
     expect(html).toContain('--ant-control-height:50px');
-    expect(extractStyle(cache)).toContain(
+    const css = extractStyle(cache);
+    expect(css).toContain('--ant-select-z-index-popup:var(--ant-light,1050) var(--ant-dark,2050)');
+    expect(css).toContain(
+      '--ant-select-option-line-height:var(--ant-light,1.5) var(--ant-dark,1.6)',
+    );
+    expect(css).toContain(
       '--ant-color-bg-container:var(--ant-light,#ffffff) var(--ant-dark,#ffffff)',
     );
   });
