@@ -1,0 +1,57 @@
+components/form/index.en-US.md
+  s_2b0d1d274b7819::t_418b728cd76ff7 31,87
+components/form/demo/schema.tsx
+  s_2b0d1d274b7819::t_418b728cd76ff7 1-36
+components/form/Form.tsx
+  s_2b0d1d274b7819::t_c14698ab6eff16 5,76,115,245
+  s_2b0d1d274b7819::t_854264b1bc5fdb 4,246-249
+  s_2b0d1d274b7819::t_650fb739145c94 250
+package.json
+  s_2b0d1d274b7819::t_a687886a8e7314 159,338-339
+components/form/demo/schema.md
+  s_2b0d1d274b7819::t_418b728cd76ff7 1-11
+components/form/hooks/useForm.ts
+  s_2b0d1d274b7819::t_c14698ab6eff16 10,19,89-90,92,132
+  s_2b0d1d274b7819::t_c35938ecb5e748 79-82
+components/form/__tests__/schema.test.tsx
+  s_2b0d1d274b7819::t_418b728cd76ff7 117-120,124
+  s_2b0d1d274b7819::t_c35938ecb5e748 59-60,66,77-79,84-108
+  s_2b0d1d274b7819::t_a687886a8e7314 1-58,61-63,65,67-76,80-83,109-116,121-123,125-144
+  s_2b0d1d274b7819::t_02bba7eebad3cf 64
+components/form/hooks/schemaValidation.ts
+  s_2b0d1d274b7819::t_c35938ecb5e748 58
+  s_2b0d1d274b7819::t_854264b1bc5fdb 1,8,12-14,17-25,27,31,36,41,51,53,63-65,67-68,74-79,81-83,87,89-91,94-103,107-113,115,119
+  s_2b0d1d274b7819::t_c14698ab6eff16 2-7,9-11,15-16,26,28-30,32-35,37-40,42-50,52,54-57,59-62,66,69-73,80,88,92-93,104-106,114,116-118,120-122
+  s_2b0d1d274b7819::t_8e6217b8e0c7bc 84-86
+components/form/index.zh-CN.md
+  s_2b0d1d274b7819::t_418b728cd76ff7 32,88
+components/form/__tests__/__snapshots__/demo-extend.test.ts.snap
+  s_2b0d1d274b7819::t_061fd2cbf61388 12928-13020
+components/form/__tests__/__snapshots__/demo.test.tsx.snap
+  s_2b0d1d274b7819::t_c3b61a148dc2ef 8675-8765
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "250d44d0bd469e14ec0e46285ccdc8a18a984da8",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_02bba7eebad3cf": 1,
+    "t_418b728cd76ff7": 1,
+    "t_854264b1bc5fdb": 1,
+    "t_8e6217b8e0c7bc": 1,
+    "t_a687886a8e7314": 1,
+    "t_c14698ab6eff16": 1,
+    "t_c35938ecb5e748": 1
+  }
+}
