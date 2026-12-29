@@ -31,7 +31,6 @@ let spinniesId = 0;
 const showMessage = (
   message: string,
   status?: 'succeed' | 'fail' | 'spinning' | 'non-spinnable' | 'stopped' | true,
-  uniqueTitle?: string,
 ) => {
   if (!status) {
     spinnies.add(`info-${spinniesId}`, {
@@ -40,11 +39,10 @@ const showMessage = (
     });
     spinniesId += 1;
   } else {
-    const mergedId = uniqueTitle || `msg-${spinniesId}`;
-    let mergedMessage = uniqueTitle ? `${uniqueTitle} ${message}` : message;
+    const mergedId = `msg-${spinniesId}`;
 
     // `spinnies` 对中文支持有 bug，长度会按中文一半计算。我们翻个倍修复一下。
-    mergedMessage = `${mergedMessage}${' '.repeat(mergedMessage.length)}`;
+    const mergedMessage = `${message}${' '.repeat(message.length)}`;
 
     const existSpinner = spinnies.pick(mergedId);
     if (!existSpinner) {
@@ -74,14 +72,9 @@ process.on('SIGINT', () => {
 
 const toMB = (bytes: number) => (bytes / 1024 / 1024).toFixed(2);
 
-async function downloadArtifact(msgKey: string, url: string, filepath: string, token?: string) {
-  const headers: Record<string, string> = {};
-  if (token) {
-    headers.Authorization = `token ${token}`;
-  }
-
+async function downloadArtifact(url: string, filepath: string) {
   const response = await axios.get(url, {
-    headers,
+    headers: { Authorization: `token ${process.env.GITHUB_ACCESS_TOKEN}` },
     responseType: 'arraybuffer',
     onDownloadProgress: (progressEvent) => {
       const { loaded, total = 0 } = progressEvent;
@@ -89,14 +82,11 @@ async function downloadArtifact(msgKey: string, url: string, filepath: string, t
       showMessage(
         `下载进度 ${toMB(loaded)}MB/${toMB(total)}MB (${((loaded / total) * 100).toFixed(2)}%)`,
         true,
-        msgKey,
       );
     },
   });
 
   fs.writeFileSync(filepath, Buffer.from(response.data));
-
-  return filepath;
 }
 
 const runPrePublish = async () => {
@@ -178,9 +168,9 @@ const runPrePublish = async () => {
   await runScript({ event: 'clean', path: '.', stdio: 'inherit' });
   showMessage(`成功清理构建产物目录`, 'succeed');
 
-  // 从 github artifact 中下载产物
-  const downloadArtifactPromise = Promise.resolve().then(async () => {
-    showMessage('开始查找远程分支构建产物', true, '[Github]');
+  const artifactFile = 'artifacts.zip';
+  try {
+    showMessage('开始查找 GitHub 构建产物', true);
 
     const {
       data: { workflow_runs },
@@ -205,55 +195,22 @@ const runPrePublish = async () => {
     } = await octokit.actions.listWorkflowRunArtifacts({
       owner,
       repo,
-      run_id: testWorkflowRun?.id || 0,
+      run_id: testWorkflowRun.id,
     });
     const artifact = artifacts.find((item) => item.name === 'build artifacts');
     if (!artifact) {
       throw new Error('找不到远程构建产物');
     }
 
-    showMessage(`准备从远程分支下载构建产物`, true, '[Github]');
-    const { url } = await octokit.rest.actions.downloadArtifact.endpoint({
+    showMessage('准备从 GitHub 下载构建产物', true);
+    const { url } = octokit.rest.actions.downloadArtifact.endpoint({
       owner,
       repo,
       artifact_id: artifact.id,
       archive_format: 'zip',
     });
 
-    // 返回下载后的文件路径
-    return downloadArtifact('[Github]', url, 'artifacts.zip', process.env.GITHUB_ACCESS_TOKEN);
-  });
-  downloadArtifactPromise
-    .then(() => {
-      showMessage(`成功下载构建产物`, 'succeed', '[Github]');
-    })
-    .catch((e: Error) => {
-      showMessage(chalk.bgRedBright(e.message), 'fail', '[Github]');
-    });
-
-  // 从 OSS 下载产物
-  const downloadOSSPromise = Promise.resolve().then(async () => {
-    const url = `https://antd-visual-diff.oss-accelerate.aliyuncs.com/${sha}/oss-artifacts.zip`;
-
-    showMessage(`准备从远程 OSS 下载构建产物`, true, '[OSS]');
-
-    // 返回下载后的文件路径
-    return downloadArtifact('[OSS]', url, 'oss-artifacts.zip');
-  });
-  downloadOSSPromise
-    .then(() => {
-      showMessage(`成功下载构建产物`, 'succeed', '[OSS]');
-    })
-    .catch((e: Error) => {
-      showMessage(chalk.bgRedBright(e.message), 'fail', '[OSS]');
-    });
-
-  // 任意一个完成，则完成
-  let firstArtifactFile: string;
-
-  try {
-    // @ts-ignore
-    firstArtifactFile = await Promise.any([downloadArtifactPromise, downloadOSSPromise]);
+    await downloadArtifact(url, artifactFile);
   } catch (error) {
     showMessage(
       chalk.bgRedBright(`下载失败 ${error}，请确认你当前 ${sha.slice(0, 6)} 位于 master 分支中`),
@@ -262,11 +219,11 @@ const runPrePublish = async () => {
     process.exit(1);
   }
 
-  showMessage(`成功从远程分支下载构建产物`, 'succeed');
+  showMessage('成功从 GitHub 下载构建产物', 'succeed');
 
   // unzip
   showMessage(`正在解压构建产物`, true);
-  const zip = new AdmZip(firstArtifactFile);
+  const zip = new AdmZip(artifactFile);
   zip.extractAllTo('./', true);
   showMessage(`成功解压构建产物`, 'succeed');
   await runScript({ event: 'test:dekko', path: '.', stdio: 'inherit' });
