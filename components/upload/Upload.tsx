@@ -44,6 +44,34 @@ export interface UploadRef<T = any> {
   nativeElement: HTMLSpanElement | null;
 }
 
+// Repeat trigger `onChange` with a fresh `File` when `beforeUpload` returns false
+const cloneOriginFile = (fileObj: InternalUploadFile): UploadFile => {
+  const { originFileObj } = fileObj;
+  let clone: UploadFile;
+
+  try {
+    clone = new File([originFileObj], originFileObj.name, {
+      lastModified: originFileObj.lastModified,
+      type: originFileObj.type,
+    }) as any as UploadFile;
+  } catch {
+    clone = new Blob([originFileObj], {
+      type: originFileObj.type,
+    }) as any as UploadFile;
+    clone.name = originFileObj.name;
+    clone.lastModified = originFileObj.lastModified ?? Date.now();
+    clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
+  }
+
+  if (originFileObj.webkitRelativePath) {
+    Object.defineProperty(clone, 'webkitRelativePath', {
+      value: originFileObj.webkitRelativePath,
+    });
+  }
+  clone.uid = fileObj.uid;
+  return clone;
+};
+
 const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (props, ref) => {
   const config = useComponentConfig('upload');
   const {
@@ -224,86 +252,57 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
     const objectFileList = filteredFileInfoList.map((info) => file2Obj(info.file as RcFile));
 
-    const isControlled = fileList !== undefined;
-
     // Concat new files with prev files
     let newFileList = [...mergedFileList];
-
-    objectFileList.forEach((fileObj, index) => {
-      if (!isControlled && filteredFileInfoList[index].parsedFile) {
-        // Inject `uploading` status
-        fileObj.status = 'uploading';
-      }
+    objectFileList.forEach((fileObj) => {
       // Replace file if exist
       newFileList = updateFileList(fileObj, newFileList);
     });
 
-    const { cloneList, validUidSet } = getNextFileList(newFileList);
-
-    const triggerFileChange = (fileObj: InternalUploadFile, index: number) => {
-      // Repeat trigger `onChange` event for compatible
-      let triggerFileObj: UploadFile = fileObj;
-
-      if (!filteredFileInfoList[index].parsedFile) {
-        // `beforeUpload` return false
-        const { originFileObj } = fileObj;
-        let clone: UploadFile;
-
-        try {
-          clone = new File([originFileObj], originFileObj.name, {
-            lastModified: originFileObj.lastModified,
-            type: originFileObj.type,
-          }) as any as UploadFile;
-        } catch {
-          clone = new Blob([originFileObj], {
-            type: originFileObj.type,
-          }) as any as UploadFile;
-          clone.name = originFileObj.name;
-          clone.lastModified = originFileObj.lastModified ?? Date.now();
-          clone.lastModifiedDate = originFileObj.lastModifiedDate ?? new Date(clone.lastModified);
-        }
-
-        if (originFileObj.webkitRelativePath) {
-          Object.defineProperty(clone, 'webkitRelativePath', {
-            value: originFileObj.webkitRelativePath,
-          });
-        }
-        clone.uid = fileObj.uid;
-        triggerFileObj = clone;
-      } else if (isControlled) {
-        // Inject `uploading` status per file to preserve legacy controlled event semantics
+    const markUploading = (fileObj: InternalUploadFile, index: number) => {
+      if (filteredFileInfoList[index].parsedFile) {
         fileObj.status = 'uploading';
       }
-
-      triggerChange(triggerFileObj, [...cloneList], { validUidSet });
     };
+    // `beforeUpload` returned false: report a clone of the origin file instead of the list item
+    const getTriggerFile = (fileObj: InternalUploadFile, index: number): UploadFile =>
+      filteredFileInfoList[index].parsedFile ? fileObj : cloneOriginFile(fileObj);
 
-    if (isControlled) {
-      // Preserve per-file synchronous commit order in controlled mode,
-      // and keep `setMergedFileList` inside the loop to avoid hitting
-      // `Maximum update depth exceeded` when uploading >50 files.
-      objectFileList.forEach((fileObj, index) => {
-        // eslint-disable-next-line react-dom/no-flush-sync
-        flushSync(() => {
-          setMergedFileList(cloneList);
-        });
+    const { cloneList, validUidSet } = getNextFileList(newFileList);
 
-        // eslint-disable-next-line react-dom/no-flush-sync
-        flushSync(() => {
-          triggerFileChange(fileObj, index);
-        });
-      });
-    } else {
+    // Reuse the same `cloneList` so repeated commits bail out when nothing changed
+    const commitFileList = () => {
       // eslint-disable-next-line react-dom/no-flush-sync
       flushSync(() => {
         setMergedFileList(cloneList);
       });
+    };
+    const reportFile = (fileObj: InternalUploadFile, index: number) => {
+      triggerChange(getTriggerFile(fileObj, index), [...cloneList], { validUidSet });
+    };
 
-      // eslint-disable-next-line react-dom/no-flush-sync
-      flushSync(() => {
-        objectFileList.forEach(triggerFileChange);
+    // Controlled: commit and report per file, so the k-th `onChange` sees what the previous
+    // one committed and only the first k files as `uploading`. Committing between callbacks
+    // also keeps consecutive commits from reaching React's nested update limit (50).
+    if (fileList !== undefined) {
+      objectFileList.forEach((fileObj, index) => {
+        markUploading(fileObj, index);
+        commitFileList();
+        // eslint-disable-next-line react-dom/no-flush-sync
+        flushSync(() => {
+          reportFile(fileObj, index);
+        });
       });
+      return;
     }
+
+    // Uncontrolled: commit the whole batch once, then report each file
+    objectFileList.forEach(markUploading);
+    commitFileList();
+    // eslint-disable-next-line react-dom/no-flush-sync
+    flushSync(() => {
+      objectFileList.forEach(reportFile);
+    });
   };
 
   const onSuccess = (response: any, file: RcFile, xhr: any) => {
