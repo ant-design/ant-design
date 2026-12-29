@@ -146,6 +146,26 @@ describe('Grid container breakpoints', () => {
     expect(row).toHaveStyle({ marginInline: `${-gutter.xs / 2}px` });
   });
 
+  it('excludes gutter expansion only for auto-sized rows in CSS grid tracks', () => {
+    const gutter = { xs: 16, sm: 8 };
+    const { container } = render(
+      <div style={{ display: 'grid', gridTemplateColumns: '564px 600px' }}>
+        <Row responsiveMode="container" gutter={gutter} style={{ minWidth: 0, maxWidth: 'none' }}>
+          <Col xs={24} sm={12} />
+        </Row>
+        <Row responsiveMode="container" gutter={gutter} style={{ width: 580 }}>
+          <Col xs={24} sm={12} />
+        </Row>
+      </div>,
+    );
+    const [auto, fixed] = container.querySelectorAll('.ant-row');
+    resize(container.firstElementChild!, 1164);
+    resize(auto, 580);
+    resize(fixed, 580);
+    expect(auto.firstElementChild).toHaveClass('ant-col-xs-24');
+    expect(fixed.firstElementChild).toHaveClass('ant-col-xs-12');
+  });
+
   it('excludes the row padding from the space available for columns', () => {
     const { container } = render(
       <Row responsiveMode="container" gutter={{ xs: 16, sm: 8 }} style={{ padding: 8 }}>
