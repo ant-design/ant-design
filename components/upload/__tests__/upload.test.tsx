@@ -1479,12 +1479,12 @@ describe('Upload', () => {
         {
           name: 'file-0.png',
           status: 'uploading',
-          statuses: ['uploading', 'uploading', 'uploading'],
+          statuses: ['uploading', undefined, undefined],
         },
         {
           name: 'file-1.png',
           status: 'uploading',
-          statuses: ['uploading', 'uploading', 'uploading'],
+          statuses: ['uploading', 'uploading', undefined],
         },
         {
           name: 'file-2.png',

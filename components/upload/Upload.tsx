@@ -224,11 +224,13 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
     const objectFileList = filteredFileInfoList.map((info) => file2Obj(info.file as RcFile));
 
+    const isControlled = fileList !== undefined;
+
     // Concat new files with prev files
     let newFileList = [...mergedFileList];
 
     objectFileList.forEach((fileObj, index) => {
-      if (filteredFileInfoList[index].parsedFile) {
+      if (!isControlled && filteredFileInfoList[index].parsedFile) {
         // Inject `uploading` status
         fileObj.status = 'uploading';
       }
@@ -237,7 +239,6 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     });
 
     const { cloneList, validUidSet } = getNextFileList(newFileList);
-    const isControlled = fileList !== undefined;
 
     const triggerFileChange = (fileObj: InternalUploadFile, index: number) => {
       // Repeat trigger `onChange` event for compatible
@@ -269,6 +270,9 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
         }
         clone.uid = fileObj.uid;
         triggerFileObj = clone;
+      } else if (isControlled) {
+        // Inject `uploading` status per file to preserve legacy controlled event semantics
+        fileObj.status = 'uploading';
       }
 
       triggerChange(triggerFileObj, [...cloneList], { validUidSet });
