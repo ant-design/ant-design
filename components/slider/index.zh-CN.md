@@ -43,7 +43,7 @@ demo:
 | defaultValue | 设置初始取值。当 `range` 为 false 时，使用 number，否则用 \[number, number] | number \| \[number, number] | 0 \| \[0, 0] |  | - |
 | disabled | 值为 true 时，滑块为禁用状态。该属性也可以是一个数组，用于禁用 range 模式下特定的 handle，例如 `[true, false, true]` 会禁用第一个和第三个 handle。当任意 handle 被禁用时，`editable` 模式将自动禁用 | boolean \| boolean[] | false |  | - |
 | keyboard | 支持使用键盘操作 handler | boolean | true | 5.2.0+ | - |
-| dots | 是否只能拖拽到刻度上 | boolean | false |  | - |
+| dots | 是否按 `step` 显示圆点，不影响 `marks` 处的圆点和可选值 | boolean | false |  | - |
 | included | `marks` 不为空对象时有效，值为 true 时表示值为包含关系，false 表示并列 | boolean | true |  | - |
 | marks | 刻度标记，key 的类型必须为 `number` 且取值在闭区间 \[min, max] 内，每个标签可以单独设置样式。自 6.8.0 起，可通过 `classNames` 和 `styles` 中的 `marks`（刻度容器）和 `mark`（刻度标签）分别设置样式 | object | { number: ReactNode } or { number: { style: CSSProperties, label: ReactNode } } |  | - |
 | max | 最大值 | number | 100 |  | - |
@@ -52,7 +52,7 @@ demo:
 | range | 双滑块模式 | boolean \| [range](#range) | false |  | - |
 | reverse | 反向坐标轴 | boolean | false |  | - |
 | startPoint | 单滑块模式下高亮轨道的起始值 | number | `min` | - | - |
-| step | 步长，取值必须大于 0，并且可被 (max - min) 整除。当 `marks` 不为空对象时，可以设置 `step` 为 null，此时 Slider 的可选值仅有 `marks`、`min` 和 `max` | number \| null | 1 |  | - |
+| step | 从 `min` 开始计算的步长，须大于 0。若要等分区间，`max - min` 应能被 `step` 整除。`marks` 标记的值也可选。设为 `null` 时，仅可选择 `marks`、`min` 和 `max` | number \| null | 1 |  | - |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.23.0 |
 | tooltip | 设置 Tooltip 相关属性 | [tooltip](#tooltip) | - | 4.23.0 | - |
 | value | 设置当前取值。当 `range` 为 false 时，使用 number，否则用 \[number, number] | number \| \[number, number] | - |  | - |
