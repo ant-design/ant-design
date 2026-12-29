@@ -8,6 +8,8 @@
 
 提交或调用 `validateFields()` 时，`schema` 与字段规则并行校验，成功后返回原始输入值。指定字段或使用 `dirty: true` 时仅执行字段规则。
 
+校验期间替换 `schema` 时，Form 会用新规则复核一次。若校验结果不同，或复核期间再次替换规则，本次结果会标记为 `outOfDate`。涉及远程请求时，建议保持 `schema` 引用稳定，避免重复请求。
+
 ## en-US
 
 `schema` accepts a [Standard Schema](https://standardschema.dev/) validator. For local checks, pass a Zod or Valibot schema directly. This example uses `zod@^4` to validate the attendees before simulating a room availability check.
@@ -17,3 +19,5 @@
 - Clear the meeting title to trigger the required field rule. The booking conflict has no field path, so `onFinishFailed` displays it in an alert.
 
 Submitting or calling `validateFields()` runs `schema` and field rules in parallel and returns the original input values. Validating named fields or using `dirty: true` runs only field rules.
+
+If `schema` changes during validation, Form checks the values once more against the new schema. A different result or another schema change during this check marks the submission as `outOfDate`. Keep the schema reference stable to avoid duplicate network requests.

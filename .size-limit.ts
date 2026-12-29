@@ -38,7 +38,7 @@ const componentLimits: Record<string, string> = {
   Empty: '31 KiB',
   Flex: '28 KiB',
   FloatButton: '69 KiB',
-  Form: '81 KiB',
+  Form: '82 KiB',
   Grid: '22 KiB',
   Image: '49 KiB',
   Input: '63 KiB',
@@ -124,7 +124,7 @@ const sizeLimitConfig: SizeLimitConfig = [
   },
   {
     path: './dist/antd-with-locales.min.js',
-    limit: '545 KiB',
+    limit: '546 KiB',
     gzip: true,
     disablePlugins: ['@size-limit/esbuild'],
   },
