@@ -160,6 +160,16 @@ describe('Typography.Ellipsis', () => {
     expect(ref.current!.clientHeight).toBeGreaterThan(2 * LINE_HEIGHT);
   });
 
+  it('leaves initially expanded text unclamped before the first resize', () => {
+    const { container } = render(
+      <Base component="p" ellipsis={{ rows: 2, expandable: 'collapsible', defaultExpanded: true }}>
+        {fullStr}
+      </Base>,
+    );
+
+    expect(container.querySelector('p [style*="line-clamp"]')).toBeNull();
+  });
+
   it('should skip native ellipsis measure when tooltip is not configured', async () => {
     const ellipsisSpy = jest.spyOn(baseUtil, 'isEleEllipsis').mockReturnValue(true);
     const ref = React.createRef<HTMLElement>();

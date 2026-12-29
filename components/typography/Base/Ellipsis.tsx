@@ -240,6 +240,8 @@ export default function EllipsisMeasure(props: EllipsisProps) {
         <span
           style={{
             ...lineClipStyle,
+            // Hidden overflow shifts the baseline of inline Typography.
+            overflow: 'clip',
             WebkitLineClamp: rows,
           }}
         >
