@@ -48,7 +48,8 @@ export default function createSchemaValidation(form: FormInstance) {
     if (!options?.validateOnly) {
       clear();
     }
-    const schemaResult = getIssues(current.schema, values);
+    const { schema } = current;
+    const schemaResult = getIssues(schema, values);
     const ruleResult = form.validateFields(options).then(
       () => null,
       (error: ValidateErrorEntity) => error,
@@ -59,15 +60,23 @@ export default function createSchemaValidation(form: FormInstance) {
       initialFields.map(({ name, errors }) => [JSON.stringify(name), errors]),
     );
     const [issues, failure] = await Promise.all([schemaResult, ruleResult]);
+    // A parent can recreate an inline schema during field validation. Check its result once.
+    const latest = current.schema;
+    const isStale = () =>
+      failure?.outOfDate ||
+      request !== sequence ||
+      current !== active ||
+      store !== form.getFieldsValue(true);
+    const changed =
+      schema !== latest && !isStale() && !isEqual(issues, await getIssues(latest, values));
     const fields = new Map(
       failure?.errorFields.map((field) => [JSON.stringify(field.name), field]),
     );
     const currentFields = form.getFieldsError();
     if (
-      failure?.outOfDate ||
-      request !== sequence ||
-      current !== active ||
-      store !== form.getFieldsValue(true) ||
+      isStale() ||
+      changed ||
+      latest !== current.schema ||
       // Preserved fields can mount or unmount without changing the store.
       currentFields.length !== initialFields.length ||
       // A blur rule or setFields can supersede this submission without changing a value.

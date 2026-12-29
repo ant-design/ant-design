@@ -178,7 +178,33 @@ describe('Form schema', () => {
     expect(onFinish).not.toHaveBeenCalled();
   });
 
-  it('keeps the submitted schema when field validation rerenders the parent', async () => {
+  it('does not submit when a replacement schema rejects the pending values', async () => {
+    const check = deferred<boolean>();
+    const onFinish = jest.fn();
+    const onFinishFailed = jest.fn();
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    const demo = (schema: FormProps['schema']) => (
+      <Form
+        form={form}
+        initialValues={{ code: 'A' }}
+        schema={schema}
+        onFinish={onFinish}
+        onFinishFailed={onFinishFailed}
+      >
+        <Form.Item name="code">
+          <input />
+        </Form.Item>
+      </Form>
+    );
+    const { rerender } = render(demo(z.object({}).refine(() => check.promise)));
+    form.submit();
+    rerender(demo(z.object({ code: z.literal('B') })));
+    await act(async () => check.resolve(true));
+    expect(onFinish).not.toHaveBeenCalled();
+    expect(onFinishFailed).toHaveBeenCalledWith(expect.objectContaining({ outOfDate: true }));
+  });
+
+  it('accepts equivalent inline schemas when field validation rerenders the parent', async () => {
     const onFinish = jest.fn();
     const Demo = () => {
       const [form] = Form.useForm();
@@ -203,6 +229,20 @@ describe('Form schema', () => {
     const { getByRole } = render(<Demo />);
     fireEvent.click(getByRole('button'));
     await waitFor(() => expect(onFinish).toHaveBeenCalledWith({ code: 'valid' }));
+  });
+
+  it('stops if the schema changes again during the replacement check', async () => {
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    const check = deferred<{ value: unknown }>();
+    const validate = jest.fn(() => check.promise);
+    const demo = (schema: FormProps['schema']) => <Form form={form} schema={schema} />;
+    const { rerender } = render(demo(z.object({})));
+    const result = form.validateFields();
+    rerender(demo({ '~standard': { version: 1, vendor: 'test', validate } }));
+    await waitFor(() => expect(validate).toHaveBeenCalledTimes(1));
+    rerender(demo(z.object({})));
+    check.resolve({ value: {} });
+    await expect(result).rejects.toMatchObject({ outOfDate: true });
   });
 
   it('uses the latest finish callbacks and provider registry and stops notifying on unmount', async () => {
