@@ -14,6 +14,82 @@ function deferred<T>() {
 }
 
 describe('Form schema', () => {
+  it('keeps non-field state in a render function when resetting the form', () => {
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    const { getByRole } = render(<Form form={form}>{() => <input type="checkbox" />}</Form>);
+    fireEvent.click(getByRole('checkbox'));
+    act(() => form.resetFields());
+    expect(getByRole('checkbox')).toBeChecked();
+  });
+
+  it('accepts controlled field updates from validation but rejects a reset', async () => {
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    const check = deferred<boolean>();
+    const onFinish = jest.fn();
+    const onFinishFailed = jest.fn();
+    const Demo = ({ schema }: Pick<FormProps, 'schema'>) => {
+      const [fields, setFields] = React.useState<FormProps['fields']>([
+        { name: 'code', value: 'A' },
+      ]);
+      return (
+        <Form
+          form={form}
+          fields={fields}
+          initialValues={{ code: 'A' }}
+          onFieldsChange={(_, all) => setFields([...all])}
+          schema={schema}
+          onFinish={onFinish}
+          onFinishFailed={onFinishFailed}
+        >
+          <Form.Item name="code" rules={[{ required: true }]}>
+            <input />
+          </Form.Item>
+          <button type="submit">Submit</button>
+        </Form>
+      );
+    };
+    const { getByRole, rerender, findByText } = render(
+      <Demo schema={z.object({ code: z.string() })} />,
+    );
+    fireEvent.click(getByRole('button'));
+    await waitFor(() => expect(onFinish).toHaveBeenCalledWith({ code: 'A' }));
+    rerender(<Demo schema={z.object({ code: z.string().refine(() => check.promise, 'Taken') })} />);
+    fireEvent.click(getByRole('button'));
+    await act(async () => check.resolve(false));
+    expect(await findByText('Taken')).toBeInTheDocument();
+    expect(onFinishFailed).toHaveBeenLastCalledWith(expect.objectContaining({ outOfDate: false }));
+
+    const pending = deferred<boolean>();
+    rerender(<Demo schema={z.object({}).refine(() => pending.promise)} />);
+    fireEvent.click(getByRole('button'));
+    act(() => form.resetFields());
+    await act(async () => pending.resolve(true));
+    expect(onFinishFailed).toHaveBeenLastCalledWith(expect.objectContaining({ outOfDate: true }));
+    expect(onFinish).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports a schema error for an empty number input with a NaN value', async () => {
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    const { getByRole, findByText } = render(
+      <Form
+        form={form}
+        schema={z.object({ qty: z.number('Enter a quantity') })}
+        initialValues={{ qty: 1 }}
+      >
+        <Form.Item
+          name="qty"
+          getValueFromEvent={(event) => event.target.valueAsNumber}
+          getValueProps={(value) => ({ value: Number.isNaN(value) ? '' : value })}
+        >
+          <input type="number" />
+        </Form.Item>
+      </Form>,
+    );
+    fireEvent.change(getByRole('spinbutton'), { target: { value: '' } });
+    await act(async () => form.submit());
+    expect(await findByText('Enter a quantity')).toBeInTheDocument();
+  });
+
   it('accepts forms created before schema support when no schema is provided', async () => {
     const [form] = renderHook(() => Form.useForm()).result.current;
     Reflect.deleteProperty(form.__INTERNAL__, 'schemaValidation');
@@ -212,6 +288,21 @@ describe('Form schema', () => {
     );
     const validation = form.validateFields();
     rerender(<Form form={form} schema={schema} />);
+    await expect(validation).rejects.toMatchObject({ outOfDate: true });
+  });
+
+  it('detects a field replacement during silent validation even when the values are preserved', async () => {
+    const [form] = renderHook(() => Form.useForm()).result.current;
+    const demo = (name: string) => (
+      <Form form={form} schema={z.object({})} initialValues={{ a: 1, b: 1 }}>
+        <Form.Item key={name} name={name}>
+          <input />
+        </Form.Item>
+      </Form>
+    );
+    const { rerender } = render(demo('a'));
+    const validation = form.validateFields({ validateOnly: true });
+    rerender(demo('b'));
     await expect(validation).rejects.toMatchObject({ outOfDate: true });
   });
 

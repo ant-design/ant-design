@@ -54,27 +54,32 @@ export default function createSchemaValidation(form: FormInstance) {
       (error: ValidateErrorEntity) => error,
     );
     // Rules clear their own errors synchronously. Preserve other fields' existing errors.
-    const initialErrors =
-      !options?.validateOnly &&
-      new Map(form.getFieldsError().map(({ name, errors }) => [JSON.stringify(name), errors]));
+    const initialFields = form.getFieldsError();
+    const initialErrors = new Map(
+      initialFields.map(({ name, errors }) => [JSON.stringify(name), errors]),
+    );
     const [issues, failure] = await Promise.all([schemaResult, ruleResult]);
     const fields = new Map(
       failure?.errorFields.map((field) => [JSON.stringify(field.name), field]),
     );
+    const currentFields = form.getFieldsError();
     if (
       failure?.outOfDate ||
       request !== sequence ||
       current !== active ||
       store !== form.getFieldsValue(true) ||
       // Preserved fields can mount or unmount without changing the store.
-      !isEqual(values, form.getFieldsValue()) ||
+      currentFields.length !== initialFields.length ||
       // A blur rule or setFields can supersede this submission without changing a value.
-      (initialErrors &&
-        (form.isFieldsValidating() ||
-          form.getFieldsError().some(({ name, errors }) => {
-            const key = JSON.stringify(name);
-            return !isEqual(errors, fields.get(key)?.errors ?? initialErrors.get(key));
-          })))
+      (!options?.validateOnly && form.isFieldsValidating()) ||
+      currentFields.some(({ name, errors }) => {
+        const key = JSON.stringify(name);
+        return (
+          !initialErrors.has(key) ||
+          (!options?.validateOnly &&
+            !isEqual(errors, fields.get(key)?.errors ?? initialErrors.get(key)))
+        );
+      })
     ) {
       const stale = { values, errorFields: [], outOfDate: true };
       return Promise.reject(stale);

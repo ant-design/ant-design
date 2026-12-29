@@ -1,7 +1,7 @@
 import * as React from 'react';
 import FieldForm, { Field, List, useWatch } from '@rc-component/form';
 import type { FormRef, FormProps as RcFormProps, ValidateErrorEntity } from '@rc-component/form';
-import { useLayoutEffect } from '@rc-component/util';
+import { isEqual, useLayoutEffect } from '@rc-component/util';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 import { clsx } from 'clsx';
 
@@ -282,6 +282,20 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     }
   }, [schemaValidation, schema]);
 
+  // Applying our own field snapshot again would invalidate the submission and erase schema errors.
+  const { fields, onFieldsChange } = restFormProps;
+  const emittedFields = React.useRef<FormProps['fields']>(undefined);
+  const controlled = schema && fields && onFieldsChange;
+  const echoed = controlled && isEqual(fields, emittedFields.current, true);
+  let formChildren = children;
+  if (isFunction(children)) {
+    // Leave ordinary render props on rc-form's root subscription, including during reset.
+    const renderChildren = () => (
+      <Field shouldUpdate>{() => children(wrapForm.getFieldsValue(true), wrapForm)}</Field>
+    );
+    formChildren = schema ? renderChildren() : renderChildren;
+  }
+
   return (
     <VariantContext.Provider value={mergedVariant}>
       <DisabledContextProvider disabled={disabled}>
@@ -297,6 +311,15 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
                 <FieldForm
                   id={name}
                   {...restFormProps}
+                  fields={echoed ? undefined : fields}
+                  onFieldsChange={
+                    controlled
+                      ? (changed, all) => {
+                          emittedFields.current = all;
+                          onFieldsChange(changed, all);
+                        }
+                      : onFieldsChange
+                  }
                   name={name}
                   onFinishFailed={onInternalFinishFailed}
                   form={wrapForm}
@@ -304,14 +327,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
                   style={mergedStyles?.root}
                   className={formClassName}
                 >
-                  {/* Keep subscriptions and field identity when toggling schema. */}
-                  {isFunction(children) ? (
-                    <Field shouldUpdate>
-                      {() => children(wrapForm.getFieldsValue(true), wrapForm)}
-                    </Field>
-                  ) : (
-                    children
-                  )}
+                  {formChildren}
                 </FieldForm>
               </NoFormStyle>
             </FormContext.Provider>
