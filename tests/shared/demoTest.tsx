@@ -20,6 +20,8 @@ const mockNow = Date.parse('2016-11-22');
 
 export type Options = {
   skip?: boolean | string[];
+  /** Inject component styles for extended demos that measure computed styles. */
+  injectStyles?: boolean;
   testingLib?: boolean;
   testRootProps?: false | object;
   /**
@@ -73,10 +75,13 @@ function baseTest(doInject: boolean, component: string, options: Options = {}) {
           );
         }
 
-        // Inject cssinjs cache to avoid create <style /> element
+        // Most extended demos only snapshot popup markup.
+        const mock = doInject && !options.injectStyles ? 'server' : undefined;
         Demo = (
           <ConfigProvider theme={{ hashed: false }}>
-            <StyleProvider cache={createCache()}>{Demo}</StyleProvider>
+            <StyleProvider cache={createCache()} mock={mock}>
+              {Demo}
+            </StyleProvider>
           </ConfigProvider>
         );
 

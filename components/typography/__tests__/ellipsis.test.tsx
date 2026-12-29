@@ -1,6 +1,7 @@
 import React from 'react';
 import { spyElementPrototypes } from '@rc-component/util';
 
+import Typography from '..';
 import {
   act,
   fireEvent,
@@ -541,6 +542,16 @@ describe('Typography.Ellipsis', () => {
       });
     });
 
+    it('shows an array of nodes as the ellipsis tooltip', async () => {
+      const tooltip = [<strong key="label">Status</strong>, ' ready'];
+      const { getByText, findByRole } = render(
+        <Typography.Paragraph ellipsis={{ tooltip }}>{fullStr}</Typography.Paragraph>,
+      );
+
+      fireEvent.mouseEnter(getByText(fullStr));
+      expect(await findByRole('tooltip')).toHaveTextContent('Status ready');
+    });
+
     describe('precision', () => {
       // https://github.com/ant-design/ant-design/issues/50143
       it('should show', async () => {
@@ -614,6 +625,22 @@ describe('Typography.Ellipsis', () => {
     expect(tooltipWrapper.querySelector('.ant-typography')?.getAttribute('aria-label')).toBe(
       'little',
     );
+  });
+
+  it('js ellipsis should update aria-label with children', () => {
+    const { container, rerender } = render(
+      <Base component="p" ellipsis={{ expandable: true }}>
+        bamboo
+      </Base>,
+    );
+    expect(container.querySelector('.ant-typography')).toHaveAttribute('aria-label', 'bamboo');
+
+    rerender(
+      <Base component="p" ellipsis={{ expandable: true }}>
+        little
+      </Base>,
+    );
+    expect(container.querySelector('.ant-typography')).toHaveAttribute('aria-label', 'little');
   });
 
   it('should display tooltip if line clamp', async () => {

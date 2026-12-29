@@ -179,11 +179,11 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
       const tooltipProps: TooltipProps = isPlainObject(showSorterTooltip)
         ? { title: sortTip, ...showSorterTooltip }
         : { title: sortTip };
+      const columnSortersClass = `${prefixCls}-column-sorters`;
       newColumn = {
         ...newColumn,
         className: clsx(newColumn.className, { [`${prefixCls}-column-sort`]: sortOrder }),
         title: (renderProps: ColumnTitleProps<RecordType>) => {
-          const columnSortersClass = `${prefixCls}-column-sorters`;
           const renderColumnTitleWrapper = (
             <span className={`${prefixCls}-column-title`}>
               {renderColumnTitle(column.title, renderProps)}
@@ -217,7 +217,7 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
           return renderSortTitle;
         },
         onHeaderCell: (col) => {
-          const cell: React.HTMLAttributes<HTMLElement> = column.onHeaderCell?.(col) || {};
+          const cell: React.HTMLAttributes<HTMLElement> = { ...column.onHeaderCell?.(col) };
           const originOnClick = cell.onClick;
           const originOKeyDown = cell.onKeyDown;
           cell.onClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -230,7 +230,13 @@ const injectSorter = <RecordType extends AnyObject = AnyObject>(
             originOnClick?.(event);
           };
           cell.onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-            if (event.keyCode === KeyCode.ENTER) {
+            // In tree headers, the expand-all control sits next to the sorter.
+            if (
+              event.keyCode === KeyCode.ENTER &&
+              (event.target === event.currentTarget ||
+                !event.currentTarget.classList.contains(`${prefixCls}-cell-with-append`) ||
+                (event.target as HTMLElement).closest(`.${columnSortersClass}`))
+            ) {
               triggerSorter({
                 column,
                 key: columnKey,
@@ -381,15 +387,13 @@ export const getSortData = <RecordType extends AnyObject = AnyObject>(
 
 interface SorterConfig<RecordType = AnyObject> {
   prefixCls: string;
-  mergedColumns: ColumnsType<RecordType>;
   /**
    * Columns before applying the responsive filter.
    * Used to collect `defaultSortOrder` / controlled `sortOrder` for columns
    * that are currently hidden by `column.responsive`, so the user's sort
    * intent is preserved when the column appears at a different breakpoint.
-   * Falls back to `mergedColumns` when not provided.
    */
-  baseColumns?: ColumnsType<RecordType>;
+  baseColumns: ColumnsType<RecordType>;
   onSorterChange: (
     sorterResult: SorterResult<RecordType> | SorterResult<RecordType>[],
     sortStates: SortState<RecordType>[],
@@ -410,7 +414,6 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
 ] => {
   const {
     prefixCls,
-    mergedColumns,
     baseColumns,
     sortDirections,
     tableLocale,
@@ -423,10 +426,8 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
   // `defaultSortOrder` on a `responsive` column is honored even when the
   // column is not visible at the current breakpoint.
   // See: https://github.com/ant-design/ant-design/issues/32847
-  const collectColumns = baseColumns ?? mergedColumns;
-
   const [sortStates, setSortStates] = React.useState<SortState<RecordType>[]>(() =>
-    collectSortStates<RecordType>(collectColumns, true),
+    collectSortStates<RecordType>(baseColumns, true),
   );
 
   const getColumnMap = (
@@ -453,11 +454,11 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
     // Collect controlled `sortOrder` from the full (pre-responsive) column
     // set so that a controlled `sortOrder` on a hidden responsive column
     // still applies to the sorted data.
-    let collectedStates = collectSortStates<RecordType>(collectColumns, false);
+    let collectedStates = collectSortStates<RecordType>(baseColumns, false);
 
     // Refresh uncontrolled states before applying the same single/multiple-sort rules.
     if (!collectedStates.length) {
-      const columnMap = getColumnMap(collectColumns);
+      const columnMap = getColumnMap(baseColumns);
       collectedStates = sortStates.flatMap((state) => {
         const column = columnMap.get(state.key);
         return column?.sorter
@@ -488,14 +489,12 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
       if (multipleMode === null) {
         patchStates(state);
 
-        if (state.sortOrder) {
-          if (state.multiplePriority === false) {
-            validate = false;
-          } else {
-            multipleMode = true;
-          }
+        if (state.multiplePriority === false) {
+          validate = false;
+        } else {
+          multipleMode = true;
         }
-      } else if (multipleMode && state.multiplePriority !== false) {
+      } else if (state.multiplePriority !== false) {
         patchStates(state);
       } else {
         validate = false;
@@ -504,7 +503,7 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
     });
 
     return validateStates;
-  }, [collectColumns, sortStates]);
+  }, [baseColumns, sortStates]);
 
   // Get render columns title required props
   const columnTitleSorterProps = React.useMemo<ColumnTitleProps<RecordType>>(() => {

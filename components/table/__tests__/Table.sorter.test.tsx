@@ -88,6 +88,36 @@ describe('Table.sorter', () => {
     expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
   });
 
+  it('controlled sortOrder updates when column is hidden by responsive', () => {
+    const columns: ColumnType<any>[] = [
+      { title: 'Name', dataIndex: 'name', key: 'name' },
+      {
+        ...column,
+        title: 'NameSorted',
+        key: 'name-sorted',
+        sortOrder: 'descend',
+        responsive: ['md'],
+      },
+    ];
+    const { container, rerender } = render(
+      <Table columns={columns} dataSource={data} pagination={false} />,
+    );
+
+    expect(container.querySelectorAll('thead th')).toHaveLength(1);
+    expect(renderedNames(container)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
+
+    rerender(
+      <Table
+        columns={[columns[0], { ...columns[1], sortOrder: 'ascend' }]}
+        dataSource={data}
+        pagination={false}
+      />,
+    );
+
+    expect(container.querySelectorAll('thead th')).toHaveLength(1);
+    expect(renderedNames(container)).toEqual(['Jack', 'Jerry', 'Lucy', 'Tom']);
+  });
+
   it('sort will work when column with children', () => {
     const onChange = jest.fn();
     const tableData = [
@@ -1023,6 +1053,35 @@ describe('Table.sorter', () => {
     );
     fireEvent.click(container.querySelector('th')!);
     expect(onClick).toHaveBeenCalled();
+  });
+
+  it('should not modify the object returned by onHeaderCell', () => {
+    const headerCellProps = { style: { color: 'red' } };
+    const onHeaderCell = () => headerCellProps;
+    const onChange = jest.fn();
+    const { container } = render(
+      <Table
+        dataSource={data}
+        columns={[
+          { title: 'Name', dataIndex: 'name', key: 'name', sorter: true, onHeaderCell },
+          { title: 'Key', dataIndex: 'key', key: 'key', sorter: true, onHeaderCell },
+        ]}
+        onChange={onChange}
+      />,
+    );
+    const [nameHeader, keyHeader] = Array.from(container.querySelectorAll('th'));
+
+    fireEvent.click(nameHeader);
+    fireEvent.click(nameHeader);
+
+    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(onChange.mock.calls.map(([, , sorter]) => [sorter.columnKey, sorter.order])).toEqual([
+      ['name', 'ascend'],
+      ['name', 'descend'],
+    ]);
+    expect(nameHeader).toHaveAttribute('aria-sort', 'descending');
+    expect(keyHeader).not.toHaveAttribute('aria-sort');
+    expect(headerCellProps).toEqual({ style: { color: 'red' } });
   });
 
   it('should trigger onHeaderCell onKeyDown for every key in sort column', () => {
