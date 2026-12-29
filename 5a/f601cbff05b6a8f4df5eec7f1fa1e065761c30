@@ -1,0 +1,43 @@
+components/table/interface.ts
+  s_2b0d1d274b7819::t_9e9cfc0c7715c6 28-30,39
+  s_2b0d1d274b7819::t_1a9db64c562b59 25-27,31-38,40-41
+components/table/__tests__/type.test.tsx
+  s_2b0d1d274b7819::t_701cccee97b1ca 2,4,6,43-79
+  s_344e591279b132::t_a5963769740e5d 80
+components/table/__tests__/Table.test.tsx
+  s_2b0d1d274b7819::t_701cccee97b1ca 618-620,622,630-631,641
+components/table/InternalTable.tsx
+  s_2b0d1d274b7819::t_e7846b24970672 197-218,586,676
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "5af601cbff05b6a8f4df5eec7f1fa1e065761c30",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    },
+    "s_344e591279b132": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bfb1-35bb-7081-935b-8fa15ae72b82",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_018f7ca1814507": 1,
+    "t_1a9db64c562b59": 1,
+    "t_2b65e0266be885": 1,
+    "t_701cccee97b1ca": 1,
+    "t_9e9cfc0c7715c6": 1,
+    "t_e7846b24970672": 1
+  }
+}
