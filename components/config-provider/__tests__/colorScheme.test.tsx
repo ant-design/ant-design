@@ -5,6 +5,7 @@ import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import ConfigProvider from '..';
 import { act, render } from '../../../tests/utils';
 import Button from '../../button';
+import Card from '../../card';
 import theme from '../../theme';
 
 const Colors = () => {
@@ -17,14 +18,17 @@ const Colors = () => {
 };
 
 describe('ConfigProvider theme.colorScheme', () => {
+  const originalMatchMedia = window.matchMedia;
+
   afterEach(() => {
+    window.matchMedia = originalMatchMedia;
     jest.restoreAllMocks();
   });
 
   it('follows system changes until a fixed scheme takes over', () => {
     const media = Object.assign(new EventTarget(), { matches: false });
     const remove = jest.spyOn(media, 'removeEventListener');
-    jest.spyOn(window, 'matchMedia').mockReturnValue(media as MediaQueryList);
+    window.matchMedia = () => media as MediaQueryList;
     const demo = (colorScheme: 'light' | 'dark' | 'system') => (
       <ConfigProvider theme={{ colorScheme, algorithm: theme.compactAlgorithm }}>
         <Colors />
@@ -66,7 +70,7 @@ describe('ConfigProvider theme.colorScheme', () => {
         theme={{ colorScheme: 'system', cssVar: { key: 'app', prefix: 'demo' } }}
         csp={{ nonce: 'nonce' }}
       >
-        <Colors />
+        <Button />
       </ConfigProvider>
     );
     const container = document.createElement('div');
@@ -74,10 +78,71 @@ describe('ConfigProvider theme.colorScheme', () => {
     const style = container.querySelector('style')!;
     expect(style.textContent).toContain('@media (prefers-color-scheme: dark)');
     expect(style.nonce).toBe('nonce');
-    expect(style.textContent).toContain('.app{');
+    const button = container.querySelector('button')!;
+    expect(button.matches(style.textContent!.split('{')[0])).toBe(true);
     expect(style.textContent).toContain('--demo-color-bg-container:#141414');
     render(node, { container, hydrate: true });
     expect(container.querySelector('style')).toBeNull();
+    expect(button).toHaveClass('app');
+  });
+
+  it('keeps the card background valid when extracted CSS survives hydration', () => {
+    const node = (
+      <ConfigProvider
+        theme={{
+          colorScheme: 'system',
+          cssVar: { key: 'hydrated' },
+          components: { Card: { algorithm: theme.defaultAlgorithm } },
+        }}
+      >
+        <Card />
+      </ConfigProvider>
+    );
+    const cache = createCache();
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(<StyleProvider cache={cache}>{node}</StyleProvider>);
+    const sheet = document.createElement('style');
+    sheet.textContent = extractStyle(cache, { plain: true, types: 'cssVar' });
+    document.body.appendChild(container);
+    try {
+      render(<StyleProvider cache={createCache()}>{node}</StyleProvider>, {
+        container,
+        hydrate: true,
+      });
+      // The extracted component styles can arrive after the client has mounted.
+      document.head.appendChild(sheet);
+      expect(container.querySelector('.ant-card')).toHaveStyle({
+        '--ant-color-bg-container': '#ffffff',
+      });
+    } finally {
+      sheet.remove();
+      container.remove();
+    }
+  });
+
+  it('honors explicit light defaults and numeric tokens on the dark first paint', () => {
+    const cache = createCache();
+    const html = renderToString(
+      <StyleProvider cache={cache}>
+        <ConfigProvider
+          theme={{
+            colorScheme: 'system',
+            algorithm: (_seed, map) => ({
+              ...map!,
+              controlHeight: map!.colorBgContainer === '#141414' ? 50 : 30,
+            }),
+            components: { Card: { colorBgContainer: '#ffffff' } },
+          }}
+        >
+          <Card />
+          <Button />
+        </ConfigProvider>
+      </StyleProvider>,
+    );
+    expect(html).toContain('--ant-control-height:50px');
+    expect(extractStyle(cache)).toContain(
+      '--ant-color-bg-container:var(--ant-light,#ffffff) var(--ant-dark,#ffffff)',
+    );
   });
 
   it('renders both color schemes for derived component styles without replacing overrides', () => {

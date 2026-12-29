@@ -57,14 +57,10 @@ export const genStyleHooks: typeof createStyleHooks = (
     styleFn,
     isFunction(getDefaultToken)
       ? (token) => {
-          const light = getDefaultToken(token);
           const system = (token as typeof token & { _system?: SystemToken })._system;
-          if (system) {
-            const name = Array.isArray(component) ? component[0] : component;
-            const dark = getDefaultToken({ ...system.dark, ...system.dark[name] });
-            return light && dark ? system.getSystemToken(light, dark) : light;
-          }
-          return light;
+          return system
+            ? system.defaults(component, getDefaultToken, token, options?.unitless)
+            : getDefaultToken(token);
         }
       : getDefaultToken,
     options,

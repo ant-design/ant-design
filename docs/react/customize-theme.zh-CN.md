@@ -53,7 +53,7 @@ Ant Design 设计规范和技术上支持灵活的样式定制，以满足业务
 
 设置 `theme={{ colorScheme: 'system' }}` 可以跟随系统切换明暗主题。设置 `colorScheme` 后，它会选择默认或暗色算法，再依次执行 `algorithm` 中的紧凑算法和自定义算法。未设置时保留原有的算法配置。
 
-服务端渲染时，`system` 使用浅色 Token，并通过媒体查询提前应用深色 CSS 变量。需要在首屏跟随系统的自定义样式，请使用 CSS 变量。应用自身的页面背景需要单独设置。
+服务端渲染时，`system` 使用浅色 Token，并通过媒体查询提前应用深色 CSS 变量。为避免首屏样式影响水合后的主题，服务端使用临时的 CSS 变量作用域，水合后恢复配置的 `cssVar.key`。自定义样式请直接引用 CSS 变量，避免依赖首屏的作用域类名。应用自身的页面背景需要单独设置。
 
 <!-- prettier-ignore -->
 <code src="./_demo/color-scheme.tsx">明暗主题</code>

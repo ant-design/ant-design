@@ -1,12 +1,17 @@
 import React from 'react';
-import { token2CSSVar } from '@ant-design/cssinjs';
+import { token2CSSVar, unit } from '@ant-design/cssinjs';
 import { canUseDom } from '@rc-component/util';
 
-import { isString } from '../_util/is';
+import { isNumber, isString } from '../_util/is';
 import { noop } from '../_util/warning';
 import { darkQuery } from '../theme/getDesignToken';
-import type { GlobalToken } from '../theme/interface';
-import useToken from '../theme/useToken';
+import type {
+  AliasToken,
+  ComponentTokenMap,
+  GlobalToken,
+  OverrideComponent,
+} from '../theme/interface';
+import useToken, { unitless } from '../theme/useToken';
 
 const getMedia = () => (canUseDom() ? window.matchMedia?.(darkQuery) : undefined);
 const subscribe = (notify: () => void) => {
@@ -25,37 +30,71 @@ export const useSystemDark = (enabled: boolean) =>
     getServerSnapshot,
   );
 
+const isCSSValue = (value: unknown) => isNumber(value) || isString(value);
+type Unitless = Partial<Record<string, boolean>>;
+const cssValue = (value: string | number, key: string, noUnit: Unitless = unitless) =>
+  noUnit[key] ? value : unit(value);
+
 // An empty custom property hides one value, while initial selects the fallback.
 export function getSystemToken<T extends object>(
   light: T,
   dark: T,
+  noUnit?: Unitless,
   lightBase?: Partial<T>,
   darkBase?: Partial<T>,
 ): T {
   const result = { ...light };
-  for (const key of Object.keys(light) as (keyof T)[]) {
+  for (const key of Object.keys(light) as (keyof T & string)[]) {
     const value = light[key];
+    const other = dark[key];
+    // cssinjs omits overrides equal to the global token. They may differ in dark mode.
+    const matchesLight = value === lightBase?.[key];
     if (
-      isString(value) &&
-      isString(dark[key]) &&
-      value !== dark[key] &&
-      (value !== lightBase?.[key] || dark[key] !== darkBase?.[key])
+      isCSSValue(value) &&
+      isCSSValue(other) &&
+      (matchesLight ? other !== darkBase?.[key] : value !== other)
     ) {
-      result[key] = `var(--ant-light,${value}) var(--ant-dark,${dark[key]})` as T[keyof T];
+      const day = cssValue(value, key, noUnit);
+      const night = cssValue(other, key, noUnit);
+      result[key] = `var(--ant-light,${day}) var(--ant-dark,${night})` as T[typeof key];
     }
   }
   return result;
 }
 
-export type SystemToken = { dark: GlobalToken; getSystemToken: typeof getSystemToken };
+type ComponentInput<C extends OverrideComponent> = AliasToken & Partial<ComponentTokenMap[C]>;
+
+export function createSystemToken(light: GlobalToken | undefined, dark: GlobalToken) {
+  return {
+    dark,
+    defaults<C extends OverrideComponent>(
+      component: C | [C, string],
+      derive: (token: ComponentInput<C>) => ComponentTokenMap[C],
+      token: ComponentInput<C>,
+      noUnit?: Unitless,
+    ) {
+      // Derive with raw colors and numbers before merging them into CSS variables.
+      const name = Array.isArray(component) ? component[0] : component;
+      const day = derive(light ? { ...light, ...light[name] } : token);
+      const night = derive({ ...dark, ...dark[name] });
+      return day && night ? getSystemToken(day, night, noUnit) : day;
+    },
+  };
+}
+
+export type SystemToken = ReturnType<typeof createSystemToken>;
 
 // Let CSS apply dark variables before hydration, then hand over to the live theme.
 export const SystemStyle: React.FC<{ nonce?: string }> = ({ nonce }) => {
   const [, light, , , cssVar] = useToken();
   const { dark } = (light as GlobalToken & { _system: SystemToken })._system;
   const vars = Object.entries(dark)
-    .filter(([key, value]) => isString(value) && value !== light[key as keyof typeof light])
-    .map(([key, value]) => `${token2CSSVar(key, cssVar?.prefix)}:${value}`)
+    .map(([key, value]) =>
+      isCSSValue(value) && value !== light[key as keyof typeof light]
+        ? `${token2CSSVar(key, cssVar?.prefix)}:${cssValue(value, key)}`
+        : '',
+    )
+    .filter(Boolean)
     .join(';');
 
   const scope = `.${cssVar?.key}`;

@@ -53,7 +53,7 @@ You can switch algorithms by modifying the `algorithm` property of `theme` in Co
 
 Set `theme={{ colorScheme: 'system' }}` to follow the system preference. When set, `colorScheme` chooses the default or dark algorithm before running any compact or custom algorithms in `algorithm`. Omitting it preserves your existing algorithm configuration.
 
-During server rendering, `system` uses light tokens and a media query applies dark CSS variables before hydration. Use CSS variables for custom styles that need to reflect the system preference on first paint. Your app controls the page background.
+During server rendering, `system` uses light tokens and a media query applies dark CSS variables before hydration. A temporary CSS variable scope isolates first-paint styles. After hydration, the configured `cssVar.key` takes over. Reference CSS variables directly in custom styles to avoid depending on the initial scope class. Your app controls the page background.
 
 <!-- prettier-ignore -->
 <code src="./_demo/color-scheme.tsx">Color Scheme</code>

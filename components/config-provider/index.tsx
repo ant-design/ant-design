@@ -104,7 +104,7 @@ import {
   defaultPrefixCls,
   Variants,
 } from './context';
-import { getSystemToken, SystemStyle, useSystemDark } from './colorScheme';
+import { createSystemToken, getSystemToken, SystemStyle, useSystemDark } from './colorScheme';
 import type { RenderEmptyHandler } from './defaultRenderEmpty';
 import { DisabledContextProvider } from './DisabledContext';
 import useConfig from './hooks/useConfig';
@@ -738,26 +738,27 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
     const parsedComponents = parseComponents(themeObj);
 
     const mergedToken = { ...defaultSeedToken, ...token };
-    if (followSystem && systemDark === null) {
+    const systemSSR = followSystem && systemDark === null;
+    if (systemSSR) {
       const darkTheme = getTheme(mergedTheme, true);
       const dark = getComputedToken(
         mergedToken,
         { override: mergedToken, ...parseComponents(darkTheme) },
         darkTheme,
       );
-      if (components) {
-        const light = getComputedToken(
+      const names = Object.keys(parsedComponents);
+      let light: typeof dark | undefined;
+      if (names.length) {
+        light = getComputedToken(
           mergedToken,
           { override: mergedToken, ...parsedComponents },
           themeObj,
         );
-        Object.keys(parsedComponents).forEach((key) => {
-          if (parsedComponents[key].theme) {
-            parsedComponents[key] = getSystemToken(light[key], dark[key], light, dark);
-          }
-        });
+        for (const key of names) {
+          parsedComponents[key] = getSystemToken(light[key], dark[key], undefined, light, dark);
+        }
       }
-      Object.assign(mergedToken, { _system: { dark, getSystemToken } });
+      Object.assign(mergedToken, { _system: createSystemToken(light, dark) });
     }
 
     return {
@@ -770,7 +771,8 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
         override: mergedToken,
         ...parsedComponents,
       },
-      cssVar,
+      // Extracted CSS may outlive the media query that selects the server-side values.
+      cssVar: systemSSR ? { ...cssVar, key: `${cssVar?.key}-system` } : cssVar,
     };
   }, [mergedTheme, systemDark, followSystem]);
 
