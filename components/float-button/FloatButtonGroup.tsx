@@ -173,8 +173,9 @@ const InternalFloatButtonGroup = (
   React.useEffect(() => {
     if (clickTrigger) {
       const onDocClick = (e: MouseEvent) => {
-        // Skip if click on the group
-        if (floatButtonGroupRef.current?.contains(e.target as Node)) {
+        const group = floatButtonGroupRef.current;
+        // At the document, clicks inside a shadow root are retargeted to its host.
+        if (group && (group.contains(e.target as Node) || e.composedPath?.().includes(group))) {
           return;
         }
         triggerOpen(false);

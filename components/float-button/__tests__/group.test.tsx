@@ -111,6 +111,30 @@ describe('FloatButtonGroup', () => {
     fireEvent.click(container.querySelector('.ant-float-btn-group')!);
     expect(onOpenChange).toHaveBeenCalledTimes(1);
   });
+  it('distinguishes clicks inside and outside the group in a shadow root', () => {
+    const host = document.body.appendChild(document.createElement('div'));
+    const shadowRoot = host.attachShadow({ mode: 'open' });
+    const container = shadowRoot.appendChild(document.createElement('div'));
+    const onOpenChange = jest.fn();
+
+    try {
+      const { getByRole } = render(
+        <FloatButton.Group trigger="click" aria-label="Menu" onOpenChange={onOpenChange}>
+          <FloatButton aria-label="Action" />
+        </FloatButton.Group>,
+        { container },
+      );
+
+      fireEvent.click(getByRole('button', { name: 'Menu' }));
+      fireEvent.click(getByRole('button', { name: 'Action' }));
+      expect(onOpenChange.mock.calls).toEqual([[true]]);
+
+      fireEvent.click(container);
+      expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
+    } finally {
+      host.remove();
+    }
+  });
   it('support click out auto close', () => {
     const onOpenChange = jest.fn();
     const { container } = render(
