@@ -1,0 +1,22 @@
+components/table/InternalTable.tsx
+  s_2b0d1d274b7819::t_b96772957a5664 43,541,543,549,551-552,554-558,562
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "4fa25861b55303b6044c65218d4c3b9b5e7e23ae",
+  "prompts": {},
+  "sessions": {
+    "s_2b0d1d274b7819": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bf94-850d-74a1-852f-223d33c113de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "afc163 <afc163@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_b96772957a5664": 1
+  }
+}
