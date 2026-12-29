@@ -9,7 +9,7 @@ const getScroll = (target: HTMLElement | Window | Document | null): number => {
   if (isWindow(target)) {
     result = target.pageYOffset;
   } else if (isDocument(target)) {
-    result = target.documentElement.scrollTop;
+    result = (target.scrollingElement ?? target.documentElement).scrollTop;
   } else if (isHTMLElement(target)) {
     result = target.scrollTop;
   } else if (target) {

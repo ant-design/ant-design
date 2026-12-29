@@ -1,4 +1,5 @@
 import { waitFakeTimer } from '../../../tests/utils';
+import getScroll from '../getScroll';
 import scrollTo from '../scrollTo';
 
 describe('Test ScrollTo function', () => {
@@ -19,6 +20,17 @@ describe('Test ScrollTo function', () => {
 
   afterAll(() => {
     jest.useRealTimers();
+  });
+
+  it('reads and writes the scrolling element of a quirks-mode document', () => {
+    const doc = document.implementation.createHTMLDocument();
+    Object.defineProperty(doc, 'scrollingElement', { value: doc.body });
+    doc.body.scrollTop = 56;
+
+    expect(getScroll(doc)).toBe(56);
+    scrollTo(245, { getContainer: () => doc, duration: 0 });
+    expect(doc.body.scrollTop).toBe(245);
+    expect(doc.documentElement.scrollTop).toBe(0);
   });
 
   it('test scrollTo', async () => {
