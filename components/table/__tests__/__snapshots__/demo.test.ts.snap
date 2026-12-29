@@ -29841,26 +29841,24 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent:0px"
                     >
-                      <div
-                        data-table-tree-cell=""
+                      <span
+                        data-table-tree-controls=""
                       >
-                        <div>
-                          <span
-                            class="ant-table-row-indent indent-level-0"
-                            style="padding-left:0px"
-                          />
-                          <button
-                            aria-expanded="false"
-                            aria-label="Expand row"
-                            class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                            type="button"
-                          />
-                        </div>
-                        <div>
-                          John Brown sr.
-                        </div>
-                      </div>
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left:0px"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
+                      John Brown sr.
                     </td>
                     <td
                       class="ant-table-cell"
@@ -29896,26 +29894,24 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent:0px"
                     >
-                      <div
-                        data-table-tree-cell=""
+                      <span
+                        data-table-tree-controls=""
                       >
-                        <div>
-                          <span
-                            class="ant-table-row-indent indent-level-0"
-                            style="padding-left:0px"
-                          />
-                          <button
-                            aria-expanded="false"
-                            aria-label="Expand row"
-                            class="ant-table-row-expand-icon ant-table-row-expand-icon-spaced"
-                            type="button"
-                          />
-                        </div>
-                        <div>
-                          Joe Black
-                        </div>
-                      </div>
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left:0px"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-spaced"
+                          type="button"
+                        />
+                      </span>
+                      Joe Black
                     </td>
                     <td
                       class="ant-table-cell"
@@ -30907,26 +30903,24 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent:0px"
                     >
-                      <div
-                        data-table-tree-cell=""
+                      <span
+                        data-table-tree-controls=""
                       >
-                        <div>
-                          <span
-                            class="ant-table-row-indent indent-level-0"
-                            style="padding-left:0px"
-                          />
-                          <button
-                            aria-expanded="false"
-                            aria-label="Expand row"
-                            class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                            type="button"
-                          />
-                        </div>
-                        <div>
-                          Edward 0
-                        </div>
-                      </div>
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left:0px"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
+                      Edward 0
                     </td>
                     <td
                       class="ant-table-cell"
@@ -30962,26 +30956,24 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent:0px"
                     >
-                      <div
-                        data-table-tree-cell=""
+                      <span
+                        data-table-tree-controls=""
                       >
-                        <div>
-                          <span
-                            class="ant-table-row-indent indent-level-0"
-                            style="padding-left:0px"
-                          />
-                          <button
-                            aria-expanded="false"
-                            aria-label="Expand row"
-                            class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                            type="button"
-                          />
-                        </div>
-                        <div>
-                          Edward 1
-                        </div>
-                      </div>
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left:0px"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
+                      Edward 1
                     </td>
                     <td
                       class="ant-table-cell"
@@ -31017,26 +31009,24 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent:0px"
                     >
-                      <div
-                        data-table-tree-cell=""
+                      <span
+                        data-table-tree-controls=""
                       >
-                        <div>
-                          <span
-                            class="ant-table-row-indent indent-level-0"
-                            style="padding-left:0px"
-                          />
-                          <button
-                            aria-expanded="false"
-                            aria-label="Expand row"
-                            class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                            type="button"
-                          />
-                        </div>
-                        <div>
-                          Edward 2
-                        </div>
-                      </div>
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left:0px"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
+                      Edward 2
                     </td>
                     <td
                       class="ant-table-cell"
@@ -31072,26 +31062,24 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent:0px"
                     >
-                      <div
-                        data-table-tree-cell=""
+                      <span
+                        data-table-tree-controls=""
                       >
-                        <div>
-                          <span
-                            class="ant-table-row-indent indent-level-0"
-                            style="padding-left:0px"
-                          />
-                          <button
-                            aria-expanded="false"
-                            aria-label="Expand row"
-                            class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                            type="button"
-                          />
-                        </div>
-                        <div>
-                          Edward 3
-                        </div>
-                      </div>
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left:0px"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
+                      Edward 3
                     </td>
                     <td
                       class="ant-table-cell"
@@ -31127,26 +31115,24 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent:0px"
                     >
-                      <div
-                        data-table-tree-cell=""
+                      <span
+                        data-table-tree-controls=""
                       >
-                        <div>
-                          <span
-                            class="ant-table-row-indent indent-level-0"
-                            style="padding-left:0px"
-                          />
-                          <button
-                            aria-expanded="false"
-                            aria-label="Expand row"
-                            class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                            type="button"
-                          />
-                        </div>
-                        <div>
-                          Edward 4
-                        </div>
-                      </div>
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left:0px"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
+                      Edward 4
                     </td>
                     <td
                       class="ant-table-cell"

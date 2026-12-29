@@ -13,7 +13,7 @@ import {
   useSemanticRootStyle,
 } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
-import { isFunction, isNumber, isPlainObject, isPrimitive } from '../_util/is';
+import { isFunction, isNumber, isPlainObject } from '../_util/is';
 import type { Breakpoint } from '../_util/responsiveObserver';
 import scrollTo from '../_util/scrollTo';
 import type { AnyObject } from '../_util/type';
@@ -145,19 +145,18 @@ interface ChangeEventInfo<RecordType = AnyObject> {
   resetPagination: (current?: number, pageSize?: number) => void;
 }
 
-export interface TableProps<RecordType = AnyObject>
-  extends Omit<
-    RcTableProps<RecordType>,
-    | 'transformColumns'
-    | 'internalHooks'
-    | 'internalRefs'
-    | 'data'
-    | 'columns'
-    | 'scroll'
-    | 'emptyText'
-    | 'classNames'
-    | 'styles'
-  > {
+export interface TableProps<RecordType = AnyObject> extends Omit<
+  RcTableProps<RecordType>,
+  | 'transformColumns'
+  | 'internalHooks'
+  | 'internalRefs'
+  | 'data'
+  | 'columns'
+  | 'scroll'
+  | 'emptyText'
+  | 'classNames'
+  | 'styles'
+> {
   classNames?: TableSemanticAllType<RecordType>['classNamesAndFn'];
   styles?: TableSemanticAllType<RecordType>['stylesAndFn'];
   dropdownPrefixCls?: string;
@@ -641,12 +640,20 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
         const Cell = bodyCell || (virtual ? 'div' : props.scope ? 'th' : 'td');
         if (treeCell) {
           const [controls, content] = children as [React.ReactNode, React.ReactNode];
-          if (controls || !isPrimitive(content)) {
-            children = (
-              <div data-table-tree-cell="">
-                {controls && <div>{controls}</div>}
-                <div>{content}</div>
-              </div>
+          const controlChildren = React.isValidElement<{ children: React.ReactNode }>(controls)
+            ? controls.props.children
+            : undefined;
+          const indent = Array.isArray(controlChildren) ? controlChildren[0] : undefined;
+          if (React.isValidElement<{ style?: React.CSSProperties }>(indent)) {
+            const style = {
+              ...props.style,
+              '--table-tree-indent': indent.props.style?.paddingLeft,
+            };
+            return React.createElement(
+              Cell,
+              { ...props, ref, style, 'data-table-tree-cell': '' },
+              <span data-table-tree-controls="">{controls}</span>,
+              content,
             );
           }
         }
@@ -666,8 +673,12 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   );
 
   // ============================ Render ============================
+  const hasCustomExpandIcon =
+    components?.ExpandIcon || expandable?.expandIcon || table?.expandable?.expandIcon || expandIcon;
   const treeColumnIndex =
-    !customBody && expandType === 'nest' ? (mergedExpandable.expandIconColumnIndex ?? 0) : -1;
+    !customBody && !hasCustomExpandIcon && expandType === 'nest'
+      ? (mergedExpandable.expandIconColumnIndex ?? 0)
+      : -1;
   const transformColumns = React.useCallback(
     (innerColumns: ColumnsType<RecordType>): ColumnsType<RecordType> => {
       const columns = transformTitleColumns(

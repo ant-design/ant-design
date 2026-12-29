@@ -19,6 +19,8 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
     borderRadius,
     tablePaddingVertical,
     tablePaddingHorizontal,
+    tablePaddingHorizontalMiddle,
+    tablePaddingHorizontalSmall,
     tableExpandedRowBg,
     paddingXXS,
     expandIconMarginTop,
@@ -122,16 +124,29 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
         marginInlineEnd: paddingXS,
       },
 
-      '[data-table-tree-cell]': {
-        '&, & > div': { display: 'contents' },
+      [componentCls]: {
+        '--table-tree-padding': unit(tablePaddingHorizontal),
       },
 
-      [`${componentCls}-cell-with-append > [data-table-tree-cell]`]: {
-        display: 'flex',
-        alignItems: 'flex-start',
+      [`${componentCls}${componentCls}-medium`]: {
+        '--table-tree-padding': unit(tablePaddingHorizontalMiddle),
+      },
 
-        '> div': { display: 'block', flex: 'none' },
-        '> :last-child': { flex: 'auto', minWidth: 0 },
+      [`${componentCls}${componentCls}-small`]: {
+        '--table-tree-padding': unit(tablePaddingHorizontalSmall),
+      },
+
+      [`${componentCls} [data-table-tree-cell]`]: {
+        '--table-tree-controls-width': `calc(var(--table-tree-indent, 0px) + ${unit(
+          expandIconSize,
+        )} + ${unit(paddingXS)})`,
+        paddingInlineStart: 'calc(var(--table-tree-padding) + var(--table-tree-controls-width))',
+
+        '> [data-table-tree-controls]': {
+          display: 'flex',
+          float: 'inline-start',
+          marginInlineStart: 'calc(-1 * var(--table-tree-controls-width))',
+        },
       },
 
       [`tr${componentCls}-expanded-row`]: {

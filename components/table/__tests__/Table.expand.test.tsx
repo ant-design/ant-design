@@ -1,11 +1,11 @@
 import React from 'react';
 
-import type { FormInstance } from '../../form';
-import Form from '../../form';
-import Input from '../../input';
 import type { TableProps } from '..';
 import Table from '..';
 import { fireEvent, render } from '../../../tests/utils';
+import type { FormInstance } from '../../form';
+import Form from '../../form';
+import Input from '../../input';
 
 const columns: TableProps['columns'] = [
   {
@@ -77,7 +77,7 @@ describe('Table.expand', () => {
   });
 
   it.each([false, true])(
-    'keeps a flat expand-column input native, then seats it beside the control when nested (selection %s)',
+    'preserves the expand-column input, value and focus when tree data is added (selection %s)',
     (withSelection) => {
       const rowSelection = withSelection ? {} : undefined;
       const editableColumns: TableProps<typeof John>['columns'] = [
@@ -97,11 +97,14 @@ describe('Table.expand', () => {
       rerender(<Table columns={editableColumns} dataSource={data} rowSelection={rowSelection} />);
 
       const nestedInput = getByRole('textbox', { name: 'Name' });
-      const layout = nestedInput.closest('td')?.querySelector('[data-table-tree-cell]');
-      expect(layout).toContainElement(getByRole('button', { name: 'Expand row' }));
-      expect(nestedInput.parentElement).toBe(layout?.lastElementChild);
-      expect(getByRole('button', { name: 'Expand row' }).parentElement).not.toBe(
-        nestedInput.parentElement,
+      const cell = nestedInput.closest('td');
+      expect(nestedInput).toBe(input);
+      expect(nestedInput).toHaveValue('Edited name');
+      expect(nestedInput).toHaveFocus();
+      expect(nestedInput.parentElement).toBe(cell);
+      expect(cell).toHaveAttribute('data-table-tree-cell', '');
+      expect(cell?.querySelector('[data-table-tree-controls]')).toContainElement(
+        getByRole('button', { name: 'Expand row' }),
       );
     },
   );
@@ -127,7 +130,7 @@ describe('Table.expand', () => {
     expect(cell).toHaveAttribute('scope', 'row');
     expect(cell).toHaveAttribute('title', 'Full name');
     expect(cell).toHaveClass('tree-table-cell-with-append');
-    expect(cell.querySelector('[data-table-tree-cell]')).toContainElement(
+    expect(cell.querySelector('[data-table-tree-controls]')).toContainElement(
       getByRole('button', { name: 'Expand row' }),
     );
   });
@@ -140,7 +143,7 @@ describe('Table.expand', () => {
     const cell = getByRole('cell', { name: /John/ });
     expect(cell).toHaveAttribute('title', 'John');
     expect(cell).toHaveClass('ant-table-cell-ellipsis');
-    expect(cell.querySelector('[data-table-tree-cell]')).toBeNull();
+    expect(cell).not.toHaveAttribute('data-table-tree-cell');
   });
 
   it('places a nested React label beside the tree expand control', () => {
@@ -159,11 +162,10 @@ describe('Table.expand', () => {
     );
 
     const cell = getByRole('cell', { name: label });
-    const layout = cell.querySelector('[data-table-tree-cell]');
+    const controls = cell.querySelector('[data-table-tree-controls]');
     const text = cell.querySelector('.tree-label');
-    expect(layout).toContainElement(getByRole('button', { name: 'Expand row' }));
-    expect(text?.parentElement).toBe(layout?.lastElementChild);
-    expect(getByRole('button', { name: 'Expand row' }).parentElement).not.toBe(text?.parentElement);
+    expect(controls).toContainElement(getByRole('button', { name: 'Expand row' }));
+    expect(text?.parentElement).toBe(cell);
     expect(text).toHaveTextContent(label);
   });
 
