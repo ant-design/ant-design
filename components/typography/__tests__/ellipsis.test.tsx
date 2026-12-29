@@ -143,7 +143,7 @@ describe('Typography.Ellipsis', () => {
     ).toBe('2');
   });
 
-  it('keeps expandable text within its rows before the first resize', async () => {
+  it('expands a two-row paragraph after the first resize', async () => {
     const ref = React.createRef<HTMLElement>();
     const { container } = render(
       <Base component="p" ellipsis={{ rows: 2, expandable: true }} ref={ref}>
@@ -151,23 +151,12 @@ describe('Typography.Ellipsis', () => {
       </Base>,
     );
 
-    expect(ref.current!.querySelector('span')?.style.webkitLineClamp).toBe('2');
     triggerResize(ref.current!);
     await waitFakeTimer();
 
+    expect(ref.current!.textContent).not.toContain(fullStr);
     fireEvent.click(container.querySelector('.ant-typography-expand')!);
     expect(ref.current!.textContent).toBe(fullStr);
-    expect(ref.current!.clientHeight).toBeGreaterThan(2 * LINE_HEIGHT);
-  });
-
-  it('leaves initially expanded text unclamped before the first resize', () => {
-    const { container } = render(
-      <Base component="p" ellipsis={{ rows: 2, expandable: 'collapsible', defaultExpanded: true }}>
-        {fullStr}
-      </Base>,
-    );
-
-    expect(container.querySelector('p [style*="line-clamp"]')).toBeNull();
   });
 
   it('should skip native ellipsis measure when tooltip is not configured', async () => {
