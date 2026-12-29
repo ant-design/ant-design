@@ -43,7 +43,7 @@ const localeValues: Locale = {
     filterCheckAll: 'تحديد جميع العناصر',
     filterSearchPlaceholder: 'البحث في عوامل التصفية',
     emptyText: 'لا توجد بيانات',
-    selectNone: 'مسح جميع البيانات',
+    selectNone: 'إلغاء تحديد جميع البيانات',
   },
   Tour: {
     Next: 'التالي',
