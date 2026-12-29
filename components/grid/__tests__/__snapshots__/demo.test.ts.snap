@@ -71,6 +71,38 @@ Array [
 ]
 `;
 
+exports[`renders components/grid/demo/container.tsx correctly 1`] = `
+<div
+  style="resize:horizontal;overflow:auto;max-width:100%;padding-bottom:12px"
+>
+  <div
+    class="ant-row css-var-test-id"
+    style="row-gap:8px"
+  >
+    <div
+      class="ant-col ant-col-xs-24 css-var-test-id"
+    >
+      Col 1
+    </div>
+    <div
+      class="ant-col ant-col-xs-24 css-var-test-id"
+    >
+      Col 2
+    </div>
+    <div
+      class="ant-col ant-col-xs-24 css-var-test-id"
+    >
+      Col 3
+    </div>
+    <div
+      class="ant-col ant-col-xs-24 css-var-test-id"
+    >
+      Col 4
+    </div>
+  </div>
+</div>
+`;
+
 exports[`renders components/grid/demo/flex.tsx correctly 1`] = `
 Array [
   <div

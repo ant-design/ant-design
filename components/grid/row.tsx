@@ -1,15 +1,18 @@
 import * as React from 'react';
+import { useResizeObserver } from '@rc-component/resize-observer';
+import { composeRef } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { isNumber, isPlainObject, isString } from '../_util/is';
 import type { Breakpoint, ScreenMap } from '../_util/responsiveObserver';
-import { responsiveArray } from '../_util/responsiveObserver';
+import { responsiveArray, responsiveArrayReversed } from '../_util/responsiveObserver';
 import { ConfigContext } from '../config-provider/context';
+import { useToken } from '../theme/internal';
 import useBreakpoint from './hooks/useBreakpoint';
 import useGutter from './hooks/useGutter';
 import RowContext from './RowContext';
 import type { RowContextState } from './RowContext';
-import { useRowStyle } from './style';
+import { getMediaSize, useRowStyle } from './style';
 
 const _RowAligns = ['top', 'middle', 'bottom', 'stretch'] as const;
 const _RowJustify = [
@@ -36,7 +39,39 @@ export interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
   align?: (typeof _RowAligns)[number] | ResponsiveAligns;
   justify?: (typeof _RowJustify)[number] | ResponsiveJustify;
   prefixCls?: string;
+  responsiveMode?: 'screen' | 'container';
   wrap?: boolean;
+}
+
+function useContainerScreens(enabled: boolean, ref: React.RefObject<HTMLDivElement | null>) {
+  const [, token] = useToken();
+  const [width, setWidth] = React.useState(0);
+  useResizeObserver(
+    enabled,
+    () => ref.current!,
+    undefined,
+    ({ offsetWidth }, row) => {
+      // Negative gutter margins widen the row and must not move its own breakpoints.
+      const margin = Number.parseFloat(getComputedStyle(row).marginInline) || 0;
+      setWidth(offsetWidth + Math.min(margin, 0) * 2);
+    },
+  );
+
+  const sizes = enabled && getMediaSize(token);
+  const active = sizes && responsiveArray.find((size) => size === 'xs' || width >= sizes[size]);
+  return React.useMemo(() => {
+    if (!active) {
+      return undefined;
+    }
+    const screens: ScreenMap = {};
+    for (const size of responsiveArrayReversed) {
+      screens[size] = size !== 'xs' || size === active;
+      if (size === active) {
+        break;
+      }
+    }
+    return screens;
+  }, [active]);
 }
 
 const getMergedPropByScreen = (
@@ -72,6 +107,7 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
     style,
     children,
     gutter = 0,
+    responsiveMode,
     wrap,
     ...others
   } = props;
@@ -82,7 +118,14 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
     isPlainObject(align) ||
     isPlainObject(justify) ||
     (Array.isArray(gutter) ? gutter.some(isPlainObject) : isPlainObject(gutter));
-  const screens = useBreakpoint(true, null, needsBreakpoints);
+  const rowRef = React.useRef<HTMLDivElement>(null);
+  const containerScreens = useContainerScreens(responsiveMode === 'container', rowRef);
+  const mergedRef = React.useMemo(
+    () => (responsiveMode === 'container' ? composeRef(ref, rowRef) : ref),
+    [ref, responsiveMode],
+  );
+  const viewportScreens = useBreakpoint(true, null, !containerScreens && needsBreakpoints);
+  const screens = containerScreens ?? viewportScreens;
 
   const mergedAlign = getMergedPropByScreen(align, screens);
   const mergedJustify = getMergedPropByScreen(justify, screens);
@@ -122,13 +165,13 @@ const Row = React.forwardRef<HTMLDivElement, RowProps>((props, ref) => {
   rowStyle.rowGap = gutterV;
 
   const rowContext = React.useMemo<RowContextState>(
-    () => ({ gutter: [gutterH, gutterV] as [number, number], wrap }),
-    [gutterH, gutterV, wrap],
+    () => ({ gutter: [gutterH, gutterV] as [number, number], wrap, containerScreens }),
+    [gutterH, gutterV, wrap, containerScreens],
   );
 
   return (
     <RowContext.Provider value={rowContext}>
-      <div {...others} className={classes} style={{ ...rowStyle, ...style }} ref={ref}>
+      <div {...others} className={classes} style={{ ...rowStyle, ...style }} ref={mergedRef}>
         {children}
       </div>
     </RowContext.Provider>
