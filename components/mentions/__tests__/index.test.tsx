@@ -58,6 +58,17 @@ describe('Mentions', () => {
     ]);
   });
 
+  it('extracts mentions from tab-separated text with the default separator', () => {
+    expect(getMentions('Review:\t@alice\t\t@bob')).toEqual([
+      { prefix: '@', value: 'alice' },
+      { prefix: '@', value: 'bob' },
+    ]);
+    expect(getMentions('@Mary\tJane|@Ada', { split: '|' })).toEqual([
+      { prefix: '@', value: 'Mary\tJane' },
+      { prefix: '@', value: 'Ada' },
+    ]);
+  });
+
   it('getMentions', () => {
     const mentions = getMentions('@light #bamboo cat', { prefix: ['@', '#'] });
     expect(mentions).toEqual([

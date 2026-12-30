@@ -326,7 +326,7 @@ Mentions.getMentions = (value = '', config: MentionsConfig = {}): MentionsEntity
   const { prefix = '@', split = ' ' } = config;
   const prefixList: string[] = toList(prefix);
 
-  const separator = split === ' ' ? /[ \r\n]+/ : split;
+  const separator = split === ' ' ? /[ \t\r\n]+/ : split;
   return value.split(separator).reduce<MentionsEntity[]>((list, str = '') => {
     let hitPrefix: string | null = null;
 
