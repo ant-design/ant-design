@@ -233,19 +233,13 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     [notFoundContent, direction],
   );
 
+  const renderedItems = useMemo(() => dataSource.map(renderItem), [dataSource, render]);
   const [filteredItems, filteredRenderItems] = useMemo(() => {
-    const filterItems: RecordType[] = [];
-    const filterRenderItems: RenderedItem<RecordType>[] = [];
-    dataSource.forEach((item) => {
-      const renderedItem = renderItem(item);
-      if (filterValue && !matchFilter(renderedItem.renderedText, item)) {
-        return;
-      }
-      filterItems.push(item);
-      filterRenderItems.push(renderedItem);
-    });
-    return [filterItems, filterRenderItems] as const;
-  }, [dataSource, filterValue, filterOption, direction, render]);
+    const matches = filterValue
+      ? renderedItems.filter(({ renderedText, item }) => matchFilter(renderedText, item))
+      : renderedItems;
+    return [matches.map(({ item }) => item), matches] as const;
+  }, [renderedItems, filterValue, filterOption, direction]);
 
   const checkedActiveItems = useMemo<RecordType[]>(() => {
     return filteredItems.filter((item) => checkedKeysSet.has(item.key) && !item.disabled);

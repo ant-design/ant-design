@@ -36,6 +36,29 @@ describe('Transfer.Search', () => {
     expect(rows()[0]).toHaveTextContent('b');
   });
 
+  it('reuses rendered rows while searching and refreshes them when the data or renderer changes', () => {
+    const renderItem = jest.fn((item: (typeof dataSource)[number]) => ({
+      label: <strong>{item.title}</strong>,
+      value: `sku-${item.key}`,
+    }));
+    const props = { dataSource, render: renderItem, pagination: { pageSize: 1 }, showSearch: true };
+    const { container, rerender } = render(<Transfer {...props} />);
+    const input = container.querySelector('input[type="text"]')!;
+    const row = () => container.querySelector('.ant-transfer-list-content-item');
+
+    renderItem.mockClear();
+    fireEvent.change(input, { target: { value: 'sku-' } });
+    fireEvent.change(input, { target: { value: 'sku-b' } });
+    expect(row()).toHaveTextContent('b');
+    expect(renderItem).not.toHaveBeenCalled();
+
+    const updated = [{ ...dataSource[1], title: 'Updated' }];
+    rerender(<Transfer {...props} dataSource={updated} />);
+    expect(row()).toHaveTextContent('Updated');
+    rerender(<Transfer {...props} dataSource={updated} render={(item) => item.title} />);
+    expect(row()).toBeNull();
+  });
+
   it('should show cross icon when input value exists', () => {
     const { container, rerender } = render(<Search value="" />);
     expect(container.firstChild).toMatchSnapshot();
