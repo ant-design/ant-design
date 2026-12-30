@@ -133,9 +133,9 @@ const localeValues: Locale = {
         range: '${label} meýdany ${min}-${max} simwol aralygynda bolmaly',
       },
       number: {
-        len: '${label} meýdany ${len} deň bolmaly',
-        min: '${label} meýdany ${min} az bolmaly däl',
-        max: '${label} meýdany ${max} köp bolmaly däl',
+        len: '${label} meýdany ${len} bolmaly',
+        min: '${label} meýdany iň azyndan ${min} bolmaly',
+        max: '${label} meýdany iň köp ${max} bolmaly',
         range: '${label} ${min}-${max} aralygynda bolmaly',
       },
       array: {
