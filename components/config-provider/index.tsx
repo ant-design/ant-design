@@ -12,8 +12,10 @@ import LocaleProvider, { ANT_MARK } from '../locale';
 import type { LocaleContextProps } from '../locale/context';
 import LocaleContext from '../locale/context';
 import defaultLocale from '../locale/en_US';
-import { defaultTheme, DesignTokenContext } from '../theme/context';
+import { DesignTokenContext } from '../theme/context';
+import { getTheme } from '../theme/getDesignToken';
 import defaultSeedToken from '../theme/themes/seed';
+import { getComputedToken } from '../theme/useToken';
 import UniqueProvider from '../tooltip/UniqueProvider';
 import type {
   AlertConfig,
@@ -102,6 +104,7 @@ import {
   defaultPrefixCls,
   Variants,
 } from './context';
+import { createSystemToken, getSystemToken, SystemStyle, useSystemDark } from './colorScheme';
 import type { RenderEmptyHandler } from './defaultRenderEmpty';
 import { DisabledContextProvider } from './DisabledContext';
 import useConfig from './hooks/useConfig';
@@ -497,6 +500,8 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
   const csp = customCsp || parentContext.csp;
 
   const mergedTheme = useTheme(theme, parentContext.theme, { prefixCls: getPrefixCls('') });
+  const followSystem = !!theme && mergedTheme?.colorScheme === 'system';
+  const systemDark = useSystemDark(followSystem);
 
   if (process.env.NODE_ENV !== 'production') {
     existThemeConfig = existThemeConfig || !!mergedTheme;
@@ -656,6 +661,7 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
 
   let childNode = (
     <>
+      {followSystem && systemDark === null && <SystemStyle nonce={csp?.nonce} />}
       {!mergedTheme?.zeroRuntime && <IconStyle iconPrefixCls={iconPrefixCls} csp={csp} />}
       <PropWarning dropdownMatchSelectWidth={dropdownMatchSelectWidth} />
       {children}
@@ -709,32 +715,51 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
 
   // ================================ Dynamic theme ================================
   const memoTheme = React.useMemo(() => {
-    const { algorithm, token, components, cssVar, ...rest } = mergedTheme || {};
-    const themeObj =
-      algorithm && (!Array.isArray(algorithm) || algorithm.length > 0)
-        ? createTheme(algorithm)
-        : defaultTheme;
-
-    const parsedComponents: any = {};
-    Object.entries(components || {}).forEach(([componentName, componentToken]) => {
-      const parsedToken: typeof componentToken & { theme?: typeof defaultTheme } = {
-        ...componentToken,
-      };
-      if ('algorithm' in parsedToken) {
-        if (parsedToken.algorithm === true) {
-          parsedToken.theme = themeObj;
-        } else if (Array.isArray(parsedToken.algorithm) || isFunction(parsedToken.algorithm)) {
-          parsedToken.theme = createTheme(parsedToken.algorithm);
+    const { algorithm, colorScheme, token, components, cssVar, ...rest } = mergedTheme || {};
+    const themeObj = getTheme({ algorithm, colorScheme }, !!systemDark);
+    const parseComponents = (base: typeof themeObj) => {
+      const parsedComponents: any = {};
+      Object.entries(components || {}).forEach(([componentName, componentToken]) => {
+        const parsedToken: typeof componentToken & { theme?: typeof base } = {
+          ...componentToken,
+        };
+        if ('algorithm' in parsedToken) {
+          if (parsedToken.algorithm === true) {
+            parsedToken.theme = base;
+          } else if (Array.isArray(parsedToken.algorithm) || isFunction(parsedToken.algorithm)) {
+            parsedToken.theme = createTheme(parsedToken.algorithm);
+          }
+          delete parsedToken.algorithm;
         }
-        delete parsedToken.algorithm;
-      }
-      parsedComponents[componentName] = parsedToken;
-    });
-
-    const mergedToken = {
-      ...defaultSeedToken,
-      ...token,
+        parsedComponents[componentName] = parsedToken;
+      });
+      return parsedComponents;
     };
+    const parsedComponents = parseComponents(themeObj);
+
+    const mergedToken = { ...defaultSeedToken, ...token };
+    const systemSSR = followSystem && systemDark === null;
+    if (systemSSR) {
+      const darkTheme = getTheme(mergedTheme, true);
+      const dark = getComputedToken(
+        mergedToken,
+        { override: mergedToken, ...parseComponents(darkTheme) },
+        darkTheme,
+      );
+      const names = Object.keys(parsedComponents);
+      let light: typeof dark | undefined;
+      if (names.length) {
+        light = getComputedToken(
+          mergedToken,
+          { override: mergedToken, ...parsedComponents },
+          themeObj,
+        );
+        for (const key of names) {
+          parsedComponents[key] = getSystemToken(light[key], dark[key], undefined, light, dark);
+        }
+      }
+      Object.assign(mergedToken, { _system: createSystemToken(light, dark) });
+    }
 
     return {
       ...rest,
@@ -746,9 +771,10 @@ const ProviderChildren: React.FC<ProviderChildrenProps> = (props) => {
         override: mergedToken,
         ...parsedComponents,
       },
-      cssVar,
+      // Extracted CSS may outlive the media query that selects the server-side values.
+      cssVar: systemSSR ? { ...cssVar, key: `${cssVar?.key}-system` } : cssVar,
     };
-  }, [mergedTheme]);
+  }, [mergedTheme, systemDark, followSystem]);
 
   if (theme) {
     childNode = (
