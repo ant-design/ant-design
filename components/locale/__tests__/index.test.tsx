@@ -299,7 +299,7 @@ describe('Locale Provider', () => {
 
   it('uses correct pt_BR wording for table selection, sorting and form errors', () => {
     // `selectNone` only clears the selection, so it must not read as deleting the data.
-    expect(ptBR.Table?.selectNone).toBe('Desmarcar todos os dados');
+    expect(ptBR.Table?.selectNone).toBe('Limpar seleção');
     expect(ptBR.Table?.triggerDesc).toBe('Clique para ordenar em ordem decrescente');
     expect(ptBR.Table?.triggerAsc).toBe('Clique para ordenar em ordem crescente');
     expect(ptBR.Table?.cancelSort).toBe('Clique para cancelar a ordenação');

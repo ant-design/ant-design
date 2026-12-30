@@ -31,7 +31,7 @@ const localeValues: Locale = {
     emptyText: 'Sem conteúdo',
     selectAll: 'Selecionar página atual',
     selectInvert: 'Inverter seleção',
-    selectNone: 'Desmarcar todos os dados',
+    selectNone: 'Limpar seleção',
     selectionAll: 'Selecionar todo o conteúdo',
     selectRow: 'Selecionar linha',
     selectedRow: 'Linha selecionada',
