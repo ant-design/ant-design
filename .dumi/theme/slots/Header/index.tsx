@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { GithubOutlined, MenuOutlined } from '@ant-design/icons';
 import { Alert, Button, Col, ConfigProvider, Popover, Row, Select, Tooltip } from 'antd';
 import { createStyles } from 'antd-style';
@@ -25,8 +25,7 @@ import Navigation from './Navigation';
 import SponsorsNav from './SponsorsNav';
 import SwitchBtn from './SwitchBtn';
 
-const RESPONSIVE_XS = 1120;
-const RESPONSIVE_SM = 1200;
+const toolbarQuery = '(min-width: 1120px)';
 
 export const ANT_LOCAL_TYPE_KEY = 'ANT_LOCAL_TYPE_KEY';
 
@@ -51,6 +50,7 @@ const useStyle = createStyles(({ cssVar, token, css }) => {
         display: inline-flex;
         align-items: center;
         flex: auto;
+        min-width: 0;
         max-width: 220px;
         height: 32px;
         margin: 0;
@@ -118,11 +118,21 @@ const useStyle = createStyles(({ cssVar, token, css }) => {
 
       > * {
         flex: none;
-        margin: 0;
+      }
+
+      @media not all and ${toolbarQuery} {
+        > ${token.antCls}-menu ~ * {
+          display: none;
+        }
       }
 
       .ant-btn {
         font-family: sans-serif;
+      }
+    `,
+    moreMenu: css`
+      @media ${toolbarQuery} {
+        display: none;
       }
     `,
     dataDirectionIcon: css`
@@ -162,12 +172,6 @@ const useStyle = createStyles(({ cssVar, token, css }) => {
     `,
   };
 });
-
-interface HeaderState {
-  menuVisible: boolean;
-  windowWidth: number;
-  searching: boolean;
-}
 
 interface VersionItem {
   version: string;
@@ -213,16 +217,12 @@ const Header: React.FC = () => {
     });
   }, [versions, isLoading, pkg.version, isChineseMirror]);
 
-  const [headerState, setHeaderState] = useState<HeaderState>({
-    menuVisible: false,
-    windowWidth: 1400,
-    searching: false,
-  });
+  const [menuVisible, setMenuVisible] = useState(false);
+  const [showToolbar, setShowToolbar] = useState<boolean>();
 
   // The mobile menu must be usable while the page demos are still hydrating.
   const isMobile = useIsMobile();
   const { direction, bannerVisible, updateSiteConfig } = React.use(SiteContext);
-  const pingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
   const { pathname, search } = location;
 
@@ -236,18 +236,6 @@ const Header: React.FC = () => {
     initialValue: undefined,
   });
 
-  const handleHideMenu = useCallback(() => {
-    setHeaderState((prev) => ({ ...prev, menuVisible: false }));
-  }, []);
-
-  const onWindowResize = useCallback(() => {
-    setHeaderState((prev) => ({ ...prev, windowWidth: window.innerWidth }));
-  }, []);
-
-  const onMenuOpenChange = useCallback((open: boolean) => {
-    setHeaderState((prev) => ({ ...prev, menuVisible: open }));
-  }, []);
-
   const onDirectionChange = () => {
     updateSiteConfig({ direction: direction !== 'rtl' ? 'rtl' : 'ltr' });
   };
@@ -258,19 +246,17 @@ const Header: React.FC = () => {
   };
 
   useEffect(() => {
-    handleHideMenu();
-  }, [handleHideMenu, location]);
+    setMenuVisible(false);
+  }, [location, isMobile]);
 
+  // CSS picks the initial layout. Unmount hidden triggers to close their popup portals on resize.
   useEffect(() => {
-    onWindowResize();
-    window.addEventListener('resize', onWindowResize);
-    return () => {
-      window.removeEventListener('resize', onWindowResize);
-      if (pingTimerRef.current) {
-        clearTimeout(pingTimerRef.current);
-      }
-    };
-  }, [onWindowResize]);
+    const media = window.matchMedia(toolbarQuery);
+    const update = () => setShowToolbar(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   const handleVersionChange = useCallback((url: string) => {
     const currentUrl = window.location.href;
@@ -316,8 +302,6 @@ const Header: React.FC = () => {
     [direction],
   );
 
-  const { menuVisible, windowWidth, searching } = headerState;
-
   const isHome = ['', 'index', 'index-cn'].includes(pathname);
   const isZhCN = lang === 'cn';
   const isRTL = direction === 'rtl';
@@ -326,13 +310,6 @@ const Header: React.FC = () => {
   const bannerData = getBannerData();
   const bannerTitle = bannerData?.title || '';
   const bannerHref = bannerData?.href || '';
-
-  let responsive: null | 'narrow' | 'crowded' = null;
-  if (windowWidth < RESPONSIVE_XS) {
-    responsive = 'crowded';
-  } else if (windowWidth < RESPONSIVE_SM) {
-    responsive = 'narrow';
-  }
 
   const headerClassName = clsx(styles.header, 'clearfix', { 'home-header': isHome });
 
@@ -345,7 +322,7 @@ const Header: React.FC = () => {
     <Navigation
       key="nav"
       {...sharedProps}
-      responsive={responsive}
+      moreMenuClassName={showToolbar ? undefined : styles.moreMenu}
       isMobile={isMobile}
       directionText={nextDirectionText}
       onLangChange={onLangChange}
@@ -353,8 +330,7 @@ const Header: React.FC = () => {
     />
   );
 
-  let menu = [
-    navigationNode,
+  const toolbar = [
     <SponsorsNav key="sponsors" />,
     <Select
       key="version"
@@ -402,12 +378,6 @@ const Header: React.FC = () => {
     </a>,
   ];
 
-  if (windowWidth < RESPONSIVE_XS) {
-    menu = searching ? [] : [navigationNode];
-  } else if (windowWidth < RESPONSIVE_SM) {
-    menu = searching ? [] : menu;
-  }
-
   const colProps = isHome
     ? [{ flex: 'none' }, { flex: 'auto' }]
     : [
@@ -417,19 +387,17 @@ const Header: React.FC = () => {
 
   return (
     <header className={headerClassName}>
-      {isMobile && (
-        <Popover
-          classNames={{ root: styles.popoverMenu }}
-          placement="bottomRight"
-          content={menu}
-          trigger="click"
-          open={menuVisible}
-          arrow={{ pointAtCenter: true }}
-          onOpenChange={onMenuOpenChange}
-        >
-          <MenuOutlined className="nav-phone-icon" />
-        </Popover>
-      )}
+      <Popover
+        classNames={{ root: styles.popoverMenu }}
+        placement="bottomRight"
+        content={navigationNode}
+        trigger="click"
+        open={isMobile && menuVisible}
+        arrow={{ pointAtCenter: true }}
+        onOpenChange={setMenuVisible}
+      >
+        <MenuOutlined className="nav-phone-icon" />
+      </Popover>
       {isZhCN && bannerVisible && bannerTitle && bannerHref && (
         <ConfigProvider
           theme={{
@@ -476,7 +444,8 @@ const Header: React.FC = () => {
         <Col {...colProps[1]}>
           <div className={styles.menuRow}>
             <DumiSearchBar />
-            {!isMobile && menu}
+            {!isMobile && navigationNode}
+            {!isMobile && showToolbar !== false && toolbar}
           </div>
         </Col>
       </Row>

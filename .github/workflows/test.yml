@@ -246,27 +246,36 @@ jobs:
       - name: check build files
         run: ut test:dekko
 
-      # Artifact build files
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - name: Pack release artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: mv "$(npm pack --ignore-scripts --silent)" antd.tgz
+
+      # GitHub's digest must cover the same tarball served by both mirrors.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: build-artifacts
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         with:
-          name: build artifacts
-          path: |
-            dist
-            locale
-            es
-            lib
+          name: antd.tgz
+          path: antd.tgz
+          archive: false
+          overwrite: true
+          if-no-files-found: error
 
-      - name: zip builds
+      - name: Mirror release artifact to OSS
         if: github.repository == 'ant-design/ant-design' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        continue-on-error: true
         env:
           ALI_OSS_AK_ID: ${{ secrets.ALI_OSS_AK_ID }}
           ALI_OSS_AK_SECRET: ${{ secrets.ALI_OSS_AK_SECRET }}
-          HEAD_SHA: ${{ github.sha }}
-        run: |
-          zip -r oss-artifacts.zip dist locale es lib
-          echo "🤖 Uploading"
-          node scripts/visual-regression/upload.ts ./oss-artifacts.zip --ref=$HEAD_SHA
+          ARTIFACT_ID: ${{ steps.build-artifacts.outputs.artifact-id }}
+        run: node scripts/visual-regression/upload.ts ./antd.tgz --ref="artifacts/$ARTIFACT_ID"
+
+  publish-preview:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/pkg.pr.new.yml
+    with:
+      artifact: antd.tgz
 
   test-lib-es:
     name: test lib/es module
