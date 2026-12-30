@@ -1,12 +1,13 @@
 import { unit } from '@ant-design/cssinjs';
 import type { CSSObject } from '@ant-design/cssinjs';
 
-import type { GenerateStyle } from '../../theme/internal';
+import { genCssVar } from '../../theme/util/genStyleUtils';
 import type { TableToken } from './index';
 
-const genVirtualStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
+const genVirtualStyle = (token: TableToken, cssVarPrefix?: string): CSSObject => {
   const { componentCls, motionDurationMid, lineWidth, lineType, tableBorderColor } = token;
 
+  const [, varRef] = genCssVar(cssVarPrefix ?? token.antCls, 'table');
   const tableBorder = `${unit(lineWidth)} ${lineType} ${tableBorderColor}`;
 
   const rowCellCls = `${componentCls}-expanded-row-cell`;
@@ -17,9 +18,11 @@ const genVirtualStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
       [`${componentCls}-tbody-virtual`]: {
         [`${componentCls}-tbody-virtual-scrollbar`]: {
           cursor: 'pointer',
+          ['--rc-virtual-list-scrollbar-bg' as const]: varRef('virtual-scroll-thumb-bg'),
+          backgroundColor: token.scrollBarTrackBg,
 
           '&:hover': {
-            backgroundColor: token.colorFillQuaternary,
+            backgroundColor: varRef('scroll-bar-track-bg', token.colorFillQuaternary),
           },
         },
 
