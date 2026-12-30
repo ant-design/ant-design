@@ -192,6 +192,90 @@ describe('Tag', () => {
       expect(onClick).not.toHaveBeenCalled();
     });
 
+    it('should not invoke custom closeIcon handlers or keyboard activation when disabled', () => {
+      const onClose = jest.fn();
+      const onIconClick = jest.fn();
+      const onIconKeyDown = jest.fn();
+      const { container } = render(
+        <Tag
+          disabled
+          closable
+          closeIcon={<CloseCircleOutlined onClick={onIconClick} onKeyDown={onIconKeyDown} />}
+          onClose={onClose}
+        >
+          Disabled Tag
+        </Tag>,
+      );
+
+      const closeIcon = container.querySelector('.ant-tag-close-icon')!;
+      fireEvent.click(closeIcon);
+      expect(onIconClick).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+
+      ['Enter', ' '].forEach((key) => {
+        const keyDownEvent = createEvent.keyDown(closeIcon, { key });
+        fireEvent(closeIcon, keyDownEvent);
+        expect(keyDownEvent.defaultPrevented).toBe(false);
+      });
+
+      expect(onIconKeyDown).not.toHaveBeenCalled();
+      expect(onIconClick).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it('should ignore click and keyboard activation on disabled non-element closeIcon', () => {
+      const onClose = jest.fn();
+      const { container } = render(
+        <Tag disabled closable closeIcon="x" onClose={onClose}>
+          Disabled Tag
+        </Tag>,
+      );
+
+      const closeIcon = container.querySelector<HTMLElement>('.ant-tag-close-icon')!;
+      fireEvent.click(closeIcon);
+      expect(onClose).not.toHaveBeenCalled();
+
+      const clickSpy = jest.spyOn(closeIcon, 'click');
+
+      ['Enter', ' '].forEach((key) => {
+        const keyDownEvent = createEvent.keyDown(closeIcon, { key });
+        fireEvent(closeIcon, keyDownEvent);
+        expect(keyDownEvent.defaultPrevented).toBe(false);
+      });
+
+      expect(clickSpy).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+      clickSpy.mockRestore();
+    });
+
+    it('should not invoke custom closeIcon handlers when disabled via ConfigProvider', () => {
+      const onClose = jest.fn();
+      const onIconClick = jest.fn();
+      const onIconKeyDown = jest.fn();
+      const { container } = render(
+        <ConfigProvider componentDisabled>
+          <Tag
+            closable
+            closeIcon={<CloseCircleOutlined onClick={onIconClick} onKeyDown={onIconKeyDown} />}
+            onClose={onClose}
+          >
+            Disabled Tag
+          </Tag>
+        </ConfigProvider>,
+      );
+
+      const closeIcon = container.querySelector('.ant-tag-close-icon')!;
+      fireEvent.click(closeIcon);
+
+      const keyDownEvent = createEvent.keyDown(closeIcon, { key: 'Enter' });
+      fireEvent(closeIcon, keyDownEvent);
+
+      expect(keyDownEvent.defaultPrevented).toBe(false);
+      expect(onIconClick).not.toHaveBeenCalled();
+      expect(onIconKeyDown).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
     it('should render numeric 0 inside content span when icon is present', () => {
       const { container } = render(<Tag icon={<span className="my-icon" />}>{0}</Tag>);
       expect(container.querySelector('.ant-tag')?.textContent).toContain('0');
