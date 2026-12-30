@@ -21,9 +21,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 26
+      - name: Check dependency range prefixes
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          # Only master and feature are targeted. Match sync branches case-sensitively.
+          if [[ "$HEAD_REPO" == "$GITHUB_REPOSITORY" ]]; then
+            case "$GITHUB_HEAD_REF" in
+              master|feature|master-merge-feature|feature-merge-master) exit 0 ;;
+            esac
+          fi
+
+          # The first parent of the PR merge commit is the target branch.
+          node scripts/check-dependency-ranges.mjs HEAD^1
       - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
       - run: ut
       - run: ut lint
@@ -176,7 +192,7 @@ jobs:
             --reporter text --reporter json-summary --report-dir "$RUNNER_TEMP"
           rm -rf persist-coverage
       - name: Upload coverage to codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
         with:
           # use own token to upload coverage reports
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -198,22 +214,21 @@ jobs:
       - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
       - run: ut
 
-      - name: cache lib
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: lib
-          key: lib-${{ github.sha }}
-
-      - name: cache es
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: es
-          key: es-${{ github.sha }}
-
       - name: compile
         run: ut compile
         env:
           NODE_OPTIONS: --max_old_space_size=4096
+
+      - name: Pack compiled modules
+        run: tar -cf "$RUNNER_TEMP/compiled-modules.tar" es lib locale
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          # Keep the run-scoped name stable when only failed shards are retried.
+          name: compiled-modules
+          path: ${{ runner.temp }}/compiled-modules.tar
+          overwrite: true
+          if-no-files-found: error
 
       - name: cache dist
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -231,58 +246,66 @@ jobs:
       - name: check build files
         run: ut test:dekko
 
-      # Artifact build files
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - name: Pack release artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: mv "$(npm pack --ignore-scripts --silent)" antd.tgz
+
+      # GitHub's digest must cover the same tarball served by both mirrors.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: build-artifacts
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         with:
-          name: build artifacts
-          path: |
-            dist
-            locale
-            es
-            lib
+          name: antd.tgz
+          path: antd.tgz
+          archive: false
+          overwrite: true
+          if-no-files-found: error
 
-      - name: zip builds
+      - name: Mirror release artifact to OSS
         if: github.repository == 'ant-design/ant-design' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+        continue-on-error: true
         env:
           ALI_OSS_AK_ID: ${{ secrets.ALI_OSS_AK_ID }}
           ALI_OSS_AK_SECRET: ${{ secrets.ALI_OSS_AK_SECRET }}
-          HEAD_SHA: ${{ github.sha }}
-        run: |
-          zip -r oss-artifacts.zip dist locale es lib
-          echo "🤖 Uploading"
-          node scripts/visual-regression/upload.ts ./oss-artifacts.zip --ref=$HEAD_SHA
+          ARTIFACT_ID: ${{ steps.build-artifacts.outputs.artifact-id }}
+        run: node scripts/visual-regression/upload.ts ./antd.tgz --ref="artifacts/$ARTIFACT_ID"
+
+  publish-preview:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/pkg.pr.new.yml
+    with:
+      artifact: antd.tgz
 
   test-lib-es:
     name: test lib/es module
     runs-on: ubuntu-latest
+    needs: build
     strategy:
       matrix:
         module: [lib, es]
         shard: [1/2, 2/2]
+    env:
+      # Keep the lib checks on PRs without installing dependencies for skipped tests.
+      RUN_MODULE_TESTS: ${{ github.event_name != 'pull_request' || matrix.module != 'lib' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: env.RUN_MODULE_TESTS == 'true'
       - uses: utooland/setup-utoo@e7aa4d726a17f79f68aed736476ea5bd68f8ba52 # v1
+        if: env.RUN_MODULE_TESTS == 'true'
       - run: ut
+        if: env.RUN_MODULE_TESTS == 'true'
 
-      - name: restore cache from ${{ matrix.module }}
-        # lib only run in master branch not in pull request
-        if: ${{ github.event_name != 'pull_request' || matrix.module != 'lib' }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: env.RUN_MODULE_TESTS == 'true'
         with:
-          path: ${{ matrix.module }}
-          key: ${{ matrix.module }}-${{ github.sha }}
-
-      - name: compile
-        # lib only run in master branch not in pull request
-        if: ${{ github.event_name != 'pull_request' || matrix.module != 'lib' }}
-        run: ut compile
-        env:
-          NODE_OPTIONS: --max_old_space_size=4096
+          name: compiled-modules
+          path: ${{ runner.temp }}
 
       - name: test
-        # lib only run in master branch not in pull request
-        if: ${{ github.event_name != 'pull_request' || matrix.module != 'lib' }}
-        run: ut test -- --maxWorkers=2 --shard=${{matrix.shard}}
+        if: env.RUN_MODULE_TESTS == 'true'
+        run: |
+          tar -xf "$RUNNER_TEMP/compiled-modules.tar"
+          ut test -- --maxWorkers=2 --shard=${{matrix.shard}}
         env:
           LIB_DIR: ${{ matrix.module }}

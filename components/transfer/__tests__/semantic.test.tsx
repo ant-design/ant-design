@@ -3,6 +3,7 @@ import React from 'react';
 import Transfer from '..';
 import { render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
+import Form from '../../form';
 import {
   expectSemanticRootStylePriority,
   semanticRootStylePriority,
@@ -101,6 +102,16 @@ describe('Transfer.Semantic', () => {
     });
   });
 
+  it('preserves global source class names when the local source is undefined', () => {
+    const { container } = render(
+      <ConfigProvider transfer={{ classNames: { source: { header: 'global-header' } } }}>
+        <Transfer classNames={{ source: undefined }} />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-transfer-list-header')).toHaveClass('global-header');
+  });
+
   it('semantic source and target sections', () => {
     const mockData = Array.from({ length: 20 }).map((_, i) => ({
       key: i,
@@ -187,5 +198,27 @@ describe('Transfer.Semantic', () => {
     );
 
     expectSemanticRootStylePriority(container.querySelector('.ant-transfer'));
+  });
+
+  it('passes the status inherited from Form.Item to semantic functions', () => {
+    const renderTransfer = (status?: 'warning') => (
+      <Form.Item validateStatus="error">
+        <Transfer
+          status={status}
+          classNames={({ props }) => ({ root: `semantic-status-${props.status}` })}
+          styles={({ props }) => ({ root: { opacity: props.status === 'error' ? 0.5 : 1 } })}
+        />
+      </Form.Item>
+    );
+
+    const { container, rerender } = render(renderTransfer());
+    const root = container.querySelector('.ant-transfer');
+    expect(root).toHaveClass('semantic-status-error', 'ant-transfer-status-error');
+    expect(root).toHaveStyle({ opacity: 0.5 });
+
+    // The own status comes first
+    rerender(renderTransfer('warning'));
+    expect(root).toHaveClass('semantic-status-warning', 'ant-transfer-status-warning');
+    expect(root).toHaveStyle({ opacity: 1 });
   });
 });

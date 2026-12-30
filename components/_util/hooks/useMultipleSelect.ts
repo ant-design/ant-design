@@ -7,7 +7,7 @@ export type PrevSelectedIndex = null | number;
  * @title multipleSelect hooks
  * @description multipleSelect by hold down shift key
  */
-export const useMultipleSelect = <T, K>(getKey: (item: T, index: number, array: T[]) => K) => {
+export const useMultipleSelect = <T, K>(getKey: (item: T) => K) => {
   const [prevSelectedIndex, setPrevSelectedIndex] = useState<PrevSelectedIndex>(null);
 
   const multipleSelect = useEvent(
@@ -17,7 +17,7 @@ export const useMultipleSelect = <T, K>(getKey: (item: T, index: number, array: 
       // add/delete the selected range
       const startIndex = Math.min(configPrevSelectedIndex || 0, currentSelectedIndex);
       const endIndex = Math.max(configPrevSelectedIndex || 0, currentSelectedIndex);
-      const rangeKeys = data.slice(startIndex, endIndex + 1).map<K>(getKey);
+      const rangeKeys = data.slice(startIndex, endIndex + 1).map((item) => getKey(item));
       const shouldSelected = rangeKeys.some((rangeKey) => !selectedKeys.has(rangeKey));
       const changedKeys: K[] = [];
 

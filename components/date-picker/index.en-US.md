@@ -168,10 +168,11 @@ Fields that support global configuration use component values first, then global
 
 ### Common Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name          | Description                            | Version |
+| ------------- | -------------------------------------- | ------- |
+| blur()        | Remove focus                           |         |
+| focus()       | Get focus                              |         |
+| nativeElement | Returns the DOM node of the DatePicker | 5.14.0  |
 
 ### DatePicker
 

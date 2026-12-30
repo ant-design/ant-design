@@ -115,9 +115,9 @@ const Pagination: React.FC<PaginationProps> = (props) => {
   const [hashId, cssVarCls] = useStyle(prefixCls);
 
   // ============================== Size ==============================
-  const mergedSize = useSize(customizeSize);
+  const mergedSize = useSize(customizeSize) ?? (responsive && xs ? 'small' : undefined);
 
-  const isSmall = mergedSize === 'small' || !!(xs && !mergedSize && responsive);
+  const isSmall = mergedSize === 'small';
   const [inputVariant, enableInputVariantCls] = useVariant('input');
 
   // =========== Merged Props for Semantic ==========

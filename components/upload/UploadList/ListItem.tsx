@@ -206,7 +206,9 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
     const onPreviewKeyDown: React.KeyboardEventHandler<HTMLSpanElement> = (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        onPreview(file, e);
+        if (!e.repeat) {
+          onPreview(file, e);
+        }
       }
     };
     const spanProps: React.HTMLAttributes<HTMLSpanElement> = hasPreview
