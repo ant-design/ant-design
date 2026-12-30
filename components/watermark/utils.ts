@@ -60,6 +60,28 @@ export const getContentLines = (
     };
   });
 
+/**
+ * Anchor a line at the edge that matches `textAlign`, so it stays inside the
+ * canvas it is drawn on. `start` / `end` are resolved to `left` / `right` here
+ * rather than by the browser, so the position does not depend on the text
+ * direction the canvas resolves.
+ */
+export const getTextPosition = (
+  textAlign: CanvasTextAlign,
+  width: number,
+): [align: CanvasTextAlign, x: number] => {
+  switch (textAlign) {
+    case 'left':
+    case 'start':
+      return ['left', 0];
+    case 'right':
+    case 'end':
+      return ['right', width];
+    default:
+      return ['center', width / 2];
+  }
+};
+
 /** Whether to re-render the watermark */
 export const reRendering = (
   mutation: MutationRecord,
