@@ -18,6 +18,7 @@ const locale: PickerLocale = {
     now: 'Tani',
     backToToday: 'Kthehu te sot',
     ok: 'OK',
+    next: 'Tjetër',
     clear: 'Pastro',
     week: 'Javë',
     month: 'Muaj',

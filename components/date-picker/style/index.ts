@@ -273,6 +273,10 @@ const genPickerStyle: GenerateStyle<PickerToken> = (token) => {
           position: 'relative',
           display: 'inline-flex',
 
+          [`${componentCls}-input-invalid > input:not(:disabled)`]: {
+            color: token.colorError,
+          },
+
           // Active bar
           [`${componentCls}-active-bar`]: {
             bottom: token.calc(lineWidth).mul(-1).equal(),
