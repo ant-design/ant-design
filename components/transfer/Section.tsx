@@ -86,8 +86,6 @@ export interface TransferListProps<RecordType> extends TransferLocale {
   onItemSelectAll: (dataSource: TransferKey[], checkAll: boolean | 'replace') => void;
   onItemRemove?: (keys: TransferKey[]) => void;
   handleClear: () => void;
-  /** @internal */
-  reuseRenderedItems?: boolean;
   /** Render item */
   render?: (item: RecordType) => RenderResult;
   showSearch?: boolean | TransferSearchOption;
@@ -161,7 +159,6 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     handleFilter,
     handleClear,
     filterOption,
-    reuseRenderedItems,
     render = defaultRender,
   } = props;
 
@@ -181,13 +178,6 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
   const internalHandleClear = () => {
     setSearchValue('');
     handleClear();
-  };
-
-  const matchFilter = (text: string, item: RecordType) => {
-    if (isFunction(filterOption)) {
-      return filterOption(filterValue, item, direction);
-    }
-    return text.includes(filterValue);
   };
 
   const checkedKeysSet = useMemo(() => new Set(checkedKeys), [checkedKeys]);
@@ -236,18 +226,23 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     [notFoundContent, direction],
   );
 
-  // A stable renderer can read the current query from onSearch.
-  const renderQuery = reuseRenderedItems ? undefined : filterValue;
-  const renderedItems = useMemo(
-    () => dataSource.map(renderItem),
-    [dataSource, render, renderQuery, filterOption, direction],
-  );
   const [filteredItems, filteredRenderItems] = useMemo(() => {
-    const matches = filterValue
-      ? renderedItems.filter(({ renderedText, item }) => matchFilter(renderedText, item))
-      : renderedItems;
-    return [matches.map(({ item }) => item), matches] as const;
-  }, [renderedItems, filterValue, filterOption, direction]);
+    const filterItems: RecordType[] = [];
+    const filterRenderItems: RenderedItem<RecordType>[] = [];
+    const customFilter = isFunction(filterOption) ? filterOption : undefined;
+    dataSource.forEach((item) => {
+      if (filterValue && customFilter && !customFilter(filterValue, item, direction)) {
+        return;
+      }
+      const renderedItem = renderItem(item);
+      if (filterValue && !customFilter && !renderedItem.renderedText.includes(filterValue)) {
+        return;
+      }
+      filterItems.push(item);
+      filterRenderItems.push(renderedItem);
+    });
+    return [filterItems, filterRenderItems] as const;
+  }, [dataSource, filterValue, filterOption, direction, render]);
 
   const checkedActiveItems = useMemo<RecordType[]>(() => {
     return filteredItems.filter((item) => checkedKeysSet.has(item.key) && !item.disabled);

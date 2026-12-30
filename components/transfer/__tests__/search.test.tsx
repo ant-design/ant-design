@@ -36,27 +36,49 @@ describe('Transfer.Search', () => {
     expect(rows()[0]).toHaveTextContent('b');
   });
 
-  it('reuses rendered rows while searching and refreshes them when the data or renderer changes', () => {
-    const renderItem = jest.fn((item: (typeof dataSource)[number]) => ({
-      label: <strong>{item.title}</strong>,
-      value: `sku-${item.key}`,
-    }));
-    const props = { dataSource, render: renderItem, pagination: { pageSize: 1 }, showSearch: true };
-    const { container, rerender } = render(<Transfer {...props} />);
+  it('skips rendering items rejected by filterOption and renders them again on clear', () => {
+    const renderItem = jest.fn((item: (typeof dataSource)[number]) => item.title);
+    const { container } = render(
+      <Transfer
+        dataSource={dataSource}
+        render={renderItem}
+        filterOption={(value, item) => value === `sku-${item.key}`}
+        showSearch
+      />,
+    );
     const input = container.querySelector('input[type="text"]')!;
-    const row = () => container.querySelector('.ant-transfer-list-content-item');
-
     renderItem.mockClear();
-    fireEvent.change(input, { target: { value: 'sku-' } });
-    fireEvent.change(input, { target: { value: 'sku-b' } });
-    expect(row()).toHaveTextContent('b');
-    expect(renderItem).not.toHaveBeenCalled();
 
-    const updated = [{ ...dataSource[1], title: 'Updated' }];
-    rerender(<Transfer {...props} dataSource={updated} />);
-    expect(row()).toHaveTextContent('Updated');
-    rerender(<Transfer {...props} dataSource={updated} render={(item) => item.title} />);
-    expect(row()).toBeNull();
+    fireEvent.change(input, { target: { value: 'sku-b' } });
+    expect(renderItem).toHaveBeenCalledWith(dataSource[1]);
+    expect(renderItem).not.toHaveBeenCalledWith(dataSource[0]);
+    expect(renderItem).not.toHaveBeenCalledWith(dataSource[2]);
+    expect(container.querySelector('.ant-transfer-list-content-item')).toHaveTextContent('b');
+
+    fireEvent.change(input, { target: { value: '' } });
+    expect(container.querySelectorAll('.ant-transfer-list-content-item')).toHaveLength(3);
+  });
+
+  it('uses the current rendered value for default matching without onSearch', () => {
+    let query = '';
+    const renderItem = (item: (typeof dataSource)[number]) => ({
+      label: <span>{item.title}</span>,
+      value: query ? `sku-${item.key}` : item.title,
+    });
+    const { container } = render(
+      <div
+        onChangeCapture={(event) => {
+          query = (event.target as HTMLInputElement).value;
+        }}
+      >
+        <Transfer dataSource={dataSource} render={renderItem} showSearch />
+      </div>,
+    );
+
+    fireEvent.change(container.querySelector('input[type="text"]')!, {
+      target: { value: 'sku-b' },
+    });
+    expect(container.querySelector('.ant-transfer-list-content-item')).toHaveTextContent('b');
   });
 
   it('refreshes a stable renderer that uses onSearch to highlight matches', () => {

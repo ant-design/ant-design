@@ -667,7 +667,6 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         onItemSelect={onLeftItemSelect}
         onItemSelectAll={onLeftItemSelectAll}
         render={render}
-        reuseRenderedItems={!onSearch}
         showSearch={showSearch}
         renderList={children as any}
         footer={footer as any}
@@ -710,7 +709,6 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         onItemSelectAll={onRightItemSelectAll}
         onItemRemove={onRightItemRemove}
         render={render}
-        reuseRenderedItems={!onSearch}
         showSearch={showSearch}
         renderList={children as any}
         footer={footer as any}
