@@ -55,7 +55,7 @@ demo:
 | indicatorsRender | 自定义指示器 | `(current: number, total: number) => ReactNode` | - | 5.2.0 | × |
 | actionsRender | 自定义操作按钮 | `(originNode: ReactNode, info: { current: number, total: number }) => ReactNode` | - | 5.25.0 | × |
 | zIndex | Tour 的层级 | number | 1001 | 5.3.0 | × |
-| getPopupContainer | 设置 Tour 浮层的渲染节点，默认是 body | `(node: HTMLElement) => HTMLElement` | body | 5.12.0 | × |
+| getPopupContainer | 设置 Tour 浮层和遮罩层的渲染节点，默认是 body | `(node: HTMLElement) => HTMLElement` | body | 5.12.0 | × |
 
 ### TourStep 引导步骤卡片 {#tourstep}
 

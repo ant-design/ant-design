@@ -54,7 +54,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | indicatorsRender | custom indicator | `(current: number, total: number) => ReactNode` | - | 5.2.0 | × |
 | actionsRender | custom action | `(originNode: ReactNode, info: { current: number, total: number }) => ReactNode` | - | 5.25.0 | × |
 | zIndex | Tour's zIndex | number | 1001 | 5.3.0 | × |
-| getPopupContainer | Set the rendering node of Tour floating layer | `(node: HTMLElement) => HTMLElement` | body | 5.12.0 | × |
+| getPopupContainer | Set the container for the Tour popup and mask | `(node: HTMLElement) => HTMLElement` | body | 5.12.0 | × |
 
 ### TourStep
 

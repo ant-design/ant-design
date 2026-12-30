@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { spyElementPrototypes } from '@rc-component/util';
 
 import Tour from '..';
+import { TriggerMockContext } from '../../../tests/shared/demoTestContext';
 import mountTest from '../../../tests/shared/mountTest';
 import { fireEvent, render, screen } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
@@ -35,6 +36,47 @@ describe('Tour', () => {
       </ConfigProvider>,
     );
     expect(getByText('First step').closest('.ant-tour')).toHaveClass('ant-tour-rtl');
+  });
+
+  it('renders the popup and mask in the specified shadow DOM container', () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const shadowRoot = host.attachShadow({ mode: 'open' });
+    const mountContainer = document.createElement('div');
+    const popupContainer = document.createElement('div');
+    shadowRoot.append(mountContainer, popupContainer);
+
+    const Demo = () => {
+      const targetRef = useRef<HTMLButtonElement>(null);
+      return (
+        <>
+          <button ref={targetRef} type="button">
+            Target
+          </button>
+          <Tour
+            open
+            getPopupContainer={() => popupContainer}
+            steps={[{ title: 'First step', target: () => targetRef.current! }]}
+          />
+        </>
+      );
+    };
+
+    const { unmount } = render(
+      <TriggerMockContext.Provider value={{ mock: false }}>
+        <Demo />
+      </TriggerMockContext.Provider>,
+      { container: mountContainer },
+    );
+
+    try {
+      expect(popupContainer.querySelector('.ant-tour')).toBeInTheDocument();
+      expect(popupContainer.querySelector('.ant-tour-mask')).toBeInTheDocument();
+      expect(document.body.querySelector('.ant-tour-mask')).not.toBeInTheDocument();
+    } finally {
+      unmount();
+      host.remove();
+    }
   });
 
   it('single', () => {
