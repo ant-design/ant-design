@@ -6,7 +6,6 @@ import { genFocusOutline, resetComponent } from '../../style';
 import { genCollapseMotion } from '../../style/motion';
 import type { AliasToken, CSSUtil, FullToken, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
-import { genCssVar } from '../../theme/util/genStyleUtils';
 import { genDirectoryStyle } from './directory';
 
 export interface TreeSharedToken {
@@ -113,13 +112,10 @@ export type TreeToken = FullToken<'Tree'> & {
   treeCls: string;
   treeNodeCls: string;
   treeNodePadding: number | string;
+  scrollBarThumbBg?: string;
 };
 
-export const genBaseStyle = (
-  prefixCls: string,
-  token: TreeToken,
-  scrollBarThumbBg = token.colorSplit,
-): CSSObject => {
+export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => {
   const {
     treeCls,
     treeNodeCls,
@@ -133,12 +129,9 @@ export const genBaseStyle = (
     colorTextQuaternary,
     controlItemBgActiveDisabled,
   } = token;
-  const [varName, varRef] = genCssVar(token.antCls, 'tree');
-
   return {
     [treeCls]: {
       ...resetComponent(token),
-      [varName('virtual-scroll-thumb-bg')]: scrollBarThumbBg,
       // fix https://github.com/ant-design/ant-design/issues/50316
       ['--rc-virtual-list-scrollbar-bg' as const]: token.colorSplit,
       background: token.colorBgContainer,
@@ -165,7 +158,7 @@ export const genBaseStyle = (
       },
 
       [`${treeCls}-list-scrollbar`]: {
-        ['--rc-virtual-list-scrollbar-bg' as const]: varRef('virtual-scroll-thumb-bg'),
+        ['--rc-virtual-list-scrollbar-bg' as const]: token.scrollBarThumbBg,
         cursor: 'pointer',
 
         '&:hover': {
@@ -512,11 +505,12 @@ export const genTreeStyle = (
     treeCls,
     treeNodeCls,
     treeNodePadding,
+    scrollBarThumbBg,
   });
 
   return [
     // Basic
-    genBaseStyle(prefixCls, treeToken, scrollBarThumbBg),
+    genBaseStyle(prefixCls, treeToken),
     // Directory
     enableDirectory && genDirectoryStyle(treeToken),
   ].filter(Boolean);

@@ -1,4 +1,4 @@
-import { unit } from '@ant-design/cssinjs';
+import { token2CSSVar, unit } from '@ant-design/cssinjs';
 
 import { getStyle as getCheckboxStyle } from '../../checkbox/style';
 import type {
@@ -9,7 +9,6 @@ import type {
   GetDefaultToken,
 } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
-import { genCssVar } from '../../theme/util/genStyleUtils';
 import type { TreeSharedToken } from '../../tree/style';
 import { genTreeStyle, initComponentToken } from '../../tree/style';
 
@@ -30,7 +29,8 @@ interface TreeSelectToken extends FullToken<'TreeSelect'> {
 const genBaseStyle: GenerateStyle<TreeSelectToken> = (token) => {
   const { componentCls, treePrefixCls, colorBgElevated } = token;
   const treeCls = `.${treePrefixCls}`;
-  const [varName, varRef] = genCssVar(token.cssVarPrefix ?? token.antCls, 'tree-select');
+  const scrollbarBg = token2CSSVar('treeSelectScrollbarBg', token.cssVarPrefix);
+  const thumbBg = token2CSSVar('treeSelectScrollBarThumbBg', token.cssVarPrefix);
 
   return [
     // ======================================================
@@ -39,7 +39,7 @@ const genBaseStyle: GenerateStyle<TreeSelectToken> = (token) => {
     {
       [`${componentCls}-dropdown`]: [
         {
-          [varName('scroll-bar-thumb-bg')]: 'initial',
+          [thumbBg]: 'initial',
           padding: `${unit(token.paddingXS)} ${unit(token.calc(token.paddingXS).div(2).equal())}`,
         },
 
@@ -50,11 +50,13 @@ const genBaseStyle: GenerateStyle<TreeSelectToken> = (token) => {
             colorBgContainer: colorBgElevated,
           }),
           false, // No need style of directory tree
-          varRef('scroll-bar-thumb-bg', 'var(--rc-virtual-list-scrollbar-bg)'),
+          `var(${scrollbarBg})`,
         ),
         {
           [treeCls]: {
             borderRadius: 0,
+            // Resolve the inherited color before overriding it on the scrollbar.
+            [scrollbarBg]: `var(${thumbBg}, var(--rc-virtual-list-scrollbar-bg))`,
             [`${treeCls}-list-holder-inner`]: {
               alignItems: 'stretch',
 
