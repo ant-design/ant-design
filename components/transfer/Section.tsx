@@ -86,6 +86,8 @@ export interface TransferListProps<RecordType> extends TransferLocale {
   onItemSelectAll: (dataSource: TransferKey[], checkAll: boolean | 'replace') => void;
   onItemRemove?: (keys: TransferKey[]) => void;
   handleClear: () => void;
+  /** @internal */
+  reuseRenderedItems?: boolean;
   /** Render item */
   render?: (item: RecordType) => RenderResult;
   showSearch?: boolean | TransferSearchOption;
@@ -159,6 +161,7 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     handleFilter,
     handleClear,
     filterOption,
+    reuseRenderedItems,
     render = defaultRender,
   } = props;
 
@@ -233,7 +236,12 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     [notFoundContent, direction],
   );
 
-  const renderedItems = useMemo(() => dataSource.map(renderItem), [dataSource, render]);
+  // A stable renderer can read the current query from onSearch.
+  const renderQuery = reuseRenderedItems ? undefined : filterValue;
+  const renderedItems = useMemo(
+    () => dataSource.map(renderItem),
+    [dataSource, render, renderQuery, filterOption, direction],
+  );
   const [filteredItems, filteredRenderItems] = useMemo(() => {
     const matches = filterValue
       ? renderedItems.filter(({ renderedText, item }) => matchFilter(renderedText, item))

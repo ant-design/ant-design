@@ -59,6 +59,30 @@ describe('Transfer.Search', () => {
     expect(row()).toBeNull();
   });
 
+  it('refreshes a stable renderer that uses onSearch to highlight matches', () => {
+    let query = '';
+    const renderItem = (item: (typeof dataSource)[number]) => ({
+      label: item.title === query ? <mark>{item.title}</mark> : <span>{item.title}</span>,
+      value: item.title,
+    });
+    const { container } = render(
+      <Transfer
+        dataSource={dataSource}
+        render={renderItem}
+        showSearch
+        onSearch={(_, value) => {
+          query = value;
+        }}
+      />,
+    );
+    const input = container.querySelector('input[type="text"]')!;
+
+    fireEvent.change(input, { target: { value: 'b' } });
+    expect(container.querySelector('mark')).toHaveTextContent('b');
+    fireEvent.change(input, { target: { value: '' } });
+    expect(container.querySelector('mark')).toBeNull();
+  });
+
   it('should show cross icon when input value exists', () => {
     const { container, rerender } = render(<Search value="" />);
     expect(container.firstChild).toMatchSnapshot();
