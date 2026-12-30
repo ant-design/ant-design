@@ -47,7 +47,7 @@ Common props ref：[Common props](/docs/react/common-props)
 
 ### ItemType
 
-> type ItemType = Omit<[RouteItemType](#routeitemtype), 'title' | 'path'> | [SeparatorType](#separatortype)
+> type ItemType = [RouteItemType](#routeitemtype) | [SeparatorType](#separatortype)
 
 ### RouteItemType
 

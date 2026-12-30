@@ -48,7 +48,7 @@ demo:
 
 ### ItemType
 
-> type ItemType = Omit<[RouteItemType](#routeitemtype), 'title' | 'path'> | [SeparatorType](#separatortype)
+> type ItemType = [RouteItemType](#routeitemtype) | [SeparatorType](#separatortype)
 
 ### RouteItemType
 
