@@ -13,7 +13,7 @@ import type { MappingAlgorithm } from 'antd';
 import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
 import {
-  createSearchParams,
+  useLocation,
   useOutlet,
   usePrefersColor,
   useSearchParams,
@@ -34,16 +34,6 @@ import SiteContext from '../slots/SiteContext';
 
 export const ANT_DESIGN_NOT_SHOW_BANNER = 'ANT_DESIGN_NOT_SHOW_BANNER';
 
-// Compatible with old anchors
-if (typeof window !== 'undefined') {
-  const hashId = location.hash.slice(1);
-  if (hashId.startsWith('components-')) {
-    if (!document.querySelector<HTMLElement>(`#${hashId}`)) {
-      location.hash = `#${hashId.replace(/^components-/, '')}`;
-    }
-  }
-}
-
 // 暗色算法由 resolvedTheme 决定，已包含 auto 跟随系统的情况。
 const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
   const algorithms: MappingAlgorithm[] = [];
@@ -57,6 +47,7 @@ const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
 };
 
 const GlobalLayout: React.FC = () => {
+  const location = useLocation();
   const outlet = useOutlet();
   const [searchParams, setSearchParams] = useSearchParams();
   const isMobile = useIsMobile();
@@ -88,9 +79,7 @@ const GlobalLayout: React.FC = () => {
     (props: SiteState) => {
       setSiteState((prev) => ({ ...prev, ...props }));
 
-      const oldSearchStr = searchParams.toString();
-
-      let nextSearchParams: URLSearchParams = searchParams;
+      const nextSearchParams = new URLSearchParams(searchParams);
       Object.entries(props).forEach((kv) => {
         const [key, value] = kv as [string, string];
 
@@ -105,15 +94,16 @@ const GlobalLayout: React.FC = () => {
           const arr = Array.isArray(value) ? value : [value];
           const base = arr.filter((t) => !['light', 'dark', 'auto'].includes(t));
           const color = arr.find((t) => t === 'light' || t === 'dark');
+          nextSearchParams.delete('theme');
           if (color) {
-            nextSearchParams = createSearchParams({ ...nextSearchParams, theme: [...base, color] });
-          } else {
-            nextSearchParams.delete('theme');
+            [...base, color].forEach((item) => {
+              nextSearchParams.append('theme', item);
+            });
           }
         }
       });
 
-      if (nextSearchParams.toString() !== oldSearchStr) {
+      if (nextSearchParams.toString() !== searchParams.toString()) {
         setSearchParams(nextSearchParams);
       }
     },
@@ -249,7 +239,7 @@ const GlobalLayout: React.FC = () => {
     );
   });
 
-  return (
+  const layout = (
     <DarkContext value={isDark}>
       <StyleProvider
         cache={styleCache}
@@ -268,6 +258,10 @@ const GlobalLayout: React.FC = () => {
       </StyleProvider>
     </DarkContext>
   );
+
+  // Keep prerendered content during hydration only while we're on the same route.
+  const initial = React.useDeferredValue(activeColor ? null : { location, layout });
+  return initial?.location === location ? initial.layout : layout;
 };
 
 export default GlobalLayout;

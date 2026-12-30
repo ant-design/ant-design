@@ -22,6 +22,20 @@ describe('Transfer.Search', () => {
     errorSpy.mockRestore();
   });
 
+  it('shows all rows while the search field is hidden and restores its query when shown', () => {
+    const props = { dataSource, render: (item: (typeof dataSource)[number]) => item.title };
+    const { container, rerender } = render(<Transfer {...props} showSearch />);
+    const rows = () => container.querySelectorAll('.ant-transfer-list-content-item');
+    fireEvent.change(container.querySelector('input[type="text"]')!, { target: { value: 'b' } });
+    expect(rows()).toHaveLength(1);
+    rerender(<Transfer {...props} showSearch={false} />);
+    expect(rows()).toHaveLength(3);
+    rerender(<Transfer {...props} showSearch />);
+    expect(container.querySelector('input[type="text"]')).toHaveValue('b');
+    expect(rows()).toHaveLength(1);
+    expect(rows()[0]).toHaveTextContent('b');
+  });
+
   it('should show cross icon when input value exists', () => {
     const { container, rerender } = render(<Search value="" />);
     expect(container.firstChild).toMatchSnapshot();

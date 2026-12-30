@@ -60,6 +60,8 @@ demo:
 | popupRender | 自定义弹出框内容 | (menus: ReactNode) => ReactNode | - | 5.25.0 | - |
 | getPopupContainer | 菜单渲染父节点。默认渲染到 body 上，如果你遇到菜单滚动定位问题，试试修改为滚动的区域，并相对其定位。[示例](https://codepen.io/afc163/pen/zEjNOy?editors=0010) | (triggerNode: HTMLElement) => HTMLElement | () => document.body |  | - |
 | menu | 菜单配置项 | [MenuProps](/components/menu#api) | - |  | - |
+| mouseEnterDelay | 鼠标移入后打开菜单的延迟时间，单位为秒 | number | 0.15 |  | - |
+| mouseLeaveDelay | 鼠标移出后关闭菜单的延迟时间，单位为秒 | number | 0.1 |  | - |
 | ~~overlayClassName~~ | 下拉根元素的类名称, 请使用 `classNames.root` 替换 | string | - |  | - |
 | ~~overlayStyle~~ | 下拉根元素的样式，请使用 `styles.root` | CSSProperties | - |  | - |
 | placement | 菜单弹出位置：`top` `topLeft` `topRight` `bottom` `bottomLeft` `bottomRight` `left` `leftTop` `leftBottom` `right` `rightTop` `rightBottom` | string | `bottomLeft` | `left` `leftTop` `leftBottom` `right` `rightTop` `rightBottom`：6.5.0 | - |

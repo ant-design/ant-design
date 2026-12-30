@@ -187,6 +187,23 @@ Added in `5.16.0`.
 | input | The native `input` element | - |  |
 | nativeElement | The native DOM element | - | 5.17.3 |
 
+#### TextArea Methods
+
+| Name | Description | Parameters | Version |
+| --- | --- | --- | --- |
+| blur | Remove focus | - |  |
+| focus | Get focus | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| resizableTextArea | The resizable textarea instance, whose `textArea` property is the native `textarea` element | - |  |
+| nativeElement | The wrapper element, or the native `textarea` element when no wrapper | - | 6.2.3 |
+
+#### OTP Methods
+
+| Name          | Description                 | Parameters | Version |
+| ------------- | --------------------------- | ---------- | ------- |
+| blur          | Remove focus                | -          |         |
+| focus         | Get focus                   | -          |         |
+| nativeElement | The outermost `div` element | -          |         |
+
 ## Semantic DOM
 
 ### Input {#semantic-input}
