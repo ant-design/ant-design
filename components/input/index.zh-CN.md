@@ -246,3 +246,11 @@ const suffix = condition ? <Icon type="smile" /> : <span />;
 ### 为何 TextArea 受控时，`value` 可以超过 `maxLength`？ {#faq-textarea-exceed-max}
 
 受控时，组件应该按照受控内容展示，这是为了防止在表单组件内使用时显示值和提交值不一致的问题。
+
+### 如何让 Input.OTP 的每个输入框保持正方形？ {#faq-otp-square}
+
+默认情况下，输入框的宽度可能随字体而变化。要让输入框保持正方形，可以在 `styles.input` 中将 `width` 和 `height` 设为相同的值。
+
+```jsx
+<Input.OTP styles={{ input: { width: 32, height: 32 } }} />
+```

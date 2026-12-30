@@ -245,3 +245,11 @@ const suffix = condition ? <Icon type="smile" /> : <span />;
 ### Why TextArea in control can make `value` exceed `maxLength`? {#faq-textarea-exceed-max}
 
 When in control, component should show as what it set to avoid submit value not align with store value in Form.
+
+### How can I make Input.OTP cells square? {#faq-otp-square}
+
+By default, cell width can vary with the font. To make the cells square, set `width` and `height` to the same value in `styles.input`.
+
+```jsx
+<Input.OTP styles={{ input: { width: 32, height: 32 } }} />
+```
