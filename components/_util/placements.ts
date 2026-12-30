@@ -48,20 +48,19 @@ export function getOverflowOptions(
       baseOverflow.shiftX = true;
       baseOverflow.adjustX = true;
       break;
-
-    default:
-      baseOverflow.adjustX = true;
-      baseOverflow.adjustY = true;
   }
 
-  const resolved: AlignType['overflow'] = { ...baseOverflow };
-  if (overflow.adjustX !== undefined) {
-    resolved.adjustX = overflow.adjustX === 1;
+  const { adjustX, adjustY } = overflow;
+
+  // @rc-component/trigger treats numeric 0 as enabled, so pass booleans.
+  if (adjustX !== undefined || !baseOverflow.shiftX) {
+    baseOverflow.adjustX = adjustX !== 0;
   }
-  if (overflow.adjustY !== undefined) {
-    resolved.adjustY = overflow.adjustY === 1;
+  if (adjustY !== undefined || !baseOverflow.shiftY) {
+    baseOverflow.adjustY = adjustY !== 0;
   }
-  return resolved;
+
+  return baseOverflow;
 }
 
 type PlacementType = keyof BuildInPlacements;
