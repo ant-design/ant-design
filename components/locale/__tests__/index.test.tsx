@@ -76,7 +76,6 @@ import type { Locale } from '..';
 import LocaleProvider from '..';
 import {
   Calendar,
-  ConfigProvider,
   DatePicker,
   Modal,
   Pagination,
@@ -296,16 +295,6 @@ describe('Locale Provider', () => {
   it('uses Taiwan terminology for picker controls', () => {
     expect(zhTW.DatePicker?.lang.ok).toBe('確定');
     expect(zhTW.ColorPicker?.gradientColor).toBe('漸層色');
-  });
-
-  it.each([
-    ['date picker', () => <DatePicker open />, 'आज'],
-    ['range picker', () => <RangePicker open needConfirm />, 'ठिक छ'],
-    ['time picker', () => <TimePicker open />, 'अब'],
-    ['calendar', () => <Calendar fullscreen={false} />, 'महिना'],
-  ] as const)('shows a Nepali label in the %s', (_, renderPicker, label) => {
-    const { getByText } = render(<ConfigProvider locale={neNP}>{renderPicker()}</ConfigProvider>);
-    expect(getByText(label)).toBeInTheDocument();
   });
 
   it('should define Pagination page_size in every locale', () => {

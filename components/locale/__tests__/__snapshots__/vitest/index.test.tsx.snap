@@ -93145,9 +93145,9 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
       >
         <div
           class="ant-select-content ant-select-content-has-value"
-          title="सेप्ट."
+          title="Sep"
         >
-          सेप्ट.
+          Sep
           <input
             aria-autocomplete="list"
             aria-expanded="false"
@@ -93247,25 +93247,25 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
             <thead>
               <tr>
                 <th>
-                  आ.
+                  Su
                 </th>
                 <th>
-                  सो.
+                  Mo
                 </th>
                 <th>
-                  मं.
+                  Tu
                 </th>
                 <th>
-                  बु.
+                  We
                 </th>
                 <th>
-                  बि.
+                  Th
                 </th>
                 <th>
-                  शु.
+                  Fr
                 </th>
                 <th>
-                  श.
+                  Sa
                 </th>
               </tr>
             </thead>

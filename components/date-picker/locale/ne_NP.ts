@@ -8,6 +8,8 @@ const locale: PickerLocale = {
   lang: {
     ...enUS.lang,
     ...CalendarLocale,
+    // date-fns has no Nepali locale, and Day.js cannot parse the Nepali text of the `Do` token
+    locale: 'en_US',
     placeholder: CalendarLocale.dateSelect,
     yearPlaceholder: CalendarLocale.yearSelect,
     monthPlaceholder: CalendarLocale.monthSelect,
