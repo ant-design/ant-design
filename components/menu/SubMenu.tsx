@@ -59,8 +59,16 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
       <RcSubMenu
         {...omit(props, ['icon'])}
         title={titleNode}
-        classNames={{ list: classNames?.subMenu?.list, listTitle: classNames?.subMenu?.itemTitle }}
-        styles={{ list: styles?.subMenu?.list, listTitle: styles?.subMenu?.itemTitle }}
+        classNames={{
+          list: classNames?.subMenu?.list,
+          listTitle: classNames?.subMenu?.itemTitle,
+          subItemTitle: classNames?.subMenu?.itemTitle,
+        }}
+        styles={{
+          list: styles?.subMenu?.list,
+          listTitle: styles?.subMenu?.itemTitle,
+          subItemTitle: styles?.subMenu?.itemTitle,
+        }}
         popupClassName={clsx(
           prefixCls,
           popupClassName,

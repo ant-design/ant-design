@@ -96,6 +96,32 @@ describe('Menu.Semantic', () => {
     expect(subMenuListItemContent).toHaveStyle(testStyles.subMenu.itemContent);
     expect(subMenuListTitle).toHaveStyle(testStyles.subMenu.itemTitle);
   });
+
+  // https://github.com/ant-design/ant-design/issues/38918
+  it.each(['inline', 'vertical', 'horizontal'] as const)(
+    'subMenu.itemTitle should apply to the submenu title in %s mode',
+    (mode) => {
+      const items: MenuProps['items'] = [
+        {
+          key: 'sub',
+          label: 'A long sub menu title that needs to wrap',
+          children: [{ key: '1', label: 'Option 1' }],
+        },
+        { key: '2', label: 'Plain Item' },
+      ];
+      const { container } = render(
+        <Menu
+          mode={mode}
+          items={items}
+          classNames={{ subMenu: { itemTitle: 'custom-sub-menu-title' } }}
+          styles={{ subMenu: { itemTitle: { whiteSpace: 'normal' } } }}
+        />,
+      );
+      const subMenuTitle = container.querySelector('.ant-menu-submenu-title');
+      expect(subMenuTitle).toHaveClass('custom-sub-menu-title');
+      expect(subMenuTitle).toHaveStyle({ whiteSpace: 'normal' });
+    },
+  );
   it('support function classNames and styles', () => {
     const items = [
       {
