@@ -198,9 +198,7 @@ const PanelPicker: FC = () => {
             value={value.getAngle()}
             formatter={(angle) => `${angle}°`}
             size="small"
-            onChange={(angle) =>
-              onChange(new AggregationColor({ angle: angle ?? 0, colors }), 'angle')
-            }
+            onChange={(angle) => onChange(new AggregationColor({ angle: angle ?? 0, colors }))}
           />
         </div>
       )}

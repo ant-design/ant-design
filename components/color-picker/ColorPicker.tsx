@@ -29,7 +29,7 @@ import type {
   TriggerPlacement,
 } from './interface';
 import useStyle from './style';
-import { genAlphaColor, generateColor, getColorAlpha } from './util';
+import { genAlphaColor, getColorAlpha } from './util';
 
 type CompoundedComponent = React.FC<ColorPickerProps> & {
   _InternalPanelDoNotUseOrYouWillBeFired: typeof PurePanel;
@@ -164,27 +164,24 @@ const ColorPicker: CompoundedComponent = (props) => {
     null,
   );
 
-  const onInternalChangeComplete: ColorPickerProps['onChangeComplete'] = (color) => {
-    if (onChangeComplete) {
-      let changeColor = generateColor(color);
-
-      // ignore alpha color
-      if (disabledAlpha && isAlphaColor) {
-        changeColor = genAlphaColor(color);
-      }
-      onChangeComplete(changeColor);
+  const getChangeColor = (color: AggregationColor) => {
+    if (!disabledAlpha) {
+      return color;
     }
+
+    if (color.isGradient()) {
+      return new AggregationColor(color, true);
+    }
+
+    return isAlphaColor ? genAlphaColor(color) : color;
+  };
+
+  const onInternalChangeComplete: ColorPickerProps['onChangeComplete'] = (color) => {
+    onChangeComplete?.(getChangeColor(color));
   };
 
   const onInternalChange: ColorPickerPanelProps['onChange'] = (data, source) => {
-    let color: AggregationColor = generateColor(data as AggregationColor);
-
-    // An angle edit must keep every stop, even when the initial color was cleared.
-    if (disabledAlpha && source === 'angle') {
-      color = new AggregationColor(color, true);
-    } else if (disabledAlpha && isAlphaColor) {
-      color = genAlphaColor(color);
-    }
+    const color = getChangeColor(data);
 
     setColor(color);
     setCachedGradientColor(null);
@@ -194,10 +191,8 @@ const ColorPicker: CompoundedComponent = (props) => {
       onChange(color, color.toCssString());
     }
 
-    if (source === 'angle') {
+    if (source !== 'drag') {
       onChangeComplete?.(color);
-    } else if (source !== 'drag') {
-      onInternalChangeComplete(color);
     }
   };
 

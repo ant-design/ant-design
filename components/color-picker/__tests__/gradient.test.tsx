@@ -230,6 +230,37 @@ describe('ColorPicker.gradient', () => {
     },
   );
 
+  it('keeps the gradient angle and opaque stops when editing a stop first with disabledAlpha', () => {
+    const onChange = jest.fn();
+    const onChangeComplete = jest.fn();
+    const { container } = render(
+      <ColorPicker
+        mode="gradient"
+        showGradientAngle
+        disabledAlpha
+        open
+        defaultValue={{
+          angle: 135,
+          colors: [
+            { color: 'rgba(255,0,0,0.4)', percent: 0 },
+            { color: '#0000ff', percent: 100 },
+          ],
+        }}
+        onChange={onChange}
+        onChangeComplete={onChangeComplete}
+      />,
+    );
+
+    fireEvent.focus(container.querySelectorAll(handleSelector)[1]);
+    fireEvent.change(container.querySelector('.ant-color-picker-hex-input input')!, {
+      target: { value: '00ff00' },
+    });
+
+    const expected = 'linear-gradient(135deg, rgb(255,0,0) 0%, rgb(0,255,0) 100%)';
+    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), expected);
+    expect(onChangeComplete.mock.lastCall[0].toCssString()).toBe(expected);
+  });
+
   it.each([
     [-1, 0],
     [361, 360],

@@ -16,7 +16,7 @@ export interface PanelPickerContextProps {
   modeOptions: ModeOptions;
 
   value: AggregationColor;
-  onChange: (value?: AggregationColor, source?: 'drag' | 'angle') => void;
+  onChange: (value: AggregationColor, source?: 'drag') => void;
   onChangeComplete: GetProp<ColorPickerProps, 'onChangeComplete'>;
 
   format?: ColorFormatType;
