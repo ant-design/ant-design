@@ -91,7 +91,7 @@ const localeValues: Locale = {
   Text: {
     edit: 'កែសម្រួល',
     copy: 'ចម្លង',
-    copied: 'ចម្លង',
+    copied: 'បានចម្លង',
     expand: 'ពង្រីក',
     collapse: 'ដួលរលំ',
   },
