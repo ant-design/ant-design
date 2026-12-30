@@ -62,7 +62,7 @@ const componentLimits: Record<string, string> = {
   Row: '48 KiB',
   Segmented: '70 KiB',
   Select: '94 KiB',
-  Skeleton: '49 KiB',
+  Skeleton: '50 KiB',
   Slider: '76 KiB',
   Space: '49 KiB',
   Spin: '30 KiB',

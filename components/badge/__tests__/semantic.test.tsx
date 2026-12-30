@@ -68,6 +68,23 @@ describe('Badge.Semantic', () => {
     expect(element?.querySelector<HTMLElement>('sup')).toHaveStyle({ fontSize: '10px' });
   });
 
+  it('should apply indicator classNames and styles to a custom count node', () => {
+    const { container } = render(
+      <Badge
+        count={<span className="custom-count" style={{ color: 'red' }} />}
+        classNames={{ indicator: 'test-indicator' }}
+        styles={{ indicator: { color: 'blue', opacity: 0.5 } }}
+      >
+        test
+      </Badge>,
+    );
+
+    const count = container.querySelector<HTMLElement>('.custom-count');
+
+    expect(count).toHaveClass('test-indicator');
+    expect(count).toHaveStyle({ color: 'rgb(255, 0, 0)', opacity: '0.5' });
+  });
+
   it('should follow indicator style priority', () => {
     const { container } = render(
       <ConfigProvider

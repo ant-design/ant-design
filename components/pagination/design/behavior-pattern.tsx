@@ -37,19 +37,19 @@ const BehaviorPattern: React.FC = () => {
             id: '200000005',
             label: locale.adjustItemsPerPage,
             targetType: 'extension',
-            link: 'pagination-index-tab-design-demo-page-size',
+            demo: 'page-size',
           },
           {
             id: '200000006',
             label: locale.quickJump,
             targetType: 'extension',
-            link: 'pagination-index-tab-design-demo-quick-jump',
+            demo: 'quick-jump',
           },
           {
             id: '200000007',
             label: locale.understandTotalData,
             targetType: 'extension',
-            link: 'pagination-index-tab-design-demo-total',
+            demo: 'total',
           },
         ],
       }}

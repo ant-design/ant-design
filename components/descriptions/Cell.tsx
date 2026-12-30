@@ -81,11 +81,12 @@ const Cell: React.FC<CellProps> = (props) => {
       <Component
         colSpan={span}
         style={mergedCellStyle}
-        className={clsx(className, {
-          [`${itemPrefixCls}-item-${type}`]: type === 'label' || type === 'content',
-          [mergedClassNames.label]: mergedClassNames.label && type === 'label',
-          [mergedClassNames.content]: mergedClassNames.content && type === 'content',
-        })}
+        className={clsx(
+          className,
+          { [`${itemPrefixCls}-item-${type}`]: type === 'label' || type === 'content' },
+          type === 'label' && mergedClassNames.label,
+          type === 'content' && mergedClassNames.content,
+        )}
       >
         {isReactRenderable(label) && <span>{label}</span>}
         {isReactRenderable(content) && <span>{content}</span>}
