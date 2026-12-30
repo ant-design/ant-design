@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { UserOutlined } from '@ant-design/icons';
 import { renderToString } from 'react-dom/server';
 
@@ -438,6 +439,30 @@ describe('Sider', () => {
       container.querySelector<HTMLDivElement>('.ant-layout-sider-zero-width-trigger')?.style
         .background,
     ).toBe('rgb(255, 153, 102)');
+  });
+
+  it('zero width trigger should round and outline the side away from the sider', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Sider collapsedWidth={0} collapsible reverseArrow theme="light" />
+      </StyleProvider>,
+    );
+    const css = extractStyle(cache, { plain: true });
+    const getRule = (selector: string) => css.split(`${selector}{`)[1].split('}')[0];
+
+    const trigger = getRule('.ant-layout-sider .ant-layout-sider-zero-width-trigger');
+    expect(trigger).toContain('border-start-end-radius:');
+    expect(trigger).toContain('border-end-end-radius:');
+
+    const rightTrigger = getRule('.ant-layout-sider .ant-layout-sider-zero-width-trigger-right');
+    expect(rightTrigger).toContain('border-start-start-radius:');
+    expect(rightTrigger).toContain('border-end-start-radius:');
+
+    const lightRightTrigger = getRule(
+      '.ant-layout-sider-light .ant-layout-sider-zero-width-trigger-right',
+    );
+    expect(lightRightTrigger).toContain('border-inline-end:0');
   });
 
   it('should be able to customize zero width trigger by trigger prop', () => {

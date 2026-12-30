@@ -29,10 +29,11 @@ export default function useFrameState<ValueType>(
       batchRef.current = [];
       frameRef.current = raf(() => {
         frameRef.current = null;
+        const batch = batchRef.current;
         setValue((prevValue) => {
           let current = prevValue;
 
-          batchRef.current.forEach((func) => {
+          batch.forEach((func) => {
             current = func(current);
           });
 

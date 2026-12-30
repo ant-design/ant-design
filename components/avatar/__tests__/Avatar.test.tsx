@@ -180,6 +180,23 @@ describe('Avatar Render', () => {
     });
   });
 
+  it('only subscribes to breakpoints for responsive sizes', () => {
+    const realHook = jest.requireActual('../../grid/hooks/useBreakpoint').default;
+    jest.mocked(useBreakpoint).mockImplementation(realHook);
+    const media = jest.mocked(window.matchMedia).mockClear();
+    try {
+      const { container, rerender } = render(<Avatar size={32} />);
+      expect(media).not.toHaveBeenCalled();
+      rerender(<Avatar size={{ xs: 48 }} />);
+      expect(container.firstChild).toHaveStyle({ width: '48px' });
+      media.mockClear();
+      rerender(<Avatar size={{}} />);
+      expect(media).not.toHaveBeenCalled();
+    } finally {
+      jest.mocked(useBreakpoint).mockReset();
+    }
+  });
+
   it('should retain the configured size when a larger breakpoint matches', () => {
     const screens = { sm: true, md: true, lg: true, xl: true, xxl: true, xxxl: false };
     const mockUseBreakpoint = jest.mocked(useBreakpoint);

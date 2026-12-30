@@ -82,15 +82,15 @@ See [How to set locale for date-related components](/components/date-picker/#loc
 
 See FAQ [Date-related-components-locale-is-not-working?](/docs/react/faq#date-locale-not-working)
 
-### How to get date from panel click? {#faq-get-date-panel-click}
+### How do I get the date when a user selects a day in the panel? {#faq-get-date-panel-click}
 
-`onSelect` provide `info.source` to help on this:
+The first argument of `onSelect` is the selected date. Check `info.source === 'date'` to ignore other actions, such as changing the year or month in the header.
 
 ```tsx
 <Calendar
   onSelect={(date, { source }) => {
     if (source === 'date') {
-      console.log('Panel Select:', source);
+      console.log(date.format('YYYY-MM-DD'));
     }
   }}
 />

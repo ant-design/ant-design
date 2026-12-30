@@ -122,10 +122,11 @@ Note: `disabledMilliseconds` is added in `5.14.0`.
 
 ## Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name          | Description                            | Version |
+| ------------- | -------------------------------------- | ------- |
+| blur()        | Remove focus                           |         |
+| focus()       | Get focus                              |         |
+| nativeElement | Returns the DOM node of the TimePicker | 5.14.0  |
 
 ### RangePicker
 
@@ -141,11 +142,17 @@ Same props from [RangePicker](/components/date-picker/#rangepicker) of DatePicke
 ```typescript
 type RangeDisabledTime = (
   now: Dayjs,
-  type = 'start' | 'end',
+  range: 'start' | 'end',
+  info: { from?: Dayjs },
 ) => {
   disabledHours?: () => number[];
   disabledMinutes?: (selectedHour: number) => number[];
   disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];
+  disabledMilliseconds?: (
+    selectedHour: number,
+    selectedMinute: number,
+    selectedSecond: number,
+  ) => number[];
 };
 ```
 

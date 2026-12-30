@@ -12,7 +12,13 @@ import { theme as antdTheme, App, ConfigProvider } from 'antd';
 import type { MappingAlgorithm } from 'antd';
 import type { DirectionType, ThemeConfig } from 'antd/es/config-provider';
 import dayjs from 'dayjs';
-import { createSearchParams, useOutlet, useSearchParams, useServerInsertedHTML } from 'dumi';
+import {
+  useLocation,
+  useOutlet,
+  usePrefersColor,
+  useSearchParams,
+  useServerInsertedHTML,
+} from 'dumi';
 
 import { DarkContext } from '../../hooks/useDark';
 import useIsMobile from '../../hooks/useIsMobile';
@@ -28,16 +34,6 @@ import SiteContext from '../slots/SiteContext';
 
 export const ANT_DESIGN_NOT_SHOW_BANNER = 'ANT_DESIGN_NOT_SHOW_BANNER';
 
-// Compatible with old anchors
-if (typeof window !== 'undefined') {
-  const hashId = location.hash.slice(1);
-  if (hashId.startsWith('components-')) {
-    if (!document.querySelector<HTMLElement>(`#${hashId}`)) {
-      location.hash = `#${hashId.replace(/^components-/, '')}`;
-    }
-  }
-}
-
 // 暗色算法由 resolvedTheme 决定，已包含 auto 跟随系统的情况。
 const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
   const algorithms: MappingAlgorithm[] = [];
@@ -51,6 +47,7 @@ const getAlgorithm = (themes: ThemeName[], resolvedTheme: Theme) => {
 };
 
 const GlobalLayout: React.FC = () => {
+  const location = useLocation();
   const outlet = useOutlet();
   const [searchParams, setSearchParams] = useSearchParams();
   const isMobile = useIsMobile();
@@ -66,6 +63,8 @@ const GlobalLayout: React.FC = () => {
     initialValue: undefined,
   });
 
+  const [, , setDumiPrefersColor] = usePrefersColor();
+
   const colorTheme = useColorPreference();
 
   // 初始化时 theme 尚未同步颜色模式，回退到 colorTheme，避免首次渲染总是 light。
@@ -80,9 +79,7 @@ const GlobalLayout: React.FC = () => {
     (props: SiteState) => {
       setSiteState((prev) => ({ ...prev, ...props }));
 
-      const oldSearchStr = searchParams.toString();
-
-      let nextSearchParams: URLSearchParams = searchParams;
+      const nextSearchParams = new URLSearchParams(searchParams);
       Object.entries(props).forEach((kv) => {
         const [key, value] = kv as [string, string];
 
@@ -97,15 +94,16 @@ const GlobalLayout: React.FC = () => {
           const arr = Array.isArray(value) ? value : [value];
           const base = arr.filter((t) => !['light', 'dark', 'auto'].includes(t));
           const color = arr.find((t) => t === 'light' || t === 'dark');
+          nextSearchParams.delete('theme');
           if (color) {
-            nextSearchParams = createSearchParams({ ...nextSearchParams, theme: [...base, color] });
-          } else {
-            nextSearchParams.delete('theme');
+            [...base, color].forEach((item) => {
+              nextSearchParams.append('theme', item);
+            });
           }
         }
       });
 
-      if (nextSearchParams.toString() !== oldSearchStr) {
+      if (nextSearchParams.toString() !== searchParams.toString()) {
         setSearchParams(nextSearchParams);
       }
     },
@@ -120,6 +118,15 @@ const GlobalLayout: React.FC = () => {
       document.documentElement.removeAttribute('data-antd-initial-dark');
     }
   }, [resolvedTheme, activeColor]);
+
+  // 同步颜色模式给 dumi，代码高亮主题会跟随站点亮暗模式切换
+  useEffect(() => {
+    try {
+      setDumiPrefersColor(resolvedTheme);
+    } catch {
+      // dumi 会先写入 localStorage 再更新内部状态，存储不可用时忽略这次同步
+    }
+  }, [resolvedTheme, setDumiPrefersColor]);
 
   // 主题初始化
   useEffect(() => {
@@ -232,7 +239,7 @@ const GlobalLayout: React.FC = () => {
     );
   });
 
-  return (
+  const layout = (
     <DarkContext value={isDark}>
       <StyleProvider
         cache={styleCache}
@@ -251,6 +258,10 @@ const GlobalLayout: React.FC = () => {
       </StyleProvider>
     </DarkContext>
   );
+
+  // Keep prerendered content during hydration only while we're on the same route.
+  const initial = React.useDeferredValue(activeColor ? null : { location, layout });
+  return initial?.location === location ? initial.layout : layout;
 };
 
 export default GlobalLayout;

@@ -2,12 +2,12 @@ import * as React from 'react';
 
 import Select from '..';
 import type { SelectProps, SelectSemanticAllType } from '..';
-import { render } from '../../../tests/utils';
-import ConfigProvider from '../../config-provider';
 import {
   expectSemanticRootStylePriority,
   semanticRootStylePriority,
 } from '../../../tests/shared/semanticStylePriority';
+import { render } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 
 describe('Select.Semantic', () => {
   const options = [
@@ -20,6 +20,38 @@ describe('Select.Semantic', () => {
       label: 'ShenZhen',
     },
   ];
+
+  it('merges popup styles and restores global styles when overrides are removed', () => {
+    const popup = { root: { color: 'red', padding: 12 }, list: { margin: 8 } };
+    const demo = (styles?: SelectProps['styles'], size?: SelectProps['size']) => (
+      <ConfigProvider select={{ styles: { popup } }}>
+        <Select
+          open
+          options={options}
+          classNames={{ popup: { list: 'popup-list' } }}
+          styles={styles}
+          size={size}
+        />
+      </ConfigProvider>
+    );
+    const { container, rerender } = render(
+      demo({ popup: { root: { color: 'blue' }, list: { padding: 4 } } }),
+    );
+    const popupStyle = () => container.querySelector<HTMLElement>('.ant-select-dropdown')?.style;
+    expect(popupStyle()).toMatchObject({ color: 'blue', padding: '12px' });
+    expect(container.querySelector('.popup-list')).toHaveStyle({ margin: '8px', padding: '4px' });
+
+    const styles: SelectProps['styles'] = ({ props }) => ({
+      popup: { root: { color: props.size === 'large' ? 'green' : undefined } },
+    });
+    rerender(demo(styles, 'large'));
+    expect(popupStyle()).toMatchObject({ color: 'green', padding: '12px' });
+    rerender(demo(styles, 'small'));
+    expect(popupStyle()).toMatchObject({ color: '', padding: '12px' });
+    rerender(demo());
+    expect(popupStyle()).toMatchObject({ color: 'red', padding: '12px' });
+  });
+
   it('support classNames and styles', () => {
     const classNames: SelectSemanticAllType['classNames'] = {
       root: 'custom-root',

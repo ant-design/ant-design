@@ -53,6 +53,7 @@ The whole of the step bar.
 | initial | Set the initial step, counting from 0 | number | 0 |  | × |
 | ~~labelPlacement~~ | Place title and content with `horizontal` or `vertical` direction, please use `titlePlacement` instead | string | `horizontal` |  | × |
 | maxCount | Maximum number of step items to display (`>= 3`). Hidden ranges are collapsed into disabled ellipsis steps. | number | - |  | × |
+| offset | Set offset cell, only work when `type` is `inline`. | number | 0 | 6.0.0 | × |
 | orientation | To specify the orientation of the step bar, `horizontal` or `vertical` | string | `horizontal` |  | × |
 | percent | Progress circle percentage of current step in `process` status (only works on basic Steps) | number | - | 4.5.0 | × |
 | ~~progressDot~~ | Steps with progress dot style, customize the progress dot by setting it to a function. Please use `type="dot"` instead. `titlePlacement` will be `vertical` | boolean \| (iconDot, { index, status, title, content }) => ReactNode | false |  | × |
@@ -76,6 +77,7 @@ A single step in the step bar.
 | ~~description~~ | Description of the step, optional property | ReactNode | - |  |
 | disabled | Disable click | boolean | false |  |
 | icon | Icon of the step, optional property | ReactNode | - |  |
+| onClick | Callback when the step is clicked | function(event) | - |  |
 | status | To specify the status. It will be automatically set by `current` of `Steps` if not configured. Optional values are: `wait` `process` `finish` `error` | string | `wait` |  |
 | subTitle | Subtitle of the step | ReactNode | - |  |
 | title | Title of the step | ReactNode | - |  |
