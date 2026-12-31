@@ -1,6 +1,6 @@
 import * as React from 'react';
 import FilterFilled from '@ant-design/icons/FilterFilled';
-import type { FieldDataNode } from '@rc-component/tree';
+import type { EventDataNode, FieldDataNode } from '@rc-component/tree';
 import { isEqual, mergeProps } from '@rc-component/util';
 import { clsx } from 'clsx';
 
@@ -20,8 +20,7 @@ import type { MenuProps } from '../../../menu';
 import Menu from '../../../menu';
 import { OverrideProvider } from '../../../menu/OverrideContext';
 import Radio from '../../../radio';
-import type { EventDataNode } from '../../../tree';
-import Tree from '../../../tree';
+import Tree from '../../../tree/Tree';
 import type {
   ColumnFilterItem,
   ColumnType,

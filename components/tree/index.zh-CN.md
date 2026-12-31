@@ -25,6 +25,7 @@ demo:
 <code src="./demo/line.tsx">连接线</code>
 <code src="./demo/customized-icon.tsx">自定义图标</code>
 <code src="./demo/directory.tsx">目录</code>
+<code src="./demo/external-file-drop.tsx">拖放外部文件</code>
 <code src="./demo/directory-debug.tsx" debug>目录 Debug</code>
 <code src="./demo/switcher-icon.tsx">自定义展开/折叠图标</code>
 <code src="./demo/virtual-scroll.tsx">虚拟滚动</code>
@@ -110,9 +111,13 @@ demo:
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| allowFileDrop | 是否接收从浏览器外拖入的文件。启用后会关闭树节点内部拖拽 | boolean | false |
 | blockNode | 是否节点占据一行 | boolean | true |
 | expandAction | 目录展开逻辑，可选：false \| `click` \| `doubleClick` | string \| boolean | `click` |
 | showIcon | 控制是否展示 `icon` 节点，未设置 `icon` 时使用内置的文件夹和文件图标 | boolean | true |
+| onFileDrop | 将文件放到启用节点所在行的任意位置时触发，包括叶节点。`node` 为原始数据对象。树或节点禁用时不触发 | function({ event, node, files }) | - |
+
+当节点同时使用函数标题和节点级 `switcherIcon` 时，该行无法接收文件。可将 `switcherIcon` 设置在 `DirectoryTree` 上以保留该行的文件拖放功能。
 
 ## 注意 {#note}
 

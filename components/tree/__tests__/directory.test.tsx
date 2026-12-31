@@ -1,5 +1,6 @@
 import React from 'react';
 import type RcTree from '@rc-component/tree';
+import type { BasicDataNode } from '@rc-component/tree';
 import debounce from 'lodash/debounce';
 
 import type { TreeProps } from '..';
@@ -9,6 +10,11 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { act, fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 
 const { DirectoryTree, TreeNode } = Tree;
+
+interface FileDropTreeNode extends BasicDataNode {
+  id: number;
+  label: string;
+}
 
 jest.mock('lodash/debounce');
 
@@ -251,6 +257,320 @@ describe('Directory Tree', () => {
     expect(onSelect).toHaveBeenLastCalledWith(
       [2, 3, 4],
       expect.objectContaining({ selectedNodes: treeData[0].children }),
+    );
+  });
+
+  it('preserves numeric node keys when files are dropped from outside the browser', () => {
+    const onFileDrop = jest.fn();
+    const file = new File(['content'], 'example.txt', { type: 'text/plain' });
+    const { container } = render(
+      <DirectoryTree
+        allowFileDrop
+        treeData={[{ key: 0, title: 'Zero' }]}
+        onFileDrop={onFileDrop}
+      />,
+    );
+
+    const targets = container.querySelectorAll('.ant-tree-file-drop-target');
+    expect(targets[0]).toHaveTextContent('Zero');
+
+    fireEvent.drop(targets[0], {
+      dataTransfer: { files: [file], types: ['Files'] },
+    });
+
+    expect(onFileDrop).toHaveBeenCalledWith(
+      expect.objectContaining({
+        files: [file],
+        node: expect.objectContaining({ key: 0 }),
+      }),
+    );
+  });
+
+  it.each([
+    ['folder icon', '.ant-tree-iconEle svg path'],
+    ['content background', '.ant-tree-node-content-wrapper'],
+    ['row background', null],
+  ])('drops files on the %s of the original node with a custom key', (_, selector) => {
+    const onFileDrop = jest.fn();
+    const files = [new File(['content'], 'example.txt')];
+    const folder = { id: 0, label: 'Folder', isLeaf: false };
+    const { getAllByRole } = render(
+      <DirectoryTree<FileDropTreeNode>
+        allowFileDrop
+        draggable
+        fieldNames={{ key: 'id', title: 'label' }}
+        treeData={[{ id: 1, label: 'Other' }, folder]}
+        onFileDrop={onFileDrop}
+      />,
+    );
+    const row = getAllByRole('treeitem')[1];
+    const target = selector ? row.querySelector(selector)! : row;
+    const dataTransfer = { dropEffect: 'none', files: [], types: ['Files'] };
+
+    expect(row).toHaveAttribute('draggable', 'false');
+    fireEvent.dragOver(target, { dataTransfer });
+    fireEvent.drop(target, { dataTransfer: { files, types: ['Files'] } });
+
+    expect(onFileDrop).toHaveBeenCalledTimes(1);
+    expect(onFileDrop.mock.calls[0][0].node).toBe(folder);
+    expect(onFileDrop.mock.calls[0][0].files).toBe(files);
+    expect(dataTransfer.dropEffect).toBe('copy');
+  });
+
+  it('drops files on a function title even without an icon and respects title precedence', () => {
+    const onFileDrop = jest.fn();
+    const titleRender = jest.fn(() => 'Fallback');
+    const title = jest.fn(() => <strong>Function title</strong>);
+    const node = { key: 0, title, isLeaf: true };
+    const { getByText, getByRole } = render(
+      <DirectoryTree
+        allowFileDrop
+        showIcon={false}
+        titleRender={titleRender}
+        treeData={[node]}
+        onFileDrop={onFileDrop}
+      />,
+    );
+    const row = getByRole('treeitem');
+    const dataTransfer = {
+      dropEffect: 'none',
+      files: [new File(['x'], 'x.txt')],
+      types: ['Files'],
+    };
+
+    expect(title).toHaveBeenCalledWith(node);
+    expect(titleRender).not.toHaveBeenCalled();
+    fireEvent.dragOver(row, { dataTransfer });
+    expect(dataTransfer.dropEffect).toBe('copy');
+    expect(row.querySelector('.ant-tree-file-drop-target-active')).toBeTruthy();
+    fireEvent.drop(getByText('Function title'), { dataTransfer });
+    expect(onFileDrop).toHaveBeenCalledTimes(1);
+    expect(onFileDrop.mock.calls[0][0].node).toBe(node);
+    expect(row.querySelector('.ant-tree-file-drop-target-active')).toBeNull();
+  });
+
+  it('drops on the current node when a custom title changes to a function with the same key', () => {
+    const onFileDrop = jest.fn();
+    const props = { allowFileDrop: true, fieldNames: { key: 'id', title: 'label' }, onFileDrop };
+    const initial = { id: 0, label: 'Folder', isLeaf: false };
+    const current = { ...initial, label: () => 'Updated' };
+    const { getByRole, rerender } = render(<DirectoryTree {...props} treeData={[initial]} />);
+    const row = getByRole('treeitem');
+    const dataTransfer = { files: [new File(['x'], 'x.txt')], types: ['Files'] };
+
+    rerender(<DirectoryTree {...props} treeData={[current]} />);
+    expect(row).toHaveTextContent('Updated');
+    fireEvent.drop(row.querySelector('.ant-tree-iconEle svg path')!, { dataTransfer });
+    expect(onFileDrop).toHaveBeenCalledTimes(1);
+    expect(onFileDrop.mock.calls[0][0].node).toBe(current);
+
+    rerender(<DirectoryTree {...props} treeData={[{ ...current, disabled: true }]} />);
+    fireEvent.drop(row, { dataTransfer });
+    expect(onFileDrop).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps an omitted title empty and accepts files on its row', () => {
+    const onFileDrop = jest.fn();
+    const node = { key: 0 };
+    const { getByRole } = render(
+      <DirectoryTree allowFileDrop treeData={[node]} onFileDrop={onFileDrop} />,
+    );
+    const row = getByRole('treeitem');
+    expect(row.querySelector('.ant-tree-title')?.textContent).toBe('');
+    fireEvent.drop(row, { dataTransfer: { files: [new File(['x'], 'x.txt')], types: ['Files'] } });
+    expect(onFileDrop.mock.calls[0][0].node).toBe(node);
+  });
+
+  it('forgets the previous drop target when a node overrides both renderers', () => {
+    const onFileDrop = jest.fn();
+    const initial = { key: 0, title: 'Original' };
+    const current = { key: 0, title: () => 'Updated', switcherIcon: <span>Custom</span> };
+    const { getByRole, rerender } = render(
+      <DirectoryTree allowFileDrop treeData={[initial]} onFileDrop={onFileDrop} />,
+    );
+    const row = getByRole('treeitem');
+    rerender(<DirectoryTree allowFileDrop treeData={[current]} onFileDrop={onFileDrop} />);
+    expect(row).toHaveTextContent('Updated');
+    expect(row).toHaveTextContent('Custom');
+    const dataTransfer = {
+      dropEffect: 'copy',
+      files: [new File(['x'], 'x.txt')],
+      types: ['Files'],
+    };
+    fireEvent.dragOver(row, { dataTransfer });
+    expect(dataTransfer.dropEffect).toBe('none');
+    fireEvent.drop(row, { dataTransfer });
+    expect(onFileDrop).not.toHaveBeenCalled();
+  });
+
+  it('accepts files on enabled leaf nodes and clears the target over empty space', () => {
+    const onFileDrop = jest.fn();
+    const leaf = { key: 'leaf', title: 'File', isLeaf: true };
+    const { getByRole, getByText } = render(
+      <DirectoryTree allowFileDrop treeData={[leaf]} onFileDrop={onFileDrop} />,
+    );
+    const files = [new File(['content'], 'example.txt')];
+    const dataTransfer = { files, types: ['Files'] };
+    const row = getByRole('treeitem');
+    const tree = getByRole('tree');
+
+    fireEvent.dragOver(row, { dataTransfer });
+    expect(getByText('File')).toHaveClass('ant-tree-file-drop-target-active');
+    fireEvent.dragOver(tree, { dataTransfer });
+    expect(getByText('File')).not.toHaveClass('ant-tree-file-drop-target-active');
+    fireEvent.drop(tree, { dataTransfer });
+    expect(onFileDrop).not.toHaveBeenCalled();
+
+    fireEvent.drop(row, { dataTransfer });
+    expect(onFileDrop).toHaveBeenCalledTimes(1);
+    expect(onFileDrop.mock.calls[0][0].node).toBe(leaf);
+  });
+
+  it.each(['node', 'tree'])('rejects external files when the %s is disabled', (disabled) => {
+    const onFileDrop = jest.fn();
+    const { getByText, getByRole } = render(
+      <DirectoryTree
+        allowFileDrop
+        disabled={disabled === 'tree'}
+        treeData={[{ key: 'folder', title: 'Folder', disabled: disabled === 'node' }]}
+        onFileDrop={onFileDrop}
+      />,
+    );
+    const title = getByText('Folder');
+    const dataTransfer = {
+      dropEffect: 'copy',
+      files: [new File(['content'], 'example.txt')],
+      types: ['Files'],
+    };
+
+    fireEvent.dragOver(title, { dataTransfer });
+    expect(title).not.toHaveClass('ant-tree-file-drop-target-active');
+    expect(dataTransfer.dropEffect).toBe('none');
+    fireEvent.drop(title, { dataTransfer });
+    fireEvent.drop(getByRole('treeitem'), { dataTransfer });
+    expect(onFileDrop).not.toHaveBeenCalled();
+  });
+
+  it('only handles external file drags and preserves custom titles', () => {
+    const onFileDrop = jest.fn();
+    const file = new File(['content'], 'example.txt', { type: 'text/plain' });
+    const { container } = render(
+      <DirectoryTree
+        allowFileDrop
+        treeData={[{ key: 'custom', title: 'Custom' }]}
+        titleRender={(node) => <strong>{node.title}</strong>}
+        onFileDrop={onFileDrop}
+      />,
+    );
+    const target = container.querySelector<HTMLElement>('.ant-tree-file-drop-target')!;
+    const wrapper = container.querySelector<HTMLElement>('.ant-tree-directory-file-drop')!;
+
+    expect(target.querySelector('strong')).toHaveTextContent('Custom');
+
+    const textDrop = new Event('drop', { bubbles: true, cancelable: true });
+    Object.defineProperty(textDrop, 'dataTransfer', {
+      value: { files: [], types: ['text/plain'] },
+    });
+    target.dispatchEvent(textDrop);
+    expect(textDrop.defaultPrevented).toBe(false);
+    expect(onFileDrop).not.toHaveBeenCalled();
+
+    const textDragOver = new Event('dragover', { bubbles: true, cancelable: true });
+    Object.defineProperty(textDragOver, 'dataTransfer', {
+      value: { files: [], types: ['text/plain'] },
+    });
+    target.dispatchEvent(textDragOver);
+    expect(textDragOver.defaultPrevented).toBe(false);
+
+    fireEvent.dragOver(target.querySelector('strong')!, {
+      dataTransfer: { dropEffect: 'none', files: [], types: ['Files'] },
+    });
+    expect(target).toHaveClass('ant-tree-file-drop-target-active');
+
+    const innerDragLeave = new Event('dragleave', { bubbles: true });
+    Object.defineProperty(innerDragLeave, 'relatedTarget', { value: target });
+    target.dispatchEvent(innerDragLeave);
+    expect(target).toHaveClass('ant-tree-file-drop-target-active');
+
+    fireEvent.dragLeave(wrapper, { relatedTarget: document.body });
+    expect(target).not.toHaveClass('ant-tree-file-drop-target-active');
+
+    fireEvent.drop(wrapper, {
+      dataTransfer: { files: [file], types: ['Files'] },
+    });
+    expect(onFileDrop).not.toHaveBeenCalled();
+
+    fireEvent.drop(target, {
+      dataTransfer: { files: [file], types: ['Files'] },
+    });
+    expect(onFileDrop).toHaveBeenCalledTimes(1);
+    expect(target).not.toHaveClass('ant-tree-file-drop-target-active');
+  });
+
+  it('handles external file drags on SVG elements inside custom titles', () => {
+    const onFileDrop = jest.fn();
+    const file = new File(['content'], 'example.txt', { type: 'text/plain' });
+    const treeData = [{ key: 'svg', title: 'Svg' }];
+    const { container } = render(
+      <DirectoryTree
+        allowFileDrop
+        treeData={treeData}
+        titleRender={() => (
+          <svg>
+            <title>Svg</title>
+            <path d="M0 0h10v10H0z" />
+          </svg>
+        )}
+        onFileDrop={onFileDrop}
+      />,
+    );
+    const target = container.querySelector<HTMLElement>('.ant-tree-file-drop-target')!;
+    const path = target.querySelector('path')!;
+
+    const textDrop = new Event('drop', { bubbles: true, cancelable: true });
+    Object.defineProperty(textDrop, 'dataTransfer', {
+      value: { files: [], types: ['text/plain'] },
+    });
+    path.dispatchEvent(textDrop);
+    expect(textDrop.defaultPrevented).toBe(false);
+    expect(onFileDrop).not.toHaveBeenCalled();
+
+    fireEvent.dragOver(path, {
+      dataTransfer: { dropEffect: 'none', files: [], types: ['Files'] },
+    });
+    expect(target).toHaveClass('ant-tree-file-drop-target-active');
+
+    fireEvent.drop(path, {
+      dataTransfer: { files: [file], types: ['Files'] },
+    });
+    expect(onFileDrop).toHaveBeenCalledTimes(1);
+    expect(onFileDrop).toHaveBeenCalledWith(
+      expect.objectContaining({ node: expect.objectContaining({ key: 'svg' }), files: [file] }),
+    );
+    expect(target).not.toHaveClass('ant-tree-file-drop-target-active');
+  });
+
+  it('preserves custom title fields when external files are dropped', () => {
+    const onFileDrop = jest.fn();
+    const file = new File(['content'], 'example.txt', { type: 'text/plain' });
+    const treeData: FileDropTreeNode[] = [{ id: 0, label: 'Custom title' }];
+    const { container } = render(
+      <DirectoryTree<FileDropTreeNode>
+        allowFileDrop
+        treeData={treeData}
+        fieldNames={{ key: 'id', title: 'label' }}
+        onFileDrop={onFileDrop}
+      />,
+    );
+    const target = container.querySelector<HTMLElement>('.ant-tree-file-drop-target')!;
+
+    expect(target).toHaveTextContent('Custom title');
+
+    fireEvent.drop(target, {
+      dataTransfer: { files: [file], types: ['Files'] },
+    });
+    expect(onFileDrop).toHaveBeenCalledWith(
+      expect.objectContaining({ node: treeData[0], files: [file] }),
     );
   });
 

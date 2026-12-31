@@ -2,7 +2,12 @@ import type { Component } from 'react';
 import React from 'react';
 import HolderOutlined from '@ant-design/icons/HolderOutlined';
 import type { CSSMotionProps } from '@rc-component/motion';
-import type { BasicDataNode, DataNode, TreeProps as RcTreeProps } from '@rc-component/tree';
+import type {
+  BasicDataNode,
+  DataNode,
+  TreeProps as RcTreeProps,
+  TreeNodeProps,
+} from '@rc-component/tree';
 import RcTree from '@rc-component/tree';
 import { clsx } from 'clsx';
 
@@ -194,7 +199,16 @@ export interface TreeProps<T extends BasicDataNode = DataNode>
   blockNode?: boolean;
 }
 
-const Tree = React.forwardRef<RcTree, TreeProps>((props, ref) => {
+export type TreeComponent = <T extends BasicDataNode | DataNode = DataNode>(
+  props: React.PropsWithChildren<TreeProps<T>> & React.RefAttributes<RcTree>,
+) => React.ReactElement;
+
+interface InternalTreeProps extends TreeProps {
+  renderSwitcherExtra?: (nodeProps: TreeNodeProps) => React.ReactElement | null;
+}
+
+const Tree = React.forwardRef<RcTree, InternalTreeProps>((oriProps, ref) => {
+  const { renderSwitcherExtra, ...props } = oriProps;
   const {
     getPrefixCls,
     direction,
@@ -300,15 +314,27 @@ const Tree = React.forwardRef<RcTree, TreeProps>((props, ref) => {
     return mergedDraggable;
   }, [draggable]);
 
-  const renderSwitcherIcon = (nodeProps: AntTreeNodeProps) => (
-    <SwitcherIconCom
-      prefixCls={prefixCls}
-      switcherIcon={switcherIcon}
-      switcherLoadingIcon={switcherLoadingIcon}
-      treeNodeProps={nodeProps}
-      showLine={showLine}
-    />
-  );
+  const renderSwitcherIcon = (nodeProps: TreeNodeProps) => {
+    const iconNode = (
+      <SwitcherIconCom
+        prefixCls={prefixCls}
+        switcherIcon={switcherIcon}
+        switcherLoadingIcon={switcherLoadingIcon}
+        treeNodeProps={nodeProps}
+        showLine={showLine}
+      />
+    );
+    const extra = renderSwitcherExtra?.(nodeProps);
+    if (!extra) {
+      return iconNode;
+    }
+    return (
+      <>
+        {iconNode}
+        {extra}
+      </>
+    );
+  };
   return (
     <RcTree
       itemHeight={itemHeight}
@@ -350,4 +376,4 @@ if (process.env.NODE_ENV !== 'production') {
   Tree.displayName = 'Tree';
 }
 
-export default Tree;
+export default Tree as typeof Tree & TreeComponent;
