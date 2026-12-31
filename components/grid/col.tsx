@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 
 import { isNumber, isPlainObject } from '../_util/is';
 import { responsiveArrayReversed } from '../_util/responsiveObserver';
-import type { Breakpoint } from '../_util/responsiveObserver';
+import type { Breakpoint, ScreenMap } from '../_util/responsiveObserver';
 import type { LiteralUnion } from '../_util/type';
 import { ConfigContext } from '../config-provider/context';
 import { genCssVar } from '../theme/util/genStyleUtils';
@@ -53,9 +53,35 @@ function parseFlex(flex: FlexType): string {
   return flex;
 }
 
+function parseSize(value: ColProps['xs']): ColSize {
+  if (isNumber(value)) {
+    return { span: value };
+  }
+  return isPlainObject(value) ? value : {};
+}
+
+function getContainerSize(props: ColProps, screens: ScreenMap) {
+  const merged: ColSize = {};
+  for (const size of responsiveArrayReversed) {
+    if (size === 'xs' || screens[size]) {
+      const next = parseSize(props[size]);
+      // A later span sets flex, unless the same breakpoint also provides flex.
+      if (isNonNullable(next.span)) {
+        merged.flex = undefined;
+      }
+      for (const key of Object.keys(next) as (keyof ColSize)[]) {
+        if (isNonNullable(next[key])) {
+          merged[key] = next[key];
+        }
+      }
+    }
+  }
+  return merged;
+}
+
 const Col = React.forwardRef<HTMLDivElement, ColProps>((props, ref) => {
   const { getPrefixCls, direction } = React.useContext(ConfigContext);
-  const { gutter, wrap } = React.useContext(RowContext);
+  const { gutter, wrap, containerScreens } = React.useContext(RowContext);
 
   const {
     prefixCls: customizePrefixCls,
@@ -83,15 +109,15 @@ const Col = React.forwardRef<HTMLDivElement, ColProps>((props, ref) => {
 
   let sizeClassObj: Record<string, boolean | ColSpanType> = {};
   responsiveArrayReversed.forEach((size) => {
-    let sizeProps: ColSize = {};
-    const propSize = props[size];
-    if (isNumber(propSize)) {
-      sizeProps.span = propSize;
-    } else if (isPlainObject(propSize)) {
-      sizeProps = propSize || {};
+    delete others[size];
+    if (containerScreens && size !== 'xs') {
+      return;
     }
 
-    delete others[size];
+    // Only xs styles are independent of viewport media queries.
+    const sizeProps = containerScreens
+      ? getContainerSize(props, containerScreens)
+      : parseSize(props[size]);
 
     sizeClassObj = {
       ...sizeClassObj,

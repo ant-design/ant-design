@@ -73,6 +73,44 @@ Array [
 
 exports[`renders components/grid/demo/basic.tsx extend context correctly 2`] = `[]`;
 
+exports[`renders components/grid/demo/container.tsx extend context correctly 1`] = `
+<div
+  style="resize: horizontal; overflow: auto; max-width: 100%; padding-bottom: 12px;"
+>
+  <div
+    class="ant-row css-var-test-id"
+    style="row-gap: 8px;"
+  >
+    <div
+      class="ant-col ant-col-xs-24 css-var-test-id"
+      style="padding-block: 12px; text-align: center; color: rgba(0, 0, 0, 0.88); background: rgb(230, 244, 255);"
+    >
+      Col 1
+    </div>
+    <div
+      class="ant-col ant-col-xs-24 css-var-test-id"
+      style="padding-block: 12px; text-align: center; color: rgba(0, 0, 0, 0.88); background: rgb(186, 224, 255);"
+    >
+      Col 2
+    </div>
+    <div
+      class="ant-col ant-col-xs-24 css-var-test-id"
+      style="padding-block: 12px; text-align: center; color: rgba(0, 0, 0, 0.88); background: rgb(230, 244, 255);"
+    >
+      Col 3
+    </div>
+    <div
+      class="ant-col ant-col-xs-24 css-var-test-id"
+      style="padding-block: 12px; text-align: center; color: rgba(0, 0, 0, 0.88); background: rgb(186, 224, 255);"
+    >
+      Col 4
+    </div>
+  </div>
+</div>
+`;
+
+exports[`renders components/grid/demo/container.tsx extend context correctly 2`] = `[]`;
+
 exports[`renders components/grid/demo/flex.tsx extend context correctly 1`] = `
 Array [
   <div
