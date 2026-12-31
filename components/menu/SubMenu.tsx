@@ -18,9 +18,30 @@ export interface SubMenuProps
 const SubMenu: React.FC<SubMenuProps> = (props) => {
   const { popupClassName, icon, title, theme: customTheme } = props;
   const context = React.useContext(MenuContext);
-  const { prefixCls, inlineCollapsed, theme: contextTheme, classNames, styles } = context;
+  const {
+    prefixCls,
+    inlineCollapsed,
+    theme: contextTheme,
+    firstLevel,
+    classNames,
+    styles,
+  } = context;
 
   const parentPath = useFullPath();
+
+  const semanticClassNames = firstLevel ? classNames : classNames?.subMenu;
+  const semanticStyles = firstLevel ? styles : styles?.subMenu;
+  const subItemContentClassName = semanticClassNames?.subItemContent;
+  const subItemContentStyle = semanticStyles?.subItemContent;
+
+  const titleContent = (
+    <span
+      className={clsx(`${prefixCls}-title-content`, subItemContentClassName)}
+      style={subItemContentStyle}
+    >
+      {title}
+    </span>
+  );
 
   let titleNode: React.ReactNode;
 
@@ -29,7 +50,7 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
       inlineCollapsed && !parentPath.length && title && typeof title === 'string' ? (
         <div className={`${prefixCls}-inline-collapsed-noicon`}>{title.charAt(0)}</div>
       ) : (
-        <span className={`${prefixCls}-title-content`}>{title}</span>
+        titleContent
       );
   } else {
     // inline-collapsed.md demo 依赖 span 来隐藏文字,有 icon 属性，则内部包裹一个 span
@@ -41,7 +62,16 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
           className: clsx(oriProps.className, `${prefixCls}-item-icon`, classNames?.itemIcon),
           style: { ...oriProps.style, ...styles?.itemIcon },
         }))}
-        {titleIsSpan ? title : <span className={`${prefixCls}-title-content`}>{title}</span>}
+        {titleIsSpan
+          ? cloneElement(title, (oriProps) => ({
+              className: clsx(
+                `${prefixCls}-title-content`,
+                subItemContentClassName,
+                oriProps.className,
+              ),
+              style: { ...subItemContentStyle, ...oriProps.style },
+            }))
+          : titleContent}
       </>
     );
   }
@@ -59,8 +89,18 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
       <RcSubMenu
         {...omit(props, ['icon'])}
         title={titleNode}
-        classNames={{ list: classNames?.subMenu?.list, listTitle: classNames?.subMenu?.itemTitle }}
-        styles={{ list: styles?.subMenu?.list, listTitle: styles?.subMenu?.itemTitle }}
+        classNames={{
+          list: classNames?.subMenu?.list,
+          listTitle: classNames?.subMenu?.itemTitle,
+          subItem: semanticClassNames?.subItem,
+          subItemTitle: semanticClassNames?.subItemTitle,
+        }}
+        styles={{
+          list: styles?.subMenu?.list,
+          listTitle: styles?.subMenu?.itemTitle,
+          subItem: semanticStyles?.subItem,
+          subItemTitle: semanticStyles?.subItemTitle,
+        }}
         popupClassName={clsx(
           prefixCls,
           popupClassName,
