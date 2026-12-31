@@ -70,8 +70,11 @@ const useClips = () => {
 
     // ==================== Rotate ====================
     const angle = (Math.PI / 180) * Number(rotate);
-    const maxSize = Math.max(width, height);
-    const [rCtx, rCanvas, realMaxSize] = prepareCanvas(maxSize, maxSize, ratio);
+    const maxSize = Math.max(contentWidth, contentHeight);
+    // The diagonal is longer than both sides, add space so the rotated corners are not cut off
+    const padding = Math.ceil((Math.hypot(contentWidth, contentHeight) - maxSize) / 2);
+    const rotateSize = maxSize + padding * 2;
+    const [rCtx, rCanvas, realMaxSize] = prepareCanvas(rotateSize, rotateSize);
 
     // Copy from `ctx` and rotate
     rCtx.translate(realMaxSize / 2, realMaxSize / 2);

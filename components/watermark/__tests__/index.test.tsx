@@ -299,6 +299,32 @@ describe('Watermark', () => {
     spy.mockRestore();
   });
 
+  it.each([
+    [100, 100, 45],
+    [100, 100, undefined],
+    [120, 64, -22],
+    [64, 120, 200],
+  ])(
+    'should not cut the corners of a %sx%s watermark rotated by %s',
+    async (width, height, rotate) => {
+      const drawImage = jest.spyOn(CanvasRenderingContext2D.prototype, 'drawImage');
+      render(<Watermark content="Ant Design" width={width} height={height} rotate={rotate} />);
+      await waitFakeTimer();
+
+      // Copy the rotated content from its canvas: `drawImage(canvas, x, y, width, height, ...)`
+      const copyCalls = drawImage.mock.calls.filter((args) => args.length === 9);
+      drawImage.mockRestore();
+
+      expect(copyCalls.length).toBeGreaterThan(0);
+      copyCalls.forEach(([canvas, x, y, copyWidth, copyHeight]: any[]) => {
+        expect(x).toBeGreaterThanOrEqual(0);
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(x + copyWidth).toBeLessThanOrEqual(canvas.width);
+        expect(y + copyHeight).toBeLessThanOrEqual(canvas.height);
+      });
+    },
+  );
+
   it('should call onRemove when watermark is hard removed', async () => {
     const onRemove = jest.fn();
     const { container } = render(<Watermark content="Ant" onRemove={onRemove} />);
