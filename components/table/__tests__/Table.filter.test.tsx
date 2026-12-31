@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import userEvent from '@testing-library/user-event';
 
 import type { ColumnGroupType, ColumnType, TableProps } from '..';
 import Table from '..';
@@ -137,6 +138,56 @@ describe('Table.filter', () => {
     const { getByRole } = render(createTable({ columns: [{ ...column, filterIcon }] }));
 
     expect(getByRole('img', { name: 'Search names' })).toBeInTheDocument();
+  });
+
+  it.each(['{Enter}', '[Space]'])('activates a filter icon button once with %s', async (key) => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const onClick = jest.fn();
+    const onOpenChange = jest.fn();
+    const onChange = jest.fn();
+    const filterIcon = (
+      <button type="button" onClick={onClick}>
+        Search names
+      </button>
+    );
+    const { getByRole } = render(
+      createTable({
+        columns: [{ ...column, sorter: true, filterIcon, filterDropdownProps: { onOpenChange } }],
+        onChange,
+      }),
+    );
+
+    getByRole('button', { name: 'Search names' }).focus();
+    await user.keyboard(key);
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(getByRole('button', { name: 'Filter menu' })).toHaveAttribute('aria-expanded', 'true');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('does not open or sort when a filter icon button stops click propagation', () => {
+    const onOpenChange = jest.fn();
+    const onChange = jest.fn();
+    const filterIcon = (
+      <button type="button" onClick={(e) => e.stopPropagation()}>
+        Search names
+      </button>
+    );
+    const { getByRole } = render(
+      createTable({
+        columns: [{ ...column, sorter: true, filterIcon, filterDropdownProps: { onOpenChange } }],
+        onChange,
+      }),
+    );
+    const button = getByRole('button', { name: 'Search names' });
+
+    expect(fireEvent.keyDown(button, { key: 'Enter', keyCode: 13 })).toBe(true);
+    fireEvent.click(button);
+
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it('keeps the measure row filter trigger out of keyboard navigation', () => {

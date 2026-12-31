@@ -586,8 +586,12 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
         }}
         onKeyDown={(e) => {
           if (!inMeasureRow && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
             e.stopPropagation();
+            if (e.target !== e.currentTarget) {
+              return;
+            }
+
+            e.preventDefault();
             if (!disabled && !e.repeat) {
               onDropdownOpenChange(!mergedVisible, { source: 'trigger' });
             }
