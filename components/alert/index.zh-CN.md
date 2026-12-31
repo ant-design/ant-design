@@ -57,6 +57,7 @@ group:
 | ~~onClose~~ | 关闭时触发的回调函数，请使用 `closable.onClose` 替换 | (e: MouseEvent) => void | - |  | - |
 | ~~closeIcon~~ | 自定义关闭图标，请使用 `closable.closeIcon` 替代 | ReactNode | - | - | - |
 | ~~closeText~~ | 自定义关闭文案，请使用 `closable.closeIcon` 替代 | ReactNode | - | - | - |
+| role | 提示容器的 ARIA 角色。对于非紧急消息，可设为 `status`，让屏幕阅读器在读完当前内容后再播报 | string | `alert` |  | - |
 | showIcon | 是否显示辅助图标 | boolean | false，`banner` 模式下默认值为 true |  | - |
 | styles | 自定义组件内部各语义化结构的内联样式。支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | successIcon | （仅支持全局配置）自定义成功图标 | ReactNode | - | × | 6.2.0 |
