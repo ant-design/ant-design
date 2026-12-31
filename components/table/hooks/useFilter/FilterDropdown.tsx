@@ -385,12 +385,12 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
     });
 
   const getFilterData = (node: FilterTreeDataNode): TreeColumnFilterItem => {
-    const key = String(byKey.get(node.key) ?? node.key);
+    const value = byKey.get(node.key) ?? node.key;
     return {
       ...node,
-      key,
+      key: String(value),
       text: node.title,
-      value: key,
+      value,
       children: node.children?.map<TreeColumnFilterItem>(getFilterData) || [],
     };
   };
