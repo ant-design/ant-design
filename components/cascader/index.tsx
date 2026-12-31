@@ -40,6 +40,7 @@ import { useCompactItemContext } from '../space/CompactContext';
 import useBase from './hooks/useBase';
 import useCheckable from './hooks/useCheckable';
 import useIcons from './hooks/useIcons';
+import useMultiple from './hooks/useMultiple';
 import CascaderPanel from './Panel';
 import useStyle from './style';
 
@@ -139,12 +140,22 @@ const defaultSearchRender: SearchConfig['render'] = (inputValue, path, prefixCls
   return optionList;
 };
 
+export type MultipleObject = { checkStrictly?: boolean };
+
+type MultipleFlag<Multiple> = Multiple extends true
+  ? true
+  : Multiple extends false
+    ? false
+    : Multiple extends MultipleObject
+      ? true
+      : boolean;
+
 export interface CascaderProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,
-  Multiple extends boolean = boolean,
+  Multiple extends boolean | MultipleObject = boolean | MultipleObject,
 > extends Omit<
-    RcCascaderProps<OptionType, ValueField, Multiple>,
+    RcCascaderProps<OptionType, ValueField, MultipleFlag<Multiple>>,
     'checkable' | 'classNames' | 'styles' | 'popupRender'
   > {
   multiple?: Multiple;
@@ -159,7 +170,7 @@ export interface CascaderProps<
   bordered?: boolean;
   placement?: SelectCommonPlacement;
   /** @since 6.7.0 */
-  suffix?: RcCascaderProps<OptionType, ValueField, Multiple>['suffix'];
+  suffix?: RcCascaderProps<OptionType, ValueField, MultipleFlag<Multiple>>['suffix'];
   /** @deprecated Please use `suffix` instead. */
   suffixIcon?: React.ReactNode;
   showSearch?:
@@ -201,7 +212,8 @@ export type CascaderAutoProps<
   ValueField extends keyof OptionType = keyof OptionType,
 > =
   | (CascaderProps<OptionType, ValueField> & { multiple?: false })
-  | (CascaderProps<OptionType, ValueField, true> & { multiple: true });
+  | (CascaderProps<OptionType, ValueField, true> & { multiple: true })
+  | (Omit<CascaderProps<OptionType, ValueField, true>, 'multiple'> & { multiple: MultipleObject });
 
 export interface CascaderRef {
   focus: () => void;
@@ -251,6 +263,8 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     ...restProps
   } = props;
 
+  // =================== Multiple ====================
+  const { mergedMultiple, checkStrictly } = useMultiple(props);
   const [locale] = useLocale('global');
 
   const {
@@ -373,7 +387,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
   });
 
   // =================== Multiple ====================
-  const checkable = useCheckable(cascaderPrefixCls, multiple);
+  const checkable = useCheckable(cascaderPrefixCls, mergedMultiple);
 
   // ===================== Icons =====================
   const mergedCustomSuffix = customSuffix !== undefined ? customSuffix : customSuffixIcon;
@@ -390,7 +404,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
     hasFeedback,
     feedbackIcon,
     showSuffix,
-    multiple,
+    multiple: mergedMultiple,
     prefixCls,
   });
 
@@ -500,6 +514,7 @@ const Cascader = React.forwardRef<CascaderRef, CascaderProps<any>>((props, ref) 
       removeIcon={mergedRemoveIcon}
       loadingIcon={mergedLoadingIcon}
       checkable={checkable}
+      checkStrictly={checkStrictly || undefined}
       popupClassName={mergedPopupClassName}
       popupPrefixCls={customizePrefixCls || cascaderPrefixCls}
       popupStyle={{ ...mergedPopupStyle, zIndex }}

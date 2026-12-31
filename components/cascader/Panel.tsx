@@ -3,7 +3,7 @@ import type { CascaderProps as RcCascaderProps } from '@rc-component/cascader';
 import { Panel } from '@rc-component/cascader';
 import { clsx } from 'clsx';
 
-import type { CascaderProps, DefaultOptionType } from '.';
+import type { CascaderProps, DefaultOptionType, MultipleObject } from '.';
 import { useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
 import DisabledContext from '../config-provider/DisabledContext';
@@ -13,6 +13,7 @@ import useCheckable from './hooks/useCheckable';
 import useStyle from './style';
 import usePanelStyle from './style/panel';
 import useIcons from './hooks/useIcons';
+import useMultiple from './hooks/useMultiple';
 
 type RcPanelProps = React.ComponentProps<typeof Panel>;
 type RcPanelPickType = Extract<keyof RcPanelProps, keyof RcCascaderProps>;
@@ -22,7 +23,7 @@ export type PanelPickType = Exclude<RcPanelPickType, 'checkable'> | 'multiple' |
 export type CascaderPanelProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,
-  Multiple extends boolean = boolean,
+  Multiple extends boolean | MultipleObject = boolean | MultipleObject,
 > = Pick<CascaderProps<OptionType, ValueField, Multiple>, PanelPickType>;
 
 export type CascaderPanelAutoProps<
@@ -30,7 +31,10 @@ export type CascaderPanelAutoProps<
   ValueField extends keyof OptionType = keyof OptionType,
 > =
   | (CascaderPanelProps<OptionType, ValueField> & { multiple?: false })
-  | (CascaderPanelProps<OptionType, ValueField, true> & { multiple: true });
+  | (CascaderPanelProps<OptionType, ValueField, true> & { multiple: true })
+  | (Omit<CascaderPanelProps<OptionType, ValueField, true>, 'multiple'> & {
+      multiple: MultipleObject;
+    });
 
 function CascaderPanel<
   OptionType extends DefaultOptionType = DefaultOptionType,
@@ -39,7 +43,6 @@ function CascaderPanel<
   const {
     prefixCls: customizePrefixCls,
     className,
-    multiple,
     rootClassName,
     notFoundContent,
     direction,
@@ -81,7 +84,9 @@ function CascaderPanel<
       : renderEmpty?.('Cascader') || <DefaultRenderEmpty componentName="Cascader" />;
 
   // =================== Multiple ====================
-  const checkable = useCheckable(cascaderPrefixCls, multiple);
+  const { mergedMultiple, checkStrictly } = useMultiple(props);
+
+  const checkable = useCheckable(cascaderPrefixCls, mergedMultiple);
 
   // ==================== Render =====================
 
@@ -89,6 +94,7 @@ function CascaderPanel<
     <Panel
       {...(props as Pick<RcCascaderProps, RcPanelPickType>)}
       checkable={checkable}
+      checkStrictly={checkStrictly || undefined}
       prefixCls={cascaderPrefixCls}
       className={clsx(className, hashId, rootClassName, cssVarCls, rootCls)}
       notFoundContent={mergedNotFoundContent}
