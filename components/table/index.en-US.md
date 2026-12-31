@@ -250,6 +250,8 @@ More about pagination, please check [`Pagination`](/components/pagination/).
 
 Properties for expandable.
 
+When using JSX, place `<Table.Column.EXPAND_COLUMN />` directly inside `<Table>` at the desired position for the expand column, outside any `<Table.ColumnGroup>`.
+
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
 | childrenColumnName | The column contains children to display | string | children |  |

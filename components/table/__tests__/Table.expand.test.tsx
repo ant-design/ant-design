@@ -59,6 +59,89 @@ describe('Table.expand', () => {
     expect(warnSpy).not.toHaveBeenCalled();
   });
 
+  describe('Table.Column.EXPAND_COLUMN', () => {
+    const tableProps = { dataSource: [John], expandable: { expandedRowRender: () => 'Details' } };
+
+    it('positions the expand button among JSX columns with selection and column defaults', () => {
+      const { container, getByRole, getByText } = render(
+        <Table {...tableProps} rowSelection={{}} column={{ align: 'center' }}>
+          <Table.ColumnGroup title="Name">
+            <Table.Column<typeof John> dataIndex="firstName" />
+          </Table.ColumnGroup>
+          <>
+            {false}
+            {'invalid child'}
+            <Table.Column.EXPAND_COLUMN />
+            <Table.Column dataIndex="age" />
+          </>
+        </Table>,
+      );
+
+      const cells = container.querySelectorAll('tbody td');
+      const expandButton = getByRole('button', { name: 'Expand row' });
+      expect(cells).toHaveLength(4);
+      expect(cells[0]).toContainElement(getByRole('checkbox', { name: 'Select row' }));
+      expect(cells[1]).toHaveTextContent('John');
+      expect(cells[1]).toHaveStyle({ textAlign: 'center' });
+      expect(cells[2]).toContainElement(expandButton);
+      expect(cells[3]).toHaveTextContent('32');
+
+      fireEvent.click(expandButton);
+      expect(getByText('Details')).toBeVisible();
+      fireEvent.click(getByRole('button', { name: 'Collapse row' }));
+      expect(getByText('Details')).not.toBeVisible();
+      expect(warnSpy).not.toHaveBeenCalled();
+    });
+
+    it('prefers columns over JSX even for an empty array', () => {
+      const renderTable = (cols: TableProps<typeof John>['columns']) => (
+        <Table {...tableProps} columns={cols}>
+          <Table.Column dataIndex="firstName" />
+          <Table.Column.EXPAND_COLUMN />
+        </Table>
+      );
+      const { container, rerender } = render(
+        renderTable([Table.EXPAND_COLUMN, { dataIndex: 'age' }]),
+      );
+      const cells = container.querySelectorAll('tbody td');
+      expect(cells).toHaveLength(2);
+      expect(cells[1]).toHaveTextContent('32');
+
+      rerender(renderTable([]));
+      expect(container.querySelectorAll('tbody td')).toHaveLength(1);
+      expect(warnSpy).not.toHaveBeenCalled();
+    });
+
+    it('warns and drops nested markers and groups left empty by them', () => {
+      const { container, getByRole } = render(
+        <Table {...tableProps}>
+          <Table.ColumnGroup title="Name">
+            <>
+              <Table.Column.EXPAND_COLUMN />
+              <Table.Column dataIndex="firstName" />
+            </>
+          </Table.ColumnGroup>
+          <Table.ColumnGroup title="Outer">
+            <Table.ColumnGroup title="Inner">
+              <Table.Column.EXPAND_COLUMN />
+            </Table.ColumnGroup>
+          </Table.ColumnGroup>
+          <Table.Column.EXPAND_COLUMN />
+          <Table.Column dataIndex="age" />
+        </Table>,
+      );
+
+      const cells = container.querySelectorAll('tbody td');
+      expect(cells).toHaveLength(3);
+      expect(cells[0]).toHaveTextContent('John');
+      expect(cells[1]).toContainElement(getByRole('button', { name: 'Expand row' }));
+      expect(cells[2]).toHaveTextContent('32');
+      expect(warnSpy).toHaveBeenCalledWith(
+        'Warning: [antd: Table] `Table.Column.EXPAND_COLUMN` must be a direct child of `Table`.',
+      );
+    });
+  });
+
   it('force renders expanded form fields before expansion', async () => {
     const formRef = React.createRef<FormInstance>();
 

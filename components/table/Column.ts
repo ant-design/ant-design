@@ -10,4 +10,6 @@ export interface ColumnProps<RecordType = AnyObject> extends ColumnType<RecordTy
 
 const Column = <RecordType extends AnyObject>(_: ColumnProps<RecordType>) => null;
 
+Column.EXPAND_COLUMN = () => null;
+
 export default Column;
