@@ -62,6 +62,23 @@ describe('Progress', () => {
     expect(wrapper.firstChild).toMatchSnapshot();
   });
 
+  it.each([
+    [undefined, { percent: 80 }],
+    [{ percent: 80 }, undefined],
+    [{ percent: 21.1 }, { percent: 21.9 }],
+    [{ percent: 0.5 }, { percent: 0 }],
+  ])('updates the formatted text when success changes from %p to %p', (from, to) => {
+    const format: ProgressProps['format'] = (_, successPercent) => `${successPercent}%`;
+    const { getByText, rerender } = render(
+      <Progress percent={80} success={from} format={format} />,
+    );
+
+    rerender(<Progress percent={80} success={to} format={format} />);
+
+    const expected = `${to?.percent ?? 0}%`;
+    expect(getByText(expected)).toHaveAttribute('title', expected);
+  });
+
   it('render strokeColor', () => {
     const { container: wrapper, rerender } = render(
       <Progress type="circle" percent={50} strokeColor="red" />,
