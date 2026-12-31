@@ -240,9 +240,18 @@ const InternalTag = React.forwardRef<HTMLSpanElement | HTMLAnchorElement, TagPro
     });
 
     // ====================== Render ======================
-    const isNeedWave =
-      isFunction(restProps.onClick) ||
-      (children && (children as React.ReactElement<any>).type === 'a');
+    const isLink = React.isValidElement(children) && children.type === 'a';
+    const isNeedWave = isFunction(restProps.onClick) || isLink;
+    const content =
+      mergedDisabled && isLink
+        ? cloneElement(children, {
+            href: undefined,
+            tabIndex: -1,
+            'aria-disabled': true,
+            onClick: undefined,
+            onClickCapture: undefined,
+          })
+        : children;
 
     const iconNode: React.ReactNode = cloneElement(icon, {
       className: clsx(
@@ -255,14 +264,14 @@ const InternalTag = React.forwardRef<HTMLSpanElement | HTMLAnchorElement, TagPro
     const child: React.ReactNode = iconNode ? (
       <>
         {iconNode}
-        {isReactRenderable(children) && (
+        {isReactRenderable(content) && (
           <span className={mergedClassNames.content} style={mergedStyles.content}>
-            {children}
+            {content}
           </span>
         )}
       </>
     ) : (
-      children
+      content
     );
 
     const TagWrapper = href ? 'a' : 'span';

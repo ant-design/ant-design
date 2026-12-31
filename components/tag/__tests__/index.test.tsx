@@ -2,6 +2,7 @@ import React from 'react';
 import { darkAlgorithm } from '@ant-design/compatible';
 import { createCache, StyleProvider } from '@ant-design/cssinjs';
 import { CheckCircleOutlined, CloseCircleOutlined, LinkedinOutlined } from '@ant-design/icons';
+import userEvent from '@testing-library/user-event';
 
 import Tag from '..';
 import mountTest from '../../../tests/shared/mountTest';
@@ -167,6 +168,48 @@ describe('Tag', () => {
       );
       const link = container.querySelector('a')!;
       expect(link).toHaveStyle({ pointerEvents: 'none' });
+      expect(link).not.toHaveAttribute('href');
+      expect(link).toHaveAttribute('aria-disabled', 'true');
+      link.click();
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it('should skip a child link disabled by ConfigProvider unless disabled is false', async () => {
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const ref = React.createRef<HTMLAnchorElement>();
+      const onClick = jest.fn();
+      const { getByText, getByRole } = render(
+        <ConfigProvider componentDisabled>
+          <Tag icon={<CheckCircleOutlined />}>
+            <a ref={ref} className="link" href="#disabled" tabIndex={0} onClickCapture={onClick}>
+              Disabled
+            </a>
+          </Tag>
+          <Tag disabled={false}>
+            <a href="#enabled" onClick={onClick}>
+              Enabled
+            </a>
+          </Tag>
+        </ConfigProvider>,
+      );
+
+      const disabledLink = getByText('Disabled');
+      expect(ref.current).toBe(disabledLink);
+      expect(disabledLink).toHaveClass('link');
+      expect(disabledLink).not.toHaveAttribute('href');
+      disabledLink.click();
+      expect(onClick).not.toHaveBeenCalled();
+
+      const enabledLink = getByRole('link', { name: 'Enabled' });
+      expect(enabledLink).toHaveAttribute('href', '#enabled');
+      await user.tab();
+      expect(enabledLink).toHaveFocus();
+      await user.keyboard('{Enter}');
+      expect(onClick).toHaveBeenCalledTimes(1);
+
+      disabledLink.focus();
+      await user.keyboard('{Enter}');
+      expect(onClick).toHaveBeenCalledTimes(1);
     });
 
     it('should render correctly when disabled', () => {
