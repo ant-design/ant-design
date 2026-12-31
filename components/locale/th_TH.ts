@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'โปร่งใส',
     singleColor: 'สีเดียว',
     gradientColor: 'สีไล่ระดับ',
+    gradientAngle: 'มุมการไล่ระดับสี',
   },
   Input: {
     otpCell: 'อักขระที่ ${index} จาก ${total}',

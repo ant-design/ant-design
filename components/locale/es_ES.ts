@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Transparente',
     singleColor: 'color único',
     gradientColor: 'Color degradado',
+    gradientAngle: 'Ángulo del degradado',
   },
   Input: {
     otpCell: 'Carácter ${index} de ${total}',

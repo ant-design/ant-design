@@ -29,7 +29,7 @@ import type {
   TriggerPlacement,
 } from './interface';
 import useStyle from './style';
-import { genAlphaColor, generateColor, getColorAlpha } from './util';
+import { genAlphaColor, getColorAlpha } from './util';
 
 type CompoundedComponent = React.FC<ColorPickerProps> & {
   _InternalPanelDoNotUseOrYouWillBeFired: typeof PurePanel;
@@ -51,6 +51,7 @@ const ColorPicker: CompoundedComponent = (props) => {
     placement = 'bottomLeft',
     arrow,
     panelRender,
+    showGradientAngle = false,
     showText,
     style,
     className,
@@ -101,6 +102,7 @@ const ColorPicker: CompoundedComponent = (props) => {
     allowClear,
     autoAdjustOverflow,
     disabledAlpha,
+    showGradientAngle,
     arrow: mergedArrow,
     placement,
     disabled: mergedDisabled,
@@ -162,25 +164,24 @@ const ColorPicker: CompoundedComponent = (props) => {
     null,
   );
 
-  const onInternalChangeComplete: ColorPickerProps['onChangeComplete'] = (color) => {
-    if (onChangeComplete) {
-      let changeColor = generateColor(color);
-
-      // ignore alpha color
-      if (disabledAlpha && isAlphaColor) {
-        changeColor = genAlphaColor(color);
-      }
-      onChangeComplete(changeColor);
+  const getChangeColor = (color: AggregationColor) => {
+    if (!disabledAlpha) {
+      return color;
     }
+
+    if (color.isGradient()) {
+      return new AggregationColor(color, true);
+    }
+
+    return isAlphaColor ? genAlphaColor(color) : color;
   };
 
-  const onInternalChange: ColorPickerPanelProps['onChange'] = (data, changeFromPickerDrag) => {
-    let color: AggregationColor = generateColor(data as AggregationColor);
+  const onInternalChangeComplete: ColorPickerProps['onChangeComplete'] = (color) => {
+    onChangeComplete?.(getChangeColor(color));
+  };
 
-    // ignore alpha color
-    if (disabledAlpha && isAlphaColor) {
-      color = genAlphaColor(color);
-    }
+  const onInternalChange: ColorPickerPanelProps['onChange'] = (data, source) => {
+    const color = getChangeColor(data);
 
     setColor(color);
     setCachedGradientColor(null);
@@ -190,9 +191,8 @@ const ColorPicker: CompoundedComponent = (props) => {
       onChange(color, color.toCssString());
     }
 
-    // Only for drag-and-drop color picking
-    if (!changeFromPickerDrag) {
-      onInternalChangeComplete(color);
+    if (source !== 'drag') {
+      onChangeComplete?.(color);
     }
   };
 
@@ -307,6 +307,7 @@ const ColorPicker: CompoundedComponent = (props) => {
             disabledAlpha={disabledAlpha}
             presets={presets}
             panelRender={panelRender}
+            showGradientAngle={showGradientAngle}
             format={formatValue}
             onFormatChange={triggerFormatChange}
             onChange={onInternalChange}

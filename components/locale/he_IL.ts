@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'שקוף',
     singleColor: 'צבע יחיד',
     gradientColor: 'צבע שיפוע',
+    gradientAngle: 'זווית מעבר הצבעים',
   },
   Input: {
     otpCell: 'תו ${index} מתוך ${total}',

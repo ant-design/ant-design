@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Trong suốt',
     singleColor: 'Màu đơn',
     gradientColor: 'Màu chuyển sắc',
+    gradientAngle: 'Góc chuyển sắc',
   },
   Input: {
     otpCell: 'Ký tự thứ ${index} trên ${total}',

@@ -167,6 +167,7 @@ const localeValues: Locale = {
     transparent: 'Shaffof',
     singleColor: 'Yagona rang',
     gradientColor: 'Gradient rangi',
+    gradientAngle: 'Gradient burchagi',
   },
 };
 

@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Caurspīdīgs',
     singleColor: 'Vienkrāsains',
     gradientColor: 'Gradienta krāsa',
+    gradientAngle: 'Gradienta leņķis',
   },
   Input: {
     otpCell: 'Zīme ${index} no ${total}',

@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'Läpinäkyvä',
     singleColor: 'Yksivärinen',
     gradientColor: 'Gradienttiväri',
+    gradientAngle: 'Liukuvärin kulma',
   },
   Input: {
     otpCell: 'Merkki ${index} / ${total}',

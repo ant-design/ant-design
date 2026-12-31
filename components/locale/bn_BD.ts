@@ -163,6 +163,7 @@ const localeValues: Locale = {
     transparent: 'স্বচ্ছ',
     singleColor: 'একক রঙ',
     gradientColor: 'গ্রেডিয়েন্ট রঙ',
+    gradientAngle: 'গ্রেডিয়েন্টের কোণ',
   },
   Input: {
     otpCell: '${total}টি অক্ষরের মধ্যে ${index} নম্বর অক্ষর',
