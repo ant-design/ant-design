@@ -81,6 +81,7 @@ The properties of config are as follows:
 | --- | --- | --- | --- | --- | --- |
 | bottom | Distance from the bottom of the viewport, when `placement` is `bottom` `bottomRight` or `bottomLeft` (unit: pixels) | number | 24 |  | - |
 | closeIcon | Custom close icon | ReactNode | true | 5.7.0: close button will be hidden when setting to null or false | 5.14.0 |
+| duration | Time in seconds before a notification closes automatically. Set to `0` or `false` to keep it open | number \| false | 4.5 | - | - |
 | getContainer | Return the mount node for Notification | () => HTMLNode | () => document.body |  | - |
 | placement | Position of Notification, can be one of `top` \| `topLeft` \| `topRight` \| `bottom` \| `bottomLeft` \| `bottomRight` | string | `topRight` |  | - |
 | showProgress | Show progress bar for auto-closing notification | boolean |  | 5.18.0 | - |
@@ -122,7 +123,7 @@ notification.config({
 | --- | --- | --- | --- | --- |
 | bottom | Distance from the bottom of the viewport, when `placement` is `bottom` `bottomRight` or `bottomLeft` (unit: pixels) | number | 24 |  |
 | closeIcon | Custom close icon | ReactNode | true | 5.7.0: close button will be hidden when setting to null or false |
-| duration | Time in seconds before Notification is closed. When set to 0 or null, it will never be closed automatically | number | 4.5 |  |
+| duration | Time in seconds before a notification closes automatically. Set to `0` or `false` to keep it open | number \| false | 4.5 | - |
 | getContainer | Return the mount node for Notification, but still display at fullScreen | () => HTMLNode | () => document.body |  |
 | placement | Position of Notification, can be one of `top` `topLeft` `topRight` `bottom` `bottomLeft` `bottomRight` | string | `topRight` |  |
 | showProgress | Show progress bar for auto-closing notification | boolean |  | 5.18.0 |
