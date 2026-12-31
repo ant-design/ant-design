@@ -344,6 +344,38 @@ describe('Watermark', () => {
     });
   });
 
+  it.each([
+    [48, 21, 90, 2],
+    [48, 21, 180, 2],
+    [48, 21, 270, 2],
+    [48, 21, 360, 2],
+    [48, 21, -90, 2],
+    [49, 21, 90, 1],
+    [49, 21, 180, 1],
+  ])(
+    'should keep a %sx%s watermark rotated by %s at ratio %s on whole pixels',
+    async (width, height, rotate, ratio) => {
+      const devicePixelRatio = jest.replaceProperty(window, 'devicePixelRatio', ratio);
+      const translate = jest.spyOn(CanvasRenderingContext2D.prototype, 'translate');
+      const drawImage = jest.spyOn(CanvasRenderingContext2D.prototype, 'drawImage');
+      render(<Watermark content="Ant Design" width={width} height={height} rotate={rotate} />);
+      await waitFakeTimer();
+
+      const [centerX, centerY] = translate.mock.calls[0];
+      // Draw the content around the center: `drawImage(canvas, x, y)`
+      const [canvas, x, y] = drawImage.mock.calls.find(
+        (args: any[]) => args.length === 3,
+      )! as any[];
+      translate.mockRestore();
+      drawImage.mockRestore();
+      devicePixelRatio.restore();
+
+      expect([canvas.width, canvas.height]).toEqual([width * ratio, height * ratio]);
+      expect(Number.isInteger(centerX + x)).toBe(true);
+      expect(Number.isInteger(centerY + y)).toBe(true);
+    },
+  );
+
   it('should call onRemove when watermark is hard removed', async () => {
     const onRemove = jest.fn();
     const { container } = render(<Watermark content="Ant" onRemove={onRemove} />);

@@ -76,8 +76,12 @@ const useClips = () => {
 
     // Without rotation, use the content canvas directly since another copy may blur it
     if (angle !== 0) {
-      // Use the diagonal as the canvas size so the rotated corners are not cut off
-      const rotateSize = Math.ceil(Math.hypot(contentWidth, contentHeight));
+      // Use the diagonal as the canvas size so the rotated corners are not cut off.
+      // Multiples of 90 degrees don't need it, and the longer side keeps them sharp.
+      const rotateSize =
+        Number(rotate) % 90 === 0
+          ? Math.max(contentWidth, contentHeight)
+          : Math.ceil(Math.hypot(contentWidth, contentHeight));
       const [rCtx, rCanvas, realMaxSize] = prepareCanvas(rotateSize, rotateSize);
 
       clipCanvas = rCanvas;
