@@ -1120,6 +1120,61 @@ describe('Upload', () => {
 
     expect(image).toEqual(frozenFileList[0]);
   });
+
+  it('should upload every selected file when `onChange` stores `fileList` with immer', async () => {
+    const customRequest = jest.fn<void, [UploadRequestOption]>();
+    const onChange = jest.fn();
+
+    const App = () => {
+      const [state, setState] = React.useState<{ fileList: UploadFile[] }>({ fileList: [] });
+
+      return (
+        <Upload
+          multiple
+          fileList={state.fileList}
+          customRequest={customRequest}
+          onChange={(info) => {
+            onChange(info);
+            setState((prev) =>
+              produce(prev, (draft) => {
+                draft.fileList = info.fileList;
+              }),
+            );
+          }}
+        >
+          <button type="button">upload</button>
+        </Upload>
+      );
+    };
+
+    const { container } = render(<App />);
+    fireEvent.change(container.querySelector('input')!, {
+      target: { files: ['1.txt', '2.txt', '3.txt'].map((name) => new File(['foo'], name)) },
+    });
+    await waitFakeTimer();
+
+    expect(Object.isFrozen(onChange.mock.calls[0][0].fileList[1])).toBe(true);
+    expect(onChange.mock.calls.map(([{ file }]) => [file.name, file.status])).toEqual([
+      ['1.txt', 'uploading'],
+      ['2.txt', 'uploading'],
+      ['3.txt', 'uploading'],
+    ]);
+    expect(customRequest).toHaveBeenCalledTimes(3);
+
+    act(() => {
+      customRequest.mock.calls.forEach(([{ onSuccess }]) => {
+        onSuccess?.('ok');
+      });
+    });
+    expect(
+      onChange.mock.lastCall![0].fileList.map(({ name, status }: UploadFile) => [name, status]),
+    ).toEqual([
+      ['1.txt', 'done'],
+      ['2.txt', 'done'],
+      ['3.txt', 'done'],
+    ]);
+  });
+
   // https://github.com/ant-design/ant-design/issues/30390
   // IE11 Does not support the File constructor
   it('should not break in IE if beforeUpload returns false', async () => {
