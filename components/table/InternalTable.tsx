@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { convertChildrenToColumns, INTERNAL_HOOKS } from '@rc-component/table';
+import { convertChildrenToColumns, EXPAND_COLUMN, INTERNAL_HOOKS } from '@rc-component/table';
 import type { Reference as RcReference, TableProps as RcTableProps } from '@rc-component/table';
-import { omit, pickAttrs } from '@rc-component/util';
+import { omit, pickAttrs, toArray } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useProxyImperativeHandle, useReducedMotion } from '../_util/hooks';
@@ -33,6 +33,7 @@ import type { PaginationSemanticType } from '../pagination/Pagination';
 import type { SpinProps } from '../spin';
 import Spin from '../spin';
 import { useToken } from '../theme/internal';
+import Column from './Column';
 import useExpandIcon from './ExpandIcon';
 import useColumnTitleProps from './hooks/useColumnTitleProps';
 import useContainerWidth from './hooks/useContainerWidth';
@@ -235,10 +236,49 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
 
   const warning = devUseWarning('Table');
 
-  const rawColumns = React.useMemo(
-    () => columns || (convertChildrenToColumns(children) as ColumnsType<RecordType>),
-    [columns, children],
-  );
+  const rawColumns = React.useMemo(() => {
+    if (columns) {
+      return columns;
+    }
+
+    // Match rc-table's element order before it discards the JSX component types.
+    const convertColumns = (
+      elements: React.ReactNode,
+      nestedColumns?: ColumnsType<RecordType>,
+    ): ColumnsType<RecordType> => {
+      const nodes = toArray(elements).filter(React.isValidElement<React.PropsWithChildren>);
+      const converted =
+        nestedColumns ?? (convertChildrenToColumns(nodes) as ColumnsType<RecordType>);
+
+      // A one-shot iterable in a group may already have been consumed by rc-table.
+      if (nodes.length !== converted.length) {
+        return converted;
+      }
+
+      return converted.flatMap((col, index) => {
+        const node = nodes[index];
+        if (node.type === Column.EXPAND_COLUMN) {
+          if (process.env.NODE_ENV !== 'production') {
+            warning(
+              !nestedColumns,
+              'usage',
+              '`Table.Column.EXPAND_COLUMN` must be a direct child of `Table`.',
+            );
+          }
+          return nestedColumns ? [] : [EXPAND_COLUMN];
+        }
+
+        if ('children' in col && col.children.length) {
+          const subColumns = convertColumns(node.props.children, col.children);
+          return subColumns.length ? [{ ...col, children: subColumns }] : [];
+        }
+
+        return [col];
+      });
+    };
+
+    return convertColumns(children);
+  }, [columns, children]);
   const baseColumns = useFilledColumns(rawColumns, column);
   const needResponsive = React.useMemo(
     () => baseColumns.some((col: ColumnType<RecordType>) => col.responsive),

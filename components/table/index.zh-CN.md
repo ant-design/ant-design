@@ -252,6 +252,8 @@ const columns = [
 
 展开功能的配置。
 
+使用 JSX 时，将 `<Table.Column.EXPAND_COLUMN />` 作为 `<Table>` 的直接子元素放在需要显示展开列的位置，不支持放在 `<Table.ColumnGroup>` 内。
+
 | 参数 | 说明 | 类型 | 默认值 | 版本 |
 | --- | --- | --- | --- | --- |
 | childrenColumnName | 指定树形结构的列名 | string | children |  |
