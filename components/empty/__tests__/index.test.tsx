@@ -20,6 +20,14 @@ describe('Empty', () => {
     rerender(<Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Still empty" />);
     expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
 
+    rerender(<Empty />);
+    expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.ant-empty-description')).toHaveTextContent('No data');
+
+    rerender(<Empty description={42} />);
+    expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.ant-empty-description')).toHaveTextContent('42');
+
     rerender(<Empty image={<svg data-testid="custom-image" />} description="Custom empty" />);
     expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
 
@@ -37,6 +45,18 @@ describe('Empty', () => {
 
     expect(container.querySelector('.ant-empty-description')).not.toBeInTheDocument();
     expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
+  });
+
+  it.each([
+    { name: 'whitespace', description: ' \t ' },
+    { name: 'an empty fragment', description: <React.Fragment /> },
+    { name: 'a React element', description: <span>Nothing here</span> },
+  ])('keeps the built-in image accessible alongside $name', ({ description }) => {
+    const { container } = render(<Empty description={description} />);
+
+    expect(container.querySelector('.ant-empty-description')).toBeInTheDocument();
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
+    expect(container.querySelector('.ant-empty-image title')).toHaveTextContent('No data');
   });
 
   it('should support nativeElement ref', () => {

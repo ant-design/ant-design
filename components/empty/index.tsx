@@ -4,6 +4,7 @@ import { clsx } from 'clsx';
 
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
+import { isNumber, isString } from '../_util/is';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
 import { useLocale } from '../locale';
@@ -102,6 +103,7 @@ const Empty = React.forwardRef<EmptyRef, EmptyProps>((props, ref) => {
 
   const des = typeof description !== 'undefined' ? description : locale?.description;
   const hasDescription = isReactRenderable(des) && des !== true;
+  const hasDescriptionText = isNumber(des) || (isString(des) && des.trim().length > 0);
 
   const alt = typeof des === 'string' ? des : 'empty';
 
@@ -151,7 +153,7 @@ const Empty = React.forwardRef<EmptyRef, EmptyProps>((props, ref) => {
       {...restProps}
     >
       <div
-        aria-hidden={isBuiltInImage && hasDescription ? true : undefined}
+        aria-hidden={isBuiltInImage && hasDescriptionText ? true : undefined}
         className={clsx(`${prefixCls}-image`, mergedClassNames.image)}
         style={{ ...imageStyle, ...mergedStyles.image }}
       >
