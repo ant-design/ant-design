@@ -27,7 +27,7 @@ const SubMenu: React.FC<SubMenuProps> = (props) => {
   if (!icon) {
     titleNode =
       inlineCollapsed && !parentPath.length && title && typeof title === 'string' ? (
-        <div className={`${prefixCls}-inline-collapsed-noicon`}>{title.charAt(0)}</div>
+        <div className={`${prefixCls}-inline-collapsed-noicon`}>{Array.from(title)[0]}</div>
       ) : (
         <span className={`${prefixCls}-title-content`}>{title}</span>
       );

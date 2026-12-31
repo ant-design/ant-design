@@ -60,7 +60,7 @@ const MenuItem: GenericComponent = (props) => {
   }, [mergedCollapsed]);
 
   const renderItemChildren = (inlineCollapsed: boolean) => {
-    const label = (children as React.ReactNode[])?.[0];
+    const label = Array.isArray(children) ? children[0] : children;
     const wrapNode = (
       <span
         className={clsx(
@@ -79,7 +79,7 @@ const MenuItem: GenericComponent = (props) => {
     // ref: https://github.com/ant-design/ant-design/pull/23456
     if (!icon) {
       if (children && inlineCollapsed && firstLevel && typeof label === 'string') {
-        return <div className={`${prefixCls}-inline-collapsed-noicon`}>{label.charAt(0)}</div>;
+        return <div className={`${prefixCls}-inline-collapsed-noicon`}>{Array.from(label)[0]}</div>;
       }
     }
     return wrapNode;
