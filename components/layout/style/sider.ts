@@ -70,6 +70,8 @@ const genSiderStyle: GenerateStyle<LayoutToken, CSSObject> = (token) => {
         textAlign: 'center',
         background: triggerBg,
         cursor: 'pointer',
+        padding: 0,
+        border: 0,
         transition: `all ${motionDurationMid}`,
       },
 
@@ -88,6 +90,8 @@ const genSiderStyle: GenerateStyle<LayoutToken, CSSObject> = (token) => {
         background: siderBg,
         borderRadius: `0 ${unit(borderRadiusLG)} ${unit(borderRadiusLG)} 0`,
         cursor: 'pointer',
+        padding: 0,
+        border: 0,
         transition: `background-color ${motionDurationSlow} ease`,
 
         '&::after': {
