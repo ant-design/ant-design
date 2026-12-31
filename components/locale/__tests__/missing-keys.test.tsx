@@ -41,6 +41,7 @@ import svSE from '../sv_SE';
 import thTH from '../th_TH';
 import trTR from '../tr_TR';
 import ukUA from '../uk_UA';
+import uzUZ from '../uz_UZ';
 import viVN from '../vi_VN';
 import zhHK from '../zh_HK';
 import zhTW from '../zh_TW';
@@ -90,6 +91,7 @@ const locales: Array<[string, Record<string, any>]> = [
   ['th_TH', thTH],
   ['tr_TR', trTR],
   ['uk_UA', ukUA],
+  ['uz_UZ', uzUZ],
   ['vi_VN', viVN],
   ['zh_HK', zhHK],
   ['zh_TW', zhTW],
