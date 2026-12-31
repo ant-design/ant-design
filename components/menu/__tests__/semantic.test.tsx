@@ -88,13 +88,17 @@ describe('Menu.Semantic', () => {
     const subMenuListItem = document.querySelector(`.${testClassNames.subMenu.item}`);
     const subMenuListItemIcon = document.querySelector(`.${testClassNames.subMenu.itemIcon}`);
     const subMenuListItemContent = document.querySelector(`.${testClassNames.subMenu.itemContent}`);
-    const subMenuListTitle = document.querySelector(`.${testClassNames.subMenu.itemTitle}`);
+    const subMenuGroupTitle = container.querySelector('.ant-menu-item-group-title');
+    const subMenuTitle = container.querySelector('.ant-menu-submenu-title');
 
     expect(subMenuList).toHaveStyle(testStyles.subMenu.list);
     expect(subMenuListItem).toHaveStyle(testStyles.subMenu.item);
     expect(subMenuListItemIcon).toHaveStyle(testStyles.subMenu.itemIcon);
     expect(subMenuListItemContent).toHaveStyle(testStyles.subMenu.itemContent);
-    expect(subMenuListTitle).toHaveStyle(testStyles.subMenu.itemTitle);
+    expect(subMenuGroupTitle).toHaveClass(testClassNames.subMenu.itemTitle);
+    expect(subMenuGroupTitle).toHaveStyle(testStyles.subMenu.itemTitle);
+    expect(subMenuTitle).toHaveClass(testClassNames.subMenu.itemTitle);
+    expect(subMenuTitle).toHaveStyle(testStyles.subMenu.itemTitle);
   });
 
   // https://github.com/ant-design/ant-design/issues/38918
