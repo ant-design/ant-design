@@ -47,9 +47,9 @@ const MenuItem: GenericComponent = (props) => {
     styles,
     classNames,
   } = React.useContext<MenuContextProps>(MenuContext);
-  const { siderCollapsed } = React.useContext<SiderContextProps>(SiderContext);
+  const { siderCollapsed, siderZeroWidth } = React.useContext<SiderContextProps>(SiderContext);
 
-  const mergedCollapsed = !!(siderCollapsed || isInlineCollapsed);
+  const tooltipEnabled = !siderZeroWidth && !!(siderCollapsed || isInlineCollapsed);
 
   // Controlled tooltip state to prevent flash during collapse/expand transitions
   // ref: https://github.com/ant-design/ant-design/issues/56528
@@ -57,7 +57,7 @@ const MenuItem: GenericComponent = (props) => {
 
   React.useEffect(() => {
     setTooltipOpen(false);
-  }, [mergedCollapsed]);
+  }, [tooltipEnabled]);
 
   const renderItemChildren = (inlineCollapsed: boolean) => {
     const label = (children as React.ReactNode[])?.[0];
@@ -102,7 +102,7 @@ const MenuItem: GenericComponent = (props) => {
     title: mergedTooltipTitle,
   };
 
-  if (!mergedCollapsed) {
+  if (!tooltipEnabled) {
     tooltipProps.title = null;
     // Reset `open` to fix control mode tooltip display not correct
     // ref: https://github.com/ant-design/ant-design/issues/16742

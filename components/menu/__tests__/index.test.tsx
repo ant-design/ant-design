@@ -449,6 +449,30 @@ describe('Menu', () => {
     expect(container.querySelector('.ant-tooltip-container')).toBeFalsy();
   });
 
+  // https://github.com/ant-design/ant-design/issues/32402
+  it.each([0, '0%'])('hides the item tooltip when Sider collapses to %s', (collapsedWidth) => {
+    const renderMenu = (width: number | string) => (
+      <Layout.Sider collapsed collapsedWidth={width}>
+        <Menu
+          mode="inline"
+          items={[{ key: 'home', label: 'Home', icon: <UserOutlined /> }]}
+          getPopupContainer={(node) => node.parentElement!}
+        />
+      </Layout.Sider>
+    );
+
+    const { container, rerender } = render(renderMenu(collapsedWidth));
+    // The item can still receive pointer events during the width transition.
+    fireEvent.mouseEnter(container.querySelector('.ant-menu-item')!);
+    triggerAllTimer();
+    expect(container.querySelector('.ant-tooltip-container')).toBeNull();
+
+    rerender(renderMenu(80));
+    fireEvent.mouseEnter(container.querySelector('.ant-menu-item')!);
+    triggerAllTimer();
+    expect(container.querySelector('.ant-tooltip-container')).toHaveTextContent('Home');
+  });
+
   // https://github.com/ant-design/ant-design/issues/56528
   it('should not flash Tooltip when collapsing while hovered', () => {
     const Demo: React.FC = () => {

@@ -29,6 +29,7 @@ const isNumeric = (val: any) =>
 
 export interface SiderContextProps {
   siderCollapsed?: boolean;
+  siderZeroWidth?: boolean;
 }
 
 export const SiderContext: React.Context<SiderContextProps> = React.createContext({});
@@ -217,6 +218,7 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
     width: siderWidth,
   };
 
+  const isZeroWidth = Number.parseFloat(siderWidth) === 0;
   const siderCls = clsx(
     prefixCls,
     `${prefixCls}-${theme}`,
@@ -224,7 +226,7 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
       [`${prefixCls}-collapsed`]: !!collapsed,
       [`${prefixCls}-has-trigger`]: collapsible && trigger !== null && !zeroWidthTrigger,
       [`${prefixCls}-below`]: !!below,
-      [`${prefixCls}-zero-width`]: Number.parseFloat(siderWidth) === 0,
+      [`${prefixCls}-zero-width`]: isZeroWidth,
     },
     className,
     mergedClassNames.root,
@@ -233,8 +235,8 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
   );
 
   const contextValue = React.useMemo<SiderContextProps>(
-    () => ({ siderCollapsed: collapsed }),
-    [collapsed],
+    () => ({ siderCollapsed: collapsed, siderZeroWidth: isZeroWidth }),
+    [collapsed, isZeroWidth],
   );
 
   return (
