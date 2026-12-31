@@ -327,6 +327,23 @@ describe('Watermark', () => {
     },
   );
 
+  it('should copy the content as it is when not rotated', async () => {
+    const devicePixelRatio = jest.replaceProperty(window, 'devicePixelRatio', 2);
+    const drawImage = jest.spyOn(CanvasRenderingContext2D.prototype, 'drawImage');
+    render(<Watermark content="Ant Design" width={48} height={21} rotate={0} />);
+    await waitFakeTimer();
+
+    const { calls } = drawImage.mock;
+    drawImage.mockRestore();
+    devicePixelRatio.restore();
+
+    expect(calls.length).toBeGreaterThan(0);
+    calls.forEach(([canvas, ...source]: any[]) => {
+      expect([canvas.width, canvas.height]).toEqual([96, 42]);
+      expect(source.slice(0, 4)).toEqual([0, 0, 96, 42]);
+    });
+  });
+
   it('should call onRemove when watermark is hard removed', async () => {
     const onRemove = jest.fn();
     const { container } = render(<Watermark content="Ant" onRemove={onRemove} />);

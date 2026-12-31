@@ -70,15 +70,26 @@ const useClips = () => {
 
     // ==================== Rotate ====================
     const angle = (Math.PI / 180) * Number(rotate);
-    // Use the diagonal as the canvas size so the rotated corners are not cut off
-    const rotateSize = Math.ceil(Math.hypot(contentWidth, contentHeight));
-    const [rCtx, rCanvas, realMaxSize] = prepareCanvas(rotateSize, rotateSize);
+    let clipCanvas = canvas;
+    let centerX = contentWidth / 2;
+    let centerY = contentHeight / 2;
 
-    // Copy from `ctx` and rotate
-    rCtx.translate(realMaxSize / 2, realMaxSize / 2);
-    rCtx.rotate(angle);
-    if (contentWidth > 0 && contentHeight > 0) {
-      rCtx.drawImage(canvas, -contentWidth / 2, -contentHeight / 2);
+    // Without rotation, use the content canvas directly since another copy may blur it
+    if (angle !== 0) {
+      // Use the diagonal as the canvas size so the rotated corners are not cut off
+      const rotateSize = Math.ceil(Math.hypot(contentWidth, contentHeight));
+      const [rCtx, rCanvas, realMaxSize] = prepareCanvas(rotateSize, rotateSize);
+
+      clipCanvas = rCanvas;
+      centerX = realMaxSize / 2;
+      centerY = realMaxSize / 2;
+
+      // Copy from `ctx` and rotate
+      rCtx.translate(centerX, centerY);
+      rCtx.rotate(angle);
+      if (contentWidth > 0 && contentHeight > 0) {
+        rCtx.drawImage(canvas, -contentWidth / 2, -contentHeight / 2);
+      }
     }
 
     let left = 0;
@@ -102,8 +113,8 @@ const useClips = () => {
       bottom = Math.max(bottom, targetY);
     });
 
-    const cutLeft = left + realMaxSize / 2;
-    const cutTop = top + realMaxSize / 2;
+    const cutLeft = left + centerX;
+    const cutTop = top + centerY;
     const cutWidth = right - left;
     const cutHeight = bottom - top;
 
@@ -121,7 +132,7 @@ const useClips = () => {
       }
 
       fCtx.drawImage(
-        rCanvas,
+        clipCanvas,
         cutLeft,
         cutTop,
         cutWidth,
