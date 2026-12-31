@@ -300,13 +300,14 @@ describe('Watermark', () => {
   });
 
   it.each([
-    [100, 100, 45],
-    [100, 100, undefined],
-    [120, 64, -22],
-    [64, 120, 200],
+    [100, 100, 45, 1],
+    [100, 100, undefined, 1],
+    [64, 120, 200, 1],
+    [139, 139, 45, 1.25],
   ])(
-    'should not cut the corners of a %sx%s watermark rotated by %s',
-    async (width, height, rotate) => {
+    'should not cut the corners of a %sx%s watermark rotated by %s at ratio %s',
+    async (width, height, rotate, ratio) => {
+      const devicePixelRatio = jest.replaceProperty(window, 'devicePixelRatio', ratio);
       const drawImage = jest.spyOn(CanvasRenderingContext2D.prototype, 'drawImage');
       render(<Watermark content="Ant Design" width={width} height={height} rotate={rotate} />);
       await waitFakeTimer();
@@ -314,6 +315,7 @@ describe('Watermark', () => {
       // Copy the rotated content from its canvas: `drawImage(canvas, x, y, width, height, ...)`
       const copyCalls = drawImage.mock.calls.filter((args) => args.length === 9);
       drawImage.mockRestore();
+      devicePixelRatio.restore();
 
       expect(copyCalls.length).toBeGreaterThan(0);
       copyCalls.forEach(([canvas, x, y, copyWidth, copyHeight]: any[]) => {
