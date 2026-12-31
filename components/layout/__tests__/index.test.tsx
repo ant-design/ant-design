@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { UserOutlined } from '@ant-design/icons';
 import { renderToString } from 'react-dom/server';
+import userEvent from '@testing-library/user-event';
 
 import Layout from '..';
 import mountTest from '../../../tests/shared/mountTest';
@@ -91,7 +92,7 @@ describe('Layout', () => {
     );
   });
 
-  it('detect ant-layout-sider-has-trigger class in sider when ant-layout-sider-trigger div tag exists', async () => {
+  it('detect ant-layout-sider-has-trigger class in sider when ant-layout-sider-trigger button exists', async () => {
     const { container } = render(
       <Layout>
         <div>
@@ -105,6 +106,25 @@ describe('Layout', () => {
         .querySelector('.ant-layout-sider')
         ?.className.includes('ant-layout-sider-has-trigger'),
     ).toBe(true);
+  });
+
+  it('should toggle sider once with keyboard on the built-in trigger', async () => {
+    const onCollapse = jest.fn();
+    const { container } = render(
+      <Layout>
+        <Sider collapsible onCollapse={onCollapse}>
+          Sider
+        </Sider>
+        <Content>Content</Content>
+      </Layout>,
+    );
+
+    const trigger = container.querySelector<HTMLButtonElement>('.ant-layout-sider-trigger');
+    expect(trigger).toBeTruthy();
+    trigger?.focus();
+    await userEvent.keyboard('{enter}');
+    expect(onCollapse).toHaveBeenCalledTimes(1);
+    expect(onCollapse).toHaveBeenCalledWith(true, 'clickTrigger');
   });
 
   it('should have 50% width of sidebar', async () => {
