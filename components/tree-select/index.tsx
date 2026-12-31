@@ -234,7 +234,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
     popupOverflow,
   } = React.useContext(ConfigContext);
 
-  const [, token] = useToken();
+  const [, token, , , cssVar] = useToken();
   const listItemHeight = customListItemHeight ?? token?.controlHeightSM + token?.paddingXXS;
 
   if (process.env.NODE_ENV !== 'production') {
@@ -277,7 +277,7 @@ const InternalTreeSelect: InternalTreeSelectRef = (props, ref) => {
   const rootCls = useCSSVarCls(prefixCls);
   const treeSelectRootCls = useCSSVarCls(treeSelectPrefixCls);
   const [hashId, cssVarCls] = useSelectStyle(prefixCls, rootCls);
-  useStyle(treeSelectPrefixCls, treePrefixCls, treeSelectRootCls);
+  useStyle(treeSelectPrefixCls, treePrefixCls, treeSelectRootCls, cssVar?.prefix);
 
   const [variant, enableVariantCls] = useVariant('treeSelect', customVariant, bordered);
 

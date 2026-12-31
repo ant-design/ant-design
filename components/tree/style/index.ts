@@ -112,6 +112,7 @@ export type TreeToken = FullToken<'Tree'> & {
   treeCls: string;
   treeNodeCls: string;
   treeNodePadding: number | string;
+  scrollBarThumbBg?: string;
 };
 
 export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => {
@@ -157,6 +158,7 @@ export const genBaseStyle = (prefixCls: string, token: TreeToken): CSSObject => 
       },
 
       [`${treeCls}-list-scrollbar`]: {
+        ['--rc-virtual-list-scrollbar-bg' as const]: token.scrollBarThumbBg,
         cursor: 'pointer',
 
         '&:hover': {
@@ -492,6 +494,7 @@ export const genTreeStyle = (
    * @default true
    */
   enableDirectory = true,
+  scrollBarThumbBg?: string,
 ): CSSInterpolation => {
   const treeCls = `.${prefixCls}`;
   const treeNodeCls = `${treeCls}-treenode`;
@@ -502,6 +505,7 @@ export const genTreeStyle = (
     treeCls,
     treeNodeCls,
     treeNodePadding,
+    scrollBarThumbBg,
   });
 
   return [
