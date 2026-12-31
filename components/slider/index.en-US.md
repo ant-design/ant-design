@@ -42,7 +42,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | defaultValue | The default value of the slider. When `range` is false, use number, otherwise, use \[number, number] | number \| \[number, number] | 0 \| \[0, 0] |  | - |
 | disabled | If true, the slider will not be interactive. This prop can also be an array to disable specific handles in range mode, e.g. `[true, false, true]` disables first and third handles. When any rendered handle is disabled, `editable` mode will be disabled | boolean \| boolean[] | false |  | - |
 | keyboard | Support using keyboard to move handlers | boolean | true | 5.2.0+ | - |
-| dots | Whether the thumb can only be dragged to tick marks | boolean | false |  | - |
+| dots | Whether to show a dot at each step. This does not affect the dots at `marks` or which values can be selected | boolean | false |  | - |
 | included | Takes effect when `marks` is not null. True means containment and false means coordinative | boolean | true |  | - |
 | marks | Tick marks of Slider. The type of key must be `number`, and must be in closed interval \[min, max]. Each mark can declare its own style. Since 6.8.0, use the `marks` and `mark` keys in `classNames` and `styles` to customize the container and its labels, respectively. | object | { number: ReactNode } \| { number: { style: CSSProperties, label: ReactNode } } |  | - |
 | max | The maximum value the slider can slide to | number | 100 |  | - |
@@ -51,7 +51,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | range | Enable dual thumb mode for range selection | boolean \| [range](#range) | false |  | - |
 | reverse | Reverse the component | boolean | false |  | - |
 | startPoint | Starting value of the filled track in single-handle mode | number | `min` | - | - |
-| step | The granularity the slider can step through values. Must be greater than 0, and be divisible by (max - min). When `step` is `null` and `marks` exist, valid points will only be marks, `min` and `max` | number \| null | 1 |  | - |
+| step | Positive step size starting at `min`. For equal intervals, choose a step that divides `max - min`. Marked values are also selectable. Set `step` to `null` to allow only `marks`, `min` and `max` | number \| null | 1 |  | - |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.23.0 |
 | tooltip | The tooltip related props | [tooltip](#tooltip) | - | 4.23.0 | - |
 | value | The value of slider. When `range` is false, use number, otherwise, use \[number, number] | number \| \[number, number] | - |  | - |
