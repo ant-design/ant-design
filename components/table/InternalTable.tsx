@@ -245,13 +245,18 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     [baseColumns],
   );
 
-  const screens = useBreakpoint(needResponsive);
+  const screens = useBreakpoint(true, null, needResponsive);
 
   const mergedColumns = React.useMemo(() => {
-    const matched = new Set(Object.keys(screens).filter((m) => screens[m as Breakpoint]));
+    if (!needResponsive) {
+      return baseColumns;
+    }
+    const matched = new Set(
+      screens ? Object.keys(screens).filter((m) => screens[m as Breakpoint]) : [],
+    );
 
     return baseColumns.filter((c) => !c.responsive || c.responsive.some((r) => matched.has(r)));
-  }, [baseColumns, screens]);
+  }, [baseColumns, needResponsive, screens]);
 
   const tableProps: TableProps<RecordType> = omit(props, [
     'className',

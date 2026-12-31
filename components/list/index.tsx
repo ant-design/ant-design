@@ -249,16 +249,11 @@ const InternalList = <T,>(props: ListProps<T>, ref: React.ForwardedRef<HTMLDivEl
   const needResponsive = Object.keys(grid || {}).some((key) =>
     responsiveArray.includes(key as Breakpoint),
   );
-  const screens = useBreakpoint(needResponsive);
-  const currentBreakpoint = React.useMemo(() => {
-    for (let i = 0; i < responsiveArray.length; i += 1) {
-      const breakpoint = responsiveArray[i];
-      if (screens[breakpoint]) {
-        return breakpoint;
-      }
-    }
-    return undefined;
-  }, [screens]);
+  const screens = useBreakpoint(true, null, needResponsive);
+  const currentBreakpoint = React.useMemo(
+    () => responsiveArray.find((breakpoint) => screens?.[breakpoint]),
+    [screens],
+  );
 
   const colStyle = React.useMemo(() => {
     if (!grid) {

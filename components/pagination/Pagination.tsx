@@ -96,7 +96,6 @@ const Pagination: React.FC<PaginationProps> = (props) => {
     classNames,
     ...restProps
   } = props;
-  const { xs } = useBreakpoint(responsive);
   const [, token] = useToken();
 
   const {
@@ -115,7 +114,9 @@ const Pagination: React.FC<PaginationProps> = (props) => {
   const [hashId, cssVarCls] = useStyle(prefixCls);
 
   // ============================== Size ==============================
-  const mergedSize = useSize(customizeSize) ?? (responsive && xs ? 'small' : undefined);
+  const customizeMergedSize = useSize(customizeSize);
+  const screens = useBreakpoint(true, null, Boolean(responsive && !customizeMergedSize));
+  const mergedSize = customizeMergedSize ?? (responsive && screens?.xs ? 'small' : undefined);
 
   const isSmall = mergedSize === 'small';
   const [inputVariant, enableInputVariantCls] = useVariant('input');

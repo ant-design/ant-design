@@ -41,6 +41,40 @@ describe('Pagination', () => {
     expect(container.querySelector('ul')).not.toHaveClass('ant-pagination-small');
   });
 
+  it('only subscribes to breakpoints when responsive is enabled without an explicit size', () => {
+    const media = jest.mocked(window.matchMedia).mockClear();
+    const renderPagination = (props?: PaginationProps, componentSize?: 'small' | 'large') => (
+      <ConfigProvider componentSize={componentSize}>
+        <Pagination total={100} {...props} />
+      </ConfigProvider>
+    );
+
+    const { container, rerender } = render(renderPagination());
+    expect(media).not.toHaveBeenCalled();
+
+    rerender(renderPagination({ responsive: true, size: 'large' }));
+    expect(media).not.toHaveBeenCalled();
+
+    rerender(renderPagination({ responsive: true }, 'small'));
+    expect(container.querySelector('ul')).toHaveClass('ant-pagination-small');
+    expect(media).not.toHaveBeenCalled();
+
+    rerender(renderPagination({ responsive: true }));
+    expect(container.querySelector('ul')).toHaveClass('ant-pagination-small');
+    const subscribed = media.mock.results
+      .map((result) => result.value as MediaQueryList)
+      .filter((mql) => jest.mocked(mql.addEventListener).mock.calls.length > 0);
+    expect(subscribed.length).toBeGreaterThan(0);
+
+    rerender(renderPagination({ responsive: false }));
+    expect(container.querySelector('ul')).not.toHaveClass('ant-pagination-small');
+    subscribed.forEach((mql) => {
+      expect(mql.removeEventListener).toHaveBeenCalledTimes(
+        jest.mocked(mql.addEventListener).mock.calls.length,
+      );
+    });
+  });
+
   // https://github.com/ant-design/ant-design/issues/24913
   // https://github.com/ant-design/ant-design/issues/24501
   it('should onChange called when pageSize change', () => {
