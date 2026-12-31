@@ -295,6 +295,8 @@ const genSelectInputStyle: GenerateStyle<SelectToken, CSSObject> = (token) => {
       // ============================================================
       {
         [`&-single:not(${componentCls}-customize)`]: {
+          minWidth: 0,
+
           [`${componentCls}-input`]: {
             position: 'absolute',
             inset: 0,
