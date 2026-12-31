@@ -129,6 +129,8 @@ export default defineConfig({
       'components/message/__tests__/static-warning.test.tsx',
       'components/message/__tests__/type.test.tsx',
       'components/modal/__tests__/confirm.test.tsx',
+      // Requires actual Jest module isolation, which the Vitest shim does not implement.
+      'components/modal/__tests__/getMousePosition.test.ts',
       'components/modal/__tests__/hook.test.tsx',
       'components/modal/__tests__/Modal.test.tsx',
       'components/modal/__tests__/static-warning.test.tsx',

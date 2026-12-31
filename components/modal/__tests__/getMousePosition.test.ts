@@ -4,7 +4,10 @@ describe('Modal click position', () => {
   it('shares one capture listener and the latest click position across independent bundles', () => {
     const root = document.documentElement;
     const added = jest.spyOn(root, 'addEventListener');
-    const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
+    const now = jest
+      .spyOn(root.ownerDocument.defaultView!.performance, 'now')
+      .mockReturnValue(1000);
+    const wallClock = jest.spyOn(Date, 'now').mockReturnValue(1000);
     const getters: (typeof getMousePosition)[] = [];
 
     try {
@@ -32,13 +35,22 @@ describe('Modal click position', () => {
       });
 
       now.mockReturnValue(1050);
+      wallClock.mockReturnValue(1050);
       root.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 60, clientY: 80 }));
       now.mockReturnValue(1149);
+      wallClock.mockReturnValue(1149);
       getters.forEach((getPosition) => {
         expect(getPosition()).toEqual({ x: 60, y: 80 });
       });
 
       now.mockReturnValue(1150);
+      wallClock.mockReturnValue(1150);
+      getters.forEach((getPosition) => {
+        expect(getPosition()).toBeNull();
+      });
+      // Rolling back the wall clock must not revive an expired click.
+      now.mockReturnValue(1200);
+      wallClock.mockReturnValue(1050);
       getters.forEach((getPosition) => {
         expect(getPosition()).toBeNull();
       });
@@ -50,6 +62,7 @@ describe('Modal click position', () => {
       });
       Reflect.deleteProperty(root, Symbol.for('antd.modal.click-position.v1'));
       added.mockRestore();
+      wallClock.mockRestore();
       now.mockRestore();
     }
   });
