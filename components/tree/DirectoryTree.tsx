@@ -4,10 +4,11 @@ import FolderOpenOutlined from '@ant-design/icons/FolderOpenOutlined';
 import FolderOutlined from '@ant-design/icons/FolderOutlined';
 import { conductExpandParent, convertDataToEntities, convertTreeToData } from '@rc-component/tree';
 import type RcTree from '@rc-component/tree';
-import type { BasicDataNode, DataNode, EventDataNode } from '@rc-component/tree';
+import type { BasicDataNode, DataNode, EventDataNode, TreeNodeProps } from '@rc-component/tree';
 import { useControlledState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
+import { isFunction } from '../_util/is';
 import { ConfigContext } from '../config-provider/context';
 import type { AntdTreeNodeAttribute, TreeProps } from './Tree';
 import Tree from './Tree';
@@ -15,8 +16,16 @@ import { calcRangeKeys, convertDirectoryKeysToNodes } from './utils/dictUtil';
 
 export type ExpandAction = false | 'click' | 'doubleClick';
 
+export interface DirectoryTreeFileDropInfo<T extends BasicDataNode = DataNode> {
+  event: React.DragEvent<HTMLElement>;
+  node: T;
+  files: FileList;
+}
+
 export interface DirectoryTreeProps<T extends BasicDataNode = DataNode> extends TreeProps<T> {
+  allowFileDrop?: boolean;
   expandAction?: ExpandAction;
+  onFileDrop?: (info: DirectoryTreeFileDropInfo<T>) => void;
 }
 
 type DirectoryTreeCompoundedComponent = (<T extends BasicDataNode | DataNode = DataNode>(
@@ -77,6 +86,9 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
     getInitExpandedKeys,
     props.expandedKeys,
   );
+
+  const [fileDropNode, setFileDropNode] = React.useState<DataNode | null>(null);
+  const fileDropRows = React.useMemo(() => new WeakMap<Element, DataNode>(), []);
 
   const onExpand = (
     keys: React.Key[],
@@ -154,14 +166,18 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
   const { getPrefixCls, direction } = React.useContext(ConfigContext);
 
   const {
+    allowFileDrop,
     prefixCls: customizePrefixCls,
     className,
     showIcon = true,
     expandAction = 'click',
+    onFileDrop: onFileDropCallback,
+    titleRender,
     ...restProps
   } = props;
 
   const prefixCls = getPrefixCls('tree', customizePrefixCls);
+  const titleField = props.fieldNames?.title ?? 'title';
 
   const connectClassName = clsx(
     `${prefixCls}-directory`,
@@ -171,12 +187,65 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
     className,
   );
 
-  return (
+  const handleFileDrag = (event: React.DragEvent<HTMLElement>) => {
+    const { dataTransfer } = event;
+    const { files, types } = dataTransfer;
+    if (!files.length && !types.includes('Files')) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const row = (event.target as Element).closest('[role="treeitem"]');
+    const node = row && row.getAttribute('aria-disabled') !== 'true' && fileDropRows.get(row);
+
+    if (event.type === 'drop') {
+      setFileDropNode(null);
+      if (node && files.length) {
+        onFileDropCallback?.({ event, node, files });
+      }
+    } else {
+      dataTransfer.dropEffect = node ? 'copy' : 'none';
+      setFileDropNode(node || null);
+    }
+  };
+
+  const targetCls = `${prefixCls}-file-drop-target`;
+  const renderFileDropTarget = (node: DataNode, hidden = false) => {
+    let row: Element | null;
+    return (
+      <span
+        ref={(target) => {
+          // React can reuse the row even when the title renderer changes.
+          if (row) {
+            fileDropRows.delete(row);
+          }
+          row = target?.closest('[role="treeitem"]') ?? null;
+          if (row) {
+            fileDropRows.set(row, node);
+          }
+        }}
+        hidden={hidden}
+        className={clsx(targetCls, fileDropNode === node && `${targetCls}-active`)}
+      >
+        {!hidden &&
+          (titleRender ? titleRender(node) : (Reflect.get(node, titleField) as React.ReactNode))}
+      </span>
+    );
+  };
+
+  // rc-tree renders function titles directly, bypassing titleRender even for custom fields.
+  const renderSwitcherExtra = ({ title, data }: TreeNodeProps) =>
+    data && isFunction(title) ? renderFileDropTarget(data, true) : null;
+
+  const treeNode = (
     <Tree
       icon={getIcon}
       ref={ref}
       blockNode
       {...restProps}
+      draggable={!allowFileDrop && restProps.draggable}
       showIcon={showIcon}
       expandAction={expandAction}
       prefixCls={prefixCls}
@@ -186,8 +255,29 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
       selectedKeys={selectedKeys}
       onSelect={onSelect}
       onExpand={onExpand}
+      titleRender={allowFileDrop ? renderFileDropTarget : titleRender}
+      renderSwitcherExtra={allowFileDrop ? renderSwitcherExtra : undefined}
     />
   );
+
+  if (allowFileDrop) {
+    return (
+      <div
+        className={`${prefixCls}-directory-file-drop`}
+        onDragOver={handleFileDrag}
+        onDrop={handleFileDrag}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setFileDropNode(null);
+          }
+        }}
+      >
+        {treeNode}
+      </div>
+    );
+  }
+
+  return treeNode;
 }) as DirectoryTreeCompoundedComponent;
 
 if (process.env.NODE_ENV !== 'production') {

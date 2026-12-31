@@ -24,6 +24,7 @@ Almost anything can be represented in a tree structure. Examples include directo
 <code src="./demo/line.tsx">Tree with line</code>
 <code src="./demo/customized-icon.tsx">Customize Icon</code>
 <code src="./demo/directory.tsx">directory</code>
+<code src="./demo/external-file-drop.tsx">Drop external files</code>
 <code src="./demo/directory-debug.tsx" debug>Directory Debug</code>
 <code src="./demo/switcher-icon.tsx">Customize collapse/expand icon</code>
 <code src="./demo/virtual-scroll.tsx">Virtual scroll</code>
@@ -108,9 +109,13 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
+| allowFileDrop | Whether to accept files dragged from outside the browser. Internal tree dragging is disabled when enabled | boolean | false |
 | blockNode | Whether treeNode fill remaining horizontal space | boolean | true |
 | expandAction | Directory opening logic, options: false \| `click` \| `doubleClick` | string \| boolean | `click` |
 | showIcon | Controls whether to display the `icon` node. Folder and file icons are used when `icon` is not set | boolean | true |
+| onFileDrop | Called when files are dropped anywhere on an enabled row, including a leaf node. `node` is the original data object. Disabled trees and nodes ignore drops | function({ event, node, files }) | - |
+
+File drops are unavailable when a node has both a function title and its own `switcherIcon`. Set `switcherIcon` on `DirectoryTree` instead to keep that row droppable.
 
 ## Note
 

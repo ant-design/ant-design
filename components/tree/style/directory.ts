@@ -1,4 +1,5 @@
 import type { CSSObject } from '@ant-design/cssinjs';
+
 import type { TreeToken } from '.';
 
 // ============================ Directory =============================
@@ -40,6 +41,10 @@ export const genDirectoryStyle = ({
       '&:hover:before': {
         background: controlItemBgHover,
       },
+    },
+
+    [`&:has(${treeCls}-file-drop-target-active) > ${treeCls}-node-content-wrapper:before`]: {
+      background: controlItemBgHover,
     },
 
     [`${treeCls}-switcher, ${treeCls}-checkbox, ${treeCls}-draggable-icon`]: {

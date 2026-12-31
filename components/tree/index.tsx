@@ -1,4 +1,3 @@
-import type RcTree from '@rc-component/tree';
 import type {
   BasicDataNode,
   DataNode,
@@ -9,11 +8,12 @@ import type {
 import { TreeNode, useTree } from '@rc-component/tree';
 
 import DirectoryTree from './DirectoryTree';
-import type { TreeProps } from './Tree';
+import type { TreeComponent } from './Tree';
 import TreePure from './Tree';
 
 export type {
   ExpandAction as DirectoryTreeExpandAction,
+  DirectoryTreeFileDropInfo,
   DirectoryTreeProps,
 } from './DirectoryTree';
 
@@ -30,9 +30,7 @@ export type {
 
 export type { BasicDataNode, DataNode, EventDataNode, TreeInstance, UseTreeConfig };
 
-type CompoundedComponent = (<T extends BasicDataNode | DataNode = DataNode>(
-  props: React.PropsWithChildren<TreeProps<T>> & React.RefAttributes<RcTree>,
-) => React.ReactElement) & {
+type CompoundedComponent = TreeComponent & {
   TreeNode: typeof TreeNode;
   DirectoryTree: typeof DirectoryTree;
   useTree: typeof useTree;
