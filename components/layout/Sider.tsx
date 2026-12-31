@@ -176,37 +176,40 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
     handleSetCollapsed(!collapsed, 'clickTrigger');
   };
 
-  const handleTriggerKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      if (e.key === ' ') {
-        e.preventDefault();
-      }
-      toggle();
-    }
-  };
 
   const divProps = omit(otherProps, ['collapsed']);
   const rawWidth = collapsed ? collapsedWidth : width;
   // use "px" as fallback unit for width
   const siderWidth = isNumeric(rawWidth) ? `${rawWidth}px` : String(rawWidth);
   // special trigger when collapsedWidth == 0
-  const zeroWidthTrigger =
+const zeroWidthTrigger =
     Number.parseFloat(String(collapsedWidth || 0)) === 0 ? (
-      <span
-        onClick={toggle}
-        role="button"
-        tabIndex={0}
-        aria-label={collapsed ? expandLabel : collapseLabel}
-        aria-expanded={!collapsed}
-        onKeyDown={handleTriggerKeyDown}
-        className={clsx(
-          `${prefixCls}-zero-width-trigger`,
-          `${prefixCls}-zero-width-trigger-${reverseArrow ? 'right' : 'left'}`,
-        )}
-        style={zeroWidthTriggerStyle}
-      >
-        {trigger || <BarsOutlined />}
-      </span>
+      trigger ? (
+        <span
+          onClick={toggle}
+          className={clsx(
+            `${prefixCls}-zero-width-trigger`,
+            `${prefixCls}-zero-width-trigger-${reverseArrow ? 'right' : 'left'}`,
+          )}
+          style={zeroWidthTriggerStyle}
+        >
+          {trigger}
+        </span>
+      ) : (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={collapsed ? expandLabel : collapseLabel}
+          aria-expanded={!collapsed}
+          className={clsx(
+            `${prefixCls}-zero-width-trigger`,
+            `${prefixCls}-zero-width-trigger-${reverseArrow ? 'right' : 'left'}`,
+          )}
+          style={zeroWidthTriggerStyle}
+        >
+          <BarsOutlined />
+        </button>
+      )
     ) : null;
 
   const reverseIcon = (direction === 'rtl') === !reverseArrow;
@@ -220,20 +223,27 @@ const Sider = React.forwardRef<HTMLDivElement, SiderProps>((props, ref) => {
   const defaultTrigger = iconObj[status];
   const triggerDom =
     trigger !== null
-      ? zeroWidthTrigger || (
+      ? zeroWidthTrigger ||
+        (trigger ? (
           <div
             className={`${prefixCls}-trigger`}
             onClick={toggle}
-            role="button"
-            tabIndex={0}
-            aria-label={collapsed ? expandLabel : collapseLabel}
-            aria-expanded={!collapsed}
-            onKeyDown={handleTriggerKeyDown}
             style={{ width: siderWidth }}
           >
-            {trigger || defaultTrigger}
+            {trigger}
           </div>
-        )
+        ) : (
+          <button
+            type="button"
+            className={`${prefixCls}-trigger`}
+            onClick={toggle}
+            aria-label={collapsed ? expandLabel : collapseLabel}
+            aria-expanded={!collapsed}
+            style={{ width: siderWidth }}
+          >
+            {defaultTrigger}
+          </button>
+        ))
       : null;
 
   const divStyle: React.CSSProperties = {
