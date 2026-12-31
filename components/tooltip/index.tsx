@@ -278,12 +278,20 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
         arrowPointAtCenter: mergedArrow?.pointAtCenter ?? false,
         autoAdjustOverflow,
         arrowWidth: mergedShowArrow ? token.sizePopupArrow : 0,
-        borderRadius: token.borderRadius,
+        // Popover and Popconfirm use a larger radius than Tooltip
+        borderRadius: injectFromPopover ? token.borderRadiusLG : token.borderRadius,
         offset: token.marginXXS,
         visibleFirst: true,
       })
     );
-  }, [mergedArrow, builtinPlacements, token, mergedShowArrow, autoAdjustOverflow]);
+  }, [
+    mergedArrow,
+    builtinPlacements,
+    token,
+    mergedShowArrow,
+    autoAdjustOverflow,
+    injectFromPopover,
+  ]);
 
   const memoOverlay = React.useMemo<TooltipProps['overlay']>(() => {
     if (title === 0) {

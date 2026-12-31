@@ -212,12 +212,12 @@ export default function getPlacements(config: PlacementsConfig) {
 
         case 'leftTop':
         case 'rightTop':
-          placementInfo.offset[1] = -arrowOffset.arrowOffsetHorizontal * 2 + halfArrowWidth;
+          placementInfo.offset[1] = -arrowOffset.arrowOffsetVertical - halfArrowWidth;
           break;
 
         case 'leftBottom':
         case 'rightBottom':
-          placementInfo.offset[1] = arrowOffset.arrowOffsetHorizontal * 2 - halfArrowWidth;
+          placementInfo.offset[1] = arrowOffset.arrowOffsetVertical + halfArrowWidth;
           break;
       }
     }
