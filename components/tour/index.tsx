@@ -100,7 +100,8 @@ const Tour: React.FC<TourProps> & { _InternalPanelDoNotUseOrYouWillBeFired: type
       autoAdjustOverflow: true,
       offset: token.marginXXS,
       arrowWidth: token.sizePopupArrow,
-      borderRadius: token.borderRadiusLG,
+      borderRadius: token.borderRadius,
+      arrowRadius: token.borderRadiusLG,
     });
 
   const mergedRootClassName = clsx(

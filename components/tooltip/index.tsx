@@ -278,8 +278,9 @@ const InternalTooltip = React.forwardRef<TooltipRef, InternalTooltipProps>((prop
         arrowPointAtCenter: mergedArrow?.pointAtCenter ?? false,
         autoAdjustOverflow,
         arrowWidth: mergedShowArrow ? token.sizePopupArrow : 0,
-        // Popover and Popconfirm use a larger radius than Tooltip
-        borderRadius: injectFromPopover ? token.borderRadiusLG : token.borderRadius,
+        borderRadius: token.borderRadius,
+        // Popover and Popconfirm place the arrow with a larger radius than Tooltip
+        arrowRadius: injectFromPopover ? token.borderRadiusLG : token.borderRadius,
         offset: token.marginXXS,
         visibleFirst: true,
       })

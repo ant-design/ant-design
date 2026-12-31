@@ -15,7 +15,7 @@ import ReactDOMServer from 'react-dom/server';
 import { App, ConfigProvider, theme } from '../../components';
 import type { ThemeConfig } from '../../components';
 import { fillWindowEnv } from '../setup';
-import { render } from '../utils';
+import { act, render } from '../utils';
 import { TriggerMockContext } from './demoTestContext';
 
 jest.mock('../../components/grid/hooks/useBreakpoint', () => () => ({}));
@@ -49,6 +49,8 @@ interface ImageTestOptions {
   openTriggerClassName?: string;
   hoverSelector?: string;
   mobile?: boolean;
+  /** Wait for popups to be aligned, which happens asynchronously after render */
+  waitForAlign?: boolean;
 }
 
 // eslint-disable-next-line jest/no-export
@@ -201,6 +203,9 @@ export default function imageTest(
         styleStr = extractStyle(cache) + extractStaticStyle(html).map((item) => item.tag);
       } else {
         const { unmount } = render(element, { container });
+        if (options.waitForAlign) {
+          await act(async () => {});
+        }
         html = container.innerHTML;
         styleStr = extractStyle(cache) + extractStaticStyle(html).map((item) => item.tag);
         // We should extract style before unmount

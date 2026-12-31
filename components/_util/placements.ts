@@ -14,6 +14,8 @@ export interface PlacementsConfig {
   autoAdjustOverflow?: boolean | AdjustOverflow;
   offset: number;
   borderRadius: number;
+  /** Radius used by the arrow style. Only affects `arrowPointAtCenter`, default to `borderRadius`. */
+  arrowRadius?: number;
   visibleFirst?: boolean;
 }
 
@@ -143,8 +145,15 @@ const DisableAutoArrowList: Set<keyof BuildInPlacements> = new Set([
 ]);
 
 export default function getPlacements(config: PlacementsConfig) {
-  const { arrowWidth, autoAdjustOverflow, arrowPointAtCenter, offset, borderRadius, visibleFirst } =
-    config;
+  const {
+    arrowWidth,
+    autoAdjustOverflow,
+    arrowPointAtCenter,
+    offset,
+    borderRadius,
+    arrowRadius = borderRadius,
+    visibleFirst,
+  } = config;
   const halfArrowWidth = arrowWidth / 2;
 
   const placementMap: BuildInPlacements = {};
@@ -152,6 +161,11 @@ export default function getPlacements(config: PlacementsConfig) {
   // Dynamic offset
   const arrowOffset = getArrowOffsetToken({
     contentRadius: borderRadius,
+    limitVerticalRadius: true,
+  });
+
+  const arrowCenterOffset = getArrowOffsetToken({
+    contentRadius: arrowRadius,
     limitVerticalRadius: true,
   });
 
@@ -202,22 +216,22 @@ export default function getPlacements(config: PlacementsConfig) {
       switch (key) {
         case 'topLeft':
         case 'bottomLeft':
-          placementInfo.offset[0] = -arrowOffset.arrowOffsetHorizontal - halfArrowWidth;
+          placementInfo.offset[0] = -arrowCenterOffset.arrowOffsetHorizontal - halfArrowWidth;
           break;
 
         case 'topRight':
         case 'bottomRight':
-          placementInfo.offset[0] = arrowOffset.arrowOffsetHorizontal + halfArrowWidth;
+          placementInfo.offset[0] = arrowCenterOffset.arrowOffsetHorizontal + halfArrowWidth;
           break;
 
         case 'leftTop':
         case 'rightTop':
-          placementInfo.offset[1] = -arrowOffset.arrowOffsetVertical - halfArrowWidth;
+          placementInfo.offset[1] = -arrowCenterOffset.arrowOffsetVertical - halfArrowWidth;
           break;
 
         case 'leftBottom':
         case 'rightBottom':
-          placementInfo.offset[1] = arrowOffset.arrowOffsetVertical + halfArrowWidth;
+          placementInfo.offset[1] = arrowCenterOffset.arrowOffsetVertical + halfArrowWidth;
           break;
       }
     }
