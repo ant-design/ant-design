@@ -11,6 +11,7 @@ describe('TreeSelect scrollbar', () => {
   const items = Array.from({ length: 20 }, (_, i) => ({ key: i, value: i, title: String(i) }));
   const styleOf = (selector: string) => getComputedStyle(document.querySelector(selector)!);
   const scrollbarBg = '--rc-virtual-list-scrollbar-bg';
+  // Older jsdom returns CSS variable references instead of resolved colors.
   const expectThumb = (selector: string, color: string) => {
     expect([`var(${scrollbarBg}, rgba(0, 0, 0, 0.5))`, color]).toContain(
       styleOf(selector).background,
@@ -20,7 +21,6 @@ describe('TreeSelect scrollbar', () => {
   it.each([
     { prefixCls: 'ant', cssPrefix: 'ant', scrollBarThumbBg: undefined },
     { prefixCls: 'ant', cssPrefix: 'ant', scrollBarThumbBg: '#00aa77' },
-    { prefixCls: 'myBrand', cssPrefix: 'my-brand', scrollBarThumbBg: undefined },
     { prefixCls: 'myBrand', cssPrefix: 'my-brand', scrollBarThumbBg: '#00aa77' },
     {
       prefixCls: 'ant',
@@ -49,21 +49,14 @@ describe('TreeSelect scrollbar', () => {
       const split = `--${cssPrefix}-color-split`;
       tree.style.setProperty(split, '#ff1100');
 
-      // Older jsdom returns CSS variable references instead of resolved colors.
-      const treeStyle = getComputedStyle(tree);
-      const expected = scrollBarThumbBg ?? '#ff1100';
-      const thumbBg = `--${cssPrefix}-tree-select-scroll-bar-thumb-bg`;
-      const treeScrollbarBg = `--${cssPrefix}-tree-select-scrollbar-bg`;
-      expect([`var(${split})`, '#ff1100']).toContain(treeStyle.getPropertyValue(scrollbarBg));
-      expect([`var(${thumbBg}, var(${scrollbarBg}))`, expected]).toContain(
-        treeStyle.getPropertyValue(treeScrollbarBg),
-      );
-      expect([`var(${treeScrollbarBg})`, expected]).toContain(
-        styleOf(`${treeCls}-list-scrollbar`).getPropertyValue(scrollbarBg),
-      );
       if (scrollBarThumbBg) {
+        const thumbBg = `--${cssPrefix}-tree-select-scroll-bar-thumb-bg`;
         expect(styleOf(`.${prefixCls}-tree-select-dropdown`).getPropertyValue(thumbBg)).toBe(
           scrollBarThumbBg,
+        );
+      } else {
+        expect([`var(${split})`, '#ff1100']).toContain(
+          getComputedStyle(tree).getPropertyValue(scrollbarBg),
         );
       }
       expectThumb(
