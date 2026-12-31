@@ -142,11 +142,12 @@ describe('Table.filter', () => {
 
   it.each(['{Enter}', '[Space]'])('activates a filter icon button once with %s', async (key) => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const ref = React.createRef<HTMLButtonElement>();
     const onClick = jest.fn();
     const onOpenChange = jest.fn();
     const onChange = jest.fn();
     const filterIcon = (
-      <button type="button" onClick={onClick}>
+      <button ref={ref} type="button" onClick={onClick}>
         Search names
       </button>
     );
@@ -157,21 +158,35 @@ describe('Table.filter', () => {
       }),
     );
 
-    getByRole('button', { name: 'Search names' }).focus();
+    const button = getByRole('button', { name: 'Search names' });
+    await user.tab();
+    expect(getByRole('columnheader')).toHaveFocus();
+    await user.tab();
+    expect(button).toHaveFocus();
+    expect(ref.current).toBe(button);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(getByRole('button')).toBe(button);
+    const wrapper = button.parentElement!;
+    expect(wrapper).not.toHaveAttribute('role');
+    expect(wrapper).not.toHaveAttribute('aria-label');
+    expect(wrapper).not.toHaveAttribute('aria-expanded');
+    expect(wrapper).not.toHaveAttribute('tabindex');
     await user.keyboard(key);
 
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(onOpenChange).toHaveBeenCalledTimes(1);
     expect(onOpenChange).toHaveBeenCalledWith(true);
-    expect(getByRole('button', { name: 'Filter menu' })).toHaveAttribute('aria-expanded', 'true');
+    expect(button).toHaveAttribute('aria-expanded', 'true');
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('does not open or sort when a filter icon button stops click propagation', () => {
+  it('does not open or sort when a filter icon button stops click propagation', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     const onOpenChange = jest.fn();
     const onChange = jest.fn();
-    const filterIcon = (
-      <button type="button" onClick={(e) => e.stopPropagation()}>
+    const onClick = jest.fn((e: React.MouseEvent) => e.stopPropagation());
+    const filterIcon = () => (
+      <button type="button" aria-expanded onClick={onClick}>
         Search names
       </button>
     );
@@ -185,9 +200,97 @@ describe('Table.filter', () => {
 
     expect(fireEvent.keyDown(button, { key: 'Enter', keyCode: 13 })).toBe(true);
     fireEvent.click(button);
+    fireEvent.keyDown(button.parentElement!, { key: 'Enter', keyCode: 13 });
+    expect(onOpenChange).not.toHaveBeenCalled();
 
+    getByRole('columnheader').focus();
+    await user.tab();
+    expect(button).toHaveFocus();
+    await user.keyboard('{Enter}[Space]');
+
+    expect(onClick).toHaveBeenCalledTimes(3);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
     expect(onOpenChange).not.toHaveBeenCalled();
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('tabs directly through native filter controls without extra stops', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const { getByRole } = render(
+      createTable({
+        columns: [
+          { ...column, key: 'link', filterIcon: <a href="#names">Names</a> },
+          { ...column, key: 'input', filterIcon: <input aria-label="Search" /> },
+          { ...column, key: 'select', filterIcon: <select aria-label="Category" /> },
+          { ...column, key: 'textarea', filterIcon: <textarea aria-label="Notes" /> },
+        ],
+      }),
+    );
+
+    await user.tab();
+    const link = getByRole('link', { name: 'Names' });
+    expect(link).toHaveFocus();
+    expect(link).toHaveAttribute('aria-expanded', 'false');
+    await user.tab();
+    expect(getByRole('textbox', { name: 'Search' })).toHaveFocus();
+    await user.tab();
+    expect(getByRole('combobox', { name: 'Category' })).toHaveFocus();
+    await user.tab();
+    expect(getByRole('textbox', { name: 'Notes' })).toHaveFocus();
+    await user.tab();
+    expect(document.body).toHaveFocus();
+  });
+
+  it.each([
+    ['disabled button', <button key="disabled" type="button" disabled />],
+    ['hidden button', <button key="hidden-button" type="button" hidden />],
+    ['negative tabIndex', <button key="negative" type="button" tabIndex={-1} />],
+    ['hidden input', <input key="hidden-input" type="hidden" />],
+    ['anchor without href', <a key="anchor">Names</a>],
+    ['span', <span key="span" role="img" aria-label="Search" />],
+    ['custom component', <Button key="custom">Search</Button>],
+  ])('keeps the filter wrapper focusable for a %s', async (_, filterIcon) => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const { getByRole } = render(createTable({ columns: [{ ...column, filterIcon }] }));
+    const trigger = getByRole('button', { name: 'Filter menu' });
+
+    await user.tab();
+    expect(trigger).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('skips native filter buttons in the measure row and disabled dropdowns', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const ref = React.createRef<HTMLButtonElement>();
+    const { container, getByRole } = render(
+      createTable({
+        columns: [
+          {
+            ...column,
+            key: 'enabled',
+            filterIcon: <button ref={ref} type="button" aria-label="Search names" />,
+          },
+          {
+            ...column,
+            key: 'disabled',
+            filterIcon: <button type="button" aria-label="Search ages" />,
+            filterDropdownProps: { disabled: true },
+          },
+        ],
+        scroll: { x: 800 },
+      }),
+    );
+
+    const measured = container.querySelector('.ant-table-measure-row button')!;
+    expect(measured).toHaveAttribute('tabindex', '-1');
+    expect(measured).not.toHaveAttribute('aria-expanded');
+    expect(getByRole('button', { name: 'Search ages' })).toHaveAttribute('aria-expanded', 'false');
+    await user.tab();
+    expect(getByRole('button', { name: 'Search names' })).toHaveFocus();
+    expect(ref.current).toHaveFocus();
+    await user.tab();
+    expect(document.body).toHaveFocus();
   });
 
   it('keeps the measure row filter trigger out of keyboard navigation', () => {
