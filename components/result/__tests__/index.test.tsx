@@ -75,9 +75,25 @@ describe('Result', () => {
     expect(container.querySelectorAll('.ant-result-extra')).toHaveLength(0);
   });
 
+  it.each([undefined, '   ', <React.Fragment key="empty" />, true])(
+    'keeps the 404 illustration accessible with title %p and no subTitle',
+    (title) => {
+      const { container } = render(<Result status="404" title={title} />);
+
+      expect(container.querySelector('.ant-result-image')).not.toHaveAttribute('aria-hidden');
+      expect(container.querySelector('svg')).toHaveAccessibleName('No Found');
+    },
+  );
+
+  it.each(['Page not found', 0])('hides the 404 illustration with only subTitle %p', (subTitle) => {
+    const { container } = render(<Result status="404" subTitle={subTitle} />);
+
+    expect(container.querySelector('.ant-result-image')).toHaveAttribute('aria-hidden', 'true');
+  });
+
   describe.each(['403', '404', '500'] as const)('status %s', (status) => {
-    it('hides the built-in illustration from assistive technology', () => {
-      const { container } = render(<Result status={status} />);
+    it('hides the built-in illustration from assistive technology with a title', () => {
+      const { container } = render(<Result status={status} title={status} />);
 
       expect(container.querySelector('.ant-result-image')).toHaveAttribute('aria-hidden', 'true');
     });
