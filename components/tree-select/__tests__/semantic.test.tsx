@@ -2,8 +2,35 @@ import React from 'react';
 
 import TreeSelect from '..';
 import { render } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 
 describe('TreeSelect.Semantic', () => {
+  it('should isolate root className and style from popup root', () => {
+    const rootStyle = { height: '40px', overflow: 'hidden' } as const;
+    const popupRootStyle = { color: 'rgb(255, 0, 0)' };
+    const treeData = [{ value: 'node', title: 'Node' }];
+
+    const { container } = render(
+      <TreeSelect
+        open
+        treeData={treeData}
+        classNames={{ root: 'custom-root', popup: { root: 'custom-popup-root' } }}
+        styles={{ root: rootStyle, popup: { root: popupRootStyle } }}
+      />,
+    );
+
+    const root = container.querySelector('.ant-tree-select');
+    const popup = document.querySelector<HTMLElement>('.ant-tree-select-dropdown');
+
+    expect(root).toHaveClass('custom-root');
+    expect(root).toHaveStyle(rootStyle);
+    expect(popup).toHaveClass('custom-popup-root');
+    expect(popup).toHaveStyle(popupRootStyle);
+    expect(popup).not.toHaveClass('custom-root');
+    expect(popup?.style.height).toBe('');
+    expect(popup?.style.overflow).toBe('');
+  });
+
   it('support classNames and styles as functions', () => {
     const treeData = [
       {
@@ -58,5 +85,28 @@ describe('TreeSelect.Semantic', () => {
     const style = treeSelectElement?.getAttribute('style');
     expect(style).toContain('opacity: 1');
     expect(style).toContain('background-color: white');
+  });
+
+  it('preserves global popup styles when local styles override one property', () => {
+    render(
+      <ConfigProvider
+        treeSelect={{
+          styles: { popup: { root: { color: 'red', padding: 12 }, item: { margin: 8 } } },
+        }}
+      >
+        <TreeSelect
+          open
+          treeData={[{ value: 'leaf', title: 'Leaf' }]}
+          styles={{ popup: { root: { color: 'blue' } } }}
+          classNames={{ popup: { item: 'merged-tree-item' } }}
+        />
+      </ConfigProvider>,
+    );
+
+    expect(document.body.querySelector('.ant-tree-select-dropdown')).toHaveStyle({
+      color: 'rgb(0, 0, 255)',
+      padding: '12px',
+    });
+    expect(document.body.querySelector('.merged-tree-item')).toHaveStyle({ margin: '8px' });
   });
 });

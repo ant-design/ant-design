@@ -19,6 +19,7 @@ import { isFunction } from '../../_util/is';
 import { isStyleSupport } from '../../_util/styleChecker';
 import type { DirectionType } from '../../config-provider';
 import useLocale from '../../locale/useLocale';
+import { genCssVar } from '../../theme/util/genStyleUtils';
 import type { TooltipProps } from '../../tooltip';
 import Tooltip from '../../tooltip';
 import Editable from '../Editable';
@@ -112,6 +113,10 @@ export interface EllipsisConfig {
   tooltip?: React.ReactNode | TooltipProps;
 }
 
+export interface ShimmerConfig {
+  duration?: number | [motionTime: number, waitTime: number];
+}
+
 export interface BlockProps<C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements>
   extends TypographyProps<C> {
   /**
@@ -124,6 +129,7 @@ export interface BlockProps<C extends keyof JSX.IntrinsicElements = keyof JSX.In
   type?: BaseType;
   disabled?: boolean;
   ellipsis?: boolean | EllipsisConfig;
+  shimmer?: boolean | ShimmerConfig;
   // decorations
   code?: boolean;
   mark?: boolean;
@@ -161,6 +167,10 @@ function wrapperDecorations(
 
 const ELLIPSIS_STR = '...';
 
+const DEFAULT_SHIMMER_DURATION = 1;
+
+const DEFAULT_SHIMMER_CONFIG: ShimmerConfig = { duration: DEFAULT_SHIMMER_DURATION };
+
 const DECORATION_PROPS = [
   'delete',
   'mark',
@@ -183,11 +193,13 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     disabled,
     children,
     ellipsis,
+    shimmer,
     editable,
     copyable,
     actions,
     component,
     title,
+    onClick,
     onMouseEnter,
     onMouseLeave,
     ...restProps
@@ -196,14 +208,11 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   const typographyRef = React.useRef<HTMLElement>(null);
   const editIconRef = React.useRef<HTMLButtonElement>(null);
+  const editClickEventRef = React.useRef<React.MouseEvent | null>(null);
 
-  const [mergedClassNames, mergedStyles, prefixCls, direction] = useTypographySemantic(
-    customizePrefixCls,
-    classNames,
-    styles,
-    typographyDirection,
-    props,
-  );
+  const [mergedClassNames, mergedStyles, prefixCls, direction, rootPrefixCls] =
+    useTypographySemantic(customizePrefixCls, classNames, styles, typographyDirection, props);
+  const [varName] = genCssVar(rootPrefixCls, 'typography');
 
   const textProps = omit(restProps, DECORATION_PROPS);
 
@@ -230,6 +239,11 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   const onEditClick = (e?: React.MouseEvent<HTMLElement>) => {
     e?.preventDefault();
+    // Mark the event as handled by the edit icon, since the icon may be rendered in a portal
+    // or unmounted by a flushSync in onStart before the root onClick handler runs.
+    if (e) {
+      editClickEventRef.current = e;
+    }
     triggerEdit(true);
   };
 
@@ -245,6 +259,18 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   // ========================== Copyable ==========================
   const [enableCopy, copyConfig] = useMergedConfig<CopyConfig>(copyable);
+
+  // ========================== Shimmer ===========================
+  const [enableShimmer, shimmerConfig] = useMergedConfig<ShimmerConfig>(
+    shimmer,
+    DEFAULT_SHIMMER_CONFIG,
+  );
+  const shimmerDuration = shimmerConfig?.duration;
+  const [shimmerMotionTime = DEFAULT_SHIMMER_DURATION, shimmerWaitTime = 1] = Array.isArray(
+    shimmerDuration,
+  )
+    ? shimmerDuration
+    : [shimmerDuration];
 
   const { placement = 'end' } = actions ?? {};
 
@@ -394,14 +420,25 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       return undefined;
     }
     return [editConfig.text, children, title, tooltipProps.title].find(isValidText);
-  }, [enableEllipsis, cssEllipsis, title, tooltipProps.title, isMergedEllipsis, editConfig.text]);
+  }, [
+    enableEllipsis,
+    cssEllipsis,
+    children,
+    title,
+    tooltipProps.title,
+    isMergedEllipsis,
+    editConfig.text,
+  ]);
 
   // =========================== Render ===========================
   // >>>>>>>>>>> Editing input
   if (editing) {
+    const childList = toArray(children);
+    const childrenText = childList.every(isValidText) ? childList.join('') : '';
+
     return (
       <Editable
-        value={editConfig.text ?? (typeof children === 'string' ? children : '')}
+        value={editConfig.text ?? childrenText}
         onSave={onEditChange}
         onCancel={onEditCancel}
         onEnd={editConfig.onEnd}
@@ -449,7 +486,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     const { icon, tooltip, tabIndex } = editConfig;
 
     const editTitle = toArray(tooltip)[0] || textLocale?.edit;
-    const ariaLabel = typeof editTitle === 'string' ? editTitle : '';
+    const localeEdit = typeof textLocale?.edit === 'string' ? textLocale.edit : '';
+    const ariaLabel = typeof editTitle === 'string' ? editTitle : localeEdit;
 
     return triggerType.includes('icon') ? (
       <Tooltip key="edit" title={tooltip === false ? '' : editTitle}>
@@ -462,7 +500,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
           aria-label={ariaLabel}
           tabIndex={tabIndex}
         >
-          {icon || <EditOutlined role="button" />}
+          {icon || <EditOutlined />}
         </button>
       </Tooltip>
     ) : null;
@@ -553,6 +591,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
               {
                 [`${prefixCls}-${type}`]: type,
                 [`${prefixCls}-disabled`]: disabled,
+                [`${prefixCls}-shimmer`]: enableShimmer && !disabled,
                 [`${prefixCls}-ellipsis`]: enableEllipsis,
                 [`${prefixCls}-ellipsis-single-line`]: cssTextOverflow,
                 [`${prefixCls}-ellipsis-multiple-line`]: cssLineClamp,
@@ -564,15 +603,25 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
             styles={mergedStyles}
             prefixCls={prefixCls}
             style={{
+              [varName('shimmer-motion-time')]: enableShimmer ? shimmerMotionTime : undefined,
+              [varName('shimmer-wait-time')]: enableShimmer ? shimmerWaitTime : undefined,
               ...style,
               WebkitLineClamp: cssLineClamp ? rows : undefined,
             }}
             component={component}
             ref={composeRef(resizeRef, typographyRef, ref)}
             direction={direction}
-            onClick={triggerType.includes('text') ? onEditClick : undefined}
+            onClick={(e) => {
+              // Skip if the click event is already marked as handled by the edit icon
+              if (triggerType.includes('text') && editClickEventRef.current !== e) {
+                onEditClick(e);
+              }
+              onClick?.(e);
+            }}
             aria-label={topAriaLabel?.toString()}
             title={title}
+            aria-busy={enableShimmer ? !disabled : undefined}
+            aria-disabled={enableShimmer && disabled ? true : undefined}
             {...textProps}
           >
             <Ellipsis

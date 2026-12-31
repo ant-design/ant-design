@@ -68,14 +68,15 @@ const useStyle = createStyles(({ cssVar, token, css }) => {
 
 export interface NavigationProps extends SharedProps {
   isMobile: boolean;
-  responsive: null | 'narrow' | 'crowded';
+  moreMenuClassName?: string;
   directionText: string;
   onLangChange: () => void;
   onDirectionChange: () => void;
 }
 
 const HeaderNavigation: React.FC<NavigationProps> = (props) => {
-  const { isZhCN, isMobile, responsive, directionText, onLangChange, onDirectionChange } = props;
+  const { isZhCN, isMobile, moreMenuClassName, directionText, onLangChange, onDirectionChange } =
+    props;
   const { pathname, search } = useLocation();
   const [locale] = useLocale(locales);
 
@@ -123,11 +124,12 @@ const HeaderNavigation: React.FC<NavigationProps> = (props) => {
 
   if (isMobile) {
     additional = additionalItems;
-  } else if (responsive === 'crowded') {
+  } else if (moreMenuClassName) {
     additional = [
       {
         label: <MenuOutlined />,
         key: 'additional',
+        className: moreMenuClassName,
         children: [...additionalItems],
       },
     ];

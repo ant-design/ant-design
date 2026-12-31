@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Прикажи',
     hide: 'Сокриј',
     sortable: 'подредливи',
+    clear: 'Избриши',
   },
   Table: {
     filterTitle: 'Мени за филтрирање',
@@ -32,9 +33,14 @@ const localeValues: Locale = {
     emptyText: 'Нема податоци',
     selectNone: 'Исчистете ги сите податоци',
     selectionAll: 'Изберете ги сите податоци',
+    selectRow: 'Избери ред',
+    selectedRow: 'Редот е избран',
+    selectionMenu: 'Мени за избор',
     sortTitle: 'Подреди',
     expand: 'Проширете го редот',
     collapse: 'Собери ред',
+    expandAll: 'Проширете ги сите редови',
+    collapseAll: 'Соберете ги сите редови',
     triggerDesc: 'Кликнете за да сортирате опаѓачки',
     triggerAsc: 'Кликнете за да сортирате растечки',
     cancelSort: 'Кликнете за да го откажете сортирањето',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'ОК',
     cancelText: 'Откажи',
+  },
+  Splitter: {
+    toggleStartPanel: 'Префрли го почетниот панел',
+    toggleEndPanel: 'Префрли го крајниот панел',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Транспарентен',
     singleColor: 'Еднобојна',
     gradientColor: 'Боја на градиент',
+  },
+  Input: {
+    otpCell: 'Знак ${index} од ${total}',
   },
 };
 

@@ -1,6 +1,4 @@
-# Each `push on master` will persist image-snapshots that used as compare target in visual regression.
-
-name: 👁️ Visual Regression Persist Start
+name: 👁️ Visual Regression Persist
 
 on:
   push:
@@ -35,21 +33,50 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=4096
 
-      # Upload `imageSnapshots` on master
-      - name: upload report artifact
+      - name: Upload image snapshots
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: image-snapshots
           path: imageSnapshots.tar.gz
+          if-no-files-found: error
 
-      # Upload git ref for next workflow `visual-regression-persist-finish` use
-      - name: Save persist key
-        if: ${{ always() }}
-        run: echo ${{ github.sha }} > ./visual-regression-ref.txt
-
-      - name: Upload persist key
-        if: ${{ always() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+  # Auto-merge dispatches with GITHUB_TOKEN, which suppresses a downstream workflow_run.
+  persist-image-snapshots:
+    name: persist image-snapshots
+    needs: test-image
+    if: github.repository == 'ant-design/ant-design'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          name: visual-regression-ref
-          path: ./visual-regression-ref.txt
+          ref: refs/heads/${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+      - name: Install OSS client
+        run: npm install --prefix "$RUNNER_TEMP/oss" --no-save --ignore-scripts ali-oss@6.23.0
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: image-snapshots
+          path: snapshots
+      # Actions expressions compare strings case-insensitively.
+      - name: Check target branch
+        id: branch
+        run: |
+          if [[ "$GITHUB_REF" =~ ^refs/heads/(master|feature|next)$ ]]; then
+            echo "trusted=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Persist image snapshots to OSS
+        if: steps.branch.outputs.trusted == 'true'
+        working-directory: snapshots
+        env:
+          NODE_PATH: ${{ runner.temp }}/oss/node_modules
+          ALI_OSS_AK_ID: ${{ secrets.ALI_OSS_AK_ID }}
+          ALI_OSS_AK_SECRET: ${{ secrets.ALI_OSS_AK_SECRET }}
+        run: |
+          node ../scripts/visual-regression/upload.ts imageSnapshots.tar.gz --ref="$GITHUB_SHA"
+          echo "$GITHUB_SHA" > visual-regression-ref.txt
+          node ../scripts/visual-regression/upload.ts visual-regression-ref.txt --ref="$GITHUB_REF_NAME"

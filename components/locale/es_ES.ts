@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Mostrar',
     hide: 'Ocultar',
     sortable: 'ordenable',
+    clear: 'Borrar',
   },
   Table: {
     filterTitle: 'Filtrar menú',
@@ -30,11 +31,16 @@ const localeValues: Locale = {
     emptyText: 'Sin datos',
     selectAll: 'Seleccionar todo',
     selectInvert: 'Invertir selección',
-    selectNone: 'Vacíe todo',
+    selectNone: 'Deseleccionar todo',
     selectionAll: 'Seleccionar todos los datos',
+    selectRow: 'Seleccionar fila',
+    selectedRow: 'Fila seleccionada',
+    selectionMenu: 'Menú de selección',
     sortTitle: 'Ordenar',
     expand: 'Expandir fila',
     collapse: 'Colapsar fila',
+    expandAll: 'Expandir todas las filas',
+    collapseAll: 'Colapsar todas las filas',
     triggerDesc: 'Click para ordenar en orden descendente',
     triggerAsc: 'Click para ordenar en orden ascendente',
     cancelSort: 'Click para cancelar ordenamiento',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'Aceptar',
     cancelText: 'Cancelar',
+  },
+  Splitter: {
+    toggleStartPanel: 'Alternar panel inicial',
+    toggleEndPanel: 'Alternar panel final',
   },
   Transfer: {
     titles: ['', ''],
@@ -84,7 +94,7 @@ const localeValues: Locale = {
     copy: 'Copiar',
     copied: 'Copiado',
     expand: 'Expandir',
-    collapse: 'Colapso',
+    collapse: 'Contraer',
   },
   Carousel: {
     prevSlide: 'Diapositiva anterior',
@@ -146,10 +156,13 @@ const localeValues: Locale = {
     scanned: 'escaneado',
   },
   ColorPicker: {
-    presetEmpty: 'vacio',
+    presetEmpty: 'Vacío',
     transparent: 'Transparente',
     singleColor: 'color único',
     gradientColor: 'Color degradado',
+  },
+  Input: {
+    otpCell: 'Carácter ${index} de ${total}',
   },
 };
 

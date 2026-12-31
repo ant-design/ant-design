@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Skjul',
     placeholder: 'Vælg venligst',
     sortable: 'sorterbar',
+    clear: 'Ryd',
   },
   Table: {
     filterTitle: 'Filtermenu',
@@ -30,9 +31,14 @@ const localeValues: Locale = {
     selectNone: 'Ryd alt data',
     selectInvert: 'Invertér valg',
     selectionAll: 'Vælg alt data',
+    selectRow: 'Vælg række',
+    selectedRow: 'Række valgt',
+    selectionMenu: 'Valgmenu',
     sortTitle: 'Sortér',
     expand: 'Udvid række',
     collapse: 'Flet række',
+    expandAll: 'Udvid alle rækker',
+    collapseAll: 'Fold alle rækker sammen',
     triggerDesc: 'Klik for at sortere faldende',
     triggerAsc: 'Klik for at sortere stigende',
     cancelSort: 'Klik for at annullere sortering',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Afbryd',
+  },
+  Splitter: {
+    toggleStartPanel: 'Skift startpanelet',
+    toggleEndPanel: 'Skift slutpanelet',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Gennemsigtig',
     singleColor: 'Enkelt farve',
     gradientColor: 'Gradient farve',
+  },
+  Input: {
+    otpCell: 'Tegn ${index} af ${total}',
   },
 };
 

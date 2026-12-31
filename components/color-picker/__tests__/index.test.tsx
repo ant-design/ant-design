@@ -1039,27 +1039,25 @@ describe('ColorPicker', () => {
     });
   });
 
-  it('support classNames and styles', () => {
-    const testClassNames = {
-      root: 'test-root',
-      popup: {
-        root: 'test-popup',
-      },
-    };
-    const testStyles = {
-      root: { color: 'rgb(255, 0, 0)' },
-      popup: {
-        root: { color: 'rgb(0, 255, 0)' },
-      },
-    };
-    const { container } = render(
-      <ColorPicker defaultValue="red" open classNames={testClassNames} styles={testStyles} />,
+  it('should only add rtl className when direction is rtl', () => {
+    const { container, rerender } = render(
+      <ConfigProvider direction="ltr">
+        <ColorPicker open />
+      </ConfigProvider>,
     );
-    const root = container.querySelector('.ant-color-picker-trigger');
-    const popup = container.querySelector('.ant-color-picker');
-    expect(root).toHaveClass(testClassNames.root);
-    expect(popup).toHaveClass(testClassNames.popup.root);
-    expect(root).toHaveStyle(testStyles.root);
-    expect(popup).toHaveStyle(testStyles.popup.root);
+    expect(container.querySelector('.ant-color-picker-trigger')).not.toHaveClass(
+      'ant-color-picker-rtl',
+    );
+    expect(container.querySelector('.ant-popover')).not.toHaveClass('ant-color-picker-rtl');
+
+    rerender(
+      <ConfigProvider direction="rtl">
+        <ColorPicker open />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-color-picker-trigger')).toHaveClass(
+      'ant-color-picker-rtl',
+    );
+    expect(container.querySelector('.ant-popover')).toHaveClass('ant-color-picker-rtl');
   });
 });

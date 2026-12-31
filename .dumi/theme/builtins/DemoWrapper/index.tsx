@@ -1,15 +1,23 @@
 import React, { Suspense } from 'react';
 import { BugOutlined, CodeOutlined } from '@ant-design/icons';
 import { css, Global } from '@emotion/react';
-import { Button, Tooltip } from 'antd';
-import { DumiDemo, DumiDemoGrid, FormattedMessage } from 'dumi';
+import { Button, Flex, Tooltip } from 'antd';
+import { DumiDemo, FormattedMessage, useRouteMeta } from 'dumi';
+import type { DumiDemoGrid } from 'dumi';
 
+import useIsMobile from '../../../hooks/useIsMobile';
 import useLayoutState from '../../../hooks/useLayoutState';
 import DemoContext from '../../slots/DemoContext';
 import DemoFallback from '../Previewer/DemoFallback';
 
+const multiColumnMinWidth = 1025;
+
 const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
   const { showDebug, setShowDebug } = React.use(DemoContext);
+  const { frontmatter } = useRouteMeta();
+  const defaultCols = frontmatter.demo?.cols || 1;
+  const narrow = useIsMobile(defaultCols > 1 ? multiColumnMinWidth : null);
+  const cols = React.useDeferredValue(narrow) ? 1 : defaultCols;
 
   const [expandAll, setExpandAll] = useLayoutState(false);
 
@@ -47,12 +55,45 @@ const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
     [expandAll, items, showDebug],
   );
 
+  // Keep the Suspense boundaries intact until the deferred column count changes.
+  const demoGrid = React.useMemo(
+    () => (
+      <Flex data-dumi-demo-grid style={{ columnGap: 16 }}>
+        {Array.from({ length: Math.min(cols, demos.length) }, (_, column) => (
+          <section key={column} style={{ flex: 1, minWidth: 0 }}>
+            {demos.map((item, index) =>
+              index % cols === column ? (
+                <div key={item.demo.id} style={{ order: index }}>
+                  <Suspense fallback={<DemoFallback />}>
+                    <DumiDemo {...item} />
+                  </Suspense>
+                </div>
+              ) : null,
+            )}
+          </section>
+        ))}
+      </Flex>
+    ),
+    [cols, demos],
+  );
+
   return (
     <div className="demo-wrapper">
       <Global
         styles={css`
           :root {
             --antd-site-api-deprecated-display: ${showDebug ? 'table-row' : 'none'};
+          }
+
+          /* Keep the same visual order and anchor positions before hydration. */
+          @media not all and (min-width: ${multiColumnMinWidth}px) {
+            [data-dumi-demo-grid] {
+              flex-direction: column;
+            }
+
+            [data-dumi-demo-grid] > section {
+              display: contents;
+            }
           }
         `}
       />
@@ -84,14 +125,7 @@ const DemoWrapper: typeof DumiDemoGrid = ({ items }) => {
           />
         </Tooltip>
       </span>
-      <DumiDemoGrid
-        items={demos}
-        demoRender={(item) => (
-          <Suspense key={item.demo.id} fallback={<DemoFallback />}>
-            <DumiDemo {...item} />
-          </Suspense>
-        )}
-      />
+      {demoGrid}
     </div>
   );
 };

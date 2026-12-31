@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: '表示',
     hide: '非表示',
     sortable: '並べ替え可能',
+    clear: 'クリア',
   },
   Table: {
     filterTitle: 'フィルター',
@@ -32,9 +33,14 @@ const localeValues: Locale = {
     selectInvert: 'ページ単位で反転',
     selectNone: 'クリア',
     selectionAll: 'すべてを選択',
+    selectRow: '行を選択',
+    selectedRow: '行が選択されています',
+    selectionMenu: '選択メニュー',
     sortTitle: 'ソート',
     expand: '展開する',
     collapse: '折り畳む',
+    expandAll: 'すべての行を展開する',
+    collapseAll: 'すべての行を折り畳む',
     triggerDesc: 'クリックで降順にソート',
     triggerAsc: 'クリックで昇順にソート',
     cancelSort: 'ソートをキャンセル',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'キャンセル',
+  },
+  Splitter: {
+    toggleStartPanel: '開始パネルを切り替える',
+    toggleEndPanel: '終了パネルを切り替える',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: '透明',
     singleColor: '単色',
     gradientColor: 'グラデーション',
+  },
+  Input: {
+    otpCell: '${total}文字中の${index}文字目',
   },
 };
 

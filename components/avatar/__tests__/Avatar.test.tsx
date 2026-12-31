@@ -180,6 +180,56 @@ describe('Avatar Render', () => {
     });
   });
 
+  it('only subscribes to breakpoints for responsive sizes', () => {
+    const realHook = jest.requireActual('../../grid/hooks/useBreakpoint').default;
+    jest.mocked(useBreakpoint).mockImplementation(realHook);
+    const media = jest.mocked(window.matchMedia).mockClear();
+    try {
+      const { container, rerender } = render(<Avatar size={32} />);
+      expect(media).not.toHaveBeenCalled();
+      rerender(<Avatar size={{ xs: 48 }} />);
+      expect(container.firstChild).toHaveStyle({ width: '48px' });
+      media.mockClear();
+      rerender(<Avatar size={{}} />);
+      expect(media).not.toHaveBeenCalled();
+    } finally {
+      jest.mocked(useBreakpoint).mockReset();
+    }
+  });
+
+  it('should retain the configured size when a larger breakpoint matches', () => {
+    const screens = { sm: true, md: true, lg: true, xl: true, xxl: true, xxxl: false };
+    const mockUseBreakpoint = jest.mocked(useBreakpoint);
+    mockUseBreakpoint.mockReturnValue(screens);
+    const { container, rerender } = render(<Avatar size={{ xxl: 100 }}>A</Avatar>);
+    const avatar = container.firstChild;
+    expect(avatar).toHaveStyle({ width: '100px', height: '100px', fontSize: '50px' });
+
+    mockUseBreakpoint.mockReturnValue({ ...screens, xxxl: true });
+    rerender(<Avatar size={{ xxl: 100 }}>A</Avatar>);
+    expect(avatar).toHaveStyle({ width: '100px', height: '100px', fontSize: '50px' });
+
+    rerender(<Avatar size={{ xxl: 100, xxxl: 120 }}>A</Avatar>);
+    expect(avatar).toHaveStyle({ width: '120px', height: '120px', fontSize: '60px' });
+
+    mockUseBreakpoint.mockReturnValue(screens);
+    rerender(<Avatar size={{ xxl: 100, xxxl: 120 }}>A</Avatar>);
+    expect(avatar).toHaveStyle({ width: '100px', height: '100px', fontSize: '50px' });
+  });
+
+  it('should only use sizes from matching breakpoints', () => {
+    jest.mocked(useBreakpoint).mockReturnValue({ xs: false, sm: true, md: true, lg: true });
+    const { container, rerender } = render(<Avatar size={{ md: 40, xxl: 100 }}>A</Avatar>);
+    const avatar = container.firstChild as HTMLElement;
+    expect(avatar).toHaveStyle({ width: '40px', height: '40px', fontSize: '20px' });
+
+    jest.mocked(useBreakpoint).mockReturnValue({ xs: true, sm: false, md: false, lg: false });
+    rerender(<Avatar size={{ md: 40, xxl: 100 }}>A</Avatar>);
+    expect(avatar.style.width).toBe('');
+    expect(avatar.style.height).toBe('');
+    expect(avatar.style.fontSize).toBe('');
+  });
+
   it('support onMouseEnter', () => {
     const onMouseEnter = jest.fn();
     const { container } = render(<Avatar {...{ onMouseEnter }}>TestString</Avatar>);

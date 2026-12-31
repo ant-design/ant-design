@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Rodyti',
     hide: 'Slėpti',
     sortable: 'rūšiuojami',
+    clear: 'Valyti',
   },
   Table: {
     filterTitle: 'Filtras',
@@ -32,9 +33,14 @@ const localeValues: Locale = {
     selectInvert: 'Apversti pasirinkimą',
     selectNone: 'Išvalyti visus',
     selectionAll: 'Rinktis visus',
+    selectRow: 'Pasirinkti eilutę',
+    selectedRow: 'Eilutė pasirinkta',
+    selectionMenu: 'Pasirinkimo meniu',
     sortTitle: 'Rikiavimas',
     expand: 'Išskleisti',
     collapse: 'Suskleisti',
+    expandAll: 'Išskleisti visas eilutes',
+    collapseAll: 'Suskleisti visas eilutes',
     triggerDesc: 'Spustelėkite norėdami rūšiuoti mažėjančia tvarka',
     triggerAsc: 'Spustelėkite norėdami rūšiuoti didėjančia tvarka',
     cancelSort: 'Spustelėkite, kad atšauktumėte rūšiavimą',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'Taip',
     cancelText: 'Atšaukti',
+  },
+  Splitter: {
+    toggleStartPanel: 'Perjungti pradžios skydelį',
+    toggleEndPanel: 'Perjungti pabaigos skydelį',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Permatomas',
     singleColor: 'Vieno spalvos',
     gradientColor: 'Gradientas',
+  },
+  Input: {
+    otpCell: 'Simbolis ${index} iš ${total}',
   },
 };
 

@@ -253,13 +253,15 @@ const genBaseStyle: GenerateStyle<TourToken> = (token) => {
       },
 
       // =========== Limit left and right placement radius ==============
+      // A top-level `&-placement-*` can produce invalid selectors during hashed CSS extraction.
+      // https://github.com/ant-design/ant-design/issues/60023
       [[
-        '&-placement-left',
-        '&-placement-leftTop',
-        '&-placement-leftBottom',
-        '&-placement-right',
-        '&-placement-rightTop',
-        '&-placement-rightBottom',
+        `${componentCls}-placement-left`,
+        `${componentCls}-placement-leftTop`,
+        `${componentCls}-placement-leftBottom`,
+        `${componentCls}-placement-right`,
+        `${componentCls}-placement-rightTop`,
+        `${componentCls}-placement-rightBottom`,
       ].join(',')]: {
         [`${componentCls}-section`]: {
           borderRadius: token.min(tourBorderRadius, MAX_VERTICAL_CONTENT_RADIUS),

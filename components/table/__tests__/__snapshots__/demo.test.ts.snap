@@ -259,13 +259,14 @@ exports[`renders components/table/demo/basic.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -292,23 +293,27 @@ exports[`renders components/table/demo/basic.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -479,13 +484,14 @@ exports[`renders components/table/demo/bordered.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -512,23 +518,27 @@ exports[`renders components/table/demo/bordered.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -799,13 +809,14 @@ exports[`renders components/table/demo/colspan-rowspan.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -832,23 +843,27 @@ exports[`renders components/table/demo/colspan-rowspan.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -2052,7 +2067,7 @@ Array [
                             class="ant-checkbox ant-wave-target"
                           >
                             <input
-                              aria-label="Select all"
+                              aria-label="Select current page"
                               class="ant-checkbox-input"
                               type="checkbox"
                             />
@@ -2265,7 +2280,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -2365,7 +2380,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -2465,7 +2480,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 3"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -2565,7 +2580,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 4"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -2665,7 +2680,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 5"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -2765,7 +2780,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 6"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -2865,7 +2880,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 7"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -2965,7 +2980,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 8"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -3065,7 +3080,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 9"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -3165,7 +3180,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 10"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -3255,13 +3270,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -3288,23 +3304,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -3544,13 +3564,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -3577,23 +3598,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -3936,13 +3961,14 @@ exports[`renders components/table/demo/custom-filter-panel.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -3969,23 +3995,27 @@ exports[`renders components/table/demo/custom-filter-panel.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -4045,7 +4075,7 @@ exports[`renders components/table/demo/drag-column-sorting.tsx correctly 1`] = `
               >
                 <tr>
                   <th
-                    aria-describedby="DndDescribedBy-2"
+                    aria-describedby="DndDescribedBy"
                     aria-disabled="false"
                     aria-roledescription="sortable"
                     class="ant-table-cell"
@@ -4058,7 +4088,7 @@ exports[`renders components/table/demo/drag-column-sorting.tsx correctly 1`] = `
                     Name
                   </th>
                   <th
-                    aria-describedby="DndDescribedBy-2"
+                    aria-describedby="DndDescribedBy"
                     aria-disabled="false"
                     aria-roledescription="sortable"
                     class="ant-table-cell"
@@ -4071,7 +4101,7 @@ exports[`renders components/table/demo/drag-column-sorting.tsx correctly 1`] = `
                     Gender
                   </th>
                   <th
-                    aria-describedby="DndDescribedBy-2"
+                    aria-describedby="DndDescribedBy"
                     aria-disabled="false"
                     aria-roledescription="sortable"
                     class="ant-table-cell"
@@ -4084,7 +4114,7 @@ exports[`renders components/table/demo/drag-column-sorting.tsx correctly 1`] = `
                     Age
                   </th>
                   <th
-                    aria-describedby="DndDescribedBy-2"
+                    aria-describedby="DndDescribedBy"
                     aria-disabled="false"
                     aria-roledescription="sortable"
                     class="ant-table-cell"
@@ -4097,7 +4127,7 @@ exports[`renders components/table/demo/drag-column-sorting.tsx correctly 1`] = `
                     Email
                   </th>
                   <th
-                    aria-describedby="DndDescribedBy-2"
+                    aria-describedby="DndDescribedBy"
                     aria-disabled="false"
                     aria-roledescription="sortable"
                     class="ant-table-cell"
@@ -4263,13 +4293,14 @@ exports[`renders components/table/demo/drag-column-sorting.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -4296,23 +4327,27 @@ exports[`renders components/table/demo/drag-column-sorting.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -4395,7 +4430,7 @@ exports[`renders components/table/demo/drag-sorting.tsx correctly 1`] = `
                 class="ant-table-tbody"
               >
                 <tr
-                  aria-describedby="DndDescribedBy-0"
+                  aria-describedby="DndDescribedBy"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="ant-table-row ant-table-row-level-0"
@@ -4421,7 +4456,7 @@ exports[`renders components/table/demo/drag-sorting.tsx correctly 1`] = `
                   </td>
                 </tr>
                 <tr
-                  aria-describedby="DndDescribedBy-0"
+                  aria-describedby="DndDescribedBy"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="ant-table-row ant-table-row-level-0"
@@ -4447,7 +4482,7 @@ exports[`renders components/table/demo/drag-sorting.tsx correctly 1`] = `
                   </td>
                 </tr>
                 <tr
-                  aria-describedby="DndDescribedBy-0"
+                  aria-describedby="DndDescribedBy"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="ant-table-row ant-table-row-level-0"
@@ -4481,13 +4516,14 @@ exports[`renders components/table/demo/drag-sorting.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -4514,23 +4550,27 @@ exports[`renders components/table/demo/drag-sorting.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -4622,7 +4662,7 @@ exports[`renders components/table/demo/drag-sorting-handler.tsx correctly 1`] = 
                 class="ant-table-tbody"
               >
                 <tr
-                  aria-describedby="DndDescribedBy-1"
+                  aria-describedby="DndDescribedBy"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="ant-table-row ant-table-row-level-0"
@@ -4681,7 +4721,7 @@ exports[`renders components/table/demo/drag-sorting-handler.tsx correctly 1`] = 
                   </td>
                 </tr>
                 <tr
-                  aria-describedby="DndDescribedBy-1"
+                  aria-describedby="DndDescribedBy"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="ant-table-row ant-table-row-level-0"
@@ -4740,7 +4780,7 @@ exports[`renders components/table/demo/drag-sorting-handler.tsx correctly 1`] = 
                   </td>
                 </tr>
                 <tr
-                  aria-describedby="DndDescribedBy-1"
+                  aria-describedby="DndDescribedBy"
                   aria-disabled="false"
                   aria-roledescription="sortable"
                   class="ant-table-row ant-table-row-level-0"
@@ -4807,13 +4847,14 @@ exports[`renders components/table/demo/drag-sorting-handler.tsx correctly 1`] = 
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -4840,23 +4881,27 @@ exports[`renders components/table/demo/drag-sorting-handler.tsx correctly 1`] = 
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -5929,7 +5974,7 @@ Array [
                             class="ant-checkbox ant-wave-target"
                           >
                             <input
-                              aria-label="Select all"
+                              aria-label="Select current page"
                               class="ant-checkbox-input"
                               type="checkbox"
                             />
@@ -6142,7 +6187,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -6242,7 +6287,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -6342,7 +6387,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 3"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -6442,7 +6487,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 4"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -6542,7 +6587,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 5"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -6642,7 +6687,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 6"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -6742,7 +6787,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 7"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -6842,7 +6887,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 8"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -6942,7 +6987,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 9"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -7042,7 +7087,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 10"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -7132,13 +7177,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -7165,23 +7211,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -7358,13 +7408,14 @@ exports[`renders components/table/demo/edit-cell.tsx correctly 1`] = `
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -7391,23 +7442,27 @@ exports[`renders components/table/demo/edit-cell.tsx correctly 1`] = `
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -7806,13 +7861,14 @@ exports[`renders components/table/demo/edit-row.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -7839,66 +7895,78 @@ exports[`renders components/table/demo/edit-row.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-2"
-          tabindex="0"
           title="2"
         >
           <a
+            aria-label="Page 2"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             2
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-3"
-          tabindex="0"
           title="3"
         >
           <a
+            aria-label="Page 3"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             3
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-4"
-          tabindex="0"
           title="4"
         >
           <a
+            aria-label="Page 4"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             4
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-5 ant-pagination-item-before-jump-next"
-          tabindex="0"
           title="5"
         >
           <a
+            aria-label="Page 5"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             5
           </a>
         </li>
         <li
           class="ant-pagination-jump-next ant-pagination-jump-next-custom-icon"
-          tabindex="0"
-          title="Next 5 Pages"
         >
           <a
+            aria-label="Next 5 Pages"
             class="ant-pagination-item-link"
+            role="button"
+            tabindex="0"
           >
             <div
               class="ant-pagination-item-container"
@@ -7950,24 +8018,25 @@ exports[`renders components/table/demo/edit-row.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-10"
-          tabindex="0"
           title="10"
         >
           <a
+            aria-label="Page 10"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             10
           </a>
         </li>
         <li
-          aria-disabled="false"
           class="ant-pagination-next"
-          tabindex="0"
-          title="Next Page"
         >
           <button
+            aria-label="Next Page"
             class="ant-pagination-item-link"
-            tabindex="-1"
+            role="button"
+            tabindex="0"
             type="button"
           >
             <span
@@ -8019,6 +8088,7 @@ exports[`renders components/table/demo/edit-row.tsx correctly 1`] = `
               class="ant-select-suffix"
             >
               <span
+                aria-hidden="true"
                 aria-label="down"
                 class="anticon anticon-down"
                 role="img"
@@ -8259,13 +8329,14 @@ exports[`renders components/table/demo/ellipsis.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -8292,23 +8363,27 @@ exports[`renders components/table/demo/ellipsis.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -8564,13 +8639,14 @@ exports[`renders components/table/demo/ellipsis-custom-tooltip.tsx correctly 1`]
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -8597,23 +8673,27 @@ exports[`renders components/table/demo/ellipsis-custom-tooltip.tsx correctly 1`]
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -8866,13 +8946,14 @@ exports[`renders components/table/demo/expand.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -8899,23 +8980,308 @@ exports[`renders components/table/demo/expand.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
+            tabindex="-1"
+            type="button"
+          >
+            <span
+              aria-label="right"
+              class="anticon anticon-right"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="right"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="64 64 896 896"
+                width="1em"
+              >
+                <path
+                  d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+                />
+              </svg>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`renders components/table/demo/expand-all.tsx correctly 1`] = `
+<div
+  class="css-var-test-id ant-table-css-var ant-table-wrapper"
+>
+  <div
+    aria-busy="false"
+    aria-live="polite"
+    class="ant-spin css-var-test-id"
+  >
+    <div
+      class="ant-spin-container"
+    >
+      <div
+        class="ant-table css-var-test-id ant-table-css-var"
+      >
+        <div
+          class="ant-table-container"
+        >
+          <div
+            class="ant-table-content"
+          >
+            <table
+              style="table-layout:auto"
+            >
+              <colgroup>
+                <col
+                  class="ant-table-expand-icon-col"
+                />
+              </colgroup>
+              <thead
+                class="ant-table-thead"
+              >
+                <tr>
+                  <th
+                    class="ant-table-cell ant-table-row-expand-icon-cell"
+                    scope="col"
+                  >
+                    <button
+                      aria-expanded="false"
+                      aria-label="Expand all rows"
+                      class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                      type="button"
+                    />
+                  </th>
+                  <th
+                    class="ant-table-cell"
+                    scope="col"
+                  >
+                    Name
+                  </th>
+                  <th
+                    class="ant-table-cell"
+                    scope="col"
+                  >
+                    Age
+                  </th>
+                  <th
+                    class="ant-table-cell"
+                    scope="col"
+                  >
+                    Address
+                  </th>
+                </tr>
+              </thead>
+              <tbody
+                class="ant-table-tbody"
+              >
+                <tr
+                  class="ant-table-row ant-table-row-level-0"
+                  data-row-key="1"
+                >
+                  <td
+                    class="ant-table-cell ant-table-row-expand-icon-cell"
+                  >
+                    <button
+                      aria-expanded="false"
+                      aria-label="Expand row"
+                      class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                      type="button"
+                    />
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    John Brown
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    32
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    New York No. 1 Lake Park
+                  </td>
+                </tr>
+                <tr
+                  class="ant-table-row ant-table-row-level-0"
+                  data-row-key="2"
+                >
+                  <td
+                    class="ant-table-cell ant-table-row-expand-icon-cell"
+                  >
+                    <button
+                      aria-expanded="false"
+                      aria-label="Expand row"
+                      class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                      type="button"
+                    />
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    Jim Green
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    42
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    London No. 1 Lake Park
+                  </td>
+                </tr>
+                <tr
+                  class="ant-table-row ant-table-row-level-0"
+                  data-row-key="3"
+                >
+                  <td
+                    class="ant-table-cell ant-table-row-expand-icon-cell"
+                  >
+                    <button
+                      aria-expanded="false"
+                      aria-label="Expand row"
+                      class="ant-table-row-expand-icon ant-table-row-expand-icon-spaced"
+                      type="button"
+                    />
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    Not Expandable
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    29
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    Jiangsu No. 1 Lake Park
+                  </td>
+                </tr>
+                <tr
+                  class="ant-table-row ant-table-row-level-0"
+                  data-row-key="4"
+                >
+                  <td
+                    class="ant-table-cell ant-table-row-expand-icon-cell"
+                  >
+                    <button
+                      aria-expanded="false"
+                      aria-label="Expand row"
+                      class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                      type="button"
+                    />
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    Joe Black
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    32
+                  </td>
+                  <td
+                    class="ant-table-cell"
+                  >
+                    Sydney No. 1 Lake Park
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <ul
+        class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
+      >
+        <li
+          class="ant-pagination-prev ant-pagination-disabled"
+        >
+          <button
+            aria-disabled="true"
+            aria-label="Previous Page"
+            class="ant-pagination-item-link"
+            disabled=""
+            role="button"
+            tabindex="-1"
+            type="button"
+          >
+            <span
+              aria-label="left"
+              class="anticon anticon-left"
+              role="img"
+            >
+              <svg
+                aria-hidden="true"
+                data-icon="left"
+                fill="currentColor"
+                focusable="false"
+                height="1em"
+                viewBox="64 64 896 896"
+                width="1em"
+              >
+                <path
+                  d="M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+                />
+              </svg>
+            </span>
+          </button>
+        </li>
+        <li
+          class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
+          title="1"
+        >
+          <a
+            aria-current="page"
+            aria-label="Page 1"
+            rel="nofollow"
+            role="button"
+            tabindex="0"
+          >
+            1
+          </a>
+        </li>
+        <li
+          class="ant-pagination-next ant-pagination-disabled"
+        >
+          <button
+            aria-disabled="true"
+            aria-label="Next Page"
+            class="ant-pagination-item-link"
+            disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -9205,13 +9571,14 @@ exports[`renders components/table/demo/expand-sticky.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -9238,23 +9605,27 @@ exports[`renders components/table/demo/expand-sticky.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -9564,13 +9935,14 @@ exports[`renders components/table/demo/filter-in-tree.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -9597,23 +9969,27 @@ exports[`renders components/table/demo/filter-in-tree.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -9923,13 +10299,14 @@ exports[`renders components/table/demo/filter-search.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -9956,23 +10333,27 @@ exports[`renders components/table/demo/filter-search.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -10270,7 +10651,7 @@ exports[`renders components/table/demo/fixed-columns.tsx correctly 1`] = `
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height:0"
+                  style="height:0;visibility:hidden"
                 >
                   <td
                     style="padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0"
@@ -11072,7 +11453,7 @@ exports[`renders components/table/demo/fixed-columns-header.tsx correctly 1`] = 
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height:0"
+                  style="height:0;visibility:hidden"
                 >
                   <td
                     style="padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0"
@@ -12541,13 +12922,14 @@ exports[`renders components/table/demo/fixed-columns-header.tsx correctly 1`] = 
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -12574,66 +12956,78 @@ exports[`renders components/table/demo/fixed-columns-header.tsx correctly 1`] = 
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-2"
-          tabindex="0"
           title="2"
         >
           <a
+            aria-label="Page 2"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             2
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-3"
-          tabindex="0"
           title="3"
         >
           <a
+            aria-label="Page 3"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             3
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-4"
-          tabindex="0"
           title="4"
         >
           <a
+            aria-label="Page 4"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             4
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-5 ant-pagination-item-before-jump-next"
-          tabindex="0"
           title="5"
         >
           <a
+            aria-label="Page 5"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             5
           </a>
         </li>
         <li
           class="ant-pagination-jump-next ant-pagination-jump-next-custom-icon"
-          tabindex="0"
-          title="Next 5 Pages"
         >
           <a
+            aria-label="Next 5 Pages"
             class="ant-pagination-item-link"
+            role="button"
+            tabindex="0"
           >
             <div
               class="ant-pagination-item-container"
@@ -12685,24 +13079,25 @@ exports[`renders components/table/demo/fixed-columns-header.tsx correctly 1`] = 
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-10"
-          tabindex="0"
           title="10"
         >
           <a
+            aria-label="Page 10"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             10
           </a>
         </li>
         <li
-          aria-disabled="false"
           class="ant-pagination-next"
-          tabindex="0"
-          title="Next Page"
         >
           <button
+            aria-label="Next Page"
             class="ant-pagination-item-link"
-            tabindex="-1"
+            role="button"
+            tabindex="0"
             type="button"
           >
             <span
@@ -12754,6 +13149,7 @@ exports[`renders components/table/demo/fixed-columns-header.tsx correctly 1`] = 
               class="ant-select-suffix"
             >
               <span
+                aria-hidden="true"
                 aria-label="down"
                 class="anticon anticon-down"
                 role="img"
@@ -13009,7 +13405,7 @@ exports[`renders components/table/demo/fixed-gapped-columns.tsx correctly 1`] = 
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height:0"
+                  style="height:0;visibility:hidden"
                 >
                   <td
                     style="padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0"
@@ -13607,7 +14003,7 @@ exports[`renders components/table/demo/fixed-header.tsx correctly 1`] = `
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height:0"
+                  style="height:0;visibility:hidden"
                 >
                   <td
                     style="padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0"
@@ -14646,13 +15042,14 @@ exports[`renders components/table/demo/fixed-header.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -14679,35 +15076,39 @@ exports[`renders components/table/demo/fixed-header.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-2"
-          tabindex="0"
           title="2"
         >
           <a
+            aria-label="Page 2"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             2
           </a>
         </li>
         <li
-          aria-disabled="false"
           class="ant-pagination-next"
-          tabindex="0"
-          title="Next Page"
         >
           <button
+            aria-label="Next Page"
             class="ant-pagination-item-link"
-            tabindex="-1"
+            role="button"
+            tabindex="0"
             type="button"
           >
             <span
@@ -14759,6 +15160,7 @@ exports[`renders components/table/demo/fixed-header.tsx correctly 1`] = `
               class="ant-select-suffix"
             >
               <span
+                aria-hidden="true"
                 aria-label="down"
                 class="anticon anticon-down"
                 role="img"
@@ -15064,7 +15466,7 @@ exports[`renders components/table/demo/grouping-columns.tsx correctly 1`] = `
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height:0"
+                  style="height:0;visibility:hidden"
                 >
                   <td
                     style="padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0"
@@ -15708,13 +16110,14 @@ exports[`renders components/table/demo/grouping-columns.tsx correctly 1`] = `
         class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -15741,66 +16144,78 @@ exports[`renders components/table/demo/grouping-columns.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-2"
-          tabindex="0"
           title="2"
         >
           <a
+            aria-label="Page 2"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             2
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-3"
-          tabindex="0"
           title="3"
         >
           <a
+            aria-label="Page 3"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             3
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-4"
-          tabindex="0"
           title="4"
         >
           <a
+            aria-label="Page 4"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             4
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-5 ant-pagination-item-before-jump-next"
-          tabindex="0"
           title="5"
         >
           <a
+            aria-label="Page 5"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             5
           </a>
         </li>
         <li
           class="ant-pagination-jump-next ant-pagination-jump-next-custom-icon"
-          tabindex="0"
-          title="Next 5 Pages"
         >
           <a
+            aria-label="Next 5 Pages"
             class="ant-pagination-item-link"
+            role="button"
+            tabindex="0"
           >
             <div
               class="ant-pagination-item-container"
@@ -15852,24 +16267,25 @@ exports[`renders components/table/demo/grouping-columns.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-10"
-          tabindex="0"
           title="10"
         >
           <a
+            aria-label="Page 10"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             10
           </a>
         </li>
         <li
-          aria-disabled="false"
           class="ant-pagination-next"
-          tabindex="0"
-          title="Next Page"
         >
           <button
+            aria-label="Next Page"
             class="ant-pagination-item-link"
-            tabindex="-1"
+            role="button"
+            tabindex="0"
             type="button"
           >
             <span
@@ -15921,6 +16337,7 @@ exports[`renders components/table/demo/grouping-columns.tsx correctly 1`] = `
               class="ant-select-suffix"
             >
               <span
+                aria-hidden="true"
                 aria-label="down"
                 class="anticon anticon-down"
                 role="img"
@@ -16258,13 +16675,14 @@ exports[`renders components/table/demo/head.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -16291,23 +16709,27 @@ exports[`renders components/table/demo/head.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -16693,13 +17115,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -16726,23 +17149,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -17061,13 +17488,14 @@ exports[`renders components/table/demo/jsx.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -17094,23 +17522,27 @@ exports[`renders components/table/demo/jsx.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -17481,13 +17913,14 @@ exports[`renders components/table/demo/multiple-sorter.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -17514,23 +17947,27 @@ exports[`renders components/table/demo/multiple-sorter.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -17824,14 +18261,13 @@ exports[`renders components/table/demo/narrow.tsx correctly 1`] = `
           class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="false"
             class="ant-pagination-prev"
-            tabindex="0"
-            title="Previous Page"
           >
             <button
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
-              tabindex="-1"
+              role="button"
+              tabindex="0"
               type="button"
             >
               <span
@@ -17857,22 +18293,25 @@ exports[`renders components/table/demo/narrow.tsx correctly 1`] = `
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
             class="ant-pagination-jump-prev ant-pagination-jump-prev-custom-icon"
-            tabindex="0"
-            title="Previous 5 Pages"
           >
             <a
+              aria-label="Previous 5 Pages"
               class="ant-pagination-item-link"
+              role="button"
+              tabindex="0"
             >
               <div
                 class="ant-pagination-item-container"
@@ -17924,44 +18363,52 @@ exports[`renders components/table/demo/narrow.tsx correctly 1`] = `
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-12 ant-pagination-item-after-jump-prev"
-            tabindex="0"
             title="12"
           >
             <a
+              aria-label="Page 12"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               12
             </a>
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-13 ant-pagination-item-active"
-            tabindex="0"
             title="13"
           >
             <a
+              aria-current="page"
+              aria-label="Page 13"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               13
             </a>
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-14 ant-pagination-item-before-jump-next"
-            tabindex="0"
             title="14"
           >
             <a
+              aria-label="Page 14"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               14
             </a>
           </li>
           <li
             class="ant-pagination-jump-next ant-pagination-jump-next-custom-icon"
-            tabindex="0"
-            title="Next 5 Pages"
           >
             <a
+              aria-label="Next 5 Pages"
               class="ant-pagination-item-link"
+              role="button"
+              tabindex="0"
             >
               <div
                 class="ant-pagination-item-container"
@@ -18013,24 +18460,25 @@ exports[`renders components/table/demo/narrow.tsx correctly 1`] = `
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-20"
-            tabindex="0"
             title="20"
           >
             <a
+              aria-label="Page 20"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               20
             </a>
           </li>
           <li
-            aria-disabled="false"
             class="ant-pagination-next"
-            tabindex="0"
-            title="Next Page"
           >
             <button
+              aria-label="Next Page"
               class="ant-pagination-item-link"
-              tabindex="-1"
+              role="button"
+              tabindex="0"
               type="button"
             >
               <span
@@ -18082,6 +18530,7 @@ exports[`renders components/table/demo/narrow.tsx correctly 1`] = `
                 class="ant-select-suffix"
               >
                 <span
+                  aria-hidden="true"
                   aria-label="down"
                   class="anticon anticon-down"
                   role="img"
@@ -18474,13 +18923,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -18507,23 +18957,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -19141,13 +19595,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -19174,23 +19629,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -19803,13 +20262,14 @@ Array [
           class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -19836,23 +20296,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -20465,13 +20929,14 @@ Array [
           class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -20498,23 +20963,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -20838,7 +21307,7 @@ exports[`renders components/table/demo/order-column.tsx correctly 1`] = `
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select all"
+                            aria-label="Select current page"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -20891,7 +21360,7 @@ exports[`renders components/table/demo/order-column.tsx correctly 1`] = `
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 1"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -20938,7 +21407,7 @@ exports[`renders components/table/demo/order-column.tsx correctly 1`] = `
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 2"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -20985,7 +21454,7 @@ exports[`renders components/table/demo/order-column.tsx correctly 1`] = `
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 3"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -21032,7 +21501,7 @@ exports[`renders components/table/demo/order-column.tsx correctly 1`] = `
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 4"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -21054,13 +21523,14 @@ exports[`renders components/table/demo/order-column.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -21087,23 +21557,27 @@ exports[`renders components/table/demo/order-column.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -21319,13 +21793,14 @@ exports[`renders components/table/demo/pagination.tsx correctly 1`] = `
           class="ant-pagination ant-table-pagination ant-table-pagination-start css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -21352,23 +21827,27 @@ exports[`renders components/table/demo/pagination.tsx correctly 1`] = `
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -21641,13 +22120,14 @@ exports[`renders components/table/demo/pagination.tsx correctly 1`] = `
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -21674,23 +22154,27 @@ exports[`renders components/table/demo/pagination.tsx correctly 1`] = `
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -22165,13 +22649,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -22198,23 +22683,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -22306,13 +22795,14 @@ exports[`renders components/table/demo/responsive.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -22339,23 +22829,27 @@ exports[`renders components/table/demo/responsive.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -22482,7 +22976,7 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                             class="ant-checkbox ant-wave-target"
                           >
                             <input
-                              aria-label="Select all"
+                              aria-label="Select current page"
                               class="ant-checkbox-input"
                               type="checkbox"
                             />
@@ -22527,7 +23021,7 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             name="John Brown"
                             type="checkbox"
@@ -22567,7 +23061,7 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             name="Jim Green"
                             type="checkbox"
@@ -22607,7 +23101,7 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 3"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             name="Joe Black"
                             type="checkbox"
@@ -22647,7 +23141,7 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
                           class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                         >
                           <input
-                            aria-label="Select row 4"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             disabled=""
                             name="Disabled User"
@@ -22683,13 +23177,14 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -22716,23 +23211,27 @@ exports[`renders components/table/demo/row-selection.tsx correctly 1`] = `
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -22827,7 +23326,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                             class="ant-checkbox ant-wave-target"
                           >
                             <input
-                              aria-label="Select all"
+                              aria-label="Select current page"
                               class="ant-checkbox-input"
                               type="checkbox"
                             />
@@ -22872,7 +23371,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -22909,7 +23408,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -22946,7 +23445,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 3"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -22983,7 +23482,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 4"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -23020,7 +23519,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 5"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -23057,7 +23556,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 6"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -23094,7 +23593,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 7"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -23131,7 +23630,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 8"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -23168,7 +23667,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 9"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -23205,7 +23704,7 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 10"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -23237,13 +23736,14 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -23270,68 +23770,78 @@ exports[`renders components/table/demo/row-selection-and-operation.tsx correctly
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-2"
-            tabindex="0"
             title="2"
           >
             <a
+              aria-label="Page 2"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               2
             </a>
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-3"
-            tabindex="0"
             title="3"
           >
             <a
+              aria-label="Page 3"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               3
             </a>
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-4"
-            tabindex="0"
             title="4"
           >
             <a
+              aria-label="Page 4"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               4
             </a>
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-5"
-            tabindex="0"
             title="5"
           >
             <a
+              aria-label="Page 5"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               5
             </a>
           </li>
           <li
-            aria-disabled="false"
             class="ant-pagination-next"
-            tabindex="0"
-            title="Next Page"
           >
             <button
+              aria-label="Next Page"
               class="ant-pagination-item-link"
-              tabindex="-1"
+              role="button"
+              tabindex="0"
               type="button"
             >
               <span
@@ -23409,7 +23919,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Custom selection"
+                            aria-label="Select current page"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -23419,27 +23929,26 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-table-selection-extra"
                       >
                         <span
-                          class="ant-dropdown-trigger"
+                          aria-expanded="false"
+                          aria-haspopup="menu"
+                          aria-label="Selection menu"
+                          class="anticon anticon-down ant-dropdown-trigger"
+                          role="button"
+                          tabindex="0"
                         >
-                          <span
-                            aria-label="down"
-                            class="anticon anticon-down"
-                            role="img"
+                          <svg
+                            aria-hidden="true"
+                            data-icon="down"
+                            fill="currentColor"
+                            focusable="false"
+                            height="1em"
+                            viewBox="64 64 896 896"
+                            width="1em"
                           >
-                            <svg
-                              aria-hidden="true"
-                              data-icon="down"
-                              fill="currentColor"
-                              focusable="false"
-                              height="1em"
-                              viewBox="64 64 896 896"
-                              width="1em"
-                            >
-                              <path
-                                d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
-                              />
-                            </svg>
-                          </span>
+                            <path
+                              d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                            />
+                          </svg>
                         </span>
                       </div>
                     </div>
@@ -23481,7 +23990,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 1"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23518,7 +24027,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 2"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23555,7 +24064,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 3"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23592,7 +24101,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 4"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23629,7 +24138,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 5"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23666,7 +24175,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 6"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23703,7 +24212,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 7"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23740,7 +24249,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 8"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23777,7 +24286,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 9"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23814,7 +24323,7 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 10"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -23846,13 +24355,14 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -23879,68 +24389,78 @@ exports[`renders components/table/demo/row-selection-custom.tsx correctly 1`] = 
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-2"
-          tabindex="0"
           title="2"
         >
           <a
+            aria-label="Page 2"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             2
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-3"
-          tabindex="0"
           title="3"
         >
           <a
+            aria-label="Page 3"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             3
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-4"
-          tabindex="0"
           title="4"
         >
           <a
+            aria-label="Page 4"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             4
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-5"
-          tabindex="0"
           title="5"
         >
           <a
+            aria-label="Page 5"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             5
           </a>
         </li>
         <li
-          aria-disabled="false"
           class="ant-pagination-next"
-          tabindex="0"
-          title="Next Page"
         >
           <button
+            aria-label="Next Page"
             class="ant-pagination-item-link"
-            tabindex="-1"
+            role="button"
+            tabindex="0"
             type="button"
           >
             <span
@@ -24017,7 +24537,7 @@ exports[`renders components/table/demo/row-selection-custom-debug.tsx correctly 
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select all"
+                            aria-label="Select current page"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24054,7 +24574,7 @@ exports[`renders components/table/demo/row-selection-custom-debug.tsx correctly 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 1"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -24095,7 +24615,7 @@ exports[`renders components/table/demo/row-selection-custom-debug.tsx correctly 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 3"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -24136,7 +24656,7 @@ exports[`renders components/table/demo/row-selection-custom-debug.tsx correctly 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 5"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -24177,7 +24697,7 @@ exports[`renders components/table/demo/row-selection-custom-debug.tsx correctly 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 7"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -24218,7 +24738,7 @@ exports[`renders components/table/demo/row-selection-custom-debug.tsx correctly 
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 9"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -24250,13 +24770,14 @@ exports[`renders components/table/demo/row-selection-custom-debug.tsx correctly 
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -24283,68 +24804,78 @@ exports[`renders components/table/demo/row-selection-custom-debug.tsx correctly 
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-2"
-          tabindex="0"
           title="2"
         >
           <a
+            aria-label="Page 2"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             2
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-3"
-          tabindex="0"
           title="3"
         >
           <a
+            aria-label="Page 3"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             3
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-4"
-          tabindex="0"
           title="4"
         >
           <a
+            aria-label="Page 4"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             4
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-5"
-          tabindex="0"
           title="5"
         >
           <a
+            aria-label="Page 5"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             5
           </a>
         </li>
         <li
-          aria-disabled="false"
           class="ant-pagination-next"
-          tabindex="0"
-          title="Next Page"
         >
           <button
+            aria-label="Next Page"
             class="ant-pagination-item-link"
-            tabindex="-1"
+            role="button"
+            tabindex="0"
             type="button"
           >
             <span
@@ -24492,7 +25023,7 @@ Array [
                             class="ant-checkbox ant-wave-target"
                           >
                             <input
-                              aria-label="Select all"
+                              aria-label="Select current page"
                               class="ant-checkbox-input"
                               type="checkbox"
                             />
@@ -24537,7 +25068,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24577,7 +25108,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24617,7 +25148,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 3"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24657,7 +25188,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 4"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24697,7 +25228,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 5"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24737,7 +25268,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 6"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24777,7 +25308,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 7"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24817,7 +25348,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 8"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24857,7 +25388,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 9"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24897,7 +25428,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 10"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24937,7 +25468,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 11"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -24977,7 +25508,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 12"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25017,7 +25548,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 13"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25057,7 +25588,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 14"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25097,7 +25628,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 15"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25137,7 +25668,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 16"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25177,7 +25708,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 17"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25217,7 +25748,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 18"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25257,7 +25788,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 19"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25297,7 +25828,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 20"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25337,7 +25868,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 21"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25377,7 +25908,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 22"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25417,7 +25948,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 23"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25457,7 +25988,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 24"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25497,7 +26028,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 25"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25537,7 +26068,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 26"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25577,7 +26108,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 27"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25617,7 +26148,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 28"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25657,7 +26188,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 29"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25697,7 +26228,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 30"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25737,7 +26268,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 31"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25777,7 +26308,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 32"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25817,7 +26348,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 33"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25857,7 +26388,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 34"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25897,7 +26428,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 35"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25937,7 +26468,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 36"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -25977,7 +26508,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 37"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26017,7 +26548,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 38"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26057,7 +26588,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 39"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26097,7 +26628,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 40"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26137,7 +26668,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 41"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26177,7 +26708,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 42"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26217,7 +26748,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 43"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26257,7 +26788,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 44"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26297,7 +26828,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 45"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26337,7 +26868,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 46"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26377,7 +26908,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 47"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26417,7 +26948,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 48"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26457,7 +26988,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 49"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26497,7 +27028,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 50"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26581,7 +27112,7 @@ exports[`renders components/table/demo/selections-debug.tsx correctly 1`] = `
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Custom selection"
+                            aria-label="Select current page"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -26591,27 +27122,26 @@ exports[`renders components/table/demo/selections-debug.tsx correctly 1`] = `
                         class="ant-table-selection-extra"
                       >
                         <span
-                          class="ant-dropdown-trigger"
+                          aria-expanded="false"
+                          aria-haspopup="menu"
+                          aria-label="Selection menu"
+                          class="anticon anticon-down ant-dropdown-trigger"
+                          role="button"
+                          tabindex="0"
                         >
-                          <span
-                            aria-label="down"
-                            class="anticon anticon-down"
-                            role="img"
+                          <svg
+                            aria-hidden="true"
+                            data-icon="down"
+                            fill="currentColor"
+                            focusable="false"
+                            height="1em"
+                            viewBox="64 64 896 896"
+                            width="1em"
                           >
-                            <svg
-                              aria-hidden="true"
-                              data-icon="down"
-                              fill="currentColor"
-                              focusable="false"
-                              height="1em"
-                              viewBox="64 64 896 896"
-                              width="1em"
-                            >
-                              <path
-                                d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
-                              />
-                            </svg>
-                          </span>
+                            <path
+                              d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                            />
+                          </svg>
                         </span>
                       </div>
                     </div>
@@ -26653,7 +27183,7 @@ exports[`renders components/table/demo/selections-debug.tsx correctly 1`] = `
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 1"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -26690,7 +27220,7 @@ exports[`renders components/table/demo/selections-debug.tsx correctly 1`] = `
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 2"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -26727,7 +27257,7 @@ exports[`renders components/table/demo/selections-debug.tsx correctly 1`] = `
                         class="ant-checkbox ant-wave-target"
                       >
                         <input
-                          aria-label="Select row 3"
+                          aria-label="Select row"
                           class="ant-checkbox-input"
                           type="checkbox"
                         />
@@ -26759,13 +27289,14 @@ exports[`renders components/table/demo/selections-debug.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -26792,23 +27323,27 @@ exports[`renders components/table/demo/selections-debug.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
-          aria-disabled="true"
           class="ant-pagination-next ant-pagination-disabled"
-          title="Next Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Next Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -26976,13 +27511,14 @@ Array [
           class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -27009,23 +27545,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -27189,13 +27729,14 @@ Array [
           class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -27222,23 +27763,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -27452,7 +27997,7 @@ exports[`renders components/table/demo/sticky.tsx correctly 1`] = `
                 <tr
                   aria-hidden="true"
                   class="ant-table-measure-row"
-                  style="height:0"
+                  style="height:0;visibility:hidden"
                 >
                   <td
                     style="padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0"
@@ -28303,13 +28848,14 @@ exports[`renders components/table/demo/sticky.tsx correctly 1`] = `
         class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
       >
         <li
-          aria-disabled="true"
           class="ant-pagination-prev ant-pagination-disabled"
-          title="Previous Page"
         >
           <button
+            aria-disabled="true"
+            aria-label="Previous Page"
             class="ant-pagination-item-link"
             disabled=""
+            role="button"
             tabindex="-1"
             type="button"
           >
@@ -28336,66 +28882,78 @@ exports[`renders components/table/demo/sticky.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-          tabindex="0"
           title="1"
         >
           <a
+            aria-current="page"
+            aria-label="Page 1"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             1
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-2"
-          tabindex="0"
           title="2"
         >
           <a
+            aria-label="Page 2"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             2
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-3"
-          tabindex="0"
           title="3"
         >
           <a
+            aria-label="Page 3"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             3
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-4"
-          tabindex="0"
           title="4"
         >
           <a
+            aria-label="Page 4"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             4
           </a>
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-5 ant-pagination-item-before-jump-next"
-          tabindex="0"
           title="5"
         >
           <a
+            aria-label="Page 5"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             5
           </a>
         </li>
         <li
           class="ant-pagination-jump-next ant-pagination-jump-next-custom-icon"
-          tabindex="0"
-          title="Next 5 Pages"
         >
           <a
+            aria-label="Next 5 Pages"
             class="ant-pagination-item-link"
+            role="button"
+            tabindex="0"
           >
             <div
               class="ant-pagination-item-container"
@@ -28447,24 +29005,25 @@ exports[`renders components/table/demo/sticky.tsx correctly 1`] = `
         </li>
         <li
           class="ant-pagination-item ant-pagination-item-10"
-          tabindex="0"
           title="10"
         >
           <a
+            aria-label="Page 10"
             rel="nofollow"
+            role="button"
+            tabindex="0"
           >
             10
           </a>
         </li>
         <li
-          aria-disabled="false"
           class="ant-pagination-next"
-          tabindex="0"
-          title="Next Page"
         >
           <button
+            aria-label="Next Page"
             class="ant-pagination-item-link"
-            tabindex="-1"
+            role="button"
+            tabindex="0"
             type="button"
           >
             <span
@@ -28516,6 +29075,7 @@ exports[`renders components/table/demo/sticky.tsx correctly 1`] = `
               class="ant-select-suffix"
             >
               <span
+                aria-hidden="true"
                 aria-label="down"
                 class="anticon anticon-down"
                 role="img"
@@ -28799,7 +29359,7 @@ exports[`renders components/table/demo/summary.tsx correctly 1`] = `
                   <tr
                     aria-hidden="true"
                     class="ant-table-measure-row"
-                    style="height:0"
+                    style="height:0;visibility:hidden"
                   >
                     <td
                       style="padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0"
@@ -29271,7 +29831,7 @@ Array [
                             class="ant-checkbox ant-wave-target"
                           >
                             <input
-                              aria-label="Select all"
+                              aria-label="Select current page"
                               class="ant-checkbox-input"
                               type="checkbox"
                             />
@@ -29316,7 +29876,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -29363,7 +29923,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -29405,13 +29965,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -29438,23 +29999,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -29576,7 +30141,7 @@ Array [
                             class="ant-checkbox ant-wave-target"
                           >
                             <input
-                              aria-label="Select all"
+                              aria-label="Select current page"
                               class="ant-checkbox-input"
                               type="checkbox"
                             />
@@ -29628,7 +30193,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -29682,7 +30247,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -29736,7 +30301,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -29790,7 +30355,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -29844,7 +30409,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 3"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -29898,7 +30463,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -29952,7 +30517,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -30006,7 +30571,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -30060,7 +30625,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -30108,13 +30673,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -30141,23 +30707,27 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
-            aria-disabled="true"
             class="ant-pagination-next ant-pagination-disabled"
-            title="Next Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Next Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -30311,7 +30881,7 @@ Array [
                             class="ant-checkbox ant-wave-target"
                           >
                             <input
-                              aria-label="Select all"
+                              aria-label="Select current page"
                               class="ant-checkbox-input"
                               type="checkbox"
                             />
@@ -30356,7 +30926,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 1"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -30403,7 +30973,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 2"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -30450,7 +31020,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 3"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -30497,7 +31067,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 4"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -30544,7 +31114,7 @@ Array [
                           class="ant-checkbox ant-wave-target"
                         >
                           <input
-                            aria-label="Select row 5"
+                            aria-label="Select row"
                             class="ant-checkbox-input"
                             type="checkbox"
                           />
@@ -30586,13 +31156,14 @@ Array [
           class="ant-pagination ant-table-pagination ant-table-pagination-end css-var-test-id"
         >
           <li
-            aria-disabled="true"
             class="ant-pagination-prev ant-pagination-disabled"
-            title="Previous Page"
           >
             <button
+              aria-disabled="true"
+              aria-label="Previous Page"
               class="ant-pagination-item-link"
               disabled=""
+              role="button"
               tabindex="-1"
               type="button"
             >
@@ -30619,46 +31190,52 @@ Array [
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-            tabindex="0"
             title="1"
           >
             <a
+              aria-current="page"
+              aria-label="Page 1"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               1
             </a>
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-2"
-            tabindex="0"
             title="2"
           >
             <a
+              aria-label="Page 2"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               2
             </a>
           </li>
           <li
             class="ant-pagination-item ant-pagination-item-3"
-            tabindex="0"
             title="3"
           >
             <a
+              aria-label="Page 3"
               rel="nofollow"
+              role="button"
+              tabindex="0"
             >
               3
             </a>
           </li>
           <li
-            aria-disabled="false"
             class="ant-pagination-next"
-            tabindex="0"
-            title="Next Page"
           >
             <button
+              aria-label="Next Page"
               class="ant-pagination-item-link"
-              tabindex="-1"
+              role="button"
+              tabindex="0"
               type="button"
             >
               <span

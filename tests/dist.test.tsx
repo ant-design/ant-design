@@ -1,15 +1,38 @@
 import React from 'react';
 
+import { version as packageVersion } from '../package.json';
 import { render } from './utils';
 
-const distTest = process.env.LIB_DIR === 'dist' ? it : it.skip;
+const { LIB_DIR } = process.env;
+const distTest = LIB_DIR === 'dist' || LIB_DIR === 'dist-min' ? it : it.skip;
+
+function loadBundle() {
+  return jest.requireActual<typeof import('../components')>(
+    LIB_DIR === 'dist-min' ? '../dist/antd.min' : '../dist/antd',
+  );
+}
 
 describe('antd dist files', () => {
+  // https://github.com/ant-design/ant-design/issues/1638
+  // https://github.com/ant-design/ant-design/issues/1968
+  distTest('matches the named exports of the source entry', () => {
+    // The UMD bundle can also expose a default export.
+    const namedExports = (entry: object) =>
+      Object.keys(entry)
+        .filter((key) => key !== 'default')
+        .sort();
+    expect(namedExports(loadBundle())).toEqual(namedExports(jest.requireActual('../components')));
+  });
+
+  // https://github.com/ant-design/ant-design/issues/1970
+  // https://github.com/ant-design/ant-design/issues/1804
+  distTest('exports the package version', () => {
+    expect(loadBundle().version).toBe(packageVersion);
+  });
+
   // https://github.com/ant-design/ant-design/issues/56021
   distTest('should keep Form hook order stable after rerender', () => {
-    const { Form } = jest.requireActual<{ Form: React.ComponentType<React.PropsWithChildren> }>(
-      '../dist/antd',
-    );
+    const { Form } = loadBundle();
 
     const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 

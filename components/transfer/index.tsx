@@ -193,6 +193,14 @@ export interface TransferRef {
   nativeElement: HTMLDivElement;
 }
 
+function hasEnabledSelection(items: TransferItem[], keys: TransferKey[]) {
+  if (!keys.length) {
+    return false;
+  }
+  const selected = new Set(keys);
+  return items.some(({ key, disabled }) => isNonNullable(key) && selected.has(key) && !disabled);
+}
+
 const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
   props: TransferProps<RecordType>,
   ref: React.ForwardedRef<TransferRef>,
@@ -249,12 +257,6 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
 
   const contextDisabled = useContext(DisabledContext);
   const mergedDisabled = disabled ?? contextDisabled;
-
-  // =========== Merged Props for Semantic ==========
-  const mergedProps: TransferProps<RecordType> = {
-    ...props,
-    disabled: mergedDisabled,
-  };
 
   const prefixCls = getPrefixCls('transfer', customizePrefixCls);
 
@@ -498,11 +500,17 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
 
   const onRightItemRemove = (keys: TransferKey[]) => {
     setStateKeys('right', []);
-    onChange?.(
-      targetKeys.filter((key) => !keys.includes(key)),
-      'left',
-      [...keys],
-    );
+    if (targetSelectedKeys.length > 0) {
+      handleSelectChange('right', []);
+    }
+    if (onChange) {
+      const removedKeys = new Set(keys);
+      onChange(
+        targetKeys.filter((key) => !removedKeys.has(key)),
+        'left',
+        [...keys],
+      );
+    }
   };
 
   const handleListStyle = (direction: TransferDirection): CSSProperties => {
@@ -523,13 +531,15 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
   const mergedStatus = getMergedStatus(status, customStatus);
   const mergedPagination = !children && pagination;
 
-  const leftActive = rightDataSource.some(
-    (data) => isNonNullable(data.key) && targetSelectedKeys.includes(data.key) && !data.disabled,
-  );
+  const leftActive = hasEnabledSelection(rightDataSource, targetSelectedKeys);
+  const rightActive = hasEnabledSelection(leftDataSource, sourceSelectedKeys);
 
-  const rightActive = leftDataSource.some(
-    (data) => isNonNullable(data.key) && sourceSelectedKeys.includes(data.key) && !data.disabled,
-  );
+  // =========== Merged Props for Semantic ==========
+  const mergedProps: TransferProps<RecordType> = {
+    ...props,
+    disabled: mergedDisabled,
+    status: mergedStatus,
+  };
 
   // ====================== Styles ======================
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -662,7 +672,7 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         footer={footer as any}
         onScroll={handleLeftScroll}
         disabled={mergedDisabled}
-        direction={isRtl ? 'right' : 'left'}
+        direction="left"
         showSelectAll={showSelectAll}
         selectAllLabel={selectAllLabels[0]}
         pagination={mergedPagination}
@@ -704,7 +714,7 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         footer={footer as any}
         onScroll={handleRightScroll}
         disabled={mergedDisabled}
-        direction={isRtl ? 'left' : 'right'}
+        direction="right"
         showSelectAll={showSelectAll}
         selectAllLabel={selectAllLabels[1]}
         showRemove={oneWay}
