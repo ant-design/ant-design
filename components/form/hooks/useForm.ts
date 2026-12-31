@@ -7,6 +7,7 @@ import scrollIntoView from 'scroll-into-view-if-needed';
 import { isFunction } from '../../_util/is';
 import type { InternalNamePath, NamePath, ScrollOptions } from '../interface';
 import { getFieldId, toArray, toNamePathStr } from '../util';
+import createSchemaValidation from './schemaValidation';
 
 export { toNamePathStr };
 
@@ -15,6 +16,7 @@ export interface FormInstance<Values = any> extends RcFormInstance<Values> {
   focusField: (name: NamePath) => void;
   /** @internal: This is an internal usage. Do not use in your prod */
   __INTERNAL__: {
+    schemaValidation: ReturnType<typeof createSchemaValidation>;
     /** No! Do not use this in your code! */
     name?: string;
     /** No! Do not use this in your code! */
@@ -74,13 +76,20 @@ export function getFirstErrorFieldName(
 
 export default function useForm<Values = any>(form?: FormInstance<Values>): [FormInstance<Values>] {
   const [rcForm] = useRcForm();
+  const schemaValidation = React.useMemo(
+    () => form?.__INTERNAL__.schemaValidation ?? createSchemaValidation(rcForm),
+    [form, rcForm],
+  );
   const itemsRef = React.useRef<Record<string, React.ReactElement>>({});
 
   const wrapForm: FormInstance<Values> = React.useMemo(
     () =>
       form ?? {
         ...rcForm,
+        validateFields: schemaValidation.validateFields,
+        submit: schemaValidation.submit,
         __INTERNAL__: {
+          schemaValidation,
           itemRef: (name: InternalNamePath) => (node: React.ReactElement) => {
             const namePathStr = toNamePathStr(name);
             if (node) {
@@ -120,7 +129,7 @@ export default function useForm<Values = any>(form?: FormInstance<Values>): [For
           return itemsRef.current[namePathStr];
         },
       },
-    [form, rcForm],
+    [form, rcForm, schemaValidation],
   );
 
   return [wrapForm];

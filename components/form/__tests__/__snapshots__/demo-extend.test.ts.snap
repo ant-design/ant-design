@@ -12925,6 +12925,372 @@ exports[`renders components/form/demo/required-mark.tsx extend context correctly
 
 exports[`renders components/form/demo/required-mark.tsx extend context correctly 2`] = `[]`;
 
+exports[`renders components/form/demo/schema.tsx extend context correctly 1`] = `
+<form
+  class="ant-form ant-form-vertical css-var-test-id ant-form-css-var"
+  id="schema"
+  style="max-width: 480px;"
+>
+  <div
+    class="ant-form-item css-var-test-id ant-form-css-var ant-form-item-vertical"
+  >
+    <div
+      class="ant-row ant-form-item-row css-var-test-id"
+    >
+      <div
+        class="ant-col ant-form-item-label css-var-test-id"
+      >
+        <label
+          class="ant-form-item-required"
+          for="schema_title"
+          title="Meeting title"
+        >
+          Meeting title
+        </label>
+      </div>
+      <div
+        class="ant-col ant-form-item-control css-var-test-id"
+      >
+        <div
+          class="ant-form-item-control-input"
+        >
+          <div
+            class="ant-form-item-control-input-content"
+          >
+            <input
+              aria-required="true"
+              class="ant-input ant-input-outlined css-var-test-id ant-input-css-var"
+              id="schema_title"
+              type="text"
+              value="Design review"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="ant-flex css-var-test-id ant-flex-wrap-wrap ant-flex-gap-middle"
+  >
+    <div
+      class="ant-form-item css-var-test-id ant-form-css-var ant-form-item-vertical"
+    >
+      <div
+        class="ant-row ant-form-item-row css-var-test-id"
+      >
+        <div
+          class="ant-col ant-form-item-label css-var-test-id"
+        >
+          <label
+            class=""
+            for="schema_room"
+            title="Room"
+          >
+            Room
+          </label>
+        </div>
+        <div
+          class="ant-col ant-form-item-control css-var-test-id"
+        >
+          <div
+            class="ant-form-item-control-input"
+          >
+            <div
+              class="ant-form-item-control-input-content"
+            >
+              <div
+                class="ant-radio-group ant-radio-group-outline css-var-test-id ant-radio-css-var"
+                id="schema_room"
+                role="radiogroup"
+              >
+                <label
+                  class="ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-in-form-item css-var-test-id ant-radio-css-var"
+                >
+                  <span
+                    class="ant-radio-button ant-radio-button-checked"
+                  >
+                    <input
+                      checked=""
+                      class="ant-radio-button-input"
+                      name="room"
+                      type="radio"
+                      value="Oak"
+                    />
+                  </span>
+                  <span
+                    class="ant-radio-button-label"
+                  >
+                    Oak (2)
+                  </span>
+                </label>
+                <label
+                  class="ant-radio-button-wrapper ant-radio-button-wrapper-in-form-item css-var-test-id ant-radio-css-var"
+                >
+                  <span
+                    class="ant-radio-button"
+                  >
+                    <input
+                      class="ant-radio-button-input"
+                      name="room"
+                      type="radio"
+                      value="Maple"
+                    />
+                  </span>
+                  <span
+                    class="ant-radio-button-label"
+                  >
+                    Maple (6)
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="ant-form-item css-var-test-id ant-form-css-var ant-form-item-vertical"
+    >
+      <div
+        class="ant-row ant-form-item-row css-var-test-id"
+      >
+        <div
+          class="ant-col ant-form-item-label css-var-test-id"
+        >
+          <label
+            class=""
+            for="schema_time"
+            title="Time"
+          >
+            Time
+          </label>
+        </div>
+        <div
+          class="ant-col ant-form-item-control css-var-test-id"
+        >
+          <div
+            class="ant-form-item-control-input"
+          >
+            <div
+              class="ant-form-item-control-input-content"
+            >
+              <div
+                class="ant-radio-group ant-radio-group-outline css-var-test-id ant-radio-css-var"
+                id="schema_time"
+                role="radiogroup"
+              >
+                <label
+                  class="ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-in-form-item css-var-test-id ant-radio-css-var"
+                >
+                  <span
+                    class="ant-radio-button ant-radio-button-checked"
+                  >
+                    <input
+                      checked=""
+                      class="ant-radio-button-input"
+                      name="time"
+                      type="radio"
+                      value="10:00"
+                    />
+                  </span>
+                  <span
+                    class="ant-radio-button-label"
+                  >
+                    10:00
+                  </span>
+                </label>
+                <label
+                  class="ant-radio-button-wrapper ant-radio-button-wrapper-in-form-item css-var-test-id ant-radio-css-var"
+                >
+                  <span
+                    class="ant-radio-button"
+                  >
+                    <input
+                      class="ant-radio-button-input"
+                      name="time"
+                      type="radio"
+                      value="11:00"
+                    />
+                  </span>
+                  <span
+                    class="ant-radio-button-label"
+                  >
+                    11:00
+                  </span>
+                </label>
+                <label
+                  class="ant-radio-button-wrapper ant-radio-button-wrapper-in-form-item css-var-test-id ant-radio-css-var"
+                >
+                  <span
+                    class="ant-radio-button"
+                  >
+                    <input
+                      class="ant-radio-button-input"
+                      name="time"
+                      type="radio"
+                      value="14:00"
+                    />
+                  </span>
+                  <span
+                    class="ant-radio-button-label"
+                  >
+                    14:00
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="ant-form-item css-var-test-id ant-form-css-var ant-form-item-vertical"
+  >
+    <div
+      class="ant-row ant-form-item-row css-var-test-id"
+    >
+      <div
+        class="ant-col ant-form-item-label css-var-test-id"
+      >
+        <label
+          class=""
+          title="Attendees"
+        >
+          Attendees
+        </label>
+      </div>
+      <div
+        class="ant-col ant-form-item-control css-var-test-id"
+      >
+        <div
+          class="ant-form-item-control-input"
+        >
+          <div
+            class="ant-form-item-control-input-content"
+          >
+            <div
+              class="ant-flex css-var-test-id ant-flex-align-start ant-flex-gap-small"
+            >
+              <div
+                class="ant-form-item css-var-test-id ant-form-css-var ant-form-item-vertical"
+                style="flex: 1 1 0%; min-width: 0;"
+              >
+                <div
+                  class="ant-row ant-form-item-row css-var-test-id"
+                >
+                  <div
+                    class="ant-col ant-form-item-control css-var-test-id"
+                  >
+                    <div
+                      class="ant-form-item-control-input"
+                    >
+                      <div
+                        class="ant-form-item-control-input-content"
+                      >
+                        <input
+                          aria-label="Attendee 1 email"
+                          class="ant-input ant-input-outlined css-var-test-id ant-input-css-var"
+                          id="schema_members_0_email"
+                          placeholder="Attendee email"
+                          type="text"
+                          value="alex@example.com"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button
+                aria-label="Remove attendee 1"
+                class="ant-btn css-var-test-id ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                type="button"
+              >
+                <span>
+                  Remove
+                </span>
+              </button>
+            </div>
+            <div
+              class="ant-flex css-var-test-id ant-flex-align-start ant-flex-gap-small"
+            >
+              <div
+                class="ant-form-item css-var-test-id ant-form-css-var ant-form-item-vertical"
+                style="flex: 1 1 0%; min-width: 0;"
+              >
+                <div
+                  class="ant-row ant-form-item-row css-var-test-id"
+                >
+                  <div
+                    class="ant-col ant-form-item-control css-var-test-id"
+                  >
+                    <div
+                      class="ant-form-item-control-input"
+                    >
+                      <div
+                        class="ant-form-item-control-input-content"
+                      >
+                        <input
+                          aria-label="Attendee 2 email"
+                          class="ant-input ant-input-outlined css-var-test-id ant-input-css-var"
+                          id="schema_members_1_email"
+                          placeholder="Attendee email"
+                          type="text"
+                          value="sam@example.com"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button
+                aria-label="Remove attendee 2"
+                class="ant-btn css-var-test-id ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+                type="button"
+              >
+                <span>
+                  Remove
+                </span>
+              </button>
+            </div>
+            <button
+              class="ant-btn css-var-test-id ant-btn-dashed ant-btn-color-default ant-btn-variant-dashed ant-btn-block"
+              type="button"
+            >
+              <span>
+                Add attendee
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="ant-flex css-var-test-id ant-flex-gap-small"
+  >
+    <button
+      class="ant-btn css-var-test-id ant-btn-primary ant-btn-color-primary ant-btn-variant-solid"
+      type="submit"
+    >
+      <span>
+        Check availability
+      </span>
+    </button>
+    <button
+      class="ant-btn css-var-test-id ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+      type="reset"
+    >
+      <span>
+        Reset
+      </span>
+    </button>
+  </div>
+</form>
+`;
+
+exports[`renders components/form/demo/schema.tsx extend context correctly 2`] = `[]`;
+
 exports[`renders components/form/demo/size.tsx extend context correctly 1`] = `
 <form
   class="ant-form ant-form-horizontal css-var-test-id ant-form-css-var"
