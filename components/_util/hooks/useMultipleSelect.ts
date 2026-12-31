@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
+import { useEvent } from '@rc-component/util';
 
 export type PrevSelectedIndex = null | number;
 
@@ -6,17 +7,17 @@ export type PrevSelectedIndex = null | number;
  * @title multipleSelect hooks
  * @description multipleSelect by hold down shift key
  */
-export const useMultipleSelect = <T, K>(getKey: (item: T, index: number, array: T[]) => K) => {
+export const useMultipleSelect = <T, K>(getKey: (item: T) => K) => {
   const [prevSelectedIndex, setPrevSelectedIndex] = useState<PrevSelectedIndex>(null);
 
-  const multipleSelect = useCallback(
+  const multipleSelect = useEvent(
     (currentSelectedIndex: number, data: T[], selectedKeys: Set<K>) => {
       const configPrevSelectedIndex = prevSelectedIndex ?? currentSelectedIndex;
 
       // add/delete the selected range
       const startIndex = Math.min(configPrevSelectedIndex || 0, currentSelectedIndex);
       const endIndex = Math.max(configPrevSelectedIndex || 0, currentSelectedIndex);
-      const rangeKeys = data.slice(startIndex, endIndex + 1).map<K>(getKey);
+      const rangeKeys = data.slice(startIndex, endIndex + 1).map((item) => getKey(item));
       const shouldSelected = rangeKeys.some((rangeKey) => !selectedKeys.has(rangeKey));
       const changedKeys: K[] = [];
 
@@ -36,7 +37,6 @@ export const useMultipleSelect = <T, K>(getKey: (item: T, index: number, array: 
 
       return changedKeys;
     },
-    [prevSelectedIndex],
   );
 
   return [multipleSelect, setPrevSelectedIndex] as const;

@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Zobraziť',
     hide: 'Skryť',
     sortable: 'zoradiť',
+    clear: 'Vymazať',
   },
   Table: {
     filterTitle: 'Filter',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Zoradiť',
     expand: 'Rozbaliť riadok',
     collapse: 'Zbaliť riadok',
+    expandAll: 'Rozbaliť všetky riadky',
+    collapseAll: 'Zbaliť všetky riadky',
     triggerDesc: 'Kliknutím zoradíš zostupne',
     triggerAsc: 'Kliknutím zoradíš vzostupne',
     cancelSort: 'Kliknutím zrušíš zoradenie',
@@ -92,6 +95,9 @@ const localeValues: Locale = {
     copied: 'Skopírované',
     expand: 'Zväčšiť',
     collapse: 'kolaps',
+  },
+  Breadcrumb: {
+    label: 'Omrvinková navigácia',
   },
   Carousel: {
     prevSlide: 'Predchádzajúca snímka',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparentné',
     singleColor: 'Jednofarebné',
     gradientColor: 'Farba prechodu',
+  },
+  Input: {
+    otpCell: 'Znak ${index} z ${total}',
   },
 };
 

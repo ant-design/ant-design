@@ -36,7 +36,10 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
         width: tableExpandColumnWidth,
       },
 
-      [`${componentCls}-row-expand-icon-cell`]: {
+      [`
+        ${componentCls}-thead > tr > ${componentCls}-row-expand-icon-cell,
+        ${componentCls}-row-expand-icon-cell
+      `]: {
         textAlign: 'center',
 
         [`${componentCls}-row-expand-icon`]: {
@@ -73,6 +76,10 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
           background: 'currentcolor',
           transition: `transform ${motionDurationSlow} ease-out`,
           content: '""',
+
+          '@media (forced-colors: active)': {
+            background: 'ButtonText',
+          },
         },
 
         '&::before': {
@@ -110,7 +117,10 @@ const genExpandStyle: GenerateStyle<TableToken, CSSObject> = (token) => {
         },
       },
 
-      [`${componentCls}-row-indent + ${componentCls}-row-expand-icon`]: {
+      [`
+        ${componentCls}-row-indent + ${componentCls}-row-expand-icon,
+        ${componentCls}-thead ${componentCls}-cell-with-append > ${componentCls}-row-expand-icon
+      `]: {
         marginTop: expandIconMarginTop,
         marginInlineEnd: paddingXS,
       },

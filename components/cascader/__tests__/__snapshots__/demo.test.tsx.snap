@@ -16,7 +16,7 @@ exports[`renders components/cascader/demo/basic.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -29,6 +29,7 @@ exports[`renders components/cascader/demo/basic.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -65,7 +66,7 @@ exports[`renders components/cascader/demo/change-on-select.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -78,6 +79,7 @@ exports[`renders components/cascader/demo/change-on-select.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -116,7 +118,7 @@ exports[`renders components/cascader/demo/component-token.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -129,6 +131,7 @@ exports[`renders components/cascader/demo/component-token.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -167,7 +170,7 @@ exports[`renders components/cascader/demo/custom-dropdown.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -180,6 +183,7 @@ exports[`renders components/cascader/demo/custom-dropdown.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -233,7 +237,7 @@ exports[`renders components/cascader/demo/custom-render.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -246,6 +250,7 @@ exports[`renders components/cascader/demo/custom-render.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -317,7 +322,7 @@ exports[`renders components/cascader/demo/default-value.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -330,6 +335,7 @@ exports[`renders components/cascader/demo/default-value.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -392,7 +398,7 @@ exports[`renders components/cascader/demo/disabled-option.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -405,6 +411,7 @@ exports[`renders components/cascader/demo/disabled-option.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -535,7 +542,7 @@ exports[`renders components/cascader/demo/fields-name.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -548,6 +555,7 @@ exports[`renders components/cascader/demo/fields-name.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -584,7 +592,7 @@ exports[`renders components/cascader/demo/hover.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -597,6 +605,7 @@ exports[`renders components/cascader/demo/hover.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -633,7 +642,7 @@ exports[`renders components/cascader/demo/lazy.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       readonly=""
@@ -646,6 +655,7 @@ exports[`renders components/cascader/demo/lazy.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -692,7 +702,7 @@ exports[`renders components/cascader/demo/multiple.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -706,6 +716,7 @@ exports[`renders components/cascader/demo/multiple.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -748,12 +759,12 @@ exports[`renders components/cascader/demo/panel.tsx correctly 1`] = `
       <span
         class="ant-switch-inner-checked"
       >
-        Enabled
+        Disabled
       </span>
       <span
         class="ant-switch-inner-unchecked"
       >
-        Disabled
+        Enabled
       </span>
     </span>
   </button>
@@ -1097,7 +1108,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1110,6 +1121,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1153,7 +1165,7 @@ exports[`renders components/cascader/demo/render-panel.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1166,6 +1178,7 @@ exports[`renders components/cascader/demo/render-panel.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1205,7 +1218,7 @@ exports[`renders components/cascader/demo/search.tsx correctly 1`] = `
       aria-autocomplete="list"
       aria-expanded="false"
       aria-haspopup="listbox"
-      autocomplete="new-password"
+      autocomplete="off"
       class="ant-select-input"
       id="test-id"
       role="combobox"
@@ -1217,6 +1230,7 @@ exports[`renders components/cascader/demo/search.tsx correctly 1`] = `
     class="ant-select-suffix"
   >
     <span
+      aria-hidden="true"
       aria-label="down"
       class="anticon anticon-down"
       role="img"
@@ -1272,7 +1286,7 @@ Array [
           aria-autocomplete="list"
           aria-expanded="false"
           aria-haspopup="listbox"
-          autocomplete="new-password"
+          autocomplete="off"
           class="ant-select-input"
           id="test-id"
           readonly=""
@@ -1286,6 +1300,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1365,7 +1380,7 @@ Array [
           aria-autocomplete="list"
           aria-expanded="false"
           aria-haspopup="listbox"
-          autocomplete="new-password"
+          autocomplete="off"
           class="ant-select-input"
           id="test-id"
           readonly=""
@@ -1379,6 +1394,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1443,7 +1459,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1456,6 +1472,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1491,7 +1508,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1504,6 +1521,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1539,7 +1557,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1552,6 +1570,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1599,7 +1618,7 @@ exports[`renders components/cascader/demo/status.tsx correctly 1`] = `
           aria-autocomplete="list"
           aria-expanded="false"
           aria-haspopup="listbox"
-          autocomplete="new-password"
+          autocomplete="off"
           class="ant-select-input"
           id="test-id"
           readonly=""
@@ -1612,6 +1631,7 @@ exports[`renders components/cascader/demo/status.tsx correctly 1`] = `
         class="ant-select-suffix"
       >
         <span
+          aria-hidden="true"
           aria-label="down"
           class="anticon anticon-down"
           role="img"
@@ -1660,7 +1680,7 @@ exports[`renders components/cascader/demo/status.tsx correctly 1`] = `
             aria-autocomplete="list"
             aria-expanded="false"
             aria-haspopup="listbox"
-            autocomplete="new-password"
+            autocomplete="off"
             class="ant-select-input"
             id="test-id"
             readonly=""
@@ -1674,6 +1694,7 @@ exports[`renders components/cascader/demo/status.tsx correctly 1`] = `
         class="ant-select-suffix"
       >
         <span
+          aria-hidden="true"
           aria-label="down"
           class="anticon anticon-down"
           role="img"
@@ -1723,7 +1744,7 @@ exports[`renders components/cascader/demo/style-class.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1737,6 +1758,7 @@ exports[`renders components/cascader/demo/style-class.tsx correctly 1`] = `
       style="color:#ccc"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1778,7 +1800,7 @@ exports[`renders components/cascader/demo/style-class.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1792,6 +1814,7 @@ exports[`renders components/cascader/demo/style-class.tsx correctly 1`] = `
       style="color:#1890ff"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1832,7 +1855,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1882,7 +1905,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1914,7 +1937,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1927,6 +1950,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -1964,7 +1988,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -1977,6 +2001,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -2037,7 +2062,7 @@ Array [
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -2050,6 +2075,7 @@ Array [
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -2092,7 +2118,7 @@ exports[`renders components/cascader/demo/variant.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -2105,6 +2131,7 @@ exports[`renders components/cascader/demo/variant.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -2140,7 +2167,7 @@ exports[`renders components/cascader/demo/variant.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -2153,6 +2180,7 @@ exports[`renders components/cascader/demo/variant.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -2188,7 +2216,7 @@ exports[`renders components/cascader/demo/variant.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -2201,6 +2229,7 @@ exports[`renders components/cascader/demo/variant.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"
@@ -2236,7 +2265,7 @@ exports[`renders components/cascader/demo/variant.tsx correctly 1`] = `
         aria-autocomplete="list"
         aria-expanded="false"
         aria-haspopup="listbox"
-        autocomplete="new-password"
+        autocomplete="off"
         class="ant-select-input"
         id="test-id"
         readonly=""
@@ -2249,6 +2278,7 @@ exports[`renders components/cascader/demo/variant.tsx correctly 1`] = `
       class="ant-select-suffix"
     >
       <span
+        aria-hidden="true"
         aria-label="down"
         class="anticon anticon-down"
         role="img"

@@ -19,12 +19,15 @@ const localeValues: Locale = {
     show: 'Weergeven',
     hide: 'Verbergen',
     sortable: 'sorteerbaar',
+    clear: 'Wissen',
   },
   Table: {
     cancelSort: 'Klik om sortering te annuleren',
     collapse: 'Rij inklappen',
+    collapseAll: 'Alle rijen inklappen',
     emptyText: 'Geen data',
     expand: 'Rij uitklappen',
+    expandAll: 'Alle rijen uitklappen',
     filterConfirm: 'OK',
     filterEmptyText: 'Geen filters',
     filterReset: 'Reset',
@@ -93,6 +96,9 @@ const localeValues: Locale = {
     expand: 'Uitklappen',
     collapse: 'Samenvouwen',
   },
+  Breadcrumb: {
+    label: 'Kruimelpad',
+  },
   Carousel: {
     prevSlide: 'Vorige dia',
     nextSlide: 'Volgende dia',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparant',
     singleColor: 'Enkele kleur',
     gradientColor: 'Kleurverloop',
+  },
+  Input: {
+    otpCell: 'Teken ${index} van ${total}',
   },
 };
 

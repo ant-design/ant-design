@@ -38,12 +38,12 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| active | Show animation effect | boolean | false |  | × |
-| avatar | Show avatar placeholder | boolean \| [SkeletonAvatar](#skeletonavatar) | false |  | × |
-| loading | Display the skeleton when true | boolean | - |  | × |
-| paragraph | Show paragraph placeholder | boolean \| [SkeletonParagraphProps](#skeletonparagraphprops) | true |  | × |
-| round | Show paragraph and title radius when true | boolean | false |  | × |
-| title | Show title placeholder | boolean \| [SkeletonTitleProps](#skeletontitleprops) | true |  | × |
+| active | Show animation effect | boolean | false |  | - |
+| avatar | Show avatar placeholder | boolean \| [SkeletonAvatar](#skeletonavatar) | false |  | - |
+| loading | Display the skeleton when true | boolean | - |  | - |
+| paragraph | Show paragraph placeholder | boolean \| [SkeletonParagraphProps](#skeletonparagraphprops) | true |  | - |
+| round | Show paragraph and title radius when true | boolean | false |  | - |
+| title | Show title placeholder | boolean \| [SkeletonTitleProps](#skeletontitleprops) | true |  | - |
 
 #### SkeletonTitleProps
 
@@ -77,10 +77,11 @@ Common props ref：[Common props](/docs/react/common-props)
 
 ### Skeleton.Input
 
-| Property | Description           | Type                           | Default  |
-| -------- | --------------------- | ------------------------------ | -------- |
-| active   | Show animation effect | boolean                        | false    |
-| size     | Set the size of input | `large` \| `medium` \| `small` | `medium` |
+| Property | Description | Type | Default |
+| --- | --- | --- | --- |
+| active | Show animation effect | boolean | false |
+| block | Option to fit input width to its parent width | boolean | false |
+| size | Set the size of input | `large` \| `medium` \| `small` | `medium` |
 
 ## Semantic DOM
 

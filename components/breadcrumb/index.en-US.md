@@ -38,9 +38,9 @@ Common props ref：[Common props](/docs/react/common-props)
 | --- | --- | --- | --- | --- | --- |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |
 | dropdownIcon | Custom dropdown icon | ReactNode | `<DownOutlined />` | 6.2.0 | 6.2.0 |
-| items | The routing stack information of router (>=5.3.0 recommended, use `Breadcrumb.Item` children for older versions) | [ItemType\[\]](#itemtype) | - | 5.3.0 | × |
-| itemRender | Custom item renderer, work with react-router, see [example](#use-with-browserhistory) | (route, params, routes, paths) => ReactNode | - |  | × |
-| params | Routing parameters | object | - |  | × |
+| items | The routing stack information of router (>=5.3.0 recommended, use `Breadcrumb.Item` children for older versions) | [ItemType\[\]](#itemtype) | - | 5.3.0 | - |
+| itemRender | Custom item renderer, work with react-router, see [example](#use-with-browserhistory) | (route, params, routes, paths) => ReactNode | - |  | - |
+| params | Routing parameters | object | - |  | - |
 | separator | Custom separator | ReactNode | `/` |  | 6.0.0 |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |
 
@@ -73,6 +73,10 @@ const item = {
 | --------- | ----------------- | ----------- | ------- | ------- |
 | type      | Mark as separator | `separator` |         | 5.3.0   |
 | separator | Custom separator  | ReactNode   | `/`     | 5.3.0   |
+
+### Accessibility
+
+The root `nav` is labelled with the `Breadcrumb.label` text of the current locale (override it with `aria-label` or `aria-labelledby`). When `items` are rendered by default, the last item gets `aria-current="page"` unless another item already sets `aria-current`; set `aria-current` on the last item to change or remove it. With `itemRender`, set `aria-current` in your own markup.
 
 ### Use with browserHistory
 
@@ -114,7 +118,7 @@ function itemRender(currentRoute, params, items, paths) {
   const isLast = currentRoute?.path === items[items.length - 1]?.path;
 
   return isLast ? (
-    <span>{currentRoute.title}</span>
+    <span aria-current="page">{currentRoute.title}</span>
   ) : (
     <Link to={`/${paths.join('/')}`}>{currentRoute.title}</Link>
   );

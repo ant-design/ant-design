@@ -8,7 +8,7 @@ import type { BasicDataNode, DataNode, EventDataNode } from '@rc-component/tree'
 import { useControlledState } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import type { AntdTreeNodeAttribute, TreeProps } from './Tree';
 import Tree from './Tree';
 import { calcRangeKeys, convertDirectoryKeysToNodes } from './utils/dictUtil';
@@ -59,7 +59,7 @@ const DirectoryTree = React.forwardRef<RcTree, DirectoryTreeProps>((oriProps, re
 
     // Expanded keys
     if (defaultExpandAll) {
-      initExpandedKeys = Object.keys(keyEntities);
+      initExpandedKeys = Object.values(keyEntities).map(({ key }) => key);
     } else if (defaultExpandParent) {
       initExpandedKeys = conductExpandParent(mergedExpandedKeys, keyEntities);
     } else {

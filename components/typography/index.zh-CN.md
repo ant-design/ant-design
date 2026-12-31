@@ -40,65 +40,65 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LT2jR41Uj2EAAA
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| actions | 配置操作栏 | [actions](#actions) | - | 6.4.0 | × |
+| actions | 配置操作栏 | [actions](#actions) | - | 6.4.0 | - |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.4.0 | 6.4.0 |
-| code | 添加代码样式 | boolean | false |  | × |
-| copyable | 是否可拷贝，为对象时可进行各种自定义 | boolean \| [copyable](#copyable) | false |  | × |
-| delete | 添加删除线样式 | boolean | false |  | × |
-| disabled | 禁用文本 | boolean | false |  | × |
-| editable | 是否可编辑，为对象时可对编辑进行控制 | boolean \| [editable](#editable) | false |  | × |
-| ellipsis | 自动溢出省略，为对象时不能设置省略行数、是否可展开、onExpand 展开事件。不同于 Typography.Paragraph，Text 组件自身不带 100% 宽度样式，因而默认情况下初次缩略后宽度便不再变化。如果需要自适应宽度，请手动配置宽度样式 | boolean \| [Omit<ellipsis, 'expandable' \| 'rows' \| 'onExpand'>](#ellipsis) | false |  | × |
-| italic | 是否斜体 | boolean | false | 4.16.0 | × |
-| keyboard | 添加键盘样式 | boolean | false | 4.3.0 | × |
-| mark | 添加标记样式 | boolean | false |  | × |
-| shimmer | 展示闪烁文字效果，为对象时可进行配置 | boolean \| [shimmer](#shimmer) | false | 6.7.0 | × |
-| strong | 是否加粗 | boolean | false |  | × |
+| code | 添加代码样式 | boolean | false |  | - |
+| copyable | 是否可拷贝，为对象时可进行各种自定义 | boolean \| [copyable](#copyable) | false |  | - |
+| delete | 添加删除线样式 | boolean | false |  | - |
+| disabled | 禁用文本 | boolean | false |  | - |
+| editable | 是否可编辑，为对象时可对编辑进行控制 | boolean \| [editable](#editable) | false |  | - |
+| ellipsis | 自动溢出省略，为对象时不能设置省略行数、是否可展开、onExpand 展开事件。不同于 Typography.Paragraph，Text 组件自身不带 100% 宽度样式，因而默认情况下初次缩略后宽度便不再变化。如果需要自适应宽度，请手动配置宽度样式 | boolean \| [Omit<ellipsis, 'expandable' \| 'rows' \| 'onExpand'>](#ellipsis) | false |  | - |
+| italic | 是否斜体 | boolean | false | 4.16.0 | - |
+| keyboard | 添加键盘样式 | boolean | false | 4.3.0 | - |
+| mark | 添加标记样式 | boolean | false |  | - |
+| shimmer | 展示闪烁文字效果，为对象时可进行配置 | boolean \| [shimmer](#shimmer) | false | 6.7.0 | - |
+| strong | 是否加粗 | boolean | false |  | - |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.4.0 | 6.4.0 |
-| type | 文本类型 | `secondary` \| `success` \| `warning` \| `danger` | - | success: 4.6.0 | × |
-| underline | 添加下划线样式 | boolean | false |  | × |
-| onClick | 点击 Text 时的回调 | (event) => void | - |  | × |
+| type | 文本类型 | `secondary` \| `success` \| `warning` \| `danger` | - | success: 4.6.0 | - |
+| underline | 添加下划线样式 | boolean | false |  | - |
+| onClick | 点击 Text 时的回调 | (event) => void | - |  | - |
 
 ### Typography.Title
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| actions | 配置操作栏 | [actions](#actions) | - | 6.4.0 | × |
+| actions | 配置操作栏 | [actions](#actions) | - | 6.4.0 | - |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.4.0 | 6.4.0 |
-| code | 添加代码样式 | boolean | false |  | × |
-| copyable | 是否可拷贝，为对象时可进行各种自定义 | boolean \| [copyable](#copyable) | false |  | × |
-| delete | 添加删除线样式 | boolean | false |  | × |
-| disabled | 禁用文本 | boolean | false |  | × |
-| editable | 是否可编辑，为对象时可对编辑进行控制 | boolean \| [editable](#editable) | false |  | × |
-| ellipsis | 自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等 | boolean \| [ellipsis](#ellipsis) | false |  | × |
-| italic | 是否斜体 | boolean | false | 4.16.0 | × |
-| level | 重要程度，相当于 `h1`、`h2`、`h3`、`h4`、`h5` | number: 1, 2, 3, 4, 5 | 1 | 5: 4.6.0 | × |
-| mark | 添加标记样式 | boolean | false |  | × |
-| shimmer | 展示闪烁文字效果，为对象时可进行配置 | boolean \| [shimmer](#shimmer) | false | 6.7.0 | × |
+| code | 添加代码样式 | boolean | false |  | - |
+| copyable | 是否可拷贝，为对象时可进行各种自定义 | boolean \| [copyable](#copyable) | false |  | - |
+| delete | 添加删除线样式 | boolean | false |  | - |
+| disabled | 禁用文本 | boolean | false |  | - |
+| editable | 是否可编辑，为对象时可对编辑进行控制 | boolean \| [editable](#editable) | false |  | - |
+| ellipsis | 自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等 | boolean \| [ellipsis](#ellipsis) | false |  | - |
+| italic | 是否斜体 | boolean | false | 4.16.0 | - |
+| level | 重要程度，相当于 `h1`、`h2`、`h3`、`h4`、`h5` | number: 1, 2, 3, 4, 5 | 1 | 5: 4.6.0 | - |
+| mark | 添加标记样式 | boolean | false |  | - |
+| shimmer | 展示闪烁文字效果，为对象时可进行配置 | boolean \| [shimmer](#shimmer) | false | 6.7.0 | - |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.4.0 | 6.4.0 |
-| type | 文本类型 | `secondary` \| `success` \| `warning` \| `danger` | - | success: 4.6.0 | × |
-| underline | 添加下划线样式 | boolean | false |  | × |
-| onClick | 点击 Title 时的回调 | (event) => void | - |  | × |
+| type | 文本类型 | `secondary` \| `success` \| `warning` \| `danger` | - | success: 4.6.0 | - |
+| underline | 添加下划线样式 | boolean | false |  | - |
+| onClick | 点击 Title 时的回调 | (event) => void | - |  | - |
 
 ### Typography.Paragraph
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| actions | 配置操作栏 | [actions](#actions) | - | 6.4.0 | × |
+| actions | 配置操作栏 | [actions](#actions) | - | 6.4.0 | - |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.4.0 | 6.4.0 |
-| code | 添加代码样式 | boolean | false |  | × |
-| copyable | 是否可拷贝，为对象时可进行各种自定义 | boolean \| [copyable](#copyable) | false |  | × |
-| delete | 添加删除线样式 | boolean | false |  | × |
-| disabled | 禁用文本 | boolean | false |  | × |
-| editable | 是否可编辑，为对象时可对编辑进行控制 | boolean \| [editable](#editable) | false |  | × |
-| ellipsis | 自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等 | boolean \| [ellipsis](#ellipsis) | false |  | × |
-| italic | 是否斜体 | boolean | false | 4.16.0 | × |
-| mark | 添加标记样式 | boolean | false |  | × |
-| shimmer | 展示闪烁文字效果，为对象时可进行配置 | boolean \| [shimmer](#shimmer) | false | 6.7.0 | × |
-| strong | 是否加粗 | boolean | false |  | × |
+| code | 添加代码样式 | boolean | false |  | - |
+| copyable | 是否可拷贝，为对象时可进行各种自定义 | boolean \| [copyable](#copyable) | false |  | - |
+| delete | 添加删除线样式 | boolean | false |  | - |
+| disabled | 禁用文本 | boolean | false |  | - |
+| editable | 是否可编辑，为对象时可对编辑进行控制 | boolean \| [editable](#editable) | false |  | - |
+| ellipsis | 自动溢出省略，为对象时可设置省略行数、是否可展开、添加后缀等 | boolean \| [ellipsis](#ellipsis) | false |  | - |
+| italic | 是否斜体 | boolean | false | 4.16.0 | - |
+| mark | 添加标记样式 | boolean | false |  | - |
+| shimmer | 展示闪烁文字效果，为对象时可进行配置 | boolean \| [shimmer](#shimmer) | false | 6.7.0 | - |
+| strong | 是否加粗 | boolean | false |  | - |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.4.0 | 6.4.0 |
-| type | 文本类型 | `secondary` \| `success` \| `warning` \| `danger` | - | success: 4.6.0 | × |
-| underline | 添加下划线样式 | boolean | false |  | × |
-| onClick | 点击 Paragraph 时的回调 | (event) => void | - |  | × |
+| type | 文本类型 | `secondary` \| `success` \| `warning` \| `danger` | - | success: 4.6.0 | - |
+| underline | 添加下划线样式 | boolean | false |  | - |
+| onClick | 点击 Paragraph 时的回调 | (event) => void | - |  | - |
 
 ### actions
 
@@ -150,7 +150,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LT2jR41Uj2EAAA
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 |
 | --- | --- | --- | --- | --- |
-| autoSize | 自动 resize 文本域 | boolean \| { minRows: number, maxRows: number } | - | 4.4.0 |
+| autoSize | 自动 resize 文本域 | boolean \| { minRows: number, maxRows: number } | true | 4.4.0 |
 | editing | 控制是否是编辑中状态 | boolean | false |  |
 | enterIcon | 在编辑段中自定义"enter"图标（传递"null"将删除图标） | ReactNode | `<EnterOutlined />` | 4.17.0 |
 | icon | 自定义编辑图标 | ReactNode | &lt;EditOutlined /> | 4.6.0 |
@@ -168,20 +168,20 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LT2jR41Uj2EAAA
 
 ```tsx
 interface EllipsisConfig {
-  rows: number;
+  rows?: number;
   /** `5.16.0` 新增 `collapsible` */
-  expandable: boolean | 'collapsible';
-  suffix: string;
+  expandable?: boolean | 'collapsible';
+  suffix?: string;
   /** `5.16.0` 新增渲染函数 */
-  symbol: ReactNode | ((expanded: boolean) => ReactNode);
-  tooltip: ReactNode | TooltipProps;
+  symbol?: ReactNode | ((expanded: boolean) => ReactNode);
+  tooltip?: ReactNode | TooltipProps;
   /** `5.16.0` 新增 */
-  defaultExpanded: boolean;
+  defaultExpanded?: boolean;
   /** `5.16.0` 新增 */
-  expanded: boolean;
+  expanded?: boolean;
   /** `5.16.0` 新增 `info` */
-  onExpand: (event: MouseEvent, info: { expanded: boolean }) => void;
-  onEllipsis: (ellipsis: boolean) => void;
+  onExpand?: (event: React.MouseEvent<HTMLElement, MouseEvent>, info: { expanded: boolean }) => void;
+  onEllipsis?: (ellipsis: boolean) => void;
 }
 ```
 
@@ -190,7 +190,7 @@ interface EllipsisConfig {
 | defaultExpanded | 默认展开或收起 | boolean |  | 5.16.0 |
 | expandable | 是否可展开 | boolean \| 'collapsible' | - | `collapsible`: 5.16.0 |
 | expanded | 展开或收起 | boolean |  | 5.16.0 |
-| rows | 最多显示的行数 | number | - |  |
+| rows | 最多显示的行数 | number | 1 |  |
 | suffix | 自定义省略内容后缀 | string | - |  |
 | symbol | 自定义展开描述文案 | ReactNode \| ((expanded: boolean) => ReactNode) | `展开` `收起` |  |
 | tooltip | 省略时，展示提示信息 | ReactNode \| [TooltipProps](/components/tooltip/#api) | - | 4.11.0 |

@@ -67,12 +67,38 @@ describe('Input.Search', () => {
 
       fireEvent.click(button);
       expect(onButtonClick).toHaveBeenCalledTimes(1);
+      expect(onSearch).toHaveBeenCalledTimes(1);
+      expect(onButtonClick.mock.invocationCallOrder[0]).toBeLessThan(
+        onSearch.mock.invocationCallOrder[0],
+      );
       expect(onSearch).toHaveBeenCalledWith('search text', expect.anything(), { source: 'input' });
     },
   );
 
+  it.each<[SearchProps['enterButtonProps'], string, string]>([
+    [{ type: 'dashed' }, 'default', 'dashed'],
+    [{ danger: true }, 'dangerous', 'outlined'],
+    [{ type: 'primary', danger: true }, 'dangerous', 'solid'],
+    [{ type: 'text', color: 'green' }, 'default', 'text'],
+    [{ danger: true, variant: 'filled' }, 'dangerous', 'outlined'],
+    [{ type: 'dashed', danger: true, color: 'green', variant: 'filled' }, 'green', 'filled'],
+  ])('should respect Button style priority for %j', (enterButtonProps, color, variant) => {
+    const { getByRole } = render(<Search enterButton enterButtonProps={enterButtonProps} />);
+    expect(getByRole('button')).toHaveClass(`ant-btn-color-${color}`, `ant-btn-variant-${variant}`);
+  });
+
+  it.each<[SearchProps, string, string]>([
+    [{}, 'default', 'outlined'],
+    [{ enterButton: true }, 'primary', 'solid'],
+    [{ enterButton: 'Search', variant: 'filled' }, 'primary', 'text'],
+    [{ enterButton: true, enterButtonProps: { danger: false } }, 'primary', 'solid'],
+  ])('should preserve the generated button appearance for %j', (props, color, variant) => {
+    const { getByRole } = render(<Search {...props} />);
+    expect(getByRole('button')).toHaveClass(`ant-btn-color-${color}`, `ant-btn-variant-${variant}`);
+  });
+
   it('should preserve input focus while calling the generated button mouse handler', () => {
-    const onMouseDown = jest.fn();
+    const onMouseDown = jest.fn((event: React.MouseEvent) => event.defaultPrevented);
     const { getByRole } = render(<Search enterButtonProps={{ onMouseDown }} />);
     const input = getByRole('searchbox');
     input.focus();
@@ -80,7 +106,19 @@ describe('Input.Search', () => {
     expect(fireEvent.mouseDown(getByRole('button'))).toBe(false);
     expect(input).toHaveFocus();
     expect(onMouseDown).toHaveBeenCalledTimes(1);
-    expect(onMouseDown.mock.calls[0][0].defaultPrevented).toBe(true);
+    expect(onMouseDown).toHaveReturnedWith(true);
+  });
+
+  it('should respect the disabled context and its Search override for the generated button', () => {
+    const { getByRole, rerender } = render(<Search enterButtonProps={{ disabled: false }} />, {
+      wrapper: ({ children }) => <ConfigProvider componentDisabled>{children}</ConfigProvider>,
+    });
+
+    expect(getByRole('button')).toBeDisabled();
+
+    rerender(<Search disabled={false} />);
+    expect(getByRole('searchbox')).toBeEnabled();
+    expect(getByRole('button')).toBeEnabled();
   });
 
   it.each(['disabled', 'loading'] as const)(
@@ -464,6 +502,13 @@ describe('Input.Search', () => {
   // https://github.com/ant-design/ant-design/issues/27258
   it('Search with allowClear should have one className only', () => {
     const { container } = render(<Search allowClear className="bamboo" />);
+    expect(container.querySelectorAll('.bamboo')).toHaveLength(1);
+    expect(container.querySelector('.ant-input-search')).toHaveClass('bamboo');
+    expect(container.querySelector('.ant-input-affix-wrapper')).not.toHaveClass('bamboo');
+  });
+
+  it('Search with allowClear should have one rootClassName only', () => {
+    const { container } = render(<Search allowClear rootClassName="bamboo" />);
     expect(container.querySelectorAll('.bamboo')).toHaveLength(1);
     expect(container.querySelector('.ant-input-search')).toHaveClass('bamboo');
     expect(container.querySelector('.ant-input-affix-wrapper')).not.toHaveClass('bamboo');

@@ -34,6 +34,38 @@ describe('Upload accessibility', () => {
     expect(onFocus).toHaveBeenCalledTimes(1);
   });
 
+  it('does not make a file without a preview focusable', () => {
+    render(
+      <Upload
+        defaultFileList={[{ uid: 'report', name: 'report.txt', status: 'done' }]}
+        showUploadList={{ showRemoveIcon: false }}
+      />,
+    );
+
+    const fileName = screen.getByText('report.txt');
+    expect(fileName).not.toHaveAttribute('role');
+    expect(fileName).not.toHaveAttribute('tabindex');
+  });
+
+  it.each(['Enter', ' '])('previews a file only once while holding %s', (key) => {
+    const onPreview = jest.fn();
+    render(
+      <Upload
+        defaultFileList={[{ uid: 'report', name: 'report.txt', status: 'done' }]}
+        onPreview={onPreview}
+      />,
+    );
+
+    const fileName = screen.getByRole('button', { name: 'report.txt' });
+    fireEvent.keyDown(fileName, { key });
+    expect(fireEvent.keyDown(fileName, { key, repeat: true })).toBe(false);
+    expect(onPreview).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyUp(fileName, { key });
+    fireEvent.keyDown(fileName, { key });
+    expect(onPreview).toHaveBeenCalledTimes(2);
+  });
+
   it('uses the merged locale for default file actions', () => {
     render(
       <Upload

@@ -1,6 +1,7 @@
 import React from 'react';
 import { spyElementPrototypes } from '@rc-component/util';
 
+import Typography from '..';
 import {
   act,
   fireEvent,
@@ -541,6 +542,16 @@ describe('Typography.Ellipsis', () => {
       });
     });
 
+    it('shows an array of nodes as the ellipsis tooltip', async () => {
+      const tooltip = [<strong key="label">Status</strong>, ' ready'];
+      const { getByText, findByRole } = render(
+        <Typography.Paragraph ellipsis={{ tooltip }}>{fullStr}</Typography.Paragraph>,
+      );
+
+      fireEvent.mouseEnter(getByText(fullStr));
+      expect(await findByRole('tooltip')).toHaveTextContent('Status ready');
+    });
+
     describe('precision', () => {
       // https://github.com/ant-design/ant-design/issues/50143
       it('should show', async () => {
@@ -571,6 +582,32 @@ describe('Typography.Ellipsis', () => {
 
         expect(baseElement.querySelector('.ant-tooltip-open')).toBeFalsy();
       });
+
+      // https://github.com/ant-design/ant-design/issues/59488
+      it('should not show for subpixel measurement differences', async () => {
+        containerRect.right = 1011.09377;
+        measureRect.left = 1011.09381;
+
+        const { container, baseElement } = await getWrapper({ title: true });
+        fireEvent.mouseEnter(container.firstChild!);
+
+        await waitFakeTimer();
+
+        expect(baseElement.querySelector('.ant-tooltip-open')).toBeFalsy();
+      });
+
+      it('should not show for subpixel left-edge measurement differences', async () => {
+        containerRect.left = 100;
+        containerRect.right = 200;
+        measureRect.left = 99.99996;
+
+        const { container, baseElement } = await getWrapper({ title: true });
+        fireEvent.mouseEnter(container.firstChild!);
+
+        await waitFakeTimer();
+
+        expect(baseElement.querySelector('.ant-tooltip-open')).toBeFalsy();
+      });
     });
   });
 
@@ -588,6 +625,22 @@ describe('Typography.Ellipsis', () => {
     expect(tooltipWrapper.querySelector('.ant-typography')?.getAttribute('aria-label')).toBe(
       'little',
     );
+  });
+
+  it('js ellipsis should update aria-label with children', () => {
+    const { container, rerender } = render(
+      <Base component="p" ellipsis={{ expandable: true }}>
+        bamboo
+      </Base>,
+    );
+    expect(container.querySelector('.ant-typography')).toHaveAttribute('aria-label', 'bamboo');
+
+    rerender(
+      <Base component="p" ellipsis={{ expandable: true }}>
+        little
+      </Base>,
+    );
+    expect(container.querySelector('.ant-typography')).toHaveAttribute('aria-label', 'little');
   });
 
   it('should display tooltip if line clamp', async () => {

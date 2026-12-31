@@ -117,9 +117,8 @@ export interface ShimmerConfig {
   duration?: number | [motionTime: number, waitTime: number];
 }
 
-export interface BlockProps<
-  C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements,
-> extends TypographyProps<C> {
+export interface BlockProps<C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements>
+  extends TypographyProps<C> {
   /**
    * @since 6.4.0
    */
@@ -200,6 +199,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     actions,
     component,
     title,
+    onClick,
     onMouseEnter,
     onMouseLeave,
     ...restProps
@@ -208,6 +208,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   const typographyRef = React.useRef<HTMLElement>(null);
   const editIconRef = React.useRef<HTMLButtonElement>(null);
+  const editClickEventRef = React.useRef<React.MouseEvent | null>(null);
 
   const [mergedClassNames, mergedStyles, prefixCls, direction, rootPrefixCls] =
     useTypographySemantic(customizePrefixCls, classNames, styles, typographyDirection, props);
@@ -238,6 +239,11 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   const onEditClick = (e?: React.MouseEvent<HTMLElement>) => {
     e?.preventDefault();
+    // Mark the event as handled by the edit icon, since the icon may be rendered in a portal
+    // or unmounted by a flushSync in onStart before the root onClick handler runs.
+    if (e) {
+      editClickEventRef.current = e;
+    }
     triggerEdit(true);
   };
 
@@ -414,14 +420,25 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       return undefined;
     }
     return [editConfig.text, children, title, tooltipProps.title].find(isValidText);
-  }, [enableEllipsis, cssEllipsis, title, tooltipProps.title, isMergedEllipsis, editConfig.text]);
+  }, [
+    enableEllipsis,
+    cssEllipsis,
+    children,
+    title,
+    tooltipProps.title,
+    isMergedEllipsis,
+    editConfig.text,
+  ]);
 
   // =========================== Render ===========================
   // >>>>>>>>>>> Editing input
   if (editing) {
+    const childList = toArray(children);
+    const childrenText = childList.every(isValidText) ? childList.join('') : '';
+
     return (
       <Editable
-        value={editConfig.text ?? (typeof children === 'string' ? children : '')}
+        value={editConfig.text ?? childrenText}
         onSave={onEditChange}
         onCancel={onEditCancel}
         onEnd={editConfig.onEnd}
@@ -469,7 +486,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     const { icon, tooltip, tabIndex } = editConfig;
 
     const editTitle = toArray(tooltip)[0] || textLocale?.edit;
-    const ariaLabel = typeof editTitle === 'string' ? editTitle : '';
+    const localeEdit = typeof textLocale?.edit === 'string' ? textLocale.edit : '';
+    const ariaLabel = typeof editTitle === 'string' ? editTitle : localeEdit;
 
     return triggerType.includes('icon') ? (
       <Tooltip key="edit" title={tooltip === false ? '' : editTitle}>
@@ -482,7 +500,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
           aria-label={ariaLabel}
           tabIndex={tabIndex}
         >
-          {icon || <EditOutlined role="button" />}
+          {icon || <EditOutlined />}
         </button>
       </Tooltip>
     ) : null;
@@ -593,7 +611,13 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
             component={component}
             ref={composeRef(resizeRef, typographyRef, ref)}
             direction={direction}
-            onClick={triggerType.includes('text') ? onEditClick : undefined}
+            onClick={(e) => {
+              // Skip if the click event is already marked as handled by the edit icon
+              if (triggerType.includes('text') && editClickEventRef.current !== e) {
+                onEditClick(e);
+              }
+              onClick?.(e);
+            }}
             aria-label={topAriaLabel?.toString()}
             title={title}
             aria-busy={enableShimmer ? !disabled : undefined}

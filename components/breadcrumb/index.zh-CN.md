@@ -39,9 +39,9 @@ demo:
 | --- | --- | --- | --- | --- | --- |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |
 | dropdownIcon | 自定义下拉图标 | ReactNode | `<DownOutlined />` | 6.2.0 | 6.2.0 |
-| items | 路由栈信息（>=5.3.0 推荐使用，旧版请使用 `Breadcrumb.Item` 子组件方式） | [ItemType\[\]](#itemtype) | - | 5.3.0 | × |
-| itemRender | 自定义链接函数，和 react-router 配合使用，详见[示例](#use-with-browserhistory) | (route, params, routes, paths) => ReactNode | - |  | × |
-| params | 路由的参数 | object | - |  | × |
+| items | 路由栈信息（>=5.3.0 推荐使用，旧版请使用 `Breadcrumb.Item` 子组件方式） | [ItemType\[\]](#itemtype) | - | 5.3.0 | - |
+| itemRender | 自定义链接函数，和 react-router 配合使用，详见[示例](#use-with-browserhistory) | (route, params, routes, paths) => ReactNode | - |  | - |
+| params | 路由的参数 | object | - |  | - |
 | separator | 分隔符自定义 | ReactNode | `/` |  | 6.0.0 |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |
 
@@ -74,6 +74,10 @@ const item = {
 | --------- | -------------- | ----------- | ------ | ----- |
 | type      | 标记为分隔符   | `separator` |        | 5.3.0 |
 | separator | 要显示的分隔符 | ReactNode   | `/`    | 5.3.0 |
+
+### 无障碍 {#accessibility}
+
+根节点 `nav` 默认使用当前语言包中的 `Breadcrumb.label` 作为无障碍名称（可通过 `aria-label` 或 `aria-labelledby` 覆盖）。使用 `items` 默认渲染时，若其他项未设置 `aria-current`，最后一项会带有 `aria-current="page"`；可以在最后一项上设置 `aria-current` 来修改或去除。使用 `itemRender` 时，请在自定义节点上自行设置 `aria-current`。
 
 ### 和 browserHistory 配合 {#use-with-browserhistory}
 
@@ -115,7 +119,7 @@ function itemRender(currentRoute, params, items, paths) {
   const isLast = currentRoute?.path === items[items.length - 1]?.path;
 
   return isLast ? (
-    <span>{currentRoute.title}</span>
+    <span aria-current="page">{currentRoute.title}</span>
   ) : (
     <Link to={`/${paths.join('/')}`}>{currentRoute.title}</Link>
   );

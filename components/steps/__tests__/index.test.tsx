@@ -8,7 +8,10 @@ import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, screen, waitFakeTimer } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
+import type { ConfigProviderProps } from '../../config-provider';
+import Form from '../../form';
 import zhTW from '../../locale/zh_TW';
+import Timeline from '../../timeline';
 
 describe('Steps', () => {
   mountTest(Steps);
@@ -22,6 +25,117 @@ describe('Steps', () => {
   afterEach(() => {
     jest.clearAllTimers();
     jest.useRealTimers();
+  });
+
+  it.each<[StepsProps['variant'], StepsProps['variant'], string]>([
+    [undefined, undefined, 'filled'],
+    ['outlined', undefined, 'outlined'],
+    [undefined, 'outlined', 'outlined'],
+    ['outlined', 'filled', 'filled'],
+    ['filled', 'outlined', 'outlined'],
+  ])('config variant %s and prop variant %s render %s', (configVariant, variant, expected) => {
+    const { container } = render(
+      <ConfigProvider steps={{ variant: configVariant }}>
+        <Steps variant={variant} items={[{ title: 'Create a services site' }]} />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-steps')).toHaveClass(`ant-steps-${expected}`);
+  });
+
+  it('passes the configured variant to semantic functions', () => {
+    const { container } = render(
+      <ConfigProvider steps={{ variant: 'outlined' }}>
+        <Steps
+          items={[{ title: 'Create a services site' }]}
+          classNames={({ props }) => ({ root: `custom-${props.variant}` })}
+          styles={({ props }) => ({ root: { opacity: props.variant === 'outlined' ? 0.5 : 1 } })}
+        />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-steps')).toHaveClass('custom-outlined');
+    expect(container.querySelector('.ant-steps')).toHaveStyle({ opacity: 0.5 });
+  });
+
+  it.each<
+    [ConfigProviderProps['variant'], StepsProps['variant'], NonNullable<StepsProps['variant']>]
+  >([
+    ['filled', undefined, 'filled'],
+    ['outlined', undefined, 'outlined'],
+    ['borderless', undefined, 'filled'],
+    ['underlined', undefined, 'filled'],
+    ['filled', 'outlined', 'outlined'],
+    ['outlined', 'filled', 'filled'],
+    ['borderless', 'outlined', 'outlined'],
+  ])('global variant %s and prop variant %s render %s', (globalVariant, variant, expected) => {
+    const { container } = render(
+      <ConfigProvider variant={globalVariant}>
+        <Steps
+          variant={variant}
+          items={[{ title: 'Create a services site' }]}
+          classNames={({ props }) => ({ root: `custom-${props.variant}` })}
+          styles={({ props }) => ({ root: { opacity: props.variant === 'filled' ? 0.5 : 1 } })}
+        />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-steps')).toHaveClass(
+      `ant-steps-${expected}`,
+      `custom-${expected}`,
+    );
+    expect(container.querySelector('.ant-steps')).toHaveStyle({
+      opacity: expected === 'filled' ? 0.5 : 1,
+    });
+  });
+
+  it('prioritizes the component config over the global variant', () => {
+    const { container } = render(
+      <ConfigProvider variant="outlined" steps={{ variant: 'filled' }}>
+        <Steps items={[{ title: 'Create a services site' }]} />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-steps')).toHaveClass('ant-steps-filled');
+  });
+
+  it.each<
+    [
+      ConfigProviderProps['variant'],
+      StepsProps['variant'],
+      StepsProps['variant'],
+      NonNullable<StepsProps['variant']>,
+    ]
+  >([
+    ['filled', 'outlined', undefined, 'filled'],
+    ['outlined', 'filled', undefined, 'outlined'],
+    ['borderless', 'outlined', undefined, 'filled'],
+    ['underlined', 'outlined', undefined, 'filled'],
+    ['filled', 'filled', 'outlined', 'outlined'],
+    ['outlined', 'outlined', 'filled', 'filled'],
+  ])(
+    'Form variant %s, config variant %s and prop variant %s render %s',
+    (formVariant, configVariant, variant, expected) => {
+      const { container } = render(
+        <ConfigProvider variant="outlined" steps={{ variant: configVariant }}>
+          <Form variant={formVariant}>
+            <Steps variant={variant} items={[{ title: 'Create a services site' }]} />
+          </Form>
+        </ConfigProvider>,
+      );
+
+      expect(container.querySelector('.ant-steps')).toHaveClass(`ant-steps-${expected}`);
+    },
+  );
+
+  it('does not change the variant of Timeline', () => {
+    const { container } = render(
+      <ConfigProvider steps={{ variant: 'filled' }}>
+        <Timeline items={[{ content: 'Create a services site' }]} />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-timeline')).toHaveClass('ant-steps-outlined');
   });
 
   it('should hide decorative panel arrows from assistive technology', () => {
@@ -53,6 +167,27 @@ describe('Steps', () => {
     // `aria-valuenow` and friends are only allowed on a widget role.
     expect(svg.getAttribute('role')).toBe('progressbar');
     expect(svg.getAttribute('aria-valuenow')).toBe('60');
+  });
+
+  it('should clamp the progress ring and aria-valuenow while preserving fractional values', () => {
+    const getRing = (percent: number, expected = percent) => {
+      const { container, unmount } = render(
+        <Steps percent={percent} items={[{ title: 'In Progress' }]} />,
+      );
+      const svg = container.querySelector('[role="progressbar"]')!;
+      expect(svg).toHaveAttribute('aria-valuenow', String(expected));
+      const ring = svg.querySelector('circle[stroke-dasharray]')?.getAttribute('stroke-dasharray');
+      expect(ring).toBeTruthy();
+      unmount();
+      return ring;
+    };
+
+    const empty = getRing(0);
+    const full = getRing(100);
+    expect(empty).not.toBe(full);
+    expect(getRing(-20, 0)).toBe(empty);
+    expect(getRing(150, 100)).toBe(full);
+    expect([empty, full]).not.toContain(getRing(33.5));
   });
 
   it('should not give the progressbar a hardcoded English name', () => {
@@ -200,6 +335,17 @@ describe('Steps', () => {
     await waitFakeTimer();
     expect(document.querySelector('.ant-tooltip')).toBeTruthy();
   });
+
+  it.each(['wait', 'process', 'finish', 'error'] as const)(
+    'preserves a zero icon for status %s',
+    (status) => {
+      const { container } = render(<Steps items={[{ title: 'Step', icon: 0, status }]} />);
+
+      expect(container.querySelector('.ant-steps-item')).toHaveClass('ant-steps-item-custom');
+      expect(container.querySelector('.ant-steps-item-icon')).toHaveTextContent('0');
+      expect(container.querySelector('.ant-steps-item-icon-number')).toBeNull();
+    },
+  );
 
   it('iconRender', () => {
     let renderInfo: Parameters<GetProp<StepsProps, 'iconRender'>>[1];

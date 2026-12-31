@@ -37,14 +37,14 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| checked | Specifies whether the checkbox is selected | boolean | false |  | × |
+| checked | Specifies whether the checkbox is selected | boolean | false |  | - |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
-| defaultChecked | Specifies the initial state: whether or not the checkbox is selected | boolean | false |  | × |
-| disabled | If disable checkbox | boolean | false |  | × |
-| indeterminate | The indeterminate checked state of checkbox | boolean | false |  | × |
-| onChange | The callback function that is triggered when the state changes | (e: CheckboxChangeEvent) => void | - |  | × |
-| onBlur | Called when leaving the component | function() | - |  | × |
-| onFocus | Called when entering the component | function() | - |  | × |
+| defaultChecked | Specifies the initial state: whether or not the checkbox is selected | boolean | false |  | - |
+| disabled | If disable checkbox | boolean | false |  | - |
+| indeterminate | The indeterminate checked state of checkbox | boolean | false |  | - |
+| onChange | The callback function that is triggered when the state changes | (e: CheckboxChangeEvent) => void | - |  | - |
+| onBlur | Called when leaving the component | function() | - |  | - |
+| onFocus | Called when entering the component | function() | - |  | - |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 
 #### Checkbox.Group
@@ -52,7 +52,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-group), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-group), string> | - | 6.7.0 |
-| defaultValue | Default selected value | (string \| number)\[] | \[] |  |
+| defaultValue | Default selected value | (string \| number \| boolean)\[] | \[] |  |
 | disabled | If disable all checkboxes | boolean | false |  |
 | name | The `name` property of all `input[type="checkbox"]` children | string | - |  |
 | options | Specifies options | string\[] \| number\[] \| Option\[] | \[] |  |
@@ -67,8 +67,8 @@ Common props ref：[Common props](/docs/react/common-props)
 
 ```typescript
 interface Option {
-  label: string;
-  value: string;
+  label: React.ReactNode;
+  value: string | number | boolean;
   disabled?: boolean;
 }
 ```
@@ -77,11 +77,12 @@ interface Option {
 
 #### Checkbox
 
-| Name          | Description                          | Version |
-| ------------- | ------------------------------------ | ------- |
-| blur()        | Remove focus                         |         |
-| focus()       | Get focus                            |         |
-| nativeElement | Returns the DOM node of the Checkbox | 5.17.3  |
+| Name          | Description                                      | Version |
+| ------------- | ------------------------------------------------ | ------- |
+| blur()        | Remove focus                                     |         |
+| focus()       | Get focus                                        |         |
+| input         | Returns the native input element of the Checkbox |         |
+| nativeElement | Returns the DOM node of the Checkbox             | 5.17.3  |
 
 ## Semantic DOM
 

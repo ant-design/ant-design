@@ -5,12 +5,12 @@ import { clsx } from 'clsx';
 import { useOrientation } from '../_util/hooks';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import { isNumber } from '../_util/is';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import useSize from '../config-provider/hooks/useSize';
 import { FormItemInputContext } from '../form/context';
-import { toNamePathStr } from '../form/hooks/useForm';
+import { toNamePathStr } from '../form/util';
 import { RadioGroupContextProvider } from './context';
 import type {
   RadioChangeEvent,
@@ -88,7 +88,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>((props, ref
         // 此处类型自动推导为 string
         return (
           <Radio
-            key={option.toString()}
+            key={`${typeof option}:${String(option)}`}
             prefixCls={prefixCls}
             disabled={disabled}
             value={option}
@@ -101,7 +101,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>((props, ref
       // 此处类型自动推导为 { label: string value: string }
       return (
         <Radio
-          key={`radio-group-value-options-${option.value}`}
+          key={`radio-group-value-options-${typeof option.value}:${String(option.value)}`}
           prefixCls={prefixCls}
           disabled={option.disabled || disabled}
           value={option.value}

@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Rodyti',
     hide: 'Slėpti',
     sortable: 'rūšiuojami',
+    clear: 'Valyti',
   },
   Table: {
     filterTitle: 'Filtras',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     sortTitle: 'Rikiavimas',
     expand: 'Išskleisti',
     collapse: 'Suskleisti',
+    expandAll: 'Išskleisti visas eilutes',
+    collapseAll: 'Suskleisti visas eilutes',
     triggerDesc: 'Spustelėkite norėdami rūšiuoti mažėjančia tvarka',
     triggerAsc: 'Spustelėkite norėdami rūšiuoti didėjančia tvarka',
     cancelSort: 'Spustelėkite, kad atšauktumėte rūšiavimą',
@@ -92,6 +95,9 @@ const localeValues: Locale = {
     copied: 'Nukopijuota',
     expand: 'Plačiau',
     collapse: 'Sutraukti',
+  },
+  Breadcrumb: {
+    label: 'Naršymo kelias',
   },
   Carousel: {
     prevSlide: 'Ankstesnė skaidrė',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Permatomas',
     singleColor: 'Vieno spalvos',
     gradientColor: 'Gradientas',
+  },
+  Input: {
+    otpCell: 'Simbolis ${index} iš ${total}',
   },
 };
 

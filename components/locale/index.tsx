@@ -59,15 +59,24 @@ export interface Locale {
     refresh?: string;
     scanned?: string;
   };
+  Breadcrumb?: {
+    /** Accessible name of the breadcrumb `nav` landmark */
+    label: string;
+  };
   Carousel?: {
     prevSlide: string;
     nextSlide: string;
+  };
+  Input?: {
+    /** Accessible name of each `Input.OTP` cell, `${index}` and `${total}` are replaced */
+    otpCell?: string;
   };
   ColorPicker?: {
     presetEmpty: string;
     transparent: string;
     singleColor: string;
     gradientColor: string;
+    clear?: string;
   };
 }
 

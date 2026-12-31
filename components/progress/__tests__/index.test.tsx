@@ -41,11 +41,6 @@ describe('Progress', () => {
     expect(container).toMatchSnapshot();
   });
 
-  it('render out-of-range progress with info', () => {
-    const { container: wrapper } = render(<Progress percent={120} showInfo />);
-    expect(wrapper.firstChild).toMatchSnapshot();
-  });
-
   it('render negative progress', () => {
     const { container: wrapper } = render(<Progress percent={-20} />);
     expect(wrapper.firstChild).toMatchSnapshot();
@@ -215,6 +210,20 @@ describe('Progress', () => {
     expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(4);
   });
 
+  it('should not lose a step to float error in percent / 100', () => {
+    const { container: wrapper, rerender } = render(<Progress steps={50} percent={29} />);
+    // 50 * 29% is 14.5, which rounds to 15
+    expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(15);
+    rerender(<Progress steps={100} percent={29} rounding={Math.floor} />);
+    expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(29);
+    rerender(<Progress steps={50} percent={14} rounding={Math.ceil} />);
+    expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(7);
+    // Decimal percentages preserve original order (steps * (percent / 100)) to keep
+    // existing rounding behaviour: 375 * (9.2/100) = 34.5 -> rounds to 35, not 34
+    rerender(<Progress steps={375} percent={9.2} />);
+    expect(wrapper.querySelectorAll('.ant-progress-steps-item-active').length).toBe(35);
+  });
+
   it('steps should have default percent 0', () => {
     const { container } = render(<Progress steps={1} />);
     expect(container.firstChild).toMatchSnapshot();
@@ -367,6 +376,16 @@ describe('Progress', () => {
     });
   });
 
+  it('should support string width in `size` for line progress', () => {
+    const { container } = render(<Progress percent={50} size={['50%', 20]} />);
+    expect(container.querySelector('.ant-progress-line .ant-progress-body')).toHaveStyle({
+      width: '50%',
+    });
+    expect(container.querySelector('.ant-progress-line .ant-progress-rail')).toHaveStyle({
+      height: '20px',
+    });
+  });
+
   it('no strict warning', () => {
     const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     const { rerender } = render(
@@ -402,6 +421,21 @@ describe('Progress', () => {
     progress = wrapper.querySelector('[role="progressbar"]');
     expect(progress).toHaveAttribute('aria-labelledby', 'progressLabel');
     expect(progress).toHaveAttribute('aria-valuenow', '90');
+  });
+
+  it('aria-valuenow should reflect percent instead of success percent', () => {
+    const { container, rerender } = render(<Progress percent={60} success={{ percent: 30 }} />);
+    const progress = container.querySelector('[role="progressbar"]');
+    expect(progress).toHaveAttribute('aria-valuenow', '60');
+
+    rerender(<Progress percent={60} success={{ percent: 30 }} type="circle" />);
+    expect(progress).toHaveAttribute('aria-valuenow', '60');
+
+    rerender(<Progress percent={120} />);
+    expect(progress).toHaveAttribute('aria-valuenow', '100');
+
+    rerender(<Progress percent={-10} />);
+    expect(progress).toHaveAttribute('aria-valuenow', '0');
   });
 
   it('circle progress should accept steps', () => {

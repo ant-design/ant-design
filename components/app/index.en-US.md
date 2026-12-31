@@ -130,9 +130,9 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| component | Config render element, if `false` will not create DOM node | ComponentType \| false | div | 5.11.0 | × |
-| message | Global config for Message | [MessageConfig](/components/message/#messageconfig) | - | 5.3.0 | × |
-| notification | Global config for Notification | [NotificationConfig](/components/notification/#notificationconfig) | - | 5.3.0 | × |
+| component | Config render element, if `false` will not create DOM node | ComponentType \| false | div | 5.11.0 | - |
+| message | Global config for Message | [MessageConfig](/components/message/#messageconfig) | - | 5.3.0 | - |
+| notification | Global config for Notification | [NotificationConfig](/components/notification/#notificationconfig) | - | 5.3.0 | - |
 
 ## Design Token
 

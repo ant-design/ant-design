@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Mostrar',
     hide: 'Ocultar',
     sortable: 'clasificable',
+    clear: 'Limpar',
   },
   Table: {
     filterTitle: 'Filtrar menú',
@@ -38,6 +39,8 @@ const localeValues: Locale = {
     selectionMenu: 'Menú de selección',
     expand: 'Expandir fila',
     collapse: 'Contraer fila',
+    expandAll: 'Expandir todas as filas',
+    collapseAll: 'Contraer todas as filas',
     triggerDesc: 'Fai clic para ordenar descendente',
     triggerAsc: 'Fai clic para ordenar ascendente',
     cancelSort: 'Fai clic para cancelar a clasificación',
@@ -92,6 +95,9 @@ const localeValues: Locale = {
     copied: 'copiado',
     expand: 'expandir',
     collapse: 'Colapsar',
+  },
+  Breadcrumb: {
+    label: 'Ruta de navegación',
   },
   Carousel: {
     prevSlide: 'Diapositiva anterior',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Transparente',
     singleColor: 'Cor única',
     gradientColor: 'Cor degradado',
+  },
+  Input: {
+    otpCell: 'Carácter ${index} de ${total}',
   },
 };
 

@@ -6,9 +6,10 @@ import { clsx } from 'clsx';
 import { useMergeSemantic } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import type { InputStatus } from '../_util/statusUtils';
+import { getMergedStatus } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
 import type { ConfigConsumerProps } from '../config-provider';
-import { ConfigContext } from '../config-provider';
+import { ConfigContext } from '../config-provider/context';
 import type {
   BaseOptionType,
   DefaultOptionType,
@@ -19,6 +20,11 @@ import type {
   SelectSemanticAllType,
 } from '../select';
 import Select from '../select';
+import DisabledContext from '../config-provider/DisabledContext';
+import useSize from '../config-provider/hooks/useSize';
+import { FormItemInputContext } from '../form/context';
+import useVariants from '../form/hooks/useVariants';
+import { useCompactItemContext } from '../space/Compact';
 
 export type AutoCompleteSemanticType = {
   classNames?: {
@@ -126,6 +132,12 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     suffixIcon,
     popupMatchSelectWidth,
     dropdownMatchSelectWidth,
+    allowClear,
+    size: customizeSize,
+    disabled: customDisabled,
+    status: customStatus,
+    variant: customizeVariant,
+    bordered,
   } = props;
   const childNodes: React.ReactElement[] = toArray(children);
 
@@ -205,9 +217,24 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     });
   }
 
-  const { getPrefixCls } = React.useContext<ConfigConsumerProps>(ConfigContext);
+  const { getPrefixCls, direction } = React.useContext<ConfigConsumerProps>(ConfigContext);
 
   const prefixCls = getPrefixCls('select', customizePrefixCls);
+
+  // ===================== Size =====================
+  const { compactSize } = useCompactItemContext(prefixCls, direction);
+  const mergedSize = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
+
+  // ===================== Disabled =====================
+  const disabled = React.useContext(DisabledContext);
+  const mergedDisabled = customDisabled ?? disabled;
+
+  // ===================== Form Status =====================
+  const { status: contextStatus } = React.useContext(FormItemInputContext);
+  const mergedStatus = getMergedStatus(contextStatus, customStatus);
+
+  // ===================== Variant =====================
+  const [variant] = useVariants('select', customizeVariant, bordered);
 
   // =========== Merged Props for Semantic ===========
   const mergedProps: AutoCompleteProps = {
@@ -215,6 +242,10 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     popupRender: mergedPopupRender,
     onOpenChange: mergedOnOpenChange,
     popupMatchSelectWidth: mergedPopupMatchSelectWidth,
+    size: mergedSize,
+    disabled: mergedDisabled,
+    status: mergedStatus,
+    variant,
   };
 
   // ========================= Style ==========================
@@ -279,6 +310,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
         'onDropdownVisibleChange',
         'onOpenChange',
         'suffixIcon',
+        'allowClear',
       ])}
       suffix={mergedSuffix}
       prefixCls={prefixCls}
@@ -288,6 +320,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       popupRender={mergedPopupRender}
       onOpenChange={mergedOnOpenChange}
       popupMatchSelectWidth={mergedPopupMatchSelectWidth}
+      allowClear={allowClear}
       {...{
         // Internal api
         getInputElement,

@@ -45,6 +45,16 @@ describe('Statistic', () => {
     expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe('93');
   });
 
+  it.each([
+    ['$$', '1$$128'],
+    ['$&', '1$&128'],
+    ['$`', '1$`128'],
+    ["$'", "1$'128"],
+  ])('uses the groupSeparator %s literally', (groupSeparator, expected) => {
+    const { container } = render(<Statistic value={1128} groupSeparator={groupSeparator} />);
+    expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(expected);
+  });
+
   it('groupSeparator', () => {
     const { container } = render(<Statistic value={1128} groupSeparator="__TEST__" />);
     expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(
@@ -62,6 +72,22 @@ describe('Statistic', () => {
       <StatisticNumber value=".5" prefixCls="ant-statistic" decimalSeparator="." />,
     );
     expect(container.textContent).toBe('0.5');
+  });
+
+  it('expand exponential notation', () => {
+    [
+      [0.0000001, 2, '0.00'],
+      [-0.00000012345, 9, '-0.000000123'],
+      [1.5e21, undefined, '1,500,000,000,000,000,000,000'],
+      [Number.MIN_VALUE, 2, '0.00'],
+    ].forEach(([value, precision, expectValue]) => {
+      const { container } = render(
+        <Statistic value={value as number} precision={precision as number} />,
+      );
+      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(
+        expectValue,
+      );
+    });
   });
 
   it('not a number', () => {
@@ -117,9 +143,7 @@ describe('Statistic', () => {
     const { container: countdownContainer } = render(
       <Statistic.Countdown data-xyz="x" aria-label="y" role="contentinfo" />,
     );
-    expect(countdownContainer.querySelector('.ant-statistic')!.getAttribute('data-xyz')).toBe(
-      'x',
-    );
+    expect(countdownContainer.querySelector('.ant-statistic')!.getAttribute('data-xyz')).toBe('x');
     expect(countdownContainer.querySelector('.ant-statistic')!.getAttribute('aria-label')).toBe(
       'y',
     );
@@ -151,15 +175,13 @@ describe('Statistic', () => {
       expect(container.querySelector('.ant-statistic')!).toHaveAttribute('role', 'contentinfo');
 
       // Now value
-      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(
-        '00:00:01',
-      );
+      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe('00:00:01');
 
       // Pass 0.5s
       act(() => {
         jest.advanceTimersByTime(500);
       });
-      expect(onChange).toHaveBeenCalled();
+      expect(onChange).toHaveBeenCalledWith(expect.any(Number));
       expect(onFinish).not.toHaveBeenCalled();
 
       // Pass time
@@ -170,9 +192,7 @@ describe('Statistic', () => {
       act(() => {
         jest.advanceTimersByTime(5000);
       });
-      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(
-        '00:00:00',
-      );
+      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe('00:00:00');
       expect(onFinish).toHaveBeenCalled();
       expect(onFinish).toHaveBeenCalledTimes(1);
     });
@@ -207,21 +227,17 @@ describe('Statistic', () => {
       expect(container.querySelector('.ant-statistic')!).toHaveAttribute('role', 'contentinfo');
 
       // Now value
-      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(
-        '00:30:00',
-      );
+      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe('00:30:00');
 
       // Pass 1s
       act(() => {
         jest.advanceTimersByTime(1000);
       });
-      expect(onChange).toHaveBeenCalled();
+      expect(onChange).toHaveBeenCalledWith(expect.any(Number));
       expect(onFinish).not.toHaveBeenCalled();
 
       // Now value
-      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(
-        '00:30:01',
-      );
+      expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe('00:30:01');
     });
 
     it('ssr', async () => {
@@ -314,6 +330,7 @@ describe('Statistic', () => {
         render(<Statistic.Countdown value={deadline} onChange={onChange} />);
         // container.update();
         await waitFakeTimer(100);
+        expect(remainingTime).toEqual(expect.any(Number));
         expect(remainingTime).toBeGreaterThan(0);
         jest.clearAllTimers();
         jest.useRealTimers();

@@ -14,8 +14,7 @@ import type { Breakpoint } from '../_util/responsiveObserver';
 import { canUseDocElement } from '../_util/styleChecker';
 import { devUseWarning } from '../_util/warning';
 import ZIndexContext from '../_util/zindexContext';
-import { ConfigContext } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import useFocusable from '../drawer/useFocusable';
 import Skeleton from '../skeleton';
@@ -110,6 +109,7 @@ const Modal: React.FC<ModalProps> = (props) => {
     okButtonProps: contextOkButtonProps,
     mask: contextMask,
     focusable: contextFocusable,
+    destroyOnHidden: contextDestroyOnHidden,
   } = useComponentConfig('modal');
 
   const { modal: modalContext } = React.useContext(ConfigContext);
@@ -173,8 +173,10 @@ const Modal: React.FC<ModalProps> = (props) => {
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
 
+  const mergedCentered = centered ?? contextCentered;
+
   const wrapClassNameExtended = clsx(wrapClassName, {
-    [`${prefixCls}-centered`]: centered ?? contextCentered,
+    [`${prefixCls}-centered`]: mergedCentered,
     [`${prefixCls}-wrap-rtl`]: direction === 'rtl',
   });
 
@@ -224,6 +226,7 @@ const Modal: React.FC<ModalProps> = (props) => {
   const mergedProps: ModalProps = {
     ...props,
     width,
+    centered: mergedCentered,
     panelRef,
     focusTriggerAfterClose: mergedFocusable.focusTriggerAfterClose,
     focusable: mergedFocusable,
@@ -310,7 +313,7 @@ const Modal: React.FC<ModalProps> = (props) => {
           }}
           styles={dialogStyles}
           panelRef={mergedPanelRef}
-          destroyOnHidden={destroyOnHidden ?? destroyOnClose}
+          destroyOnHidden={destroyOnHidden ?? destroyOnClose ?? contextDestroyOnHidden}
           modalRender={mergedModalRender}
           // Focusable
           focusTriggerAfterClose={mergedFocusable.focusTriggerAfterClose}

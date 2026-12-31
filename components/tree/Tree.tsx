@@ -10,8 +10,7 @@ import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeS
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import initCollapseMotion from '../_util/motion';
 import { devUseWarning } from '../_util/warning';
-import { ConfigContext } from '../config-provider';
-import { useComponentConfig } from '../config-provider/context';
+import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
 import { useToken } from '../theme/internal';
 import useStyle from './style';
@@ -177,7 +176,10 @@ export interface TreeProps<T extends BasicDataNode = DataNode>
   /** Tree node selected by default */
   defaultSelectedKeys?: React.Key[];
   selectable?: boolean;
-  /** Click on the tree node to trigger */
+  /**
+   * @deprecated It has no effect — the underlying tree component never reads it. Use `filterTreeNode` instead.
+   *   Kept only for type compatibility; to be removed in the next major version.
+   */
   filterAntTreeNode?: (node: AntTreeNode) => boolean;
   loadedKeys?: React.Key[];
   /** Set the node to be draggable (IE>8) */

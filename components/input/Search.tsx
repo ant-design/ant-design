@@ -73,6 +73,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
     prefixCls: customizePrefixCls,
     inputPrefixCls: customizeInputPrefixCls,
     className,
+    rootClassName,
     size: customizeSize,
     style,
     enterButton = false,
@@ -113,10 +114,17 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
   const variant = isVariantConfigured ? mergedVariant : undefined;
   const [inputVariant] = useVariant('inputSearch', customizeVariant, props.bordered, 'input');
 
+  const prefixCls = getPrefixCls('input-search', customizePrefixCls);
+  const { compactSize } = useCompactItemContext(prefixCls, direction);
+
+  const size = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
+
   const mergedProps: SearchProps = {
     ...props,
     enterButton,
     variant,
+    size,
+    disabled: mergedDisabled,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -139,12 +147,8 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
 
   const composedRef = React.useRef<boolean>(false);
 
-  const prefixCls = getPrefixCls('input-search', customizePrefixCls);
   const inputPrefixCls = getPrefixCls('input', customizeInputPrefixCls);
   const [hashId, cssVarCls] = useStyle(prefixCls);
-  const { compactSize } = useCompactItemContext(prefixCls, direction);
-
-  const size = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
 
   const inputRef = React.useRef<InputRef>(null);
 
@@ -233,12 +237,22 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
       ...restEnterButtonProps
     } = customizeEnterButtonProps || {};
 
+    // Button prioritizes a color and variant pair over type and danger.
+    const defaultButtonProps: ButtonProps = {};
+    if (!restEnterButtonProps.type && !restEnterButtonProps.danger) {
+      defaultButtonProps.color = enterButton ? 'primary' : 'default';
+      if (variant === 'borderless' || variant === 'filled' || variant === 'underlined') {
+        defaultButtonProps.variant = 'text';
+      } else if (enterButton) {
+        defaultButtonProps.variant = 'solid';
+      }
+    }
+
     button = (
       <Button
         className={clsx(btnClassName, enterButtonClassName)}
-        color={enterButton ? 'primary' : 'default'}
         size={size}
-        disabled={mergedDisabled || enterButtonDisabled}
+        disabled={enterButtonDisabled || mergedDisabled}
         key="enterButton"
         onMouseDown={(e) => {
           onMouseDown(e);
@@ -250,13 +264,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
         }}
         loading={loading || enterButtonLoading}
         icon={searchIcon}
-        variant={
-          variant === 'borderless' || variant === 'filled' || variant === 'underlined'
-            ? 'text'
-            : enterButton
-              ? 'solid'
-              : undefined
-        }
+        {...defaultButtonProps}
         {...restEnterButtonProps}
         classNames={(info) =>
           mergeClassNames(
@@ -287,6 +295,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
       [`${prefixCls}-with-button`]: !!enterButton,
     },
     className,
+    rootClassName,
     contextClassName,
     hashId,
     mergedClassNames.root,

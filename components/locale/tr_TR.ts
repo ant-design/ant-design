@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Göster',
     hide: 'Gizle',
     sortable: 'sıralanabilir',
+    clear: 'Temizle',
   },
   Table: {
     filterTitle: 'Filtre menüsü',
@@ -35,12 +36,14 @@ const localeValues: Locale = {
     sortTitle: 'Sırala',
     expand: 'Satırı genişlet',
     collapse: 'Satırı daralt',
+    expandAll: 'Tüm satırları genişlet',
+    collapseAll: 'Tüm satırları daralt',
     triggerDesc: 'Azalan düzende sırala',
     triggerAsc: 'Artan düzende sırala',
     cancelSort: 'Sıralamayı kaldır',
     filterSearchPlaceholder: 'Filtrelerde ara',
     emptyText: 'Veri yok',
-    selectNone: 'Tüm verileri temizle',
+    selectNone: 'Seçimi kaldır',
   },
   Tour: {
     Next: 'Sonraki',
@@ -67,7 +70,7 @@ const localeValues: Locale = {
     itemsUnit: 'Öğeler',
     remove: 'Kaldır',
     selectCurrent: 'Tüm sayfayı seç',
-    removeCurrent: 'Sayfayı kaldır',
+    removeCurrent: 'Bu sayfadaki öğeleri kaldır',
     selectAll: 'Tümünü seç',
     deselectAll: 'Tümünün seçimini kaldır',
     removeAll: 'Tümünü kaldır',
@@ -92,6 +95,9 @@ const localeValues: Locale = {
     copied: 'Kopyalandı',
     expand: 'Genişlet',
     collapse: 'Daralt',
+  },
+  Breadcrumb: {
+    label: 'Gezinti yolu',
   },
   Carousel: {
     prevSlide: 'Önceki slayt',
@@ -157,6 +163,9 @@ const localeValues: Locale = {
     transparent: 'Şeffaf',
     singleColor: 'Tek renk',
     gradientColor: 'Gradyan rengi',
+  },
+  Input: {
+    otpCell: 'Karakter ${index} / ${total}',
   },
 };
 

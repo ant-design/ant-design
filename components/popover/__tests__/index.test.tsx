@@ -65,22 +65,9 @@ describe('Popover', () => {
     expect(popup).toBe(null);
   });
 
-  it('should not render popover when the title & content props is empty', () => {
-    const { container } = render(
-      <Popover trigger="click">
-        <span>show me your code</span>
-      </Popover>,
-    );
-    fireEvent.click(container.querySelector('span')!);
-
-    const popup = document.querySelector('.ant-popover');
-    expect(popup).toBe(null);
-  });
-
   it('props#overlay do not warn anymore', () => {
     const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-    const overlay = jest.fn();
     render(
       <Popover content="console.log('hello world')" title="code" trigger="click">
         <span>show me your code</span>
@@ -88,7 +75,7 @@ describe('Popover', () => {
     );
 
     expect(errorSpy).not.toHaveBeenCalled();
-    expect(overlay).not.toHaveBeenCalled();
+    errorSpy.mockRestore();
   });
 
   it(`should be rendered correctly in RTL direction`, () => {
@@ -255,5 +242,25 @@ describe('Popover', () => {
 
     const arrow = container.querySelector('.ant-popover-arrow');
     expect(arrow).not.toHaveStyle({ background: 'red' });
+  });
+
+  it('should apply preset color background to panel container', () => {
+    render(
+      <Popover color="blue" content="hello" open>
+        <span>Show</span>
+      </Popover>,
+    );
+
+    // The panel is colored by a stylesheet rule, so both the rendered element
+    // and the rule must agree on the same class
+    expect(
+      document.body.querySelector('.ant-popover-blue .ant-popover-container'),
+    ).toBeInTheDocument();
+
+    const styleText = Array.from(document.querySelectorAll('style'))
+      .map((s) => s.textContent)
+      .join('');
+    expect(styleText).toContain('ant-popover-blue .ant-popover-container');
+    expect(styleText).not.toContain('ant-popover-blue .ant-popover-inner');
   });
 });

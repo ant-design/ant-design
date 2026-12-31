@@ -16,13 +16,12 @@ const { resetWarned } = warning;
 dayjs.extend(customParseFormat);
 
 type RangeValue<DateType extends object> =
-  | [DateType | undefined | null, DateType | undefined | null]
-  | null;
+  [DateType | undefined | null, DateType | undefined | null] | null;
 
 const { RangePicker } = DatePicker;
 
 describe('RangePicker', () => {
-  focusTest(RangePicker, { refFocus: true, blurDelay: 110 });
+  focusTest(RangePicker, { refFocus: true });
 
   beforeEach(() => {
     setMockDate();
