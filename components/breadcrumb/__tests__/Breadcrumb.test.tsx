@@ -315,6 +315,25 @@ describe('Breadcrumb', () => {
     expect(item).toHaveClass(testClassName);
   });
 
+  it('should apply `style` to the item link', () => {
+    render(
+      <>
+        <Breadcrumb
+          items={[
+            { title: 'Text', style: { color: 'rgb(255, 0, 0)' } },
+            { title: 'Link', href: '/link', style: { color: 'rgb(0, 255, 0)' } },
+          ]}
+        />
+        <Breadcrumb>
+          <Breadcrumb.Item style={{ color: 'rgb(0, 0, 255)' }}>Child</Breadcrumb.Item>
+        </Breadcrumb>
+      </>,
+    );
+    expect(screen.getByText('Text')).toHaveStyle({ color: 'rgb(255, 0, 0)' });
+    expect(screen.getByRole('link', { name: 'Link' })).toHaveStyle({ color: 'rgb(0, 255, 0)' });
+    expect(screen.getByText('Child')).toHaveStyle({ color: 'rgb(0, 0, 255)' });
+  });
+
   it('Breadcrumb.Item menu type', () => {
     expect(<Breadcrumb.Item menu={{ selectable: true }} />).toBeTruthy();
   });

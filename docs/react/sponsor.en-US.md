@@ -44,4 +44,4 @@ We accept sponsorship via the following platforms:
 
 > If you need invoices or reimbursement details, please follow the respective platform's flow and billing instructions.
 
-If you want to sponsor specific features or fixes, you can also check our [IssueHunt board](https://issuehunt.io/repos/34526884).
+If you want to sponsor specific features or fixes, you can also check our [IssueHunt board](https://oss.issuehunt.io/r/ant-design/ant-design).

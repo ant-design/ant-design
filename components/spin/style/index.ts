@@ -113,7 +113,7 @@ const genSpinStyle: GenerateStyle<SpinToken, CSSObject> = (token) => {
           textShadow: `0 0px 5px ${token.colorBgContainer}`,
         },
 
-        [`${componentCls}-container`]: {
+        [`> ${componentCls}-container`]: {
           clear: 'both',
           opacity: 0.5,
           userSelect: 'none',

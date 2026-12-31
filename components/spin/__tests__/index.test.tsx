@@ -90,6 +90,18 @@ describe('Spin', () => {
     expect(element).not.toHaveStyle({ pointerEvents: 'none' });
   });
 
+  it('should not fade the content of a nested Spin that is not spinning', () => {
+    const { container } = render(
+      <Spin spinning>
+        <Spin spinning={false}>content</Spin>
+      </Spin>,
+    );
+    const [outer, inner] = container.querySelectorAll('.ant-spin-container');
+
+    expect(outer).toHaveStyle({ opacity: '0.5' });
+    expect(inner).not.toHaveStyle({ opacity: '0.5' });
+  });
+
   it('should support ConfigProvider indicator', () => {
     const { container } = render(
       <ConfigProvider spin={{ indicator: <div className="custom-indicator" /> }}>
