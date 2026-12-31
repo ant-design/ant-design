@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'دکھائیں',
     hide: 'چھپائیں',
     sortable: 'قابل ترتیب',
+    clear: 'صاف کریں',
   },
   Table: {
     filterTitle: 'فلٹر مینو',
@@ -159,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'شفاف',
     singleColor: 'سنگل رنگ',
     gradientColor: 'تدریجی رنگ',
+  },
+  Input: {
+    otpCell: '${total} حروف میں سے حرف نمبر ${index}',
   },
 };
 

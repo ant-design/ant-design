@@ -41,6 +41,7 @@ import svSE from '../sv_SE';
 import thTH from '../th_TH';
 import trTR from '../tr_TR';
 import ukUA from '../uk_UA';
+import urPK from '../ur_PK';
 import viVN from '../vi_VN';
 import zhHK from '../zh_HK';
 import zhTW from '../zh_TW';
@@ -90,6 +91,7 @@ const locales: Array<[string, Record<string, any>]> = [
   ['th_TH', thTH],
   ['tr_TR', trTR],
   ['uk_UA', ukUA],
+  ['ur_PK', urPK],
   ['vi_VN', viVN],
   ['zh_HK', zhHK],
   ['zh_TW', zhTW],
@@ -114,5 +116,20 @@ describe('locale missing keys regression', () => {
     );
     const first = container.querySelector('input');
     expect(first?.getAttribute('aria-label')).toBe('Символ 1 из 6');
+  });
+
+  it('uses Urdu labels for the clear button and OTP cells', () => {
+    const { container } = render(
+      <ConfigProvider locale={urPK}>
+        <Input allowClear defaultValue="test" />
+        <Input.OTP length={4} />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-input-clear-icon')?.getAttribute('aria-label')).toBe(
+      'صاف کریں',
+    );
+    const cells = container.querySelectorAll('.ant-otp-input');
+    expect(cells[0].getAttribute('aria-label')).toBe('4 حروف میں سے حرف نمبر 1');
+    expect(cells[3].getAttribute('aria-label')).toBe('4 حروف میں سے حرف نمبر 4');
   });
 });
