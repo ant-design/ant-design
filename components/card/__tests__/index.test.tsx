@@ -12,6 +12,7 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, screen } from '../../../tests/utils';
 import Button from '../../button/index';
 import ConfigProvider from '../../config-provider';
+import Typography from '../../typography';
 
 describe('Card', () => {
   mountTest(Card);
@@ -41,6 +42,30 @@ describe('Card', () => {
       </Card>,
     );
     expect(container.firstChild).toMatchSnapshot();
+  });
+
+  describe.each(['ant', 'custom'])('Typography title with %s prefix', (prefixCls) => {
+    it.each([
+      ['medium', false],
+      ['small', false],
+      ['medium', true],
+      ['small', true],
+    ] as const)('should reset margins for size=%s and tabs=%s', (size, withTabs) => {
+      render(
+        <ConfigProvider prefixCls={prefixCls} theme={{ hashed: true }}>
+          <Card
+            size={size}
+            title={<Typography.Title level={4}>Card title</Typography.Title>}
+            tabList={withTabs ? [{ key: 'tab', label: 'Tab' }] : undefined}
+          />
+        </ConfigProvider>,
+      );
+
+      expect(screen.getByRole('heading', { name: 'Card title' })).toHaveStyle({
+        marginTop: '0px',
+        marginBottom: '0px',
+      });
+    });
   });
 
   it('onTabChange should work', async () => {
@@ -91,6 +116,107 @@ describe('Card', () => {
       </Card>,
     );
     expect(container.querySelectorAll('.ant-tabs-small').length === 0).toBeFalsy();
+  });
+
+  it('should use tabProps.defaultActiveKey and allow switching tabs', async () => {
+    const onTabChange = jest.fn();
+    render(
+      <Card
+        tabList={[
+          { key: 'tab1', label: 'Tab 1' },
+          { key: 'tab2', label: 'Tab 2' },
+        ]}
+        tabProps={{ defaultActiveKey: 'tab2' }}
+        onTabChange={onTabChange}
+      />,
+    );
+
+    expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute('aria-selected', 'true');
+
+    await userEvent.setup({ delay: null }).click(screen.getByRole('tab', { name: 'Tab 1' }));
+    expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveAttribute('aria-selected', 'true');
+    expect(onTabChange).toHaveBeenCalledWith('tab1');
+  });
+
+  it.each(['tab2', ''])(
+    'should prioritize defaultActiveTabKey %j over tabProps.defaultActiveKey',
+    (defaultActiveTabKey) => {
+      render(
+        <Card
+          tabList={[
+            { key: 'tab1', label: 'Tab 1' },
+            { key: defaultActiveTabKey, label: 'Tab 2' },
+          ]}
+          defaultActiveTabKey={defaultActiveTabKey}
+          tabProps={{ defaultActiveKey: 'tab1' }}
+        />,
+      );
+
+      expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute('aria-selected', 'true');
+    },
+  );
+
+  it('should trigger tabProps.onChange when switching tabs', async () => {
+    const onTabPropsChange = jest.fn();
+    const onTabChange = jest.fn();
+    render(
+      <Card
+        tabList={[
+          { key: 'tab1', label: 'Tab 1' },
+          { key: 'tab2', label: 'Tab 2' },
+        ]}
+        tabProps={{ onChange: onTabPropsChange }}
+        onTabChange={onTabChange}
+      />,
+    );
+
+    await userEvent.setup({ delay: null }).click(screen.getByRole('tab', { name: 'Tab 2' }));
+
+    expect(onTabPropsChange).toHaveBeenCalledWith('tab2');
+    expect(onTabChange).toHaveBeenCalledWith('tab2');
+  });
+
+  // https://github.com/ant-design/ant-design/issues/59687
+  it('should merge tabProps.className into the tabs className', () => {
+    const { container } = render(
+      <Card tabList={[{ key: 'tab1', label: 'Tab 1' }]} tabProps={{ className: 'custom-tabs' }} />,
+    );
+
+    expect(container.querySelector('.ant-tabs')).toHaveClass('ant-card-head-tabs', 'custom-tabs');
+  });
+
+  it('should render tabProps.tabBarExtraContent', () => {
+    render(
+      <Card
+        tabList={[{ key: 'tab1', label: 'Tab 1' }]}
+        tabProps={{ tabBarExtraContent: 'Tab extra' }}
+      />,
+    );
+
+    expect(screen.getByText('Tab extra')).toBeInTheDocument();
+  });
+
+  it('should prioritize tabBarExtraContent over tabProps.tabBarExtraContent', () => {
+    const renderCard = (tabBarExtraContent?: React.ReactNode) => (
+      <Card
+        tabList={[{ key: 'tab1', label: 'Tab 1' }]}
+        tabBarExtraContent={tabBarExtraContent}
+        tabProps={{ tabBarExtraContent: 'Tab extra' }}
+      />
+    );
+    const { rerender } = render(renderCard('Card extra'));
+
+    expect(screen.getByText('Card extra')).toBeInTheDocument();
+    expect(screen.queryByText('Tab extra')).not.toBeInTheDocument();
+
+    // Only `undefined` falls back to tabProps
+    [null, false, 0].forEach((tabBarExtraContent) => {
+      rerender(renderCard(tabBarExtraContent));
+      expect(screen.queryByText('Tab extra')).not.toBeInTheDocument();
+    });
+
+    rerender(renderCard(undefined));
+    expect(screen.getByText('Tab extra')).toBeInTheDocument();
   });
 
   it('tab size extend card size', () => {

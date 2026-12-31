@@ -25,7 +25,6 @@ demo:
 <code src="./demo/filled-debug.tsx" debug>面性变体 Debug</code>
 <code src="./demo/addon.tsx" debug>前置/后置标签</code>
 <code src="./demo/compact-style.tsx">紧凑模式</code>
-<code src="./demo/group.tsx" debug>输入框组合</code>
 <code src="./demo/search-input.tsx">搜索框</code>
 <code src="./demo/search-input-loading.tsx">搜索框 loading</code>
 <code src="./demo/textarea.tsx">文本域</code>
@@ -52,11 +51,11 @@ demo:
 
 ### Input
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | ~~addonAfter~~ | 带标签的 input，设置后置标签，请使用 Space.Compact 替换 | ReactNode | - |  | × |
 | ~~addonBefore~~ | 带标签的 input，设置前置标签，请使用 Space.Compact 替换 | ReactNode | - |  | × |
-| allowClear | 可以点击清除图标删除内容 | boolean \| { clearIcon: ReactNode, disabled?: boolean } | - | disabled: 6.4.0 | 5.15.0 |
+| allowClear | 是否显示清除按钮 | boolean \| [AllowClearConfig](#allowclearconfig) | false | - | ✔ |
 | ~~bordered~~ | 是否有边框, 请使用 `variant` 替换 | boolean | true | 4.5.0 | × |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-input), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-input), string> | - | 5.4.0 | 5.7.0 |
 | count | 字符计数配置 | [CountConfig](#countconfig) | - | 5.10.0 | × |
@@ -81,6 +80,17 @@ demo:
 
 Input 的其他属性和 React 自带的 [input](https://zh-hans.react.dev/reference/react-dom/components/input) 一致。
 
+#### AllowClearConfig
+
+支持全局配置的字段按组件配置、全局配置、默认值的顺序取值。`allowClear={true}` 继承全局配置；`disabled: false` 和 `tabIndex: 0` 可覆盖全局值。
+
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
+| --- | --- | --- | --- | --- | --- |
+| clearIcon | 自定义清除图标 | ReactNode | - | - | ✔ |
+| disabled | `true` 时等同于 `allowClear={false}` | boolean | false | 6.4.0 | 6.4.0 |
+| label | 清除按钮的无障碍名称 | string | 组件的本地化文案 | 6.7.0 | 6.7.0 |
+| tabIndex | 清除按钮的 Tab 键顺序。`-1` 表示不参与 Tab 键导航 | number | 0 | 6.7.0 | 6.7.0 |
+
 #### CountConfig
 
 ```tsx
@@ -100,7 +110,7 @@ interface CountConfig {
 
 同 Input 属性，外加：
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | autoSize | 自适应内容高度，可设置为 true \| false 或对象：{ minRows: 2, maxRows: 6 } | boolean \| object | false |  | × |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-textarea), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-textarea), string> | - | 5.4.0 | 5.15.0 |
@@ -110,7 +120,7 @@ interface CountConfig {
 
 ### Input.Search
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-search), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-search), string> | - | 6.0.0 | 6.0.0 |
 | enterButton | 是否有确认按钮，可设为按钮文字。该属性会与 `addonAfter` 冲突。 | ReactNode | false |  | × |
@@ -124,7 +134,7 @@ interface CountConfig {
 
 ### Input.Password
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | classNames | 语义化结构 class | Record<[SemanticDOM](#semantic-password), string> | - | 5.4.0 | 6.4.0 |
 | iconRender | 自定义切换按钮 | (visible) => ReactNode | (visible) => (visible ? &lt;EyeOutlined /> : &lt;EyeInvisibleOutlined />) | 4.3.0 | 6.4.0 |
@@ -140,7 +150,7 @@ interface CountConfig {
 >
 > 当 `mask` 属性的类型为 string 时，我们强烈推荐接收单个字符或单个 emoji，如果传入多个字符或多个 emoji，则会在控制台抛出警告。
 
-| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
+| 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | autoComplete | 输入元素的 autocomplete 属性，例如 `one-time-code` 可用于 OTP 自动填充 | string | - | 6.3.0 | × |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-otp), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-otp), string> | - | 6.0.0 | 6.0.0 |
@@ -153,6 +163,7 @@ interface CountConfig {
 | status | 设置校验状态 | 'error' \| 'warning' | - |  | × |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-otp) , CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-otp) , CSSProperties> | - | 6.0.0 | 6.0.0 |
 | size | 输入框大小 | `small` \| `medium` \| `large` | `medium` |  | × |
+| type | 声明 input 类型，同原生 input 标签的 type 属性，见：[MDN](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/input#属性)。设置 `mask` 时为 `password` | string | `text` | 5.21.0 | × |
 | variant | 形态变体 | `outlined` \| `borderless` \| `filled` \| `underlined` | `outlined` | `underlined`: 5.24.0 | 6.6.0 |
 | value | 输入框内容 | string | - |  | × |
 | onChange | 当输入框内容全部填充时触发回调 | (value: string) => void | - |  | × |
@@ -160,11 +171,11 @@ interface CountConfig {
 
 #### VisibilityToggle
 
-| 参数            | 说明                      | 类型              | 默认值 | 版本  |
-| --------------- | ------------------------- | ----------------- | ------ | ----- |
-| tabIndex        | 设置切换按钮的 `tabIndex` | number            | 0      | 6.5.0 |
-| visible         | 用于手动控制密码显隐      | boolean           | false  | 4.24  |
-| onVisibleChange | 显隐密码的回调            | (visible) => void | -      | 4.24  |
+| 参数            | 说明                      | 类型              | 默认值 | 版本   |
+| --------------- | ------------------------- | ----------------- | ------ | ------ |
+| tabIndex        | 设置切换按钮的 `tabIndex` | number            | 0      | 6.5.0  |
+| visible         | 用于手动控制密码显隐      | boolean           | false  | 4.24.0 |
+| onVisibleChange | 显隐密码的回调            | (visible) => void | -      | 4.24.0 |
 
 #### Input Methods
 
@@ -172,6 +183,27 @@ interface CountConfig {
 | --- | --- | --- | --- |
 | blur | 取消焦点 | - |  |
 | focus | 获取焦点 | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| setSelectionRange | 设置文本选区的起止位置 | (start: number, end: number, direction?: 'forward' \| 'backward' \| 'none') | 4.9.0 |
+| select | 选中输入框中的内容 | - | 3.9.0 |
+| input | 原生 `input` 元素 | - |  |
+| nativeElement | 获取原生 DOM 元素 | - | 5.17.3 |
+
+#### TextArea Methods
+
+| 名称 | 说明 | 参数 | 版本 |
+| --- | --- | --- | --- |
+| blur | 取消焦点 | - |  |
+| focus | 获取焦点 | (option?: { preventScroll?: boolean, cursor?: 'start' \| 'end' \| 'all' }) | option - 4.10.0 |
+| resizableTextArea | 可调整大小的 textarea 实例，其 `textArea` 属性为原生 `textarea` 元素 | - |  |
+| nativeElement | 包裹元素，无包裹时为原生 `textarea` 元素 | - | 6.2.3 |
+
+#### OTP Methods
+
+| 名称          | 说明              | 参数 | 版本 |
+| ------------- | ----------------- | ---- | ---- |
+| blur          | 取消焦点          | -    |      |
+| focus         | 获取焦点          | -    |      |
+| nativeElement | 最外层 `div` 元素 | -    |      |
 
 ## Semantic DOM
 

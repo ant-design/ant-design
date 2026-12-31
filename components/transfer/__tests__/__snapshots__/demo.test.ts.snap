@@ -728,6 +728,7 @@ exports[`renders components/transfer/demo/advanced.tsx correctly 1`] = `
             class="ant-input-suffix"
           >
             <button
+              aria-label="Clear"
               class="ant-input-clear-icon ant-input-clear-icon-hidden"
               type="button"
             >
@@ -984,6 +985,7 @@ exports[`renders components/transfer/demo/advanced.tsx correctly 1`] = `
             class="ant-input-suffix"
           >
             <button
+              aria-label="Clear"
               class="ant-input-clear-icon ant-input-clear-icon-hidden"
               type="button"
             >
@@ -2721,6 +2723,7 @@ Array [
               class="ant-input-suffix"
             >
               <button
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -2957,6 +2960,7 @@ Array [
               class="ant-input-suffix"
             >
               <button
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -3144,7 +3148,7 @@ Array [
                                     class="ant-checkbox ant-wave-target"
                                   >
                                     <input
-                                      aria-label="Select all"
+                                      aria-label="Select current page"
                                       class="ant-checkbox-input"
                                       type="checkbox"
                                     />
@@ -3189,7 +3193,7 @@ Array [
                                   class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                                 >
                                   <input
-                                    aria-label="Select row 1"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     disabled=""
                                     type="checkbox"
@@ -3231,7 +3235,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 2"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3272,7 +3276,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 3"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3313,7 +3317,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 4"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3354,7 +3358,7 @@ Array [
                                   class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                                 >
                                   <input
-                                    aria-label="Select row 5"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     disabled=""
                                     type="checkbox"
@@ -3396,7 +3400,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 6"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3437,7 +3441,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 7"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3478,7 +3482,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 8"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3519,7 +3523,7 @@ Array [
                                   class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                                 >
                                   <input
-                                    aria-label="Select row 9"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     disabled=""
                                     type="checkbox"
@@ -3561,7 +3565,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 10"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3597,13 +3601,14 @@ Array [
                   class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
                 >
                   <li
-                    aria-disabled="true"
                     class="ant-pagination-prev ant-pagination-disabled"
-                    title="Previous Page"
                   >
                     <button
+                      aria-disabled="true"
+                      aria-label="Previous Page"
                       class="ant-pagination-item-link"
                       disabled=""
+                      role="button"
                       tabindex="-1"
                       type="button"
                     >
@@ -3630,35 +3635,39 @@ Array [
                   </li>
                   <li
                     class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-                    tabindex="0"
                     title="1"
                   >
                     <a
+                      aria-current="page"
+                      aria-label="Page 1"
                       rel="nofollow"
+                      role="button"
+                      tabindex="0"
                     >
                       1
                     </a>
                   </li>
                   <li
                     class="ant-pagination-item ant-pagination-item-2"
-                    tabindex="0"
                     title="2"
                   >
                     <a
+                      aria-label="Page 2"
                       rel="nofollow"
+                      role="button"
+                      tabindex="0"
                     >
                       2
                     </a>
                   </li>
                   <li
-                    aria-disabled="false"
                     class="ant-pagination-next"
-                    tabindex="0"
-                    title="Next Page"
                   >
                     <button
+                      aria-label="Next Page"
                       class="ant-pagination-item-link"
-                      tabindex="-1"
+                      role="button"
+                      tabindex="0"
                       type="button"
                     >
                       <span
@@ -3852,7 +3861,7 @@ Array [
                                     class="ant-checkbox ant-wave-target"
                                   >
                                     <input
-                                      aria-label="Select all"
+                                      aria-label="Select current page"
                                       class="ant-checkbox-input"
                                       type="checkbox"
                                     />
@@ -3885,7 +3894,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 1"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3912,7 +3921,7 @@ Array [
                                   class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                                 >
                                   <input
-                                    aria-label="Select row 2"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     disabled=""
                                     type="checkbox"
@@ -3940,7 +3949,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 3"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3967,7 +3976,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 4"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -3994,7 +4003,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 5"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -4021,7 +4030,7 @@ Array [
                                   class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                                 >
                                   <input
-                                    aria-label="Select row 6"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     disabled=""
                                     type="checkbox"
@@ -4049,7 +4058,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 7"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -4076,7 +4085,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 8"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -4103,7 +4112,7 @@ Array [
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 9"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -4125,13 +4134,14 @@ Array [
                   class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
                 >
                   <li
-                    aria-disabled="true"
                     class="ant-pagination-prev ant-pagination-disabled"
-                    title="Previous Page"
                   >
                     <button
+                      aria-disabled="true"
+                      aria-label="Previous Page"
                       class="ant-pagination-item-link"
                       disabled=""
+                      role="button"
                       tabindex="-1"
                       type="button"
                     >
@@ -4158,23 +4168,27 @@ Array [
                   </li>
                   <li
                     class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-                    tabindex="0"
                     title="1"
                   >
                     <a
+                      aria-current="page"
+                      aria-label="Page 1"
                       rel="nofollow"
+                      role="button"
+                      tabindex="0"
                     >
                       1
                     </a>
                   </li>
                   <li
-                    aria-disabled="true"
                     class="ant-pagination-next ant-pagination-disabled"
-                    title="Next Page"
                   >
                     <button
+                      aria-disabled="true"
+                      aria-label="Next Page"
                       class="ant-pagination-item-link"
                       disabled=""
+                      role="button"
                       tabindex="-1"
                       type="button"
                     >
@@ -6039,6 +6053,7 @@ exports[`renders components/transfer/demo/search.tsx correctly 1`] = `
             class="ant-input-suffix"
           >
             <button
+              aria-label="Clear"
               class="ant-input-clear-icon ant-input-clear-icon-hidden"
               type="button"
             >
@@ -6275,6 +6290,7 @@ exports[`renders components/transfer/demo/search.tsx correctly 1`] = `
             class="ant-input-suffix"
           >
             <button
+              aria-label="Clear"
               class="ant-input-clear-icon ant-input-clear-icon-hidden"
               type="button"
             >
@@ -6741,6 +6757,7 @@ exports[`renders components/transfer/demo/status.tsx correctly 1`] = `
               class="ant-input-suffix"
             >
               <button
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -6977,6 +6994,7 @@ exports[`renders components/transfer/demo/status.tsx correctly 1`] = `
               class="ant-input-suffix"
             >
               <button
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -7076,7 +7094,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
     >
       <div
         class="ant-transfer-list-header acss-r4s437"
-        style="font-weight:bold"
+        style="font-weight:700"
       >
         <label
           class="ant-checkbox-wrapper ant-transfer-list-checkbox css-var-test-id ant-checkbox-css-var"
@@ -7439,7 +7457,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
     >
       <div
         class="ant-transfer-list-header acss-r4s437"
-        style="font-weight:bold"
+        style="font-weight:700"
       >
         <label
           class="ant-checkbox-wrapper ant-transfer-list-checkbox css-var-test-id ant-checkbox-css-var"
@@ -7701,7 +7719,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
     >
       <div
         class="ant-transfer-list-header acss-r4s437"
-        style="color:#8DBCC7;font-weight:normal"
+        style="color:#8DBCC7;font-weight:400"
       >
         <label
           class="ant-checkbox-wrapper ant-transfer-list-checkbox css-var-test-id ant-checkbox-css-var"
@@ -8065,7 +8083,7 @@ exports[`renders components/transfer/demo/style-class.tsx correctly 1`] = `
     >
       <div
         class="ant-transfer-list-header acss-r4s437"
-        style="color:#8DBCC7;font-weight:normal"
+        style="color:#8DBCC7;font-weight:400"
       >
         <label
           class="ant-checkbox-wrapper ant-transfer-list-checkbox css-var-test-id ant-checkbox-css-var"
@@ -8389,6 +8407,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
               class="ant-input-suffix"
             >
               <button
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -8465,7 +8484,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                     class="ant-checkbox ant-wave-target"
                                   >
                                     <input
-                                      aria-label="Custom selection"
+                                      aria-label="Select current page"
                                       class="ant-checkbox-input"
                                       type="checkbox"
                                     />
@@ -8475,27 +8494,26 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-table-selection-extra"
                                 >
                                   <span
-                                    class="ant-dropdown-trigger"
+                                    aria-expanded="false"
+                                    aria-haspopup="menu"
+                                    aria-label="Selection menu"
+                                    class="anticon anticon-down ant-dropdown-trigger"
+                                    role="button"
+                                    tabindex="0"
                                   >
-                                    <span
-                                      aria-label="down"
-                                      class="anticon anticon-down"
-                                      role="img"
+                                    <svg
+                                      aria-hidden="true"
+                                      data-icon="down"
+                                      fill="currentColor"
+                                      focusable="false"
+                                      height="1em"
+                                      viewBox="64 64 896 896"
+                                      width="1em"
                                     >
-                                      <svg
-                                        aria-hidden="true"
-                                        data-icon="down"
-                                        fill="currentColor"
-                                        focusable="false"
-                                        height="1em"
-                                        viewBox="64 64 896 896"
-                                        width="1em"
-                                      >
-                                        <path
-                                          d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
-                                        />
-                                      </svg>
-                                    </span>
+                                      <path
+                                        d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                                      />
+                                    </svg>
                                   </span>
                                 </div>
                               </div>
@@ -8537,7 +8555,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 1"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8579,7 +8597,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 2"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8621,7 +8639,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 3"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8663,7 +8681,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 4"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8705,7 +8723,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 5"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8747,7 +8765,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 6"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8789,7 +8807,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 7"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8831,7 +8849,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 8"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8873,7 +8891,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 9"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8915,7 +8933,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-checkbox ant-wave-target"
                                 >
                                   <input
-                                    aria-label="Select row 10"
+                                    aria-label="Select row"
                                     class="ant-checkbox-input"
                                     type="checkbox"
                                   />
@@ -8952,13 +8970,14 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                   class="ant-pagination ant-pagination-small ant-pagination-mini ant-table-pagination ant-table-pagination-end css-var-test-id"
                 >
                   <li
-                    aria-disabled="true"
                     class="ant-pagination-prev ant-pagination-disabled"
-                    title="Previous Page"
                   >
                     <button
+                      aria-disabled="true"
+                      aria-label="Previous Page"
                       class="ant-pagination-item-link"
                       disabled=""
+                      role="button"
                       tabindex="-1"
                       type="button"
                     >
@@ -8985,35 +9004,39 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                   </li>
                   <li
                     class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
-                    tabindex="0"
                     title="1"
                   >
                     <a
+                      aria-current="page"
+                      aria-label="Page 1"
                       rel="nofollow"
+                      role="button"
+                      tabindex="0"
                     >
                       1
                     </a>
                   </li>
                   <li
                     class="ant-pagination-item ant-pagination-item-2"
-                    tabindex="0"
                     title="2"
                   >
                     <a
+                      aria-label="Page 2"
                       rel="nofollow"
+                      role="button"
+                      tabindex="0"
                     >
                       2
                     </a>
                   </li>
                   <li
-                    aria-disabled="false"
                     class="ant-pagination-next"
-                    tabindex="0"
-                    title="Next Page"
                   >
                     <button
+                      aria-label="Next Page"
                       class="ant-pagination-item-link"
-                      tabindex="-1"
+                      role="button"
+                      tabindex="0"
                       type="button"
                     >
                       <span
@@ -9166,6 +9189,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
               class="ant-input-suffix"
             >
               <button
+                aria-label="Clear"
                 class="ant-input-clear-icon ant-input-clear-icon-hidden"
                 type="button"
               >
@@ -9242,7 +9266,7 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                     class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                                   >
                                     <input
-                                      aria-label="Custom selection"
+                                      aria-label="Select current page"
                                       class="ant-checkbox-input"
                                       disabled=""
                                       type="checkbox"
@@ -9253,27 +9277,26 @@ exports[`renders components/transfer/demo/table-transfer.tsx correctly 1`] = `
                                   class="ant-table-selection-extra"
                                 >
                                   <span
-                                    class="ant-dropdown-trigger"
+                                    aria-expanded="false"
+                                    aria-haspopup="menu"
+                                    aria-label="Selection menu"
+                                    class="anticon anticon-down ant-dropdown-trigger"
+                                    role="button"
+                                    tabindex="0"
                                   >
-                                    <span
-                                      aria-label="down"
-                                      class="anticon anticon-down"
-                                      role="img"
+                                    <svg
+                                      aria-hidden="true"
+                                      data-icon="down"
+                                      fill="currentColor"
+                                      focusable="false"
+                                      height="1em"
+                                      viewBox="64 64 896 896"
+                                      width="1em"
                                     >
-                                      <svg
-                                        aria-hidden="true"
-                                        data-icon="down"
-                                        fill="currentColor"
-                                        focusable="false"
-                                        height="1em"
-                                        viewBox="64 64 896 896"
-                                        width="1em"
-                                      >
-                                        <path
-                                          d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
-                                        />
-                                      </svg>
-                                    </span>
+                                      <path
+                                        d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                                      />
+                                    </svg>
                                   </span>
                                 </div>
                               </div>

@@ -7,6 +7,10 @@ import { render } from '../utils';
 
 const rtlTest = (Component: React.ComponentType, mockDate = false) => {
   describe('rtl render', () => {
+    if (mockDate) {
+      afterEach(() => MockDate.reset());
+    }
+
     it('component should be rendered correctly in RTL direction', () => {
       if (mockDate) {
         MockDate.set(dayjs('2000-09-28').valueOf());
@@ -16,10 +20,8 @@ const rtlTest = (Component: React.ComponentType, mockDate = false) => {
           <Component />
         </ConfigProvider>,
       );
+      expect(container.firstChild).not.toBeNull();
       expect(container.firstChild).toMatchSnapshot();
-      if (mockDate) {
-        MockDate.reset();
-      }
     });
   });
 };

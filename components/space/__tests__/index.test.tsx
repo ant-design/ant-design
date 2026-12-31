@@ -3,13 +3,11 @@ import React, { useState } from 'react';
 import Space from '..';
 import type { Orientation } from '../../_util/hooks';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 describe('Space', () => {
   mountTest(Space);
-  rtlTest(Space);
 
   it('should render width empty children', () => {
     const { container } = render(<Space />);
@@ -166,6 +164,24 @@ describe('Space', () => {
     expect(container.querySelector('#demo')).toHaveTextContent('2');
   });
 
+  it('should keep children mounted when classNames.item changes', () => {
+    const renderSpace = (item: string) => (
+      <Space classNames={{ item }}>
+        <input />
+      </Space>
+    );
+
+    const { container, rerender } = render(renderSpace('valid'));
+    const input = container.querySelector('input')!;
+    input.focus();
+
+    rerender(renderSpace('invalid'));
+
+    expect(container.querySelector('.ant-space-item')).toHaveClass('invalid');
+    expect(container.querySelector('input')).toBe(input);
+    expect(input).toHaveFocus();
+  });
+
   it('separator', () => {
     const { container } = render(
       <Space separator="-">
@@ -269,6 +285,21 @@ describe('Space', () => {
     expect(rootElement).toHaveStyle({ color: customStyles.root.color });
     expect(itemElement).toHaveStyle({ color: customStyles.item.color });
     expect(separatorElement).toHaveStyle({ color: customStyles.separator.color });
+  });
+
+  it.each([
+    ['horizontal', undefined, 'height'],
+    ['vertical', 'vertical', 'width'],
+  ] as const)('should stretch child elements in %s orientation', (_, orientation, sizeProp) => {
+    const { container } = render(
+      <Space align="stretch" orientation={orientation}>
+        <span>1</span>
+      </Space>,
+    );
+
+    const span = container.querySelector<HTMLSpanElement>('span')!;
+
+    expect(span).toHaveStyle({ [sizeProp]: '100%' });
   });
 
   // ============================= orientation =============================

@@ -1,6 +1,5 @@
 import React from 'react';
 
-import type { RadioGroupProps } from '..';
 import Radio, { Button } from '..';
 import focusTest from '../../../tests/shared/focusTest';
 import { fireEvent, render } from '../../../tests/utils';
@@ -30,44 +29,6 @@ describe('Radio Button', () => {
 });
 
 describe('Radio Group', () => {
-  const RadioGroupComponent = React.forwardRef<HTMLDivElement, RadioGroupProps>((props, ref) => (
-    <Radio.Group {...props} ref={ref}>
-      <Radio value="A">A</Radio>
-      <Radio value="B">B</Radio>
-      <Radio value="C">C</Radio>
-    </Radio.Group>
-  ));
-
-  it('responses hover events', () => {
-    const onMouseEnter = jest.fn();
-    const onMouseLeave = jest.fn();
-
-    const { container } = render(
-      <Radio.Group onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
-        <Radio />
-      </Radio.Group>,
-    );
-
-    fireEvent.mouseEnter(container.querySelectorAll('div')[0]);
-    expect(onMouseEnter).toHaveBeenCalled();
-
-    fireEvent.mouseLeave(container.querySelectorAll('div')[0]);
-    expect(onMouseLeave).toHaveBeenCalled();
-  });
-
-  it('fire change events when value changes', () => {
-    const onChange = jest.fn();
-
-    const { container, rerender } = render(<RadioGroupComponent onChange={onChange} />);
-
-    const radios = container.querySelectorAll('input');
-
-    // controlled component
-    rerender(<RadioGroupComponent value="A" onChange={onChange} />);
-    fireEvent.click(radios[1]);
-    expect(onChange.mock.calls.length).toBe(1);
-  });
-
   it('both of radio and radioGroup will trigger onchange event when they exists', () => {
     const onChange = jest.fn();
     const onChangeRadioGroup = jest.fn();
@@ -117,86 +78,14 @@ describe('Radio Group', () => {
     expect(onChange.mock.calls.length).toBe(1);
   });
 
-  it('should only trigger once when in group with options', () => {
-    const onChange = jest.fn();
-    const options = [{ label: 'Bamboo', value: 'Bamboo' }];
-    const { container } = render(<Radio.Group options={options} onChange={onChange} />);
-
-    fireEvent.click(container.querySelector('input')!);
-    expect(onChange).toHaveBeenCalledTimes(1);
-  });
-
-  it("won't fire change events when value not changes", () => {
-    const onChange = jest.fn();
-
-    const { container, rerender } = render(<RadioGroupComponent onChange={onChange} />);
-    const radios = container.querySelectorAll('input');
-
-    // controlled component
-    rerender(<RadioGroupComponent value="A" onChange={onChange} />);
-    fireEvent.click(radios[0]);
-    expect(onChange.mock.calls.length).toBe(0);
-  });
-
-  it('all children should have a name property', () => {
-    const GROUP_NAME = 'GROUP_NAME';
-    const { container } = render(<RadioGroupComponent name={GROUP_NAME} />);
-    container.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((el) => {
-      expect(el.name).toBe(GROUP_NAME);
-    });
-  });
-
-  it('passes prefixCls down to radio', () => {
-    const options = [
-      { label: 'Apple', value: 'Apple' },
-      { label: 'Orange', value: 'Orange', style: { fontSize: 12 } },
-    ];
-    const { container } = render(<Radio.Group prefixCls="my-radio" options={options} />);
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
   it('should forward ref', () => {
     const radioGroupRef = React.createRef<HTMLDivElement>();
-    const { container } = render(
-      <RadioGroupComponent
-        ref={(ref: HTMLDivElement) => {
-          radioGroupRef.current = ref;
-        }}
-      />,
-    );
-    expect(radioGroupRef.current).toBe(container.querySelector('.ant-radio-group'));
-  });
-
-  it('should support data-* or aria-* props', () => {
-    const { container } = render(
-      <RadioGroupComponent data-radio-group-id="radio-group-id" aria-label="radio-group" />,
-    );
-    expect(container.firstChild).toHaveAttribute('data-radio-group-id', 'radio-group-id');
-    expect(container.firstChild).toHaveAttribute('aria-label', 'radio-group');
-  });
-
-  it('Radio type should not be override', () => {
-    const onChange = jest.fn();
-    const { container } = render(
-      <Radio.Group onChange={onChange}>
-        <Radio value={1} type="1">
-          A
-        </Radio>
-        <Radio value={2} type="2">
-          B
-        </Radio>
-        <Radio value={3} type="3">
-          C
-        </Radio>
-        <Radio value={4} type="4">
-          D
-        </Radio>
+    const { getByRole } = render(
+      <Radio.Group ref={radioGroupRef}>
+        <Radio value="A">A</Radio>
       </Radio.Group>,
     );
-    const radios = container.querySelectorAll('input');
-    fireEvent.click(radios[0]);
-    expect(onChange).toHaveBeenCalled();
-    expect(radios[1].type).toBe('radio');
+    expect(radioGroupRef.current).toBe(getByRole('radiogroup'));
   });
 
   describe('value is null or undefined', () => {

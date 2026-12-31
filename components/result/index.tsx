@@ -100,6 +100,10 @@ const Icon: React.FC<IconProps> = ({ icon, status, className, style }) => {
     );
   }
 
+  if (icon === null || icon === false) {
+    return null;
+  }
+
   if (ExceptionStatus.includes(`${status}`)) {
     const SVGComponent = ExceptionMap[status as ExceptionStatusType];
     return (
@@ -113,13 +117,9 @@ const Icon: React.FC<IconProps> = ({ icon, status, className, style }) => {
     IconMap[status as Exclude<ResultStatusType, ExceptionStatusType>],
   );
 
-  if (icon === null || icon === false) {
-    return null;
-  }
-
   return (
     <div className={className} style={style}>
-      {icon || iconNode}
+      {isReactRenderable(icon) ? icon : iconNode}
     </div>
   );
 };

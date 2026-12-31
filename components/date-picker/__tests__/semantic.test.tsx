@@ -132,6 +132,17 @@ describe('DatePicker.Semantic', () => {
     );
   });
 
+  it('should support custom time panel item text alignment', () => {
+    render(<DatePicker picker="time" open styles={{ popup: { item: { textAlign: 'end' } } }} />);
+
+    expect(document.body.querySelector('.ant-picker-time-panel-cell')).toHaveStyle(
+      'text-align: end',
+    );
+    expect(document.body.querySelector('.ant-picker-time-panel-cell-inner')).not.toHaveStyle(
+      'text-align: center',
+    );
+  });
+
   it('should support semantic styles', () => {
     const styles = {
       root: { backgroundColor: 'red' },
@@ -146,6 +157,24 @@ describe('DatePicker.Semantic', () => {
     expect(rootElement).toHaveStyle('background-color: rgb(255, 0, 0)');
     expect(inputElement).toHaveStyle('color: rgb(0, 0, 255)');
     expect(suffixElement).toHaveStyle('font-size: 20px');
+  });
+
+  it('preserves global popup styles when local styles override one property', () => {
+    render(
+      <ConfigProvider
+        datePicker={{
+          styles: { popup: { root: { color: 'red', padding: 12 }, content: { margin: 8 } } },
+        }}
+      >
+        <DatePicker open styles={{ popup: { root: { color: 'blue' } } }} />
+      </ConfigProvider>,
+    );
+
+    expect(document.body.querySelector('.ant-picker-dropdown')).toHaveStyle({
+      color: 'rgb(0, 0, 255)',
+      padding: '12px',
+    });
+    expect(document.body.querySelector('.ant-picker-content')).toHaveStyle({ margin: '8px' });
   });
 
   it('should support semantic classNames as function', () => {

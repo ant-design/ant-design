@@ -46,8 +46,7 @@ export interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> {
   direction?: Orientation;
   vertical?: boolean;
   orientation?: Orientation;
-  // No `stretch` since many components do not support that.
-  align?: 'start' | 'end' | 'center' | 'baseline';
+  align?: 'start' | 'end' | 'center' | 'baseline' | 'stretch';
   /** @deprecated please use `separator` instead */
   split?: React.ReactNode;
   separator?: React.ReactNode;
@@ -148,7 +147,7 @@ const InternalSpace = React.forwardRef<HTMLDivElement, SpaceProps>((props, ref) 
 
   // Calculate latest one
   const renderedItems = childNodes.map<React.ReactNode>((child, i) => {
-    const key = child?.key || `${itemClassName}-${i}`;
+    const key = child?.key || `${prefixCls}-item-${i}`;
     return (
       <Item
         prefix={prefixCls}

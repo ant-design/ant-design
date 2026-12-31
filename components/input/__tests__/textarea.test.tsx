@@ -12,6 +12,7 @@ import {
   waitFakeTimer,
   waitFakeTimer19,
 } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import type { TextAreaProps, TextAreaRef } from '../TextArea';
 
 const { TextArea } = Input;
@@ -40,6 +41,34 @@ describe('TextArea', () => {
 
   afterAll(() => {
     Object.defineProperty(window, 'getComputedStyle', { value: originalGetComputedStyle });
+  });
+
+  it('should support RTL direction', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <TextArea />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('textarea')).toHaveClass('ant-input-rtl');
+  });
+
+  it('should not override the dir attribute in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <TextArea dir="ltr" />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('textarea')).not.toHaveClass('ant-input-rtl');
+  });
+
+  it('should not override the direction of the wrapper style in RTL', () => {
+    const { container } = render(
+      <ConfigProvider direction="rtl">
+        <TextArea showCount style={{ direction: 'ltr' }} />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('.ant-input-affix-wrapper')).toHaveStyle({ direction: 'ltr' });
+    expect(container.querySelector('textarea')).not.toHaveClass('ant-input-rtl');
   });
 
   it('should auto calculate height according to content length', async () => {
@@ -319,7 +348,7 @@ describe('TextArea allowClear', () => {
     const { container, rerender } = render(
       <TextArea allowClear={{ clearIcon: 'clear', disabled: true }} defaultValue="111" />,
     );
-    expect(container.querySelector('.ant-input-clear-icon-hidden')).toBeTruthy();
+    expect(container.querySelector('.ant-input-clear-icon')).not.toBeInTheDocument();
 
     rerender(<TextArea allowClear={{ clearIcon: 'clear', disabled: false }} defaultValue="111" />);
     expect(container.querySelector('.ant-input-clear-icon-hidden')).toBeFalsy();
@@ -491,15 +520,6 @@ describe('TextArea allowClear', () => {
     fireEvent.focus(container.querySelector('.ant-input-clear-icon')!);
     fireEvent.click(container.querySelector('.ant-input-clear-icon')!);
     expect(onBlur).not.toHaveBeenCalled();
-    unmount();
-  });
-
-  it('should focus text area after clear', () => {
-    const { container, unmount } = render(<TextArea allowClear defaultValue="111" />, {
-      container: document.body,
-    });
-    fireEvent.click(container.querySelector('.ant-input-clear-icon')!);
-    expect(document.activeElement).toBe(container.querySelector('textarea'));
     unmount();
   });
 

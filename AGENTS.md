@@ -37,6 +37,7 @@ ant-design/
 
 - 判断数据类型时，优先使用 `@rc-component/util` 中的 `isNonNullable`、`isReactRenderable`，或 `components/_util/is.ts` 中已有的方法，例如 `isNumber`、`isString`、`isPlainObject`、`isFunction`、`isThenable`、`isPrimitive`。
 - 仅当 `components/_util/is.ts` 中没有合适方法，或当前场景需要更严格、更特殊的判断逻辑时，再使用内联 `typeof`、`instanceof` 等判断方式。
+- CSS-in-JS 样式覆盖使用类选择器。没有父选择器时，拼接组件类名应写完整选择器（如 `` `${componentCls}-placement-left` ``）。`&-suffix` 仅用于父选择器以可拼接的类名结尾的嵌套规则。
 
 ## 样式优先级规范
 
@@ -62,6 +63,10 @@ ant-design/
 - 禁止在 `__tests__` 目录下使用 `antd`、`antd/es/*`、`antd/lib/*`、`antd/locale/*`、`.dumi/*`、`@@/*` 这类绝对路径或别名路径去引用仓库内代码。
 - 如需引用仓库外第三方依赖，仍按依赖包名正常导入，例如 `react`、`@testing-library/react`、`dayjs`。
 
+## 站点代码测试规范 {#site-tests}
+
+- 在 `.dumi/` 目录下新增或修改站点代码时，无需新增任何测试用例。
+
 ---
 
 ## 文档规范
@@ -72,7 +77,7 @@ ant-design/
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| disabled | Whether the component is disabled | boolean | false | - | × |
+| disabled | Whether the component is disabled | boolean | false | - | - |
 | loadingIcon | (Only supports global configuration) Custom loading icon | ReactNode | - | - | 6.2.0 |
 | type | Button type | `primary` \| `default` | `default` | - | ✔ |
 
@@ -80,7 +85,7 @@ ant-design/
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| disabled | 是否禁用 | boolean | false | - | × |
+| disabled | 是否禁用 | boolean | false | - | - |
 | loadingIcon | (仅支持全局配置) 自定义加载图标 | ReactNode | - | × | 6.2.0 |
 | type | 按钮类型 | `primary` \| `default` | `default` | - | ✔ |
 
@@ -91,7 +96,7 @@ ant-design/
 - 类型：使用 TypeScript 定义的类型
 - 默认值：字符串用反引号，布尔/数字直接写，无默认值用 `-`
 - 版本：新增属性需声明引入的版本号；上个大版本已存在属性标注 `-`；仅支持全局配置的属性标注 `×`
-- 全局配置：支持全局配置的属性需标注版本号；上个大版本已支持的标注 `✔`；不支持全局配置的属性标注 `×`
+- 全局配置：支持全局配置的属性需标注版本号；上个大版本已支持的标注 `✔`；不支持全局配置的属性标注 `-`
 
 ### 文档锚点 ID 规范
 
@@ -126,6 +131,8 @@ ant-design/
 
 - 新特性开发需基于 `feature` 分支，PR 目标分支也需为 `feature`
 - 其余提交至 `master` 分支
+- 当前 PR 的目标分支为 `master` 时，必须先基于最新的 `feature` 分支进行一次模拟合并，并结合当前 PR 的 diff 逐项判断冲突来源；仅当当前 PR 的改动内容与 `feature` 存在冲突时，才将 PR 目标分支改为 `feature`，按下条规则清理提交历史并解决相关冲突；若无冲突，或冲突仅来自 `master` 与 `feature` 之间与当前 PR 无关的改动，则保持目标分支为 `master`。不得仅因存在冲突，或冲突文件与 PR 改动文件相同，就改投 `feature`。
+- PR 的原目标分支为 `master` 时，若需更改目标分支为 `feature` 或 `next`，必须先对 PR 源分支进行 rebase 清理，仅将当前 PR 的相关提交重放到新目标分支的最新版本上，保持提交历史干净；不得带入 `master` 上与当前 PR 无关的他人提交或改动。清理后需检查相对新目标分支的提交列表和 diff，确认仅包含当前 PR 的预期改动。
 - 分支命名规范：
   - 功能开发：`feat/description-of-feature`
   - 问题修复：`fix/issue-number-or-description`

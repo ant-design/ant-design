@@ -6,6 +6,7 @@ import { clsx } from 'clsx';
 import { useMergeSemantic } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import type { InputStatus } from '../_util/statusUtils';
+import { getMergedStatus } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
 import type { ConfigConsumerProps } from '../config-provider';
 import { ConfigContext } from '../config-provider';
@@ -19,6 +20,11 @@ import type {
   SelectSemanticAllType,
 } from '../select';
 import Select from '../select';
+import DisabledContext from '../config-provider/DisabledContext';
+import useSize from '../config-provider/hooks/useSize';
+import { FormItemInputContext } from '../form/context';
+import useVariants from '../form/hooks/useVariants';
+import { useCompactItemContext } from '../space/Compact';
 
 export type AutoCompleteSemanticType = {
   classNames?: {
@@ -27,6 +33,7 @@ export type AutoCompleteSemanticType = {
     input?: string;
     placeholder?: string;
     content?: string;
+    clear?: string;
     popup?: NonNullable<SelectSemanticAllType['classNames']>['popup'];
   };
   styles?: {
@@ -35,6 +42,7 @@ export type AutoCompleteSemanticType = {
     input?: React.CSSProperties;
     placeholder?: React.CSSProperties;
     content?: React.CSSProperties;
+    clear?: React.CSSProperties;
     popup?: NonNullable<SelectSemanticAllType['styles']>['popup'];
   };
 };
@@ -81,13 +89,13 @@ export interface AutoCompleteProps<
   classNames?: AutoCompleteSemanticAllType['classNamesAndFn'];
   styles?: AutoCompleteSemanticAllType['stylesAndFn'];
   /** @deprecated Please use `popupRender` instead */
-  dropdownRender?: (menu: React.ReactElement) => React.ReactElement;
-  popupRender?: (menu: React.ReactElement) => React.ReactElement;
+  dropdownRender?: (menu: React.ReactElement) => React.ReactNode;
+  popupRender?: (menu: React.ReactElement) => React.ReactNode;
   /** @deprecated Please use `styles.popup.root` instead */
   dropdownStyle?: React.CSSProperties;
   /** @deprecated Please use `onOpenChange` instead */
   onDropdownVisibleChange?: (visible: boolean) => void;
-  onOpenChange?: (visible: boolean) => void;
+  onOpenChange?: (open: boolean) => void;
   showSearch?:
     | boolean
     | Pick<
@@ -120,8 +128,16 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     onOpenChange,
     styles,
     classNames,
+    suffix,
+    suffixIcon,
     popupMatchSelectWidth,
     dropdownMatchSelectWidth,
+    allowClear,
+    size: customizeSize,
+    disabled: customDisabled,
+    status: customStatus,
+    variant: customizeVariant,
+    bordered,
   } = props;
   const childNodes: React.ReactElement[] = toArray(children);
 
@@ -193,6 +209,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       dropdownRender: 'popupRender',
       onDropdownVisibleChange: 'onOpenChange',
       dataSource: 'options',
+      suffixIcon: 'suffix',
     };
 
     Object.entries(deprecatedProps).forEach(([oldProp, newProp]) => {
@@ -200,9 +217,24 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     });
   }
 
-  const { getPrefixCls } = React.useContext<ConfigConsumerProps>(ConfigContext);
+  const { getPrefixCls, direction } = React.useContext<ConfigConsumerProps>(ConfigContext);
 
   const prefixCls = getPrefixCls('select', customizePrefixCls);
+
+  // ===================== Size =====================
+  const { compactSize } = useCompactItemContext(prefixCls, direction);
+  const mergedSize = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
+
+  // ===================== Disabled =====================
+  const disabled = React.useContext(DisabledContext);
+  const mergedDisabled = customDisabled ?? disabled;
+
+  // ===================== Form Status =====================
+  const { status: contextStatus } = React.useContext(FormItemInputContext);
+  const mergedStatus = getMergedStatus(contextStatus, customStatus);
+
+  // ===================== Variant =====================
+  const [variant] = useVariants('select', customizeVariant, bordered);
 
   // =========== Merged Props for Semantic ===========
   const mergedProps: AutoCompleteProps = {
@@ -210,6 +242,10 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     popupRender: mergedPopupRender,
     onOpenChange: mergedOnOpenChange,
     popupMatchSelectWidth: mergedPopupMatchSelectWidth,
+    size: mergedSize,
+    disabled: mergedDisabled,
+    status: mergedStatus,
+    variant,
   };
 
   // ========================= Style ==========================
@@ -235,6 +271,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       input: mergedClassNames.input,
       placeholder: mergedClassNames.placeholder,
       content: mergedClassNames.content,
+      clear: mergedClassNames.clear,
       popup: {
         root: clsx(popupClassName, dropdownClassName, mergedClassNames.popup.root),
         list: mergedClassNames.popup.list,
@@ -251,6 +288,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       prefix: mergedStyles.prefix,
       placeholder: mergedStyles.placeholder,
       content: mergedStyles.content,
+      clear: mergedStyles.clear,
       popup: {
         root: { ...dropdownStyle, ...mergedStyles.popup.root },
         list: mergedStyles.popup.list,
@@ -260,17 +298,21 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
     [mergedStyles, style, dropdownStyle],
   );
 
+  const mergedSuffix = suffix !== undefined ? suffix : (suffixIcon ?? null);
+
   return (
     <Select
       ref={ref}
-      suffixIcon={null}
       {...omit(props, [
         'dataSource',
         'dropdownClassName',
         'popupClassName',
         'onDropdownVisibleChange',
         'onOpenChange',
+        'suffixIcon',
+        'allowClear',
       ])}
+      suffix={mergedSuffix}
       prefixCls={prefixCls}
       classNames={finalClassNames}
       styles={finalStyles}
@@ -278,6 +320,7 @@ const AutoComplete: React.ForwardRefRenderFunction<RefSelectProps, AutoCompleteP
       popupRender={mergedPopupRender}
       onOpenChange={mergedOnOpenChange}
       popupMatchSelectWidth={mergedPopupMatchSelectWidth}
+      allowClear={allowClear}
       {...{
         // Internal api
         getInputElement,

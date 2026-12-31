@@ -129,23 +129,24 @@ export const ConfirmContent: React.FC<
   const mergedLocale = staticLocale || locale;
 
   // ================== Locale Text ==================
-  const okTextLocale = okText || (mergedOkCancel ? mergedLocale?.okText : mergedLocale?.justOkText);
-  const cancelTextLocale = cancelText || mergedLocale?.cancelText;
+  const okTextLocale = fallbackProp(
+    okText,
+    mergedOkCancel ? mergedLocale?.okText : mergedLocale?.justOkText,
+  );
+  const cancelTextLocale = fallbackProp(cancelText, mergedLocale?.cancelText);
 
   // ================= Context Value =================
   const { closable } = restProps;
   const { onClose } = isPlainObject(closable) ? closable : {};
 
-  const memoizedValue = React.useMemo<ModalContextProps>(() => {
-    return {
-      autoFocusButton: mergedAutoFocusButton,
-      cancelTextLocale,
-      okTextLocale,
-      mergedOkCancel,
-      onClose,
-      ...restProps,
-    };
-  }, [mergedAutoFocusButton, cancelTextLocale, okTextLocale, mergedOkCancel, onClose, restProps]);
+  const contextValue: ModalContextProps = {
+    autoFocusButton: mergedAutoFocusButton,
+    cancelTextLocale,
+    okTextLocale,
+    mergedOkCancel,
+    onClose,
+    ...restProps,
+  };
 
   // ====================== Footer Origin Node ======================
   const footerOriginNode = (
@@ -180,7 +181,7 @@ export const ConfirmContent: React.FC<
         </div>
       </div>
       {footer === undefined || isFunction(footer) ? (
-        <ModalContextProvider value={memoizedValue}>
+        <ModalContextProvider value={contextValue}>
           <div className={`${confirmPrefixCls}-btns`}>
             {isFunction(footer) ? footer(footerOriginNode, { OkBtn, CancelBtn }) : footerOriginNode}
           </div>

@@ -135,7 +135,7 @@ const Footer: React.FC = () => {
         {
           title: 'Ant Design Landing',
           description: <FormattedMessage id="app.footer.landing" />,
-          url: 'https://landing.ant.design',
+          url: 'https://github.com/ant-design/ant-design-landing',
           openExternal: true,
         },
         {

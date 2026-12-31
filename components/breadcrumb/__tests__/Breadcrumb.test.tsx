@@ -181,6 +181,27 @@ describe('Breadcrumb', () => {
     expect(asFragment().firstChild).toMatchSnapshot();
   });
 
+  it.each([
+    { item: {}, expectedHref: '/child' },
+    { item: { href: '/parent' }, expectedHref: '/parent/child' },
+    { item: { path: 'parent' }, expectedHref: '#/parent/child' },
+  ])('should render menu path as $expectedHref', ({ item, expectedHref }) => {
+    render(
+      <Breadcrumb
+        items={[
+          {
+            ...item,
+            title: 'Parent',
+            menu: { items: [{ path: '/child', title: 'Child' }] },
+            dropdownProps: { open: true },
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole('link', { name: 'Child' })).toHaveAttribute('href', expectedHref);
+  });
+
   it('should accept undefined items', () => {
     const { asFragment } = render(<Breadcrumb items={undefined!} />);
     expect(asFragment().firstChild).toMatchSnapshot();
@@ -291,6 +312,25 @@ describe('Breadcrumb', () => {
     const wrapper = render(<Breadcrumb items={[{ title: 'test', className: testClassName }]} />);
     const item = await wrapper.findByText('test');
     expect(item).toHaveClass(testClassName);
+  });
+
+  it('should apply `style` to the item link', () => {
+    render(
+      <>
+        <Breadcrumb
+          items={[
+            { title: 'Text', style: { color: 'rgb(255, 0, 0)' } },
+            { title: 'Link', href: '/link', style: { color: 'rgb(0, 255, 0)' } },
+          ]}
+        />
+        <Breadcrumb>
+          <Breadcrumb.Item style={{ color: 'rgb(0, 0, 255)' }}>Child</Breadcrumb.Item>
+        </Breadcrumb>
+      </>,
+    );
+    expect(screen.getByText('Text')).toHaveStyle({ color: 'rgb(255, 0, 0)' });
+    expect(screen.getByRole('link', { name: 'Link' })).toHaveStyle({ color: 'rgb(0, 255, 0)' });
+    expect(screen.getByText('Child')).toHaveStyle({ color: 'rgb(0, 0, 255)' });
   });
 
   it('Breadcrumb.Item menu type', () => {

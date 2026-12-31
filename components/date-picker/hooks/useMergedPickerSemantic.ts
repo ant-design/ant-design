@@ -30,6 +30,7 @@ const useMergedPickerSemantic = <P extends AnyObject = AnyObject>(
     {
       popup: {
         _default: 'root',
+        root: {},
       },
     },
   );

@@ -3,8 +3,8 @@ import { spyElementPrototypes } from '@rc-component/util';
 
 import Tour from '..';
 import mountTest from '../../../tests/shared/mountTest';
-import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, screen } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import type { TourProps } from '../interface';
 
 const mockBtnRect = (
@@ -27,7 +27,15 @@ const mockBtnRect = (
 };
 describe('Tour', () => {
   mountTest(Tour);
-  rtlTest(Tour);
+
+  it('renders the open step in RTL', () => {
+    const { getByText } = render(
+      <ConfigProvider direction="rtl">
+        <Tour open steps={[{ title: 'First step' }]} />
+      </ConfigProvider>,
+    );
+    expect(getByText('First step').closest('.ant-tour')).toHaveClass('ant-tour-rtl');
+  });
 
   it('single', () => {
     const App: React.FC = () => {
@@ -171,6 +179,33 @@ describe('Tour', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
     expect(baseElement.querySelector('#btnName')).toHaveTextContent('finishButton');
     expect(baseElement).toMatchSnapshot();
+  });
+
+  it.each([
+    ['Next', 'nextButtonProps', 0],
+    ['Previous', 'prevButtonProps', 1],
+    ['Finish', 'nextButtonProps', 1],
+  ] as const)('passes the click event to the %s button callback', (name, buttonProps, current) => {
+    const onClick = jest.fn((event: React.MouseEvent<HTMLElement>) => event?.currentTarget);
+    render(
+      <Tour
+        open
+        current={current}
+        steps={[
+          { title: 'First', [buttonProps]: { onClick } },
+          { title: 'Second', [buttonProps]: { onClick } },
+        ]}
+      />,
+    );
+
+    const button = screen.getByRole('button', { name });
+    fireEvent.click(button, { ctrlKey: true });
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'click', ctrlKey: true, button: 0 }),
+    );
+    expect(onClick).toHaveReturnedWith(button);
   });
 
   it('Primary', () => {

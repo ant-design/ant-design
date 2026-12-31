@@ -66,6 +66,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
     prefixCls: customizePrefixCls,
     inputPrefixCls: customizeInputPrefixCls,
     className,
+    rootClassName,
     size: customizeSize,
     style,
     enterButton = false,
@@ -105,10 +106,17 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
   const variant = isVariantConfigured ? mergedVariant : undefined;
   const [inputVariant] = useVariant('inputSearch', customizeVariant, props.bordered, 'input');
 
+  const prefixCls = getPrefixCls('input-search', customizePrefixCls);
+  const { compactSize } = useCompactItemContext(prefixCls, direction);
+
+  const size = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
+
   const mergedProps: SearchProps = {
     ...props,
     enterButton,
     variant,
+    size,
+    disabled: mergedDisabled,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -131,12 +139,8 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
 
   const composedRef = React.useRef<boolean>(false);
 
-  const prefixCls = getPrefixCls('input-search', customizePrefixCls);
   const inputPrefixCls = getPrefixCls('input', customizeInputPrefixCls);
   const [hashId, cssVarCls] = useStyle(prefixCls);
-  const { compactSize } = useCompactItemContext(prefixCls, direction);
-
-  const size = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
 
   const inputRef = React.useRef<InputRef>(null);
 
@@ -187,12 +191,15 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
   if (isAntdButton || enterButtonAsElement.type === 'button') {
     const enterButtonProps = enterButtonAsElement.props as Pick<
       ButtonProps,
-      'className' | 'disabled' | 'loading'
+      'className' | 'disabled' | 'loading' | 'onMouseDown'
     >;
 
     button = cloneElement(enterButtonAsElement, {
       disabled: mergedDisabled || enterButtonProps.disabled || (!isAntdButton && loading),
-      onMouseDown,
+      onMouseDown: (e: React.MouseEvent<HTMLElement>) => {
+        enterButtonProps.onMouseDown?.(e);
+        onMouseDown(e);
+      },
       onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
         (
           enterButtonAsElement as React.ReactElement<{
@@ -250,6 +257,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
       [`${prefixCls}-with-button`]: !!enterButton,
     },
     className,
+    rootClassName,
     contextClassName,
     hashId,
     mergedClassNames.root,

@@ -32,6 +32,13 @@ describe('Empty', () => {
     expect(container.querySelector('.ant-empty-description')).not.toBeInTheDocument();
   });
 
+  it.each([null, ''])('keeps the built-in image accessible for description=%p', (description) => {
+    const { container } = render(<Empty description={description} />);
+
+    expect(container.querySelector('.ant-empty-description')).not.toBeInTheDocument();
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
+  });
+
   it('should support nativeElement ref', () => {
     const ref = React.createRef<React.ComponentRef<typeof Empty>>();
     const { container } = render(<Empty ref={ref} />);
@@ -49,15 +56,6 @@ describe('Empty', () => {
   it('description can be false', () => {
     const { container } = render(<Empty description={false} />);
     expect(container.querySelector('.ant-empty-description')).toBeFalsy();
-  });
-
-  it('should render in RTL direction', () => {
-    const { asFragment } = render(
-      <ConfigProvider direction="rtl">
-        <Empty />
-      </ConfigProvider>,
-    );
-    expect(asFragment().firstChild).toMatchSnapshot();
   });
 
   it('dark mode compatible', () => {
@@ -144,6 +142,7 @@ describe('Empty', () => {
       </ConfigProvider>,
     );
     expect(container.querySelector('title')?.textContent).toBe('Empty');
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
   });
 
   it('PRESENTED_IMAGE_SIMPLE should render default description when locale is missing', () => {
@@ -218,11 +217,13 @@ describe('Empty', () => {
       'src',
       'https://example.com/foobar.jpg',
     );
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
   });
 
   it('should render numeric 0 for description and children', () => {
     const { container } = render(<Empty description={0}>{0}</Empty>);
     expect(container.querySelector('.ant-empty-description')?.textContent).toBe('0');
+    expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
     expect(container.querySelector('.ant-empty-footer')?.textContent).toBe('0');
   });
 });

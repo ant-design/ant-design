@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { UserOutlined } from '@ant-design/icons';
 import { renderToString } from 'react-dom/server';
 
@@ -39,14 +40,19 @@ describe('Layout', () => {
     unmount();
   });
 
-  it('umount from multiple siders', async () => {
+  it.each([
+    [0, 1],
+    [1, 0],
+  ])('keeps the sider layout until nested siders unmount in order %i, %i', (first, second) => {
     const App: React.FC = () => {
       const [hide1, setHide1] = useState(false);
       const [hide2, setHide2] = useState(false);
       return (
         <Layout>
-          {hide1 ? null : <Sider>Sider</Sider>}
-          {hide2 ? null : <Sider>Sider</Sider>}
+          <div>
+            {hide1 ? null : <Sider>Sider</Sider>}
+            {hide2 ? null : <Sider>Sider</Sider>}
+          </div>
           <Content>
             <button onClick={() => setHide1(true)} type="button">
               hide sider 1
@@ -62,11 +68,11 @@ describe('Layout', () => {
     expect(container.querySelector('.ant-layout')?.className.includes('ant-layout-has-sider')).toBe(
       true,
     );
-    fireEvent.click(container.querySelectorAll('button')[0]);
+    fireEvent.click(container.querySelectorAll<HTMLButtonElement>('button')[first]);
     expect(container.querySelector('.ant-layout')?.className.includes('ant-layout-has-sider')).toBe(
       true,
     );
-    fireEvent.click(container.querySelectorAll('button')[1]);
+    fireEvent.click(container.querySelectorAll<HTMLButtonElement>('button')[second]);
     expect(container.querySelector('.ant-layout')?.className.includes('ant-layout-has-sider')).toBe(
       false,
     );
@@ -332,6 +338,18 @@ describe('Layout', () => {
     const header = container.querySelector('.standalone-header')!;
     expect(header).toHaveClass('foo');
   });
+
+  // https://github.com/ant-design/ant-design/issues/59696
+  it.each([
+    ['Header', Header],
+    ['Content', Content],
+    ['Footer', Footer],
+  ] as const)('%s should apply rootClassName', (_, Component) => {
+    const { container } = render(<Component rootClassName="custom-root" />);
+
+    expect(container.firstChild).toHaveClass('custom-root');
+    expect(container.firstChild).not.toHaveAttribute('rootClassName');
+  });
 });
 
 describe('Sider', () => {
@@ -421,6 +439,30 @@ describe('Sider', () => {
       container.querySelector<HTMLDivElement>('.ant-layout-sider-zero-width-trigger')?.style
         .background,
     ).toBe('rgb(255, 153, 102)');
+  });
+
+  it('zero width trigger should round and outline the side away from the sider', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Sider collapsedWidth={0} collapsible reverseArrow theme="light" />
+      </StyleProvider>,
+    );
+    const css = extractStyle(cache, { plain: true });
+    const getRule = (selector: string) => css.split(`${selector}{`)[1].split('}')[0];
+
+    const trigger = getRule('.ant-layout-sider .ant-layout-sider-zero-width-trigger');
+    expect(trigger).toContain('border-start-end-radius:');
+    expect(trigger).toContain('border-end-end-radius:');
+
+    const rightTrigger = getRule('.ant-layout-sider .ant-layout-sider-zero-width-trigger-right');
+    expect(rightTrigger).toContain('border-start-start-radius:');
+    expect(rightTrigger).toContain('border-end-start-radius:');
+
+    const lightRightTrigger = getRule(
+      '.ant-layout-sider-light .ant-layout-sider-zero-width-trigger-right',
+    );
+    expect(lightRightTrigger).toContain('border-inline-end:0');
   });
 
   it('should be able to customize zero width trigger by trigger prop', () => {

@@ -50,20 +50,17 @@ export function getOverflowOptions(
       break;
   }
 
-  const mergedOverflow = {
-    ...baseOverflow,
-    ...overflow,
-  };
+  const { adjustX, adjustY } = overflow;
 
-  // Support auto shift
-  if (!mergedOverflow.shiftX) {
-    mergedOverflow.adjustX = true;
+  // @rc-component/trigger treats numeric 0 as enabled, so pass booleans.
+  if (adjustX !== undefined || !baseOverflow.shiftX) {
+    baseOverflow.adjustX = adjustX !== 0;
   }
-  if (!mergedOverflow.shiftY) {
-    mergedOverflow.adjustY = true;
+  if (adjustY !== undefined || !baseOverflow.shiftY) {
+    baseOverflow.adjustY = adjustY !== 0;
   }
 
-  return mergedOverflow;
+  return baseOverflow;
 }
 
 type PlacementType = keyof BuildInPlacements;

@@ -15,39 +15,66 @@ jobs:
   verify:
     if: github.event.pull_request.user.login != 'renovate[bot]' && github.event.pull_request.user.login != 'Copilot'
     permissions:
-      pull-requests: write  # for actions-cool/verify-files-modify to update status of PRs
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
-      - name: verify-version
-        uses: actions-cool/verify-files-modify@a54698778b0a8570ffc245c2a03ac80be849c9fb # pin to latest verified commit
-        with:
-          forbid-paths: '.github/, scripts/'
-          forbid-files: 'CHANGELOG.zh-CN.md, CHANGELOG.en-US.md, LICENSE'
-          skip-contribution-count: 10
-          skip-verify-authority: write
-          skip-label: skip-verify-files
-          assignees: 'afc163, zombieJ, xrkffgg, MadCcc'
-          comment-mark: version
-          comment: |
+      - name: Verify protected files
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        env:
+          VERSION_COMMENT: >-
             Hi @${{ github.event.pull_request.user.login }}. Thanks for your contribution. The path `.github/` or `scripts/` and `CHANGELOG` is only maintained by team members. This current PR will be closed and team members will help on this.
-          close: true
-          set-failed: false
-
-  readme:
-    if: github.event.pull_request.user.login != 'renovate[bot]' && github.event.pull_request.user.login != 'Copilot'
-    permissions:
-      pull-requests: write  # for actions-cool/verify-files-modify to update status of PRs
-    runs-on: ubuntu-latest
-    steps:
-      - name: verify-readme
-        uses: actions-cool/verify-files-modify@a54698778b0a8570ffc245c2a03ac80be849c9fb # pin to latest verified commit
-        with:
-          forbid-files: README.md
-          skip-verify-authority: write
-          skip-label: skip-verify-files
-          assignees: 'afc163, zombieJ, xrkffgg, MadCcc'
-          comment-mark: readmeCheck
-          comment: |
+          README_COMMENT: >-
             Hi @${{ github.event.pull_request.user.login }}. Thanks for your contribution. But, we don't have plan to add README of more languages. This current PR will be closed and team members will help on this.
-          close: true
-          set-failed: false
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (pr.labels.some(label => label.name === 'skip-verify-files')) return;
+
+            const { data: author } = await github.rest.repos.getCollaboratorPermissionLevel({
+              ...context.repo, username: pr.user.login,
+            });
+            if (['write', 'admin'].includes(author.permission)) return;
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              ...context.repo, pull_number: pr.number, per_page: 100,
+            });
+            const notices = [];
+            const protectedFiles = ['CHANGELOG.zh-CN.md', 'CHANGELOG.en-US.md', 'LICENSE'];
+            const touchesProtectedFiles = files.some(({ filename }) =>
+              filename.startsWith('.github/') ||
+              filename.startsWith('scripts/') ||
+              protectedFiles.includes(filename)
+            );
+            if (touchesProtectedFiles) {
+              const { data: commits } = await github.rest.repos.listCommits({
+                ...context.repo, author: pr.user.login, per_page: 10,
+              });
+              if (commits.length < 10) notices.push(['version', process.env.VERSION_COMMENT]);
+            }
+            if (files.some(file => file.filename === 'README.md')) {
+              notices.push(['readmeCheck', process.env.README_COMMENT]);
+            }
+            if (!notices.length) return;
+
+            const issue = { ...context.repo, issue_number: pr.number };
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              ...issue, per_page: 100,
+            });
+            for (const [key, message] of notices) {
+              const marker = `<!-- Created by actions-cool/verify-files-modify. Do not remove. ${key} -->`;
+              const existing = comments.find(comment =>
+                comment.user?.login === 'github-actions[bot]' && comment.body?.endsWith(marker)
+              );
+              const body = `${message}\n\n${marker}`;
+              if (existing) {
+                await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+              } else {
+                await github.rest.issues.createComment({ ...issue, body });
+              }
+            }
+
+            await github.rest.issues.addAssignees({
+              ...issue, assignees: ['afc163', 'zombieJ', 'xrkffgg', 'MadCcc'],
+            });
+            await github.rest.issues.update({ ...issue, state: 'closed' });

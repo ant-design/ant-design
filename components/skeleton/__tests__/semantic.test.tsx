@@ -14,12 +14,12 @@ const genSkeleton = (props?: SkeletonProps) => render(<Skeleton {...props} />);
 
 describe('Skeleton.Semantic', () => {
   it('Skeleton should apply custom styles to semantic elements', () => {
-    const rootStyle = { background: 'pink' };
-    const headerStyle = { background: 'green' };
-    const sectionStyle = { background: 'yellow' };
-    const avatarStyle = { background: 'blue' };
-    const titleStyle = { background: 'red' };
-    const paragraphStyle = { background: 'orange' };
+    const rootStyle = { backgroundColor: 'rgb(255, 192, 203)' };
+    const headerStyle = { backgroundColor: 'rgb(0, 128, 0)' };
+    const sectionStyle = { backgroundColor: 'rgb(255, 255, 0)' };
+    const avatarStyle = { backgroundColor: 'rgb(0, 0, 255)' };
+    const titleStyle = { backgroundColor: 'rgb(255, 0, 0)' };
+    const paragraphStyle = { backgroundColor: 'rgb(255, 165, 0)' };
 
     const customClassNames: Required<GetProp<SkeletonProps, 'classNames', 'Return'>> = {
       root: 'custom-root',
@@ -154,6 +154,22 @@ describe('Skeleton.Semantic', () => {
     expect(paragraphElement).toHaveStyle({ padding: '6px' });
     expect(paragraphElement).toHaveClass('demo-skeleton-paragraph-active');
   });
+
+  it.each(['avatar', 'title', 'paragraph'] as const)(
+    'should merge className and style of %s with semantic ones',
+    (name) => {
+      const { container } = genSkeleton({
+        classNames: { [name]: 'semantic-class' },
+        styles: { [name]: { color: 'rgb(255, 0, 0)', padding: 10 } },
+        [name]: { className: 'own-class', style: { padding: 20, margin: 30 } },
+      });
+
+      const element = container.querySelector<HTMLElement>(`.ant-skeleton-${name}`);
+      expect(element).toHaveClass('semantic-class', 'own-class');
+      expect(element).toHaveStyle({ color: 'rgb(255, 0, 0)', padding: '20px', margin: '30px' });
+    },
+  );
+
   it('should follow root style priority', () => {
     const { container } = render(
       <ConfigProvider

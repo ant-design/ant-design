@@ -68,13 +68,10 @@ describe('Result', () => {
     expect(container.querySelectorAll('.ant-result-500')).toHaveLength(1);
   });
 
-  it('🙂  When status = 404, the icon is an image', () => {
+  it('renders the 404 image without empty title or extra elements', () => {
     const { container } = render(<Result status="404" />);
     expect(container.querySelectorAll('.ant-result-404 .ant-result-image')).toHaveLength(1);
-  });
-
-  it('🙂  When extra is undefined, the extra dom is undefined', () => {
-    const { container } = render(<Result status="404" />);
+    expect(container.querySelectorAll('.ant-result-title')).toHaveLength(0);
     expect(container.querySelectorAll('.ant-result-extra')).toHaveLength(0);
   });
 
@@ -83,11 +80,6 @@ describe('Result', () => {
     const extraNode = container.querySelector('.ant-result-extra');
     expect(extraNode).not.toBe(null);
     expect(extraNode?.textContent).toBe('0');
-  });
-
-  it('🙂  When title is undefined, the title dom is not rendered', () => {
-    const { container } = render(<Result status="404" />);
-    expect(container.querySelectorAll('.ant-result-title')).toHaveLength(0);
   });
 
   it('🙂  result should support className', () => {
@@ -116,6 +108,15 @@ describe('Result', () => {
     expect(container2.querySelectorAll('.ant-result-icon')).toHaveLength(0);
   });
 
+  it('should hide exception icon by setting icon to false or null', () => {
+    (['403', '404', '500'] as const).forEach((status) => {
+      ([null, false] as const).forEach((icon) => {
+        const { container } = render(<Result status={status} icon={icon} />);
+        expect(container.querySelectorAll('.ant-result-icon')).toHaveLength(0);
+      });
+    });
+  });
+
   it('should pass data-* attributes to root element', () => {
     const { getByTestId } = render(
       <Result status="success" title="Success" data-testid="my-result" data-track-id="track-123" />,
@@ -137,5 +138,10 @@ describe('Result', () => {
 
     const root = getByLabelText('操作结果');
     expect(root).toHaveAttribute('aria-describedby', 'result-description');
+  });
+
+  it('should render numeric 0 icon', () => {
+    const { container } = render(<Result status="success" icon={0} />);
+    expect(container.querySelector('.ant-result-icon')?.textContent).toBe('0');
   });
 });
