@@ -4,7 +4,13 @@ import { composeRef, omit, pickAttrs } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import fallbackProp from '../_util/fallbackProp';
-import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
+import {
+  mergeClassNames,
+  mergeStyles,
+  resolveStyleOrClass,
+  useMergeSemantic,
+  useSemanticRootStyle,
+} from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { cloneElement } from '../_util/reactNode';
 import Button from '../button/Button';
@@ -55,6 +61,7 @@ export interface SearchProps extends InputProps {
   ) => void;
   searchIcon?: React.ReactNode;
   enterButton?: React.ReactNode;
+  enterButtonProps?: ButtonProps;
   loading?: boolean;
   onPressEnter?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   classNames?: InputSearchSemanticAllType['classNamesAndFn'];
@@ -70,6 +77,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
     size: customizeSize,
     style,
     enterButton = false,
+    enterButtonProps: customizeEnterButtonProps,
     searchIcon: customizeSearchIcon,
     addonAfter,
     loading,
@@ -218,25 +226,55 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
         : {}),
     });
   } else {
+    const {
+      className: enterButtonClassName,
+      disabled: enterButtonDisabled,
+      loading: enterButtonLoading,
+      onClick: enterButtonOnClick,
+      onMouseDown: enterButtonOnMouseDown,
+      classNames: enterButtonClassNames,
+      styles: enterButtonStyles,
+      ...restEnterButtonProps
+    } = customizeEnterButtonProps || {};
+
+    // Button prioritizes a color and variant pair over type and danger.
+    const defaultButtonProps: ButtonProps = {};
+    if (!restEnterButtonProps.type && !restEnterButtonProps.danger) {
+      defaultButtonProps.color = enterButton ? 'primary' : 'default';
+      if (variant === 'borderless' || variant === 'filled' || variant === 'underlined') {
+        defaultButtonProps.variant = 'text';
+      } else if (enterButton) {
+        defaultButtonProps.variant = 'solid';
+      }
+    }
+
     button = (
       <Button
-        classNames={mergedClassNames.button}
-        styles={mergedStyles.button}
-        className={btnClassName}
-        color={enterButton ? 'primary' : 'default'}
+        className={clsx(btnClassName, enterButtonClassName)}
         size={size}
-        disabled={disabled}
+        disabled={enterButtonDisabled || mergedDisabled}
         key="enterButton"
-        onMouseDown={onMouseDown}
-        onClick={onSearch}
-        loading={loading}
+        onMouseDown={(e) => {
+          onMouseDown(e);
+          enterButtonOnMouseDown?.(e);
+        }}
+        onClick={(e) => {
+          enterButtonOnClick?.(e);
+          onSearch(e);
+        }}
+        loading={loading || enterButtonLoading}
         icon={searchIcon}
-        variant={
-          variant === 'borderless' || variant === 'filled' || variant === 'underlined'
-            ? 'text'
-            : enterButton
-              ? 'solid'
-              : undefined
+        {...defaultButtonProps}
+        {...restEnterButtonProps}
+        classNames={(info) =>
+          mergeClassNames(
+            {},
+            mergedClassNames.button,
+            resolveStyleOrClass(enterButtonClassNames, info),
+          )
+        }
+        styles={(info) =>
+          mergeStyles(mergedStyles.button, resolveStyleOrClass(enterButtonStyles, info))
         }
       >
         {enterButton}
