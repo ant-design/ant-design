@@ -3,6 +3,8 @@ import type { Page } from 'puppeteer';
 
 import Select from '..';
 import imageTest, { imageDemoTest } from '../../../tests/shared/imageTest';
+import Input from '../../input';
+import Space from '../../space';
 import ClearSuffixDebug from '../demo/clear-suffix-debug';
 
 const clearSuffixDebugFilename = 'components/select/demo/clear-suffix-debug.tsx';
@@ -41,6 +43,18 @@ describe('Select image', () => {
         React.createElement('span', { style: { flex: '0 0 40px' } }, 'End'),
       );
 
+    const renderCompact = (value: string, width: number, selectWidth?: number) =>
+      React.createElement(
+        Space.Compact,
+        { className: 'select-compact-width', block: true, style: { width } },
+        React.createElement(Select, {
+          defaultValue: value,
+          options: [{ label: value, value }],
+          style: { width: selectWidth },
+        }),
+        React.createElement(Input, { style: { width: '100%' } }),
+      );
+
     imageTest(
       React.createElement(
         'div',
@@ -55,12 +69,14 @@ describe('Select image', () => {
           React.createElement(Select, { placeholder: 'Short' }),
           React.createElement(Select, { placeholder: longText }),
         ),
+        renderCompact('+86', 400, 70),
+        renderCompact('Zhejiang', 300),
       ),
       'select-flex-overflow',
       'components/select/__tests__/image.test.ts',
       {
         beforeScreenshot: async (testPage) => {
-          const { rows, naturalWidths } = await testPage.evaluate(() => ({
+          const { rows, naturalWidths, compactContents } = await testPage.evaluate(() => ({
             rows: Array.from(document.querySelectorAll<HTMLElement>('.select-flex-overflow')).map(
               (row) => {
                 const select = row.querySelector<HTMLElement>('.ant-select')!;
@@ -78,6 +94,13 @@ describe('Select image', () => {
               document.querySelectorAll<HTMLElement>('.select-auto-width .ant-select'),
               (select) => select.getBoundingClientRect().width,
             ),
+            compactContents: Array.from(
+              document.querySelectorAll<HTMLElement>('.select-compact-width .ant-select-content'),
+              (content) => ({
+                label: content.textContent,
+                truncated: content.scrollWidth > content.clientWidth,
+              }),
+            ),
           }));
 
           expect(rows).toHaveLength(2);
@@ -88,6 +111,10 @@ describe('Select image', () => {
           });
           expect(naturalWidths).toHaveLength(2);
           expect(naturalWidths[1]).toBeGreaterThan(naturalWidths[0]);
+          expect(compactContents).toEqual([
+            { label: '+86', truncated: false },
+            { label: 'Zhejiang', truncated: false },
+          ]);
         },
       },
     );
