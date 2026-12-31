@@ -93,6 +93,7 @@ const FormItemLabel: React.FC<FormItemLabelProps & { required?: boolean; prefixC
       <Tooltip {...tooltipProps}>
         <span
           className={`${prefixCls}-item-tooltip`}
+          title=""
           onClick={(e: React.MouseEvent) => {
             e.preventDefault();
           }}
@@ -122,7 +123,7 @@ const FormItemLabel: React.FC<FormItemLabelProps & { required?: boolean; prefixC
     labelChildren = (
       <>
         {labelChildren}
-        <span className={`${prefixCls}-item-optional`}>
+        <span className={`${prefixCls}-item-optional`} title="">
           {formLocale?.optional || defaultLocale.Form?.optional}
         </span>
       </>
