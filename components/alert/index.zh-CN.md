@@ -42,26 +42,26 @@ group:
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| action | 自定义操作项 | ReactNode | - |  | × |
-| ~~afterClose~~ | 关闭动画结束后触发的回调函数，请使用 `closable.afterClose` 替换 | () => void | - |  | × |
-| banner | 是否用作顶部公告 | boolean | false |  | × |
+| action | 自定义操作项 | ReactNode | - |  | - |
+| ~~afterClose~~ | 关闭动画结束后触发的回调函数，请使用 `closable.afterClose` 替换 | () => void | - |  | - |
+| banner | 是否用作顶部公告 | boolean | false |  | - |
 | variant | 警告提示样式变体 | `outlined` \| `filled` | `outlined` | 6.4.0 | 6.4.0 |
 | classNames | 自定义组件内部各语义化结构的类名。支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | closable | 可关闭配置 | boolean \| [ClosableType](#closabletype) & React.AriaAttributes | `false` |  | `closable.closeIcon`、`closable.aria-*`：5.15.0 |
 | closeIcon | （仅支持全局配置）自定义关闭图标 | ReactNode | - | × | 5.14.0 |
-| description | 警告提示的辅助性文字介绍 | ReactNode | - |  | × |
+| description | 警告提示的辅助性文字介绍 | ReactNode | - |  | - |
 | errorIcon | （仅支持全局配置）自定义错误图标 | ReactNode | - | × | 6.2.0 |
-| icon | 自定义图标，`showIcon` 为 true 时有效 | ReactNode | - |  | × |
+| icon | 自定义图标，`showIcon` 为 true 时有效 | ReactNode | - |  | - |
 | infoIcon | （仅支持全局配置）自定义信息图标 | ReactNode | - | × | 6.2.0 |
-| ~~message~~ | 警告提示内容，请使用 `title` 替换 | ReactNode | - |  | × |
-| ~~onClose~~ | 关闭时触发的回调函数，请使用 `closable.onClose` 替换 | (e: MouseEvent) => void | - |  | × |
-| ~~closeIcon~~ | 自定义关闭图标，请使用 `closable.closeIcon` 替代 | ReactNode | - | - | × |
-| ~~closeText~~ | 自定义关闭文案，请使用 `closable.closeIcon` 替代 | ReactNode | - | - | × |
-| showIcon | 是否显示辅助图标 | boolean | false，`banner` 模式下默认值为 true |  | × |
+| ~~message~~ | 警告提示内容，请使用 `title` 替换 | ReactNode | - |  | - |
+| ~~onClose~~ | 关闭时触发的回调函数，请使用 `closable.onClose` 替换 | (e: MouseEvent) => void | - |  | - |
+| ~~closeIcon~~ | 自定义关闭图标，请使用 `closable.closeIcon` 替代 | ReactNode | - | - | - |
+| ~~closeText~~ | 自定义关闭文案，请使用 `closable.closeIcon` 替代 | ReactNode | - | - | - |
+| showIcon | 是否显示辅助图标 | boolean | false，`banner` 模式下默认值为 true |  | - |
 | styles | 自定义组件内部各语义化结构的内联样式。支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | successIcon | （仅支持全局配置）自定义成功图标 | ReactNode | - | × | 6.2.0 |
-| title | 警告提示内容 | ReactNode | - |  | × |
-| type | 指定警告提示的样式，有四种选择 `success`、`info`、`warning`、`error` | string | `info`，`banner` 模式下默认值为 `warning` |  | × |
+| title | 警告提示内容 | ReactNode | - |  | - |
+| type | 指定警告提示的样式，有四种选择 `success`、`info`、`warning`、`error` | string | `info`，`banner` 模式下默认值为 `warning` |  | - |
 | warningIcon | （仅支持全局配置）自定义警告图标 | ReactNode | - | × | 6.2.0 |
 
 ### ClosableType

@@ -42,23 +42,23 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
-| cellRender | Customize cell content | function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \| 'minute' \| 'second' \| 'meridiem' }) => React.ReactNode | - | 5.4.0 | × |
+| cellRender | Customize cell content | function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \| 'minute' \| 'second' \| 'meridiem' }) => React.ReactNode | - | 5.4.0 | - |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
-| ~~dateFullCellRender~~ | Customize the display of the date cell, the returned content will override the cell. Please use `fullCellRender` instead in 5.4.0 and later | function(date: Dayjs): ReactNode | - | < 5.4.0 | × |
-| fullCellRender | Customize cell content | function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \| 'minute' \| 'second' \| 'meridiem' }) => React.ReactNode | - | 5.4.0 | × |
-| defaultValue | The date selected by default | [dayjs](https://day.js.org/) | - |  | × |
-| disabledDate | Function that specifies the dates that cannot be selected, `currentDate` is same dayjs object as `value` prop which you shouldn't mutate it (https://github.com/ant-design/ant-design/issues/30987) | (currentDate: Dayjs) => boolean | - |  | × |
-| fullscreen | Whether to display in full-screen | boolean | true |  | × |
-| showWeek | Whether to display week number | boolean | false | 5.23.0 | × |
+| ~~dateFullCellRender~~ | Customize the display of the date cell, the returned content will override the cell. Please use `fullCellRender` instead in 5.4.0 and later | function(date: Dayjs): ReactNode | - | < 5.4.0 | - |
+| fullCellRender | Customize cell content | function(current: dayjs, info: { prefixCls: string, originNode: React.ReactElement, today: dayjs, range?: 'start' \| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \| 'minute' \| 'second' \| 'meridiem' }) => React.ReactNode | - | 5.4.0 | - |
+| defaultValue | The date selected by default | [dayjs](https://day.js.org/) | - |  | - |
+| disabledDate | Function that specifies the dates that cannot be selected, `currentDate` is same dayjs object as `value` prop which you shouldn't mutate it (https://github.com/ant-design/ant-design/issues/30987) | (currentDate: Dayjs) => boolean | - |  | - |
+| fullscreen | Whether to display in full-screen | boolean | true |  | - |
+| showWeek | Whether to display week number | boolean | false | 5.23.0 | - |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
-| headerRender | Render custom header in panel | function(object:{value: Dayjs, type: 'year' \| 'month', onChange: f(), onTypeChange: f()}) | - |  | × |
-| locale | The calendar's locale | object | [(default)](https://github.com/ant-design/ant-design/blob/master/components/date-picker/locale/example.json) |  | × |
-| mode | The display mode of the calendar | `month` \| `year` | `month` |  | × |
-| validRange | To set valid range | \[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - |  | × |
-| value | The current selected date | [dayjs](https://day.js.org/) | - |  | × |
-| onChange | Callback for when date changes | function(date: Dayjs) | - |  | × |
-| onPanelChange | Callback for when panel changes | function(date: Dayjs, mode: string) | - |  | × |
-| onSelect | Callback for when a date is selected, include source info | function(date: Dayjs, info: { source: 'year' \| 'month' \| 'date' \| 'customize' }) | - | `info`: 5.6.0 | × |
+| headerRender | Render custom header in panel | function(object:{value: Dayjs, type: 'year' \| 'month', onChange: f(), onTypeChange: f()}) | - |  | - |
+| locale | The calendar's locale | object | [(default)](https://github.com/ant-design/ant-design/blob/master/components/date-picker/locale/example.json) |  | - |
+| mode | The display mode of the calendar | `month` \| `year` | `month` |  | - |
+| validRange | To set valid range | \[[dayjs](https://day.js.org/), [dayjs](https://day.js.org/)] | - |  | - |
+| value | The current selected date | [dayjs](https://day.js.org/) | - |  | - |
+| onChange | Callback for when date changes | function(date: Dayjs) | - |  | - |
+| onPanelChange | Callback for when panel changes | function(date: Dayjs, mode: string) | - |  | - |
+| onSelect | Callback for when a date is selected, include source info | function(date: Dayjs, info: { source: 'year' \| 'month' \| 'date' \| 'customize' }) | - | `info`: 5.6.0 | - |
 
 ## Semantic DOM
 
@@ -82,15 +82,15 @@ See [How to set locale for date-related components](/components/date-picker/#loc
 
 See FAQ [Date-related-components-locale-is-not-working?](/docs/react/faq#date-locale-not-working)
 
-### How to get date from panel click? {#faq-get-date-panel-click}
+### How do I get the date when a user selects a day in the panel? {#faq-get-date-panel-click}
 
-`onSelect` provide `info.source` to help on this:
+The first argument of `onSelect` is the selected date. Check `info.source === 'date'` to ignore other actions, such as changing the year or month in the header.
 
 ```tsx
 <Calendar
   onSelect={(date, { source }) => {
     if (source === 'date') {
-      console.log('Panel Select:', source);
+      console.log(date.format('YYYY-MM-DD'));
     }
   }}
 />

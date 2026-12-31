@@ -12,7 +12,7 @@ const useTooltipProps = (
     if (tooltip === true) {
       return { title: editConfigText ?? children };
     }
-    if (isValidElement(tooltip)) {
+    if (Array.isArray(tooltip) || isValidElement(tooltip)) {
       return { title: tooltip };
     }
     if (isPlainObject<TooltipProps>(tooltip)) {

@@ -1,16 +1,31 @@
 name: Publish Any Commit
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [feature, next]
+  pull_request:
+  workflow_call:
+    inputs:
+      artifact:
+        type: string
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: pkg-pr-new-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
+    # pkg.pr.new rejects a second publish of the same commit on branch sync PRs.
+    if: >-
+      github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      !contains(fromJSON('["master", "feature", "next"]'), github.head_ref)
     runs-on: ubuntu-latest
+    continue-on-error: ${{ inputs.artifact != '' }}
     timeout-minutes: 30
 
     steps:
@@ -24,9 +39,16 @@ jobs:
         run: ut
 
       - name: Build
+        if: ${{ !inputs.artifact }}
         run: ut build
         env:
           NODE_OPTIONS: --max_old_space_size=4096
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        if: inputs.artifact
+        with:
+          name: ${{ inputs.artifact }}
+          skip-decompress: true
 
       # ========== Prepare examples ==========
       - name: Clear examples
@@ -41,4 +63,6 @@ jobs:
       - name: Modify examples
         run: utx tsx scripts/prepare-examples.ts
 
-      - run: utx pkg-pr-new publish --template './examples/examples/*'
+      - run: utx pkg-pr-new@0.0.96 publish "$PACKAGE" --template './examples/examples/*'
+        env:
+          PACKAGE: ${{ inputs.artifact || '.' }}
