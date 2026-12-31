@@ -155,6 +155,7 @@ import tkTK from '../../locale/tk_TK';
 import trTR from '../../locale/tr_TR';
 import ukUA from '../../locale/uk_UA';
 import urPK from '../../locale/ur_PK';
+import uzCyrlUZ from '../../locale/uz_Cyrl_UZ';
 import uzUZ from '../../locale/uz_UZ';
 import viVN from '../../locale/vi_VN';
 import zhCN from '../../locale/zh_CN';
@@ -236,6 +237,7 @@ const locales = [
   zhTW,
   urPK,
   myMM,
+  uzCyrlUZ,
   uzUZ,
 ];
 
