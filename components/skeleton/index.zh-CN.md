@@ -37,7 +37,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*VcjGQLSrYdcAAA
 
 ### Skeleton
 
-| 属性 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider-cn#component-config) |
+| 属性 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | active | 是否展示动画效果 | boolean | false |  | × |
 | avatar | 是否显示头像占位图 | boolean \| [SkeletonAvatar](#skeletonavatar) | false |  | × |
@@ -78,10 +78,11 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*VcjGQLSrYdcAAA
 
 ### Skeleton.Input
 
-| 属性   | 说明             | 类型                           | 默认值   |
-| ------ | ---------------- | ------------------------------ | -------- |
-| active | 是否展示动画效果 | boolean                        | false    |
-| size   | 设置输入框的大小 | `large` \| `medium` \| `small` | `medium` |
+| 属性   | 说明                             | 类型                           | 默认值   |
+| ------ | -------------------------------- | ------------------------------ | -------- |
+| active | 是否展示动画效果                 | boolean                        | false    |
+| block  | 将输入框宽度调整为其父容器的宽度 | boolean                        | false    |
+| size   | 设置输入框的大小                 | `large` \| `medium` \| `small` | `medium` |
 
 ## Semantic DOM
 

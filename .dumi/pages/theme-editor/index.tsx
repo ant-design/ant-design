@@ -15,6 +15,10 @@ const classNames = createStaticStyles(({ css }) => ({
     img {
       display: inline;
     }
+
+    .ant-segmented-item-icon > svg {
+      margin-block-end: 0;
+    }
   `,
 }));
 
@@ -44,6 +48,7 @@ const locales = {
 };
 
 const [antdMajor] = version.split('.');
+
 const ANT_DESIGN_V5_THEME_EDITOR_THEME = `ant-design-v${antdMajor}-theme-editor-theme`;
 
 const CustomTheme: React.FC = () => {

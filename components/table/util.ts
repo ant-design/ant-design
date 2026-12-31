@@ -1,4 +1,5 @@
-import { isFunction, isNonNullable, isPlainObject } from '../_util/is';
+import { isNonNullable } from '@rc-component/util';
+import { isFunction, isPlainObject } from '../_util/is';
 import type { AnyObject } from '../_util/type';
 import type { SizeType } from '../config-provider/SizeContext';
 import type {
@@ -17,7 +18,7 @@ export const getColumnKey = <RecordType extends AnyObject = AnyObject>(
   if ('key' in column && isNonNullable(column.key)) {
     return column.key;
   }
-  if (column.dataIndex) {
+  if (isNonNullable(column.dataIndex) && column.dataIndex !== '') {
     return Array.isArray(column.dataIndex) ? column.dataIndex.join('.') : (column.dataIndex as Key);
   }
   return defaultKey;

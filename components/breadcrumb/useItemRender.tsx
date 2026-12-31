@@ -1,8 +1,8 @@
 import * as React from 'react';
-import { pickAttrs } from '@rc-component/util';
+import { isReactRenderable, pickAttrs } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { isPlainObject, isReactRenderable } from '../_util/is';
+import { isPlainObject } from '../_util/is';
 import type { BreadcrumbProps, InternalRouteType, ItemType } from './Breadcrumb';
 
 type AddParameters<TFunction extends (...args: any) => any, TParameters extends [...args: any]> = (
@@ -35,10 +35,11 @@ export function renderItem(
     return null;
   }
 
-  const { className, onClick, ...restItem } = item;
+  const { className, style, onClick, ...restItem } = item;
 
   const passedProps = {
     ...pickAttrs(restItem, { data: true, aria: true }),
+    style,
     onClick,
   };
 

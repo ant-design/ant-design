@@ -5,11 +5,10 @@ exports[`renders components/result/demo/403.tsx correctly 1`] = `
   class="ant-result ant-result-403 css-var-test-id"
 >
   <div
+    aria-hidden="true"
     class="ant-result-icon ant-result-image"
   >
     <svg
-      aria-hidden="true"
-      focusable="false"
       height="294"
       width="251"
     >
@@ -309,11 +308,10 @@ exports[`renders components/result/demo/404.tsx correctly 1`] = `
   class="ant-result ant-result-404 css-var-test-id"
 >
   <div
+    aria-hidden="true"
     class="ant-result-icon ant-result-image"
   >
     <svg
-      aria-hidden="true"
-      focusable="false"
       height="294"
       width="252"
     >
@@ -613,11 +611,10 @@ exports[`renders components/result/demo/500.tsx correctly 1`] = `
   class="ant-result ant-result-500 css-var-test-id"
 >
   <div
+    aria-hidden="true"
     class="ant-result-icon ant-result-image"
   >
     <svg
-      aria-hidden="true"
-      focusable="false"
       height="294"
       width="254"
     >
@@ -1288,7 +1285,7 @@ Array [
     </div>
     <div
       class="ant-result-subtitle demo-result-subtitle"
-      style="font-weight:bold"
+      style="font-weight:700"
     >
       This is a subtitle
     </div>

@@ -1,13 +1,13 @@
 import type { ChangeEvent, CSSProperties } from 'react';
-import React, { useCallback, useContext } from 'react';
-import { pickAttrs } from '@rc-component/util';
+import React, { useCallback, useContext, useRef } from 'react';
+import { isNonNullable, pickAttrs, useEvent } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useMultipleSelect } from '../_util/hooks';
 import type { PrevSelectedIndex } from '../_util/hooks';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
-import { isFunction, isNonNullable } from '../_util/is';
+import { isFunction } from '../_util/is';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { groupDisabledKeysMap, groupKeysMap } from '../_util/transKeys';
@@ -193,6 +193,14 @@ export interface TransferRef {
   nativeElement: HTMLDivElement;
 }
 
+function hasEnabledSelection(items: TransferItem[], keys: TransferKey[]) {
+  if (!keys.length) {
+    return false;
+  }
+  const selected = new Set(keys);
+  return items.some(({ key, disabled }) => isNonNullable(key) && selected.has(key) && !disabled);
+}
+
 const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
   props: TransferProps<RecordType>,
   ref: React.ForwardedRef<TransferRef>,
@@ -250,12 +258,6 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
   const contextDisabled = useContext(DisabledContext);
   const mergedDisabled = disabled ?? contextDisabled;
 
-  // =========== Merged Props for Semantic ==========
-  const mergedProps: TransferProps<RecordType> = {
-    ...props,
-    disabled: mergedDisabled,
-  };
-
   const prefixCls = getPrefixCls('transfer', customizePrefixCls);
 
   const [hashId, cssVarCls] = useStyle(prefixCls);
@@ -290,6 +292,8 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
     TransferKey
   >((item) => item.key);
 
+  const prevDataKeysRef = useRef<Record<TransferDirection, TransferKey[]>>({ left: [], right: [] });
+
   const setStateKeys = useCallback(
     (
       direction: TransferDirection,
@@ -312,16 +316,13 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
     updatePrevSelectedIndex(value);
   };
 
-  const handleSelectChange = useCallback(
-    (direction: TransferDirection, holder: TransferKey[]) => {
-      if (direction === 'left') {
-        onSelectChange?.(holder, targetSelectedKeys);
-      } else {
-        onSelectChange?.(sourceSelectedKeys, holder);
-      }
-    },
-    [sourceSelectedKeys, targetSelectedKeys],
-  );
+  const handleSelectChange = useEvent((direction: TransferDirection, holder: TransferKey[]) => {
+    if (direction === 'left') {
+      onSelectChange?.(holder, targetSelectedKeys);
+    } else {
+      onSelectChange?.(sourceSelectedKeys, holder);
+    }
+  });
 
   const getTitles = (transferLocale: TransferLocale): React.ReactNode[] =>
     titles ?? transferLocale.titles ?? [];
@@ -396,13 +397,25 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
     checkAll,
   ) => onItemSelectAll('right', keys, checkAll);
 
-  const leftFilter = (e: ChangeEvent<HTMLInputElement>) => onSearch?.('left', e.target.value);
+  const leftFilter = (e: ChangeEvent<HTMLInputElement>) => {
+    setPrevSelectedIndex('left', null);
+    onSearch?.('left', e.target.value);
+  };
 
-  const rightFilter = (e: ChangeEvent<HTMLInputElement>) => onSearch?.('right', e.target.value);
+  const rightFilter = (e: ChangeEvent<HTMLInputElement>) => {
+    setPrevSelectedIndex('right', null);
+    onSearch?.('right', e.target.value);
+  };
 
-  const handleLeftClear = () => onSearch?.('left', '');
+  const handleLeftClear = () => {
+    setPrevSelectedIndex('left', null);
+    onSearch?.('left', '');
+  };
 
-  const handleRightClear = () => onSearch?.('right', '');
+  const handleRightClear = () => {
+    setPrevSelectedIndex('right', null);
+    onSearch?.('right', '');
+  };
 
   const handleSingleSelect = (
     direction: TransferDirection,
@@ -438,16 +451,24 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
     selectedKey: TransferKey,
     checked: boolean,
     multiple?: boolean,
+    filteredItems?: KeyWise<RecordType>[],
   ) => {
     const isLeftDirection = direction === 'left';
     const holder = isLeftDirection ? sourceSelectedKeys : targetSelectedKeys;
     const holderSet = new Set(holder);
-    const data: KeyWise<RecordType>[] = (isLeftDirection ? leftDataSource : rightDataSource).filter(
+    const data = (filteredItems ?? (isLeftDirection ? leftDataSource : rightDataSource)).filter(
       (item): item is KeyWise<RecordType> => !item.disabled,
     );
     const currentSelectedIndex = data.findIndex((item) => item.key === selectedKey);
+    const dataKeys = data.map((item) => item.key);
+    const prevDataKeys = prevDataKeysRef.current[direction];
+    const isSameData =
+      dataKeys.length === prevDataKeys.length &&
+      dataKeys.every((key, index) => key === prevDataKeys[index]);
+    prevDataKeysRef.current[direction] = dataKeys;
+
     // multiple select by hold down the shift key
-    if (multiple && holder.length > 0) {
+    if (multiple && holder.length > 0 && isSameData) {
       handleMultipleSelect(direction, data, holderSet, currentSelectedIndex);
     } else {
       handleSingleSelect(direction, holderSet, selectedKey, checked, currentSelectedIndex);
@@ -463,25 +484,33 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
     selectedKey,
     checked,
     e,
+    filteredItems,
   ) => {
-    onItemSelect('left', selectedKey, checked, e?.shiftKey);
+    onItemSelect('left', selectedKey, checked, e?.shiftKey, filteredItems);
   };
 
   const onRightItemSelect: TransferListProps<KeyWise<RecordType>>['onItemSelect'] = (
     selectedKey,
     checked,
     e,
+    filteredItems,
   ) => {
-    onItemSelect('right', selectedKey, checked, e?.shiftKey);
+    onItemSelect('right', selectedKey, checked, e?.shiftKey, filteredItems);
   };
 
   const onRightItemRemove = (keys: TransferKey[]) => {
     setStateKeys('right', []);
-    onChange?.(
-      targetKeys.filter((key) => !keys.includes(key)),
-      'left',
-      [...keys],
-    );
+    if (targetSelectedKeys.length > 0) {
+      handleSelectChange('right', []);
+    }
+    if (onChange) {
+      const removedKeys = new Set(keys);
+      onChange(
+        targetKeys.filter((key) => !removedKeys.has(key)),
+        'left',
+        [...keys],
+      );
+    }
   };
 
   const handleListStyle = (direction: TransferDirection): CSSProperties => {
@@ -502,13 +531,15 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
   const mergedStatus = getMergedStatus(status, customStatus);
   const mergedPagination = !children && pagination;
 
-  const leftActive = rightDataSource.some(
-    (data) => isNonNullable(data.key) && targetSelectedKeys.includes(data.key) && !data.disabled,
-  );
+  const leftActive = hasEnabledSelection(rightDataSource, targetSelectedKeys);
+  const rightActive = hasEnabledSelection(leftDataSource, sourceSelectedKeys);
 
-  const rightActive = leftDataSource.some(
-    (data) => isNonNullable(data.key) && sourceSelectedKeys.includes(data.key) && !data.disabled,
-  );
+  // =========== Merged Props for Semantic ==========
+  const mergedProps: TransferProps<RecordType> = {
+    ...props,
+    disabled: mergedDisabled,
+    status: mergedStatus,
+  };
 
   // ====================== Styles ======================
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -641,7 +672,7 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         footer={footer as any}
         onScroll={handleLeftScroll}
         disabled={mergedDisabled}
-        direction={isRtl ? 'right' : 'left'}
+        direction="left"
         showSelectAll={showSelectAll}
         selectAllLabel={selectAllLabels[0]}
         pagination={mergedPagination}
@@ -683,7 +714,7 @@ const InternalTransfer = <RecordType extends TransferItem = TransferItem>(
         footer={footer as any}
         onScroll={handleRightScroll}
         disabled={mergedDisabled}
-        direction={isRtl ? 'left' : 'right'}
+        direction="right"
         showSelectAll={showSelectAll}
         selectAllLabel={selectAllLabels[1]}
         showRemove={oneWay}

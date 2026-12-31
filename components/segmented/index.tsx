@@ -6,7 +6,7 @@ import type {
   SegmentedRawOption,
 } from '@rc-component/segmented';
 import RcSegmented from '@rc-component/segmented';
-import { useId } from '@rc-component/util';
+import { isReactRenderable, useId } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useOrientation } from '../_util/hooks';
@@ -61,8 +61,7 @@ function isSegmentedLabeledOptionWithIcon(
 }
 
 export type SegmentedLabeledOption<ValueType = RcSegmentedValue> =
-  | SegmentedLabeledOptionWithIcon<ValueType>
-  | SegmentedLabeledOptionWithoutIcon<ValueType>;
+  SegmentedLabeledOptionWithIcon<ValueType> | SegmentedLabeledOptionWithoutIcon<ValueType>;
 
 export type SegmentedOptions<T = SegmentedRawOption> = (T | SegmentedLabeledOption<T>)[];
 
@@ -112,10 +111,13 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
     styles: contextStyles,
   } = useComponentConfig('segmented');
 
+  // ===================== Size =====================
+  const mergedSize = useSize(customSize);
+
   const mergedProps: SegmentedProps = {
     ...props,
     options,
-    size: customSize,
+    size: mergedSize,
     shape,
   };
 
@@ -134,9 +136,6 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
   // Style
   const [hashId, cssVarCls] = useStyle(prefixCls);
 
-  // ===================== Size =====================
-  const mergedSize = useSize(customSize);
-
   // syntactic sugar to support `icon` for Segmented Item
   const extendedOptions = React.useMemo<RCSegmentedProps['options']>(
     () =>
@@ -153,7 +152,7 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
                 >
                   {icon}
                 </span>
-                {label && <span>{label}</span>}
+                {isReactRenderable(label) && <span>{label}</span>}
               </>
             ),
           };

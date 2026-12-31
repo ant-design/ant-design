@@ -232,6 +232,15 @@ describe('Skeleton', () => {
       const { asFragment } = genSkeletonImage({});
       expect(asFragment().firstChild).toMatchSnapshot();
     });
+
+    it('should hide the placeholder illustration from assistive technology', () => {
+      const { container } = genSkeletonImage({});
+      const illustration = container.querySelector('.ant-skeleton-image-svg');
+
+      expect(illustration).toHaveAttribute('aria-hidden', 'true');
+      expect(illustration).toHaveAttribute('focusable', 'false');
+      expect(illustration).not.toHaveAccessibleName();
+    });
   });
 
   describe('custom node element', () => {
@@ -252,8 +261,8 @@ describe('Skeleton', () => {
 
   it('Elements should apply custom styles to semantic elements', () => {
     const elements = ['avatar', 'button', 'input', 'node', 'image'] as const;
-    const rootStyle = { background: 'pink' };
-    const elementStyle = { background: 'green' };
+    const rootStyle = { backgroundColor: 'rgb(255, 192, 203)' };
+    const elementStyle = { backgroundColor: 'rgb(0, 128, 0)' };
 
     type Elements = (typeof elements)[number];
     type SemanticRecord<T> = Partial<Record<Elements, Record<any, T>>>;

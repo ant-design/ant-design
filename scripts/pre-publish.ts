@@ -6,21 +6,20 @@
  *   Usage: SKIP_CI_CHECK=1 npm run prepublishOnly
  */
 
-import fs from 'node:fs';
 import runScript from '@npmcli/run-script';
 import { Octokit } from '@octokit/rest';
-import AdmZip from 'adm-zip';
-import axios from 'axios';
 import chalk from 'chalk';
 import dotnev from 'dotenv';
+import { simpleGit } from 'simple-git';
 import Spinnies from 'spinnies';
+import { extract } from 'tar';
 
 import checkRepo from './check-repo';
+import downloadBuildArtifact, { repository } from './download-build-artifact';
 
 dotnev.config({ override: true });
 
 const { Notification: Notifier } = require('node-notifier');
-const simpleGit = require('simple-git');
 
 const spinner = { interval: 80, frames: ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'] };
 const spinnies = new Spinnies({ spinner });
@@ -31,7 +30,6 @@ let spinniesId = 0;
 const showMessage = (
   message: string,
   status?: 'succeed' | 'fail' | 'spinning' | 'non-spinnable' | 'stopped' | true,
-  uniqueTitle?: string,
 ) => {
   if (!status) {
     spinnies.add(`info-${spinniesId}`, {
@@ -40,11 +38,10 @@ const showMessage = (
     });
     spinniesId += 1;
   } else {
-    const mergedId = uniqueTitle || `msg-${spinniesId}`;
-    let mergedMessage = uniqueTitle ? `${uniqueTitle} ${message}` : message;
+    const mergedId = `msg-${spinniesId}`;
 
     // `spinnies` 对中文支持有 bug，长度会按中文一半计算。我们翻个倍修复一下。
-    mergedMessage = `${mergedMessage}${' '.repeat(mergedMessage.length)}`;
+    const mergedMessage = `${message}${' '.repeat(message.length)}`;
 
     const existSpinner = spinnies.pick(mergedId);
     if (!existSpinner) {
@@ -72,33 +69,6 @@ process.on('SIGINT', () => {
   process.exit(1);
 });
 
-const toMB = (bytes: number) => (bytes / 1024 / 1024).toFixed(2);
-
-async function downloadArtifact(msgKey: string, url: string, filepath: string, token?: string) {
-  const headers: Record<string, string> = {};
-  if (token) {
-    headers.Authorization = `token ${token}`;
-  }
-
-  const response = await axios.get(url, {
-    headers,
-    responseType: 'arraybuffer',
-    onDownloadProgress: (progressEvent) => {
-      const { loaded, total = 0 } = progressEvent;
-
-      showMessage(
-        `下载进度 ${toMB(loaded)}MB/${toMB(total)}MB (${((loaded / total) * 100).toFixed(2)}%)`,
-        true,
-        msgKey,
-      );
-    },
-  });
-
-  fs.writeFileSync(filepath, Buffer.from(response.data));
-
-  return filepath;
-}
-
 const runPrePublish = async () => {
   await checkRepo();
   showMessage(chalk.black.bgGreenBright('本次发布将跳过本地 CI 检查，远程 CI 通过后方可发布'));
@@ -115,6 +85,11 @@ const runPrePublish = async () => {
   showMessage(`已经和远程分支保持同步 ${currentBranch}`, 'succeed');
 
   const { latest } = await git.log();
+
+  if (!latest) {
+    throw new Error('Unable to find the latest git commit.');
+  }
+
   const sha = process.env.TARGET_SHA || latest.hash;
 
   showMessage(`找到本地最新 commit:`, 'succeed');
@@ -123,8 +98,7 @@ const runPrePublish = async () => {
   showMessage(chalk.cyan(`  message: ${latest.message}`));
   showMessage(chalk.cyan(`  author_name: ${latest.author_name}`));
 
-  const owner = 'ant-design';
-  const repo = 'ant-design';
+  const { owner, repo } = repository;
 
   // Check if CI check should be skipped
   if (process.env.SKIP_CI_CHECK) {
@@ -173,96 +147,26 @@ const runPrePublish = async () => {
   await runScript({ event: 'clean', path: '.', stdio: 'inherit' });
   showMessage(`成功清理构建产物目录`, 'succeed');
 
-  // 从 github artifact 中下载产物
-  const downloadArtifactPromise = Promise.resolve().then(async () => {
-    showMessage('开始查找远程分支构建产物', true, '[Github]');
-
-    const {
-      data: { workflow_runs },
-    } = await octokit.rest.actions.listWorkflowRunsForRepo({
-      owner,
-      repo,
-      head_sha: sha,
-      per_page: 100,
-      exclude_pull_requests: true,
-      event: 'push',
-      status: 'completed',
-      conclusion: 'success',
-      head_branch: currentBranch,
-    });
-    const testWorkflowRun = workflow_runs.find((run) => run.name === '✅ test');
-    if (!testWorkflowRun) {
-      throw new Error('找不到远程构建工作流');
-    }
-
-    const {
-      data: { artifacts },
-    } = await octokit.actions.listWorkflowRunArtifacts({
-      owner,
-      repo,
-      run_id: testWorkflowRun?.id || 0,
-    });
-    const artifact = artifacts.find((item) => item.name === 'build artifacts');
-    if (!artifact) {
-      throw new Error('找不到远程构建产物');
-    }
-
-    showMessage(`准备从远程分支下载构建产物`, true, '[Github]');
-    const { url } = await octokit.rest.actions.downloadArtifact.endpoint({
-      owner,
-      repo,
-      artifact_id: artifact.id,
-      archive_format: 'zip',
-    });
-
-    // 返回下载后的文件路径
-    return downloadArtifact('[Github]', url, 'artifacts.zip', process.env.GITHUB_ACCESS_TOKEN);
-  });
-  downloadArtifactPromise
-    .then(() => {
-      showMessage(`成功下载构建产物`, 'succeed', '[Github]');
-    })
-    .catch((e: Error) => {
-      showMessage(chalk.bgRedBright(e.message), 'fail', '[Github]');
-    });
-
-  // 从 OSS 下载产物
-  const downloadOSSPromise = Promise.resolve().then(async () => {
-    const url = `https://antd-visual-diff.oss-accelerate.aliyuncs.com/${sha}/oss-artifacts.zip`;
-
-    showMessage(`准备从远程 OSS 下载构建产物`, true, '[OSS]');
-
-    // 返回下载后的文件路径
-    return downloadArtifact('[OSS]', url, 'oss-artifacts.zip');
-  });
-  downloadOSSPromise
-    .then(() => {
-      showMessage(`成功下载构建产物`, 'succeed', '[OSS]');
-    })
-    .catch((e: Error) => {
-      showMessage(chalk.bgRedBright(e.message), 'fail', '[OSS]');
-    });
-
-  // 任意一个完成，则完成
-  let firstArtifactFile: string;
-
+  let artifact: Buffer;
   try {
-    // @ts-ignore
-    firstArtifactFile = await Promise.any([downloadArtifactPromise, downloadOSSPromise]);
+    showMessage('开始查找 GitHub 构建产物', true);
+    artifact = await downloadBuildArtifact(octokit.rest.actions, sha, showMessage);
   } catch (error) {
-    showMessage(
-      chalk.bgRedBright(`下载失败 ${error}，请确认你当前 ${sha.slice(0, 6)} 位于 master 分支中`),
-      'fail',
-    );
+    showMessage(chalk.bgRedBright(`构建产物下载失败 ${error}`), 'fail');
     process.exit(1);
   }
 
-  showMessage(`成功从远程分支下载构建产物`, 'succeed');
-
-  // unzip
+  // Keep the local release manifest and restore only the generated directories.
   showMessage(`正在解压构建产物`, true);
-  const zip = new AdmZip(firstArtifactFile);
-  zip.extractAllTo('./', true);
+  await extract(
+    {
+      input: artifact,
+      strip: 1,
+      strict: true,
+      filter: (path, entry) => path.startsWith('package/') && entry.type === 'File',
+    },
+    ['package/dist', 'package/locale', 'package/es', 'package/lib'],
+  );
   showMessage(`成功解压构建产物`, 'succeed');
   await runScript({ event: 'test:dekko', path: '.', stdio: 'inherit' });
   await runScript({ event: 'test:package-diff', path: '.', stdio: 'inherit' });

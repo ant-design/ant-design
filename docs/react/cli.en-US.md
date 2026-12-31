@@ -79,14 +79,15 @@ antd design.md --lang zh      # Chinese descriptions
 
 The file includes:
 
-- **YAML front-matter** — Structured token definitions for colors, typography, rounded corners, spacing, and core components, with `{path.to.token}` reference syntax
+- **YAML front-matter** — Structured tokens for colors, typography, rounded corners, spacing, motion, and components, with `{path.to.token}` references
 - **Overview** — Ant Design's four design values (Natural, Certain, Meaningful, Growing)
 - **Colors** — Functional colors, preset palette, and why neutrals use `rgba()`
-- **Typography** — 14px base font size, font stack, two-weight constraint
-- **Layout** — 4px grid, spacing scale, three-layer surface model
-- **Elevation & Depth** — Four shadow tiers, motion durations and easings
+- **Typography** — 14px body text, 22px line height, and heading hierarchy
+- **Layout** — 4px sizing unit, 8px layout rhythm, and responsive 24-column grid
+- **Elevation & Depth** — Page, content, and overlay surfaces and their shadows
 - **Shapes** — 6px default radius and per-component classifications
-- **Components** — Style descriptions for core component archetypes and states
+- **Motion and copy** — Transition timing, empty states, validation, and error messages
+- **Components** — How to compose tables, forms, and overlays and customize the theme
 - **Do's and Don'ts** — Design guidance rules
 
 The file is also published at [ant.design/design.md](https://ant.design/design.md) and can be read directly by AI tools via URL.
@@ -164,7 +165,7 @@ npx skills add ant-design/ant-design-cli
 | **Codex** | Install skill to enable agent access. [Documentation](https://github.com/openai/codex) |
 | **Gemini CLI** | Install skill for automatic command invocation. [Documentation](https://github.com/google-gemini/gemini-cli) |
 
-Works with any agent supporting the [skills](https://github.com/nicepkg/agent-skills) protocol.
+Works with any agent supporting the [skills](https://agentskills.io) protocol.
 
 ## Learn More
 

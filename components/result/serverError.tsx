@@ -1,7 +1,7 @@
 import * as React from 'react';
 
-const ServerError: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-  <svg width="254" height="294" {...props}>
+const ServerError: React.FC = () => (
+  <svg width="254" height="294">
     <title>Server Error</title>
     <g fill="none" fillRule="evenodd">
       <path

@@ -5,8 +5,10 @@ import { Button, Col, ConfigProvider, Flex, Popover, Row, Tag, theme, Typography
 import { createStaticStyles } from 'antd-style';
 import { clsx } from 'clsx';
 import Prism from 'prismjs';
+
 import 'prismjs/components/prism-jsx';
 
+import ClientOnly from './ClientOnly';
 import Markers from './Markers';
 
 export interface SemanticPreviewInjectionProps {
@@ -107,13 +109,13 @@ function HighlightExample(props: {
     return Prism.highlight(code, Prism.languages.jsx || Prism.languages.javascript, 'jsx');
   }, [componentName, itemsAPI, semanticName]);
 
-  return (
-    <div dangerouslySetInnerHTML={{ __html: highlightCode }} />
-  );
+  return <div dangerouslySetInnerHTML={{ __html: highlightCode }} />;
 }
 
 const getMarkClassName = (semanticKey: string) =>
   `semantic-mark-${semanticKey}`.replace(/\./g, '-');
+
+export const SemanticActiveContext = React.createContext<string | null>(null);
 
 export interface SemanticPreviewProps {
   componentName: string;
@@ -124,6 +126,8 @@ export interface SemanticPreviewProps {
   padding?: false;
   style?: React.CSSProperties;
   motion?: boolean;
+  /** Defer previews with open portals until their containers are mounted. */
+  clientOnly?: boolean;
 }
 
 const SemanticPreview: React.FC<SemanticPreviewProps> = (props) => {
@@ -136,6 +140,7 @@ const SemanticPreview: React.FC<SemanticPreviewProps> = (props) => {
     componentName = 'Component',
     itemsAPI,
     motion = false,
+    clientOnly,
   } = props;
   const { token } = theme.useToken();
 
@@ -186,7 +191,11 @@ const SemanticPreview: React.FC<SemanticPreviewProps> = (props) => {
           className={clsx(styles.colWrap, padding === false && styles.colWrapPaddingLess)}
           style={style}
         >
-          <ConfigProvider theme={{ token: { motion } }}>{cloneNode}</ConfigProvider>
+          <ConfigProvider theme={{ token: { motion } }}>
+            <SemanticActiveContext value={mergedSemantic}>
+              {clientOnly ? <ClientOnly>{cloneNode}</ClientOnly> : cloneNode}
+            </SemanticActiveContext>
+          </ConfigProvider>
         </Col>
         <Col span={8}>
           <ul className={clsx(styles.listWrap)}>

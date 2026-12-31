@@ -79,10 +79,27 @@ describe('Spin', () => {
     expect(container.querySelector('.ant-spin-container')?.textContent).toBe('0');
   });
 
+  it('should render numeric zero descriptions', () => {
+    const { container } = render(<Spin description={0} />);
+    expect(container.querySelector('.ant-spin-description')).toHaveTextContent('0');
+  });
+
   it('right style when fullscreen', () => {
     const { container } = render(<Spin fullscreen spinning />);
     const element = container.querySelector<HTMLDivElement>('.ant-spin-fullscreen');
     expect(element).not.toHaveStyle({ pointerEvents: 'none' });
+  });
+
+  it('should not fade the content of a nested Spin that is not spinning', () => {
+    const { container } = render(
+      <Spin spinning>
+        <Spin spinning={false}>content</Spin>
+      </Spin>,
+    );
+    const [outer, inner] = container.querySelectorAll('.ant-spin-container');
+
+    expect(outer).toHaveStyle({ opacity: '0.5' });
+    expect(inner).not.toHaveStyle({ opacity: '0.5' });
   });
 
   it('should support ConfigProvider indicator', () => {
@@ -120,9 +137,9 @@ describe('Spin', () => {
 
   it('custom styles', () => {
     const customStyles = {
-      root: { background: 'rgb(255, 0, 0)' },
+      root: { backgroundColor: 'rgb(255, 0, 0)' },
       indicator: { color: 'rgb(0, 0, 255)' },
-      mask: { background: 'rgb(0, 255, 0)' },
+      mask: { backgroundColor: 'rgb(0, 255, 0)' },
     };
     const customClassNames = {
       root: 'custom-root',
@@ -133,9 +150,11 @@ describe('Spin', () => {
     const { container: fullscreenContainer } = render(
       <Spin fullscreen styles={customStyles} classNames={customClassNames} />,
     );
-    expect(container.querySelector('.custom-root'))?.toHaveStyle('background: rgb(255, 0, 0)');
+    expect(container.querySelector('.custom-root'))?.toHaveStyle(
+      'background-color: rgb(255, 0, 0)',
+    );
     expect(fullscreenContainer.querySelector('.custom-mask'))?.toHaveStyle(
-      'background: rgb(0, 255, 0)',
+      'background-color: rgb(0, 255, 0)',
     );
     expect(fullscreenContainer.querySelector('.custom-indicator'))?.toHaveStyle(
       'color: rgb(0, 0, 255)',

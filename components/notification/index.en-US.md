@@ -86,7 +86,7 @@ The properties of config are as follows:
 | showProgress | Show progress bar for auto-closing notification | boolean |  | 5.18.0 | × |
 | pauseOnHover | keep the timer running or not on hover | boolean | true | 5.18.0 | × |
 | rtl | Whether to enable RTL mode | boolean | false |  | × |
-| stack | Notifications will be stacked when amount is over threshold | boolean \| `{ threshold: number }` | `{ threshold: 3 }` | 5.10.0 | × |
+| stack | Notifications will be stacked when amount is over threshold | boolean \| `{ threshold?: number }` | `{ threshold: 3 }` | 5.10.0 | × |
 | top | Distance from the top of the viewport, when `placement` is `top` `topRight` or `topLeft` (unit: pixels) | number | 24 |  | × |
 | maxCount | Max Notification show, drop oldest if exceed limit | number | - | 4.17.0 | × |
 
@@ -97,7 +97,7 @@ The properties of config are as follows:
 | Property  | Description                     | Type      | Default   | Version |
 | --------- | ------------------------------- | --------- | --------- | ------- |
 | closeIcon | Custom close icon               | ReactNode | undefined | -       |
-| onClose   | Trigger when notification close | Function  | undefined | -       |
+| onClose   | Trigger when notification close | Function  | -         | -       |
 
 ### Global configuration
 
@@ -168,7 +168,7 @@ return (
 
 ### How to set static methods prefixCls ？ {#faq-set-prefix-cls}
 
-You can config with [`ConfigProvider.config`](/components/config-provider#configproviderconfig-4130)
+You can config with [`ConfigProvider.config`](/components/config-provider#config)
 
 ### Why doesn't `style={{ width: 'max-content' }}` work on Notification? {#faq-notification-width}
 

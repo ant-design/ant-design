@@ -112,7 +112,7 @@ message.config({
 | maxCount | Max message show, drop oldest if exceed limit | number | - |  | × |
 | prefixCls | The prefix className of message node | string | `ant-message` | 4.5.0 | × |
 | rtl | Whether to enable RTL mode | boolean | false |  | × |
-| stack | Messages will be stacked when amount is over threshold. Only the latest message is shown in the collapsed stack | boolean \| `{ threshold: number }` | false | 6.4.0 | × |
+| stack | Messages will be stacked when amount is over threshold. Only the latest message is shown in the collapsed stack | boolean \| `{ threshold?: number }` | false | 6.4.0 | × |
 | top | Distance from top | string \| number | 8 |  | × |
 
 ## Semantic DOM
@@ -151,4 +151,4 @@ return (
 
 ### How to set static methods prefixCls ？ {#faq-set-prefix-cls}
 
-You can config with [`ConfigProvider.config`](/components/config-provider#configproviderconfig-4130)
+You can config with [`ConfigProvider.config`](/components/config-provider#config)

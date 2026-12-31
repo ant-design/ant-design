@@ -12,10 +12,10 @@ export type SliderTooltipProps = TooltipProps & {
 };
 
 const SliderTooltip = React.forwardRef<SliderRef, SliderTooltipProps>((props, ref) => {
-  const { open, draggingDelete, value } = props;
+  const { open, draggingDelete, title, value } = props;
   const innerRef = useRef<any>(null);
 
-  const mergedOpen = open && !draggingDelete;
+  const mergedOpen = open && !draggingDelete && title !== null;
 
   const rafRef = useRef<number | null>(null);
 
@@ -34,12 +34,10 @@ const SliderTooltip = React.forwardRef<SliderRef, SliderTooltipProps>((props, re
   React.useEffect(() => {
     if (mergedOpen) {
       keepAlign();
-    } else {
-      cancelKeepAlign();
     }
 
     return cancelKeepAlign;
-  }, [mergedOpen, props.title, value]);
+  }, [mergedOpen, title, value]);
 
   return <Tooltip ref={composeRef(innerRef, ref)} {...props} open={mergedOpen} />;
 });

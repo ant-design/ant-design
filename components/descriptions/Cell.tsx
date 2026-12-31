@@ -1,8 +1,8 @@
 import React from 'react';
+import { isReactRenderable } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useMergeSemantic } from '../_util/hooks/useMergeSemantic';
-import { isReactRenderable } from '../_util/is';
 import type { CellSemanticType } from './DescriptionsContext';
 import DescriptionsContext from './DescriptionsContext';
 
@@ -81,11 +81,12 @@ const Cell: React.FC<CellProps> = (props) => {
       <Component
         colSpan={span}
         style={mergedCellStyle}
-        className={clsx(className, {
-          [`${itemPrefixCls}-item-${type}`]: type === 'label' || type === 'content',
-          [mergedClassNames.label]: mergedClassNames.label && type === 'label',
-          [mergedClassNames.content]: mergedClassNames.content && type === 'content',
-        })}
+        className={clsx(
+          className,
+          { [`${itemPrefixCls}-item-${type}`]: type === 'label' || type === 'content' },
+          type === 'label' && mergedClassNames.label,
+          type === 'content' && mergedClassNames.content,
+        )}
       >
         {isReactRenderable(label) && <span>{label}</span>}
         {isReactRenderable(content) && <span>{content}</span>}

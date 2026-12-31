@@ -3,6 +3,13 @@ import * as React from 'react';
 import { isFunction, isNumber } from '../_util/is';
 import type { FormatConfig, valueType } from './utils';
 
+// `String(number)` uses exponential notation for very small or very large numbers.
+const plainNumberFormat = new Intl.NumberFormat('en-US', {
+  notation: 'standard',
+  useGrouping: false,
+  maximumSignificantDigits: 21,
+});
+
 interface NumberProps extends FormatConfig {
   value: valueType;
   prefixCls?: string;
@@ -29,7 +36,9 @@ const StatisticNumber: React.FC<NumberProps> = (props) => {
     valueNode = formatter(value);
   } else {
     // Internal formatter
-    const val = String(value);
+    const rawValue = String(value);
+    const val =
+      isNumber(value) && rawValue.includes('e') ? plainNumberFormat.format(value) : rawValue;
     const cells = val.match(/^(-?)(\d*)(\.(\d+))?$/);
 
     // Process if illegal number
@@ -40,7 +49,7 @@ const StatisticNumber: React.FC<NumberProps> = (props) => {
       let int = cells[2] || '0';
       let decimal = cells[4] || '';
 
-      int = int.replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator);
+      int = int.replace(/\B(?=(\d{3})+(?!\d))/g, () => groupSeparator);
 
       if (isNumber(precision)) {
         decimal = decimal.padEnd(precision, '0').slice(0, precision > 0 ? precision : 0);
