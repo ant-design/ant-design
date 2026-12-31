@@ -1,15 +1,20 @@
 import * as React from 'react';
 import type { UnstableContext } from '@rc-component/slider';
+import { useLayoutEffect } from '@rc-component/util';
 
 import type { GetProp } from '../../../_util/type';
 import { AggregationColor } from '../../color';
 import type { GradientColor } from '../../color';
 import type { PanelPickerContextProps } from '../../context';
-import { getGradientPercentColor } from '../../util';
+import { genAlphaColor, getGradientPercentColor } from '../../util';
 import { GradientColorSlider } from '../ColorSlider';
 
 function sortColors(colors: { percent: number; color: string }[]) {
   return [...colors].sort((a, b) => a.percent - b.percent);
+}
+
+function isSameColor(left: AggregationColor, right: AggregationColor) {
+  return left.cleared === right.cleared && left.toCssString() === right.toCssString();
 }
 
 export interface GradientColorBarProps extends PanelPickerContextProps {
@@ -28,6 +33,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
     onActive,
     activeIndex,
     onGradientDragging,
+    value,
     colors,
   } = props;
 
@@ -47,6 +53,55 @@ const GradientColorBar = (props: GradientColorBarProps) => {
 
   // ============================== Drag ==============================
   const colorsRef = React.useRef(colorList);
+  const pendingColorRef = React.useRef<{
+    color: AggregationColor | null;
+    values: AggregationColor[];
+    invalidated: boolean;
+  } | null>(null);
+
+  const startInteraction = () => {
+    pendingColorRef.current = {
+      color: null,
+      values: [new AggregationColor(value)],
+      invalidated: false,
+    };
+  };
+
+  const triggerChange = (nextColor: AggregationColor, fromDrag?: boolean) => {
+    const pending = pendingColorRef.current;
+    if (pending && !pending.invalidated) {
+      if (!pending.values.some((knownColor) => isSameColor(knownColor, nextColor))) {
+        pending.values.push(new AggregationColor(nextColor));
+      }
+      pending.color = nextColor;
+    }
+    onChange(nextColor, fromDrag);
+  };
+
+  useLayoutEffect(() => {
+    const pending = pendingColorRef.current;
+    if (
+      pending &&
+      !pending.invalidated &&
+      !pending.values.some((knownColor) => isSameColor(knownColor, value))
+    ) {
+      pendingColorRef.current = { color: null, values: [], invalidated: true };
+    }
+  }, [value]);
+
+  const triggerComplete = () => {
+    const pending = pendingColorRef.current;
+    const nextColor =
+      pending &&
+      !pending.invalidated &&
+      pending.color &&
+      pending.values.some((knownColor) => isSameColor(knownColor, value))
+        ? pending.color
+        : new AggregationColor(value);
+    pendingColorRef.current = null;
+    onChangeComplete(nextColor);
+    return nextColor;
+  };
 
   // Record current colors
   const onDragStart: GetProp<typeof UnstableContext, 'onDragStart'> = ({
@@ -54,10 +109,18 @@ const GradientColorBar = (props: GradientColorBarProps) => {
     draggingIndex,
     draggingValue,
   }) => {
-    if (rawValues.length > colorList.length) {
+    startInteraction();
+    const dragColors = value.cleared
+      ? colorList.map((info) => ({
+          ...info,
+          color: genAlphaColor(new AggregationColor(info.color)).toRgbString(),
+        }))
+      : colorList;
+
+    if (rawValues.length > dragColors.length) {
       // Add new node
-      const newPointColor = getGradientPercentColor(colorList, draggingValue);
-      const nextColors = [...colorList];
+      const newPointColor = getGradientPercentColor(dragColors, draggingValue);
+      const nextColors = [...dragColors];
       nextColors.splice(draggingIndex, 0, {
         percent: draggingValue,
         color: newPointColor,
@@ -65,11 +128,11 @@ const GradientColorBar = (props: GradientColorBarProps) => {
 
       colorsRef.current = nextColors;
     } else {
-      colorsRef.current = colorList;
+      colorsRef.current = dragColors;
     }
 
     onGradientDragging(true);
-    onChange(new AggregationColor(sortColors(colorsRef.current)), true);
+    triggerChange(new AggregationColor(sortColors(colorsRef.current)), true);
   };
 
   // Adjust color when dragging
@@ -91,7 +154,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
       nextColors = sortColors(nextColors);
     }
 
-    onChange(new AggregationColor(nextColors), true);
+    triggerChange(new AggregationColor(nextColors), true);
   };
 
   // ============================== Key ===============================
@@ -100,6 +163,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
       return;
     }
 
+    startInteraction();
     const nextColors = [...colorList];
     nextColors.splice(index, 1);
 
@@ -109,19 +173,28 @@ const GradientColorBar = (props: GradientColorBarProps) => {
 
     const nextColor = new AggregationColor(nextColors);
 
-    onChange(nextColor);
-    onChangeComplete(nextColor);
+    triggerChange(nextColor);
+    triggerComplete();
   };
 
   // ============================= Change =============================
-  const onInternalChangeComplete = (nextValues: number[]) => {
-    onChangeComplete(new AggregationColor(colorList));
+  const onInternalChangeComplete = () => {
+    const nextColor = triggerComplete();
+    const colorCount = nextColor.cleared ? 2 : nextColor.getColors().length;
 
     // Reset `activeIndex` if out of range
-    if (activeIndex >= nextValues.length) {
-      onActive(nextValues.length - 1);
+    if (activeIndex >= colorCount) {
+      onActive(colorCount - 1);
     }
 
+    onGradientDragging(false);
+  };
+
+  const onDragCancel = () => {
+    pendingColorRef.current = null;
+    if (activeIndex >= colors.length) {
+      onActive(colors.length - 1);
+    }
     onGradientDragging(false);
   };
 
@@ -149,6 +222,7 @@ const GradientColorBar = (props: GradientColorBarProps) => {
       // Drag
       onDragStart={onDragStart}
       onDragChange={onDragChange}
+      onDragCancel={onDragCancel}
       onKeyDelete={onKeyDelete}
     />
   );
