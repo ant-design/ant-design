@@ -13,7 +13,7 @@ import type {
   TableLocale,
   TransformColumns,
 } from '../../interface';
-import { getColumnKey, getColumnPos, renderColumnTitle } from '../../util';
+import { getColumnKey, getColumnOriginPos, getColumnPos, renderColumnTitle } from '../../util';
 import FilterDropdown, { flattenKeys, getFilterOptions } from './FilterDropdown';
 
 export interface FilterState<RecordType = AnyObject> {
@@ -31,7 +31,7 @@ const collectFilterStates = <RecordType extends AnyObject = AnyObject>(
   let filterStates: FilterState<RecordType>[] = [];
 
   (columns || []).forEach((column, index) => {
-    const columnPos = getColumnPos(index, pos);
+    const columnPos = getColumnOriginPos(column) ?? getColumnPos(index, pos);
     const filterDropdownIsDefined = column.filterDropdown !== undefined;
 
     if (column.filters || filterDropdownIsDefined || 'onFilter' in column) {
@@ -64,7 +64,7 @@ function injectFilter<RecordType extends AnyObject = AnyObject>(
   rootClassName?: string,
 ): ColumnsType<RecordType> {
   return columns.map((column, index) => {
-    const columnPos = getColumnPos(index, pos);
+    const columnPos = getColumnOriginPos(column) ?? getColumnPos(index, pos);
     const {
       filterOnClose = true,
       filterMultiple = true,

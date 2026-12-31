@@ -11,6 +11,16 @@ import type {
   TablePaginationPosition,
 } from './interface';
 
+const INTERNAL_COLUMN_POS = Symbol('columnPos');
+
+export const setColumnPos = <Column extends object>(column: Column, pos: string): Column => ({
+  ...column,
+  [INTERNAL_COLUMN_POS]: pos,
+});
+
+export const getColumnOriginPos = (column: object): string | undefined =>
+  (column as { [INTERNAL_COLUMN_POS]?: string })[INTERNAL_COLUMN_POS];
+
 export const getColumnKey = <RecordType extends AnyObject = AnyObject>(
   column: ColumnType<RecordType>,
   defaultKey: string,
@@ -21,7 +31,7 @@ export const getColumnKey = <RecordType extends AnyObject = AnyObject>(
   if (isNonNullable(column.dataIndex) && column.dataIndex !== '') {
     return Array.isArray(column.dataIndex) ? column.dataIndex.join('.') : (column.dataIndex as Key);
   }
-  return defaultKey;
+  return getColumnOriginPos(column) ?? defaultKey;
 };
 
 export function getColumnPos(index: number, pos?: string) {
