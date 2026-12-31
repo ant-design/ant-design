@@ -9,6 +9,10 @@ jest.mock('../.', () => {
   const ProxyTour = OriReact.forwardRef<any, TourProps>((props, ref) =>
     OriReact.createElement(OriTour, { ...props, open: true, ref }),
   );
+  Object.assign(ProxyTour, {
+    useTour: OriTour.useTour,
+    _InternalPanelDoNotUseOrYouWillBeFired: OriTour._InternalPanelDoNotUseOrYouWillBeFired,
+  });
   return ProxyTour;
 });
 

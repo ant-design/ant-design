@@ -191,7 +191,7 @@ export type { TimelineItemProps, TimelineProps } from './timeline';
 export { default as Tooltip } from './tooltip';
 export type { TooltipProps, TooltipRef } from './tooltip';
 export { default as Tour } from './tour';
-export type { TourProps, TourStepProps } from './tour/interface';
+export type { TourHookAPI, TourHookProps, TourProps, TourStepProps } from './tour/interface';
 export { default as Transfer } from './transfer';
 export type { TransferProps, TransferRef } from './transfer';
 export { default as Tree } from './tree';

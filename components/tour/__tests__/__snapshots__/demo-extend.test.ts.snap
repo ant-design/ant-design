@@ -717,6 +717,19 @@ exports[`renders components/tour/demo/gap.tsx extend context correctly 1`] = `
 
 exports[`renders components/tour/demo/gap.tsx extend context correctly 2`] = `[]`;
 
+exports[`renders components/tour/demo/hooks.tsx extend context correctly 1`] = `
+<button
+  class="ant-btn css-var-test-id ant-btn-default ant-btn-color-default ant-btn-variant-outlined"
+  type="button"
+>
+  <span>
+    Open tour
+  </span>
+</button>
+`;
+
+exports[`renders components/tour/demo/hooks.tsx extend context correctly 2`] = `[]`;
+
 exports[`renders components/tour/demo/indicator.tsx extend context correctly 1`] = `
 Array [
   <button

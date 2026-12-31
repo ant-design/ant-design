@@ -18,6 +18,7 @@ demo:
 
 <!-- prettier-ignore -->
 <code src="./demo/basic.tsx">基本</code>
+<code src="./demo/hooks.tsx">Hook 用法</code>
 <code src="./demo/non-modal.tsx">非模态</code>
 <code src="./demo/placement.tsx">位置</code>
 <code src="./demo/mask.tsx">自定义遮罩样式</code>
@@ -56,6 +57,28 @@ demo:
 | actionsRender | 自定义操作按钮 | `(originNode: ReactNode, info: { current: number, total: number }) => ReactNode` | - | 5.25.0 | - |
 | zIndex | Tour 的层级 | number | 1001 | 5.3.0 | - |
 | getPopupContainer | 设置 Tour 浮层的渲染节点，默认是 body | `(node: HTMLElement) => HTMLElement` | body | 5.12.0 | - |
+
+### Tour.useTour
+
+`Tour.useTour` 返回操作 API 和 `contextHolder` 节点。将 holder 放入组件树后，可以在事件处理函数中使用当前 React 上下文打开 Tour。
+
+再次打开新的 Tour 会替换当前正在展示的 Tour。
+
+```tsx
+const [tour, contextHolder] = Tour.useTour();
+
+return (
+  <>
+    <Button onClick={() => tour.open({ steps })}>打开 Tour</Button>
+    {contextHolder}
+  </>
+);
+```
+
+| 属性  | 说明          | 类型                                                        |
+| ----- | ------------- | ----------------------------------------------------------- |
+| open  | 打开 Tour     | `(props: Omit<TourProps, 'open' \| 'defaultOpen'>) => void` |
+| close | 关闭当前 Tour | `() => void`                                                |
 
 ### TourStep 引导步骤卡片 {#tourstep}
 

@@ -3,7 +3,7 @@ import { spyElementPrototypes } from '@rc-component/util';
 
 import Tour from '..';
 import mountTest from '../../../tests/shared/mountTest';
-import { fireEvent, render, screen } from '../../../tests/utils';
+import { fireEvent, render, screen, waitFor } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import type { TourProps } from '../interface';
 
@@ -27,6 +27,47 @@ const mockBtnRect = (
 };
 describe('Tour', () => {
   mountTest(Tour);
+
+  it('useTour', async () => {
+    const onClose = jest.fn();
+
+    const App: React.FC = () => {
+      const [tourApi, contextHolder] = Tour.useTour();
+
+      return (
+        <>
+          <button
+            type="button"
+            onClick={() =>
+              tourApi.open({
+                steps: [{ title: 'Hook tour', description: 'Opened from a hook.' }],
+                onClose,
+              })
+            }
+          >
+            Open tour
+          </button>
+          <button type="button" onClick={tourApi.close}>
+            Close tour
+          </button>
+          {contextHolder}
+        </>
+      );
+    };
+
+    const { queryByText } = render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open tour' }));
+    expect(screen.getByText('Hook tour')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Close tour' }));
+    await waitFor(() => expect(queryByText('Hook tour')).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open tour' }));
+    expect(screen.getByText('Hook tour')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
+    expect(onClose).toHaveBeenCalledWith(0);
+    await waitFor(() => expect(queryByText('Hook tour')).not.toBeInTheDocument());
+  });
 
   it('renders the open step in RTL', () => {
     const { getByText } = render(
