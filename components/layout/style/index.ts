@@ -93,6 +93,11 @@ export interface ComponentToken {
    * @descEN Color of light theme sider trigger
    */
   lightTriggerColor: string;
+  /**
+   * @desc 亮色主题顶部背景色
+   * @descEN Background Color of light theme header
+   */
+  lightHeaderBg: string;
 }
 
 export interface LayoutToken extends FullToken<'Layout'> {}
@@ -110,6 +115,7 @@ const genLayoutStyle: GenerateStyle<LayoutToken, CSSObject> = (token) => {
     fontSize,
     bodyBg,
     headerBg,
+    lightHeaderBg,
   } = token;
 
   return {
@@ -156,6 +162,10 @@ const genLayoutStyle: GenerateStyle<LayoutToken, CSSObject> = (token) => {
       // Integration with header element so menu items have the same height
       [`${antCls}-menu`]: {
         lineHeight: 'inherit',
+      },
+
+      '&-light': {
+        background: lightHeaderBg,
       },
     },
 
@@ -214,6 +224,7 @@ export const prepareComponentToken: GetDefaultToken<'Layout'> = (token) => {
     lightSiderBg: colorBgContainer,
     lightTriggerBg: colorBgContainer,
     lightTriggerColor: colorText,
+    lightHeaderBg: colorBgContainer,
   };
 };
 
