@@ -40,7 +40,7 @@ import useFilledColumns from './hooks/useFilledColumns';
 import type { FilterConfig, FilterState } from './hooks/useFilter';
 import useFilter, { getFilterData } from './hooks/useFilter';
 import useLazyKVMap from './hooks/useLazyKVMap';
-import usePagination, { DEFAULT_PAGE_SIZE, getPaginationParam } from './hooks/usePagination';
+import usePagination, { getPaginationParam } from './hooks/usePagination';
 import useSelection from './hooks/useSelection';
 import type { SortState } from './hooks/useSorter';
 import useSorter, { getSortData } from './hooks/useSorter';
@@ -62,6 +62,7 @@ import type {
   TableCurrentDataSource,
   TableLocale,
   TablePaginationConfig,
+  TableRef,
   TableRowSelection,
 } from './interface';
 import RcTable from './RcTable';
@@ -193,9 +194,31 @@ export interface InternalTableProps<RecordType = AnyObject> extends TableProps<R
   _renderTimes: number;
 }
 
+function useTableRef<RecordType>(
+  ref: React.Ref<TableRef<RecordType>>,
+  mergedData: RecordType[],
+  pageData: RecordType[],
+) {
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const tblRef = React.useRef<RcReference>(null);
+  const readRows = React.useRef<TableRef<RecordType>['getCurrentDataSource'] | null>(null);
+
+  useProxyImperativeHandle(ref, (): TableRef<RecordType> => {
+    // Cached getters should only see committed rows.
+    readRows.current = (options) => (options?.currentPage ? pageData : mergedData).slice();
+    return {
+      ...tblRef.current!,
+      nativeElement: rootRef.current!,
+      getCurrentDataSource: (options) => readRows.current!(options),
+    };
+  });
+
+  return [rootRef, tblRef] as const;
+}
+
 const InternalTable = <RecordType extends AnyObject = AnyObject>(
   props: InternalTableProps<RecordType>,
-  ref: React.Ref<HTMLDivElement>,
+  ref: React.Ref<TableRef<RecordType>>,
 ) => {
   const {
     prefixCls: customizePrefixCls,
@@ -365,15 +388,6 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
 
   // ============================ Width =============================
   const getContainerWidth = useContainerWidth(prefixCls);
-
-  // ============================= Refs =============================
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const tblRef = React.useRef<RcReference>(null);
-
-  useProxyImperativeHandle(ref, () => ({
-    ...tblRef.current!,
-    nativeElement: rootRef.current!,
-  }));
 
   // ============================ RowKey ============================
   const rowKey = customizeRowKey || table?.rowKey || 'key';
@@ -546,35 +560,30 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   changeEventInfo.resetPagination = resetPagination;
 
   // ============================= Data =============================
+  const { current = 1, total, pageSize } = mergedPagination;
   const pageData = React.useMemo<RecordType[]>(() => {
-    if (pagination === false || !mergedPagination.pageSize) {
+    if (!pageSize) {
       return mergedData;
     }
 
-    const { current = 1, total, pageSize = DEFAULT_PAGE_SIZE } = mergedPagination;
     warning(current > 0, 'usage', '`current` should be positive number.');
 
-    // Dynamic table data
+    // Server-side pagination already provides the current page.
     if (mergedData.length < total!) {
-      if (mergedData.length > pageSize) {
-        warning(
-          false,
-          'usage',
-          '`dataSource` length is less than `pagination.total` but large than `pagination.pageSize`. Please make sure your config correct data with async mode.',
-        );
-        return mergedData.slice((current - 1) * pageSize, current * pageSize);
+      if (mergedData.length <= pageSize) {
+        return mergedData;
       }
-      return mergedData;
+      warning(
+        false,
+        'usage',
+        '`dataSource` length is less than `pagination.total` but large than `pagination.pageSize`. Please make sure your config correct data with async mode.',
+      );
     }
 
     return mergedData.slice((current - 1) * pageSize, current * pageSize);
-  }, [
-    !!pagination,
-    mergedData,
-    mergedPagination?.current,
-    mergedPagination?.pageSize,
-    mergedPagination?.total,
-  ]);
+  }, [mergedData, current, pageSize, total]);
+
+  const [rootRef, tblRef] = useTableRef(ref, mergedData, pageData);
 
   // ========================== Selections ==========================
   const [transformSelectionColumns, selectedKeySet] = useSelection<RecordType>(
@@ -664,7 +673,7 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
 
   let topPaginationNode: React.ReactNode;
   let bottomPaginationNode: React.ReactNode;
-  if (pagination !== false && mergedPagination?.total) {
+  if (total) {
     const paginationSize = getPaginationSize(mergedPagination.size, mergedSize);
 
     const renderPagination = (placement: 'start' | 'end' | 'center' = 'end') => (

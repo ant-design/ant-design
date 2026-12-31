@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 
-import type { TableProps, TableRef } from '..';
+import type { ColumnType, TableProps, TableRef } from '..';
 import Table from '..';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
@@ -592,6 +592,57 @@ describe('Table', () => {
     expect(tblRef.current).toHaveClass('ant-table-wrapper');
     expect(tblRef.current?.nativeElement).toBe(wrapDom);
     expect(typeof tblRef.current?.scrollTo === 'function').toBeTruthy();
+  });
+
+  describe('getCurrentDataSource', () => {
+    type Row = { key: number };
+    const data = [{ key: 3 }, { key: 2 }, { key: 1 }];
+    const column: ColumnType<Row> = {
+      dataIndex: 'key',
+      sorter: (a, b) => a.key - b.key,
+      filters: [{ text: 'Odd', value: 1 }],
+      onFilter: (value, record) => record.key % 2 === value,
+    };
+
+    it('reads filtered and sorted rows before or after pagination', () => {
+      const ref = React.createRef<TableRef<Row>>();
+      const { container } = render(
+        <Table
+          ref={ref}
+          dataSource={data}
+          columns={[{ ...column, defaultSortOrder: 'ascend', defaultFilteredValue: [1] }]}
+          pagination={{ pageSize: 1 }}
+        />,
+      );
+
+      const { getCurrentDataSource } = ref.current!;
+      expect(getCurrentDataSource()).toEqual([data[2], data[0]]);
+      expect(getCurrentDataSource({ currentPage: true })).toEqual([data[2]]);
+      fireEvent.click(container.querySelector('.ant-pagination-next button')!);
+      expect(getCurrentDataSource({ currentPage: true })).toEqual([data[0]]);
+      expect(ref.current?.getCurrentDataSource()).toEqual([data[2], data[0]]);
+    });
+
+    it('reflects external updates without firing onChange or sharing the result array', () => {
+      const ref = React.createRef<TableRef<Row>>();
+      const onChange = jest.fn();
+      const { rerender } = render(<Table ref={ref} dataSource={[]} onChange={onChange} />);
+      const { getCurrentDataSource } = ref.current!;
+      expect(getCurrentDataSource()).toEqual([]);
+      rerender(
+        <Table
+          ref={ref}
+          dataSource={data}
+          columns={[{ ...column, sortOrder: 'ascend', filteredValue: [1] }]}
+          pagination={false}
+          onChange={onChange}
+        />,
+      );
+      const rows = getCurrentDataSource();
+      expect(rows).toEqual([data[2], data[0]]);
+      expect(ref.current?.getCurrentDataSource()).not.toBe(rows);
+      expect(onChange).not.toHaveBeenCalled();
+    });
   });
 
   it('support reference scrollTo', () => {

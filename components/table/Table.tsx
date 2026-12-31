@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { EXPAND_COLUMN, Summary } from '@rc-component/table';
-import type { Reference } from '@rc-component/table';
 
 import type { AnyObject } from '../_util/type';
 import Column from './Column';
@@ -11,13 +10,13 @@ import {
   SELECTION_INVERT,
   SELECTION_NONE,
 } from './hooks/useSelection';
-import type { RefTable } from './interface';
+import type { RefTable, TableRef } from './interface';
 import type { TableProps } from './InternalTable';
 import InternalTable from './InternalTable';
 
 const Table = <RecordType extends AnyObject = AnyObject>(
   props: TableProps<RecordType>,
-  ref: React.Ref<Reference>,
+  ref: React.Ref<TableRef<RecordType>>,
 ) => {
   const renderTimesRef = React.useRef<number>(0);
   renderTimesRef.current += 1;
