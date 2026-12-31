@@ -29,7 +29,7 @@ const useCopyClick = ({
     setCopyLoading(true);
     try {
       const text = isFunction(copyConfig.text) ? await copyConfig.text() : copyConfig.text;
-      await copy(text || toList(children, { skipEmpty: true }).join('') || '', copyOptions);
+      await copy(text ?? toList(children, { skipEmpty: true }).join(''), copyOptions);
       setCopyLoading(false);
 
       setCopied(true, true);
