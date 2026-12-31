@@ -35,10 +35,11 @@ export function renderItem(
     return null;
   }
 
-  const { className, onClick, ...restItem } = item;
+  const { className, style, onClick, ...restItem } = item;
 
   const passedProps = {
     ...pickAttrs(restItem, { data: true, aria: true }),
+    style,
     onClick,
   };
 
