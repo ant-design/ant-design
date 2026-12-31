@@ -126,7 +126,8 @@ const InternalCheckbox: React.ForwardRefRenderFunction<CheckboxRef, CheckboxProp
   const checkboxGroup = React.useContext(GroupContext);
   const { isFormItemInput } = React.useContext(FormItemInputContext);
   const contextDisabled = React.useContext(DisabledContext);
-  const mergedDisabled = disabled ?? checkboxGroup?.disabled ?? contextDisabled;
+  const groupDisabled = skipGroup ? undefined : checkboxGroup?.disabled;
+  const mergedDisabled = disabled ?? groupDisabled ?? contextDisabled;
 
   // ============================= Warning ==============================
   if (process.env.NODE_ENV !== 'production') {
