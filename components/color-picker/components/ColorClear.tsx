@@ -24,26 +24,33 @@ const ColorClear: FC<ColorClearProps> = ({
   disabled,
 }) => {
   const [locale] = useLocale('ColorPicker');
+  const clearClassName = clsx(`${prefixCls}-clear`, className, {
+    [`${prefixCls}-clear-disabled`]: disabled,
+  });
+
+  if (!onChange || !value) {
+    return <div className={clearClassName} style={style} />;
+  }
 
   const onClick = () => {
-    if (disabled) {
+    if (disabled || value.cleared) {
       return;
     }
 
-    if (onChange && value && !value.cleared) {
-      const hsba = value.toHsb();
-      hsba.a = 0;
-      const genColor = generateColor(hsba);
-      genColor.cleared = true;
+    const hsba = value.toHsb();
+    hsba.a = 0;
+    const genColor = generateColor(hsba);
+    genColor.cleared = true;
 
-      onChange(genColor);
-    }
+    onChange(genColor);
   };
 
   const onKeyDown: React.KeyboardEventHandler<HTMLDivElement> = (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      onClick();
+      if (!event.repeat) {
+        onClick();
+      }
     }
   };
 
@@ -53,9 +60,7 @@ const ColorClear: FC<ColorClearProps> = ({
       aria-label={locale.clear ?? 'Clear color'}
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : 0}
-      className={clsx(`${prefixCls}-clear`, className, {
-        [`${prefixCls}-clear-disabled`]: disabled,
-      })}
+      className={clearClassName}
       style={style}
       onClick={onClick}
       onKeyDown={onKeyDown}

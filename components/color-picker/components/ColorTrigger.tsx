@@ -1,11 +1,11 @@
 /* eslint-disable react/no-array-index-key */
-import type { CSSProperties, MouseEventHandler } from 'react';
+import type { CSSProperties, KeyboardEventHandler, MouseEventHandler } from 'react';
 import React, { forwardRef, useMemo } from 'react';
 import { ColorBlock } from '@rc-component/color-picker';
-import { pickAttrs } from '@rc-component/util';
+import { pickAttrs, toArray } from '@rc-component/util';
 import { clsx } from 'clsx';
 
-import { isFunction } from '../../_util/is';
+import { isFunction, isString } from '../../_util/is';
 import { useLocale } from '../../locale';
 import type { AggregationColor } from '../color';
 import type { ColorFormatType, ColorPickerProps, ColorPickerSemanticAllType } from '../interface';
@@ -26,6 +26,8 @@ export interface ColorTriggerProps {
   onClick?: MouseEventHandler<HTMLDivElement>;
   onMouseEnter?: MouseEventHandler<HTMLDivElement>;
   onMouseLeave?: MouseEventHandler<HTMLDivElement>;
+  onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
+  onOpenChange?: (open: boolean) => void;
   activeIndex: number;
 }
 
@@ -42,6 +44,8 @@ const ColorTrigger = forwardRef<HTMLDivElement, ColorTriggerProps>((props, ref) 
     styles,
     showText,
     activeIndex,
+    onKeyDown,
+    onOpenChange,
     ...rest
   } = props;
 
@@ -50,6 +54,17 @@ const ColorTrigger = forwardRef<HTMLDivElement, ColorTriggerProps>((props, ref) 
   const colorTextCellPrefixCls = `${colorTextPrefixCls}-cell`;
 
   const [locale] = useLocale('ColorPicker');
+
+  const onInternalKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
+    onKeyDown?.(event);
+
+    if (!event.defaultPrevented && !disabled && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      if (!event.repeat) {
+        onOpenChange?.(!open);
+      }
+    }
+  };
 
   // ============================== Text ==============================
   const desc: React.ReactNode = React.useMemo(() => {
@@ -96,6 +111,15 @@ const ColorTrigger = forwardRef<HTMLDivElement, ColorTriggerProps>((props, ref) 
     }
   }, [color, format, showText, activeIndex, locale.transparent, colorTextCellPrefixCls]);
 
+  const hasText = isFunction(showText)
+    ? toArray(desc).some((child) => !isString(child) || child.trim() !== '')
+    : showText;
+  const fallbackLabel = color.cleared
+    ? locale.transparent
+    : color.isGradient()
+      ? locale.gradientColor
+      : locale.singleColor;
+
   // ============================= Render =============================
   const containerNode = useMemo<React.ReactNode>(
     () =>
@@ -122,6 +146,11 @@ const ColorTrigger = forwardRef<HTMLDivElement, ColorTriggerProps>((props, ref) 
   return (
     <div
       ref={ref}
+      role="button"
+      aria-disabled={disabled || undefined}
+      aria-expanded={open}
+      aria-label={hasText ? undefined : fallbackLabel}
+      tabIndex={disabled ? -1 : 0}
       className={clsx(colorTriggerPrefixCls, className, classNames.root, {
         [`${colorTriggerPrefixCls}-active`]: open,
         [`${colorTriggerPrefixCls}-disabled`]: disabled,
@@ -131,6 +160,7 @@ const ColorTrigger = forwardRef<HTMLDivElement, ColorTriggerProps>((props, ref) 
         ...style,
       }}
       {...pickAttrs(rest)}
+      onKeyDown={onInternalKeyDown}
     >
       {containerNode}
       {showText && (
