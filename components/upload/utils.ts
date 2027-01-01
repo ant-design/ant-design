@@ -135,8 +135,14 @@ export function previewImage(file: File | Blob): Promise<string> {
         offsetX = -(drawWidth - drawHeight) / 2;
       }
 
-      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-      const dataURL = canvas.toDataURL();
+      let dataURL: string;
+      try {
+        ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        dataURL = canvas.toDataURL();
+      } catch {
+        // Fall back to the file icon if the canvas cannot render or export the preview.
+        dataURL = '';
+      }
       document.body.removeChild(canvas);
       window.URL.revokeObjectURL(img.src);
       resolve(dataURL);
