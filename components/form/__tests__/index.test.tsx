@@ -1618,6 +1618,24 @@ describe('Form', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it('should not use a nested Form.Item id as the label target', () => {
+    const { getByRole, getByText } = render(
+      <Form>
+        <Form.Item label="Email">
+          <Form.Item noStyle name="email" id="other">
+            <Input />
+          </Form.Item>
+        </Form.Item>
+        <input id="other" type="checkbox" />
+      </Form>,
+    );
+
+    expect(getByRole('textbox')).toHaveAttribute('id', 'email');
+    fireEvent.click(getByText('Email'));
+    expect(getByRole('checkbox')).not.toBeChecked();
+    expect(getByText('Email')).not.toHaveAttribute('for');
+  });
+
   it('should associate label with the explicit id of the control', () => {
     const { container, getByLabelText } = render(
       <Form>

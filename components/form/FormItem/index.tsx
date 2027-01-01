@@ -294,9 +294,12 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   }
 
   if (!hasName && !isRenderProps && !dependencies) {
-    const controlId = React.isValidElement<{ id?: string }>(mergedChildren)
-      ? mergedChildren.props.id
-      : undefined;
+    // A nested Form.Item does not forward its own id to the control.
+    const controlId =
+      React.isValidElement<{ id?: string }>(mergedChildren) &&
+      mergedChildren.type !== InternalFormItem
+        ? mergedChildren.props.id
+        : undefined;
     return renderLayout(mergedChildren, undefined, undefined, controlId) as JSX.Element;
   }
 
