@@ -231,7 +231,7 @@ const Image: CompositionImage<ImageProps> = (props) => {
     },
     {
       popup: { _default: 'root' },
-      placeholder: {},
+      placeholder: { progress: {} },
     },
   );
 
@@ -247,7 +247,14 @@ const Image: CompositionImage<ImageProps> = (props) => {
     },
     {
       popup: { _default: 'root' },
-      placeholder: {},
+      placeholder: {
+        progress: {
+          root: {},
+          content: {},
+          rail: {},
+          indicator: {},
+        },
+      },
     },
   );
 
@@ -288,7 +295,7 @@ const Image: CompositionImage<ImageProps> = (props) => {
         render={mergedProgressRender}
         classNames={progressClassNames}
         styles={progressStyles}
-        rootClassName={clsx(mergedRootClassName, mergedClassName)}
+        rootClassName={clsx(mergedRootClassName, mergedClassName, mergedClassNames.root)}
         rootStyle={progressMergedStyles?.root}
         width={width}
         height={height}
