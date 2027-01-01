@@ -49,6 +49,7 @@ function YearSelect<DateType>(props: SharedProps<DateType>) {
       options={options}
       value={year}
       className={`${prefixCls}-year-select`}
+      aria-label={locale.yearSelect}
       onChange={(numYear) => {
         let newDate = generateConfig.setYear(value, numYear);
 
@@ -109,6 +110,7 @@ function MonthSelect<DateType>(props: SharedProps<DateType>) {
     <Select
       size={fullscreen ? undefined : 'small'}
       className={`${prefixCls}-month-select`}
+      aria-label={locale.monthSelect}
       value={month}
       options={options}
       onChange={(newMonth) => {
