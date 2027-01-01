@@ -3,7 +3,6 @@ import type { JSX } from 'react';
 import EditOutlined from '@ant-design/icons/EditOutlined';
 import type { AutoSizeType } from '@rc-component/input';
 import ResizeObserver from '@rc-component/resize-observer';
-import type { SizeInfo } from '@rc-component/resize-observer';
 import {
   composeRef,
   isReactRenderable,
@@ -184,8 +183,11 @@ const DECORATION_PROPS = [
 
 interface ActionResizeObserverProps {
   disabled?: boolean;
-  onResize: (size: SizeInfo) => void;
-  children: React.ReactElement | ((measure: boolean) => React.ReactElement);
+  onResize: (size: string) => void;
+  children: (
+    measure: boolean,
+    ref: React.RefObject<HTMLButtonElement | null>,
+  ) => React.ReactElement;
 }
 
 const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
@@ -194,16 +196,37 @@ const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
   children,
 }) => {
   const isMeasure = React.useContext(EllipsisMeasureContext);
+  const actionRef = React.useRef<HTMLButtonElement>(null);
 
-  if (isMeasure) {
-    return typeof children === 'function' ? children(true) : children;
-  }
+  useLayoutEffect(() => {
+    const element = actionRef.current;
+    if (isMeasure || disabled || !element) {
+      return;
+    }
 
-  return (
-    <ResizeObserver disabled={disabled} onResize={onResize}>
-      {typeof children === 'function' ? children(false) : children}
-    </ResizeObserver>
-  );
+    const ResizeObserverCtor = globalThis.ResizeObserver;
+    if (typeof ResizeObserverCtor === 'undefined') {
+      return;
+    }
+
+    let lastSize = '';
+    const measure = () => {
+      const { width, height } = element.getBoundingClientRect();
+      const nextSize = `${width}x${height}`;
+      if (nextSize !== lastSize && (width || height || lastSize)) {
+        lastSize = nextSize;
+        onResize(nextSize);
+      }
+    };
+
+    const observer = new ResizeObserverCtor(measure);
+    observer.observe(element, { box: 'border-box' });
+    measure();
+
+    return () => observer.disconnect();
+  }, [disabled, isMeasure, onResize]);
+
+  return children(isMeasure, actionRef);
 };
 
 const getMeasureActionStyle = (size: string): React.CSSProperties | undefined => {
@@ -211,13 +234,15 @@ const getMeasureActionStyle = (size: string): React.CSSProperties | undefined =>
     return undefined;
   }
 
-  const [rect, offset] = size.split(':');
-  const [width, height] = rect.split('x').map(Number);
-  const [offsetWidth, offsetHeight] = offset.split('x').map(Number);
+  const [width, height] = size.split('x').map(Number);
 
   return {
-    width: offsetWidth || width,
-    height: offsetHeight || height,
+    width,
+    height,
+    minWidth: width,
+    maxWidth: width,
+    minHeight: height,
+    maxHeight: height,
     boxSizing: 'border-box',
     transition: 'none',
   };
@@ -306,19 +331,13 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   const [editActionSize, setEditActionSize] = React.useState('');
   const [copyActionSize, setCopyActionSize] = React.useState('');
 
-  const onEditActionResize = React.useCallback(
-    ({ width, height, offsetWidth, offsetHeight }: SizeInfo) => {
-      setEditActionSize(`${width}x${height}:${offsetWidth}x${offsetHeight}`);
-    },
-    [],
-  );
+  const onEditActionResize = React.useCallback((size: string) => {
+    setEditActionSize(size);
+  }, []);
 
-  const onCopyActionResize = React.useCallback(
-    ({ width, height, offsetWidth, offsetHeight }: SizeInfo) => {
-      setCopyActionSize(`${width}x${height}:${offsetWidth}x${offsetHeight}`);
-    },
-    [],
-  );
+  const onCopyActionResize = React.useCallback((size: string) => {
+    setCopyActionSize(size);
+  }, []);
 
   // ========================== Shimmer ===========================
   const [enableShimmer, shimmerConfig] = useMergedConfig<ShimmerConfig>(
@@ -556,11 +575,11 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
         disabled={!mergedEnableEllipsis}
         onResize={onEditActionResize}
       >
-        {(measure) => (
+        {(measure, actionRef) => (
           <Tooltip title={tooltip === false ? '' : editTitle}>
             <button
               type="button"
-              ref={editIconRef}
+              ref={measure ? editIconRef : composeRef(editIconRef, actionRef)}
               className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
               style={{
                 ...mergedStyles.action,
@@ -592,9 +611,10 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
         disabled={!mergedEnableEllipsis}
         onResize={onCopyActionResize}
       >
-        {(measure) => (
+        {(measure, actionRef) => (
           <CopyBtn
             {...copyConfig}
+            ref={measure ? undefined : actionRef}
             prefixCls={prefixCls}
             copied={copied}
             locale={textLocale}
