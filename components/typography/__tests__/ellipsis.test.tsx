@@ -1,5 +1,6 @@
 import React from 'react';
 import { spyElementPrototypes } from '@rc-component/util';
+import userEvent from '@testing-library/user-event';
 
 import Typography from '..';
 import {
@@ -921,7 +922,9 @@ describe('Typography.Ellipsis', () => {
         this.querySelectorAll<HTMLElement>('.ant-typography-actions button'),
       ).reduce((total, button) => {
         const icon = button.firstElementChild as HTMLElement | null;
-        return total + (Number.parseFloat(icon?.style?.width ?? '') || 0);
+        const buttonWidth =
+          Number.parseFloat(button.style.width) || Number.parseFloat(icon?.style?.width ?? '') || 0;
+        return total + buttonWidth;
       }, 0);
 
       return (
@@ -1052,6 +1055,97 @@ describe('Typography.Ellipsis', () => {
       expect(measureCount).toBe(3);
       expect(container.querySelector('p')?.textContent).toBe(shortText);
       expect(onEllipsis).toHaveBeenLastCalledWith(false);
+    });
+
+    it('should keep copy action focused while its icon size changes', async () => {
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+      const onCopy = jest.fn();
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
+      const { container } = render(
+        <Base
+          component="p"
+          ellipsis={{ rows: 1, onEllipsis }}
+          copyable={{
+            icon: [
+              <span key="copy" className="small-icon" style={{ width: 12 }} />,
+              <span key="copied" className="big-icon" style={{ width: 110 }} />,
+            ],
+            onCopy,
+          }}
+          ref={ref}
+        >
+          {shortText}
+        </Base>,
+      );
+
+      triggerResize(ref.current!);
+      await waitFakeTimer();
+
+      const copyButton = container.querySelector('.ant-typography-copy') as HTMLButtonElement;
+      expect(copyButton).toBeTruthy();
+
+      copyButton.focus();
+      expect(document.activeElement).toBe(copyButton);
+
+      await user.keyboard('{enter}');
+      await sleep(0);
+
+      expect(onCopy).toHaveBeenCalledTimes(1);
+      expect(container.querySelector('.big-icon')).toBeTruthy();
+
+      offsetWidth = 110;
+      triggerResize(copyButton);
+      await waitFakeTimer(1, 2);
+
+      expect(container.querySelector('.ant-typography-copy')).toBe(copyButton);
+      expect(document.activeElement).toBe(copyButton);
+      expect(container.querySelector('p')?.textContent).toBe('...');
+      expect(onEllipsis).toHaveBeenCalledWith(true);
+    });
+
+    it('should keep a stateful edit icon mounted while its size changes', async () => {
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+
+      const StatefulIcon: React.FC = () => {
+        const [ready, setReady] = React.useState(false);
+
+        React.useEffect(() => {
+          const timer = setTimeout(() => setReady(true), 0);
+          return () => clearTimeout(timer);
+        }, []);
+
+        return <span className={ready ? 'big-icon' : 'small-icon'} style={{ width: ready ? 110 : 12 }} />;
+      };
+
+      const { container } = render(
+        <Base
+          component="p"
+          ellipsis={{ rows: 1, onEllipsis }}
+          editable={{ icon: <StatefulIcon /> }}
+          ref={ref}
+        >
+          {shortText}
+        </Base>,
+      );
+
+      triggerResize(ref.current!);
+      await waitFakeTimer();
+
+      const editButton = container.querySelector('.ant-typography-edit') as HTMLButtonElement;
+      const iconNode = editButton.querySelector('.big-icon');
+      expect(iconNode).toBeTruthy();
+
+      offsetWidth = 110;
+      triggerResize(editButton);
+      await waitFakeTimer();
+
+      expect(container.querySelector('.ant-typography-edit')).toBe(editButton);
+      expect(editButton.querySelector('.big-icon')).toBe(iconNode);
+      expect(container.querySelector('p')?.textContent).toBe('...');
+      expect(onEllipsis).toHaveBeenCalledWith(true);
     });
   });
 });

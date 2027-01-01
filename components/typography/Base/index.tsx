@@ -185,7 +185,7 @@ const DECORATION_PROPS = [
 interface ActionResizeObserverProps {
   disabled?: boolean;
   onResize: (size: SizeInfo) => void;
-  children: React.ReactElement;
+  children: React.ReactElement | ((measure: boolean) => React.ReactElement);
 }
 
 const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
@@ -195,13 +195,32 @@ const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
 }) => {
   const isMeasure = React.useContext(EllipsisMeasureContext);
 
-  return isMeasure ? (
-    children
-  ) : (
+  if (isMeasure) {
+    return typeof children === 'function' ? children(true) : children;
+  }
+
+  return (
     <ResizeObserver disabled={disabled} onResize={onResize}>
-      {children}
+      {typeof children === 'function' ? children(false) : children}
     </ResizeObserver>
   );
+};
+
+const getMeasureActionStyle = (size: string): React.CSSProperties | undefined => {
+  if (!size) {
+    return undefined;
+  }
+
+  const [rect, offset] = size.split(':');
+  const [width, height] = rect.split('x').map(Number);
+  const [offsetWidth, offsetHeight] = offset.split('x').map(Number);
+
+  return {
+    width: offsetWidth || width,
+    height: offsetHeight || height,
+    boxSizing: 'border-box',
+    transition: 'none',
+  };
 };
 
 const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
@@ -529,6 +548,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     const editTitle = toArray(tooltip)[0] || textLocale?.edit;
     const localeEdit = typeof textLocale?.edit === 'string' ? textLocale.edit : '';
     const ariaLabel = typeof editTitle === 'string' ? editTitle : localeEdit;
+    const editMeasureStyle = getMeasureActionStyle(editActionSize);
 
     return (
       <ActionResizeObserver
@@ -536,19 +556,24 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
         disabled={!mergedEnableEllipsis}
         onResize={onEditActionResize}
       >
-        <Tooltip title={tooltip === false ? '' : editTitle}>
-          <button
-            type="button"
-            ref={editIconRef}
-            className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
-            style={mergedStyles.action}
-            onClick={onEditClick}
-            aria-label={ariaLabel}
-            tabIndex={tabIndex}
-          >
-            {icon || <EditOutlined />}
-          </button>
-        </Tooltip>
+        {(measure) => (
+          <Tooltip title={tooltip === false ? '' : editTitle}>
+            <button
+              type="button"
+              ref={editIconRef}
+              className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
+              style={{
+                ...mergedStyles.action,
+                ...(measure && editMeasureStyle ? editMeasureStyle : {}),
+              }}
+              onClick={onEditClick}
+              aria-label={ariaLabel}
+              tabIndex={tabIndex}
+            >
+              {icon || <EditOutlined />}
+            </button>
+          </Tooltip>
+        )}
       </ActionResizeObserver>
     );
   };
@@ -559,23 +584,30 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       return null;
     }
 
+    const copyMeasureStyle = getMeasureActionStyle(copyActionSize);
+
     return (
       <ActionResizeObserver
         key="copy"
         disabled={!mergedEnableEllipsis}
         onResize={onCopyActionResize}
       >
-        <CopyBtn
-          {...copyConfig}
-          prefixCls={prefixCls}
-          copied={copied}
-          locale={textLocale}
-          onCopy={onCopyClick}
-          loading={copyLoading}
-          iconOnly={!isReactRenderable(children)}
-          className={mergedClassNames.action}
-          style={mergedStyles.action}
-        />
+        {(measure) => (
+          <CopyBtn
+            {...copyConfig}
+            prefixCls={prefixCls}
+            copied={copied}
+            locale={textLocale}
+            onCopy={onCopyClick}
+            loading={copyLoading}
+            iconOnly={!isReactRenderable(children)}
+            className={mergedClassNames.action}
+            style={{
+              ...mergedStyles.action,
+              ...(measure && copyMeasureStyle ? copyMeasureStyle : {}),
+            }}
+          />
+        )}
       </ActionResizeObserver>
     );
   };
