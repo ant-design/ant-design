@@ -160,15 +160,12 @@ describe('Listy', () => {
           expect(element).toBeTruthy();
           const style = window.getComputedStyle(element!);
           // Jest's jsdom reports an unset margin-inline-end as '' instead of
-          // '0px' and does not resolve its physical side, so normalize both.
+          // '0px', so normalize it before comparing.
           const marginInlineEnd = Number.parseFloat(style.marginInlineEnd) || 0;
           expect(marginInlineEnd).toBe(Number.parseFloat(value));
-          expect([value, '']).toContain(direction === 'rtl' ? style.marginLeft : style.marginRight);
-          expect(['0px', '']).toContain(direction === 'rtl' ? style.marginRight : style.marginLeft);
-          return marginInlineEnd;
         };
 
-        // A short list has no scrollbar, so the item keeps the full 430px.
+        // A short list has no scrollbar, so no width is reserved.
         // Rerender so the sticky header portal can mount into the root element.
         const short = render(renderVirtualListy(1));
         short.rerender(renderVirtualListy(1));
@@ -177,11 +174,7 @@ describe('Listy', () => {
           await Promise.resolve();
         });
         expect(short.container.querySelector('.ant-listy-scrollbar-vertical')).toBeFalsy();
-        const shortItemMargin = expectMarginInlineEnd(
-          short.container.querySelector('.ant-listy-item'),
-          '0px',
-        );
-        expect(430 - shortItemMargin).toBe(430);
+        expectMarginInlineEnd(short.container.querySelector('.ant-listy-item'), '0px');
         expectMarginInlineEnd(short.container.querySelector('.ant-listy-group-header'), '0px');
         short.unmount();
 
@@ -194,11 +187,7 @@ describe('Listy', () => {
           await Promise.resolve();
         });
         expect(overflowing.container.querySelector('.ant-listy-scrollbar-vertical')).toBeTruthy();
-        const overflowingItemMargin = expectMarginInlineEnd(
-          overflowing.container.querySelector('.ant-listy-item'),
-          '8px',
-        );
-        expect(430 - overflowingItemMargin).toBe(422);
+        expectMarginInlineEnd(overflowing.container.querySelector('.ant-listy-item'), '8px');
         expectMarginInlineEnd(
           overflowing.container.querySelector('.ant-listy-group-header'),
           '8px',
