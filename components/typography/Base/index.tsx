@@ -258,6 +258,7 @@ const getMeasureActionStyle = (
     minWidth: +width,
     minHeight: +height,
     boxSizing: 'border-box',
+    transition: 'none',
   };
 };
 
