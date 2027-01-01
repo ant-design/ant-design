@@ -297,15 +297,23 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
     let controlId: string | undefined;
     if (React.isValidElement<{ id?: string; type?: string }>(mergedChildren)) {
       const { type, props: childProps } = mergedChildren;
-      // A layout label must not activate an action button unless htmlFor opts in.
-      const isButton =
-        type === 'button' ||
-        (type as { __ANT_BUTTON?: boolean }).__ANT_BUTTON === true ||
-        (typeof childProps.type === 'string' &&
-          /^(button|submit|reset|image)$/i.test(childProps.type));
-
-      // A nested Form.Item does not forward its own id to the control.
-      if (type !== InternalFormItem && !isButton) {
+      // An arbitrary component may render a submit button. Only infer labels
+      // for known value controls. Wrappers can opt in with htmlFor.
+      const control = type as {
+        __ANT_INPUT?: boolean;
+        __ANT_SWITCH?: boolean;
+        __ANT_CHECKBOX?: boolean;
+        __ANT_RADIO?: boolean;
+      };
+      if (
+        type === 'select' ||
+        type === 'textarea' ||
+        control.__ANT_SWITCH ||
+        control.__ANT_CHECKBOX ||
+        control.__ANT_RADIO ||
+        ((type === 'input' || control.__ANT_INPUT) &&
+          !/^(button|submit|reset|image|hidden)$/i.test(childProps.type ?? 'text'))
+      ) {
         controlId = childProps.id;
       }
     }

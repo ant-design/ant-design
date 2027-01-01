@@ -1619,6 +1619,7 @@ describe('Form', () => {
   });
 
   it('should not activate action buttons from an unnamed item label', () => {
+    const SaveButton = (props: React.ComponentProps<typeof Button>) => <Button {...props} />;
     const onClick = jest.fn();
     const { getByRole, getByText } = render(
       <Form>
@@ -1626,6 +1627,11 @@ describe('Form', () => {
           <Button id="save" htmlType="submit" onClick={onClick}>
             Save
           </Button>
+        </Form.Item>
+        <Form.Item label="Wrapped action">
+          <SaveButton id="wrapped-save" htmlType="submit" onClick={onClick}>
+            Confirm
+          </SaveButton>
         </Form.Item>
         <Form.Item label="Native">
           <button id="cancel" type="button" onClick={onClick}>
@@ -1639,6 +1645,7 @@ describe('Form', () => {
     );
 
     fireEvent.click(getByText('Actions'));
+    fireEvent.click(getByText('Wrapped action'));
     fireEvent.click(getByText('Native'));
     fireEvent.click(getByText('Reset form'));
     expect(onClick).not.toHaveBeenCalled();
@@ -1664,6 +1671,30 @@ describe('Form', () => {
     expect(getByRole('switch', { name: 'Enabled' })).toBeChecked();
     fireEvent.click(getByText('Actions'));
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('should associate unnamed checkable and native value controls', () => {
+    const { getByLabelText } = render(
+      <Form>
+        <Form.Item label="Notify">
+          <Checkbox id="notify" />
+        </Form.Item>
+        <Form.Item label="Choice">
+          <Radio id="choice" />
+        </Form.Item>
+        <Form.Item label="Notes">
+          <textarea id="notes" />
+        </Form.Item>
+        <Form.Item label="Region">
+          <select id="region" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(getByLabelText('Notify')).toHaveAttribute('id', 'notify');
+    expect(getByLabelText('Choice')).toHaveAttribute('id', 'choice');
+    expect(getByLabelText('Notes')).toHaveAttribute('id', 'notes');
+    expect(getByLabelText('Region')).toHaveAttribute('id', 'region');
   });
 
   it('should not use a nested Form.Item id as the label target', () => {
