@@ -334,49 +334,46 @@ export const getSortData = <RecordType extends AnyObject = AnyObject>(
     .slice()
     .sort((a, b) => (b.multiplePriority as number) - (a.multiplePriority as number));
 
-  const cloneData = data.slice();
-
-  const runningSorters = innerSorterStates.filter(
-    ({ column: { sorter }, sortOrder }) => getSortFunction<RecordType>(sorter) && sortOrder,
-  );
+  const runningSorters: { compareFn: CompareFn<RecordType>; sortOrder: SortOrder }[] = [];
+  for (const { column, sortOrder } of innerSorterStates) {
+    const compareFn = getSortFunction<RecordType>(column.sorter);
+    if (compareFn && sortOrder) {
+      runningSorters.push({ compareFn, sortOrder });
+    }
+  }
 
   // Skip if no sorter needed
   if (!runningSorters.length) {
-    return cloneData;
+    return data.slice();
   }
 
-  return cloneData
-    .sort((record1, record2) => {
-      for (let i = 0; i < runningSorters.length; i += 1) {
-        const sorterState = runningSorters[i];
-        const {
-          column: { sorter },
-          sortOrder,
-        } = sorterState;
+  const compare = (record1: RecordType, record2: RecordType) => {
+    for (let i = 0; i < runningSorters.length; i += 1) {
+      const { compareFn, sortOrder } = runningSorters[i];
+      const compareResult = compareFn(record1, record2, sortOrder);
+      if (compareResult !== 0) {
+        return sortOrder === ASCEND ? compareResult : -compareResult;
+      }
+    }
+    return 0;
+  };
 
-        const compareFn = getSortFunction<RecordType>(sorter);
-
-        if (compareFn && sortOrder) {
-          const compareResult = compareFn(record1, record2, sortOrder);
-
-          if (compareResult !== 0) {
-            return sortOrder === ASCEND ? compareResult : -compareResult;
-          }
+  const sortRecords = (records: readonly RecordType[]): RecordType[] =>
+    records
+      .slice()
+      .sort(compare)
+      .map((record) => {
+        const subRecords = record[childrenColumnName];
+        if (subRecords) {
+          return {
+            ...record,
+            [childrenColumnName]: sortRecords(subRecords),
+          };
         }
-      }
+        return record;
+      });
 
-      return 0;
-    })
-    .map<RecordType>((record) => {
-      const subRecords = record[childrenColumnName];
-      if (subRecords) {
-        return {
-          ...record,
-          [childrenColumnName]: getSortData<RecordType>(subRecords, sortStates, childrenColumnName),
-        };
-      }
-      return record;
-    });
+  return sortRecords(data);
 };
 
 interface SorterConfig<RecordType = AnyObject> {
