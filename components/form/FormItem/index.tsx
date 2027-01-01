@@ -294,12 +294,21 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   }
 
   if (!hasName && !isRenderProps && !dependencies) {
-    // A nested Form.Item does not forward its own id to the control.
-    const controlId =
-      React.isValidElement<{ id?: string }>(mergedChildren) &&
-      mergedChildren.type !== InternalFormItem
-        ? mergedChildren.props.id
-        : undefined;
+    let controlId: string | undefined;
+    if (React.isValidElement<{ id?: string; type?: string }>(mergedChildren)) {
+      const { type, props: childProps } = mergedChildren;
+      // A layout label must not activate an action button unless htmlFor opts in.
+      const isButton =
+        type === 'button' ||
+        (type as { __ANT_BUTTON?: boolean }).__ANT_BUTTON === true ||
+        (typeof childProps.type === 'string' &&
+          /^(button|submit|reset|image)$/i.test(childProps.type));
+
+      // A nested Form.Item does not forward its own id to the control.
+      if (type !== InternalFormItem && !isButton) {
+        controlId = childProps.id;
+      }
+    }
     return renderLayout(mergedChildren, undefined, undefined, controlId) as JSX.Element;
   }
 

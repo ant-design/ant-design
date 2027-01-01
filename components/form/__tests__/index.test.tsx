@@ -1618,6 +1618,54 @@ describe('Form', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it('should not activate action buttons from an unnamed item label', () => {
+    const onClick = jest.fn();
+    const { getByRole, getByText } = render(
+      <Form>
+        <Form.Item label="Actions">
+          <Button id="save" htmlType="submit" onClick={onClick}>
+            Save
+          </Button>
+        </Form.Item>
+        <Form.Item label="Native">
+          <button id="cancel" type="button" onClick={onClick}>
+            Cancel
+          </button>
+        </Form.Item>
+        <Form.Item label="Reset form">
+          <input id="reset" type="reset" value="Reset" onClick={onClick} />
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.click(getByText('Actions'));
+    fireEvent.click(getByText('Native'));
+    fireEvent.click(getByText('Reset form'));
+    expect(onClick).not.toHaveBeenCalled();
+    expect(getByRole('button', { name: 'Save' })).toBeInTheDocument();
+  });
+
+  it('should keep Switch labels and explicit button targets in unnamed items', () => {
+    const onClick = jest.fn();
+    const { getByRole, getByText } = render(
+      <Form>
+        <Form.Item label="Enabled">
+          <Switch id="enabled" />
+        </Form.Item>
+        <Form.Item label="Actions" htmlFor="save">
+          <Button id="save" onClick={onClick}>
+            Save
+          </Button>
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.click(getByText('Enabled'));
+    expect(getByRole('switch', { name: 'Enabled' })).toBeChecked();
+    fireEvent.click(getByText('Actions'));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
   it('should not use a nested Form.Item id as the label target', () => {
     const { getByRole, getByText } = render(
       <Form>
