@@ -59,6 +59,7 @@ const App: React.FC = () => {
                 <Select
                   size="small"
                   popupMatchSelectWidth={false}
+                  aria-label="Choose a year"
                   value={year}
                   options={yearOptions}
                   onChange={(newYear) => {
@@ -69,6 +70,7 @@ const App: React.FC = () => {
                 <Select
                   size="small"
                   popupMatchSelectWidth={false}
+                  aria-label="Choose a month"
                   value={month}
                   options={monthOptions}
                   onChange={(newMonth) => {

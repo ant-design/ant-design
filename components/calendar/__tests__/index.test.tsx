@@ -639,4 +639,31 @@ describe('Calendar', () => {
 
     MockDate.reset();
   });
+
+  it('should name the year and month selects from the locale', () => {
+    const { getByRole, rerender } = render(<Calendar />);
+    expect(getByRole('combobox', { name: 'Choose a year' })).toBeInTheDocument();
+    expect(getByRole('combobox', { name: 'Choose a month' })).toBeInTheDocument();
+
+    rerender(<Calendar locale={zhCN} />);
+    expect(getByRole('combobox', { name: zhCN.lang.yearSelect })).toBeInTheDocument();
+    expect(getByRole('combobox', { name: zhCN.lang.monthSelect })).toBeInTheDocument();
+  });
+
+  it('should fall back to the default select names when the custom locale omits them', () => {
+    const { yearSelect, monthSelect, ...restLang } = zhCN.lang;
+    const renderCalendar = (lang: Partial<typeof zhCN.lang>) => (
+      <ConfigProvider locale={{ locale: 'custom', Calendar: { ...zhCN, lang } as typeof zhCN }}>
+        <Calendar />
+      </ConfigProvider>
+    );
+
+    const { getByRole, rerender } = render(renderCalendar(restLang));
+    expect(getByRole('combobox', { name: 'Choose a year' })).toBeInTheDocument();
+    expect(getByRole('combobox', { name: 'Choose a month' })).toBeInTheDocument();
+
+    rerender(renderCalendar({ ...restLang, yearSelect: 'Custom year' }));
+    expect(getByRole('combobox', { name: 'Custom year' })).toBeInTheDocument();
+    expect(getByRole('combobox', { name: 'Choose a month' })).toBeInTheDocument();
+  });
 });

@@ -8,6 +8,7 @@ import { FormItemInputContext } from '../form/context';
 import { Button, Group } from '../radio';
 import Select from '../select';
 import type { CalendarMode, SelectInfo } from './generateCalendar';
+import enUS from './locale/en_US';
 
 const YEAR_SELECT_OFFSET = 10;
 const YEAR_SELECT_TOTAL = 20;
@@ -49,6 +50,7 @@ function YearSelect<DateType>(props: SharedProps<DateType>) {
       options={options}
       value={year}
       className={`${prefixCls}-year-select`}
+      aria-label={locale.yearSelect || enUS.lang.yearSelect}
       onChange={(numYear) => {
         let newDate = generateConfig.setYear(value, numYear);
 
@@ -109,6 +111,7 @@ function MonthSelect<DateType>(props: SharedProps<DateType>) {
     <Select
       size={fullscreen ? undefined : 'small'}
       className={`${prefixCls}-month-select`}
+      aria-label={locale.monthSelect || enUS.lang.monthSelect}
       value={month}
       options={options}
       onChange={(newMonth) => {
