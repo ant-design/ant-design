@@ -294,7 +294,10 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   }
 
   if (!hasName && !isRenderProps && !dependencies) {
-    return renderLayout(mergedChildren) as JSX.Element;
+    const controlId = React.isValidElement<{ id?: string }>(mergedChildren)
+      ? mergedChildren.props.id
+      : undefined;
+    return renderLayout(mergedChildren, undefined, undefined, controlId) as JSX.Element;
   }
 
   let variables: Record<string, string> = {};

@@ -1603,6 +1603,21 @@ describe('Form', () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
+  it('should associate the label with a direct control by id without a field name', () => {
+    const onClick = jest.fn();
+    const { getByRole, getByText } = render(
+      <Form>
+        <Form.Item label="Email">
+          <Input id="contact-email" onClick={onClick} />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(getByRole('textbox', { name: 'Email' })).toBeInTheDocument();
+    fireEvent.click(getByText('Email'));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
   it('should associate label with the explicit id of the control', () => {
     const { container, getByLabelText } = render(
       <Form>
