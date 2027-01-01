@@ -61,7 +61,7 @@ dayjs.extend(customParseFormat);
 | defaultValue | To set default time | [dayjs](https://day.js.org/) | - |  | × |
 | disabled | Determine whether the TimePicker is disabled | boolean | false |  | × |
 | disabledTime | To specify the time that cannot be selected | [DisabledTime](#disabledtime) | - | 4.19.0 | × |
-| format | To set the time format. When an array is provided (at least one format is required), all formats are used for parsing typed input, and the first format is used for display. refer to [dayjs#format](https://day.js.org/docs/en/display/format). for example: [Custom Format](/components/date-picker#date-picker-demo-format) | string \| string[] | `HH:mm:ss` |  | × |
+| format | To set the time format. When an array is provided (at least one format is required), all formats are used for parsing typed input, and the first format is used for display. refer to [dayjs#format](https://day.js.org/docs/en/display/format). for example: [Custom Format](/components/date-picker#date-picker-demo-format) | [formatType](/components/date-picker#formattype) | `HH:mm:ss` |  | × |
 | getPopupContainer | To set the container of the floating layer, while the default is to create a div element in body | function(trigger) | - |  | × |
 | hideDisabledOptions | Whether hide the options that can not be selected | boolean | false |  | × |
 | hourStep | Interval between hours in picker | number | 1 |  | × |
