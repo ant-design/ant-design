@@ -190,6 +190,65 @@ interface ActionResizeObserverProps {
   ) => React.ReactElement;
 }
 
+interface ActionSize {
+  width: number;
+  height: number;
+}
+
+const parseStylePx = (value: string) => {
+  const parsed = Number.parseFloat(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+const getLayoutActionSize = (element: HTMLElement): ActionSize | null => {
+  const style = globalThis.getComputedStyle?.(element);
+  if (!style) {
+    return null;
+  }
+
+  let width = Number.parseFloat(style.width);
+  let height = Number.parseFloat(style.height);
+  if (!Number.isFinite(width) || !Number.isFinite(height)) {
+    return null;
+  }
+
+  if (style.boxSizing !== 'border-box') {
+    width +=
+      parseStylePx(style.paddingLeft) +
+      parseStylePx(style.paddingRight) +
+      parseStylePx(style.borderLeftWidth) +
+      parseStylePx(style.borderRightWidth);
+    height +=
+      parseStylePx(style.paddingTop) +
+      parseStylePx(style.paddingBottom) +
+      parseStylePx(style.borderTopWidth) +
+      parseStylePx(style.borderBottomWidth);
+  }
+
+  return Number.isFinite(width) && Number.isFinite(height) ? { width, height } : null;
+};
+
+const getObservedActionSize = (
+  entry: ResizeObserverEntry,
+  element: HTMLElement,
+): ActionSize | null => {
+  const borderBox = entry.borderBoxSize?.[0];
+  if (borderBox && Number.isFinite(borderBox.inlineSize) && Number.isFinite(borderBox.blockSize)) {
+    const writingMode = globalThis.getComputedStyle?.(element)?.writingMode || '';
+    const vertical = writingMode.startsWith('vertical') || writingMode.startsWith('sideways');
+    return vertical
+      ? { width: borderBox.blockSize, height: borderBox.inlineSize }
+      : { width: borderBox.inlineSize, height: borderBox.blockSize };
+  }
+
+  return getLayoutActionSize(element);
+};
+
+const getRectActionSize = (element: HTMLElement): ActionSize => {
+  const { width, height } = element.getBoundingClientRect();
+  return { width, height };
+};
+
 const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
   disabled,
   onResize,
@@ -210,8 +269,11 @@ const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
     }
 
     let lastSize = '';
-    const measure = () => {
-      const { width, height } = element.getBoundingClientRect();
+    const notify = (size: ActionSize | null) => {
+      if (!size) {
+        return;
+      }
+      const { width, height } = size;
       const nextSize = `${width}x${height}`;
       if (nextSize !== lastSize && (width || height || lastSize)) {
         lastSize = nextSize;
@@ -219,7 +281,14 @@ const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
       }
     };
 
-    const observer = new ResizeObserverCtor(measure);
+    const measure = () => {
+      notify(getLayoutActionSize(element) ?? getRectActionSize(element));
+    };
+
+    const observer = new ResizeObserverCtor((entries) => {
+      const entry = entries[0];
+      notify((entry && getObservedActionSize(entry, element)) ?? getRectActionSize(element));
+    });
     observer.observe(element, { box: 'border-box' });
     measure();
 
