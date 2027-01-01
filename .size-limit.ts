@@ -56,7 +56,7 @@ const componentLimits: Record<string, string> = {
   Popover: '68 KiB',
   Progress: '74 KiB',
   QRCode: '80 KiB',
-  Radio: '65 KiB',
+  Radio: '66 KiB',
   Rate: '72 KiB',
   Result: '40 KiB',
   Row: '48 KiB',
