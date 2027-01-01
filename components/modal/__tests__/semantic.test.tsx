@@ -115,4 +115,30 @@ describe('Modal.Semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-modal'));
   });
+
+  it('passes the centered inherited from ConfigProvider to semantic functions', () => {
+    const renderModal = (centered?: boolean) => (
+      <ConfigProvider modal={{ centered: true }}>
+        <Modal
+          open
+          centered={centered}
+          classNames={({ props }) => ({ wrapper: `semantic-centered-${props.centered}` })}
+          styles={({ props }) => ({ wrapper: { opacity: props.centered ? 0.5 : 1 } })}
+        >
+          test
+        </Modal>
+      </ConfigProvider>
+    );
+
+    const { rerender } = render(renderModal());
+    const wrapper = document.querySelector('.ant-modal-wrap');
+    expect(wrapper).toHaveClass('ant-modal-centered', 'semantic-centered-true');
+    expect(wrapper).toHaveStyle({ opacity: 0.5 });
+
+    // The own centered comes first
+    rerender(renderModal(false));
+    expect(wrapper).not.toHaveClass('ant-modal-centered');
+    expect(wrapper).toHaveClass('semantic-centered-false');
+    expect(wrapper).toHaveStyle({ opacity: 1 });
+  });
 });

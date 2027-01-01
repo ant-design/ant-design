@@ -79,10 +79,27 @@ describe('Spin', () => {
     expect(container.querySelector('.ant-spin-container')?.textContent).toBe('0');
   });
 
+  it('should render numeric zero descriptions', () => {
+    const { container } = render(<Spin description={0} />);
+    expect(container.querySelector('.ant-spin-description')).toHaveTextContent('0');
+  });
+
   it('right style when fullscreen', () => {
     const { container } = render(<Spin fullscreen spinning />);
     const element = container.querySelector<HTMLDivElement>('.ant-spin-fullscreen');
     expect(element).not.toHaveStyle({ pointerEvents: 'none' });
+  });
+
+  it('should not fade the content of a nested Spin that is not spinning', () => {
+    const { container } = render(
+      <Spin spinning>
+        <Spin spinning={false}>content</Spin>
+      </Spin>,
+    );
+    const [outer, inner] = container.querySelectorAll('.ant-spin-container');
+
+    expect(outer).toHaveStyle({ opacity: '0.5' });
+    expect(inner).not.toHaveStyle({ opacity: '0.5' });
   });
 
   it('should support ConfigProvider indicator', () => {

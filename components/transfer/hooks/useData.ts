@@ -35,10 +35,10 @@ const useData = <RecordType extends AnyObject>(
         leftData.push(record as KeyWise<RecordType>);
       }
     });
-    return [leftData, rightData] as const;
+    return [leftData, rightData.filter(Boolean)] as const;
   }, [mergedDataSource, targetKeys]);
 
-  return [mergedDataSource, leftDataSource, rightDataSource.filter(Boolean)];
+  return [mergedDataSource, leftDataSource, rightDataSource];
 };
 
 export default useData;

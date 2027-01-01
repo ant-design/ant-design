@@ -118,9 +118,9 @@ const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>((props, ref) => {
     responsiveArray.includes(key as Breakpoint),
   );
   const hasIcon = isReactRenderable(icon);
-  const screens = useBreakpoint(needResponsive);
+  const screens = useBreakpoint(true, null, needResponsive);
   const responsiveSizeStyle = React.useMemo<React.CSSProperties>(() => {
-    if (!isPlainObject(size)) {
+    if (!screens || !isPlainObject(size)) {
       return {};
     }
 

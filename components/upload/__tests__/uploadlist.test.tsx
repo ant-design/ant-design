@@ -1206,6 +1206,15 @@ describe('Upload List', () => {
     unmount();
   });
 
+  it('should skip the preview when a 2D canvas context is unavailable', async () => {
+    mockGetCanvasContext.mockReturnValueOnce(null);
+    const canvasCount = document.body.querySelectorAll('canvas').length;
+    const file = new File([''], 'foo.png', { type: 'image/png' });
+
+    await expect(previewImage(file)).resolves.toBe('');
+    expect(document.body.querySelectorAll('canvas')).toHaveLength(canvasCount);
+  });
+
   it('should not leave a canvas after generating a GIF preview', async () => {
     const mockFile = new File([''], 'foo.gif', {
       type: 'image/gif',
@@ -1216,6 +1225,25 @@ describe('Upload List', () => {
 
     expect(document.body.querySelectorAll('canvas')).toHaveLength(canvasCount);
   });
+
+  it.each(['image/gif', 'image/svg+xml'])(
+    'settles the preview when reading %s fails',
+    async (type) => {
+      const read = jest.spyOn(FileReader.prototype, 'readAsDataURL').mockImplementation(function (
+        this: FileReader,
+      ) {
+        this.dispatchEvent(new ProgressEvent('error'));
+        this.dispatchEvent(new ProgressEvent('loadend'));
+      });
+      const canvasCount = document.body.querySelectorAll('canvas').length;
+      try {
+        await expect(previewImage(new File(['unreadable'], 'image', { type }))).resolves.toBe('');
+        expect(document.body.querySelectorAll('canvas')).toHaveLength(canvasCount);
+      } finally {
+        read.mockRestore();
+      }
+    },
+  );
 
   it('should resolve empty string and clean up when image fails to decode', async () => {
     const revokeObjectURL = jest.fn();
@@ -1638,133 +1666,26 @@ describe('Upload List', () => {
     wrapper.unmount();
   });
 
-  it('should not exist crossorigin attribute when does not set file.crossorigin in case of listType="picture"', () => {
-    const list = [
-      {
-        uid: '0',
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-      },
-    ];
-
-    const { container: wrapper, unmount } = render(
-      <Upload fileList={list as UploadProps['fileList']} listType="picture">
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    list.forEach((_, i) => {
-      const imgNode = wrapper.querySelectorAll('.ant-upload-list-item-thumbnail img')[i];
-      expect(imgNode.getAttribute('crossOrigin')).toBe(null);
-    });
-    unmount();
-  });
-
-  it('should exist crossorigin attribute when set file.crossorigin in case of listType="picture"', () => {
-    const list = [
-      {
-        uid: '0',
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-        crossOrigin: '',
-      },
-      {
-        uid: '1',
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-        crossOrigin: 'anonymous',
-      },
-      {
-        uid: '2',
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-        crossOrigin: 'use-credentials',
-      },
-    ];
-
-    const { container: wrapper, unmount } = render(
-      <Upload fileList={list as UploadProps['fileList']} listType="picture">
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    list.forEach((file, i) => {
-      const imgNode = wrapper.querySelectorAll('.ant-upload-list-item-thumbnail img')[i];
-      expect(imgNode.getAttribute('crossOrigin')).not.toBe(undefined);
-      expect(imgNode.getAttribute('crossOrigin')).toBe(file.crossOrigin);
-    });
-    unmount();
-  });
-
-  it('should not exist crossorigin attribute when does not set file.crossorigin in case of listType="picture-card"', () => {
-    const list = [
-      {
-        uid: '0',
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-      },
-    ];
-
-    const { container: wrapper, unmount } = render(
-      <Upload fileList={list as UploadProps['fileList']} listType="picture">
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    list.forEach((_, i) => {
-      const imgNode = wrapper.querySelectorAll('.ant-upload-list-item-thumbnail img')[i];
-      expect(imgNode.getAttribute('crossOrigin')).toBe(null);
-    });
-    unmount();
-  });
-
-  it('should exist crossorigin attribute when set file.crossorigin in case of listType="picture-card"', () => {
-    const list = [
-      {
-        uid: '0',
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-        crossOrigin: '',
-      },
-      {
-        uid: '1',
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-        crossOrigin: 'anonymous',
-      },
-      {
-        uid: '2',
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-        crossOrigin: 'use-credentials',
-      },
-    ];
-
-    const { container: wrapper, unmount } = render(
-      <Upload fileList={list as UploadProps['fileList']} listType="picture">
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    list.forEach((file, i) => {
-      const imgNode = wrapper.querySelectorAll('.ant-upload-list-item-thumbnail img')[i];
-      expect(imgNode.getAttribute('crossOrigin')).not.toBe(undefined);
-      expect(imgNode.getAttribute('crossOrigin')).toBe(file.crossOrigin);
-    });
-    unmount();
-  });
+  it.each(['picture', 'picture-card'] as const)(
+    'renders thumbnail crossOrigin attributes for %s',
+    (listType) => {
+      const image = fileList[0];
+      const files: UploadFile[] = [
+        image,
+        { ...image, uid: '1', crossOrigin: '' },
+        { ...image, uid: '2', crossOrigin: 'anonymous' },
+        { ...image, uid: '3', crossOrigin: 'use-credentials' },
+      ];
+      const { container } = render(<Upload fileList={files} listType={listType} />);
+      const thumbnails = container.querySelectorAll('.ant-upload-list-item-thumbnail img');
+      expect(Array.from(thumbnails, (img) => img.getAttribute('crossorigin'))).toEqual([
+        null,
+        '',
+        'anonymous',
+        'use-credentials',
+      ]);
+    },
+  );
 
   describe('should not display upload file-select button when listType is picture-card and children is empty', () => {
     it('when showUploadList is true', () => {

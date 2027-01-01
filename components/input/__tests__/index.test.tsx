@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { createPortal } from 'react-dom';
 
 import type { InputProps, InputRef } from '..';
@@ -26,17 +27,34 @@ describe('Input', () => {
   mountTest(Input.Group);
 
   rtlTest(Input);
-  rtlTest(Input.Group);
+
+  it('renders the grouped input in RTL', () => {
+    const { getByRole } = render(
+      <ConfigProvider direction="rtl">
+        <Input.Group>
+          <Input />
+        </Input.Group>
+      </ConfigProvider>,
+    );
+    const input = getByRole('textbox');
+    expect(input.closest('.ant-input-group')).toHaveClass('ant-input-group-rtl');
+    expect(input).toHaveClass('ant-input-rtl');
+  });
 
   it('should support maxLength', () => {
     const { asFragment } = render(<Input maxLength={3} />);
     expect(asFragment().firstChild).toMatchSnapshot();
   });
 
-  it('select()', () => {
+  it('select() selects the entire value', () => {
     const ref = React.createRef<InputRef>();
-    render(<Input ref={ref} />);
-    ref.current?.select();
+    const value = 'Ant Design';
+    const { container } = render(<Input ref={ref} defaultValue={value} />);
+    const input = container.querySelector('input')!;
+    input.setSelectionRange(1, 3);
+    ref.current!.select();
+    expect(input.selectionStart).toBe(0);
+    expect(input.selectionEnd).toBe(value.length);
   });
 
   it('should support size', () => {
@@ -621,6 +639,20 @@ describe('Input allowClear', () => {
     expect(container.querySelector('input')).toHaveClass('ant-input-borderless');
     expect(errSpy).toHaveBeenCalledWith(expect.stringContaining('`bordered` is deprecated'));
     errSpy.mockRestore();
+  });
+
+  // https://github.com/ant-design/ant-design/issues/60260
+  it('borderless should not start border transitions from the default border', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Input variant="borderless" />
+      </StyleProvider>,
+    );
+    const [, rule] = extractStyle(cache, { plain: true }).match(
+      /\.ant-input-borderless\{([^}]*)\}/,
+    )!;
+    expect(rule).toContain('border:var(--ant-line-width) none transparent;');
   });
 
   it('legacy addon should work', () => {

@@ -174,6 +174,30 @@ describe('ConfigProvider', () => {
     warnSpy.mockRestore();
   });
 
+  it('should render children without deprecation warnings in production', async () => {
+    const nodeEnv = process.env.NODE_ENV;
+    const errSpy = jest.spyOn(console, 'error');
+
+    try {
+      process.env.NODE_ENV = 'production';
+      await jest.isolateModulesAsync(async () => {
+        const { default: ProductionConfigProvider } = await import('..');
+
+        const { getByText } = render(
+          <ProductionConfigProvider dropdownMatchSelectWidth={false}>
+            <span>Content</span>
+          </ProductionConfigProvider>,
+        );
+
+        expect(getByText('Content')).toBeInTheDocument();
+        expect(errSpy).not.toHaveBeenCalled();
+      });
+    } finally {
+      process.env.NODE_ENV = nodeEnv;
+      errSpy.mockRestore();
+    }
+  });
+
   it('should support variant', () => {
     const { container } = render(
       <>

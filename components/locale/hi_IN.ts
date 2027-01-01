@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'दिखाएं',
     hide: 'छुपाएं',
     sortable: 'क्रमबद्ध',
+    clear: 'साफ़ करें',
   },
   Table: {
     filterTitle: 'फ़िल्टर मेनू',
@@ -159,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'पारदर्शी',
     singleColor: 'एकल रंग',
     gradientColor: 'ग्रेडिएंट रंग',
+  },
+  Input: {
+    otpCell: 'अक्षर ${index} / ${total}',
   },
 };
 

@@ -30,7 +30,7 @@ import { FormItemInputContext } from '../form/context';
 import useVariant from '../form/hooks/useVariants';
 import { useLocale } from '../locale';
 import SpaceAddon from '../space/Addon';
-import Compact, { useCompactItemContext } from '../space/Compact';
+import Compact, { SpaceCompactItemContext, useCompactItemContext } from '../space/Compact';
 import useStyle from './style';
 
 export type InputNumberSemanticType = {
@@ -40,6 +40,7 @@ export type InputNumberSemanticType = {
     suffix?: string;
     input?: string;
     actions?: string;
+    action?: string;
     clear?: string;
   };
   styles?: {
@@ -48,6 +49,7 @@ export type InputNumberSemanticType = {
     suffix?: React.CSSProperties;
     input?: React.CSSProperties;
     actions?: React.CSSProperties;
+    action?: React.CSSProperties;
     clear?: React.CSSProperties;
   };
 };
@@ -276,6 +278,8 @@ const InputNumber = React.forwardRef<RcInputNumberRef, InputNumberProps>((props,
   const { status: contextStatus } = React.useContext(FormItemInputContext);
   const mergedStatus = getMergedStatus(contextStatus, customStatus);
 
+  const contextSize = useSize<SizeType>();
+
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
 
@@ -323,7 +327,16 @@ const InputNumber = React.forwardRef<RcInputNumberRef, InputNumberProps>((props,
           disabled={props.disabled}
           status={mergedStatus}
         >
-          <ContextIsolator form>{node}</ContextIsolator>
+          {/* `size` is for the addon itself, controls inside it keep the context size */}
+          <SpaceCompactItemContext.Consumer>
+            {(compactItemContext) => (
+              <SpaceCompactItemContext.Provider
+                value={{ ...compactItemContext, compactSize: contextSize }}
+              >
+                <ContextIsolator form>{node}</ContextIsolator>
+              </SpaceCompactItemContext.Provider>
+            )}
+          </SpaceCompactItemContext.Consumer>
         </SpaceAddon>
       );
     };
@@ -333,7 +346,7 @@ const InputNumber = React.forwardRef<RcInputNumberRef, InputNumberProps>((props,
     const addonAfterNode = renderAddon(addonAfter);
 
     return (
-      <Compact rootClassName={rootClassName}>
+      <Compact size={props.size} rootClassName={rootClassName}>
         {addonBeforeNode}
         {inputNumberNode}
         {addonAfterNode}

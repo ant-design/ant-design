@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`Drawer Drawer loading have a spinner 1`] = `
+exports[`Drawer Drawer loading shows a skeleton instead of the drawer content 1`] = `
 <div
   class="ant-drawer ant-drawer-right css-var-root ant-drawer-open ant-drawer-inline"
   tabindex="-1"
@@ -610,8 +610,6 @@ exports[`Drawer render top drawer 1`] = `
   </div>
 </div>
 `;
-
-exports[`Drawer rtl render component should be rendered correctly in RTL direction 1`] = `null`;
 
 exports[`Drawer style migrate match between styles and deprecated style prop 1`] = `
 <div>

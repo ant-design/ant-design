@@ -57,7 +57,7 @@ Ant Design 依次提供了三级选项卡，分别用于不同的场景。
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | defaultActiveKey | 初始化选中面板的 key，如果没有设置 activeKey | string | `第一个面板的 key` |  | × |
 | hideAdd | 是否隐藏加号图标，在 `type="editable-card"` 时有效 | boolean | false |  | × |
-| indicator | 自定义指示条的长度和对齐方式 | { size?: number \| (origin: number) => number; align: `start` \| `center` \| `end`; } | - | 5.13.0 | 5.13.0 |
+| indicator | 自定义指示条的长度和对齐方式 | { size?: number \| (origin: number) => number; align?: `start` \| `center` \| `end`; } | - | 5.13.0 | 5.13.0 |
 | items | 配置选项卡内容 | [TabItemType](#tabitemtype) | [] | 4.23.0 | × |
 | more | 自定义折叠菜单属性 | [MoreProps](#moreprops) | { icon: `<EllipsisOutlined />` , trigger: 'hover' } |  | `more.icon`: 5.17.0 |
 | removeIcon | 自定义删除按钮，设置 `type="editable-card"` 时有效 | ReactNode | `<CloseOutlined />` | 5.15.0 | 5.15.0 |
@@ -104,6 +104,12 @@ Ant Design 依次提供了三级选项卡，分别用于不同的场景。
 | ~~visible~~ | 折叠菜单是否显示，使用 `open` 代替 | boolean | - |  |
 | [DropdownProps](/components/dropdown#api) | 支持 Dropdown 的其他属性 |  |  |  |
 | ~~onVisibleChange~~ | 折叠菜单显示状态变化时调用，使用 `onOpenChange` 代替 | (open: boolean) => void | - |  |
+
+## Ref
+
+| 名称          | 说明                  | 类型                   | 版本   |
+| ------------- | --------------------- | ---------------------- | ------ |
+| nativeElement | 返回 Tabs 的 DOM 节点 | HTMLDivElement \| null | 5.27.0 |
 
 ## Semantic DOM
 

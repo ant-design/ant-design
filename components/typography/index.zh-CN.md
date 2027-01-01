@@ -168,20 +168,20 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LT2jR41Uj2EAAA
 
 ```tsx
 interface EllipsisConfig {
-  rows: number;
+  rows?: number;
   /** `5.16.0` 新增 `collapsible` */
-  expandable: boolean | 'collapsible';
-  suffix: string;
+  expandable?: boolean | 'collapsible';
+  suffix?: string;
   /** `5.16.0` 新增渲染函数 */
-  symbol: ReactNode | ((expanded: boolean) => ReactNode);
-  tooltip: ReactNode | TooltipProps;
+  symbol?: ReactNode | ((expanded: boolean) => ReactNode);
+  tooltip?: ReactNode | TooltipProps;
   /** `5.16.0` 新增 */
-  defaultExpanded: boolean;
+  defaultExpanded?: boolean;
   /** `5.16.0` 新增 */
-  expanded: boolean;
+  expanded?: boolean;
   /** `5.16.0` 新增 `info` */
-  onExpand: (event: MouseEvent, info: { expanded: boolean }) => void;
-  onEllipsis: (ellipsis: boolean) => void;
+  onExpand?: (event: React.MouseEvent<HTMLElement, MouseEvent>, info: { expanded: boolean }) => void;
+  onEllipsis?: (ellipsis: boolean) => void;
 }
 ```
 

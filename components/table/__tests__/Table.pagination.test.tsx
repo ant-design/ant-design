@@ -125,37 +125,41 @@ describe('Table.pagination', () => {
     expect(container.querySelectorAll('.ant-pagination.ant-pagination-mini')).toHaveLength(1);
   });
 
-  it('should scroll to first row when page change', () => {
-    (scrollTo as any).mockReturnValue(null);
+  it('scrolls the table body to the top when the page or page size changes', () => {
+    const scrollToMock = jest.mocked(scrollTo).mockClear();
 
     const { container } = render(
       createTable({ scroll: { y: 20 }, pagination: { showSizeChanger: true, pageSize: 2 } }),
     );
-    expect(scrollTo).toHaveBeenCalledTimes(0);
+    expect(scrollToMock).not.toHaveBeenCalled();
 
     fireEvent.click(container.querySelector('.ant-pagination-next > :is(a, button)')!);
-    expect(scrollTo).toHaveBeenCalledTimes(1);
+    const body = container.querySelector('.ant-table-body');
+    expect(body).toHaveTextContent('Tom');
+    expect(scrollToMock).toHaveBeenCalledTimes(1);
+    const [top, options] = scrollToMock.mock.calls[0];
+    expect(top).toBe(0);
+    expect(options?.getContainer?.()).toBe(body);
 
     fireEvent.mouseDown(container.querySelector('.ant-select')!);
     fireEvent.click(container.querySelectorAll('.ant-select-item')[1]);
-    expect(scrollTo).toHaveBeenCalledTimes(2);
+    expect(scrollToMock).toHaveBeenCalledTimes(2);
+    expect(scrollToMock).toHaveBeenLastCalledWith(0, expect.anything());
   });
 
-  it('should scroll inside .ant-table-body', () => {
-    (scrollTo as any).mockImplementationOnce(
-      (top: number, { getContainer }: { getContainer: () => HTMLElement }) => {
-        expect(top).toBe(0);
-        expect(getContainer().className).toBe('ant-table-body');
-      },
-    );
+  it('changes pages without scrolling when scrollToFirstRowOnChange is false', () => {
+    jest.mocked(scrollTo).mockClear();
     const { container } = render(
-      createTable({ scroll: { y: 20 }, pagination: { showSizeChanger: true, pageSize: 2 } }),
+      createTable({ scroll: { y: 20, scrollToFirstRowOnChange: false } }),
     );
+    expect(container.querySelector('.ant-table-body')).toHaveTextContent('Jack');
     fireEvent.click(container.querySelector('.ant-pagination-next > :is(a, button)')!);
+    expect(container.querySelector('.ant-table-body')).toHaveTextContent('Tom');
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 
   it('should scroll to first row when page change with scroll from ConfigProvider', () => {
-    (scrollTo as any).mockClear();
+    jest.mocked(scrollTo).mockClear();
 
     const { container } = render(
       <ConfigProvider table={{ scroll: { y: 20 } }}>
@@ -400,17 +404,10 @@ describe('Table.pagination', () => {
     ).toBe(true);
 
     rerender(createTable({ pagination: { position: ['topLeft', 'bottomRight'] } }));
-    expect(container.querySelector('.ant-spin-container')?.children).toHaveLength(3);
-    expect(
-      container
-        ?.querySelector('.ant-spin-container')
-        ?.children[0].className.includes('ant-pagination'),
-    ).toBe(true);
-    expect(
-      container
-        ?.querySelector('.ant-spin-container')
-        ?.children[2].className.includes('ant-pagination'),
-    ).toBe(true);
+    const table = container.querySelector('.ant-table');
+    expect(container.querySelectorAll('.ant-pagination')).toHaveLength(2);
+    expect(table?.previousElementSibling).toHaveClass('ant-table-pagination-start');
+    expect(table?.nextElementSibling).toHaveClass('ant-table-pagination-end');
 
     rerender(
       createTable({
@@ -550,15 +547,6 @@ describe('Table.pagination', () => {
       createTable({ pagination: { total: null } as unknown as TableProps<any>['pagination'] }),
     );
     expect(container.querySelectorAll('.ant-pagination-item-1').length).toBeTruthy();
-  });
-
-  it('renders pagination topLeft and bottomRight', () => {
-    const { asFragment } = render(
-      createTable({
-        pagination: ['topLeft', 'bottomRight'] as unknown as TableProps<any>['pagination'],
-      }),
-    );
-    expect(asFragment().firstChild).toMatchSnapshot();
   });
 
   it('should call onChange when change pagination size', () => {

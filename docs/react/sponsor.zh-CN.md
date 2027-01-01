@@ -44,4 +44,4 @@ Ant Design 使用 MIT 协议开源并永久免费使用。维护与演进一个�
 
 > 如需发票或报销相关信息，请按相应平台的流程与账单指引操作。
 
-如果你希望推动某个具体功能或修复，也可以通过 [IssueHunt](https://issuehunt.io/repos/34526884) 赞助特定 Issue。
+如果你希望推动某个具体功能或修复，也可以通过 [IssueHunt](https://oss.issuehunt.io/r/ant-design/ant-design) 赞助特定 Issue。

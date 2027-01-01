@@ -168,15 +168,17 @@ const PanelPicker: FC = () => {
         {showMode && (
           <Segmented size="small" options={modeOptions} value={mode} onChange={onModeChange} />
         )}
-        <ColorClear
-          prefixCls={prefixCls}
-          value={value}
-          onChange={(clearColor) => {
-            onChange(clearColor);
-            onClear?.();
-          }}
-          {...injectProps}
-        />
+        {allowClear && (
+          <ColorClear
+            prefixCls={prefixCls}
+            value={value}
+            onChange={(clearColor) => {
+              onChange(clearColor);
+              onClear?.();
+            }}
+            {...injectProps}
+          />
+        )}
       </div>
     );
   }

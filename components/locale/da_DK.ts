@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Skjul',
     placeholder: 'Vælg venligst',
     sortable: 'sorterbar',
+    clear: 'Ryd',
   },
   Table: {
     filterTitle: 'Filtermenu',
@@ -159,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Gennemsigtig',
     singleColor: 'Enkelt farve',
     gradientColor: 'Gradient farve',
+  },
+  Input: {
+    otpCell: 'Tegn ${index} af ${total}',
   },
 };
 

@@ -1,7 +1,7 @@
 import React from 'react';
 
 import ConfigProvider from '..';
-import { fireEvent, pureRender } from '../../../tests/utils';
+import { pureRender } from '../../../tests/utils';
 import Tooltip from '../../tooltip';
 
 interface Props {
@@ -21,63 +21,28 @@ describe('ConfigProvider', () => {
     </Tooltip>
   );
 
-  it('should not generate new context config when render', () => {
-    const MemoedSibling = React.memo(Sibling);
+  const MemoedSibling = React.memo(Sibling);
+
+  it.each([
+    { scope: 'single', Wrapper: React.Fragment },
+    { scope: 'nested', Wrapper: ConfigProvider },
+  ])('only updates consumers when the $scope provider config changes', ({ Wrapper }) => {
     const spy = jest.fn();
-    const App: React.FC = () => {
-      const [flex, setFlex] = React.useState({ vertical: true });
-      const [, forceRender] = React.useReducer((v) => v + 1, 1);
-      return (
-        <ConfigProvider flex={flex}>
-          <button type="button" className="render" onClick={forceRender}>
-            Force Render
-          </button>
-          <button type="button" className="setState" onClick={() => setFlex({ vertical: false })}>
-            Change Config
-          </button>
+    const renderProvider = (flex: { vertical: boolean }) => (
+      <ConfigProvider flex={flex}>
+        <Wrapper>
           <MemoedSibling spy={spy} />
-        </ConfigProvider>
-      );
-    };
+        </Wrapper>
+      </ConfigProvider>
+    );
 
-    const { container } = pureRender(<App />);
-
+    const flex = { vertical: true };
+    const { rerender } = pureRender(renderProvider(flex));
     const startCalledTimes = spy.mock.calls.length;
-    fireEvent.click(container.querySelector('.render')!);
-    expect(spy.mock.calls.length).toBe(startCalledTimes);
+    rerender(renderProvider(flex));
+    expect(spy).toHaveBeenCalledTimes(startCalledTimes);
 
-    fireEvent.click(container.querySelector('.setState')!);
-    expect(spy.mock.calls.length).toBe(startCalledTimes + 1);
-  });
-
-  it('should not generate new context config in nested ConfigProvider when render', () => {
-    const MemoedSibling = React.memo(Sibling);
-    const spy = jest.fn();
-    const App: React.FC = () => {
-      const [flex, setFlex] = React.useState({ vertical: true });
-      const [, forceRender] = React.useReducer((v) => v + 1, 1);
-      return (
-        <ConfigProvider flex={flex}>
-          <ConfigProvider>
-            <button type="button" className="render" onClick={forceRender}>
-              Force Render
-            </button>
-            <button type="button" className="setState" onClick={() => setFlex({ vertical: false })}>
-              Change Config
-            </button>
-            <MemoedSibling spy={spy} />
-          </ConfigProvider>
-        </ConfigProvider>
-      );
-    };
-
-    const { container } = pureRender(<App />);
-
-    const startCalledTimes = spy.mock.calls.length;
-    fireEvent.click(container.querySelector('.render')!);
-    expect(spy.mock.calls.length).toBe(startCalledTimes);
-
-    fireEvent.click(container.querySelector('.setState')!);
-    expect(spy.mock.calls.length).toBe(startCalledTimes + 1);
+    rerender(renderProvider({ vertical: false }));
+    expect(spy).toHaveBeenCalledTimes(startCalledTimes + 1);
   });
 });
