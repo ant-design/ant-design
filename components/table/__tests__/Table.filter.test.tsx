@@ -5,6 +5,7 @@ import Table from '..';
 import { resetWarned } from '../../_util/warning';
 import { act, fireEvent, render, waitFakeTimer, waitFor } from '../../../tests/utils';
 import Button from '../../button';
+import Checkbox from '../../checkbox';
 import ConfigProvider from '../../config-provider';
 import Input from '../../input';
 import Menu from '../../menu';
@@ -3413,6 +3414,31 @@ describe('Table.filter', () => {
         ).toBeChecked();
       });
     });
+
+    it.each(['menu', 'tree'] as const)(
+      'should not change a Checkbox.Group around the table in %s mode',
+      (filterMode) => {
+        const onGroupChange = jest.fn();
+        const { container } = render(
+          <Checkbox.Group defaultValue={['row']} onChange={onGroupChange}>
+            {createTable({
+              columns: [
+                { ...column, filterMode, filterDropdownProps: { open: true } },
+                { title: 'Pick', render: () => <Checkbox value="row" /> },
+              ],
+            })}
+          </Checkbox.Group>,
+        );
+        const filterCheckbox = container.querySelector<HTMLInputElement>(
+          '.ant-table-filter-dropdown input[type="checkbox"]',
+        )!;
+
+        fireEvent.click(filterCheckbox);
+
+        expect(filterCheckbox).toBeChecked();
+        expect(onGroupChange).not.toHaveBeenCalled();
+      },
+    );
 
     it('should clear search when controlled dropdown closes', async () => {
       const getTable = (open: boolean) =>
