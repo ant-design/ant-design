@@ -31,7 +31,7 @@ import { useTypographySemantic } from '../hooks/useTypographySemantic';
 import type { TypographyProps } from '../Typography';
 import { InternalTypography } from '../Typography';
 import CopyBtn from './CopyBtn';
-import Ellipsis, { EllipsisMeasureContext } from './Ellipsis';
+import Ellipsis from './Ellipsis';
 import EllipsisTooltip from './EllipsisTooltip';
 import { isEleEllipsis, isValidText } from './util';
 
@@ -181,81 +181,46 @@ const DECORATION_PROPS = [
   'italic',
 ] as const;
 
-interface ActionResizeObserverProps {
-  disabled?: boolean;
-  onResize: (size: string) => void;
-  children: (
-    measure: boolean,
-    ref: React.RefObject<HTMLButtonElement | null>,
-  ) => React.ReactElement;
-}
-
-interface ActionSize {
-  width: number;
-  height: number;
-}
-
-const getActionSize = (element: HTMLElement, entry?: ResizeObserverEntry): ActionSize => {
-  const borderBox = entry?.borderBoxSize?.[0];
-  if (borderBox && Number.isFinite(borderBox.inlineSize) && Number.isFinite(borderBox.blockSize)) {
-    const writingMode = globalThis.getComputedStyle?.(element)?.writingMode || '';
-    const vertical = writingMode.startsWith('vertical') || writingMode.startsWith('sideways');
-    return vertical
-      ? { width: borderBox.blockSize, height: borderBox.inlineSize }
-      : { width: borderBox.inlineSize, height: borderBox.blockSize };
-  }
-
-  return { width: element.offsetWidth, height: element.offsetHeight };
-};
-
-const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
-  disabled,
-  onResize,
-  children,
-}) => {
-  const isMeasure = React.useContext(EllipsisMeasureContext);
-  const actionRef = React.useRef<HTMLButtonElement>(null);
+const useActionResizeObserver = (disabled: boolean) => {
+  const [element, setElement] = React.useState<HTMLButtonElement | null>(null);
+  const [size, setSize] = React.useState('');
 
   useLayoutEffect(() => {
-    const element = actionRef.current;
-    if (isMeasure || disabled || !element) {
+    if (disabled || !element) {
       return;
     }
 
-    const ResizeObserverCtor = globalThis.ResizeObserver;
-    if (typeof ResizeObserverCtor === 'undefined') {
+    if (!globalThis.ResizeObserver) {
       return;
     }
 
-    let lastSize = '';
-    const notify = (size: ActionSize) => {
-      const { width, height } = size;
-      const nextSize = `${width}x${height}`;
-      if (nextSize !== lastSize && (width || height || lastSize)) {
-        lastSize = nextSize;
-        onResize(nextSize);
-      }
-    };
-
-    const measure = () => {
-      notify(getActionSize(element));
-    };
-
-    const observer = new ResizeObserverCtor((entries) => {
-      notify(getActionSize(element, entries[0]));
+    const observer = new globalThis.ResizeObserver(([entry]) => {
+      const borderBox = entry?.borderBoxSize?.[0];
+      setSize(
+        borderBox
+          ? /^[vs]/.test(getComputedStyle(element).writingMode)
+            ? `${borderBox.blockSize}x${borderBox.inlineSize}`
+            : `${borderBox.inlineSize}x${borderBox.blockSize}`
+          : `${element.offsetWidth}x${element.offsetHeight}`,
+      );
     });
     observer.observe(element, { box: 'border-box' });
-    measure();
 
-    return () => observer.disconnect();
-  }, [disabled, isMeasure, onResize]);
+    return () => {
+      observer.disconnect();
+      setSize('');
+    };
+  }, [element, disabled]);
 
-  return children(isMeasure, actionRef);
+  return [setElement as React.RefCallback<HTMLButtonElement>, size] as const;
 };
 
-const getMeasureActionStyle = (size: string): React.CSSProperties | undefined => {
-  if (!size) {
-    return undefined;
+const getMeasureActionStyle = (
+  size: string,
+  measure?: boolean,
+): React.CSSProperties | undefined => {
+  if (!measure || !size) {
+    return;
   }
 
   const [width, height] = size.split('x').map(Number);
@@ -264,9 +229,7 @@ const getMeasureActionStyle = (size: string): React.CSSProperties | undefined =>
     width,
     height,
     minWidth: width,
-    maxWidth: width,
     minHeight: height,
-    maxHeight: height,
     boxSizing: 'border-box',
     transition: 'none',
   };
@@ -352,26 +315,6 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   // ========================== Copyable ==========================
   const [enableCopy, copyConfig] = useMergedConfig<CopyConfig>(copyable);
 
-  const [editActionSize, setEditActionSize] = React.useState('');
-  const [copyActionSize, setCopyActionSize] = React.useState('');
-
-  const onEditActionResize = React.useCallback((size: string) => {
-    setEditActionSize(size);
-  }, []);
-
-  const onCopyActionResize = React.useCallback((size: string) => {
-    setCopyActionSize(size);
-  }, []);
-
-  React.useEffect(() => {
-    if (!hasEditIcon) {
-      setEditActionSize('');
-    }
-    if (!enableCopy) {
-      setCopyActionSize('');
-    }
-  }, [hasEditIcon, enableCopy]);
-
   // ========================== Shimmer ===========================
   const [enableShimmer, shimmerConfig] = useMergedConfig<ShimmerConfig>(
     shimmer,
@@ -406,6 +349,10 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   const mergedEnableEllipsis =
     enableEllipsis && (!expanded || ellipsisConfig.expandable === 'collapsible');
+
+  const [setEditActionElement, editActionSize] = useActionResizeObserver(!mergedEnableEllipsis);
+  const [setCopyActionElement, copyActionSize] = useActionResizeObserver(!mergedEnableEllipsis);
+  const editActionRef = React.useRef(composeRef(editIconRef, setEditActionElement)).current;
 
   // Shared prop to reduce bundle size
   const { rows = 1 } = ellipsisConfig;
@@ -590,7 +537,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   };
 
   // Edit
-  const renderEdit = () => {
+  const renderEdit = (measure?: boolean) => {
     if (!hasEditIcon) {
       return null;
     }
@@ -600,75 +547,56 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     const editTitle = toArray(tooltip)[0] || textLocale?.edit;
     const localeEdit = typeof textLocale?.edit === 'string' ? textLocale.edit : '';
     const ariaLabel = typeof editTitle === 'string' ? editTitle : localeEdit;
-    const editMeasureStyle = getMeasureActionStyle(editActionSize);
-
     return (
-      <ActionResizeObserver
-        key="edit"
-        disabled={!mergedEnableEllipsis}
-        onResize={onEditActionResize}
-      >
-        {(measure, actionRef) => (
-          <Tooltip title={tooltip === false ? '' : editTitle}>
-            <button
-              type="button"
-              ref={measure ? editIconRef : composeRef(editIconRef, actionRef)}
-              className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
-              style={{
-                ...mergedStyles.action,
-                ...(measure && editMeasureStyle ? editMeasureStyle : {}),
-              }}
-              onClick={onEditClick}
-              aria-label={ariaLabel}
-              tabIndex={tabIndex}
-            >
-              {icon || <EditOutlined />}
-            </button>
-          </Tooltip>
-        )}
-      </ActionResizeObserver>
+      <Tooltip key="edit" title={tooltip === false ? '' : editTitle}>
+        <button
+          type="button"
+          ref={measure ? editIconRef : editActionRef}
+          className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
+          style={{
+            ...mergedStyles.action,
+            ...getMeasureActionStyle(editActionSize, measure),
+          }}
+          onClick={onEditClick}
+          aria-label={ariaLabel}
+          tabIndex={tabIndex}
+        >
+          {icon || <EditOutlined />}
+        </button>
+      </Tooltip>
     );
   };
 
   // Copy
-  const renderCopy = () => {
+  const renderCopy = (measure?: boolean) => {
     if (!enableCopy) {
       return null;
     }
 
-    const copyMeasureStyle = getMeasureActionStyle(copyActionSize);
-
     return (
-      <ActionResizeObserver
+      <CopyBtn
         key="copy"
-        disabled={!mergedEnableEllipsis}
-        onResize={onCopyActionResize}
-      >
-        {(measure, actionRef) => (
-          <CopyBtn
-            {...copyConfig}
-            ref={measure ? undefined : actionRef}
-            prefixCls={prefixCls}
-            copied={copied}
-            locale={textLocale}
-            onCopy={onCopyClick}
-            loading={copyLoading}
-            iconOnly={!isReactRenderable(children)}
-            className={mergedClassNames.action}
-            style={{
-              ...mergedStyles.action,
-              ...(measure && copyMeasureStyle ? copyMeasureStyle : {}),
-            }}
-          />
-        )}
-      </ActionResizeObserver>
+        {...copyConfig}
+        ref={measure ? undefined : setCopyActionElement}
+        prefixCls={prefixCls}
+        copied={copied}
+        locale={textLocale}
+        onCopy={onCopyClick}
+        loading={copyLoading}
+        iconOnly={!isReactRenderable(children)}
+        className={mergedClassNames.action}
+        style={{
+          ...mergedStyles.action,
+          ...getMeasureActionStyle(copyActionSize, measure),
+        }}
+      />
     );
   };
 
-  const renderOperations = (canEllipsis: boolean) => {
+  const renderOperations = (canEllipsis: boolean, measure?: boolean) => {
     const expandNode = canEllipsis && renderExpand();
-    const editNode = renderEdit();
-    const copyNode = renderCopy();
+    const editNode = renderEdit(measure);
+    const copyNode = renderCopy(measure);
 
     if (!expandNode && !editNode && !copyNode) {
       return null;
@@ -781,11 +709,11 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
                 ...DECORATION_PROPS.map((key) => props[key as keyof BlockProps]),
               ]}
             >
-              {(node, canEllipsis) =>
+              {(node, canEllipsis, measure) =>
                 wrapperDecorations(
                   props,
                   <>
-                    {placement === 'start' ? renderOperations(canEllipsis) : null}
+                    {placement === 'start' ? renderOperations(canEllipsis, measure) : null}
                     {node.length > 0 && canEllipsis && !expanded && topAriaLabel ? (
                       <span key="show-content" aria-hidden>
                         {node}
@@ -794,7 +722,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
                       node
                     )}
                     {renderEllipsis(canEllipsis)}
-                    {placement === 'start' ? null : renderOperations(canEllipsis)}
+                    {placement === 'start' ? null : renderOperations(canEllipsis, measure)}
                   </>,
                 )
               }
