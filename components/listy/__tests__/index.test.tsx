@@ -208,6 +208,61 @@ describe('Listy', () => {
           '8px',
         );
         overflowing.unmount();
+
+        // A short Listy nested inside an overflowing one has no scrollbar of
+        // its own, so the outer reserve must not shrink its rows or header.
+        const renderNestedListy = () => (
+          <ConfigProvider direction={direction}>
+            <Listy<DataItem, string>
+              virtual
+              sticky
+              height={180}
+              style={{ width: 430 }}
+              items={Array.from({ length: 40 }, (_, index) => ({
+                id: index,
+                title: `Item ${index}`,
+              }))}
+              rowKey="id"
+              group={{ key: () => 'Group', title: (groupKey) => groupKey }}
+              itemRender={(item, index) =>
+                index === 0 ? (
+                  <Listy<DataItem, string>
+                    virtual
+                    sticky
+                    height={100}
+                    style={{ width: 240 }}
+                    items={[{ id: 0, title: 'Nested item' }]}
+                    rowKey="id"
+                    group={{ key: () => 'Nested group', title: (groupKey) => groupKey }}
+                    itemRender={(nestedItem) => nestedItem.title}
+                  />
+                ) : (
+                  item.title
+                )
+              }
+            />
+          </ConfigProvider>
+        );
+        const nested = render(renderNestedListy());
+        nested.rerender(renderNestedListy());
+        triggerResize(nested.container.querySelector('.ant-listy-holder')!);
+        await act(async () => {
+          await Promise.resolve();
+        });
+        // Rerender so the nested sticky header portal can mount too.
+        triggerResize(nested.container.querySelector('.ant-listy-item .ant-listy-holder')!);
+        nested.rerender(renderNestedListy());
+        await act(async () => {
+          await Promise.resolve();
+        });
+        const outerRoot = nested.container.querySelector('.ant-listy')!;
+        const nestedRoot = outerRoot.querySelector('.ant-listy-item .ant-listy')!;
+        expect(outerRoot.querySelector(':scope > .ant-listy-scrollbar-vertical')).toBeTruthy();
+        expect(nestedRoot.querySelector('.ant-listy-scrollbar-vertical')).toBeFalsy();
+        expectMarginInlineEnd(outerRoot.querySelector('.ant-listy-item'), '8px');
+        expectMarginInlineEnd(nestedRoot.querySelector('.ant-listy-item'), '0px');
+        expectMarginInlineEnd(nestedRoot.querySelector('.ant-listy-group-header'), '0px');
+        nested.unmount();
       } finally {
         domSpy.mockRestore();
       }
