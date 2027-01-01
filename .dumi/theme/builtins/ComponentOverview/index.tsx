@@ -310,7 +310,11 @@ const Overview: React.FC = () => {
 
                     if (isNewComponent) {
                       decoratedCardContent = (
-                        <Badge.Ribbon color="green" text={component.tag}>
+                        <Badge.Ribbon
+                          color="green"
+                          text={component.tag}
+                          styles={isBorderBeam ? { indicator: { zIndex: 2 } } : undefined}
+                        >
                           {decoratedCardContent}
                         </Badge.Ribbon>
                       );
