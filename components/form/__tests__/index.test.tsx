@@ -1618,19 +1618,15 @@ describe('Form', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it.each(['TextArea', 'Password', 'Search'] as const)(
-    'should label an unnamed Input.%s by its explicit id',
-    (name) => {
-      const Control = Input[name];
-      const { getByLabelText } = render(
-        <Form.Item label="Contact">
-          <Control id="contact" />
-        </Form.Item>,
-      );
+  it.each([
+    ['TextArea', <Input.TextArea key="TextArea" id="contact" />],
+    ['Password', <Input.Password key="Password" id="contact" type="hidden" />],
+    ['Search', <Input.Search key="Search" id="contact" type="submit" />],
+  ] as const)('should label an unnamed Input.%s by its rendered control', (_, control) => {
+    const { getByLabelText } = render(<Form.Item label="Contact">{control}</Form.Item>);
 
-      expect(getByLabelText('Contact')).toHaveAttribute('id', 'contact');
-    },
-  );
+    expect(getByLabelText('Contact')).toHaveAttribute('id', 'contact');
+  });
 
   it('should not activate action buttons from an unnamed item label', () => {
     const SaveButton = (props: React.ComponentProps<typeof Button>) => <Button {...props} />;

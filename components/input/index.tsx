@@ -29,9 +29,9 @@ const Input = InternalInput as CompoundedComponent;
 
 Input.__ANT_INPUT = true;
 Input.Group = Group;
-Input.Search = Object.assign(Search, { __ANT_INPUT: true });
-Input.TextArea = Object.assign(TextArea, { __ANT_INPUT: true });
-Input.Password = Object.assign(Password, { __ANT_INPUT: true });
+Input.Search = Object.assign(Search, { __ANT_TEXT_INPUT: true });
+Input.TextArea = Object.assign(TextArea, { __ANT_TEXT_INPUT: true });
+Input.Password = Object.assign(Password, { __ANT_TEXT_INPUT: true });
 Input.OTP = OTP;
 
 export default Input;

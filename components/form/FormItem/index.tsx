@@ -301,6 +301,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
       // for known value controls. Wrappers can opt in with htmlFor.
       const control = type as {
         __ANT_INPUT?: boolean;
+        __ANT_TEXT_INPUT?: boolean;
         __ANT_SWITCH?: boolean;
         __ANT_CHECKBOX?: boolean;
         __ANT_RADIO?: boolean;
@@ -308,6 +309,7 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
       if (
         type === 'select' ||
         type === 'textarea' ||
+        control.__ANT_TEXT_INPUT ||
         control.__ANT_SWITCH ||
         control.__ANT_CHECKBOX ||
         control.__ANT_RADIO ||
