@@ -62,7 +62,7 @@ dayjs.extend(customParseFormat);
 | defaultValue | 默认时间 | [dayjs](https://day.js.org/) | - |  | × |
 | disabled | 禁用全部操作 | boolean | false |  | × |
 | disabledTime | 不可选择的时间 | [DisabledTime](#disabledtime) | - | 4.19.0 | × |
-| format | 展示的时间格式。当为数组时（至少包含一个格式）支持多格式匹配（仅字符串格式参与解析输入，函数格式不参与），展示以第一个为准。配置参考 [dayjs#format](https://day.js.org/docs/zh-CN/display/format)，示例：[自定义格式](/components/date-picker-cn#date-picker-demo-format) | [formatType](/components/date-picker-cn#formattype) | `HH:mm:ss` |  | × |
+| format | 展示的时间格式。当为数组时（至少包含一个格式）支持多格式匹配（仅字符串格式参与解析输入，函数格式不参与），展示以第一个为准（第一个为函数格式时输入框为只读）。配置参考 [dayjs#format](https://day.js.org/docs/zh-CN/display/format)，示例：[自定义格式](/components/date-picker-cn#date-picker-demo-format) | [formatType](/components/date-picker-cn#formattype) | `HH:mm:ss` |  | × |
 | getPopupContainer | 定义浮层的容器，默认为 body 上新建 div | function(trigger) | - |  | × |
 | hideDisabledOptions | 隐藏禁止选择的选项 | boolean | false |  | × |
 | hourStep | 小时选项间隔 | number | 1 |  | × |
