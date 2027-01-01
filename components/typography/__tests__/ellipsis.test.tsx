@@ -6,6 +6,7 @@ import {
   act,
   fireEvent,
   render,
+  sleep,
   triggerResize,
   waitFakeTimer,
   waitFor,
@@ -906,5 +907,151 @@ describe('Typography.Ellipsis', () => {
 
     fireEvent.mouseLeave(typographyEl);
     fireEvent.mouseLeave(operationsWrapper!);
+  });
+
+  describe('action size changes', () => {
+    const CONTAINER_WIDTH = 100;
+    const CHAR_WIDTH = 5;
+    let measureCount: number;
+    let actionSpy: ReturnType<typeof spyElementPrototypes>;
+
+    const getActionContentHeight = function (this: HTMLElement) {
+      const text = this.innerHTML.replace(/<[^>]*>/g, '');
+      const actionsWidth = Array.from(
+        this.querySelectorAll<HTMLElement>('.ant-typography-actions button'),
+      ).reduce((total, button) => {
+        const icon = button.firstElementChild as HTMLElement | null;
+        return total + (Number.parseFloat(icon?.style?.width ?? '') || 0);
+      }, 0);
+
+      return (
+        Math.max(1, Math.ceil((text.length * CHAR_WIDTH + actionsWidth) / CONTAINER_WIDTH)) *
+        LINE_HEIGHT
+      );
+    };
+
+    beforeEach(() => {
+      measureCount = 0;
+      actionSpy = spyElementPrototypes(HTMLElement, {
+        scrollHeight: {
+          get(this: HTMLElement) {
+            measureCount += 1;
+            return getActionContentHeight.call(this);
+          },
+        },
+        clientHeight: {
+          get(this: HTMLElement) {
+            const { WebkitLineClamp } = (this as any).style;
+            return WebkitLineClamp
+              ? Number(WebkitLineClamp) * LINE_HEIGHT
+              : getActionContentHeight.call(this);
+          },
+        },
+      });
+    });
+
+    afterEach(() => {
+      actionSpy.mockRestore();
+    });
+
+    const shortText = '0123456789abcdef';
+
+    it('should remeasure when edit icon size changes', async () => {
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+
+      const renderDemo = (width: number, className: string) => (
+        <Base
+          component="p"
+          ellipsis={{ rows: 1, onEllipsis }}
+          editable={{ icon: <span className={className} style={{ width }} /> }}
+          ref={ref}
+        >
+          {shortText}
+        </Base>
+      );
+
+      const { container, rerender } = render(renderDemo(12, 'small-icon'));
+
+      triggerResize(ref.current!);
+      await waitFakeTimer();
+
+      expect(measureCount).toBe(1);
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+
+      rerender(renderDemo(12, 'small-icon-2'));
+      await waitFakeTimer();
+      expect(container.querySelector('.small-icon-2')).toBeTruthy();
+      expect(container.querySelector('.small-icon')).toBeFalsy();
+      expect(measureCount).toBe(1);
+
+      rerender(renderDemo(110, 'big-icon'));
+      offsetWidth = 110;
+      triggerResize(container.querySelector('.ant-typography-edit')!);
+      await waitFakeTimer();
+
+      expect(measureCount).toBe(2);
+      expect(container.querySelector('.big-icon')).toBeTruthy();
+      expect(container.querySelector('p')?.textContent).toBe('...');
+      expect(onEllipsis).toHaveBeenCalledWith(true);
+
+      rerender(renderDemo(12, 'small-icon'));
+      offsetWidth = 12;
+      triggerResize(container.querySelector('.ant-typography-edit')!);
+      await waitFakeTimer();
+
+      expect(measureCount).toBe(3);
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+      expect(onEllipsis).toHaveBeenLastCalledWith(false);
+    });
+
+    it('should remeasure when copy icon size changes', async () => {
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+
+      const { container } = render(
+        <Base
+          component="p"
+          ellipsis={{ rows: 1, onEllipsis }}
+          copyable={{
+            icon: [
+              <span key="copy" className="small-icon" style={{ width: 12 }} />,
+              <span key="copied" className="big-icon" style={{ width: 110 }} />,
+            ],
+          }}
+          ref={ref}
+        >
+          {shortText}
+        </Base>,
+      );
+
+      triggerResize(ref.current!);
+      await waitFakeTimer();
+
+      expect(measureCount).toBe(1);
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+
+      fireEvent.click(container.querySelector('.ant-typography-copy')!);
+      await sleep(0);
+      expect(container.querySelector('.big-icon')).toBeTruthy();
+
+      offsetWidth = 110;
+      triggerResize(container.querySelector('.ant-typography-copy')!);
+      await waitFakeTimer();
+
+      expect(measureCount).toBe(2);
+      expect(container.querySelector('p')?.textContent).toBe('...');
+      expect(onEllipsis).toHaveBeenCalledWith(true);
+
+      await waitFakeTimer();
+      expect(container.querySelector('.small-icon')).toBeTruthy();
+      offsetWidth = 12;
+      triggerResize(container.querySelector('.ant-typography-copy')!);
+      await waitFakeTimer();
+
+      expect(measureCount).toBe(3);
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+      expect(onEllipsis).toHaveBeenLastCalledWith(false);
+    });
   });
 });

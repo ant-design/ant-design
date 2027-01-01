@@ -3,6 +3,7 @@ import type { JSX } from 'react';
 import EditOutlined from '@ant-design/icons/EditOutlined';
 import type { AutoSizeType } from '@rc-component/input';
 import ResizeObserver from '@rc-component/resize-observer';
+import type { SizeInfo } from '@rc-component/resize-observer';
 import {
   composeRef,
   isReactRenderable,
@@ -31,7 +32,7 @@ import { useTypographySemantic } from '../hooks/useTypographySemantic';
 import type { TypographyProps } from '../Typography';
 import { InternalTypography } from '../Typography';
 import CopyBtn from './CopyBtn';
-import Ellipsis from './Ellipsis';
+import Ellipsis, { EllipsisMeasureContext } from './Ellipsis';
 import EllipsisTooltip from './EllipsisTooltip';
 import { isEleEllipsis, isValidText } from './util';
 
@@ -181,6 +182,28 @@ const DECORATION_PROPS = [
   'italic',
 ] as const;
 
+interface ActionResizeObserverProps {
+  disabled?: boolean;
+  onResize: (size: SizeInfo) => void;
+  children: React.ReactElement;
+}
+
+const ActionResizeObserver: React.FC<ActionResizeObserverProps> = ({
+  disabled,
+  onResize,
+  children,
+}) => {
+  const isMeasure = React.useContext(EllipsisMeasureContext);
+
+  return isMeasure ? (
+    children
+  ) : (
+    <ResizeObserver disabled={disabled} onResize={onResize}>
+      {children}
+    </ResizeObserver>
+  );
+};
+
 const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   const {
     prefixCls: customizePrefixCls,
@@ -220,6 +243,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   const [enableEdit, editConfig] = useMergedConfig<EditConfig>(editable);
   const [editing, setEditing] = useControlledState(false, editConfig.editing);
   const { triggerType = ['icon'] } = editConfig;
+  const hasEditIcon = enableEdit && triggerType.includes('icon');
 
   const triggerEdit = (edit: boolean) => {
     if (edit) {
@@ -259,6 +283,23 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   // ========================== Copyable ==========================
   const [enableCopy, copyConfig] = useMergedConfig<CopyConfig>(copyable);
+
+  const [editActionSize, setEditActionSize] = React.useState('');
+  const [copyActionSize, setCopyActionSize] = React.useState('');
+
+  const onEditActionResize = React.useCallback(
+    ({ width, height, offsetWidth, offsetHeight }: SizeInfo) => {
+      setEditActionSize(`${width}x${height}:${offsetWidth}x${offsetHeight}`);
+    },
+    [],
+  );
+
+  const onCopyActionResize = React.useCallback(
+    ({ width, height, offsetWidth, offsetHeight }: SizeInfo) => {
+      setCopyActionSize(`${width}x${height}:${offsetWidth}x${offsetHeight}`);
+    },
+    [],
+  );
 
   // ========================== Shimmer ===========================
   const [enableShimmer, shimmerConfig] = useMergedConfig<ShimmerConfig>(
@@ -479,8 +520,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
 
   // Edit
   const renderEdit = () => {
-    if (!enableEdit) {
-      return;
+    if (!hasEditIcon) {
+      return null;
     }
 
     const { icon, tooltip, tabIndex } = editConfig;
@@ -489,21 +530,27 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     const localeEdit = typeof textLocale?.edit === 'string' ? textLocale.edit : '';
     const ariaLabel = typeof editTitle === 'string' ? editTitle : localeEdit;
 
-    return triggerType.includes('icon') ? (
-      <Tooltip key="edit" title={tooltip === false ? '' : editTitle}>
-        <button
-          type="button"
-          ref={editIconRef}
-          className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
-          style={mergedStyles.action}
-          onClick={onEditClick}
-          aria-label={ariaLabel}
-          tabIndex={tabIndex}
-        >
-          {icon || <EditOutlined />}
-        </button>
-      </Tooltip>
-    ) : null;
+    return (
+      <ActionResizeObserver
+        key="edit"
+        disabled={!mergedEnableEllipsis}
+        onResize={onEditActionResize}
+      >
+        <Tooltip title={tooltip === false ? '' : editTitle}>
+          <button
+            type="button"
+            ref={editIconRef}
+            className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
+            style={mergedStyles.action}
+            onClick={onEditClick}
+            aria-label={ariaLabel}
+            tabIndex={tabIndex}
+          >
+            {icon || <EditOutlined />}
+          </button>
+        </Tooltip>
+      </ActionResizeObserver>
+    );
   };
 
   // Copy
@@ -513,18 +560,23 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     }
 
     return (
-      <CopyBtn
+      <ActionResizeObserver
         key="copy"
-        {...copyConfig}
-        prefixCls={prefixCls}
-        copied={copied}
-        locale={textLocale}
-        onCopy={onCopyClick}
-        loading={copyLoading}
-        iconOnly={!isReactRenderable(children)}
-        className={mergedClassNames.action}
-        style={mergedStyles.action}
-      />
+        disabled={!mergedEnableEllipsis}
+        onResize={onCopyActionResize}
+      >
+        <CopyBtn
+          {...copyConfig}
+          prefixCls={prefixCls}
+          copied={copied}
+          locale={textLocale}
+          onCopy={onCopyClick}
+          loading={copyLoading}
+          iconOnly={!isReactRenderable(children)}
+          className={mergedClassNames.action}
+          style={mergedStyles.action}
+        />
+      </ActionResizeObserver>
     );
   };
 
@@ -631,13 +683,14 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
               width={ellipsisWidth}
               onEllipsis={onJsEllipsis}
               expanded={expanded}
+              actionMeasureDeps={[hasEditIcon, enableCopy, editActionSize, copyActionSize]}
               measureDeps={[placement]}
               miscDeps={[
                 copied,
                 expanded,
                 copyLoading,
-                enableEdit,
-                enableCopy,
+                editable,
+                copyable,
                 placement,
                 textLocale,
                 ...DECORATION_PROPS.map((key) => props[key as keyof BlockProps]),

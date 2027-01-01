@@ -100,6 +100,7 @@ export interface EllipsisProps {
    * e.g. tooltip content update.
    */
   miscDeps: any[];
+  actionMeasureDeps?: any[];
 }
 
 // Measure for the `text` is exceed the `rows` or not
@@ -115,6 +116,8 @@ const lineClipStyle: React.CSSProperties = {
   WebkitBoxOrient: 'vertical',
 };
 
+export const EllipsisMeasureContext = React.createContext(false);
+
 export default function EllipsisMeasure(props: EllipsisProps) {
   const {
     enableMeasure,
@@ -125,6 +128,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     expanded,
     measureDeps,
     miscDeps,
+    actionMeasureDeps = [],
     onEllipsis,
   } = props;
 
@@ -133,7 +137,10 @@ export default function EllipsisMeasure(props: EllipsisProps) {
 
   // ========================= Full Content =========================
   // Used for measure only, which means it's always render as no need ellipsis
-  const fullContent = React.useMemo(() => children(nodeList, false), [text, ...measureDeps]);
+  const fullContent = React.useMemo(
+    () => children(nodeList, false),
+    [text, ...measureDeps, ...actionMeasureDeps, ...miscDeps],
+  );
 
   // ========================= Cut Content ==========================
   const [ellipsisCutIndex, setEllipsisCutIndex] = React.useState<[number, number] | null>(null);
@@ -160,7 +167,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     } else {
       setNeedEllipsis(STATUS_MEASURE_NONE);
     }
-  }, [width, text, rows, enableMeasure, nodeList, ...measureDeps]);
+  }, [width, text, rows, enableMeasure, nodeList, ...measureDeps, ...actionMeasureDeps]);
 
   // Measure process
   useLayoutEffect(() => {
@@ -256,6 +263,10 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     whiteSpace: parentWhiteSpace === 'nowrap' ? 'normal' : 'inherit',
   };
 
+  const measuredFullContent = (
+    <EllipsisMeasureContext.Provider value={true}>{fullContent}</EllipsisMeasureContext.Provider>
+  );
+
   return (
     <>
       {/* Final show content */}
@@ -273,7 +284,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
             }}
             ref={needEllipsisRef}
           >
-            {fullContent}
+            {measuredFullContent}
           </MeasureText>
 
           {/** With `rows - 1` */}
@@ -285,7 +296,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
             }}
             ref={descRowsEllipsisRef}
           >
-            {fullContent}
+            {measuredFullContent}
           </MeasureText>
 
           {/** With `rows - 1` */}
@@ -297,7 +308,9 @@ export default function EllipsisMeasure(props: EllipsisProps) {
             }}
             ref={symbolRowEllipsisRef}
           >
-            {children([], true)}
+            <EllipsisMeasureContext.Provider value={true}>
+              {children([], true)}
+            </EllipsisMeasureContext.Provider>
           </MeasureText>
         </>
       )}
@@ -313,7 +326,9 @@ export default function EllipsisMeasure(props: EllipsisProps) {
             }}
             ref={cutMidRef}
           >
-            {children(sliceNodes(nodeList, cutMidIndex), true)}
+            <EllipsisMeasureContext.Provider value={true}>
+              {children(sliceNodes(nodeList, cutMidIndex), true)}
+            </EllipsisMeasureContext.Provider>
           </MeasureText>
         )}
 
