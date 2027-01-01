@@ -81,7 +81,7 @@ const componentLimits: Record<string, string> = {
   Transfer: '150 KiB',
   Tree: '71 KiB',
   TreeSelect: '114 KiB',
-  Typography: '87 KiB',
+  Typography: '88 KiB',
   Upload: '94 KiB',
   // version: '1 KiB',
   Watermark: '24 KiB',

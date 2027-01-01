@@ -915,6 +915,8 @@ describe('Typography.Ellipsis', () => {
     const CHAR_WIDTH = 5;
     const originalResizeObserver = global.ResizeObserver;
     let measureCount: number;
+    let buttonOffsetWidth: number;
+    let actionWidths: WeakMap<Element, number>;
     let actionSpy: ReturnType<typeof spyElementPrototypes>;
 
     class MockResizeObserver {
@@ -978,7 +980,7 @@ describe('Typography.Ellipsis', () => {
       rectHeight = height,
     ) => {
       const entry = MockResizeObserver.targets.get(target);
-      offsetWidth = Math.round(width);
+      actionWidths.set(target, Math.round(width));
       const originalRect = target.getBoundingClientRect;
       target.getBoundingClientRect = () =>
         ({
@@ -1011,6 +1013,11 @@ describe('Typography.Ellipsis', () => {
       target.getBoundingClientRect = originalRect;
     };
 
+    const resizeParent = (target: Element) => {
+      offsetWidth = CONTAINER_WIDTH;
+      triggerResize(target);
+    };
+
     const getActionContentHeight = function (this: HTMLElement) {
       const text = this.innerHTML.replace(/<[^>]*>/g, '');
       const actionsWidth = Array.from(
@@ -1025,9 +1032,19 @@ describe('Typography.Ellipsis', () => {
 
     beforeEach(() => {
       measureCount = 0;
+      offsetWidth = 0;
+      buttonOffsetWidth = 0;
+      actionWidths = new WeakMap();
       MockResizeObserver.targets = new WeakMap();
       global.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
       actionSpy = spyElementPrototypes(HTMLElement, {
+        offsetWidth: {
+          get(this: HTMLElement) {
+            return this.tagName === 'BUTTON'
+              ? (actionWidths.get(this) ?? buttonOffsetWidth)
+              : offsetWidth;
+          },
+        },
         scrollHeight: {
           get(this: HTMLElement) {
             measureCount += 1;
@@ -1070,7 +1087,7 @@ describe('Typography.Ellipsis', () => {
 
       const { container, rerender } = render(renderDemo(12, 'small-icon'));
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       expect(measureCount).toBe(1);
@@ -1120,7 +1137,7 @@ describe('Typography.Ellipsis', () => {
         </Base>,
       );
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       expect(measureCount).toBe(1);
@@ -1170,7 +1187,7 @@ describe('Typography.Ellipsis', () => {
         </Base>,
       );
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       const copyButton = container.querySelector('.ant-typography-copy') as HTMLButtonElement;
@@ -1220,7 +1237,7 @@ describe('Typography.Ellipsis', () => {
         </Base>,
       );
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       const editButton = container.querySelector('.ant-typography-edit') as HTMLButtonElement;
@@ -1277,7 +1294,7 @@ describe('Typography.Ellipsis', () => {
       triggerActionResize(container.querySelector('.ant-typography-edit')!, 28, 22);
       await waitFakeTimer();
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       expect(onEllipsis).toHaveBeenLastCalledWith(true);
@@ -1312,7 +1329,7 @@ describe('Typography.Ellipsis', () => {
       triggerActionResize(container.querySelector('.ant-typography-copy')!, 28, 22);
       await waitFakeTimer();
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       expect(onEllipsis).toHaveBeenLastCalledWith(true);
@@ -1343,7 +1360,7 @@ describe('Typography.Ellipsis', () => {
         </Base>,
       );
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       triggerActionResize(container.querySelector('.ant-typography-edit')!, 28, 22, 14, 22);
@@ -1378,7 +1395,7 @@ describe('Typography.Ellipsis', () => {
         </Base>,
       );
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       triggerActionResize(container.querySelector('.ant-typography-copy')!, 28, 22, 14, 22);
@@ -1405,25 +1422,7 @@ describe('Typography.Ellipsis', () => {
         transition: 'none',
       };
 
-      computeSpy.mockImplementation((element: Element) =>
-        (element as HTMLElement).tagName === 'BUTTON'
-          ? ({
-              width: '12px',
-              height: '12px',
-              boxSizing: 'content-box',
-              paddingLeft: '8px',
-              paddingRight: '8px',
-              paddingTop: '0px',
-              paddingBottom: '0px',
-              borderLeftWidth: '2px',
-              borderRightWidth: '2px',
-              borderTopWidth: '2px',
-              borderBottomWidth: '2px',
-              writingMode: 'horizontal-tb',
-              fontSize: 12,
-            } as unknown as CSSStyleDeclaration)
-          : ({ fontSize: 12 } as unknown as CSSStyleDeclaration),
-      );
+      buttonOffsetWidth = 32;
 
       const { container } = render(
         <Base
@@ -1437,12 +1436,98 @@ describe('Typography.Ellipsis', () => {
         </Base>,
       );
 
-      triggerResize(ref.current!);
+      resizeParent(ref.current!);
       await waitFakeTimer();
 
       expect(onEllipsis).toHaveBeenLastCalledWith(true);
       expect(container.querySelector('p')?.textContent).toContain('...');
       expect(container.querySelector('p')?.textContent).not.toBe(fitText);
+    });
+
+    it('should measure a vertical-writing action by its physical border box', async () => {
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+
+      computeSpy.mockImplementation((element: Element) =>
+        (element as HTMLElement).tagName === 'BUTTON'
+          ? ({ writingMode: 'vertical-rl', fontSize: 12 } as unknown as CSSStyleDeclaration)
+          : ({ fontSize: 12 } as unknown as CSSStyleDeclaration),
+      );
+
+      const { container } = render(
+        <Base
+          component="p"
+          ellipsis={{ rows: 1, onEllipsis }}
+          styles={{ actions: { display: 'inline-block' } }}
+          editable
+          ref={ref}
+        >
+          {shortText}
+        </Base>,
+      );
+
+      resizeParent(ref.current!);
+      await waitFakeTimer();
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+
+      triggerActionResize(container.querySelector('.ant-typography-edit')!, 22, 110);
+      await waitFakeTimer();
+
+      expect(onEllipsis).toHaveBeenLastCalledWith(true);
+      expect(container.querySelector('p')?.textContent).toBe('...');
+    });
+
+    it('should render actions when ResizeObserver is unavailable', async () => {
+      global.ResizeObserver = undefined as unknown as typeof ResizeObserver;
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+
+      const { container } = render(
+        <Base component="p" ellipsis={{ rows: 1, onEllipsis }} editable copyable ref={ref}>
+          {shortText}
+        </Base>,
+      );
+
+      resizeParent(ref.current!);
+      await waitFakeTimer();
+
+      expect(container.querySelector('.ant-typography-edit')).toBeTruthy();
+      expect(container.querySelector('.ant-typography-copy')).toBeTruthy();
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+    });
+
+    it('should clear a stored action size after the action is disabled', async () => {
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+
+      const renderDemo = (copyable: boolean, iconWidth: number) => (
+        <Base
+          component="p"
+          ellipsis={{ rows: 1, onEllipsis }}
+          copyable={copyable ? { icon: <span style={{ width: iconWidth }} /> } : false}
+          ref={ref}
+        >
+          {shortText}
+        </Base>
+      );
+
+      const { container, rerender } = render(renderDemo(true, 12));
+      resizeParent(ref.current!);
+      await waitFakeTimer();
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+
+      triggerActionResize(container.querySelector('.ant-typography-copy')!, 110, 22);
+      await waitFakeTimer();
+      expect(container.querySelector('p')?.textContent).toBe('...');
+
+      rerender(renderDemo(false, 0));
+      await waitFakeTimer();
+      rerender(renderDemo(true, 0));
+      resizeParent(ref.current!);
+      await waitFakeTimer();
+
+      expect(onEllipsis).toHaveBeenLastCalledWith(false);
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
     });
   });
 });

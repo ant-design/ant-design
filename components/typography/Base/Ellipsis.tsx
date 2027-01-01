@@ -100,7 +100,7 @@ export interface EllipsisProps {
    * e.g. tooltip content update.
    */
   miscDeps: any[];
-  actionMeasureDeps?: any[];
+  actionMeasureDeps: any[];
 }
 
 // Measure for the `text` is exceed the `rows` or not
@@ -128,7 +128,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     expanded,
     measureDeps,
     miscDeps,
-    actionMeasureDeps = [],
+    actionMeasureDeps,
     onEllipsis,
   } = props;
 
@@ -160,13 +160,15 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     React.CSSProperties['whiteSpace'] | null
   >(null);
 
-  const prevMeasureDepsRef = React.useRef<{
-    width: number;
+  const measureDepsKey = React.useMemo(
+    () => JSON.stringify([width, rows, enableMeasure, measureDeps]),
+    [width, rows, enableMeasure, ...measureDeps],
+  );
+  const actionDepsKey = React.useMemo(() => JSON.stringify(actionMeasureDeps), actionMeasureDeps);
+  const prevDepsRef = React.useRef<{
+    measureDepsKey: string;
+    actionDepsKey: string;
     text: React.ReactNode;
-    rows: number;
-    enableMeasure?: boolean;
-    measureDeps: any[];
-    actionMeasureDeps: any[];
   } | null>(null);
   const keepContentRef = React.useRef(false);
   const settledContentRef = React.useRef<{ cut: number | null; canEllipsis: boolean }>({
@@ -176,27 +178,14 @@ export default function EllipsisMeasure(props: EllipsisProps) {
 
   // Trigger start measure
   useLayoutEffect(() => {
-    const prev = prevMeasureDepsRef.current;
-    const measureChanged =
-      !prev ||
-      prev.width !== width ||
-      prev.text !== text ||
-      prev.rows !== rows ||
-      prev.enableMeasure !== enableMeasure ||
-      prev.measureDeps.length !== measureDeps.length ||
-      prev.measureDeps.some((dep, index) => !Object.is(dep, measureDeps[index]));
-    const actionChanged =
-      !!prev &&
-      (prev.actionMeasureDeps.length !== actionMeasureDeps.length ||
-        prev.actionMeasureDeps.some((dep, index) => !Object.is(dep, actionMeasureDeps[index])));
+    const prev = prevDepsRef.current;
+    const measureChanged = !prev || prev.measureDepsKey !== measureDepsKey || prev.text !== text;
+    const actionChanged = !!prev && prev.actionDepsKey !== actionDepsKey;
 
-    prevMeasureDepsRef.current = {
-      width,
+    prevDepsRef.current = {
+      measureDepsKey,
+      actionDepsKey,
       text,
-      rows,
-      enableMeasure,
-      measureDeps,
-      actionMeasureDeps,
     };
 
     if (enableMeasure && width && nodeLen) {
@@ -212,7 +201,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
       keepContentRef.current = false;
       setNeedEllipsis(STATUS_MEASURE_NONE);
     }
-  }, [width, text, rows, enableMeasure, nodeList, ...measureDeps, ...actionMeasureDeps]);
+  }, [measureDepsKey, actionDepsKey, text, width, enableMeasure, nodeList]);
 
   // Measure process
   useLayoutEffect(() => {
