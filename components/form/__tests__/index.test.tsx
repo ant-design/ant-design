@@ -2167,6 +2167,21 @@ describe('Form', () => {
 
       expect(container.querySelector('.ant-tooltip-container')).toHaveTextContent('Bamboo');
     });
+
+    it('should not inherit native title from label', () => {
+      const { container } = render(
+        <Form>
+          <Form.Item label="light" tooltip="Bamboo">
+            <Input />
+          </Form.Item>
+        </Form>,
+      );
+
+      expect(container.querySelector('label')).toHaveAttribute('title', 'light');
+      expect(
+        container.querySelector('.anticon-question-circle svg')?.closest('[title]'),
+      ).toHaveAttribute('title', '');
+    });
   });
 
   it('warningOnly validate', async () => {
@@ -3028,6 +3043,21 @@ describe('Form', () => {
   });
 
   describe('requiredMark', () => {
+    it('should not inherit native title from label on optional mark', () => {
+      const { container } = render(
+        <Form requiredMark="optional">
+          <Form.Item label="light">
+            <Input />
+          </Form.Item>
+        </Form>,
+      );
+
+      expect(container.querySelector('label')).toHaveAttribute('title', 'light');
+      expect(
+        container.querySelector('.ant-form-item-optional')?.closest('[title]'),
+      ).toHaveAttribute('title', '');
+    });
+
     // https://user-images.githubusercontent.com/32004925/230819163-464fe90d-422d-4a6d-9e35-44a25d4c64f1.png
     it('should not render `requiredMark` when Form.Item has no required prop', () => {
       // Escaping TypeScript error

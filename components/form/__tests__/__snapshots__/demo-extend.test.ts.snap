@@ -11388,6 +11388,7 @@ exports[`renders components/form/demo/register.tsx extend context correctly 1`] 
             aria-describedby="test-id"
             class="ant-form-item-tooltip"
             tabindex="-1"
+            title=""
           >
             <span
               aria-label="question-circle"
@@ -12586,6 +12587,7 @@ exports[`renders components/form/demo/required-mark.tsx extend context correctly
           Required Mark
           <span
             class="ant-form-item-optional"
+            title=""
           >
             (optional)
           </span>
@@ -12706,6 +12708,7 @@ exports[`renders components/form/demo/required-mark.tsx extend context correctly
             aria-describedby="test-id"
             class="ant-form-item-tooltip"
             tabindex="-1"
+            title=""
           >
             <span
               aria-label="question-circle"
@@ -12790,6 +12793,7 @@ exports[`renders components/form/demo/required-mark.tsx extend context correctly
             aria-describedby="test-id"
             class="ant-form-item-tooltip"
             tabindex="-1"
+            title=""
           >
             <span
               aria-label="info-circle"
@@ -12836,6 +12840,7 @@ exports[`renders components/form/demo/required-mark.tsx extend context correctly
           </div>
           <span
             class="ant-form-item-optional"
+            title=""
           >
             (optional)
           </span>
