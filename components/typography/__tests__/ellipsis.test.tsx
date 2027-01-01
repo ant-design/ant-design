@@ -542,6 +542,13 @@ describe('Typography.Ellipsis', () => {
       });
     });
 
+    it('shows numeric zero as the ellipsis tooltip', async () => {
+      const { getByText, findByRole } = await getWrapper(0);
+
+      fireEvent.mouseEnter(getByText(fullStr));
+      expect(await findByRole('tooltip')).toHaveTextContent('0');
+    });
+
     it('shows an array of nodes as the ellipsis tooltip', async () => {
       const tooltip = [<strong key="label">Status</strong>, ' ready'];
       const { getByText, findByRole } = render(
