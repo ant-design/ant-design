@@ -348,7 +348,12 @@ const getRadioBasicStyle: GenerateStyle<RadioToken, CSSObject> = (token) => {
 
         '&::after': {
           backgroundColor: dotColorDisabled,
-          transitionProperty: 'transform, opacity',
+          // Switch the color after the background starts to fade, so the dot stays visible
+          transition: [
+            `transform ${motionDurationSlow} ${motionEaseInOutCirc}`,
+            `opacity ${motionDurationSlow} ${motionEaseInOutCirc}`,
+            `background-color 0s calc(${motionDurationMid} / 4)`,
+          ].join(', '),
         },
       },
 
