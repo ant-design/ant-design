@@ -181,6 +181,31 @@ const DECORATION_PROPS = [
   'italic',
 ] as const;
 
+const getLayoutActionSize = (element: HTMLElement) => {
+  const style = getComputedStyle(element);
+  let width = Number.parseFloat(style.width);
+  let height = Number.parseFloat(style.height);
+  if (!Number.isFinite(width + height)) {
+    return;
+  }
+
+  if (style.boxSizing !== 'border-box') {
+    const px = (value: string) => Number.parseFloat(value) || 0;
+    width +=
+      px(style.paddingLeft) +
+      px(style.paddingRight) +
+      px(style.borderLeftWidth) +
+      px(style.borderRightWidth);
+    height +=
+      px(style.paddingTop) +
+      px(style.paddingBottom) +
+      px(style.borderTopWidth) +
+      px(style.borderBottomWidth);
+  }
+
+  return `${width}x${height}`;
+};
+
 const useActionResizeObserver = (disabled: boolean) => {
   const [element, setElement] = React.useState<HTMLButtonElement | null>(null);
   const [size, setSize] = React.useState('');
@@ -211,6 +236,13 @@ const useActionResizeObserver = (disabled: boolean) => {
       setSize('');
     };
   }, [element, disabled]);
+
+  useLayoutEffect(() => {
+    const nextSize = !disabled && element && getLayoutActionSize(element);
+    if (nextSize) {
+      setSize(nextSize);
+    }
+  });
 
   return [setElement as React.RefCallback<HTMLButtonElement>, size] as const;
 };

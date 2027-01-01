@@ -1410,5 +1410,98 @@ describe('Typography.Ellipsis', () => {
       expect(onEllipsis).toHaveBeenLastCalledWith(false);
       expect(container.querySelector('p')?.textContent).toBe(shortText);
     });
+
+    const mockContentBoxAction = (getPadding: () => number) => {
+      computeSpy.mockImplementation((element: Element) =>
+        (element as HTMLElement).tagName === 'BUTTON'
+          ? ({
+              width: '12px',
+              height: '22px',
+              boxSizing: 'content-box',
+              paddingLeft: `${getPadding()}px`,
+              paddingRight: `${getPadding()}px`,
+              paddingTop: '0px',
+              paddingBottom: '0px',
+              borderLeftWidth: '0px',
+              borderRightWidth: '0px',
+              borderTopWidth: '0px',
+              borderBottomWidth: '0px',
+              writingMode: 'horizontal-tb',
+              fontSize: 12,
+            } as unknown as CSSStyleDeclaration)
+          : ({ fontSize: 12 } as unknown as CSSStyleDeclaration),
+      );
+    };
+
+    it('should keep ellipsis off when text grows and the edit action shrinks together', async () => {
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+      let padding = 8;
+      mockContentBoxAction(() => padding);
+
+      const renderDemo = (text: string) => (
+        <Base
+          component="p"
+          ellipsis={{ rows: 1, onEllipsis }}
+          editable={{ icon: <span style={{ width: 12 }} /> }}
+          ref={ref}
+        >
+          {text}
+        </Base>
+      );
+
+      const { container, rerender } = render(renderDemo('0123456789ab'));
+      resizeParent(ref.current!);
+      await waitFakeTimer();
+      triggerActionResize(container.querySelector('.ant-typography-edit')!, 28, 22);
+      await waitFakeTimer();
+      expect(container.querySelector('p')?.textContent).toBe('0123456789ab');
+      expect(onEllipsis).not.toHaveBeenCalled();
+
+      padding = 0;
+      rerender(renderDemo(shortText));
+      await waitFakeTimer();
+
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+      expect(onEllipsis).not.toHaveBeenCalled();
+    });
+
+    it('should keep ellipsis off when text grows and the copy action shrinks together', async () => {
+      const ref = React.createRef<HTMLElement>();
+      const onEllipsis = jest.fn();
+      let padding = 8;
+      mockContentBoxAction(() => padding);
+
+      const renderDemo = (text: string) => (
+        <Base
+          component="p"
+          ellipsis={{ rows: 1, onEllipsis }}
+          copyable={{
+            icon: [
+              <span key="copy" style={{ width: 12 }} />,
+              <span key="copied" style={{ width: 12 }} />,
+            ],
+          }}
+          ref={ref}
+        >
+          {text}
+        </Base>
+      );
+
+      const { container, rerender } = render(renderDemo('0123456789ab'));
+      resizeParent(ref.current!);
+      await waitFakeTimer();
+      triggerActionResize(container.querySelector('.ant-typography-copy')!, 28, 22);
+      await waitFakeTimer();
+      expect(container.querySelector('p')?.textContent).toBe('0123456789ab');
+      expect(onEllipsis).not.toHaveBeenCalled();
+
+      padding = 0;
+      rerender(renderDemo(shortText));
+      await waitFakeTimer();
+
+      expect(container.querySelector('p')?.textContent).toBe(shortText);
+      expect(onEllipsis).not.toHaveBeenCalled();
+    });
   });
 });

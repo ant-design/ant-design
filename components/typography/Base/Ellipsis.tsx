@@ -157,8 +157,6 @@ export default function EllipsisMeasure(props: EllipsisProps) {
 
   const measureDepsKey = String([width, rows, enableMeasure, measureDeps]);
   const actionDepsKey = String(actionMeasureDeps);
-  const prevDepsRef = React.useRef<[string, string, React.ReactNode] | null>(null);
-  const keepCutRef = React.useRef<number | null | undefined>(undefined);
   const isCutSettled =
     needEllipsis === STATUS_MEASURE_NEED_ELLIPSIS &&
     !!ellipsisCutIndex &&
@@ -166,22 +164,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
 
   // Trigger start measure
   useLayoutEffect(() => {
-    const prev = prevDepsRef.current;
-    const measureChanged = !prev || prev[0] !== measureDepsKey || prev[2] !== text;
-    const actionChanged = !!prev && prev[1] !== actionDepsKey;
-
-    prevDepsRef.current = [measureDepsKey, actionDepsKey, text];
-
-    keepCutRef.current = undefined;
     if (enableMeasure && width && nodeLen) {
-      if (!measureChanged && actionChanged) {
-        keepCutRef.current =
-          needEllipsis === STATUS_MEASURE_NO_NEED_ELLIPSIS
-            ? null
-            : isCutSettled
-              ? ellipsisCutIndex![0]
-              : undefined;
-      }
       setNeedEllipsis(STATUS_MEASURE_PREPARE);
     } else {
       setNeedEllipsis(STATUS_MEASURE_NONE);
@@ -248,33 +231,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     }
 
     if (!isCutSettled) {
-      const isMeasuring =
-        needEllipsis > STATUS_MEASURE_NONE && needEllipsis < STATUS_MEASURE_NO_NEED_ELLIPSIS;
-
-      if (!isMeasuring) {
-        return children(nodeList, false);
-      }
-
-      if (keepCutRef.current !== undefined) {
-        const cut = keepCutRef.current;
-        return children(
-          expanded || cut === null ? nodeList : sliceNodes(nodeList, cut),
-          cut !== null,
-        );
-      }
-
-      // Limit the max line count to avoid scrollbar blink unless no need ellipsis
-      // https://github.com/ant-design/ant-design/issues/42958
-      return (
-        <span
-          style={{
-            ...lineClipStyle,
-            WebkitLineClamp: rows,
-          }}
-        >
-          {children(nodeList, false)}
-        </span>
-      );
+      return children(nodeList, false);
     }
 
     return children(expanded ? nodeList : sliceNodes(nodeList, ellipsisCutIndex[0]), true);
