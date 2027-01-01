@@ -498,6 +498,41 @@ const genPickerStyle: GenerateStyle<PickerToken> = (token) => {
                 borderColor: colorBorder,
               },
             },
+
+            // ===================== Small Screen =====================
+            // Two panels side by side do not fit, so stack them.
+            // Limit the height so the popup still has room above or below the input.
+            [`@media (max-width: ${unit(token.screenXSMax)})`]: {
+              [`${componentCls}-panel-layout`]: {
+                flexDirection: 'column',
+              },
+
+              [`${componentCls}-panels`]: {
+                flexDirection: 'column',
+                maxHeight: '50vh',
+                overflowY: 'auto',
+              },
+
+              [`${componentCls}-presets`]: {
+                // Follow the width of the panels instead of stretching them
+                width: 0,
+                minWidth: '100%',
+
+                ul: {
+                  display: 'flex',
+                  height: 'auto',
+                  borderInlineEnd: 0,
+
+                  li: {
+                    flex: 'none',
+
+                    '+ li': {
+                      marginTop: 0,
+                    },
+                  },
+                },
+              },
+            },
           },
         },
 
