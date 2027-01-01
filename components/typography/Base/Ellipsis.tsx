@@ -157,13 +157,12 @@ export default function EllipsisMeasure(props: EllipsisProps) {
 
   const measureDepsKey = String([width, rows, enableMeasure, measureDeps]);
   const actionDepsKey = String(actionMeasureDeps);
-  const isCutSettled =
-    needEllipsis === STATUS_MEASURE_NEED_ELLIPSIS &&
-    !!ellipsisCutIndex &&
-    ellipsisCutIndex[0] === ellipsisCutIndex[1];
+  const triggerRef = React.useRef<[string | number, React.ReactNode?, boolean?]>([0]);
 
   // Trigger start measure
   useLayoutEffect(() => {
+    const prev = triggerRef.current;
+    triggerRef.current = [measureDepsKey, text, prev[0] === measureDepsKey && prev[1] === text];
     if (enableMeasure && width && nodeLen) {
       setNeedEllipsis(STATUS_MEASURE_PREPARE);
     } else {
@@ -230,11 +229,32 @@ export default function EllipsisMeasure(props: EllipsisProps) {
       return children(nodeList, false);
     }
 
-    if (!isCutSettled) {
-      return children(nodeList, false);
+    if (
+      needEllipsis === STATUS_MEASURE_NEED_ELLIPSIS &&
+      ellipsisCutIndex &&
+      ellipsisCutIndex[0] === ellipsisCutIndex[1]
+    ) {
+      return children(expanded ? nodeList : sliceNodes(nodeList, ellipsisCutIndex[0]), true);
     }
 
-    return children(expanded ? nodeList : sliceNodes(nodeList, ellipsisCutIndex[0]), true);
+    const content = children(nodeList, false);
+    if (
+      triggerRef.current[2] ||
+      needEllipsis < STATUS_MEASURE_PREPARE ||
+      needEllipsis > STATUS_MEASURE_NEED_ELLIPSIS
+    ) {
+      return content;
+    }
+    return (
+      <span
+        style={{
+          ...lineClipStyle,
+          WebkitLineClamp: rows,
+        }}
+      >
+        {content}
+      </span>
+    );
   }, [expanded, needEllipsis, ellipsisCutIndex, nodeList, ...miscDeps]);
 
   // ============================ Render ============================

@@ -181,49 +181,20 @@ const DECORATION_PROPS = [
   'italic',
 ] as const;
 
-const getLayoutActionSize = (element: HTMLElement) => {
-  const style = getComputedStyle(element);
-  let width = Number.parseFloat(style.width);
-  let height = Number.parseFloat(style.height);
-  if (!Number.isFinite(width + height)) {
-    return;
-  }
-
-  if (style.boxSizing !== 'border-box') {
-    const px = (value: string) => Number.parseFloat(value) || 0;
-    width +=
-      px(style.paddingLeft) +
-      px(style.paddingRight) +
-      px(style.borderLeftWidth) +
-      px(style.borderRightWidth);
-    height +=
-      px(style.paddingTop) +
-      px(style.paddingBottom) +
-      px(style.borderTopWidth) +
-      px(style.borderBottomWidth);
-  }
-
-  return `${width}x${height}`;
-};
-
 const useActionResizeObserver = (disabled: boolean) => {
   const [element, setElement] = React.useState<HTMLButtonElement | null>(null);
   const [size, setSize] = React.useState('');
 
   useLayoutEffect(() => {
-    if (disabled || !element) {
-      return;
-    }
-
-    if (!globalThis.ResizeObserver) {
+    if (disabled || !element || !globalThis.ResizeObserver) {
       return;
     }
 
     const observer = new globalThis.ResizeObserver(([entry]) => {
-      const borderBox = entry?.borderBoxSize?.[0];
+      const borderBox = entry.borderBoxSize?.[0];
       setSize(
         borderBox
-          ? /^[vs]/.test(getComputedStyle(element).writingMode)
+          ? /[vs]/.test(getComputedStyle(element).writingMode)
             ? `${borderBox.blockSize}x${borderBox.inlineSize}`
             : `${borderBox.inlineSize}x${borderBox.blockSize}`
           : `${element.offsetWidth}x${element.offsetHeight}`,
@@ -238,10 +209,32 @@ const useActionResizeObserver = (disabled: boolean) => {
   }, [element, disabled]);
 
   useLayoutEffect(() => {
-    const nextSize = !disabled && element && getLayoutActionSize(element);
-    if (nextSize) {
-      setSize(nextSize);
+    if (disabled || !element) {
+      return;
     }
+
+    const style = getComputedStyle(element);
+    let width = Number.parseFloat(style.width);
+    let height = Number.parseFloat(style.height);
+    if (!Number.isFinite(width + height)) {
+      return;
+    }
+
+    if (style.boxSizing !== 'border-box') {
+      const px = (value: string) => Number.parseFloat(value) || 0;
+      width +=
+        px(style.paddingLeft) +
+        px(style.paddingRight) +
+        px(style.borderLeftWidth) +
+        px(style.borderRightWidth);
+      height +=
+        px(style.paddingTop) +
+        px(style.paddingBottom) +
+        px(style.borderTopWidth) +
+        px(style.borderBottomWidth);
+    }
+
+    setSize(`${width}x${height}`);
   });
 
   return [setElement as React.RefCallback<HTMLButtonElement>, size] as const;
@@ -250,20 +243,21 @@ const useActionResizeObserver = (disabled: boolean) => {
 const getMeasureActionStyle = (
   size: string,
   measure?: boolean,
+  base?: React.CSSProperties,
 ): React.CSSProperties | undefined => {
   if (!measure || !size) {
-    return;
+    return base;
   }
 
-  const [width, height] = size.split('x').map(Number);
+  const [width, height] = size.split('x');
 
   return {
-    width,
-    height,
-    minWidth: width,
-    minHeight: height,
+    ...base,
+    width: +width,
+    height: +height,
+    minWidth: +width,
+    minHeight: +height,
     boxSizing: 'border-box',
-    transition: 'none',
   };
 };
 
@@ -571,7 +565,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   // Edit
   const renderEdit = (measure?: boolean) => {
     if (!hasEditIcon) {
-      return null;
+      return;
     }
 
     const { icon, tooltip, tabIndex } = editConfig;
@@ -585,10 +579,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
           type="button"
           ref={measure ? editIconRef : editActionRef}
           className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
-          style={{
-            ...mergedStyles.action,
-            ...getMeasureActionStyle(editActionSize, measure),
-          }}
+          style={getMeasureActionStyle(editActionSize, measure, mergedStyles.action)}
           onClick={onEditClick}
           aria-label={ariaLabel}
           tabIndex={tabIndex}
@@ -617,10 +608,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
         loading={copyLoading}
         iconOnly={!isReactRenderable(children)}
         className={mergedClassNames.action}
-        style={{
-          ...mergedStyles.action,
-          ...getMeasureActionStyle(copyActionSize, measure),
-        }}
+        style={getMeasureActionStyle(copyActionSize, measure, mergedStyles.action)}
       />
     );
   };
