@@ -542,12 +542,15 @@ describe('Typography.Ellipsis', () => {
       });
     });
 
-    it('shows numeric zero as the ellipsis tooltip', async () => {
-      const { getByText, findByRole } = await getWrapper(0);
+    it.each([0, { title: 0 }])(
+      'shows numeric zero as the ellipsis tooltip for %p',
+      async (tooltip) => {
+        const { getByText, findByRole } = await getWrapper(tooltip);
 
-      fireEvent.mouseEnter(getByText(fullStr));
-      expect(await findByRole('tooltip')).toHaveTextContent('0');
-    });
+        fireEvent.mouseEnter(getByText(fullStr));
+        expect(await findByRole('tooltip')).toHaveTextContent(/^0$/);
+      },
+    );
 
     it('shows an array of nodes as the ellipsis tooltip', async () => {
       const tooltip = [<strong key="label">Status</strong>, ' ready'];
