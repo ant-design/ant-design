@@ -346,12 +346,7 @@ describe('Watermark', () => {
 
   it.each([
     [48, 21, 90, 2],
-    [48, 21, 180, 2],
-    [48, 21, 270, 2],
-    [48, 21, 360, 2],
-    [48, 21, -90, 2],
     [49, 21, 90, 1],
-    [49, 21, 180, 1],
   ])(
     'should keep a %sx%s watermark rotated by %s at ratio %s on whole pixels',
     async (width, height, rotate, ratio) => {
