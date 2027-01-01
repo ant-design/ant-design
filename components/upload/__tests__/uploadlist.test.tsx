@@ -1245,6 +1245,30 @@ describe('Upload List', () => {
     },
   );
 
+  it.each(['drawImage', 'toDataURL'])('should clean up when %s throws', async (method) => {
+    const fail = jest.fn(() => {
+      throw new DOMException('Canvas unavailable');
+    });
+    if (method === 'drawImage') {
+      hookDrawImageCall(fail);
+    } else {
+      mockToDataURL.mockImplementationOnce(fail);
+    }
+
+    const canvasCount = document.body.querySelectorAll('canvas').length;
+    const revoke = jest.mocked(window.URL.revokeObjectURL).mockClear();
+    let load: () => void;
+    mockSrcSet.mockImplementationOnce(function capture(this: HTMLImageElement) {
+      load = () => this.onload?.(new Event('load'));
+    });
+    const preview = previewImage(new File(['image'], 'foo.png', { type: 'image/png' }));
+    load!();
+    await expect(preview).resolves.toBe('');
+    expect(fail).toHaveBeenCalled();
+    expect(document.body.querySelectorAll('canvas')).toHaveLength(canvasCount);
+    expect(revoke).toHaveBeenCalledTimes(1);
+  });
+
   it('should resolve empty string and clean up when image fails to decode', async () => {
     const revokeObjectURL = jest.fn();
     const originalImage = window.Image;
