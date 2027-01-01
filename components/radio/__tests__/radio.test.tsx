@@ -235,4 +235,20 @@ describe('Radio', () => {
     expect(iconElement).toHaveStyle({ backgroundColor: customStyles.icon.backgroundColor });
     expect(labelElement).toHaveStyle({ backgroundColor: customStyles.label.backgroundColor });
   });
+
+  // https://github.com/ant-design/ant-design/issues/33859
+  it('should not transition the dot color when a checked radio is disabled', () => {
+    render(
+      <Radio checked disabled>
+        Radio
+      </Radio>,
+    );
+
+    const styleText = Array.from(document.querySelectorAll('style'))
+      .map((style) => style.innerHTML)
+      .join('');
+    const [, dotStyle] = styleText.match(/\.ant-radio-disabled::after\{([^}]*)\}/)!;
+
+    expect(dotStyle).toContain('transition-property:transform,opacity;');
+  });
 });

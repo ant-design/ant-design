@@ -348,6 +348,7 @@ const getRadioBasicStyle: GenerateStyle<RadioToken, CSSObject> = (token) => {
 
         '&::after': {
           backgroundColor: dotColorDisabled,
+          transitionProperty: 'transform, opacity',
         },
       },
 
