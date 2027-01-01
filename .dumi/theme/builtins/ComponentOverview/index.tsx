@@ -251,10 +251,6 @@ const Overview: React.FC = () => {
                       src = component.coverDark;
                     }
 
-                    // BorderBeam draws at z-index 1 inside the card,
-                    // so the ribbon needs a higher one to stay above the beam
-                    const ribbonStyles = isBorderBeam ? { indicator: { zIndex: 2 } } : undefined;
-
                     const cardContent = (
                       <Card
                         key={component.title}
@@ -306,7 +302,7 @@ const Overview: React.FC = () => {
 
                     if (isDeprecated) {
                       decoratedCardContent = (
-                        <Badge.Ribbon color="orange" styles={ribbonStyles} text={deprecatedText}>
+                        <Badge.Ribbon color="orange" text={deprecatedText}>
                           {decoratedCardContent}
                         </Badge.Ribbon>
                       );
@@ -314,7 +310,11 @@ const Overview: React.FC = () => {
 
                     if (isNewComponent) {
                       decoratedCardContent = (
-                        <Badge.Ribbon color="green" styles={ribbonStyles} text={component.tag}>
+                        <Badge.Ribbon
+                          color="green"
+                          text={component.tag}
+                          styles={isBorderBeam ? { indicator: { zIndex: 2 } } : undefined}
+                        >
                           {decoratedCardContent}
                         </Badge.Ribbon>
                       );
