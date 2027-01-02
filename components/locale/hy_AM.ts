@@ -22,6 +22,7 @@ const datePickerLocale: PickerLocale = {
     now: 'Հիմա',
     backToToday: 'Վերադառնալ այսօր',
     ok: 'Օկ',
+    next: 'Հաջորդ',
     clear: 'Մաքրել',
     week: 'Շաբաթ',
     month: 'Ամիս',

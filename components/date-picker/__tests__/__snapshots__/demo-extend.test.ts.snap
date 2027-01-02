@@ -23051,7 +23051,7 @@ exports[`renders components/date-picker/demo/disabled-date.tsx extend context co
                     type="button"
                   >
                     <span>
-                      OK
+                      Next
                     </span>
                   </button>
                 </div>
@@ -32735,7 +32735,7 @@ exports[`renders components/date-picker/demo/extra-footer.tsx extend context cor
                     type="button"
                   >
                     <span>
-                      OK
+                      Next
                     </span>
                   </button>
                 </div>
@@ -60764,7 +60764,7 @@ exports[`renders components/date-picker/demo/preset-ranges.tsx extend context co
                     type="button"
                   >
                     <span>
-                      OK
+                      Next
                     </span>
                   </button>
                 </div>
@@ -64846,7 +64846,7 @@ exports[`renders components/date-picker/demo/range-picker.tsx extend context cor
                     type="button"
                   >
                     <span>
-                      OK
+                      Next
                     </span>
                   </button>
                 </div>
@@ -102942,7 +102942,7 @@ exports[`renders components/date-picker/demo/time.tsx extend context correctly 1
                     type="button"
                   >
                     <span>
-                      OK
+                      Next
                     </span>
                   </button>
                 </div>

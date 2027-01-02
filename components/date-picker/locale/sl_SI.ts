@@ -19,6 +19,7 @@ const locale: PickerLocale = {
     now: 'Trenutno',
     backToToday: 'Nazaj na trenutni datum',
     ok: 'OK',
+    next: 'Naprej',
     clear: 'Počisti',
     week: 'Teden',
     month: 'Mesec',
