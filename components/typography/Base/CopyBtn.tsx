@@ -20,7 +20,7 @@ export interface CopyBtnProps extends Omit<CopyConfig, 'onCopy'> {
   style?: React.CSSProperties;
 }
 
-const CopyBtn: React.FC<CopyBtnProps> = (props) => {
+const CopyBtn = React.forwardRef<HTMLButtonElement, CopyBtnProps>((props, ref) => {
   const {
     prefixCls,
     copied,
@@ -45,6 +45,7 @@ const CopyBtn: React.FC<CopyBtnProps> = (props) => {
   return (
     <Tooltip title={copyTitle}>
       <button
+        ref={ref}
         type="button"
         className={clsx(`${prefixCls}-copy`, className, {
           [`${prefixCls}-copy-success`]: copied,
@@ -61,6 +62,6 @@ const CopyBtn: React.FC<CopyBtnProps> = (props) => {
       </button>
     </Tooltip>
   );
-};
+});
 
 export default CopyBtn;

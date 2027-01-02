@@ -357,6 +357,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   };
 
   const [ellipsisWidth, setEllipsisWidth] = React.useState(0);
+  const [editWidth, setEditWidth] = React.useState('');
+  const [copyWidth, setCopyWidth] = React.useState('');
   const [isHoveringOperations, setIsHoveringOperations] = useDelayState(false);
   const isHoveringTypographyRef = React.useRef(false);
 
@@ -478,8 +480,12 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     ) : null;
   };
 
+  // A new mounted icon may start with another size, e.g. by its own state or transition
+  const getActionStyle = (width: string, fixed?: boolean): React.CSSProperties | undefined =>
+    fixed && width ? { ...mergedStyles.action, width, transition: 'none' } : mergedStyles.action;
+
   // Edit
-  const renderEdit = () => {
+  const renderEdit = (fixed?: boolean) => {
     if (!enableEdit) {
       return;
     }
@@ -496,7 +502,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
           type="button"
           ref={editIconRef}
           className={clsx(`${prefixCls}-edit`, mergedClassNames.action)}
-          style={mergedStyles.action}
+          style={getActionStyle(editWidth, fixed)}
           onClick={onEditClick}
           aria-label={ariaLabel}
           tabIndex={tabIndex}
@@ -508,7 +514,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   };
 
   // Copy
-  const renderCopy = () => {
+  const renderCopy = (fixed?: boolean) => {
     if (!enableCopy) {
       return null;
     }
@@ -524,15 +530,15 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
         loading={copyLoading}
         iconOnly={!isReactRenderable(children)}
         className={mergedClassNames.action}
-        style={mergedStyles.action}
+        style={getActionStyle(copyWidth, fixed)}
       />
     );
   };
 
-  const renderOperations = (canEllipsis: boolean) => {
+  const renderOperations = (canEllipsis: boolean, fixed?: boolean) => {
     const expandNode = canEllipsis && renderExpand();
-    const editNode = renderEdit();
-    const copyNode = renderCopy();
+    const editNode = renderEdit(fixed);
+    const copyNode = renderCopy(fixed);
 
     if (!expandNode && !editNode && !copyNode) {
       return null;
@@ -554,8 +560,16 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
         }
       >
         {expandNode}
-        {editNode}
-        {copyNode}
+        {editNode && (
+          <ResizeObserver onResize={(_, button) => setEditWidth(getComputedStyle(button).width)}>
+            {editNode}
+          </ResizeObserver>
+        )}
+        {copyNode && (
+          <ResizeObserver onResize={(_, button) => setCopyWidth(getComputedStyle(button).width)}>
+            {copyNode}
+          </ResizeObserver>
+        )}
       </span>
     );
   };
@@ -633,22 +647,23 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
               onEllipsis={onJsEllipsis}
               expanded={expanded}
               measureDeps={[placement]}
+              operationSize={`${enableEdit && editWidth}|${enableCopy && copyWidth}`}
               miscDeps={[
                 copied,
                 expanded,
                 copyLoading,
-                enableEdit,
-                enableCopy,
+                editable,
+                copyable,
                 placement,
                 textLocale,
                 ...DECORATION_PROPS.map((key) => props[key as keyof BlockProps]),
               ]}
             >
-              {(node, canEllipsis) =>
+              {(node, canEllipsis, fixedOperations) =>
                 wrapperDecorations(
                   props,
                   <>
-                    {placement === 'start' ? renderOperations(canEllipsis) : null}
+                    {placement === 'start' ? renderOperations(canEllipsis, fixedOperations) : null}
                     {node.length > 0 && canEllipsis && !expanded && topAriaLabel ? (
                       <span key="show-content" aria-hidden>
                         {node}
@@ -657,7 +672,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
                       node
                     )}
                     {renderEllipsis(canEllipsis)}
-                    {placement === 'start' ? null : renderOperations(canEllipsis)}
+                    {placement === 'start' ? null : renderOperations(canEllipsis, fixedOperations)}
                   </>,
                 )
               }

@@ -917,4 +917,66 @@ describe('Typography.Ellipsis', () => {
     fireEvent.mouseLeave(typographyEl);
     fireEvent.mouseLeave(operationsWrapper!);
   });
+
+  describe('action resize', () => {
+    let iconWidths: string[] = [];
+
+    const Icon: React.FC<{ text: string }> = ({ text }) => {
+      const ref = React.useRef<HTMLSpanElement>(null);
+      React.useLayoutEffect(() => {
+        iconWidths.push(ref.current!.closest('button')!.style.width);
+      });
+      return <span ref={ref}>{text}</span>;
+    };
+
+    const resizeAction = async (button: Element) => {
+      iconWidths = [];
+      computeSpy.mockImplementationOnce(() => ({ width: '110px' }) as CSSStyleDeclaration);
+      triggerResize(button);
+      await waitFakeTimer();
+      expect(iconWidths).not.toHaveLength(0);
+    };
+
+    it.each(['copyable', 'editable'])(
+      'should update the cut when %s icon changes its size',
+      async (action) => {
+        const renderNode = (text: string) => (
+          <Base component="p" ellipsis {...{ [action]: { icon: <Icon text={text} /> } }}>
+            {fullStr}
+          </Base>
+        );
+        const { container, rerender } = render(renderNode('i'));
+        const paragraph = container.querySelector('p')!;
+        triggerResize(paragraph);
+        await waitFakeTimer();
+        expect(paragraph.textContent).toBe('Bamboo is Little...i');
+
+        rerender(renderNode('wide icon'));
+        await resizeAction(paragraph.querySelector('button')!);
+        expect(paragraph.textContent).toBe('Bamboo i...wide icon');
+        // The icon in a hidden copy may start with another size
+        expect(iconWidths.every((width) => width === '110px')).toBe(true);
+      },
+    );
+
+    it('should keep the focus on expand button', async () => {
+      const { container } = render(
+        <Base
+          component="p"
+          ellipsis={{ rows: 3, expandable: true }}
+          copyable={{ icon: <Icon text="i" /> }}
+        >
+          {fullStr}
+        </Base>,
+      );
+      const paragraph = container.querySelector('p')!;
+      triggerResize(paragraph);
+      await waitFakeTimer();
+
+      const expand = paragraph.querySelector<HTMLButtonElement>('.ant-typography-expand')!;
+      expand.focus();
+      await resizeAction(paragraph.querySelector('.ant-typography-copy')!);
+      expect(document.activeElement).toBe(expand);
+    });
+  });
 });

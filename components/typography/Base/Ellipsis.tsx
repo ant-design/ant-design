@@ -87,6 +87,8 @@ export interface EllipsisProps {
     cutChildren: React.ReactNode[],
     /** Tell current `text` is exceed the `rows` which can be ellipsis */
     canEllipsis: boolean,
+    /** Tell to render operations with their current size instead of their initial one */
+    fixedOperations?: boolean,
   ) => React.ReactNode;
   onEllipsis: (isEllipsis: boolean) => void;
   expanded: boolean;
@@ -95,6 +97,11 @@ export interface EllipsisProps {
    * e.g. operation placement change.
    */
   measureDeps: any[];
+  /**
+   * Mark for operation size update.
+   * e.g. copy icon changes to another one with different width.
+   */
+  operationSize: string;
   /**
    * Mark for misc update. Which will not affect ellipsis content length.
    * e.g. tooltip content update.
@@ -124,6 +131,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     rows,
     expanded,
     measureDeps,
+    operationSize,
     miscDeps,
     onEllipsis,
   } = props;
@@ -131,9 +139,16 @@ export default function EllipsisMeasure(props: EllipsisProps) {
   const nodeList = React.useMemo(() => toArray(text), [text]);
   const nodeLen = React.useMemo(() => getNodesLen(nodeList), [text]);
 
+  // Measure for the operation size only, which keeps the last content since it may hold the focus
+  const [operationOnly, setOperationOnly] = React.useState(false);
+  const contentRef = React.useRef<React.ReactNode>(null);
+
   // ========================= Full Content =========================
   // Used for measure only, which means it's always render as no need ellipsis
-  const fullContent = React.useMemo(() => children(nodeList, false), [text, ...measureDeps]);
+  const fullContent = React.useMemo(
+    () => children(nodeList, false, operationOnly),
+    [text, operationOnly, operationSize, ...measureDeps],
+  );
 
   // ========================= Cut Content ==========================
   const [ellipsisCutIndex, setEllipsisCutIndex] = React.useState<[number, number] | null>(null);
@@ -153,8 +168,16 @@ export default function EllipsisMeasure(props: EllipsisProps) {
     React.CSSProperties['whiteSpace'] | null
   >(null);
 
+  useLayoutEffect(() => {
+    if (needEllipsis !== STATUS_MEASURE_NONE) {
+      setOperationOnly(true);
+      setNeedEllipsis(STATUS_MEASURE_PREPARE);
+    }
+  }, [operationSize]);
+
   // Trigger start measure
   useLayoutEffect(() => {
+    setOperationOnly(false);
     if (enableMeasure && width && nodeLen) {
       setNeedEllipsis(STATUS_MEASURE_PREPARE);
     } else {
@@ -233,6 +256,9 @@ export default function EllipsisMeasure(props: EllipsisProps) {
       if ([STATUS_MEASURE_NO_NEED_ELLIPSIS, STATUS_MEASURE_NONE].includes(needEllipsis)) {
         return content;
       }
+      if (operationOnly) {
+        return contentRef.current;
+      }
       return (
         <span
           style={{
@@ -247,6 +273,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
 
     return children(expanded ? nodeList : sliceNodes(nodeList, ellipsisCutIndex[0]), canEllipsis);
   }, [expanded, needEllipsis, ellipsisCutIndex, nodeList, ...miscDeps]);
+  contentRef.current = finalContent;
 
   // ============================ Render ============================
   const measureStyle: React.CSSProperties = {
@@ -297,7 +324,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
             }}
             ref={symbolRowEllipsisRef}
           >
-            {children([], true)}
+            {children([], true, operationOnly)}
           </MeasureText>
         </>
       )}
@@ -313,7 +340,7 @@ export default function EllipsisMeasure(props: EllipsisProps) {
             }}
             ref={cutMidRef}
           >
-            {children(sliceNodes(nodeList, cutMidIndex), true)}
+            {children(sliceNodes(nodeList, cutMidIndex), true, operationOnly)}
           </MeasureText>
         )}
 
