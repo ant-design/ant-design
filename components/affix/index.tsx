@@ -1,5 +1,6 @@
 import React from 'react';
 import ResizeObserver from '@rc-component/resize-observer';
+import { useEvent } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import throttleByAnimationFrame from '../_util/throttleByAnimationFrame';
@@ -81,7 +82,7 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
   const [placeholderStyle, setPlaceholderStyle] = React.useState<React.CSSProperties>();
 
   const prevTargetRef = React.useRef<Window | HTMLElement | null>(null);
-  const prevListenerRef = React.useRef<EventListener>(null);
+  const prevListenerRef = React.useRef<ReturnType<typeof throttleByAnimationFrame>>(null);
 
   const placeholderNodeRef = React.useRef<HTMLDivElement>(null);
   const fixedNodeRef = React.useRef<HTMLDivElement>(null);
@@ -140,18 +141,19 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
     }
   };
 
-  const prepareMeasure = () => {
+  // A listener or a delayed frame can outlive the render that made it, so read the latest props.
+  const prepareMeasure = useEvent(() => {
     measure();
     if (process.env.NODE_ENV === 'test') {
       onTestUpdatePosition?.();
     }
-  };
+  });
 
   const updatePosition = throttleByAnimationFrame(() => {
     prepareMeasure();
   });
 
-  const lazyUpdatePosition = throttleByAnimationFrame(() => {
+  const lazyPrepareMeasure = useEvent(() => {
     // Check position change before measure to make Safari smooth
     if (affixStyle) {
       const targetNode = targetFunc();
@@ -174,7 +176,11 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
     prepareMeasure();
   });
 
-  const addListeners = () => {
+  const lazyUpdatePosition = throttleByAnimationFrame(() => {
+    lazyPrepareMeasure();
+  });
+
+  const addListeners = useEvent(() => {
     const listenerTarget = targetFunc();
     if (!listenerTarget) {
       return;
@@ -187,7 +193,7 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
     });
     prevTargetRef.current = listenerTarget;
     prevListenerRef.current = lazyUpdatePosition;
-  };
+  });
 
   const removeListeners = () => {
     const newTarget = targetFunc();
@@ -199,6 +205,8 @@ const Affix = React.forwardRef<AffixRef, InternalAffixProps>((props, ref) => {
     });
     updatePosition.cancel();
     lazyUpdatePosition.cancel();
+    // The mount timer may have added the listener of a later render.
+    prevListenerRef.current?.cancel();
   };
 
   React.useImperativeHandle(ref, () => ({ updatePosition }));
