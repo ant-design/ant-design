@@ -13,10 +13,14 @@ const Responsive: React.FC = () => {
           bottom: 17px;
           inset-inline-end: 30px;
           z-index: 1;
-          display: none;
+          display: block;
           width: 16px;
           height: 22px;
           cursor: pointer;
+
+          @media (min-width: 768px) {
+            display: none;
+          }
         }
 
         @media only screen and (max-width: ${token.screenLG}px) {
@@ -57,10 +61,6 @@ const Responsive: React.FC = () => {
 
           .toc {
             display: none;
-          }
-
-          .nav-phone-icon {
-            display: block;
           }
 
           .main {

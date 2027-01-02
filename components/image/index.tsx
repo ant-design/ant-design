@@ -1,6 +1,7 @@
 import * as React from 'react';
 import RcImage from '@rc-component/image';
 import type { ImageProps as RcImageProps } from '@rc-component/image';
+import { isReactRenderable } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { MaskType } from '../_util/hooks';
@@ -230,7 +231,7 @@ const Image: CompositionImage<ImageProps> = (props) => {
     },
     {
       popup: { _default: 'root' },
-      placeholder: {},
+      placeholder: { progress: {} },
     },
   );
 
@@ -246,7 +247,14 @@ const Image: CompositionImage<ImageProps> = (props) => {
     },
     {
       popup: { _default: 'root' },
-      placeholder: {},
+      placeholder: {
+        progress: {
+          root: {},
+          content: {},
+          rail: {},
+          indicator: {},
+        },
+      },
     },
   );
 
@@ -271,7 +279,7 @@ const Image: CompositionImage<ImageProps> = (props) => {
   // When placeholder is ReactNode (not progress config) and src is not provided,
   // render it as an overlay since rc-image would set status to 'error' when src is empty
   const placeholderNode = isPlaceholderConfig(placeholder) ? undefined : placeholder;
-  const shouldRenderPlaceholderOverlay = placeholderNode && !src;
+  const shouldRenderPlaceholderOverlay = isReactRenderable(placeholderNode) && !src;
 
   // Memoize the placeholder render function to avoid creating new function on each render
   const mergedProgressRender = shouldRenderPlaceholderOverlay
@@ -287,7 +295,7 @@ const Image: CompositionImage<ImageProps> = (props) => {
         render={mergedProgressRender}
         classNames={progressClassNames}
         styles={progressStyles}
-        rootClassName={clsx(mergedRootClassName, mergedClassName)}
+        rootClassName={clsx(mergedRootClassName, mergedClassName, mergedClassNames.root)}
         rootStyle={progressMergedStyles?.root}
         width={width}
         height={height}

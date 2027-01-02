@@ -181,6 +181,30 @@ describe('TimeLine', () => {
       errSpy.mockRestore();
     });
 
+    it.each<[NonNullable<TimelineProps['mode']>, string]>([
+      ['start', 'start'],
+      ['end', 'end'],
+      ['alternate', 'end'],
+    ])('legacy pending is placed by mode %s', (mode, placement) => {
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const { container } = renderFactory({ mode, pending: 'Little' });
+
+      expect(container.querySelector('li.ant-timeline-item:last-child')).toHaveClass(
+        `ant-timeline-item-placement-${placement}`,
+      );
+
+      errSpy.mockRestore();
+    });
+
+    it('legacy pendingDot={false} hides the loading icon', () => {
+      const errSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const { container } = renderFactory({ pending: 'Little', pendingDot: false });
+
+      expect(container.querySelector('.anticon-loading')).toBeFalsy();
+
+      errSpy.mockRestore();
+    });
+
     it("has no pending dot if without passing a truthy 'pending' prop", () => {
       const { queryByText } = render(
         <TimeLine pendingDot={<i>dot</i>} reverse>
@@ -202,6 +226,27 @@ describe('TimeLine', () => {
       ],
     });
     expect(container.querySelector('li.ant-timeline-item')).toHaveClass('ant-steps-item-process');
+  });
+
+  it.each([
+    ['null', null],
+    ['undefined', undefined],
+    ['false', false],
+  ])('skips %s in items', (_, emptyItem) => {
+    const items = [
+      { content: 'foo' },
+      emptyItem,
+      { content: 'bar' },
+    ] as unknown as TimelineProps['items'];
+
+    const { container } = renderFactory({ items, mode: 'alternate' });
+    const itemElements = container.querySelectorAll('.ant-timeline-item');
+
+    expect(itemElements).toHaveLength(2);
+    expect(itemElements[0]).toHaveTextContent('foo');
+    expect(itemElements[0]).toHaveClass('ant-timeline-item-placement-start');
+    expect(itemElements[1]).toHaveTextContent('bar');
+    expect(itemElements[1]).toHaveClass('ant-timeline-item-placement-end');
   });
 
   describe('the item rendering sequence is controlled by reverse', () => {

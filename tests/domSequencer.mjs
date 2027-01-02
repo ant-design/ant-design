@@ -3,18 +3,15 @@ import TestSequencer from '@jest/test-sequencer';
 
 // Keep estimates identical across runners. When shards drift, refresh the slow suites
 // from a successful run (in seconds, rounded), leaving the rest at two seconds:
-// gh run view 49287121428 --log | grep '^test-react-latest (dom,.* PASS ' |
+// gh run view 49721149536 --log | grep '^test-react-latest (dom,.* PASS ' |
 //   awk '{s = substr($(NF-1), 2) + 0; if (s >= 60) print s, $(NF-2)}' | sort -nr
 const durations = {
-  'components/locale/__tests__/index.test.tsx': 282,
-  'components/table/__tests__/demo-extend.test.ts': 271,
-  'components/table/__tests__/a11y.test.ts': 207,
-  'components/config-provider/__tests__/components.test.tsx': 192,
-  'components/_util/__tests__/useZIndex.test.tsx': 189,
-  'components/form/__tests__/a11y.test.ts': 185,
-  'components/form/__tests__/demo-extend.test.ts': 156,
-  'components/table/__tests__/Table.filter.test.tsx': 97,
-  'components/transfer/__tests__/demo-extend.test.ts': 69,
+  'components/locale/__tests__/index.test.tsx': 183,
+  'components/_util/__tests__/useZIndex.test.tsx': 148,
+  'components/config-provider/__tests__/components.test.tsx': 136,
+  'components/table/__tests__/a11y.test.ts': 130,
+  'components/form/__tests__/a11y.test.ts': 122,
+  'components/table/__tests__/Table.filter.test.tsx': 84,
 };
 
 export default class DomSequencer extends TestSequencer {

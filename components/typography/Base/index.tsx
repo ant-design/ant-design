@@ -117,9 +117,8 @@ export interface ShimmerConfig {
   duration?: number | [motionTime: number, waitTime: number];
 }
 
-export interface BlockProps<
-  C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements,
-> extends TypographyProps<C> {
+export interface BlockProps<C extends keyof JSX.IntrinsicElements = keyof JSX.IntrinsicElements>
+  extends TypographyProps<C> {
   /**
    * @since 6.4.0
    */
@@ -341,7 +340,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   }, [canUseCssEllipsis, mergedEnableEllipsis]);
 
   const tooltipProps = useTooltipProps(ellipsisConfig.tooltip, editConfig.text, children);
-  const needNativeEllipsisMeasure = cssEllipsis && !!tooltipProps.title;
+  const hasTooltipTitle = !!tooltipProps.title || tooltipProps.title === 0;
+  const needNativeEllipsisMeasure = cssEllipsis && hasTooltipTitle;
 
   const isMergedEllipsis =
     mergedEnableEllipsis &&
@@ -421,14 +421,25 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       return undefined;
     }
     return [editConfig.text, children, title, tooltipProps.title].find(isValidText);
-  }, [enableEllipsis, cssEllipsis, title, tooltipProps.title, isMergedEllipsis, editConfig.text]);
+  }, [
+    enableEllipsis,
+    cssEllipsis,
+    children,
+    title,
+    tooltipProps.title,
+    isMergedEllipsis,
+    editConfig.text,
+  ]);
 
   // =========================== Render ===========================
   // >>>>>>>>>>> Editing input
   if (editing) {
+    const childList = toArray(children);
+    const childrenText = childList.every(isValidText) ? childList.join('') : '';
+
     return (
       <Editable
-        value={editConfig.text ?? (typeof children === 'string' ? children : '')}
+        value={editConfig.text ?? childrenText}
         onSave={onEditChange}
         onCancel={onEditCancel}
         onEnd={editConfig.onEnd}
@@ -476,7 +487,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
     const { icon, tooltip, tabIndex } = editConfig;
 
     const editTitle = toArray(tooltip)[0] || textLocale?.edit;
-    const ariaLabel = typeof editTitle === 'string' ? editTitle : '';
+    const localeEdit = typeof textLocale?.edit === 'string' ? textLocale.edit : '';
+    const ariaLabel = typeof editTitle === 'string' ? editTitle : localeEdit;
 
     return triggerType.includes('icon') ? (
       <Tooltip key="edit" title={tooltip === false ? '' : editTitle}>
@@ -562,7 +574,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       {(resizeRef: React.RefObject<HTMLElement>) => (
         <EllipsisTooltip
           tooltipProps={tooltipProps}
-          enableEllipsis={mergedEnableEllipsis}
+          enableEllipsis={mergedEnableEllipsis && hasTooltipTitle}
           isEllipsis={isMergedEllipsis}
           disabled={isHoveringOperations}
         >

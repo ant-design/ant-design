@@ -18,7 +18,7 @@ const EllipsisTooltip: React.FC<EllipsisTooltipProps> = ({
   children,
   tooltipProps,
 }) => {
-  if (!tooltipProps?.title || !enableEllipsis) {
+  if (!enableEllipsis) {
     return children;
   }
 

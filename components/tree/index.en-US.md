@@ -108,7 +108,9 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default |
 | --- | --- | --- | --- |
+| blockNode | Whether treeNode fill remaining horizontal space | boolean | true |
 | expandAction | Directory opening logic, options: false \| `click` \| `doubleClick` | string \| boolean | `click` |
+| showIcon | Controls whether to display the `icon` node. Folder and file icons are used when `icon` is not set | boolean | true |
 
 ## Note
 

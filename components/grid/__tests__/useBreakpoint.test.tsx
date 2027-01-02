@@ -41,6 +41,29 @@ describe('useBreakpoint', () => {
     });
   };
 
+  it('only observes breakpoints while a Row uses responsive props', () => {
+    const { container, rerender } = render(<Row align="middle" gutter={[8, 16]} />);
+    expect(window.matchMedia).not.toHaveBeenCalled();
+
+    rerender(<Row gutter={[8, { xs: 12, md: 24 }]} />);
+    const row = container.firstElementChild;
+    expect(row).toHaveStyle({ rowGap: '12px' });
+
+    rerender(<Row />);
+    const md = mediaQueries.get('(min-width: 768px)')!;
+    expect(md.removeEventListener).toHaveBeenCalledTimes(
+      jest.mocked(md.addEventListener).mock.calls.length,
+    );
+
+    changeMedia('(min-width: 768px)', true);
+    let initialClassName: string | undefined;
+    const onMount = (node: HTMLDivElement | null) => {
+      initialClassName ??= node?.className;
+    };
+    rerender(<Row ref={onMount} justify={{ md: 'end' }} />);
+    expect(initialClassName).toContain('ant-row-end');
+  });
+
   it('provides client breakpoints on the first commit', () => {
     const committed = jest.fn();
     const Demo: React.FC = () => {

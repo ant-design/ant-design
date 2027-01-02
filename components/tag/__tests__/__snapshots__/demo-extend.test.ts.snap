@@ -965,7 +965,8 @@ exports[`renders components/tag/demo/disabled.tsx extend context correctly 1`] =
       class="ant-tag ant-tag-filled ant-tag-disabled css-var-test-id"
     >
       <a
-        href="https://ant.design"
+        aria-disabled="true"
+        tabindex="-1"
       >
         Link Tag
       </a>

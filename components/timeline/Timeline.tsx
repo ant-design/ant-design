@@ -243,7 +243,7 @@ const Timeline: CompoundedComponent = (props) => {
     warning.deprecated(mode !== 'left' && mode !== 'right', 'mode=left|right', 'mode=start|end');
 
     // Item Props
-    const warnItems = items || [];
+    const warnItems = (items || []).filter(Boolean);
 
     (
       [

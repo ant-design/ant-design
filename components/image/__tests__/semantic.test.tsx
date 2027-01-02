@@ -249,4 +249,94 @@ describe('Image.Semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-image-progress-wrapper'));
   });
+
+  it('should apply classNames and styles when rendering progress or placeholder overlay', () => {
+    const { container, rerender } = render(
+      <ConfigProvider
+        image={{
+          classNames: {
+            root: 'ctx-root',
+            placeholder: {
+              progress: {
+                root: 'ctx-progress-root',
+                rail: 'ctx-progress-rail',
+              },
+            },
+          },
+          styles: {
+            placeholder: {
+              progress: {
+                rail: { backgroundColor: 'rgb(10, 20, 30)', padding: '4px' },
+              },
+            },
+          },
+        }}
+      >
+        <Image
+          alt={alt}
+          src={src}
+          placeholder={{ progress: { percent: 50 } }}
+          classNames={{
+            root: 'custom-root',
+            placeholder: {
+              progress: {
+                root: 'progress-root',
+                content: 'progress-content',
+                rail: 'progress-rail',
+                indicator: 'progress-indicator',
+              },
+            },
+          }}
+          styles={{
+            placeholder: {
+              progress: {
+                rail: { color: 'rgb(70, 80, 90)' },
+                indicator: { color: 'rgb(40, 50, 60)' },
+              },
+            },
+          }}
+        />
+      </ConfigProvider>,
+    );
+
+    const progressWrapper = container.querySelector('.ant-image-progress-wrapper');
+    expect(progressWrapper).toHaveClass(
+      'ctx-root',
+      'custom-root',
+      'ctx-progress-root',
+      'progress-root',
+    );
+    const progressContent = container.querySelector('.ant-image-progress-content');
+    expect(progressContent).toHaveClass('progress-content');
+    expect(progressContent).not.toHaveAttribute('style');
+    expect(container.querySelector('.ant-image-progress-rail')).toHaveClass(
+      'ctx-progress-rail',
+      'progress-rail',
+    );
+    expect(container.querySelector('.ant-image-progress-rail')).toHaveStyle({
+      backgroundColor: 'rgb(10, 20, 30)',
+      padding: '4px',
+      color: 'rgb(70, 80, 90)',
+    });
+    expect(container.querySelector('.ant-image-progress-indicator')).toHaveClass(
+      'progress-indicator',
+    );
+    expect(container.querySelector('.ant-image-progress-indicator')).toHaveStyle({
+      color: 'rgb(40, 50, 60)',
+    });
+
+    rerender(
+      <Image
+        alt={alt}
+        placeholder={<span>Loading</span>}
+        classNames={(info) => ({
+          root: info.props.alt ? 'fn-placeholder-root' : 'fn-fallback-root',
+        })}
+      />,
+    );
+
+    expect(container.querySelector('.ant-image-progress-wrapper')).toHaveClass(
+      'fn-placeholder-root',
+    );
+  });
 });

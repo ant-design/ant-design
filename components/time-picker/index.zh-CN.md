@@ -123,10 +123,11 @@ type DisabledTime = (now: Dayjs) => {
 
 ## 方法 {#methods}
 
-| 名称    | 描述     | 版本 |
-| ------- | -------- | ---- |
-| blur()  | 移除焦点 |      |
-| focus() | 获取焦点 |      |
+| 名称          | 描述                        | 版本   |
+| ------------- | --------------------------- | ------ |
+| blur()        | 移除焦点                    |        |
+| focus()       | 获取焦点                    |        |
+| nativeElement | 返回 TimePicker 的 DOM 节点 | 5.14.0 |
 
 ### RangePicker
 
@@ -142,11 +143,17 @@ type DisabledTime = (now: Dayjs) => {
 ```typescript
 type RangeDisabledTime = (
   now: Dayjs,
-  type = 'start' | 'end',
+  range: 'start' | 'end',
+  info: { from?: Dayjs },
 ) => {
   disabledHours?: () => number[];
   disabledMinutes?: (selectedHour: number) => number[];
   disabledSeconds?: (selectedHour: number, selectedMinute: number) => number[];
+  disabledMilliseconds?: (
+    selectedHour: number,
+    selectedMinute: number,
+    selectedSecond: number,
+  ) => number[];
 };
 ```
 

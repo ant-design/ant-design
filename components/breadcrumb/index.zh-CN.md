@@ -42,17 +42,19 @@ demo:
 | items | 路由栈信息（>=5.3.0 推荐使用，旧版请使用 `Breadcrumb.Item` 子组件方式） | [ItemType\[\]](#itemtype) | - | 5.3.0 | × |
 | itemRender | 自定义链接函数，和 react-router 配合使用，详见[示例](#use-with-browserhistory) | (route, params, routes, paths) => ReactNode | - |  | × |
 | params | 路由的参数 | object | - |  | × |
+| ~~routes~~ | 路由栈信息。请使用 `items` | [ItemType\[\]](#itemtype) | - |  | × |
 | separator | 分隔符自定义 | ReactNode | `/` |  | 6.0.0 |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |
 
 ### ItemType
 
-> type ItemType = Omit<[RouteItemType](#routeitemtype), 'title' | 'path'> | [SeparatorType](#separatortype)
+> type ItemType = [RouteItemType](#routeitemtype) | [SeparatorType](#separatortype)
 
 ### RouteItemType
 
 | 参数 | 说明 | 类型 | 默认值 | 版本 |
 | --- | --- | --- | --- | --- |
+| ~~breadcrumbName~~ | 路由项名称。请使用 `title` | string | - |  |
 | className | 自定义类名 | string | - |  |
 | dropdownProps | 弹出下拉菜单的自定义配置 | [Dropdown](/components/dropdown) | - |  |
 | href | 链接的目的地，不能和 `path` 共用 | string | - |  |

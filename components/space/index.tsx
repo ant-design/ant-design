@@ -147,7 +147,7 @@ const InternalSpace = React.forwardRef<HTMLDivElement, SpaceProps>((props, ref) 
 
   // Calculate latest one
   const renderedItems = childNodes.map<React.ReactNode>((child, i) => {
-    const key = child?.key || `${itemClassName}-${i}`;
+    const key = child?.key || `${prefixCls}-item-${i}`;
     return (
       <Item
         prefix={prefixCls}

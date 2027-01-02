@@ -34,12 +34,12 @@ description: 这里汇总了与 Ant Design 相关的所有资源。
 - Kitchen
   - https://gw.alipayobjects.com/zos/basement_prod/d475d063-2754-4442-b9db-5d164e06acc9.svg
   - Sketch 工具集
-  - http://kitchen.alipay.com
+  - https://kitchen.alipay.com
   - 官方
 - Ant Design Landing
   - https://gw.alipayobjects.com/zos/basement_prod/b443f4be-5116-49b7-873f-a7c8502b8f0e.svg
-  - 首页模板集
-  - https://landing.ant.design/docs/download-cn
+  - 首页模板集源码仓库
+  - https://github.com/ant-design/ant-design-landing
   - 官方
 - AntUIKit
   - https://www.antuikit.com/antuikit.svg

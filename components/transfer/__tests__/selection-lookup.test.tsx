@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { KeyWiseTransferItem } from '..';
+import Transfer from '..';
 import { fireEvent, render } from '../../../tests/utils';
 import Section from '../Section';
 import type { TransferListProps } from '../Section';
@@ -18,8 +19,9 @@ it.each([false, { pageSize: 10 }])(
     const count = 600;
     const dataSource = Array.from({ length: count }, (_, i) => ({ key: `item-${i}` }));
     let reads = 0;
-    const checkedKeys = new Proxy(
-      dataSource.map((item) => item.key),
+    // Keep the first movable item near the end so the action button must scan the list.
+    const selectedKeys = new Proxy(
+      dataSource.slice(400).map((item) => item.key),
       {
         get(target, property, receiver) {
           if (typeof property === 'string' && /^\d+$/.test(property)) {
@@ -30,19 +32,15 @@ it.each([false, { pageSize: 10 }])(
       },
     );
     const { container } = render(
-      <Section
-        {...baseProps}
-        dataSource={dataSource}
-        checkedKeys={checkedKeys}
-        pagination={pagination}
-      />,
+      <Transfer dataSource={dataSource} selectedKeys={selectedKeys} pagination={pagination} />,
     );
     expect(container.querySelectorAll('.ant-transfer-list-content-item')).toHaveLength(
       pagination ? 10 : count,
     );
     expect(container.querySelector('.ant-transfer-list-header-selected')).toHaveTextContent(
-      '600/600',
+      '200/600',
     );
+    expect(container.querySelector('.ant-transfer-actions button')).toBeEnabled();
     // Allow StrictMode and bounded re-renders without relying on execution time.
     expect(reads).toBeLessThan(count * 20);
   },

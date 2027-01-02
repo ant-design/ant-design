@@ -129,10 +129,12 @@ Supports global configuration through `ConfigProvider.treeSelect.allowClear` (6.
 
 ### Tree Methods
 
-| Name    | Description  | Version |
-| ------- | ------------ | ------- |
-| blur()  | Remove focus |         |
-| focus() | Get focus    |         |
+| Name | Description | Version |
+| --- | --- | --- |
+| blur() | Remove focus |  |
+| focus() | Get focus |  |
+| scrollTo() | Scroll to the given pixel position (`scrollTo(120)`) or to the tree node with the given key (`scrollTo({ key: 'xxx', align: 'top' })`) while the popup is open and tree nodes are rendered; without arguments it only makes the scrollbar visible; the call throws on an empty list (including an empty filter result) |  |
+| nativeElement | Returns the DOM node of the TreeSelect | 5.17.3 |
 
 ### TreeNode props
 
