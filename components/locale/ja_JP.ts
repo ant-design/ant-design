@@ -46,9 +46,9 @@ const localeValues: Locale = {
     cancelSort: 'ソートをキャンセル',
   },
   Tour: {
-    Next: '次',
-    Previous: '前の',
-    Finish: '仕上げる',
+    Next: '次へ',
+    Previous: '前へ',
+    Finish: '完了',
   },
   Modal: {
     okText: 'OK',
@@ -81,7 +81,7 @@ const localeValues: Locale = {
     removeFile: 'ファイルを削除',
     uploadError: 'アップロードエラー',
     previewFile: 'ファイルをプレビュー',
-    downloadFile: 'ダウンロードファイル',
+    downloadFile: 'ファイルをダウンロード',
   },
   Empty: {
     description: 'データがありません',
@@ -156,7 +156,7 @@ const localeValues: Locale = {
     scanned: 'スキャン済み',
   },
   ColorPicker: {
-    presetEmpty: '空の',
+    presetEmpty: 'なし',
     transparent: '透明',
     singleColor: '単色',
     gradientColor: 'グラデーション',
