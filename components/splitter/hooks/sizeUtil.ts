@@ -9,8 +9,11 @@ function fitPtgSizes(sizes: number[], minSizes: SizeUnit[], maxSizes: SizeUnit[]
   const totalMin = mergedMinSizes.reduce((sum, size) => sum + size, 0);
   const totalMax = mergedMaxSizes.reduce((sum, size) => sum + size, 0);
 
+  // Allow for rounding when summing normalized size limits.
+  const epsilon = Number.EPSILON * sizes.length;
+
   // Keep the normalized proportions when the limits cannot fit the container.
-  if (invalidLimits || totalMin > 1 || totalMax < 1) {
+  if (invalidLimits || totalMin > 1 + epsilon || totalMax < 1 - epsilon) {
     return sizes;
   }
 
@@ -19,7 +22,7 @@ function fitPtgSizes(sizes: number[], minSizes: SizeUnit[], maxSizes: SizeUnit[]
   );
   const total = result.reduce((sum, size) => sum + size, 0);
 
-  if (total === 1) {
+  if (Math.abs(total - 1) <= epsilon) {
     return result;
   }
 
@@ -30,13 +33,20 @@ function fitPtgSizes(sizes: number[], minSizes: SizeUnit[], maxSizes: SizeUnit[]
   const totalSpace = spaces.reduce((sum, space) => sum + space, 0);
   const rest = 1 - total;
 
-  return result.map((size, index) => size + rest * (spaces[index] / totalSpace));
+  // Redistribution can cross a limit by a rounding error.
+  return result.map((size, index) =>
+    Math.min(
+      mergedMaxSizes[index],
+      Math.max(mergedMinSizes[index], size + rest * (spaces[index] / totalSpace)),
+    ),
+  );
 }
 
 export function autoPtgSizes(
   ptgSizes: SizeUnit[],
   minPtgSizes: SizeUnit[],
   maxPtgSizes: SizeUnit[],
+  fitPercentSizes = false,
 ): number[] {
   // Static current data
   let currentTotalPtg = 0;
@@ -52,8 +62,14 @@ export function autoPtgSizes(
   const restPtg = 1 - currentTotalPtg;
   const undefinedCount = undefinedIndexes.length;
 
-  // If all sizes are defined but don't sum to 1, scale them.
-  if (ptgSizes.length && !undefinedIndexes.length && currentTotalPtg !== 1) {
+  if (ptgSizes.length && !undefinedCount) {
+    // Keep the pixel sizes from a drag or collapse when they fill the container,
+    // even if conversion to percentages introduces rounding errors.
+    // Explicit percentage sizes still need to be fitted to pixel limits.
+    if (!fitPercentSizes && Math.abs(restPtg) <= Number.EPSILON * ptgSizes.length) {
+      return [...ptgSizes] as number[];
+    }
+
     // Handle the case when all sizes are 0
     if (currentTotalPtg === 0) {
       const avg = 1 / ptgSizes.length;

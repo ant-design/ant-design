@@ -148,16 +148,27 @@ export default function useResize(
       const targetCacheCollapsedSize = cacheCollapsedSizeRef.current[index];
       const currentCacheCollapsedSize = totalSize - targetCacheCollapsedSize;
 
+      // Percentage-to-pixel conversion and subtraction can round a valid cached
+      // size past its limit. Use the same scale of tolerance as the size fitter.
+      const epsilon = Number.EPSILON * items.length * mergedContainerSize;
       const shouldUseCache =
         targetCacheCollapsedSize &&
-        targetCacheCollapsedSize <= targetSizeMax &&
-        targetCacheCollapsedSize >= targetSizeMin &&
-        currentCacheCollapsedSize <= currentSizeMax &&
-        currentCacheCollapsedSize >= currentSizeMin;
+        targetSizeMin <= targetSizeMax &&
+        currentSizeMin <= currentSizeMax &&
+        targetCacheCollapsedSize <= targetSizeMax + epsilon &&
+        targetCacheCollapsedSize >= targetSizeMin - epsilon &&
+        currentCacheCollapsedSize <= currentSizeMax + epsilon &&
+        currentCacheCollapsedSize >= currentSizeMin - epsilon;
 
       if (shouldUseCache) {
-        currentSizes[targetIndex] = targetCacheCollapsedSize;
-        currentSizes[currentIndex] = currentCacheCollapsedSize;
+        currentSizes[targetIndex] = Math.min(
+          targetSizeMax,
+          Math.max(targetSizeMin, targetCacheCollapsedSize),
+        );
+        currentSizes[currentIndex] = Math.min(
+          currentSizeMax,
+          Math.max(currentSizeMin, totalSize - currentSizes[targetIndex]),
+        );
       } else {
         currentSizes[currentIndex] -= halfOffset;
         currentSizes[targetIndex] += halfOffset;
