@@ -228,7 +228,7 @@ const columns = [
 | minWidth | 最小列宽度，只在 `tableLayout="auto"` 时有效 | number | - | 5.21.0 |
 | hidden | 隐藏列 | boolean | false | 5.13.0 |
 | onCell | 设置单元格属性 | function(record, rowIndex) | - |  |
-| onFilter | 本地模式下，确定筛选的运行函数 | function | - |  |
+| onFilter | 本地筛选时，判断当前行是否匹配单个筛选值。同一列选中多个值时，匹配其中任意一个即可通过该列的筛选 | function(value, record) => boolean | - |  |
 | onHeaderCell | 设置头部单元格属性 | function(column) | - |  |
 
 ### ColumnGroup
