@@ -1,6 +1,7 @@
+import { setImmediate } from 'timers';
 import React from 'react';
 
-import type { UploadFile, UploadProps } from '..';
+import type { RcFile, UploadFile, UploadProps } from '..';
 import Upload from '..';
 import { act, fireEvent, render, waitFakeTimer, waitFor } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
@@ -11,6 +12,8 @@ import UploadList from '../UploadList';
 import { previewImage } from '../utils';
 import { setup, teardown } from './mock';
 import { errorRequest, successRequest } from './requests';
+
+const nextNodeTurn = setImmediate;
 
 const fileList: UploadProps['fileList'] = [
   {
@@ -1308,6 +1311,33 @@ describe('Upload List', () => {
   });
 
   describe('customize previewFile support', () => {
+    it('keeps the fallback when previewFile rejects and still shows other thumbnails', async () => {
+      const files: UploadFile[] = ['bad.png', 'good.png'].map((name) => ({
+        uid: name,
+        name,
+        originFileObj: new File([], name) as RcFile,
+      }));
+      const previewFile = jest.fn((file: File | Blob) =>
+        file === files[0].originFileObj
+          ? Promise.reject(new Error('Preview failed'))
+          : Promise.resolve('good.png'),
+      );
+
+      const { container } = render(
+        <Upload listType="picture" fileList={files} previewFile={previewFile} />,
+      );
+
+      // Allow Node to report an unhandled rejection while this test is active.
+      await act(async () => {
+        await new Promise<void>((resolve) => nextNodeTurn(() => resolve()));
+      });
+
+      const thumbnails = container.querySelectorAll('.ant-upload-list-item-thumbnail');
+      expect(thumbnails[0].querySelector('img')).toBeNull();
+      expect(thumbnails[1].querySelector('img')?.getAttribute('src')).toBe('good.png');
+      expect(previewFile).toHaveBeenCalledTimes(2);
+    });
+
     function test(name: string, renderInstance: () => File | Blob) {
       it(name, async () => {
         const mockThumbnail = 'mock-image';

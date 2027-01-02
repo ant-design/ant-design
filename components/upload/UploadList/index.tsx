@@ -72,11 +72,15 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
         return;
       }
       file.thumbUrl = '';
-      previewFile?.(file.originFileObj as File).then((previewDataUrl: string) => {
-        // Need append '' to avoid dead loop
-        file.thumbUrl = previewDataUrl || '';
-        forceUpdate();
-      });
+      previewFile?.(file.originFileObj as File).then(
+        (previewDataUrl) => {
+          // Need append '' to avoid dead loop
+          file.thumbUrl = previewDataUrl || '';
+          forceUpdate();
+        },
+        // Keep the empty thumbnail on failure so the effect won't retry the same file.
+        () => undefined,
+      );
     });
   }, [listType, items, previewFile]);
 
