@@ -1,4 +1,4 @@
-name: 👁️ Visual Regression Persist
+name: 👁️ Visual Regression Persist Start
 
 on:
   push:
@@ -11,13 +11,12 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   test-image:
     name: test image
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -41,42 +40,20 @@ jobs:
           if-no-files-found: error
 
   # Auto-merge dispatches with GITHUB_TOKEN, which suppresses a downstream workflow_run.
-  persist-image-snapshots:
-    name: persist image-snapshots
+  dispatch-finish:
     needs: test-image
     if: github.repository == 'ant-design/ant-design'
+    permissions:
+      actions: write
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: refs/heads/${{ github.event.repository.default_branch }}
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 26
-      - name: Install OSS client
-        run: npm install --prefix "$RUNNER_TEMP/oss" --no-save --ignore-scripts ali-oss@6.23.0
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: image-snapshots
-          path: snapshots
-      # Actions expressions compare strings case-insensitively.
-      - name: Check target branch
-        id: branch
+      - name: Dispatch Persist Finish on the default branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if [[ "$GITHUB_REF" =~ ^refs/heads/(master|feature|next)$ ]]; then
-            echo "trusted=true" >> "$GITHUB_OUTPUT"
+            gh workflow run visual-regression-persist-finish.yml \
+              --repo "$GITHUB_REPOSITORY" --ref "$DEFAULT_BRANCH" -f run_id="$GITHUB_RUN_ID"
           fi
-      - name: Persist image snapshots to OSS
-        if: steps.branch.outputs.trusted == 'true'
-        working-directory: snapshots
-        env:
-          NODE_PATH: ${{ runner.temp }}/oss/node_modules
-          ALI_OSS_AK_ID: ${{ secrets.ALI_OSS_AK_ID }}
-          ALI_OSS_AK_SECRET: ${{ secrets.ALI_OSS_AK_SECRET }}
-        run: |
-          node ../scripts/visual-regression/upload.ts imageSnapshots.tar.gz --ref="$GITHUB_SHA"
-          echo "$GITHUB_SHA" > visual-regression-ref.txt
-          node ../scripts/visual-regression/upload.ts visual-regression-ref.txt --ref="$GITHUB_REF_NAME"
