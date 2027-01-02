@@ -200,6 +200,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
     }
 
     const objectFileList = filteredFileInfoList.map((info) => file2Obj(info.file as RcFile));
+    props.onSelectFiles?.(objectFileList.map(({ originFileObj }) => originFileObj));
 
     // Concat new files with prev files
     let newFileList = [...mergedFileList];
@@ -406,6 +407,7 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
 
   delete rcUploadProps.className;
   delete rcUploadProps.onFocus;
+  delete rcUploadProps.onSelectFiles;
   delete rcUploadProps.style;
 
   // Remove id to avoid open by label when trigger is hidden

@@ -83,6 +83,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | onFocus | Called when focus enters the Upload component | (event: React.FocusEvent&lt;HTMLSpanElement>) => void | - | 6.7.0 | - |
 | onPreview | A callback function, will be executed when the file link or preview icon is clicked | function(file) | - |  | - |
 | onRemove | A callback function, will be executed when removing file button is clicked, remove event will be prevented when the return value is false or a Promise which resolve(false) or reject | function(file): boolean \| Promise | - |  | - |
+| onSelectFiles | Called once after `beforeUpload` with the original files from this selection, before `maxCount` limits the list. Includes files stopped with `false` and excludes `Upload.LIST_IGNORE`. Skipped if all files are ignored | (files: RcFile[]) => void | - | 6.8.0 | - |
 
 ## Ref
 
@@ -199,6 +200,8 @@ Please set property `url` of each item in `fileList` to control the content of t
 ### How to use `customRequest`? {#faq-custom-request}
 
 See <https://github.com/react-component/upload#customrequest>.
+
+`customRequest` runs once per file. To send a whole selection in one request, set `beforeUpload={() => false}` and send the files together in `onSelectFiles`.
 
 ### Why will the `fileList` that's in control not trigger `onChange` `status` update when the file is not in the list? {#faq-filelist-controlled-status}
 

@@ -84,6 +84,7 @@ demo:
 | onFocus | 焦点进入 Upload 组件时的回调 | (event: React.FocusEvent&lt;HTMLSpanElement>) => void | - | 6.7.0 | - |
 | onPreview | 点击文件链接或预览图标时的回调 | function(file) | - |  | - |
 | onRemove | 点击移除文件时的回调，返回值为 false 时不移除。支持返回一个 Promise 对象，Promise 对象 resolve(false) 或 reject 时不移除 | function(file): boolean \| Promise | - |  | - |
+| onSelectFiles | `beforeUpload` 处理完成后触发一次，返回本次选择的原始文件，不受 `maxCount` 限制。包含返回 `false` 的文件，排除返回 `Upload.LIST_IGNORE` 的文件。全部忽略时不触发 | (files: RcFile[]) => void | - | 6.8.0 | - |
 
 ## Ref
 
@@ -199,6 +200,8 @@ demo:
 ### `customRequest` 怎么使用？ {#faq-custom-request}
 
 请参考 <https://github.com/react-component/upload#customrequest>。
+
+`customRequest` 会为每个文件分别发起请求。如需在一次请求中上传本次选择的所有文件，可设置 `beforeUpload={() => false}`，在 `onSelectFiles` 中统一提交。
 
 ### 为何 `fileList` 受控时，上传不在列表中的文件不会触发 `onChange` 后续的 `status` 更新事件？ {#faq-filelist-controlled-status}
 
