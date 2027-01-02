@@ -167,7 +167,9 @@ const genCardStyle: GenerateStyle<TabsToken, CSSObject> = (token) => {
           padding: tabsCardPadding,
           background: cardBg,
           border: `${unit(token.lineWidth)} ${token.lineType} ${colorBorderSecondary}`,
-          transition: `all ${token.motionDurationSlow} ${token.motionEaseInOut}`,
+          transition: ['color', 'background-color', 'border-color']
+            .map((prop) => `${prop} ${token.motionDurationSlow} ${token.motionEaseInOut}`)
+            .join(', '),
         },
 
         [`${componentCls}-tab-active`]: {
@@ -922,10 +924,28 @@ const genRtlStyle: GenerateStyle<TabsToken, CSSObject> = (token) => {
         },
       },
 
+      [`&${componentCls}-left, &${componentCls}-right`]: {
+        [`> ${componentCls}-nav, > div > ${componentCls}-nav`]: {
+          [`> ${componentCls}-nav-wrap > ${componentCls}-nav-list > ${componentCls}-tab:first-child`]:
+            {
+              margin: 0,
+            },
+        },
+      },
+
       // ====================== Card ======================
       [`&${componentCls}-card${componentCls}-top, &${componentCls}-card${componentCls}-bottom`]: {
         [`> ${componentCls}-nav, > div > ${componentCls}-nav`]: {
           [`${componentCls}-tab + ${componentCls}-tab`]: {
+            marginRight: {
+              _skip_check_: true,
+              value: cardGutter,
+            },
+            marginLeft: { _skip_check_: true, value: 0 },
+          },
+
+          [`> ${componentCls}-nav-wrap > ${componentCls}-nav-list > ${componentCls}-nav-add,
+            > ${componentCls}-nav-operations > ${componentCls}-nav-add`]: {
             marginRight: {
               _skip_check_: true,
               value: cardGutter,

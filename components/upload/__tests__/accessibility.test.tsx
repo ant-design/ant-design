@@ -2,7 +2,7 @@ import React from 'react';
 
 import type { UploadProps } from '..';
 import Upload from '..';
-import { render, screen } from '../../../tests/utils';
+import { fireEvent, render, screen } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import zhTW from '../../locale/zh_TW';
 
@@ -16,6 +16,24 @@ const fileList: UploadProps['fileList'] = [
 ];
 
 describe('Upload accessibility', () => {
+  it.each<[string, Pick<UploadProps, 'type' | 'listType'>]>([
+    ['select', {}],
+    ['drag', { type: 'drag' }],
+    ['picture-card', { listType: 'picture-card' }],
+  ])('forwards focus events from the %s layout', (_, uploadProps) => {
+    const onFocus = jest.fn();
+
+    render(
+      <Upload {...uploadProps} onFocus={onFocus}>
+        <button type="button">Upload trigger</button>
+      </Upload>,
+    );
+
+    fireEvent.focus(screen.getByRole('button', { name: 'Upload trigger' }));
+
+    expect(onFocus).toHaveBeenCalledTimes(1);
+  });
+
   it('does not make a file without a preview focusable', () => {
     render(
       <Upload
@@ -27,6 +45,25 @@ describe('Upload accessibility', () => {
     const fileName = screen.getByText('report.txt');
     expect(fileName).not.toHaveAttribute('role');
     expect(fileName).not.toHaveAttribute('tabindex');
+  });
+
+  it.each(['Enter', ' '])('previews a file only once while holding %s', (key) => {
+    const onPreview = jest.fn();
+    render(
+      <Upload
+        defaultFileList={[{ uid: 'report', name: 'report.txt', status: 'done' }]}
+        onPreview={onPreview}
+      />,
+    );
+
+    const fileName = screen.getByRole('button', { name: 'report.txt' });
+    fireEvent.keyDown(fileName, { key });
+    expect(fireEvent.keyDown(fileName, { key, repeat: true })).toBe(false);
+    expect(onPreview).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyUp(fileName, { key });
+    fireEvent.keyDown(fileName, { key });
+    expect(onPreview).toHaveBeenCalledTimes(2);
   });
 
   it('uses the merged locale for default file actions', () => {

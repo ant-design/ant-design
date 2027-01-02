@@ -58,6 +58,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*g9vUQq2nkpEAAA
 | ~~operationStyle~~ | 操作栏的自定义样式，使用 `styles.actions` 代替 | CSSProperties | - |  | × |
 | pagination | 使用分页样式，自定义渲染列表下无效 | boolean \| { pageSize: number, simple: boolean, showSizeChanger?: boolean, showLessItems?: boolean } | false | 4.3.0 | × |
 | render | 每行数据渲染函数，该函数的入参为 `dataSource` 中的项，返回值为 ReactElement。或者返回一个普通对象，其中 `label` 字段为 ReactElement，`value` 字段为 title | (record) => ReactNode | - |  | × |
+| rowKey | 返回每条记录唯一键的函数。数据项没有 `key` 字段时必须提供 | (record) => React.Key | - |  | × |
 | selectAllLabels | 自定义顶部多选框标题的集合 | (ReactNode \| (info: { selectedCount: number, totalCount: number }) => ReactNode)\[] | - |  | × |
 | selectedKeys | 设置哪些项应该被选中 | string\[] \| number\[] | \[] |  | × |
 | showSearch | 是否显示搜索框，或可对两侧搜索框进行配置 | boolean \| { placeholder:string,defaultValue:string } | false |  | × |
@@ -82,7 +83,7 @@ Transfer 支持接收 `children` 自定义渲染列表，并返回以下参数�
 | filteredItems   | 过滤后的数据   | RecordType\[]                                     |      |
 | selectedKeys    | 选中的条目     | string\[] \| number\[]                            |      |
 | onItemSelect    | 勾选条目       | (key: string \| number, selected: boolean)        |      |
-| onItemSelectAll | 勾选一组条目   | (keys: string\[] \| number\[], selected: boolean) |      |
+| onItemSelectAll | 勾选或取消勾选指定条目，传入 `'replace'` 可用指定的键替换当前列表的选中项 | (keys: string\[] \| number\[], selected: boolean \| 'replace') |  |
 
 #### 参考示例 {#example}
 

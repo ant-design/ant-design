@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'הצג',
     hide: 'הסתר',
     sortable: 'ניתן למיין',
+    clear: 'נקה',
   },
   Table: {
     filterTitle: 'תפריט סינון',
@@ -27,9 +28,14 @@ const localeValues: Locale = {
     selectAll: 'בחר הכל',
     selectInvert: 'הפוך בחירה',
     selectionAll: 'בחר את כל הנתונים',
+    selectRow: 'בחירת שורה',
+    selectedRow: 'השורה נבחרה',
+    selectionMenu: 'תפריט בחירה',
     sortTitle: 'מיון',
     expand: 'הרחב שורה',
     collapse: 'צמצם שורה',
+    expandAll: 'הרחב את כל השורות',
+    collapseAll: 'צמצם את כל השורות',
     triggerDesc: 'לחץ למיון לפי סדר יורד',
     triggerAsc: 'לחץ למיון לפי סדר עולה',
     cancelSort: 'לחץ כדי לבטל את המיון',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'אישור',
     cancelText: 'ביטול',
+  },
+  Splitter: {
+    toggleStartPanel: 'החלפת מצב הלוח ההתחלתי',
+    toggleEndPanel: 'החלפת מצב הלוח הסופי',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'שקוף',
     singleColor: 'צבע יחיד',
     gradientColor: 'צבע שיפוע',
+  },
+  Input: {
+    otpCell: 'תו ${index} מתוך ${total}',
   },
 };
 

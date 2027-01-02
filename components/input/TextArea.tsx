@@ -22,6 +22,7 @@ import useSize from '../config-provider/hooks/useSize';
 import type { SizeType } from '../config-provider/SizeContext';
 import { FormItemInputContext } from '../form/context';
 import useVariant from '../form/hooks/useVariants';
+import { useLocale } from '../locale';
 import { useCompactItemContext } from '../space/Compact';
 import type { InputFocusOptions } from './Input';
 import { triggerFocus } from './Input';
@@ -115,6 +116,21 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
   } = React.useContext(FormItemInputContext);
   const mergedStatus = getMergedStatus(contextStatus, customStatus);
 
+  const prefixCls = getPrefixCls('input', customizePrefixCls);
+
+  // ================= Compact Item =================
+  const { compactSize, compactItemClassnames } = useCompactItemContext(prefixCls, direction);
+
+  // ===================== Size =====================
+  const mergedSize = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
+
+  // =========== Merged Props for Semantic ==========
+  const mergedProps: TextAreaProps = {
+    ...props,
+    size: mergedSize,
+    disabled: mergedDisabled,
+  };
+
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
   const styleRoot = useSemanticRootStyle(style);
 
@@ -123,7 +139,7 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
     TextAreaSemanticAllType['styles'],
     TextAreaProps
   >([contextClassNames, classNames], [contextStyles, contextStyleRoot, styles, styleRoot], {
-    props,
+    props: mergedProps,
   });
 
   // ===================== Ref ======================
@@ -138,25 +154,19 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
     nativeElement: innerRef.current?.nativeElement || null,
   }));
 
-  const prefixCls = getPrefixCls('input', customizePrefixCls);
-
   // ==================== Style =====================
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useSharedStyle(prefixCls, rootClassName);
   useStyle(prefixCls, rootCls);
 
-  // ================= Compact Item =================
-  const { compactSize, compactItemClassnames } = useCompactItemContext(prefixCls, direction);
-
-  // ===================== Size =====================
-  const mergedSize = useSize((ctx) => customizeSize ?? compactSize ?? ctx);
-
   const [variant, enableVariantCls] = useVariant('textArea', customVariant, bordered);
 
+  const [locale] = useLocale('global');
   const mergedAllowClear = useAllowClear({
     allowClear,
     contextAllowClear,
     componentName: 'TextArea',
+    defaultLabel: locale.clear,
   });
 
   // ==================== Resize ====================
@@ -207,6 +217,8 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
         compactItemClassnames,
         contextClassName,
         mergedClassNames.root,
+        // On the root element, so that `style.direction` can override it
+        { [`${prefixCls}-rtl`]: direction === 'rtl' && !props.dir },
         // Only for wrapper
         {
           [`${prefixCls}-textarea-affix-wrapper-resize-dirty`]: resizeDirty,

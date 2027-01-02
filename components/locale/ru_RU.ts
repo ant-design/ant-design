@@ -14,11 +14,12 @@ const localeValues: Locale = {
   TimePicker,
   Calendar,
   global: {
-    placeholder: 'Пожалуйста выберите',
+    placeholder: 'Пожалуйста, выберите',
     close: 'Закрыть',
     show: 'Показать',
     hide: 'Скрыть',
     sortable: 'сортируемый',
+    clear: 'Очистить',
   },
   Table: {
     filterTitle: 'Фильтр',
@@ -32,9 +33,14 @@ const localeValues: Locale = {
     selectInvert: 'Инвертировать выбор',
     selectNone: 'Очистить все данные',
     selectionAll: 'Выбрать все данные',
+    selectRow: 'Выбрать строку',
+    selectedRow: 'Строка выбрана',
+    selectionMenu: 'Меню выбора',
     sortTitle: 'Сортировка',
     expand: 'Развернуть строку',
     collapse: 'Свернуть строку',
+    expandAll: 'Развернуть все строки',
+    collapseAll: 'Свернуть все строки',
     triggerDesc: 'Нажмите для сортировки по убыванию',
     triggerAsc: 'Нажмите для сортировки по возрастанию',
     cancelSort: 'Нажмите, чтобы отменить сортировку',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Отмена',
+  },
+  Splitter: {
+    toggleStartPanel: 'Переключить начальную панель',
+    toggleEndPanel: 'Переключить конечную панель',
   },
   Transfer: {
     titles: ['', ''],
@@ -95,11 +105,11 @@ const localeValues: Locale = {
     defaultValidateMessages: {
       default: 'Ошибка проверки поля ${label}',
       required: 'Пожалуйста, введите ${label}',
-      enum: '${label} должен быть одним из [${enum}]',
+      enum: 'Значение поля ${label} должно быть одним из [${enum}]',
       whitespace: '${label} не может быть пустым',
       date: {
-        format: '${label} не правильный формат даты',
-        parse: '${label} не может быть преобразовано в дату',
+        format: 'Неверный формат даты в поле ${label}',
+        parse: 'Значение поля ${label} не может быть преобразовано в дату',
         invalid: '${label} не является корректной датой',
       },
       types: {
@@ -118,16 +128,16 @@ const localeValues: Locale = {
         hex: typeTemplate,
       },
       string: {
-        len: '${label} должна быть ${len} символов',
-        min: '${label} должна быть больше или равна ${min} символов',
-        max: '${label} должна быть меньше или равна ${max} символов',
-        range: 'Длина ${label} должна быть между ${min}-${max} символами',
+        len: 'Количество символов в поле ${label} должно быть равно ${len}',
+        min: 'Количество символов в поле ${label} должно быть не меньше ${min}',
+        max: 'Количество символов в поле ${label} должно быть не больше ${max}',
+        range: 'Количество символов в поле ${label} должно быть от ${min} до ${max}',
       },
       number: {
-        len: '${label} должна быть равна ${len}',
-        min: '${label} должна быть больше или равна ${min}',
-        max: '${label} должна быть меньше или равна ${max}',
-        range: '${label} должна быть между ${min}-${max}',
+        len: 'Значение поля ${label} должно быть равно ${len}',
+        min: 'Значение поля ${label} должно быть не меньше ${min}',
+        max: 'Значение поля ${label} должно быть не больше ${max}',
+        range: 'Значение поля ${label} должно быть от ${min} до ${max}',
       },
       array: {
         len: 'Количество элементов ${label} должно быть равно ${len}',
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Прозрачный',
     singleColor: 'Один цвет',
     gradientColor: 'Градиент',
+  },
+  Input: {
+    otpCell: 'Символ ${index} из ${total}',
   },
 };
 

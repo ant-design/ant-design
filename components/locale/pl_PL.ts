@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Pokaż',
     hide: 'Ukryj',
     sortable: 'sortowalne',
+    clear: 'Wyczyść',
   },
   Table: {
     filterTitle: 'Menu filtra',
@@ -32,9 +33,14 @@ const localeValues: Locale = {
     selectInvert: 'Odwróć zaznaczenie',
     selectNone: 'Wyczyść',
     selectionAll: 'Wybierz wszystkie',
+    selectRow: 'Wybierz wiersz',
+    selectedRow: 'Wiersz wybrany',
+    selectionMenu: 'Menu wyboru',
     sortTitle: 'Sortowanie',
     expand: 'Rozwiń wiersz',
     collapse: 'Zwiń wiersz',
+    expandAll: 'Rozwiń wszystkie wiersze',
+    collapseAll: 'Zwiń wszystkie wiersze',
     triggerDesc: 'Sortuj malejąco',
     triggerAsc: 'Sortuj rosnąco',
     cancelSort: 'Usuń sortowanie',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Anuluj',
+  },
+  Splitter: {
+    toggleStartPanel: 'Przełącz panel początkowy',
+    toggleEndPanel: 'Przełącz panel końcowy',
   },
   Transfer: {
     titles: ['', ''],
@@ -150,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Przezroczysty',
     singleColor: 'Pojedynczy kolor',
     gradientColor: 'Kolor gradientowy',
+  },
+  Input: {
+    otpCell: 'Znak ${index} z ${total}',
   },
 };
 

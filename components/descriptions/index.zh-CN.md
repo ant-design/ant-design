@@ -84,6 +84,7 @@ const items: DescriptionsProps['items'] = [
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | bordered | 是否展示边框 | boolean | false |  | × |
+| ~~children~~ | 直接使用 `Descriptions.Item` 等子组件。请使用 `items` | ReactNode | - |  | × |
 | classNames | 用于自定义组件内部各语义化结构的 class，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.23.0 |
 | colon | 配置 `Descriptions.Item` 的 `colon` 的默认值。表示是否显示 label 后面的冒号 | boolean | true |  | × |
 | column | 一行的 `DescriptionItems` 数量，可以写成数字或支持响应式的对象写法 `{ xs: 8, sm: 16, md: 24}` | number \| [Partial<Record<Breakpoint, number>>](https://github.com/ant-design/ant-design/blob/84ca0d23ae52e4f0940f20b0e22eabe743f90dca/components/descriptions/index.tsx#L111C21-L111C56) | 3 |  | × |

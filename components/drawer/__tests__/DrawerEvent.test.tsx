@@ -138,9 +138,7 @@ describe('Drawer', () => {
     expect(container.querySelector('.ant-drawer')).toBeTruthy();
 
     rerender(<DrawerTest destroyOnHidden open={false} />);
-    act(() => {
-      jest.runAllTimers();
-    });
+    triggerMotion();
 
     expect(container.querySelector('.ant-drawer')).toBeFalsy();
   });

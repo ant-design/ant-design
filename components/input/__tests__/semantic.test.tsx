@@ -3,11 +3,12 @@ import { render } from '@testing-library/react';
 
 import type { InputProps } from '..';
 import Input from '..';
-import ConfigProvider from '../../config-provider';
 import {
   expectSemanticRootStylePriority,
   semanticRootStylePriority,
 } from '../../../tests/shared/semanticStylePriority';
+import ConfigProvider from '../../config-provider';
+import Space from '../../space';
 
 const testClassNames = {
   root: 'custom-root',
@@ -305,5 +306,70 @@ describe('Input.Semantic', () => {
     );
 
     expectSemanticRootStylePriority(container.querySelector('.ant-otp'));
+  });
+});
+
+describe('Input semantic inherited props', () => {
+  const semanticProps = {
+    classNames: ({ props }: { props: { size?: string; disabled?: boolean } }) => ({
+      root: `semantic-${props.size}-${props.disabled}`,
+    }),
+    styles: ({ props }: { props: { size?: string; disabled?: boolean } }) => ({
+      root: { '--semantic': `${props.size}-${props.disabled}` } as React.CSSProperties,
+    }),
+  };
+
+  const expectEffectiveProps = (
+    container: HTMLElement,
+    size: 'small' | 'medium' | 'large',
+    disabled: boolean,
+  ) => {
+    const root = container.querySelector<HTMLElement>(`.semantic-${size}-${disabled}`)!;
+    expect(root).toBeTruthy();
+    expect(root.style.getPropertyValue('--semantic')).toBe(`${size}-${disabled}`);
+
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea'),
+    );
+    expect(controls.length).toBeGreaterThan(0);
+    controls.forEach((control) => {
+      expect(control.disabled).toBe(disabled);
+    });
+    expect(!!container.querySelector('.ant-input-sm')).toBe(size === 'small');
+    expect(!!container.querySelector('.ant-input-lg')).toBe(size === 'large');
+  };
+
+  it.each([
+    ['Input.TextArea', Input.TextArea],
+    ['Input.Search', Input.Search],
+    ['Input.OTP', Input.OTP],
+  ] as [string, React.ComponentType<any>][])(
+    '%s inherits size and disabled from ConfigProvider unless they are set explicitly',
+    (_, Component) => {
+      const renderNode = (props?: { size: 'small'; disabled: boolean }) => (
+        <ConfigProvider componentSize="large" componentDisabled>
+          <Component {...semanticProps} {...props} />
+        </ConfigProvider>
+      );
+
+      const { container, rerender } = render(renderNode());
+      expectEffectiveProps(container, 'large', true);
+
+      rerender(renderNode({ size: 'small', disabled: false }));
+      expectEffectiveProps(container, 'small', false);
+    },
+  );
+
+  it.each([
+    ['Input.TextArea', <Input.TextArea key="textarea" {...semanticProps} />],
+    ['Input.Search', <Input.Search key="search" {...semanticProps} />],
+  ])('%s size of Space.Compact overrides ConfigProvider', (_, node) => {
+    const { container } = render(
+      <ConfigProvider componentSize="large" componentDisabled>
+        <Space.Compact size="small">{node}</Space.Compact>
+      </ConfigProvider>,
+    );
+
+    expectEffectiveProps(container, 'small', true);
   });
 });

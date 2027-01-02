@@ -67,16 +67,14 @@ const FormItemLabel: React.FC<FormItemLabelProps & { required?: boolean; prefixC
   const mergedLabelCol: ColProps = labelCol || contextLabelCol || {};
 
   const mergedLabelAlign: FormLabelAlign | undefined = labelAlign || contextLabelAlign;
+  const isStartAlign = mergedLabelAlign === 'left' || mergedLabelAlign === 'start';
 
   const labelClsBasic = `${prefixCls}-item-label`;
-  const labelColClassName = clsx(
-    labelClsBasic,
-    mergedLabelAlign === 'left' && `${labelClsBasic}-left`,
-    mergedLabelCol.className,
-    {
-      [`${labelClsBasic}-wrap`]: !!labelWrap,
-    },
-  );
+  const labelColClassName = clsx(labelClsBasic, mergedLabelCol.className, {
+    // Remove the legacy `-left` class in v7.
+    [`${labelClsBasic}-start ${labelClsBasic}-left`]: isStartAlign,
+    [`${labelClsBasic}-wrap`]: labelWrap,
+  });
 
   let labelChildren: React.ReactNode = label;
 
@@ -95,6 +93,7 @@ const FormItemLabel: React.FC<FormItemLabelProps & { required?: boolean; prefixC
       <Tooltip {...tooltipProps}>
         <span
           className={`${prefixCls}-item-tooltip`}
+          title=""
           onClick={(e: React.MouseEvent) => {
             e.preventDefault();
           }}
@@ -124,7 +123,7 @@ const FormItemLabel: React.FC<FormItemLabelProps & { required?: boolean; prefixC
     labelChildren = (
       <>
         {labelChildren}
-        <span className={`${prefixCls}-item-optional`}>
+        <span className={`${prefixCls}-item-optional`} title="">
           {formLocale?.optional || defaultLocale.Form?.optional}
         </span>
       </>

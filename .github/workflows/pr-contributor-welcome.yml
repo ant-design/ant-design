@@ -53,4 +53,5 @@ jobs:
             <img alt="钉钉社区群二维码" src="https://github.com/user-attachments/assets/741c6b7f-5b07-4409-a187-03b7d26e6512" height="200" />
 
             <!-- WELCOME_CONTRIBUTION -->
+          comment-auth: 'github-actions[bot]'
           body-include: <!-- WELCOME_CONTRIBUTION -->

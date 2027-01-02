@@ -431,8 +431,6 @@ exports[`Tour custom step pre btn & next btn className & style 1`] = `
 </div>
 `;
 
-exports[`Tour rtl render component should be rendered correctly in RTL direction 1`] = `null`;
-
 exports[`Tour should support gap.offset 1`] = `
 <body>
   <div>

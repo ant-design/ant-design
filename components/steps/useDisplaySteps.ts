@@ -140,7 +140,10 @@ export default function useDisplaySteps(
     );
   }, [canApplyMaxCount, mappedCurrent, mergedItems, maxCount, prefixCls]);
 
-  const displayCurrent = displaySteps.findIndex((step) => step.originIndex === mappedCurrent);
+  const displayCurrent =
+    mappedCurrent < 0
+      ? mappedCurrent
+      : displaySteps.findIndex((step) => step.originIndex === mappedCurrent);
 
   return {
     canApplyMaxCount,

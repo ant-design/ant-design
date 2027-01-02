@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { StyleProvider } from '@ant-design/cssinjs';
-import { ConfigProvider, Flex, Skeleton, Spin } from 'antd';
+import { ConfigProvider, Flex, Skeleton, Spin, theme } from 'antd';
 import { createStaticStyles } from 'antd-style';
 import { useLocation } from 'dumi';
 
+import useTheme, { useColorPreference } from '../../hooks/useTheme';
 import { Common } from './styles';
 
 const styles = createStaticStyles(({ css, cssVar }) => {
@@ -27,13 +28,23 @@ const styles = createStaticStyles(({ css, cssVar }) => {
 const Loading: React.FC = () => {
   const { pathname } = useLocation();
 
+  const colorTheme = useColorPreference();
+
+  // Loading 独立于 GlobalLayout 渲染（如切换语言后的整页刷新），需要自行应用颜色模式，避免亮色闪烁。
+  const resolvedTheme = useTheme(colorTheme);
+
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-prefers-color', resolvedTheme);
+  }, [resolvedTheme]);
+
+  // React can stream a completed changelog after its fallback because of its size.
+  if (/^(?:\/components)?\/changelog(?:-cn)?\/?$/.test(pathname)) {
+    return null;
+  }
+
   let loadingNode: React.ReactNode = null;
 
-  if (
-    pathname.startsWith('/components') ||
-    pathname.startsWith('/docs') ||
-    pathname.startsWith('/changelog')
-  ) {
+  if (pathname.startsWith('/components') || pathname.startsWith('/docs')) {
     loadingNode = (
       <div className={styles.skeletonWrapper}>
         <img
@@ -65,7 +76,12 @@ const Loading: React.FC = () => {
   // 所以我们这边需要 hardcode 一下启动 layer。
   return (
     <StyleProvider layer>
-      <ConfigProvider theme={{ zeroRuntime: process.env.NODE_ENV === 'production' }}>
+      <ConfigProvider
+        theme={{
+          algorithm: resolvedTheme === 'dark' ? theme.darkAlgorithm : undefined,
+          zeroRuntime: process.env.NODE_ENV === 'production',
+        }}
+      >
         <Common />
         {loadingNode}
       </ConfigProvider>

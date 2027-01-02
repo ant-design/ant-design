@@ -11,11 +11,13 @@ import type { InputStatus } from '../../_util/statusUtils';
 import { devUseWarning } from '../../_util/warning';
 import type { Variant } from '../../config-provider';
 import { useComponentConfig } from '../../config-provider/context';
+import DisabledContext from '../../config-provider/DisabledContext';
 import useSize from '../../config-provider/hooks/useSize';
 import type { SizeType } from '../../config-provider/SizeContext';
 import { FormItemInputContext } from '../../form/context';
 import type { FormItemStatusContextProps } from '../../form/context';
 import useVariant from '../../form/hooks/useVariants';
+import useLocale from '../../locale/useLocale';
 import type { InputRef } from '../Input';
 import useStyle from '../style/otp';
 import OTPInput from './OTPInput';
@@ -150,10 +152,19 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   const prefixCls = getPrefixCls('otp', customizePrefixCls);
   const [variant] = useVariant('otp', customizeVariant, undefined, 'input');
 
+  // ========================= Size =========================
+  const mergedSize = useSize((ctx) => customSize ?? ctx);
+
+  // ======================= Disabled =======================
+  const contextDisabled = React.useContext(DisabledContext);
+  const mergedDisabled = disabled ?? contextDisabled;
+
   const mergedProps: OTPProps = {
     ...props,
     length,
     variant,
+    size: mergedSize,
+    disabled: mergedDisabled,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -167,18 +178,19 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
     props: mergedProps,
   });
 
-  const domAttrs = pickAttrs(restProps, {
+  // `aria-invalid` is not supported on `role="group"`, so it is set on each cell instead
+  const { 'aria-invalid': ariaInvalid, ...restDomProps } = restProps;
+  const domAttrs = pickAttrs(restDomProps, {
     aria: true,
     data: true,
     attr: true,
   });
 
+  const [inputLocale] = useLocale('Input');
+
   // ========================= Root =========================
   // Style
   const [hashId, cssVarCls] = useStyle(prefixCls);
-
-  // ========================= Size =========================
-  const mergedSize = useSize((ctx) => customSize ?? ctx);
 
   // ======================== Status ========================
   const formContext = React.useContext(FormItemInputContext);
@@ -314,6 +326,7 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
 
   // ======================== Render ========================
   const inputSharedProps: Partial<OTPInputProps> = {
+    'aria-invalid': ariaInvalid ?? (mergedStatus === 'error' || undefined),
     variant,
     disabled,
     status: mergedStatus as InputStatus,
@@ -355,6 +368,9 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
                   inputsRef.current[index] = inputEle;
                 }}
                 index={index}
+                aria-label={inputLocale.otpCell
+                  ?.replace(/\$\{index\}/g, String(index + 1))
+                  .replace(/\$\{total\}/g, String(length))}
                 size={mergedSize}
                 htmlSize={1}
                 className={clsx(mergedClassNames.input, `${prefixCls}-input`)}

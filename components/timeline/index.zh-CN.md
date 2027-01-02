@@ -20,6 +20,7 @@ demo:
 <!-- prettier-ignore -->
 <code src="./demo/basic.tsx">基本用法</code>
 <code src="./demo/variant.tsx">变体样式</code>
+<code src="./demo/filled-icon.tsx" debug>填充样式下的自定义图标</code>
 <code src="./demo/pending.tsx">等待及排序</code>
 <code src="./demo/pending-legacy.tsx" debug>最后一个及排序</code>
 <code src="./demo/alternate.tsx">交替展现</code>
@@ -50,7 +51,7 @@ demo:
 | reverse | 节点排序 | boolean | false |  | × |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | titleSpan | 设置标题占比空间，为到 dot 中心点距离 <InlinePopover previewURL="https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*1NJISa7bpqgAAAAAR5AAAAgAerJ8AQ/original"></InlinePopover> | number \| string | 12 |  | × |
-| variant | 设置样式变体 | `filled` \| `outlined` | `outlined` |  | × |
+| variant | 设置样式变体 | `filled` \| `outlined` | `outlined` |  | 6.7.0 |
 
 ### Items
 

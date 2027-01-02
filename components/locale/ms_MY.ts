@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Tunjukkan',
     hide: 'Sembunyikan',
     sortable: 'boleh disusun',
+    clear: 'Kosongkan',
   },
   Table: {
     filterTitle: 'Cari dengan tajuk',
@@ -32,9 +33,14 @@ const localeValues: Locale = {
     filterSearchPlaceholder: 'Cari',
     selectNone: 'Kosong Semua',
     selectionAll: 'Semua Data',
+    selectRow: 'Pilih baris',
+    selectedRow: 'Baris dipilih',
+    selectionMenu: 'Menu pilihan',
     sortTitle: 'Urutkan',
     expand: 'Buka',
     collapse: 'Tutup',
+    expandAll: 'Buka semua baris',
+    collapseAll: 'Tutup semua baris',
     triggerDesc: 'Turun',
     triggerAsc: 'Naik',
     cancelSort: 'Batal Urut',
@@ -52,6 +58,10 @@ const localeValues: Locale = {
   Popconfirm: {
     okText: 'OK',
     cancelText: 'Batal',
+  },
+  Splitter: {
+    toggleStartPanel: 'Togol panel mula',
+    toggleEndPanel: 'Togol panel akhir',
   },
   Transfer: {
     titles: ['', ''],
@@ -120,14 +130,14 @@ const localeValues: Locale = {
       },
       string: {
         len: '${label} mesti ${len} aksara',
-        min: 'Min ${min} aksara',
-        max: 'Max ${max} aksara',
+        min: '${label} mesti sekurang-kurangnya ${min} aksara',
+        max: '${label} tidak boleh melebihi ${max} aksara',
         range: '${label} antara ${min}-${max} aksara',
       },
       number: {
         len: '${label} sama dengan ${len}',
-        min: 'Min ${min}',
-        max: 'Max ${max}',
+        min: '${label} mesti sekurang-kurangnya ${min}',
+        max: '${label} tidak boleh melebihi ${max}',
         range: '${label} antara ${min}-${max}',
       },
       array: {
@@ -148,9 +158,12 @@ const localeValues: Locale = {
   },
   ColorPicker: {
     presetEmpty: 'Tiada',
-    transparent: 'Tidak tembus cahaya',
+    transparent: 'Lut sinar',
     singleColor: 'Warna tunggal',
     gradientColor: 'Warna gradien',
+  },
+  Input: {
+    otpCell: 'Aksara ${index} daripada ${total}',
   },
 };
 

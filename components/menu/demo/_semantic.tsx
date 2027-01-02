@@ -17,7 +17,7 @@ const locales = {
     itemTitle: '菜单标题元素(horizontal 模式不生效)，包含标题文字的样式和布局',
     list: '菜单列表元素(horizontal 模式不生效)，包含菜单列表的布局和容器样式',
     popup: '弹出菜单(inline 模式不生效)，包含弹出层的定位、层级、背景等样式',
-    'subMenu.itemTitle': '子菜单标题元素，包含子菜单标题的样式和交互效果',
+    'subMenu.itemTitle': '子菜单内的分组标题元素，包含标题文字的样式和布局',
     'subMenu.list': '子菜单列表元素，包含子菜单列表的布局和容器样式',
     'subMenu.item': '子菜单单项元素，包含子菜单项的样式和交互效果',
     'subMenu.itemIcon': '子菜单条目图标元素，包含子菜单图标的尺寸和样式',
@@ -34,7 +34,7 @@ const locales = {
     list: 'Menu list element (no effect in horizontal mode) with menu list layout and container styles',
     popup:
       'Popup menu element (no effect in inline mode) with popup layer positioning, z-index, background and other styles',
-    'subMenu.itemTitle': 'Submenu title element with submenu title styles and interactive effects',
+    'subMenu.itemTitle': 'Group title element within a submenu with title text styles and layout',
     'subMenu.list': 'Submenu list element with submenu list layout and container styles',
     'subMenu.item': 'Submenu item element with submenu item styles and interactive effects',
     'subMenu.itemIcon': 'Submenu item icon element with submenu icon size and styles',

@@ -44,6 +44,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | --- | --- | --- | --- | --- | --- |
 | affix | Fixed mode of Anchor | boolean \| Omit<AffixProps, 'offsetTop' \| 'target' \| 'children'> | true | object: 5.19.0 | × |
 | bounds | Bounding distance of anchor area | number | 5 |  | × |
+| ~~children~~ | Nested Anchor.Link elements. Please use `items` instead | ReactNode | - |  | × |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | getContainer | Scrolling container | () => HTMLElement | () => window |  | × |
 | getCurrentAnchor | Customize the anchor highlight | (activeLink: string) => string | - |  | × |
@@ -78,6 +79,7 @@ We recommend using the items form instead.
 | href | The target of hyperlink | string | - |  |
 | target | Specifies where to display the linked URL | string | - |  |
 | title | The content of hyperlink | ReactNode | - |  |
+| replace | Replace item href in browser history instead of pushing it | boolean | false | 5.7.0 |
 | targetOffset | Customize scroll offset for this anchor link. It takes precedence over the `targetOffset` prop of the Anchor component | number | - | 6.4.0 |
 
 ## Semantic DOM
