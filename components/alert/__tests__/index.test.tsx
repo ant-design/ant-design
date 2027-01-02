@@ -227,6 +227,25 @@ describe('Alert', () => {
     expect(container.querySelector('[aria-label="Close"]')).toBeTruthy();
   });
 
+  it('should keep the aria-* of ConfigProvider closable when closable is set', () => {
+    const alertConfig = { closable: { closeIcon: 'X', 'aria-label': 'Dismiss' } };
+    const { container, rerender } = render(
+      <ConfigProvider alert={alertConfig}>
+        <Alert closable />
+      </ConfigProvider>,
+    );
+    const getClose = () => container.querySelector('.ant-alert-close-icon');
+    expect(getClose()).toHaveTextContent('X');
+    expect(getClose()).toHaveAttribute('aria-label', 'Dismiss');
+
+    rerender(
+      <ConfigProvider alert={alertConfig}>
+        <Alert closable={{ 'aria-label': 'Hide' }} />
+      </ConfigProvider>,
+    );
+    expect(getClose()).toHaveAttribute('aria-label', 'Hide');
+  });
+
   it('close button should be named from the locale', () => {
     const zhCN = { locale: 'zh-cn', global: { close: '关闭' } };
     const { container, rerender } = render(
