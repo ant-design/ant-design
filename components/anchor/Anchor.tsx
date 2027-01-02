@@ -164,6 +164,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
   const wrapperRef = React.useRef<HTMLDivElement>(null);
   const spanLinkNodeRef = React.useRef<HTMLSpanElement>(null);
   const animatingRef = React.useRef<boolean>(false);
+  const pendingScrollUpdateRef = React.useRef(false);
   const scrollRequestIdRef = React.useRef<(() => void) | null>(null);
   const linkTargetOffsetRef = React.useRef<Record<string, number>>({});
 
@@ -321,6 +322,10 @@ const Anchor: React.FC<AnchorProps> = (props) => {
       duration: shouldReduceMotion ? 0 : undefined,
       callback() {
         animatingRef.current = false;
+        if (pendingScrollUpdateRef.current) {
+          pendingScrollUpdateRef.current = false;
+          handleScroll();
+        }
       },
     });
   });
@@ -390,12 +395,21 @@ const Anchor: React.FC<AnchorProps> = (props) => {
 
   React.useEffect(() => {
     const scrollContainer = getCurrentContainer();
-    handleScroll();
     scrollContainer?.addEventListener('scroll', handleScroll);
     return () => {
       scrollContainer?.removeEventListener('scroll', handleScroll);
     };
   }, [dependencyListItem, getCurrentContainer, handleScroll]);
+
+  React.useEffect(() => {
+    if (animatingRef.current) {
+      pendingScrollUpdateRef.current = true;
+      return () => {
+        pendingScrollUpdateRef.current = false;
+      };
+    }
+    handleScroll();
+  }, [dependencyListItem, getCurrentContainer, handleScroll, offsetTop, targetOffset, bounds]);
 
   React.useEffect(() => {
     if (isFunction(getCurrentAnchor)) {
