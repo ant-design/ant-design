@@ -147,7 +147,9 @@ Added in `5.16.0`.
 
 > Notes for developers
 >
-> When the `mask` prop is string, we recommend receiving a single character or a single emoji. If multiple characters or multiple emoji are passed, a warning will be thrown.
+> Each cell holds one Unicode code point from `value`. For example, `𝟙` fills one cell, while `👍🏻` consists of two code points and fills two cells.
+>
+> A string `mask` only affects the display. In development, the component uses `Intl.Segmenter` to check for a single grapheme cluster (such as `👍🏻`). If unavailable, it checks for a single code point instead. A warning is issued if the check fails.
 
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
