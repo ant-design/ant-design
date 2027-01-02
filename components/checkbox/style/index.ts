@@ -29,8 +29,8 @@ interface CheckboxToken extends FullToken<'Checkbox'> {
 export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
   const { checkboxCls, checkboxSize, lineWidth } = token;
   const wrapperCls = `${checkboxCls}-wrapper`;
-  // Match by suffix since Typography supports custom `prefixCls`
-  const ellipsisCls = '[class*="-ellipsis-single-line"]';
+  // Match the full class suffix since Typography supports custom `prefixCls`
+  const ellipsisCls = '[class$="-ellipsis-single-line"], [class*="-ellipsis-single-line "]';
   const hoverMediaQuery = '@media (hover: hover) and (pointer: fine)';
 
   return [
@@ -153,8 +153,11 @@ export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
         },
       },
 
-      [`${wrapperCls} ${checkboxCls}-label:has(${ellipsisCls})`]: {
-        minWidth: 0,
+      // Keep nested, cssinjs splits root selectors by the comma inside `:has()`
+      [wrapperCls]: {
+        [`${checkboxCls}-label:has(${ellipsisCls})`]: {
+          minWidth: 0,
+        },
       },
     },
 
