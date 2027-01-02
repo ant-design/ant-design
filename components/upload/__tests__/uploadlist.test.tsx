@@ -643,6 +643,33 @@ describe('Upload List', () => {
     expect(onPreview).toHaveBeenCalledWith(fileList[0]);
   });
 
+  it.each(['text', 'picture'] as const)(
+    'requires a preview handler for data URL thumbnails in the %s list',
+    (listType) => {
+      const file = { uid: '1', name: 'local.png', thumbUrl: 'data:image/png;base64,AA==' };
+      const props = { listType, fileList: [file], showUploadList: { showPreviewIcon: true } };
+      const { queryByLabelText, getByRole, rerender } = render(<Upload {...props} />);
+      expect(queryByLabelText('Preview file')).toBeNull();
+
+      const onPreview = jest.fn();
+      rerender(<Upload {...props} onPreview={onPreview} />);
+      fireEvent.click(getByRole('button', { name: 'Preview file' }));
+      expect(onPreview).toHaveBeenCalledWith(file);
+    },
+  );
+
+  it('renders a text preview action without icon-only sizing', () => {
+    const { getByRole } = render(
+      <Upload
+        fileList={[{ uid: '1', name: 'file.txt', url: '/file.txt' }]}
+        showUploadList={{ showPreviewIcon: true, previewIcon: 'Preview file' }}
+      />,
+    );
+    const link = getByRole('link', { name: 'Preview file' });
+    expect(link).toHaveTextContent('Preview file');
+    expect(link).not.toHaveClass('ant-btn-icon-only');
+  });
+
   it('supports a custom preview action for local files with an onPreview handler', () => {
     const files: UploadFile[] = [
       { uid: '1', name: 'local.txt' },

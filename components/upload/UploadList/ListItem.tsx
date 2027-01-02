@@ -241,7 +241,8 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       const visible = isFunction(showPreviewIcon)
         ? showPreviewIcon(file)
         : (showPreviewIcon ?? isCard);
-      const href = file.url || file.thumbUrl || undefined;
+      const url = file.url || file.thumbUrl || undefined;
+      const href = !isCard && url && /^\s*data:/i.test(url) ? undefined : url;
       if (!visible || mergedStatus === 'uploading' || (!href && (isCard || !hasPreview))) {
         return null;
       }
@@ -249,6 +250,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       const preview = isFunction(customPreviewIcon)
         ? customPreviewIcon(file)
         : customPreviewIcon || <EyeOutlined />;
+      const isIcon = React.isValidElement(preview);
       const previewProps = {
         ...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}),
         onClick: (e: React.MouseEvent<HTMLElement>) => onPreview(file, e),
@@ -265,8 +267,10 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
           size="small"
           disabled={false}
           className={`${prefixCls}-list-item-action`}
-          icon={preview}
-        />
+          icon={isIcon ? preview : undefined}
+        >
+          {isIcon ? null : <span>{preview}</span>}
+        </Button>
       );
     };
 
