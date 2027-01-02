@@ -70,10 +70,10 @@ const localeValues: Locale = {
     itemsUnit: 'Einträge',
     remove: 'Entfernen',
     selectCurrent: 'Alle auf aktueller Seite auswählen',
-    removeCurrent: 'Auswahl auf aktueller Seite aufheben',
+    removeCurrent: 'Alle Einträge auf dieser Seite entfernen',
     selectAll: 'Alle auswählen',
     deselectAll: 'Alle abwählen',
-    removeAll: 'Auswahl aufheben',
+    removeAll: 'Alle Einträge entfernen',
     selectInvert: 'Auswahl umkehren',
   },
   Upload: {
