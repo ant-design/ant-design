@@ -62,6 +62,12 @@ describe('Avatar Render', () => {
     global.document.body.removeChild(div);
   });
 
+  it('should render fallback when src is an empty string', () => {
+    const { container } = render(<Avatar src="">Fallback</Avatar>);
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('.ant-avatar-string')?.textContent).toBe('Fallback');
+  });
+
   it('should handle onError correctly', () => {
     const LOAD_FAILURE_SRC = 'http://error.url/';
     const LOAD_SUCCESS_SRC = 'https://api.dicebear.com/10.x/pixel-art/svg';
