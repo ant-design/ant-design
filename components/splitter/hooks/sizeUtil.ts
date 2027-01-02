@@ -33,7 +33,13 @@ function fitPtgSizes(sizes: number[], minSizes: SizeUnit[], maxSizes: SizeUnit[]
   const totalSpace = spaces.reduce((sum, space) => sum + space, 0);
   const rest = 1 - total;
 
-  return result.map((size, index) => size + rest * (spaces[index] / totalSpace));
+  // Redistribution can cross a limit by a rounding error.
+  return result.map((size, index) =>
+    Math.min(
+      mergedMaxSizes[index],
+      Math.max(mergedMinSizes[index], size + rest * (spaces[index] / totalSpace)),
+    ),
+  );
 }
 
 export function autoPtgSizes(
