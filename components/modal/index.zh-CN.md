@@ -50,6 +50,7 @@ demo:
 | 参数 | 说明 | 类型 | 默认值 | 版本 | [全局配置](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | afterClose | Modal 完全关闭后的回调 | function | - |  | × |
+| ~~bodyStyle~~ | Modal 内容样式，请使用 `styles.body` 替代 | CSSProperties | - | - | × |
 | cancelButtonProps | cancel 按钮 props | [ButtonProps](/components/button#api) | - |  | 6.0.0 |
 | cancelText | 取消按钮文字 | ReactNode | `取消` |  | × |
 | centered | 垂直居中展示 Modal | boolean | false |  | 5.24.0 |
@@ -67,6 +68,7 @@ demo:
 | keyboard | 是否支持键盘 esc 关闭 | boolean | true |  | × |
 | mask | 遮罩效果 | boolean \| `{enabled?: boolean, blur?: boolean, closable?: boolean}` | true | mask.closable: 6.3.0 | 6.0.0，mask.closable: 6.3.0 |
 | ~~maskClosable~~ | 点击蒙层是否允许关闭。请使用 `mask.closable` 替代。 | boolean | true | - | × |
+| ~~maskStyle~~ | 蒙层样式，请使用 `styles.mask` 替代 | CSSProperties | - | - | × |
 | modalRender | 自定义渲染对话框 | (node: ReactNode) => ReactNode | - | 4.7.0 | × |
 | okButtonProps | ok 按钮 props | [ButtonProps](/components/button#api) | - |  | 6.0.0 |
 | okText | 确认按钮文字 | ReactNode | `确定` |  | × |
@@ -120,6 +122,7 @@ demo:
 | keyboard | 是否支持键盘 esc 关闭 | boolean | true |  |
 | mask | 遮罩效果 | boolean \| `{enabled?: boolean, blur?: boolean, closable?: boolean}` | true |  |
 | ~~maskClosable~~ | 点击蒙层是否允许关闭。请使用 `mask.closable` 替代。 | boolean | false | - |
+| ~~maskStyle~~ | 蒙层样式，请使用 `styles.mask` 替代 | CSSProperties | - | - |
 | scrollLock | 弹窗打开时是否锁定body滚动 | boolean | true | 6.5.0 |
 | okButtonProps | ok 按钮 props | [ButtonProps](/components/button#api) | - |  |
 | okText | 确认按钮文字 | string | `确定` |  |

@@ -49,6 +49,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | Property | Description | Type | Default | Version | [Global Config](/components/config-provider#component-config) |
 | --- | --- | --- | --- | --- | --- |
 | afterClose | Specify a function that will be called when modal is closed completely | function | - |  | × |
+| ~~bodyStyle~~ | Style of the Modal body, please use `styles.body` instead | CSSProperties | - | - | × |
 | cancelButtonProps | The cancel button props | [ButtonProps](/components/button/#api) | - |  | 6.0.0 |
 | cancelText | Text of the Cancel button | ReactNode | `Cancel` |  | × |
 | centered | Centered Modal | boolean | false |  | 5.24.0 |
@@ -66,6 +67,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | keyboard | Whether support press esc to close | boolean | true |  | × |
 | mask | Mask effect | boolean \| `{enabled?: boolean, blur?: boolean, closable?: boolean}` | true | mask.closable: 6.3.0 | 6.0.0, mask.closable: 6.3.0 |
 | ~~maskClosable~~ | Whether to close the modal dialog when the mask (area outside the modal) is clicked. Please use `mask.closable` instead. | boolean | true | - | × |
+| ~~maskStyle~~ | Style of the Modal mask, please use `styles.mask` instead | CSSProperties | - | - | × |
 | modalRender | Custom modal content render | (node: ReactNode) => ReactNode | - | 4.7.0 | × |
 | okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - |  | 6.0.0 |
 | okText | Text of the OK button | ReactNode | `OK` |  | × |
@@ -119,6 +121,7 @@ The items listed above are all functions, expecting a settings object as paramet
 | keyboard | Whether support press esc to close | boolean | true |  |
 | mask | Mask effect | boolean \| `{enabled?: boolean, blur?: boolean, closable?: boolean}` | true |  |
 | ~~maskClosable~~ | Whether to close the modal dialog when the mask (area outside the modal) is clicked. Please use `mask.closable` instead. | boolean | false | - |
+| ~~maskStyle~~ | Style of the Modal mask, please use `styles.mask` instead | CSSProperties | - | - |
 | scrollLock | Whether to lock body scroll when modal opens | boolean | true | 6.5.0 |
 | okButtonProps | The ok button props | [ButtonProps](/components/button/#api) | - |  |
 | okText | Text of the OK button | string | `OK` |  |
