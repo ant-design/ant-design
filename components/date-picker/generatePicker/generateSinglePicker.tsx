@@ -134,13 +134,21 @@ const generatePicker = <DateType extends AnyObject = AnyObject>(
       const disabled = React.useContext(DisabledContext);
       const mergedDisabled = customDisabled ?? disabled;
 
+      // ===================== FormItemInput =====================
+      const formItemContext = useContext(FormItemInputContext);
+      const { hasFeedback, status: contextStatus, feedbackIcon } = formItemContext;
+      const mergedStatus = getMergedStatus(contextStatus, customStatus);
+
+      // ===================== Variant =====================
+      const [variant, enableVariantCls] = useVariant('datePicker', customVariant, bordered);
+
       // =========== Merged Props for Semantic ===========
       const mergedProps = {
         ...props,
         size: mergedSize,
         disabled: mergedDisabled,
-        status: customStatus,
-        variant: customVariant,
+        status: mergedStatus,
+        variant,
       } as P;
 
       // ========================= Style ==========================
@@ -156,8 +164,6 @@ const generatePicker = <DateType extends AnyObject = AnyObject>(
       );
 
       const innerRef = React.useRef<PickerRef>(null);
-
-      const [variant, enableVariantCls] = useVariant('datePicker', customVariant, bordered);
 
       const rootCls = useCSSVarCls(prefixCls);
       const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
@@ -209,10 +215,6 @@ const generatePicker = <DateType extends AnyObject = AnyObject>(
       // ================== components ==================
       const mergedComponents = useComponents(components);
 
-      // ===================== FormItemInput =====================
-      const formItemContext = useContext(FormItemInputContext);
-      const { hasFeedback, status: contextStatus, feedbackIcon } = formItemContext;
-
       const mergedSuffix = useSuffix({
         picker: mergedPicker,
         hasFeedback,
@@ -253,11 +255,7 @@ const generatePicker = <DateType extends AnyObject = AnyObject>(
                 [`${prefixCls}-small`]: mergedSize === 'small',
                 [`${prefixCls}-${variant}`]: enableVariantCls,
               },
-              getStatusClassNames(
-                prefixCls,
-                getMergedStatus(contextStatus, customStatus),
-                hasFeedback,
-              ),
+              getStatusClassNames(prefixCls, mergedStatus, hasFeedback),
               compactItemClassnames,
               contextPickerConfig?.className,
               className,
