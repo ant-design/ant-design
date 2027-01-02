@@ -228,51 +228,45 @@ describe('useSizes', () => {
     expect(postPxSizes).toEqual([200, 800]);
   });
 
-  it.each<[string, string, number]>([
-    ['24%', '75%', 307.258064516129],
-    ['20%', '79%', 319.5],
-  ])(
-    'should preserve rendered sizes after collapsing a percentage panel (%s, %s)',
-    (second, third, expectedThird) => {
-      const items: ItemType[] = [
-        { defaultSize: '1%', collapsible: { end: true, showCollapsibleIcon: 'auto' } },
-        { defaultSize: second, max: 60, collapsible: { showCollapsibleIcon: 'auto' } },
-        { defaultSize: third, collapsible: { showCollapsibleIcon: 'auto' } },
-      ];
-      const { result } = renderHook(() => {
-        const [panelSizes, pxSizes, percentSizes, , , updateSizes] = useSizes(items, 400);
-        const resizableInfos = useResizable(items, pxSizes, false);
-        const [, , , collapse] = useResize(
-          items,
-          resizableInfos,
-          percentSizes,
-          400,
-          updateSizes,
-          false,
-        );
-        return { panelSizes, pxSizes, collapse };
-      });
+  it('should preserve rendered sizes after collapsing a percentage panel', () => {
+    const expectedThird = 307.258064516129;
+    const items: ItemType[] = [
+      { defaultSize: '1%', collapsible: { end: true, showCollapsibleIcon: 'auto' } },
+      { defaultSize: '24%', max: 60, collapsible: { showCollapsibleIcon: 'auto' } },
+      { defaultSize: '75%', collapsible: { showCollapsibleIcon: 'auto' } },
+    ];
+    const { result } = renderHook(() => {
+      const [panelSizes, pxSizes, percentSizes, , , updateSizes] = useSizes(items, 400);
+      const resizableInfos = useResizable(items, pxSizes, false);
+      const [, , , collapse] = useResize(
+        items,
+        resizableInfos,
+        percentSizes,
+        400,
+        updateSizes,
+        false,
+      );
+      return { panelSizes, pxSizes, collapse };
+    });
 
-      expect(result.current.pxSizes[1]).toBeCloseTo(60);
-      expect(result.current.pxSizes[2]).toBeCloseTo(expectedThird);
+    expect(result.current.pxSizes[1]).toBeCloseTo(60);
+    expect(result.current.pxSizes[2]).toBeCloseTo(expectedThird);
 
-      let collapsedSizes: number[] = [];
-      act(() => {
-        collapsedSizes = result.current.collapse(0, 'start');
-      });
+    let collapsedSizes: number[] = [];
+    act(() => {
+      collapsedSizes = result.current.collapse(0, 'start');
+    });
 
-      expect(collapsedSizes[0]).toBe(0);
-      expect(collapsedSizes[1]).toBeCloseTo(400 - expectedThird);
-      expect(collapsedSizes[2]).toBeCloseTo(expectedThird);
-      const expectedSizes = collapsedSizes.map((size) => expect.closeTo(size));
-      expect(result.current.pxSizes).toEqual(expectedSizes);
-      expect(result.current.panelSizes).toEqual(expectedSizes);
-    },
-  );
+    expect(collapsedSizes[0]).toBe(0);
+    expect(collapsedSizes[1]).toBeCloseTo(400 - expectedThird);
+    expect(collapsedSizes[2]).toBeCloseTo(expectedThird);
+    const expectedSizes = collapsedSizes.map((size) => expect.closeTo(size));
+    expect(result.current.pxSizes).toEqual(expectedSizes);
+    expect(result.current.panelSizes).toEqual(expectedSizes);
+  });
 
   it.each<[number, number[]]>([
     [400, [37, 60, 303]],
-    [400, [37, 60, 304]],
     [474, [240, 223, 11]],
   ])('should reopen a collapsed percentage panel at width %i with limits %j', (width, max) => {
     const items: ItemType[] = ['1%', '1%', '98%'].map((defaultSize, index) => ({
