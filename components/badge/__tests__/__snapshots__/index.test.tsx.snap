@@ -304,12 +304,13 @@ exports[`Badge should render when count is changed 1`] = `
         style="transform: translateY(-100%);"
       >
         <span
+          aria-hidden="true"
           class="ant-scroll-number-only-unit"
         >
           9
         </span>
         <span
-          class="ant-scroll-number-only-unit"
+          class="ant-scroll-number-only-unit current"
           style="position: absolute; top: 100%; left: 0px;"
         >
           0
@@ -345,12 +346,13 @@ exports[`Badge should render when count is changed 2`] = `
         style="transform: translateY(-100%);"
       >
         <span
+          aria-hidden="true"
           class="ant-scroll-number-only-unit"
         >
           0
         </span>
         <span
-          class="ant-scroll-number-only-unit"
+          class="ant-scroll-number-only-unit current"
           style="position: absolute; top: 100%; left: 0px;"
         >
           1
@@ -460,13 +462,14 @@ exports[`Badge should render when count is changed 6`] = `
         style="transform: translateY(100%);"
       >
         <span
-          class="ant-scroll-number-only-unit"
+          class="ant-scroll-number-only-unit current"
           style="position: absolute; top: -100%; left: 0px;"
         >
           9
         </span>
         <span
-          class="ant-scroll-number-only-unit current"
+          aria-hidden="true"
+          class="ant-scroll-number-only-unit"
         >
           0
         </span>

@@ -268,6 +268,21 @@ describe('Badge', () => {
     expect(badgeRef.current).toBe(container.querySelector('.ant-badge'));
   });
 
+  it.each([
+    [1, 3],
+    [3, 1],
+  ])('should expose only the new count while scrolling from %i to %i', (from, to) => {
+    const inbox = (count: number) => (
+      <button type="button">
+        Inbox <Badge count={count} />
+      </button>
+    );
+    const { getByRole, rerender } = render(inbox(from));
+
+    rerender(inbox(to));
+    expect(getByRole('button')).toHaveAccessibleName(`Inbox ${to}`);
+  });
+
   it('should scroll down when count decreases after an unchanged digit update', () => {
     const { container, rerender } = render(<Badge count={5} />);
 

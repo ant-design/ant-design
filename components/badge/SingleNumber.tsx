@@ -15,7 +15,11 @@ const UnitNumber: React.FC<Readonly<UnitNumberProps>> = (props) => {
     style = { position: 'absolute', top: `${offset}00%`, left: 0 };
   }
   return (
-    <span style={style} className={clsx(`${prefixCls}-only-unit`, { current })}>
+    <span
+      style={style}
+      className={clsx(`${prefixCls}-only-unit`, { current })}
+      aria-hidden={current ? undefined : true}
+    >
       {value}
     </span>
   );
@@ -102,7 +106,7 @@ const SingleNumber: React.FC<Readonly<SingleNumberProps>> = (props) => {
           key={n}
           value={singleUnit}
           offset={unit < 0 ? index - prevIndex : index}
-          current={index === prevIndex}
+          current={singleUnit === value}
         />
       );
     });
