@@ -38,7 +38,7 @@ const StatisticTimer: React.FC<StatisticTimerProps> = (props) => {
     const timestamp = getTime(value);
 
     setShowTime({});
-    const timeDiff = !down ? now - timestamp : timestamp - now;
+    const timeDiff = down ? timestamp - now : Math.max(now - timestamp, 0);
 
     onChange?.(timeDiff);
 

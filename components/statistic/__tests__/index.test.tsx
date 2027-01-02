@@ -204,6 +204,25 @@ describe('Statistic', () => {
       );
     });
 
+    it('keeps countup changes at zero until the start time', () => {
+      const onChange = jest.fn();
+      const start = Date.now() + 1000;
+      const { container } = render(
+        <Statistic.Timer type="countup" value={start} onChange={onChange} />,
+      );
+
+      act(() => {
+        jest.advanceTimersByTime(500);
+      });
+      expect(container.querySelector('.ant-statistic-content-value')).toHaveTextContent('00:00:00');
+      expect(onChange).toHaveBeenLastCalledWith(0);
+
+      act(() => {
+        jest.advanceTimersByTime(1000);
+      });
+      expect(onChange.mock.lastCall?.[0]).toBeGreaterThan(0);
+    });
+
     it('countup', async () => {
       const onChange = jest.fn();
       const onFinish = jest.fn();
