@@ -114,10 +114,14 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
   // ===================== Size =====================
   const mergedSize = useSize(customSize);
 
+  const [mergedOrientation, mergedVertical] = useOrientation(orientation, vertical);
+
   const mergedProps: SegmentedProps = {
     ...props,
     options,
     size: mergedSize,
+    orientation: mergedOrientation,
+    vertical: mergedVertical,
     shape,
   };
 
@@ -161,8 +165,6 @@ const InternalSegmented = React.forwardRef<HTMLDivElement, SegmentedProps>((prop
       }),
     [options, prefixCls, mergedClassNames.icon, mergedStyles.icon],
   );
-
-  const [, mergedVertical] = useOrientation(orientation, vertical);
 
   const cls = clsx(
     className,
