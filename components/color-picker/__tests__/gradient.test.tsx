@@ -3,7 +3,8 @@ import { spyElementPrototypes } from '@rc-component/util';
 import { render } from '@testing-library/react';
 
 import { resetWarned } from '../../_util/warning';
-import { createEvent, fireEvent } from '../../../tests/utils';
+import { act, createEvent, fireEvent } from '../../../tests/utils';
+import ConfigProvider from '../../config-provider';
 import { AggregationColor } from '../color';
 import ColorPicker from '../ColorPicker';
 
@@ -258,6 +259,90 @@ describe('ColorPicker.gradient', () => {
     );
   });
 
+  it('keeps the dragged color selected when it is dragged out and back', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <ColorPicker
+        mode="gradient"
+        defaultValue={[
+          { color: '#FF0000', percent: 0 },
+          { color: '#00FF00', percent: 50 },
+          { color: '#0000FF', percent: 100 },
+        ]}
+        open
+        onChange={onChange}
+      />,
+    );
+    const getHandles = () =>
+      container.querySelectorAll<HTMLElement>('.ant-color-picker-gradient-slider [role="slider"]');
+
+    doMouseDown(container, 100, getHandles()[2], true);
+    // Move the real focus like a browser does, so releasing does not focus it again
+    act(() => {
+      getHandles()[2].focus();
+    });
+
+    // Drag out
+    doMouseMove(9999);
+    expect(onChange.mock.lastCall![0].getColors()).toHaveLength(2);
+
+    // Drag back
+    doMouseMove(90);
+    fireEvent.mouseUp(document);
+
+    expect(getHandles()).toHaveLength(3);
+    expect(getHandles()[2]).toHaveClass('ant-color-picker-slider-handle-active');
+  });
+
+  it('can edit after the popup is destroyed during a drag', () => {
+    const threeColors = [
+      { color: '#FF0000', percent: 0 },
+      { color: '#00FF00', percent: 50 },
+      { color: '#0000FF', percent: 100 },
+    ];
+    const twoColors = [threeColors[0], threeColors[2]];
+    const onChange = jest.fn();
+    const getPicker = (open: boolean, value: typeof threeColors) => (
+      <ConfigProvider theme={{ token: { motion: false } }}>
+        <ColorPicker
+          mode="gradient"
+          destroyOnHidden
+          open={open}
+          value={value}
+          onChange={onChange}
+        />
+      </ConfigProvider>
+    );
+    const { container, rerender } = render(getPicker(true, threeColors));
+    const slider = '.ant-color-picker-gradient-slider';
+
+    doMouseDown(
+      container,
+      100,
+      container.querySelectorAll<HTMLElement>(`${slider} [role="slider"]`)[2],
+      true,
+    );
+
+    // Release after the panel is gone
+    rerender(getPicker(false, threeColors));
+    act(() => {
+      jest.runAllTimers();
+    });
+    expect(container.querySelector(slider)).toBeFalsy();
+    fireEvent.mouseUp(document);
+
+    rerender(getPicker(false, twoColors));
+    rerender(getPicker(true, twoColors));
+
+    fireEvent.change(container.querySelector('.ant-color-picker-hex-input input')!, {
+      target: { value: 'ffffff' },
+    });
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.anything(),
+      'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(255,255,255) 100%)',
+    );
+  });
+
   it('should show the clear button only with allowClear', () => {
     const { container, rerender } = render(
       <ColorPicker mode={['single', 'gradient']} defaultValue="#123456" open />,
@@ -387,9 +472,7 @@ describe('ColorPicker.gradient', () => {
       document.querySelector('.ant-color-picker-presets .ant-color-picker-color-block-inner')!,
     );
     const color = onChange.mock.calls[0][0];
-    expect(color.toCssString()).toBe(
-      'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)',
-    );
+    expect(color.toCssString()).toBe('linear-gradient(90deg, rgb(255,0,0) 0%, rgb(0,0,255) 100%)');
     expect(document.querySelector('.ant-color-picker-presets-color-checked')).toBeTruthy();
   });
 });
@@ -475,5 +558,80 @@ describe('ColorPicker gradient keyboard deletion', () => {
       expect.anything(),
       'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(255,255,255) 50%)',
     );
+  });
+});
+
+describe('ColorPicker gradient with fewer stops', () => {
+  const threeStops = [colors[0], { color: '#00ff00', percent: 50 }, colors[1]];
+
+  const changeHex = (container: HTMLElement) => {
+    fireEvent.change(container.querySelector('.ant-color-picker-hex-input input')!, {
+      target: { value: 'ffffff' },
+    });
+  };
+
+  it('can edit a preset that has fewer stops than the selected index', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <ColorPicker
+        open
+        mode="gradient"
+        defaultValue={threeStops}
+        presets={[{ label: 'Linear', colors: [colors] }]}
+        onChange={onChange}
+      />,
+    );
+
+    fireEvent.focus(container.querySelectorAll(handleSelector)[2]);
+    fireEvent.click(
+      container.querySelector('.ant-color-picker-presets .ant-color-picker-color-block-inner')!,
+    );
+    expect(container.querySelectorAll(handleSelector)[1]).toHaveClass(
+      'ant-color-picker-slider-handle-active',
+    );
+
+    changeHex(container);
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.anything(),
+      'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(255,255,255) 100%)',
+    );
+  });
+
+  it('can edit a controlled value that has fewer stops than the selected index', () => {
+    const onChange = jest.fn();
+    const { container, rerender } = render(
+      <ColorPicker open mode="gradient" value={threeStops} onChange={onChange} />,
+    );
+
+    fireEvent.focus(container.querySelectorAll(handleSelector)[2]);
+    rerender(<ColorPicker open mode="gradient" value={colors} onChange={onChange} />);
+
+    changeHex(container);
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.anything(),
+      'linear-gradient(90deg, rgb(255,0,0) 0%, rgb(255,255,255) 100%)',
+    );
+
+    // Keep the second stop selected when the third one is back
+    rerender(<ColorPicker open mode="gradient" value={threeStops} onChange={onChange} />);
+    expect(container.querySelectorAll(handleSelector)[1]).toHaveClass(
+      'ant-color-picker-slider-handle-active',
+    );
+  });
+
+  it('can select and edit the second stop after clearing', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <ColorPicker open allowClear mode="gradient" defaultValue={threeStops} onChange={onChange} />,
+    );
+
+    fireEvent.focus(container.querySelectorAll(handleSelector)[2]);
+    fireEvent.click(container.querySelector('.ant-color-picker-clear')!);
+    fireEvent.focus(container.querySelectorAll(handleSelector)[1]);
+
+    changeHex(container);
+    const nextColors = onChange.mock.lastCall![0].getColors();
+    expect(nextColors.map(({ percent }: { percent: number }) => percent)).toEqual([0, 100]);
+    expect(nextColors[1].color.toHexString()).toBe('#ffffff');
   });
 });
