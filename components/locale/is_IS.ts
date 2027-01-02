@@ -19,6 +19,7 @@ const localeValues: Locale = {
     hide: 'Fela',
     placeholder: 'Vinsamlegast veldu',
     sortable: 'flokkanlegt',
+    clear: 'Hreinsa',
   },
   Table: {
     filterTitle: 'Afmarkanir',
@@ -159,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Gegnsætt',
     singleColor: 'Einlitur',
     gradientColor: 'Gradient litur',
+  },
+  Input: {
+    otpCell: 'Stafur ${index} af ${total}',
   },
 };
 
