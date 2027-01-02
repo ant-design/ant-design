@@ -133,7 +133,7 @@ const localeValues: Locale = {
         range: '${label} peab olema vahemikus ${min}–${max} tähemärki',
       },
       number: {
-        len: '${label} must be equal to ${len}',
+        len: '${label} peab olema ${len}',
         min: '${label} peab olema vähemalt ${min}',
         max: '${label} peab olema maksimaalne ${max}',
         range: '${label} peab olema vahemikus ${min}–${max}',
