@@ -11,6 +11,54 @@ describe('Empty', () => {
   mountTest(Empty);
   rtlTest(Empty);
 
+  it('hides built-in illustrations when the description provides the accessible text', () => {
+    const { container, rerender } = render(<Empty description="Nothing here" />);
+
+    expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.ant-empty-description')).toHaveTextContent('Nothing here');
+
+    rerender(<Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Still empty" />);
+    expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
+
+    rerender(<Empty />);
+    expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.ant-empty-description')).toHaveTextContent('No data');
+
+    rerender(<Empty description={42} />);
+    expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.ant-empty-description')).toHaveTextContent('42');
+
+    rerender(<Empty image={<svg data-testid="custom-image" />} description="Custom empty" />);
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
+
+    rerender(<Empty description={false} />);
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
+    expect(container.querySelector('.ant-empty-image title')).toHaveTextContent('No data');
+
+    rerender(<Empty description={true} />);
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
+    expect(container.querySelector('.ant-empty-description')).not.toBeInTheDocument();
+  });
+
+  it.each([null, ''])('keeps the built-in image accessible for description=%p', (description) => {
+    const { container } = render(<Empty description={description} />);
+
+    expect(container.querySelector('.ant-empty-description')).not.toBeInTheDocument();
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
+  });
+
+  it.each([
+    { name: 'whitespace', description: ' \t ' },
+    { name: 'an empty fragment', description: <React.Fragment /> },
+    { name: 'a React element', description: <span>Nothing here</span> },
+  ])('keeps the built-in image accessible alongside $name', ({ description }) => {
+    const { container } = render(<Empty description={description} />);
+
+    expect(container.querySelector('.ant-empty-description')).toBeInTheDocument();
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
+    expect(container.querySelector('.ant-empty-image title')).toHaveTextContent('No data');
+  });
+
   it('should support nativeElement ref', () => {
     const ref = React.createRef<React.ComponentRef<typeof Empty>>();
     const { container } = render(<Empty ref={ref} />);
@@ -114,6 +162,7 @@ describe('Empty', () => {
       </ConfigProvider>,
     );
     expect(container.querySelector('title')?.textContent).toBe('Empty');
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
   });
 
   it('PRESENTED_IMAGE_SIMPLE should render default description when locale is missing', () => {
@@ -188,11 +237,13 @@ describe('Empty', () => {
       'src',
       'https://example.com/foobar.jpg',
     );
+    expect(container.querySelector('.ant-empty-image')).not.toHaveAttribute('aria-hidden');
   });
 
   it('should render numeric 0 for description and children', () => {
     const { container } = render(<Empty description={0}>{0}</Empty>);
     expect(container.querySelector('.ant-empty-description')?.textContent).toBe('0');
+    expect(container.querySelector('.ant-empty-image')).toHaveAttribute('aria-hidden', 'true');
     expect(container.querySelector('.ant-empty-footer')?.textContent).toBe('0');
   });
 });
