@@ -70,7 +70,7 @@ export default function ItemHolder(props: ItemHolderProps) {
       // The element must be part of the DOMTree to use getComputedStyle
       // https://stackoverflow.com/questions/35360711/getcomputedstyle-returns-a-cssstyledeclaration-but-all-properties-are-empty-on-a
       const itemStyle = getComputedStyle(itemRef.current);
-      setMarginBottom(Number.parseInt(itemStyle.marginBottom, 10));
+      setMarginBottom(Number.parseFloat(itemStyle.marginBottom));
     }
   }, [hasError, isOnScreen]);
 
