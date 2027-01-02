@@ -23,7 +23,13 @@ import type {
   TableLocale,
   TransformColumns,
 } from '../interface';
-import { getColumnKey, getColumnPos, renderColumnTitle, safeColumnTitle } from '../util';
+import {
+  getColumnKey,
+  getColumnPos,
+  getOriginColumn,
+  renderColumnTitle,
+  safeColumnTitle,
+} from '../util';
 
 const ASCEND = 'ascend';
 const DESCEND = 'descend';
@@ -288,7 +294,7 @@ const stateToInfo = <RecordType extends AnyObject = AnyObject>(
 ): SorterResult<RecordType> => {
   const { column, sortOrder } = sorterState;
   return {
-    column,
+    column: getOriginColumn(column),
     order: sortOrder,
     field: column.dataIndex as SorterResult<RecordType>['field'],
     columnKey: column.key,
@@ -507,7 +513,7 @@ const useFilterSorter = <RecordType extends AnyObject = AnyObject>(
   // Get render columns title required props
   const columnTitleSorterProps = React.useMemo<ColumnTitleProps<RecordType>>(() => {
     const sortColumns = mergedSorterStates.map(({ column, sortOrder }) => ({
-      column,
+      column: getOriginColumn(column),
       order: sortOrder,
     }));
 

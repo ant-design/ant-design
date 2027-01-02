@@ -82,6 +82,35 @@ describe('Table.filter', () => {
     }
   }
 
+  // Mock `matchMedia` with a screen width that can change after render
+  function mockScreenWidth(initialWidth: number) {
+    let width = initialWidth;
+    const listeners = new Map<string, (e: { matches: boolean }) => void>();
+    const matches = (query: string) => {
+      const [, type, size] = /\((min|max)-width: (\d+)px\)/.exec(query) ?? [];
+      // Table also reads `prefers-reduced-motion`, which doesn't depend on the width
+      return !!type && (type === 'min' ? width >= Number(size) : width <= Number(size));
+    };
+    jest.spyOn(window, 'matchMedia').mockImplementation(
+      (query) =>
+        ({
+          matches: matches(query),
+          addEventListener: (_: string, listener: (e: { matches: boolean }) => void) => {
+            listeners.set(query, listener);
+          },
+          removeEventListener: jest.fn(),
+        }) as any,
+    );
+    return (newWidth: number) => {
+      width = newWidth;
+      act(() => {
+        listeners.forEach((listener, query) => {
+          listener({ matches: matches(query) });
+        });
+      });
+    };
+  }
+
   beforeEach(() => {
     jest.useFakeTimers();
   });
@@ -433,6 +462,250 @@ describe('Table.filter', () => {
 
     expect(container.querySelectorAll('thead th')).toHaveLength(1);
     expect(renderedNames(container)).toEqual(['Alice', 'Carol']);
+  });
+
+  it.each<[string, (col: ColumnType<any>) => ColumnsType<any>, string, TableProps<any>]>([
+    [
+      'after a column hidden by responsive',
+      (col) => [{ title: 'Hidden', dataIndex: 'name', responsive: ['md'] }, col],
+      '1',
+      {},
+    ],
+    [
+      'with a sorter after a column hidden by responsive',
+      (col) => [
+        { title: 'Hidden', dataIndex: 'name', responsive: ['md'] },
+        { ...col, sorter: () => 0 },
+      ],
+      '1',
+      {},
+    ],
+    [
+      'after a hidden column',
+      (col) => [{ title: 'Hidden', dataIndex: 'name', hidden: true }, col],
+      '1',
+      {},
+    ],
+    [
+      'after a hidden column in an expandable table',
+      (col) => [{ title: 'Hidden', dataIndex: 'name', hidden: true }, col],
+      '1',
+      { expandable: { expandedRowRender: () => null } },
+    ],
+    [
+      'after a hidden column in a column group',
+      (col) => [
+        { title: 'Group', children: [{ title: 'Age', dataIndex: 'age', hidden: true }, col] },
+      ],
+      '0-1',
+      {},
+    ],
+    [
+      'after a column group',
+      (col) => [{ title: 'Group', children: [{ title: 'Age', dataIndex: 'age' }] }, col],
+      '1',
+      {},
+    ],
+    [
+      'inside a column group',
+      (col) => [{ title: 'Group', children: [{ title: 'Age', dataIndex: 'age' }, col] }],
+      '0-1',
+      {},
+    ],
+    [
+      'in an expandable table',
+      (col) => [col],
+      '0',
+      { expandable: { expandedRowRender: () => null } },
+    ],
+  ])('filters a column without key or dataIndex %s', (_, getColumns, columnKey, tableProps) => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <Table
+        columns={getColumns({
+          title: 'Name',
+          className: 'keyless-name',
+          filters: [
+            { text: 'Jack', value: 'Jack' },
+            { text: 'Lucy', value: 'Lucy' },
+          ],
+          onFilter: filterFn,
+          render: (_, record) => record.name,
+        })}
+        dataSource={data}
+        pagination={false}
+        onChange={onChange}
+        {...tableProps}
+      />,
+    );
+
+    fireEvent.click(container.querySelector('.ant-dropdown-trigger')!);
+    fireEvent.click(container.querySelectorAll('.ant-dropdown-menu-item')[0]);
+    fireEvent.click(
+      container.querySelector(
+        '.ant-table-filter-dropdown-btns .ant-btn-color-primary.ant-btn-variant-solid',
+      )!,
+    );
+
+    const names = Array.from(container.querySelectorAll('tbody td.keyless-name')).map(
+      (td) => td.textContent,
+    );
+    expect(names).toEqual(['Jack']);
+    expect(onChange.mock.calls[0][1]).toEqual({ [columnKey]: ['Jack'] });
+  });
+
+  it('keeps separate filter states for a column object used twice', () => {
+    const onChange = jest.fn();
+    const column: ColumnType<any> = {
+      title: 'Name',
+      filters: [{ text: 'Jack', value: 'Jack' }],
+      onFilter: filterFn,
+      render: (_, record) => record.name,
+    };
+    const { container } = render(createTable({ columns: [column, column], onChange }));
+
+    fireEvent.click(container.querySelectorAll('.ant-dropdown-trigger')[1]);
+    fireEvent.click(container.querySelector('.ant-dropdown-menu-item')!);
+    fireEvent.click(
+      container.querySelector(
+        '.ant-table-filter-dropdown-btns .ant-btn-color-primary.ant-btn-variant-solid',
+      )!,
+    );
+
+    expect(renderedNames(container)).toEqual(['Jack']);
+    expect(onChange.mock.calls[0][1]).toEqual({ '0': null, '1': ['Jack'] });
+  });
+
+  it('keeps the filter state of a column without key or dataIndex across responsive changes', () => {
+    const resizeScreen = mockScreenWidth(375);
+    const { container } = render(
+      <Table
+        columns={[
+          { title: 'Hidden', dataIndex: 'name', responsive: ['md'] },
+          {
+            title: 'Name',
+            className: 'keyless-name',
+            filters: [
+              { text: 'Jack', value: 'Jack' },
+              { text: 'Lucy', value: 'Lucy' },
+            ],
+            onFilter: filterFn,
+            render: (_, record) => record.name,
+          },
+        ]}
+        dataSource={data}
+        pagination={false}
+      />,
+    );
+    const getNames = () =>
+      Array.from(container.querySelectorAll('tbody td.keyless-name')).map((td) => td.textContent);
+    const filter = (...indexes: number[]) => {
+      fireEvent.click(container.querySelector('.ant-dropdown-trigger')!);
+      indexes.forEach((index) => {
+        fireEvent.click(container.querySelectorAll('.ant-dropdown-menu-item')[index]);
+      });
+      fireEvent.click(
+        container.querySelector(
+          '.ant-table-filter-dropdown-btns .ant-btn-color-primary.ant-btn-variant-solid',
+        )!,
+      );
+    };
+
+    filter(0);
+    expect(getNames()).toEqual(['Jack']);
+
+    resizeScreen(1024);
+    expect(container.querySelectorAll('thead th')).toHaveLength(2);
+    expect(getNames()).toEqual(['Jack']);
+    expect(container.querySelector('.ant-table-filter-trigger')).toHaveClass('active');
+
+    // Unselect Jack and select Lucy
+    filter(0, 1);
+    expect(getNames()).toEqual(['Lucy']);
+
+    resizeScreen(375);
+    expect(container.querySelectorAll('thead th')).toHaveLength(1);
+    expect(getNames()).toEqual(['Lucy']);
+    expect(container.querySelector('.ant-table-filter-trigger')).toHaveClass('active');
+
+    jest.restoreAllMocks();
+  });
+
+  it.each<[string, (col: ColumnType<any>) => ColumnsType<any>, ColumnsType<any>]>([
+    [
+      'its column is removed and a column without key or dataIndex has the same key',
+      (col) => [
+        { title: 'Group', children: [{ title: 'Age', render: () => 'age' }] },
+        { ...col, key: '0-0' },
+      ],
+      [{ title: 'Group', children: [{ title: 'Age', render: () => 'age' }] }],
+    ],
+    [
+      'its column is no longer filterable',
+      (col) => [{ ...col, key: 'name' }],
+      [{ title: 'Name', dataIndex: 'name', key: 'name' }],
+    ],
+  ])('should not keep a filter state when %s', (_, getColumns, newColumns) => {
+    const nameColumn: ColumnType<any> = {
+      title: 'Name',
+      dataIndex: 'name',
+      filters: [
+        { text: 'Jack', value: 'Jack' },
+        { text: 'Lucy', value: 'Lucy' },
+      ],
+      onFilter: filterFn,
+    };
+    // Another filter column, so that the table still has filter states
+    const otherColumn: ColumnType<any> = {
+      title: 'Other',
+      key: 'other',
+      filters: [{ text: 'All', value: 'all' }],
+      onFilter: () => true,
+    };
+    const { container, rerender } = render(
+      createTable({ columns: [...getColumns(nameColumn), otherColumn] }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-dropdown-trigger')!);
+    fireEvent.click(container.querySelectorAll('.ant-dropdown-menu-item')[0]);
+    fireEvent.click(
+      container.querySelector(
+        '.ant-table-filter-dropdown-btns .ant-btn-color-primary.ant-btn-variant-solid',
+      )!,
+    );
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
+
+    rerender(createTable({ columns: [...newColumns, otherColumn] }));
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(4);
+  });
+
+  it.each<[string, (col: ColumnType<any>) => ColumnsType<any>]>([
+    ['with dataIndex', (col) => [{ ...col, dataIndex: 'name' }]],
+    ['without key or dataIndex', (col) => [col]],
+    [
+      'without key or dataIndex after a hidden column in a column group',
+      (col) => [
+        { title: 'Group', children: [{ title: 'Age', dataIndex: 'age', hidden: true }, col] },
+      ],
+    ],
+  ])('keeps the selection when a column %s switches to server filtering', (_, getColumns) => {
+    const onFilter = jest.fn(filterFn);
+    const serverColumn: ColumnType<any> = {
+      title: 'Name',
+      filters: [{ text: 'Jack', value: 'Jack' }],
+      defaultFilteredValue: ['Jack'],
+      render: (_value, record) => record.name,
+    };
+    const { container, rerender } = render(
+      createTable({ columns: getColumns({ ...serverColumn, onFilter }) }),
+    );
+    expect(renderedNames(container)).toEqual(['Jack']);
+
+    onFilter.mockClear();
+    rerender(createTable({ columns: getColumns(serverColumn) }));
+    expect(renderedNames(container)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
+    expect(onFilter).not.toHaveBeenCalled();
+    expect(container.querySelector('.ant-table-filter-trigger')).toHaveClass('active');
   });
 
   it('should handle filteredValue and non-array filterValue as expected', () => {
