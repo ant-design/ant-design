@@ -1091,6 +1091,24 @@ exports[`Upload List should support removeIcon and downloadIcon 1`] = `
         <span
           class="ant-upload-list-item-actions picture"
         >
+          <a
+            aria-disabled="false"
+            aria-label="Preview file"
+            class="ant-btn css-var-root ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only ant-upload-list-item-action"
+            href="https://cdn.xxx.com/aaa"
+            rel="noopener noreferrer"
+            tabindex="0"
+            target="_blank"
+            title="Preview file"
+          >
+            <span
+              class="ant-btn-icon"
+            >
+              <i>
+                PV
+              </i>
+            </span>
+          </a>
           <button
             aria-label="Download file"
             class="ant-btn css-var-root ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only ant-upload-list-item-action"
@@ -1240,6 +1258,24 @@ exports[`Upload List should support removeIcon and downloadIcon 2`] = `
         <span
           class="ant-upload-list-item-actions picture"
         >
+          <a
+            aria-disabled="false"
+            aria-label="Preview file"
+            class="ant-btn css-var-root ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only ant-upload-list-item-action"
+            href="https://cdn.xxx.com/aaa"
+            rel="noopener noreferrer"
+            tabindex="0"
+            target="_blank"
+            title="Preview file"
+          >
+            <span
+              class="ant-btn-icon"
+            >
+              <i>
+                PV
+              </i>
+            </span>
+          </a>
           <button
             aria-label="Download file"
             class="ant-btn css-var-root ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only ant-upload-list-item-action"
@@ -1548,6 +1584,24 @@ exports[`Upload List should support showXxxIcon functions 1`] = `
         <span
           class="ant-upload-list-item-actions"
         >
+          <a
+            aria-disabled="false"
+            aria-label="Preview file"
+            class="ant-btn css-var-root ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only ant-upload-list-item-action"
+            href="https://cdn.xxx.com/aaa"
+            rel="noopener noreferrer"
+            tabindex="0"
+            target="_blank"
+            title="Preview file"
+          >
+            <span
+              class="ant-btn-icon"
+            >
+              <i>
+                PV
+              </i>
+            </span>
+          </a>
           <button
             aria-label="Download file"
             class="ant-btn css-var-root ant-btn-text ant-btn-color-default ant-btn-variant-text ant-btn-sm ant-btn-icon-only ant-upload-list-item-action"

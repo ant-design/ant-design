@@ -615,6 +615,85 @@ describe('Upload List', () => {
     unmount();
   });
 
+  it.each(['picture-card', 'picture-circle'] as const)(
+    'shows previews by default in %s',
+    (listType) => {
+      const { container } = render(<Upload listType={listType} fileList={fileList} />);
+      expect(container.querySelectorAll('.ant-upload-list-item-actions .anticon-eye')).toHaveLength(
+        2,
+      );
+    },
+  );
+
+  // https://github.com/ant-design/ant-design/issues/46199
+  it.each(['text', 'picture'] as const)('opts into preview actions in the %s list', (listType) => {
+    const onPreview = jest.fn();
+    const props = { listType, fileList, onPreview };
+    const { container, rerender } = render(<Upload {...props} />);
+    const actions = () => container.querySelectorAll('.ant-upload-list-item-actions .anticon-eye');
+    expect(actions()).toHaveLength(0);
+
+    rerender(<Upload {...props} showUploadList={{ showPreviewIcon: true }} />);
+    expect(actions()).toHaveLength(2);
+    const link = actions()[0].closest('a')!;
+    expect(link).toHaveAttribute('href', fileList[0].url);
+    expect(link).toHaveAccessibleName('Preview file');
+    expect(fireEvent.click(link)).toBe(false);
+    expect(onPreview).toHaveBeenCalledTimes(1);
+    expect(onPreview).toHaveBeenCalledWith(fileList[0]);
+  });
+
+  it.each(['text', 'picture'] as const)(
+    'requires a preview handler for data URL thumbnails in the %s list',
+    (listType) => {
+      const file = { uid: '1', name: 'local.png', thumbUrl: 'data:image/png;base64,AA==' };
+      const props = { listType, fileList: [file], showUploadList: { showPreviewIcon: true } };
+      const { queryByLabelText, getByRole, rerender } = render(<Upload {...props} />);
+      expect(queryByLabelText('Preview file')).toBeNull();
+
+      const onPreview = jest.fn();
+      rerender(<Upload {...props} onPreview={onPreview} />);
+      fireEvent.click(getByRole('button', { name: 'Preview file' }));
+      expect(onPreview).toHaveBeenCalledWith(file);
+    },
+  );
+
+  it('renders a text preview action without icon-only sizing', () => {
+    const { getByRole } = render(
+      <Upload
+        fileList={[{ uid: '1', name: 'file.txt', url: '/file.txt' }]}
+        showUploadList={{ showPreviewIcon: true, previewIcon: 'Preview file' }}
+      />,
+    );
+    const link = getByRole('link', { name: 'Preview file' });
+    expect(link).toHaveTextContent('Preview file');
+    expect(link).not.toHaveClass('ant-btn-icon-only');
+  });
+
+  it('supports a custom preview action for local files with an onPreview handler', () => {
+    const files: UploadFile[] = [
+      { uid: '1', name: 'local.txt' },
+      { uid: '2', name: 'hidden.txt' },
+      { uid: '3', name: 'sending.txt', status: 'uploading' },
+    ];
+    const showUploadList: UploadProps['showUploadList'] = {
+      showPreviewIcon: (file) => file.uid !== '2',
+      previewIcon: (file) => <span>View {file.name}</span>,
+    };
+    const onPreview = jest.fn();
+    const { container, rerender } = render(
+      <Upload fileList={files} showUploadList={showUploadList} />,
+    );
+    expect(container.querySelector('[aria-label="Preview file"]')).toBeNull();
+
+    rerender(<Upload fileList={files} showUploadList={showUploadList} onPreview={onPreview} />);
+    const buttons = container.querySelectorAll('button[aria-label="Preview file"]');
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toHaveTextContent('View local.txt');
+    fireEvent.click(buttons[0]);
+    expect(onPreview).toHaveBeenCalledWith(files[0]);
+  });
+
   it('should support showRemoveIcon and showPreviewIcon', () => {
     const list = [
       {

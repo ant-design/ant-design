@@ -39,7 +39,7 @@ const InternalUploadList: React.ForwardRefRenderFunction<UploadListRef, UploadLi
     isImageUrl: isImgUrl = isImageUrl,
     prefixCls: customizePrefixCls,
     items = [],
-    showPreviewIcon = true,
+    showPreviewIcon,
     showRemoveIcon = true,
     showDownloadIcon = false,
     removeIcon,
