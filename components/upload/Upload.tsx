@@ -239,6 +239,10 @@ const InternalUpload: React.ForwardRefRenderFunction<UploadRef, UploadProps> = (
         }
         clone.uid = fileObj.uid;
         triggerFileObj = clone;
+      } else if (Object.isFrozen(fileObj)) {
+        // The previous `onChange` may freeze the list, e.g. when it is stored with immer
+        triggerFileObj = { ...fileObj, status: 'uploading' };
+        newFileList = updateFileList(triggerFileObj, newFileList);
       } else {
         // Inject `uploading` status
         fileObj.status = 'uploading';
