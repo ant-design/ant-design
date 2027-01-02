@@ -1,6 +1,6 @@
 import type { CSSObject } from '@ant-design/cssinjs';
 
-import { genFocusOutline, resetComponent, textEllipsis } from '../../style';
+import { genClearIconStyle, resetComponent, textEllipsis } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 import type { GenerateStyle } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
@@ -55,6 +55,7 @@ const genBaseStyle: GenerateStyle<SelectToken, CSSObject> = (token) => {
 
       // ========================== Clear ==========================
       [`${componentCls}-clear`]: {
+        ...genClearIconStyle(token),
         position: 'absolute',
         top: '50%',
         insetInlineStart: 'auto',
@@ -66,7 +67,6 @@ const genBaseStyle: GenerateStyle<SelectToken, CSSObject> = (token) => {
         marginTop: token.calc(token.fontSizeIcon).mul(-1).div(2).equal(),
         padding: 0,
         background: 'transparent',
-        color: token.colorTextQuaternary,
         fontSize: token.fontSizeIcon,
         fontFamily: 'inherit',
         fontStyle: 'normal',
@@ -87,16 +87,6 @@ const genBaseStyle: GenerateStyle<SelectToken, CSSObject> = (token) => {
 
         '&:before': {
           display: 'block',
-        },
-
-        '&:hover': {
-          color: token.colorIcon,
-        },
-
-        '&:focus-visible': {
-          color: token.colorIcon,
-          borderRadius: token.borderRadiusSM,
-          ...genFocusOutline(token),
         },
       },
 

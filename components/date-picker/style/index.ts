@@ -2,7 +2,7 @@ import type { CSSObject } from '@ant-design/cssinjs';
 import { unit } from '@ant-design/cssinjs';
 
 import { genPlaceholderStyle, initInputToken } from '../../input/style';
-import { genFocusOutline, resetComponent, textEllipsis } from '../../style';
+import { genClearIconStyle, resetComponent, textEllipsis } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 import {
   initMoveMotion,
@@ -202,10 +202,10 @@ const genPickerStyle: GenerateStyle<PickerToken> = (token) => {
         },
 
         [`${componentCls}-clear`]: {
+          ...genClearIconStyle(token),
           position: 'absolute',
           top: '50%',
           insetInlineEnd: 0,
-          color: colorTextQuaternary,
           lineHeight: 1,
           padding: 0,
           fontSize: 'inherit',
@@ -221,16 +221,6 @@ const genPickerStyle: GenerateStyle<PickerToken> = (token) => {
 
           '> *': {
             verticalAlign: 'top',
-          },
-
-          '&:hover': {
-            color: colorIcon,
-          },
-
-          '&:focus-visible': {
-            color: token.colorIcon,
-            borderRadius: token.borderRadiusSM,
-            ...genFocusOutline(token),
           },
         },
 
