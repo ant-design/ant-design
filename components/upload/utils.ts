@@ -48,7 +48,7 @@ const extname = (url = '') => {
   return (/\.[^./\\]*$/.exec(filename) || [''])[0];
 };
 
-const isImageFileType = (type: string): boolean => type.indexOf('image/') === 0;
+const isImageFileType = (type: string): boolean => /^image\//i.test(type);
 
 const imageExtensions = [
   '.avif',
@@ -73,13 +73,12 @@ export const isImageUrl = (file: UploadFile): boolean => {
     return isImageFileType(file.type);
   }
   const url = file.thumbUrl || file.url || '';
-  const extension = extname(url || file.name);
-  if (/^data:image\//.test(url) || imageExtensions.includes(extension?.toLowerCase() || '')) {
-    return true;
+  if (/^data:/i.test(url)) {
+    return isImageFileType(url.slice(5));
   }
-  if (/^data:/.test(url)) {
-    // other file types of base64
-    return false;
+  const extension = extname(url || file.name);
+  if (imageExtensions.includes(extension?.toLowerCase() || '')) {
+    return true;
   }
   if (extension) {
     // other file types which have extension
