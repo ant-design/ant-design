@@ -2207,6 +2207,86 @@ describe('Form', () => {
     expect(container.querySelector('.ant-form-item-has-warning')).toBeTruthy();
   });
 
+  // https://github.com/ant-design/ant-design/issues/50017
+  it('should not duplicate explain when the same message switches between error and warning', async () => {
+    const Demo = ({ warningOnly }: { warningOnly: boolean }) => (
+      <Form>
+        <Form.Item
+          name="test"
+          rules={[{ warningOnly, validator: () => Promise.reject(new Error('same')) }]}
+        >
+          <Input />
+        </Form.Item>
+      </Form>
+    );
+
+    const { container, rerender } = render(<Demo warningOnly={false} />);
+    const getExplains = (status: 'error' | 'warning') =>
+      Array.from(container.querySelectorAll(`.ant-form-item-explain-${status}`));
+
+    await changeValue(0, 'init');
+    expect(getExplains('error')).toHaveLength(1);
+
+    const switchStatus = async (prev: 'error' | 'warning', next: 'error' | 'warning') => {
+      const prevExplains = getExplains(prev);
+
+      rerender(<Demo warningOnly={next === 'warning'} />);
+      await changeValue(0, next, 0);
+
+      // The previous list is cleared with a delay, so both exist for a short time
+      await waitFakeTimer(1, 5);
+      const nextExplains = getExplains(next);
+      expect(nextExplains).toHaveLength(1);
+      expect(getExplains(prev)).toHaveLength(1);
+      expect(getExplains(prev)[0]).toBe(prevExplains[0]);
+
+      await waitFakeTimer(100, 20);
+      expect(getExplains(prev)).toHaveLength(0);
+      expect(getExplains(next)).toHaveLength(1);
+      expect(getExplains(next)[0]).toBe(nextExplains[0]);
+    };
+
+    await switchStatus('error', 'warning');
+    await switchStatus('warning', 'error');
+  });
+
+  it.each([[[0, '0', '0-fallback-0']], [['a', 'a', 'a-fallback-0']]])(
+    'ErrorList should keep keys unique when %j switch status',
+    async (messages) => {
+      const { container, rerender } = render(<Form.ErrorList errors={messages} />);
+      const getTexts = (status: 'error' | 'warning') =>
+        Array.from(container.querySelectorAll(`[class*="item-explain-${status}"]`)).map(
+          (node) => node.textContent,
+        );
+      const texts = messages.map(String);
+      await waitFakeTimer(100, 20);
+      expect(getTexts('error')).toEqual(texts);
+
+      for (const [prev, next] of [
+        ['error', 'warning'],
+        ['warning', 'error'],
+      ] as const) {
+        rerender(
+          <Form.ErrorList
+            errors={next === 'error' ? messages : undefined}
+            warnings={next === 'warning' ? messages : undefined}
+          />,
+        );
+
+        // The previous list is cleared with a delay, so both exist for a short time
+        await waitFakeTimer(1, 5);
+        expect(getTexts(prev)).toEqual(texts);
+        expect(getTexts(next)).toEqual(texts);
+
+        await waitFakeTimer(100, 20);
+        expect(getTexts(prev)).toEqual([]);
+        expect(getTexts(next)).toEqual(texts);
+      }
+
+      expect(errorSpy).not.toHaveBeenCalled();
+    },
+  );
+
   it('not warning when remove on validate', async () => {
     let rejectFn: (reason?: any) => void = jest.fn();
 
