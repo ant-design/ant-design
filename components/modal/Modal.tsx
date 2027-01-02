@@ -11,7 +11,6 @@ import { useMergeSemantic } from '../_util/hooks/useMergeSemantic';
 import { isNumber, isPlainObject } from '../_util/is';
 import { getTransitionName } from '../_util/motion';
 import type { Breakpoint } from '../_util/responsiveObserver';
-import { canUseDocElement } from '../_util/styleChecker';
 import { devUseWarning } from '../_util/warning';
 import ZIndexContext from '../_util/zindexContext';
 import { ConfigContext } from '../config-provider';
@@ -20,11 +19,10 @@ import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import useFocusable from '../drawer/useFocusable';
 import Skeleton from '../skeleton';
 import { usePanelRef } from '../watermark/context';
-import type { ModalProps, ModalSemanticAllType, MousePosition } from './interface';
+import getMousePosition from './getMousePosition';
+import type { ModalProps, ModalSemanticAllType } from './interface';
 import { Footer, renderCloseIcon } from './shared';
 import useStyle from './style';
-
-let mousePosition: MousePosition;
 
 type ModalSemanticName = keyof NonNullable<ModalSemanticAllType['classNames']>;
 type ModalSemanticRenderInfo = {
@@ -35,25 +33,6 @@ type ModalSemanticRenderInfo = {
 interface InternalModalProps extends ModalProps {
   _semanticOmit?: readonly ModalSemanticName[];
   _renderSemanticContent?: (semantic: ModalSemanticRenderInfo) => React.ReactNode;
-}
-
-// ref: https://github.com/ant-design/ant-design/issues/15795
-const getClickPosition = (e: MouseEvent) => {
-  mousePosition = {
-    x: e.pageX,
-    y: e.pageY,
-  };
-  // 100ms 内发生过点击事件，则从点击位置动画展示
-  // 否则直接 zoom 展示
-  // 这样可以兼容非点击方式展开
-  setTimeout(() => {
-    mousePosition = null;
-  }, 100);
-};
-
-// 只有点击事件支持从鼠标位置动画展开
-if (canUseDocElement()) {
-  document.documentElement.addEventListener('click', getClickPosition, true);
 }
 
 const Modal: React.FC<ModalProps> = (props) => {
@@ -296,7 +275,7 @@ const Modal: React.FC<ModalProps> = (props) => {
           rootStyle={dialogStyles.root}
           footer={dialogFooter}
           visible={open}
-          mousePosition={customizeMousePosition ?? mousePosition}
+          mousePosition={customizeMousePosition ?? getMousePosition()}
           onClose={handleCancel as DialogProps['onClose']}
           closable={mergedClosable}
           closeIcon={mergedCloseIcon}
