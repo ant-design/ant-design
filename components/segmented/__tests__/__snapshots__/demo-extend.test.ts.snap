@@ -1887,6 +1887,7 @@ exports[`renders components/segmented/demo/style-class.tsx extend context correc
         />
         <div
           class="ant-segmented-item-label"
+          title="Boost"
         >
           <span
             class="ant-segmented-item-icon"
@@ -1926,6 +1927,7 @@ exports[`renders components/segmented/demo/style-class.tsx extend context correc
         />
         <div
           class="ant-segmented-item-label"
+          title="Stream"
         >
           <span
             class="ant-segmented-item-icon"
@@ -1965,6 +1967,7 @@ exports[`renders components/segmented/demo/style-class.tsx extend context correc
         />
         <div
           class="ant-segmented-item-label"
+          title="Cloud"
         >
           <span
             class="ant-segmented-item-icon"
@@ -2018,6 +2021,7 @@ exports[`renders components/segmented/demo/style-class.tsx extend context correc
         />
         <div
           class="ant-segmented-item-label"
+          title="Boost"
         >
           <span
             class="ant-segmented-item-icon"
@@ -2059,6 +2063,7 @@ exports[`renders components/segmented/demo/style-class.tsx extend context correc
         />
         <div
           class="ant-segmented-item-label"
+          title="Stream"
         >
           <span
             class="ant-segmented-item-icon"
@@ -2100,6 +2105,7 @@ exports[`renders components/segmented/demo/style-class.tsx extend context correc
         />
         <div
           class="ant-segmented-item-label"
+          title="Cloud"
         >
           <span
             class="ant-segmented-item-icon"
@@ -2247,6 +2253,7 @@ exports[`renders components/segmented/demo/with-icon.tsx extend context correctl
       />
       <div
         class="ant-segmented-item-label"
+        title="List"
       >
         <span
           class="ant-segmented-item-icon"
@@ -2286,6 +2293,7 @@ exports[`renders components/segmented/demo/with-icon.tsx extend context correctl
       />
       <div
         class="ant-segmented-item-label"
+        title="Kanban"
       >
         <span
           class="ant-segmented-item-icon"
@@ -2325,6 +2333,7 @@ exports[`renders components/segmented/demo/with-icon.tsx extend context correctl
       />
       <div
         class="ant-segmented-item-label"
+        title="Calendar"
       >
         <span
           class="ant-segmented-item-icon"

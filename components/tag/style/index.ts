@@ -164,6 +164,11 @@ const genBaseStyle: GenerateStyle<TagToken, CSSInterpolation> = (token) => {
       [`> ${token.iconCls} + span, > span + ${token.iconCls}, > svg + span, > span + svg`]: {
         marginInlineStart: paddingInline,
       },
+
+      // A text icon is wrapped in a `${componentCls}-icon` span.
+      [`> ${componentCls}-icon + span`]: {
+        marginInlineStart: paddingInline,
+      },
     },
 
     [`&${token.componentCls}-solid`]: {

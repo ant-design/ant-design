@@ -824,6 +824,7 @@ exports[`Segmented render with icons 1`] = `
       />
       <div
         class="ant-segmented-item-label"
+        title="KanbanYes"
       >
         <span
           class="ant-segmented-item-icon"
