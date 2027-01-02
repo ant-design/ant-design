@@ -40,6 +40,7 @@ export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
 
         display: 'inline-flex',
         flexWrap: 'wrap',
+        maxWidth: '100%',
         columnGap: token.marginXS,
 
         // Group > Grid
@@ -54,6 +55,7 @@ export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
 
         display: 'inline-flex',
         alignItems: 'baseline',
+        maxWidth: '100%',
         cursor: 'pointer',
 
         // Fix checkbox & radio in flex align #30260
@@ -67,6 +69,12 @@ export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
         // Checkbox near checkbox
         [`& + ${wrapperCls}`]: {
           marginInlineStart: 0,
+        },
+
+        // Allow the label to shrink so that its content can be truncated
+        // https://github.com/ant-design/ant-design/issues/47296
+        [`${checkboxCls}-label`]: {
+          minWidth: 0,
         },
       },
 
