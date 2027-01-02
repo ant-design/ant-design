@@ -4,7 +4,7 @@ import type { CarouselProps, CarouselRef, DotPlacement } from '..';
 import Carousel from '..';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { fireEvent, render, waitFakeTimer } from '../../../tests/utils';
+import { act, fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import zhCN from '../../locale/zh_CN';
 
@@ -179,6 +179,34 @@ describe('Carousel', () => {
 
       // Should stay on second slide instead of jumping to first
       expect(ref.current?.innerSlider.state.currentSlide).toBe(1);
+    });
+
+    it('should not override slide changes when LTR slides render asynchronously', async () => {
+      const Wrapper = ({ children }: { children?: React.ReactNode }) => {
+        const ref = React.useRef<CarouselRef>(null);
+
+        React.useLayoutEffect(() => {
+          if (children) {
+            ref.current?.goTo(2, true);
+          }
+        }, [children]);
+
+        return <Carousel ref={ref}>{children}</Carousel>;
+      };
+
+      const { rerender, container } = render(<Wrapper />);
+
+      rerender(
+        <Wrapper>
+          <div>Slide 1</div>
+          <div>Slide 2</div>
+          <div>Slide 3</div>
+        </Wrapper>,
+      );
+
+      await waitFakeTimer();
+
+      expect(container.querySelector('.slick-active')?.textContent).toBe('Slide 3');
     });
 
     it('should not overflow when children are removed', async () => {
@@ -447,6 +475,180 @@ describe('Carousel', () => {
       expect(container.querySelector('.slick-active')?.textContent).toBe('Slide 3');
       fireEvent.click(nextArrow!);
       expect(container.querySelector('.slick-active')?.textContent).toBe('Slide 2');
+    });
+
+    it('should apply initialSlide in RTL when slides render asynchronously', async () => {
+      const { container, rerender } = render(
+        <ConfigProvider direction="rtl">
+          <Carousel rtl initialSlide={1} />
+        </ConfigProvider>,
+      );
+
+      rerender(
+        <ConfigProvider direction="rtl">
+          <Carousel rtl initialSlide={1}>
+            <div>Slide 1</div>
+            <div>Slide 2</div>
+            <div>Slide 3</div>
+            <div>Slide 4</div>
+          </Carousel>
+        </ConfigProvider>,
+      );
+
+      await waitFakeTimer();
+
+      expect(container.querySelector('.slick-active')?.textContent).toBe('Slide 2');
+      expect(container.querySelectorAll('.slick-dots li')[2]).toHaveClass('slick-active');
+    });
+
+    it('should not override explicit navigation when RTL slides render asynchronously', async () => {
+      const Wrapper = ({ children }: { children?: React.ReactNode }) => {
+        const ref = React.useRef<CarouselRef>(null);
+
+        React.useLayoutEffect(() => {
+          if (children) {
+            ref.current?.goTo(1, true);
+          }
+        }, [children]);
+
+        return (
+          <ConfigProvider direction="rtl">
+            <Carousel rtl ref={ref}>
+              {children}
+            </Carousel>
+          </ConfigProvider>
+        );
+      };
+
+      const { container, rerender } = render(<Wrapper />);
+
+      rerender(
+        <Wrapper>
+          <div>Slide 1</div>
+          <div>Slide 2</div>
+          <div>Slide 3</div>
+        </Wrapper>,
+      );
+
+      await waitFakeTimer();
+
+      expect(container.querySelector('.slick-active')?.textContent).toBe('Slide 2');
+    });
+
+    it.each([
+      ['next', 0, 'Slide 4'],
+      ['prev', 1, 'Slide 3'],
+    ] as const)(
+      'should not override explicit %s when RTL slides render asynchronously',
+      async (action, initialSlide, activeSlide) => {
+        const Wrapper = ({ children }: { children?: React.ReactNode }) => {
+          const ref = React.useRef<CarouselRef>(null);
+
+          React.useLayoutEffect(() => {
+            if (children) {
+              ref.current?.[action]();
+            }
+          }, [children]);
+
+          return (
+            <ConfigProvider direction="rtl">
+              <Carousel rtl initialSlide={initialSlide} ref={ref}>
+                {children}
+              </Carousel>
+            </ConfigProvider>
+          );
+        };
+
+        const { container, rerender } = render(<Wrapper />);
+
+        rerender(
+          <Wrapper>
+            <div>Slide 1</div>
+            <div>Slide 2</div>
+            <div>Slide 3</div>
+            <div>Slide 4</div>
+          </Wrapper>,
+        );
+
+        await waitFakeTimer();
+
+        expect(container.querySelector('.slick-active')?.textContent).toBe(activeSlide);
+      },
+    );
+
+    it('should not override explicit navigation requested before RTL slides render', async () => {
+      const ref = React.createRef<CarouselRef>();
+      const { container, rerender } = render(
+        <ConfigProvider direction="rtl">
+          <Carousel rtl ref={ref} />
+        </ConfigProvider>,
+      );
+
+      ref.current?.goTo(1, true);
+
+      rerender(
+        <ConfigProvider direction="rtl">
+          <Carousel rtl ref={ref}>
+            <div>Slide 1</div>
+            <div>Slide 2</div>
+            <div>Slide 3</div>
+            <div>Slide 4</div>
+          </Carousel>
+        </ConfigProvider>,
+      );
+
+      await waitFakeTimer();
+
+      expect(container.querySelector('.slick-active')?.textContent).toBe('Slide 3');
+    });
+
+    it('should not throw when RTL slides render asynchronously in responsive unslick mode', () => {
+      const originalMatchMedia = window.matchMedia;
+      const listeners: Array<{
+        query: string;
+        listener: (event: { matches: boolean }) => void;
+      }> = [];
+
+      window.matchMedia = jest.fn((query: string) => ({
+        matches: false,
+        query,
+        addListener: (listener: (event: { matches: boolean }) => void) => {
+          listeners.push({ query, listener });
+        },
+        removeListener: jest.fn(),
+      })) as unknown as typeof window.matchMedia;
+
+      try {
+        const responsive = [{ breakpoint: 768, settings: 'unslick' as const }];
+        const { container, rerender } = render(
+          <ConfigProvider direction="rtl">
+            <Carousel rtl responsive={responsive} />
+          </ConfigProvider>,
+        );
+
+        act(() => {
+          listeners
+            .filter(({ query }) => query.includes('max-width'))
+            .forEach(({ listener }) => {
+              listener({ matches: true });
+            });
+        });
+
+        expect(container.querySelector('.slick-slider')).toBeFalsy();
+
+        rerender(
+          <ConfigProvider direction="rtl">
+            <Carousel rtl responsive={responsive}>
+              <div>Slide 1</div>
+              <div>Slide 2</div>
+            </Carousel>
+          </ConfigProvider>,
+        );
+
+        expect(container.querySelector('.regular')).toBeTruthy();
+      } finally {
+        window.matchMedia = originalMatchMedia;
+      }
     });
 
     it('should not mirror vertical carousel from dotPlacement in RTL', () => {

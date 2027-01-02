@@ -97,9 +97,21 @@ const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref) => {
   const [contextLocale] = useLocale('Carousel', defaultLocale.Carousel);
   const slickRef = React.useRef<any>(null);
   const nativeElementRef = React.useRef<HTMLDivElement>(null);
+  const explicitNavigationCountRef = React.useRef(0);
 
   const goTo = (slide: number, dontAnimate = false) => {
-    slickRef.current.slickGoTo(slide, dontAnimate);
+    explicitNavigationCountRef.current += 1;
+    slickRef.current?.innerSlider?.slickGoTo(slide, dontAnimate);
+  };
+
+  const prev = () => {
+    explicitNavigationCountRef.current += 1;
+    slickRef.current?.innerSlider?.slickPrev();
+  };
+
+  const next = () => {
+    explicitNavigationCountRef.current += 1;
+    slickRef.current?.innerSlider?.slickNext();
   };
 
   React.useImperativeHandle(
@@ -108,8 +120,8 @@ const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref) => {
       goTo,
       autoPlay: slickRef.current.innerSlider.autoPlay,
       innerSlider: slickRef.current.innerSlider,
-      prev: slickRef.current.slickPrev,
-      next: slickRef.current.slickNext,
+      prev,
+      next,
       nativeElement: nativeElementRef.current!,
     }),
     [slickRef.current],
@@ -119,12 +131,51 @@ const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref) => {
   const count = childNodes.length;
   const isRTL = (rtl ?? direction === 'rtl') && !mergedVertical;
 
+  const prevStateRef = React.useRef({
+    count,
+    initialSlide,
+    isRTL,
+    navigationCount: explicitNavigationCountRef.current,
+    mounted: false,
+  });
+  const explicitNavigationCount = explicitNavigationCountRef.current;
+
   React.useEffect(() => {
-    if (count > 0) {
+    const prevState = prevStateRef.current;
+    const currentNavigationCount = explicitNavigationCountRef.current;
+    prevStateRef.current = {
+      count,
+      initialSlide,
+      isRTL,
+      navigationCount: currentNavigationCount,
+      mounted: true,
+    };
+
+    const isInitialOrPropChange =
+      !prevState.mounted || prevState.initialSlide !== initialSlide || prevState.isRTL !== isRTL;
+    const shouldSync =
+      isInitialOrPropChange ||
+      // Slides can arrive asynchronously after mount; in LTR, slick
+      // already applies `initialSlide`, and syncing here would override
+      // an explicit navigation from a parent layout effect.
+      (isRTL && prevState.count === 0 && count > 0);
+    const hasExplicitNavigation =
+      // Explicit navigation made after this render, e.g. from a layout effect.
+      explicitNavigationCount !== currentNavigationCount ||
+      // Explicit navigation made before this render, while waiting for slides.
+      (!isInitialOrPropChange && prevState.navigationCount !== currentNavigationCount);
+
+    if (
+      count > 0 &&
+      shouldSync &&
+      !hasExplicitNavigation &&
+      // A responsive `unslick` breakpoint unmounts the inner slider.
+      slickRef.current?.innerSlider
+    ) {
       const newIndex = isRTL ? count - initialSlide - 1 : initialSlide;
-      goTo(newIndex, false);
+      slickRef.current.innerSlider.slickGoTo(newIndex, false);
     }
-  }, [initialSlide, isRTL]);
+  }, [count, initialSlide, isRTL]);
 
   // ========================== Warn ==========================
   if (process.env.NODE_ENV !== 'production') {
@@ -181,8 +232,16 @@ const Carousel = React.forwardRef<CarouselRef, CarouselProps>((props, ref) => {
         dots={enableDots}
         dotsClass={dsClass}
         arrows={arrows}
-        prevArrow={prevArrow ?? <ArrowButton aria-label={isRTL ? contextLocale.nextSlide : contextLocale.prevSlide} />}
-        nextArrow={nextArrow ?? <ArrowButton aria-label={isRTL ? contextLocale.prevSlide : contextLocale.nextSlide} />}
+        prevArrow={
+          prevArrow ?? (
+            <ArrowButton aria-label={isRTL ? contextLocale.nextSlide : contextLocale.prevSlide} />
+          )
+        }
+        nextArrow={
+          nextArrow ?? (
+            <ArrowButton aria-label={isRTL ? contextLocale.prevSlide : contextLocale.nextSlide} />
+          )
+        }
         draggable={draggable}
         verticalSwiping={mergedVertical}
         autoplaySpeed={autoplaySpeed}
