@@ -9,6 +9,7 @@ import { fireEvent, render } from '../../../tests/utils';
 import Tooltip from '../../tooltip';
 import { handleGradient, sortGradient } from '../Line';
 import { ProgressTypes } from '../progress';
+import type { ProgressGradient } from '../progress';
 
 describe('Progress', () => {
   mountTest(Progress);
@@ -499,5 +500,18 @@ describe('Progress', () => {
       />,
     );
     expect(container.firstChild).toMatchSnapshot();
+  });
+
+  it.each<ProgressGradient>([
+    { from: '#ffffff', to: '#eeeeee', direction: 'to right' },
+    { direction: 'to right', from: '#ffffff', to: '#eeeeee' },
+    { direction: 'to right', '0%': '#ffffff', '100%': '#eeeeee' },
+  ])('should use bright indicator for light gradient %j', (strokeColor) => {
+    const { container } = render(
+      <Progress percent={100} percentPosition={{ type: 'inner' }} strokeColor={strokeColor} />,
+    );
+    expect(container.querySelector('.ant-progress-indicator')).toHaveClass(
+      'ant-progress-indicator-bright',
+    );
   });
 });

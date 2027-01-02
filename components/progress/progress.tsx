@@ -127,7 +127,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
       const color =
         typeof strokeColorNotArray === 'string'
           ? strokeColorNotArray
-          : Object.values(strokeColorNotArray)[0];
+          : Object.values(omit(strokeColorNotArray, ['direction']))[0];
       return new FastColor(color).isLight();
     }
     return false;
