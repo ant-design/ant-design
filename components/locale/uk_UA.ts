@@ -70,10 +70,10 @@ const localeValues: Locale = {
     itemsUnit: 'елем.',
     remove: 'Видалити',
     selectCurrent: 'Вибрати поточну сторінку',
-    removeCurrent: 'Скасувати вибір на сторінці',
+    removeCurrent: 'Видалити всі елементи на цій сторінці',
     selectAll: 'Вибрати всі дані',
     deselectAll: 'Очистити вибір',
-    removeAll: 'Скасувати вибір',
+    removeAll: 'Видалити всі елементи',
     selectInvert: 'Інвертувати поточну сторінку',
   },
   Upload: {
