@@ -123,6 +123,7 @@ notification.config({
 | --- | --- | --- | --- | --- |
 | bottom | 消息从底部弹出时，距离底部的位置，单位像素 | number | 24 |  |
 | closeIcon | 自定义关闭图标 | ReactNode | true | 5.7.0：设置为 null 或 false 时隐藏关闭按钮 |
+| closable | 是否显示关闭按钮，也可通过对象配置关闭图标和 `aria-*` 属性 | boolean \| ({ closeIcon?: ReactNode } & React.AriaAttributes) | true | 5.16.0 |
 | duration | 默认自动关闭延时，单位秒 | number | 4.5 |  |
 | showProgress | 显示自动关闭通知框的进度条 | boolean |  | 5.18.0 |
 | pauseOnHover | 悬停时是否暂停计时器 | boolean | true | 5.18.0 |
