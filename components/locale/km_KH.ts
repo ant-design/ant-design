@@ -66,7 +66,7 @@ const localeValues: Locale = {
     titles: ['', ''],
     searchPlaceholder: 'ស្វែងរកនៅទីនេះ',
     itemUnit: '',
-    itemsUnit: 'items',
+    itemsUnit: '',
     remove: 'ដកចេញ',
     selectCurrent: 'ជ្រើសរើសទំព័របច្ចុប្បន្ន',
     removeCurrent: 'លុបទំព័របច្ចុប្បន្ន',
