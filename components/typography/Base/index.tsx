@@ -356,8 +356,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   };
 
   const [ellipsisWidth, setEllipsisWidth] = React.useState(0);
-  const [editWidth, setEditWidth] = React.useState(0);
-  const [copyWidth, setCopyWidth] = React.useState(0);
+  const [editWidth, setEditWidth] = React.useState('');
+  const [copyWidth, setCopyWidth] = React.useState('');
   const [isHoveringOperations, setIsHoveringOperations] = useDelayState(false);
   const isHoveringTypographyRef = React.useRef(false);
 
@@ -480,10 +480,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   };
 
   // A new mounted icon may start with another size, e.g. by its own state or transition
-  const getActionStyle = (width: number, fixed?: boolean): React.CSSProperties | undefined =>
-    fixed && width
-      ? { ...mergedStyles.action, width, boxSizing: 'border-box', transition: 'none' }
-      : mergedStyles.action;
+  const getActionStyle = (width: string, fixed?: boolean): React.CSSProperties | undefined =>
+    fixed && width ? { ...mergedStyles.action, width, transition: 'none' } : mergedStyles.action;
 
   // Edit
   const renderEdit = (fixed?: boolean) => {
@@ -562,12 +560,12 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       >
         {expandNode}
         {editNode && (
-          <ResizeObserver onResize={({ offsetWidth }) => setEditWidth(offsetWidth)}>
+          <ResizeObserver onResize={(_, button) => setEditWidth(getComputedStyle(button).width)}>
             {editNode}
           </ResizeObserver>
         )}
         {copyNode && (
-          <ResizeObserver onResize={({ offsetWidth }) => setCopyWidth(offsetWidth)}>
+          <ResizeObserver onResize={(_, button) => setCopyWidth(getComputedStyle(button).width)}>
             {copyNode}
           </ResizeObserver>
         )}

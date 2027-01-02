@@ -921,7 +921,7 @@ describe('Typography.Ellipsis', () => {
 
     const resizeAction = async (button: Element) => {
       iconWidths = [];
-      offsetWidth = 110;
+      computeSpy.mockImplementationOnce(() => ({ width: '110px' }) as CSSStyleDeclaration);
       triggerResize(button);
       await waitFakeTimer();
       expect(iconWidths).not.toHaveLength(0);
