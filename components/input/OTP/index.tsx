@@ -159,12 +159,17 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   const contextDisabled = React.useContext(DisabledContext);
   const mergedDisabled = disabled ?? contextDisabled;
 
+  // ======================== Status ========================
+  const formContext = React.useContext(FormItemInputContext);
+  const mergedStatus = getMergedStatus(formContext.status, customStatus);
+
   const mergedProps: OTPProps = {
     ...props,
     length,
     variant,
     size: mergedSize,
     disabled: mergedDisabled,
+    status: mergedStatus,
   };
 
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
@@ -191,10 +196,6 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   // ========================= Root =========================
   // Style
   const [hashId, cssVarCls] = useStyle(prefixCls);
-
-  // ======================== Status ========================
-  const formContext = React.useContext(FormItemInputContext);
-  const mergedStatus = getMergedStatus(formContext.status, customStatus);
 
   const proxyFormContext = React.useMemo<FormItemStatusContextProps>(
     () => ({

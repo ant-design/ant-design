@@ -8,6 +8,7 @@ import {
   semanticRootStylePriority,
 } from '../../../tests/shared/semanticStylePriority';
 import ConfigProvider from '../../config-provider';
+import Form from '../../form';
 import Space from '../../space';
 
 const testClassNames = {
@@ -341,6 +342,7 @@ describe('Input semantic inherited props', () => {
 
   it.each([
     ['Input.TextArea', Input.TextArea],
+    ['Input.Password', Input.Password],
     ['Input.Search', Input.Search],
     ['Input.OTP', Input.OTP],
   ] as [string, React.ComponentType<any>][])(
@@ -362,6 +364,7 @@ describe('Input semantic inherited props', () => {
 
   it.each([
     ['Input.TextArea', <Input.TextArea key="textarea" {...semanticProps} />],
+    ['Input.Password', <Input.Password key="password" {...semanticProps} />],
     ['Input.Search', <Input.Search key="search" {...semanticProps} />],
   ])('%s size of Space.Compact overrides ConfigProvider', (_, node) => {
     const { container } = render(
@@ -371,5 +374,51 @@ describe('Input semantic inherited props', () => {
     );
 
     expectEffectiveProps(container, 'small', true);
+  });
+
+  it.each([
+    ['Input.TextArea', Input.TextArea],
+    ['Input.Password', Input.Password],
+    ['Input.Search', Input.Search],
+    ['Input.OTP', Input.OTP],
+  ] as [string, React.ComponentType<any>][])(
+    '%s inherits variant and status unless they are set explicitly',
+    (_, Component) => {
+      type Info = { props: { variant?: string; status?: string } };
+
+      const renderNode = (props?: Info['props']) => (
+        <ConfigProvider variant="filled">
+          <Form.Item validateStatus="error">
+            <Component
+              classNames={(info: Info) => ({
+                root: `semantic-${info.props.variant}-${info.props.status}`,
+              })}
+              {...props}
+            />
+          </Form.Item>
+        </ConfigProvider>
+      );
+
+      const { container, rerender } = render(renderNode());
+      expect(container.querySelector('.semantic-filled-error')).toBeTruthy();
+      expect(container.querySelector('.ant-input-filled.ant-input-status-error')).toBeTruthy();
+
+      rerender(renderNode({ variant: 'borderless', status: 'warning' }));
+      expect(container.querySelector('.semantic-borderless-warning')).toBeTruthy();
+      expect(
+        container.querySelector('.ant-input-borderless.ant-input-status-warning'),
+      ).toBeTruthy();
+    },
+  );
+
+  it('passes the variant that Input.Search is drawn with to semantic functions', () => {
+    const { container } = render(
+      <ConfigProvider input={{ variant: 'filled' }}>
+        <Input.Search classNames={({ props }) => ({ root: `semantic-variant-${props.variant}` })} />
+      </ConfigProvider>,
+    );
+
+    expect(container.querySelector('.ant-input-filled')).toBeTruthy();
+    expect(container.querySelector('.ant-input-search')).toHaveClass('semantic-variant-filled');
   });
 });

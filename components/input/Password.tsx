@@ -7,10 +7,14 @@ import { clsx } from 'clsx';
 
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import { isPlainObject } from '../_util/is';
+import { getMergedStatus } from '../_util/statusUtils';
 import { useComponentConfig } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
+import useSize from '../config-provider/hooks/useSize';
+import { FormItemInputContext } from '../form/context';
 import useVariant from '../form/hooks/useVariants';
 import { useLocale } from '../locale';
+import { useCompactItemContext } from '../space/Compact';
 import useRemovePasswordTimeout from './hooks/useRemovePasswordTimeout';
 import type { InputProps, InputRef, InputSemanticAllType } from './Input';
 import Input from './Input';
@@ -59,6 +63,7 @@ const Password = React.forwardRef<InputRef, PasswordProps>((props, ref) => {
 
   const {
     getPrefixCls,
+    direction,
     className: contextClassName,
     style: contextStyle,
     classNames: contextClassNames,
@@ -74,10 +79,22 @@ const Password = React.forwardRef<InputRef, PasswordProps>((props, ref) => {
   const disabled = React.useContext(DisabledContext);
   const mergedDisabled = customDisabled ?? disabled;
 
+  const inputPrefixCls = getPrefixCls('input', customizeInputPrefixCls);
+  const prefixCls = getPrefixCls('input-password', customizePrefixCls);
+
+  // ======================= Size =======================
+  const { compactSize } = useCompactItemContext(prefixCls, direction);
+  const mergedSize = useSize((ctx) => props.size ?? compactSize ?? ctx);
+
+  // ====================== Status ======================
+  const { status: contextStatus } = React.useContext(FormItemInputContext);
+
   // =========== Merged Props for Semantic ==========
   const mergedProps: PasswordProps = {
     ...props,
+    size: mergedSize,
     disabled: mergedDisabled,
+    status: getMergedStatus(contextStatus, props.status),
     variant,
   };
 
@@ -166,9 +183,6 @@ const Password = React.forwardRef<InputRef, PasswordProps>((props, ref) => {
       </span>
     );
   };
-
-  const inputPrefixCls = getPrefixCls('input', customizeInputPrefixCls);
-  const prefixCls = getPrefixCls('input-password', customizePrefixCls);
 
   const suffixIcon = visibilityToggle && getIcon(prefixCls);
 
