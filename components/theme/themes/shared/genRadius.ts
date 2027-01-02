@@ -1,59 +1,58 @@
 import type { MapToken } from '../../interface';
 
+type RadiusStep = readonly [min: number, value: number];
+
+const RADIUS_SM_STEPS: readonly RadiusStep[] = [
+  [16, 8],
+  [14, 7],
+  [8, 6],
+  [7, 5],
+  [5, 4],
+];
+
+const RADIUS_XS_STEPS: readonly RadiusStep[] = [
+  [6, 2],
+  [2, 1],
+];
+
+const RADIUS_OUTER_STEPS: readonly RadiusStep[] = [
+  [8, 6],
+  [4, 4],
+];
+
+const matchRadiusStep = (radiusBase: number, steps: readonly RadiusStep[]): number => {
+  for (const [min, value] of steps) {
+    if (radiusBase >= min) {
+      return value;
+    }
+  }
+  return radiusBase;
+};
+
+const getRadiusLG = (radiusBase: number): number => {
+  if (radiusBase >= 16) {
+    return 16;
+  }
+  if (radiusBase >= 6) {
+    return radiusBase + 2;
+  }
+  if (radiusBase >= 5) {
+    return radiusBase + 1;
+  }
+  return radiusBase;
+};
+
 const genRadius = (
   radiusBase: number,
 ): Pick<
   MapToken,
   'borderRadiusXS' | 'borderRadiusSM' | 'borderRadiusLG' | 'borderRadius' | 'borderRadiusOuter'
-> => {
-  let radiusLG = radiusBase;
-  let radiusSM = radiusBase;
-  let radiusXS = radiusBase;
-  let radiusOuter = radiusBase;
-
-  // radiusLG
-  if (radiusBase < 6 && radiusBase >= 5) {
-    radiusLG = radiusBase + 1;
-  } else if (radiusBase < 16 && radiusBase >= 6) {
-    radiusLG = radiusBase + 2;
-  } else if (radiusBase >= 16) {
-    radiusLG = 16;
-  }
-
-  // radiusSM
-  if (radiusBase < 7 && radiusBase >= 5) {
-    radiusSM = 4;
-  } else if (radiusBase < 8 && radiusBase >= 7) {
-    radiusSM = 5;
-  } else if (radiusBase < 14 && radiusBase >= 8) {
-    radiusSM = 6;
-  } else if (radiusBase < 16 && radiusBase >= 14) {
-    radiusSM = 7;
-  } else if (radiusBase >= 16) {
-    radiusSM = 8;
-  }
-
-  // radiusXS
-  if (radiusBase < 6 && radiusBase >= 2) {
-    radiusXS = 1;
-  } else if (radiusBase >= 6) {
-    radiusXS = 2;
-  }
-
-  // radiusOuter
-  if (radiusBase > 4 && radiusBase < 8) {
-    radiusOuter = 4;
-  } else if (radiusBase >= 8) {
-    radiusOuter = 6;
-  }
-
-  return {
-    borderRadius: radiusBase,
-    borderRadiusXS: radiusXS,
-    borderRadiusSM: radiusSM,
-    borderRadiusLG: radiusLG,
-    borderRadiusOuter: radiusOuter,
-  };
-};
+> => ({
+  borderRadius: radiusBase,
+  borderRadiusXS: matchRadiusStep(radiusBase, RADIUS_XS_STEPS),
+  borderRadiusSM: matchRadiusStep(radiusBase, RADIUS_SM_STEPS),
+  borderRadiusLG: getRadiusLG(radiusBase),
+  borderRadiusOuter: matchRadiusStep(radiusBase, RADIUS_OUTER_STEPS),
+});
 
 export default genRadius;
