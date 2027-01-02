@@ -49,6 +49,39 @@ function getOffsetTop(element: HTMLElement, container: AnchorContainer): number 
 
 const sharpMatcherRegex = /#([^\t\r\n\f\v]+)$/;
 
+function getTargetElement(link: string) {
+  const fragment = sharpMatcherRegex.exec(link)?.[1];
+  if (!fragment) {
+    return null;
+  }
+
+  const url = new URL(document.baseURI);
+  url.hash = `#${fragment}`;
+  const id = url.hash.slice(1);
+
+  // Native fragment navigation tries the serialized ID before decoding it.
+  const target = document.getElementById(id);
+  if (target) {
+    return target;
+  }
+
+  if (id.includes('%')) {
+    try {
+      // A literal percent sign should not prevent other escapes from decoding.
+      const encodedId = id.replace(/%(?![\da-f]{2})/gi, '%25');
+      const decodedTarget = document.getElementById(decodeURIComponent(encodedId));
+      if (decodedTarget) {
+        return decodedTarget;
+      }
+    } catch {
+      // Invalid UTF-8 must not prevent looking up the original fragment.
+    }
+  }
+
+  // Preserve existing Anchor links that use a literal, unencoded fragment ID.
+  return fragment !== id ? document.getElementById(fragment) : null;
+}
+
 interface Section {
   link: string;
   top: number;
@@ -232,11 +265,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
     const linkSections: Section[] = [];
     const container = getCurrentContainer();
     _links.forEach((link) => {
-      const sharpLinkMatch = sharpMatcherRegex.exec(link?.toString());
-      if (!sharpLinkMatch) {
-        return;
-      }
-      const target = document.getElementById(sharpLinkMatch[1]);
+      const target = getTargetElement(link);
       if (target) {
         // Use link-level targetOffset if provided, otherwise use global offsetTop
         const linkOffsetTop = _linkTargetOffset?.[link] ?? _offsetTop;
@@ -293,11 +322,7 @@ const Anchor: React.FC<AnchorProps> = (props) => {
   const handleScrollTo = useEvent((link: string, targetOffsetParams?: number) => {
     const previousRawActiveLink = rawActiveLinkRef.current;
     setCurrentActiveLink(link, previousRawActiveLink !== link);
-    const sharpLinkMatch = sharpMatcherRegex.exec(link);
-    if (!sharpLinkMatch) {
-      return;
-    }
-    const targetElement = document.getElementById(sharpLinkMatch[1]);
+    const targetElement = getTargetElement(link);
     if (!targetElement) {
       return;
     }

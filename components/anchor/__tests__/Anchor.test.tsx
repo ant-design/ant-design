@@ -384,6 +384,126 @@ describe('Anchor Render', () => {
     expect(scrollToSpy).toHaveBeenLastCalledWith(0, 1000);
   });
 
+  it('scrolls to a percent-encoded fragment and preserves the original link', async () => {
+    const id = '使用 说明';
+    const href = `#${encodeURIComponent(id)}`;
+    const onChange = jest.fn();
+    const { getByRole } = render(
+      <>
+        <h1 id={id}>Section</h1>
+        <Anchor targetOffset={50} onChange={onChange} items={[{ key: id, href, title: 'Go' }]} />
+      </>,
+    );
+
+    fireEvent.click(getByRole('link'));
+    await waitFakeTimer(500, 1);
+    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 950);
+    expect(onChange).toHaveBeenLastCalledWith(href);
+  });
+
+  it('decodes valid escapes alongside literal percent signs when tracking scroll', () => {
+    const href = '#a%20b%ZZ';
+    const onChange = jest.fn();
+    const { getByText } = render(
+      <>
+        <h1 id="a b%ZZ">Section</h1>
+        <Anchor
+          onChange={onChange}
+          items={[
+            { key: 'bad', href: '#bad%FF', title: 'Missing' },
+            { key: 'good', href, title: 'Go' },
+          ]}
+        />
+      </>,
+    );
+    getByText('Section').getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+    fireEvent.scroll(window);
+    expect(onChange).toHaveBeenLastCalledWith(href);
+  });
+
+  it('prefers a literal fragment ID before trying its decoded form', async () => {
+    const { getByRole, getByText } = render(
+      <>
+        <h1 id="a%20b">Literal</h1>
+        <h1 id="a b">Decoded</h1>
+        <Anchor items={[{ key: 'link', href: '#a%20b', title: 'Go' }]} />
+      </>,
+    );
+    getByText('Literal').getBoundingClientRect = () => new DOMRect(0, 600, 100, 100);
+    fireEvent.click(getByRole('link'));
+    await waitFakeTimer(500, 1);
+    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 600);
+  });
+
+  it.each([true, false])(
+    'uses the serialized ID first for a Unicode href (encoded target: %s)',
+    async (hasEncodedTarget) => {
+      const href = '#café';
+      const onChange = jest.fn();
+      const { getByRole, getByText } = render(
+        <>
+          <h1 id="café">Decoded</h1>
+          {hasEncodedTarget && <h1 id="caf%C3%A9">Serialized</h1>}
+          <Anchor onChange={onChange} items={[{ key: 'link', href, title: 'Go' }]} />
+        </>,
+      );
+      getByText('Decoded').getBoundingClientRect = () => new DOMRect(0, 800, 100, 100);
+      if (hasEncodedTarget) {
+        getByText('Serialized').getBoundingClientRect = () => new DOMRect(0, 1400, 100, 100);
+      }
+
+      fireEvent.click(getByRole('link'));
+      await waitFakeTimer(500, 1);
+      expect(scrollToSpy).toHaveBeenLastCalledWith(0, hasEncodedTarget ? 1400 : 800);
+      expect(onChange).toHaveBeenLastCalledWith(href);
+    },
+  );
+
+  it.each(['café%20x', 'café%FF'])('falls back to the original fragment ID %s', async (id) => {
+    const href = `#${id}`;
+    const onChange = jest.fn();
+    const { getByRole, getByText } = render(
+      <>
+        <h1 id={id}>Original</h1>
+        <Anchor onChange={onChange} items={[{ key: 'link', href, title: 'Go' }]} />
+      </>,
+    );
+
+    const heading = getByText('Original');
+    heading.getBoundingClientRect = () => new DOMRect(0, 0, 100, 100);
+    fireEvent.scroll(window);
+    expect(onChange).toHaveBeenLastCalledWith(href);
+
+    heading.getBoundingClientRect = () => new DOMRect(0, 800, 100, 100);
+    fireEvent.click(getByRole('link'));
+    await waitFakeTimer(500, 1);
+    expect(scrollToSpy).toHaveBeenLastCalledWith(0, 800);
+  });
+
+  it.each([true, false])(
+    'prefers serialized and decoded IDs to the original mixed fragment (serialized target: %s)',
+    async (hasSerializedTarget) => {
+      const href = '#café%20x';
+      const { getByRole, getByText } = render(
+        <>
+          <h1 id="café%20x">Original</h1>
+          <h1 id="café x">Decoded</h1>
+          {hasSerializedTarget && <h1 id="caf%C3%A9%20x">Serialized</h1>}
+          <Anchor items={[{ key: 'link', href, title: 'Go' }]} />
+        </>,
+      );
+      getByText('Original').getBoundingClientRect = () => new DOMRect(0, 600, 100, 100);
+      getByText('Decoded').getBoundingClientRect = () => new DOMRect(0, 800, 100, 100);
+      if (hasSerializedTarget) {
+        getByText('Serialized').getBoundingClientRect = () => new DOMRect(0, 1400, 100, 100);
+      }
+
+      fireEvent.click(getByRole('link'));
+      await waitFakeTimer(500, 1);
+      expect(scrollToSpy).toHaveBeenLastCalledWith(0, hasSerializedTarget ? 1400 : 800);
+    },
+  );
+
   it('uses the link offset before the global offset when detecting the active link', () => {
     const hash1 = getHashUrl();
     const hash2 = getHashUrl();
