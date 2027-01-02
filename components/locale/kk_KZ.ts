@@ -19,6 +19,7 @@ const localeValues: Locale = {
     show: 'Көрсету',
     hide: 'Жасыру',
     sortable: 'сұрыпталатын',
+    clear: 'Тазарту',
   },
   Table: {
     filterTitle: 'Фильтр',
@@ -159,6 +160,9 @@ const localeValues: Locale = {
     transparent: 'Мөлдір',
     singleColor: 'Бір түсті',
     gradientColor: 'Градиент түсі',
+  },
+  Input: {
+    otpCell: 'Таңба ${index} / ${total}',
   },
 };
 

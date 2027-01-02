@@ -22,6 +22,7 @@ import hiIN from '../hi_IN';
 import hrHR from '../hr_HR';
 import huHU from '../hu_HU';
 import jaJP from '../ja_JP';
+import kkKZ from '../kk_KZ';
 import ltLT from '../lt_LT';
 import lvLV from '../lv_LV';
 import mkMK from '../mk_MK';
@@ -72,6 +73,7 @@ const locales: Array<[string, Record<string, any>]> = [
   ['hr_HR', hrHR],
   ['hu_HU', huHU],
   ['ja_JP', jaJP],
+  ['kk_KZ', kkKZ],
   ['lt_LT', ltLT],
   ['lv_LV', lvLV],
   ['mk_MK', mkMK],
