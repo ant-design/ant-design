@@ -155,8 +155,8 @@ const QRCode = React.forwardRef<QRCodeRef, QRCodeProps>((props, ref) => {
   const rootStyle: React.CSSProperties = {
     backgroundColor: bgColor,
     ...mergedStyles.root,
-    width: style?.width ?? size,
-    height: style?.height ?? size,
+    width: mergedStyles.root?.width ?? size,
+    height: mergedStyles.root?.height ?? size,
   };
 
   return (

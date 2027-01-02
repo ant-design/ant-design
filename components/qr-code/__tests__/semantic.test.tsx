@@ -98,4 +98,69 @@ describe('QRCode.Semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-qrcode'));
   });
+
+  it.each(['canvas', 'svg'] as const)(
+    'applies width and height from styles.root to wrapper only (%s)',
+    (type) => {
+      const { container } = render(
+        <QRCode
+          value="test"
+          type={type}
+          size={60}
+          styles={{ root: { width: 160, height: 160 } }}
+        />,
+      );
+
+      expect(container.querySelector('.ant-qrcode')).toHaveStyle('width: 160px; height: 160px;');
+      const inner = container.querySelector(`.ant-qrcode ${type}`);
+      expect(inner).not.toHaveStyle('width: 160px;');
+      expect(inner).not.toHaveStyle('height: 160px;');
+    },
+  );
+
+  it('applies width and height from ConfigProvider and respects root style priority', () => {
+    const { container: fromContextStyles } = render(
+      <ConfigProvider qrcode={{ styles: { root: { width: 240, height: 120 } } }}>
+        <QRCode value="test" size={60} />
+      </ConfigProvider>,
+    );
+    expect(fromContextStyles.querySelector('.ant-qrcode')).toHaveStyle(
+      'width: 240px; height: 120px;',
+    );
+    expect(fromContextStyles.querySelector('.ant-qrcode canvas')).not.toHaveStyle('width: 240px;');
+
+    const { container: fromContextStyle } = render(
+      <ConfigProvider
+        qrcode={{
+          styles: { root: { width: 240, height: 120 } },
+          style: { width: 220, height: 140 },
+        }}
+      >
+        <QRCode value="test" size={60} />
+      </ConfigProvider>,
+    );
+    expect(fromContextStyle.querySelector('.ant-qrcode')).toHaveStyle(
+      'width: 220px; height: 140px;',
+    );
+    expect(fromContextStyle.querySelector('.ant-qrcode canvas')).not.toHaveStyle('width: 220px;');
+
+    const { container: fromPriority } = render(
+      <ConfigProvider
+        qrcode={{
+          styles: { root: { width: 240, height: 120 } },
+          style: { width: 220, height: 140 },
+        }}
+      >
+        <QRCode
+          value="test"
+          size={60}
+          styles={() => ({ root: { width: 200, height: 160 } })}
+          style={{ height: 180 }}
+        />
+      </ConfigProvider>,
+    );
+    expect(fromPriority.querySelector('.ant-qrcode')).toHaveStyle('width: 200px; height: 180px;');
+    expect(fromPriority.querySelector('.ant-qrcode canvas')).toHaveStyle('height: 180px;');
+    expect(fromPriority.querySelector('.ant-qrcode canvas')).not.toHaveStyle('width: 200px;');
+  });
 });
