@@ -992,3 +992,68 @@ Array [
   </div>,
 ]
 `;
+
+exports[`renders components/image/demo/view-transition.tsx correctly 1`] = `
+<div
+  class="ant-flex css-var-test-id ant-flex-wrap-wrap"
+  style="gap:8px"
+>
+  <div
+    aria-label="Photo 1"
+    class="ant-image css-var-test-id ant-image-css-var"
+    role="button"
+    style="width:100px;height:100px"
+    tabindex="0"
+  >
+    <img
+      alt="Photo 1"
+      class="ant-image-img"
+      height="100"
+      src="https://gw.alipayobjects.com/zos/antfincdn/LlvErxo8H9/photo-1503185912284-5271ff81b9a8.webp"
+      style="height:100px;object-fit:cover"
+      width="100"
+    />
+    <div
+      class="ant-image-cover ant-image-cover-center"
+    />
+  </div>
+  <div
+    aria-label="Photo 2"
+    class="ant-image css-var-test-id ant-image-css-var"
+    role="button"
+    style="width:100px;height:100px"
+    tabindex="0"
+  >
+    <img
+      alt="Photo 2"
+      class="ant-image-img"
+      height="100"
+      src="https://gw.alipayobjects.com/zos/antfincdn/cV16ZqzMjW/photo-1473091540282-9b846e7965e3.webp"
+      style="height:100px;object-fit:cover"
+      width="100"
+    />
+    <div
+      class="ant-image-cover ant-image-cover-center"
+    />
+  </div>
+  <div
+    aria-label="Photo 3"
+    class="ant-image css-var-test-id ant-image-css-var"
+    role="button"
+    style="width:100px;height:100px"
+    tabindex="0"
+  >
+    <img
+      alt="Photo 3"
+      class="ant-image-img"
+      height="100"
+      src="https://gw.alipayobjects.com/zos/antfincdn/x43I27A55%26/photo-1438109491414-7198515b166b.webp"
+      style="height:100px;object-fit:cover"
+      width="100"
+    />
+    <div
+      class="ant-image-cover ant-image-cover-center"
+    />
+  </div>
+</div>
+`;

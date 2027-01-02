@@ -2,10 +2,12 @@ import type { CSSObject } from '@ant-design/cssinjs';
 import { unit } from '@ant-design/cssinjs';
 import { FastColor } from '@ant-design/fast-color';
 
+import { genFocusOutline, genFocusStyle } from '../../style';
+import getDesignToken from '../../theme/getDesignToken';
 import type { FullToken, GenerateStyle, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
-import { genFocusOutline, genFocusStyle } from '../../style';
 import { inkFlow1, inkFlow2, inkFlow3, progressActive } from './progressAnimation';
+import { genViewTransitionStyle } from './viewTransition';
 
 export interface ComponentToken {
   /**
@@ -488,7 +490,7 @@ export const prepareComponentToken: GetDefaultToken<'Image'> = (token) => ({
 
 export default genStyleHooks(
   'Image',
-  (token) => {
+  (token, { hashId }) => {
     const previewCls = `${token.componentCls}-preview`;
 
     const imageToken = mergeToken<ImageToken>(token, {
@@ -502,6 +504,8 @@ export default genStyleHooks(
       genImageProgressStyle(imageToken),
       genImagePreviewStyle(imageToken),
       genPreviewMotion(imageToken),
+      // Static CSS is extracted without hashes. Document pseudo-elements need literal motion values.
+      !hashId && genViewTransitionStyle(getDesignToken()),
     ];
   },
   prepareComponentToken,

@@ -27,7 +27,7 @@ import type { EmptyProps } from '../empty';
 import type { FlexProps } from '../flex/interface';
 import type { FloatButtonGroupProps, FloatButtonProps } from '../float-button';
 import type { FormProps } from '../form';
-import type { ImageProps } from '../image';
+import type { ImagePreviewType, ImageProps } from '../image';
 import type { InputProps, PasswordProps, SearchProps, TextAreaProps } from '../input';
 import type { InputNumberProps } from '../input-number';
 import type { OTPProps } from '../input/OTP';
@@ -183,7 +183,7 @@ export interface TableConfig<RecordType extends AnyObject = AnyObject>
 
 export type ImageConfig = ComponentStyleConfig &
   Pick<ImageProps, 'classNames' | 'styles'> & {
-    preview?: Partial<Record<'closeIcon', React.ReactNode>> &
+    preview?: Pick<ImagePreviewType, 'closeIcon' | 'viewTransition'> &
       Pick<ImageProps, 'classNames' | 'styles'> & { mask?: MaskType };
     fallback?: string;
   };

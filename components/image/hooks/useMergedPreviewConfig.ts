@@ -6,6 +6,7 @@ import { useMergedMask, useZIndex } from '../../_util/hooks';
 import type { MaskType } from '../../_util/hooks';
 import { getTransitionName } from '../../_util/motion';
 import type { GroupPreviewConfig } from '../PreviewGroup';
+import { useViewTransitionName } from '../style/viewTransition';
 
 const useMergedPreviewConfig = <T extends PreviewConfig | GroupPreviewConfig>(
   previewConfig: T,
@@ -15,12 +16,16 @@ const useMergedPreviewConfig = <T extends PreviewConfig | GroupPreviewConfig>(
   getContextPopupContainer: PreviewConfig['getContainer'],
   icons: PreviewConfig['icons'],
   defaultCover?: React.ReactNode,
-): T & { blurClassName?: string; maskClosable?: boolean } => {
+): T & { blurClassName?: string; maskClosable?: boolean; viewTransitionName?: string } => {
   const [zIndex] = useZIndex('ImagePreview', previewConfig?.zIndex);
   const [mergedPreviewMask, blurClassName, mergedMaskClosable] = useMergedMask(
     previewConfig?.mask as MaskType,
     contextPreviewConfig?.mask as MaskType,
     `${prefixCls}-preview`,
+  );
+
+  const viewTransitionName = useViewTransitionName(
+    previewConfig && (previewConfig.viewTransition ?? contextPreviewConfig?.viewTransition),
   );
 
   return React.useMemo(() => {
@@ -38,6 +43,8 @@ const useMergedPreviewConfig = <T extends PreviewConfig | GroupPreviewConfig>(
     return {
       motionName: getTransitionName(`${prefixCls}-preview`, 'fade'),
       ...previewConfig,
+      viewTransition: !!viewTransitionName,
+      viewTransitionName,
       ...(defaultCover ? { cover: cover ?? defaultCover } : {}),
       icons,
       getContainer: getContainer ?? getContextPopupContainer,
@@ -51,6 +58,7 @@ const useMergedPreviewConfig = <T extends PreviewConfig | GroupPreviewConfig>(
   }, [
     previewConfig,
     contextPreviewConfig,
+    viewTransitionName,
     prefixCls,
     mergedRootClassName,
     getContextPopupContainer,
