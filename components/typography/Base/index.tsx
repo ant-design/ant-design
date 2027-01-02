@@ -340,7 +340,8 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
   }, [canUseCssEllipsis, mergedEnableEllipsis]);
 
   const tooltipProps = useTooltipProps(ellipsisConfig.tooltip, editConfig.text, children);
-  const needNativeEllipsisMeasure = cssEllipsis && !!tooltipProps.title;
+  const hasTooltipTitle = !!tooltipProps.title || tooltipProps.title === 0;
+  const needNativeEllipsisMeasure = cssEllipsis && hasTooltipTitle;
 
   const isMergedEllipsis =
     mergedEnableEllipsis &&
@@ -573,7 +574,7 @@ const Base = React.forwardRef<HTMLElement, BlockProps>((props, ref) => {
       {(resizeRef: React.RefObject<HTMLElement>) => (
         <EllipsisTooltip
           tooltipProps={tooltipProps}
-          enableEllipsis={mergedEnableEllipsis}
+          enableEllipsis={mergedEnableEllipsis && hasTooltipTitle}
           isEllipsis={isMergedEllipsis}
           disabled={isHoveringOperations}
         >
