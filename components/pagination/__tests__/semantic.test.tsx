@@ -93,6 +93,32 @@ describe('Pagination.Semantic', () => {
     expect(disabledRoot).toHaveStyle('background-color: rgb(246, 255, 237)');
     expect(disabledItem).toHaveStyle('color: rgb(217, 217, 217)');
   });
+
+  it('passes inherited size changer settings and local overrides to semantic functions', () => {
+    const pagination = {
+      showSizeChanger: { showSearch: false },
+      totalBoundaryShowSizeChanger: 100,
+    };
+    const classNames = jest.fn(() => ({}));
+    const styles = jest.fn(() => ({}));
+    const renderPagination = (props: PaginationProps) => (
+      <ConfigProvider pagination={pagination}>
+        <Pagination total={20} classNames={classNames} styles={styles} {...props} />
+      </ConfigProvider>
+    );
+
+    const { container, rerender } = render(renderPagination({}));
+    expect(container.querySelector('.ant-pagination-options-size-changer')).toBeInTheDocument();
+    expect(classNames).toHaveBeenLastCalledWith({ props: expect.objectContaining(pagination) });
+    expect(styles).toHaveBeenLastCalledWith({ props: expect.objectContaining(pagination) });
+
+    const overrides = { showSizeChanger: false, totalBoundaryShowSizeChanger: 0 };
+    rerender(renderPagination(overrides));
+    expect(container.querySelector('.ant-pagination-options-size-changer')).toBeNull();
+    expect(classNames).toHaveBeenLastCalledWith({ props: expect.objectContaining(overrides) });
+    expect(styles).toHaveBeenLastCalledWith({ props: expect.objectContaining(overrides) });
+  });
+
   it('should follow root style priority', () => {
     const { container } = render(
       <ConfigProvider
