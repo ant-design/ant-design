@@ -151,8 +151,8 @@ export const getFilterData = <RecordType extends AnyObject = AnyObject>(
   filterStates: FilterState<RecordType>[],
   childrenColumnName: string,
 ) => {
-  let childrenFiltered = false;
-  const filterDatas = filterStates.reduce<RecordType[]>((currentData, filterState) => {
+  const activeFilters: ((record: RecordType) => boolean)[] = [];
+  filterStates.forEach((filterState) => {
     const {
       column: { onFilter, filters, filteredValue, filterDropdown },
       filteredKeys,
@@ -166,34 +166,28 @@ export const getFilterData = <RecordType extends AnyObject = AnyObject>(
         (key) => byKey.get(getKey(key)) ?? (stringifyMissing ? String(key) : key),
       );
 
-      const internalFilter = (subset: RecordType[]): RecordType[] =>
-        subset.reduce<RecordType[]>((acc, record) => {
-          const clonedRecord = { ...record } as any;
-
-          if (!childrenFiltered && clonedRecord[childrenColumnName]) {
-            clonedRecord[childrenColumnName] = getFilterData(
-              clonedRecord[childrenColumnName],
-              filterStates,
-              childrenColumnName,
-            );
-          }
-
-          if (realKeys.some((realKey) => onFilter(realKey, clonedRecord))) {
-            acc.push(clonedRecord);
-          }
-          return acc;
-        }, []);
-
-      const filteredData = internalFilter(currentData);
-      // Descendants already passed all filters during the first active filter.
-      childrenFiltered = true;
-      return filteredData;
+      activeFilters.push((record) => realKeys.some((key) => onFilter(key, record)));
     }
+  });
 
-    return currentData;
-  }, data);
+  const filterRows = (rows: RecordType[]): RecordType[] =>
+    activeFilters.reduce((currentData, matches, index) => {
+      return currentData.reduce<RecordType[]>((acc, record) => {
+        const clonedRecord = { ...record } as any;
 
-  return filterDatas;
+        // Descendants pass all filters before the first active filter checks their parent.
+        if (index === 0 && clonedRecord[childrenColumnName]) {
+          clonedRecord[childrenColumnName] = filterRows(clonedRecord[childrenColumnName]);
+        }
+
+        if (matches(clonedRecord)) {
+          acc.push(clonedRecord);
+        }
+        return acc;
+      }, []);
+    }, rows);
+
+  return filterRows(data);
 };
 
 export interface FilterConfig<RecordType = AnyObject> {
