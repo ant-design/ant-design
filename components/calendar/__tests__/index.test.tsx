@@ -376,6 +376,61 @@ describe('Calendar', () => {
     expect(onValueChange).toHaveBeenCalledWith(value.month(10), 'month');
   });
 
+  // https://github.com/ant-design/ant-design/issues/59691
+  describe('keeps the date within validRange', () => {
+    const validRange: [Dayjs.Dayjs, Dayjs.Dayjs] = [Dayjs('2018-03-15'), Dayjs('2019-10-20')];
+
+    it.each([
+      { select: 'year', value: '2019-03-10', option: 'first', expected: '2018-03-15' },
+      { select: 'year', value: '2018-10-25', option: 'last', expected: '2019-10-20' },
+      { select: 'month', value: '2018-04-10', option: 'first', expected: '2018-03-15' },
+      { select: 'month', value: '2019-04-25', option: 'last', expected: '2019-10-20' },
+    ])('when selecting the $option $select', ({ select, value, option, expected }) => {
+      const onSelect = jest.fn();
+      const { container } = render(
+        <Calendar defaultValue={Dayjs(value)} validRange={validRange} onSelect={onSelect} />,
+      );
+      openSelect(container, `.ant-picker-calendar-${select}-select`);
+      const options = findSelectItem(container);
+      fireEvent.click(options[option === 'first' ? 0 : options.length - 1]);
+      expect(onSelect).toHaveBeenCalledWith(Dayjs(expected), { source: select });
+    });
+
+    it.each([
+      { value: '2018-04-10', month: '2018-03', expected: '2018-03-15' },
+      { value: '2019-09-21', month: '2019-10', expected: '2019-10-20' },
+      { value: '2019-09-20', month: '2019-08', expected: '2019-08-20' },
+    ])('when clicking $month in the year mode', ({ value, month, expected }) => {
+      const onSelect = jest.fn();
+      const { container } = render(
+        <Calendar
+          defaultValue={Dayjs(value)}
+          mode="year"
+          validRange={validRange}
+          onSelect={onSelect}
+        />,
+      );
+      fireEvent.click(container.querySelector(`[title="${month}"]`)!);
+      expect(onSelect).toHaveBeenCalledWith(Dayjs(expected), { source: 'month' });
+    });
+
+    it('without changing the time and locale of the value', () => {
+      const onSelect = jest.fn();
+      const { container } = render(
+        <Calendar
+          defaultValue={Dayjs('2018-04-10 08:00').locale('zh-cn')}
+          mode="year"
+          validRange={[Dayjs('2018-03-15 10:30').locale('en'), validRange[1]]}
+          onSelect={onSelect}
+        />,
+      );
+      fireEvent.click(container.querySelector('[title="2018-03"]')!);
+      const [date] = onSelect.mock.calls[0];
+      expect(date.format('YYYY-MM-DD HH:mm')).toBe('2018-03-15 08:00');
+      expect(date.locale()).toBe('zh-cn');
+    });
+  });
+
   it('onTypeChange should work correctly', () => {
     const onTypeChange = jest.fn();
     const value = Dayjs('2018-12-03');

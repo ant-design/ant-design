@@ -104,6 +104,25 @@ const isSameDate = <T extends AnyObject>(date1: T, date2: T, config: GenerateCon
   return isSameMonth(date1, date2, config) && getDate(date1) === getDate(date2);
 };
 
+// Move `date` to the closest day of `validRange`, keeping its time and locale
+const clampDate = <T extends AnyObject>(
+  date: T,
+  config: GenerateConfig<T>,
+  validRange?: [T, T],
+): T => {
+  if (validRange) {
+    const [startDate, endDate] = validRange;
+    const isBefore = config.isAfter(startDate, date);
+    if (isBefore || config.isAfter(date, endDate)) {
+      const target = isBefore ? startDate : endDate;
+      const yearDate = config.setYear(date, config.getYear(target));
+      const monthDate = config.setMonth(yearDate, config.getMonth(target));
+      return config.setDate(monthDate, config.getDate(target));
+    }
+  }
+  return date;
+};
+
 const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateConfig<DateType>) => {
   const InternalCalendar = (
     props: Readonly<CalendarProps<DateType>>,
@@ -263,6 +282,11 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
       onSelect?.(date, { source });
     };
 
+    // Picking a year or month keeps the day of the current value, which may be out of `validRange`
+    const onRangeSelect = (date: DateType, source: SelectInfo['source']) => {
+      onInternalSelect(clampDate(date, generateConfig, validRange), source);
+    };
+
     // ====================== Render ======================
     const dateRender = React.useCallback(
       (date: DateType, info: CellRenderInfo<DateType>): React.ReactNode => {
@@ -408,7 +432,7 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
             fullscreen={fullscreen}
             locale={locale?.lang}
             validRange={validRange}
-            onChange={onInternalSelect}
+            onChange={onRangeSelect}
             onModeChange={triggerModeChange}
           />
         )}
@@ -421,7 +445,7 @@ const generateCalendar = <DateType extends AnyObject>(generateConfig: GenerateCo
           generateConfig={generateConfig}
           cellRender={mergedCellRender}
           onSelect={(nextDate) => {
-            onInternalSelect(nextDate, panelMode);
+            onRangeSelect(nextDate, panelMode);
           }}
           mode={panelMode}
           picker={panelMode}
