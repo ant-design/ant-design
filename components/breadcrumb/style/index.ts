@@ -92,7 +92,7 @@ const genBreadcrumbStyle: GenerateStyle<BreadcrumbToken, CSSObject> = (token) =>
         color: token.separatorColor,
       },
 
-      [`${componentCls}-link`]: {
+      [`${componentCls}-link, ${componentCls}-separator`]: {
         // Icons from third-party libraries render as a bare `<svg>`, which the `.anticon`
         // reset never reaches. An `<svg>` has no baseline of its own, so it is aligned by its
         // bottom margin edge (CSS 2.1 §10.8.1) and rides above the link text.
@@ -108,7 +108,9 @@ const genBreadcrumbStyle: GenerateStyle<BreadcrumbToken, CSSObject> = (token) =>
           verticalAlign: 'middle',
           marginBlockEnd: '0.2em',
         },
+      },
 
+      [`${componentCls}-link`]: {
         // Same spacing an `.anticon` gets before the following text, extended to a bare `<svg>`.
         [`
           > ${iconCls} + span,
