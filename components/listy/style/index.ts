@@ -85,6 +85,24 @@ const genListyStyle: GenerateStyle<ListyToken, CSSObject> = (token) => {
         },
       },
 
+      // The virtual scrollbar is 8px wide and overlays the inline-end edge.
+      // Reserve its width only when it is rendered, which is only when the
+      // content overflows the holder, so a short list keeps the full width.
+      // Child selectors keep the reserve on this list's own rows and sticky
+      // header holder, so a nested Listy without its own scrollbar is not
+      // shrunk by an overflowing outer list.
+      // https://github.com/ant-design/ant-design/issues/59641
+      [`&:has(> ${componentCls}-scrollbar-vertical)`]: {
+        // holder > filler > holder-inner > rows
+        [`> ${componentCls}-holder > * > ${componentCls}-holder-inner > *`]: {
+          marginInlineEnd: 8,
+        },
+
+        [`> ${componentCls}-group-header-holder`]: {
+          marginInlineEnd: 8,
+        },
+      },
+
       [`${componentCls}-group-section`]: {
         position: 'relative',
       },

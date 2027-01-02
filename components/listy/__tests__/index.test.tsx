@@ -1,11 +1,12 @@
 import React from 'react';
 import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
+import { spyElementPrototypes } from '@rc-component/util';
 
 import Listy from '..';
 import type { ListyRef } from '..';
 import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
-import { render } from '../../../tests/utils';
+import { act, render, triggerResize } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 
 // The shared mock forces virtual=false and renders every row.
@@ -93,5 +94,174 @@ describe('Listy', () => {
     const styleText = extractStyle(cache, { plain: true });
 
     expect(styleText).toContain('--rc-virtual-list-scrollbar-bg:var(--ant-color-split);');
+  });
+
+  // https://github.com/ant-design/ant-design/issues/59641
+  it.each(['ltr', 'rtl'] as const)(
+    'only reserves virtual scrollbar width when overflowing in %s',
+    async (direction) => {
+      // jsdom has no layout: `offsetHeight` is 0 and `offsetParent` is null,
+      // so virtual-list would collect 0-height rows and drop the scrollbar
+      // even for an overflowing list. Report the default row height instead
+      // (fontHeight 22 + itemPaddingBlock 12 * 2), like a real browser.
+      const domSpy = spyElementPrototypes(HTMLElement, {
+        offsetHeight: {
+          get() {
+            return (this as unknown as HTMLElement).classList.contains('ant-listy-holder') ? 180 : 46;
+          },
+        },
+        offsetWidth: {
+          get: () => 430,
+        },
+        clientHeight: {
+          get() {
+            return (this as unknown as HTMLElement).classList.contains('ant-listy-holder') ? 180 : 46;
+          },
+        },
+        getBoundingClientRect() {
+          const height = (this as unknown as HTMLElement).classList.contains('ant-listy-holder') ? 180 : 46;
+          return {
+            top: 0,
+            bottom: height,
+            left: 0,
+            right: 430,
+            width: 430,
+            height,
+            x: 0,
+            y: 0,
+            toJSON: () => {},
+          };
+        },
+        offsetParent: {
+          get: () => document.body,
+        },
+      });
+
+      try {
+        const renderVirtualListy = (count: number) => (
+          <ConfigProvider direction={direction}>
+            <Listy<DataItem, string>
+              virtual
+              sticky
+              height={180}
+              style={{ width: 430 }}
+              items={Array.from({ length: count }, (_, index) => ({
+                id: index,
+                title: `Item ${index}`,
+              }))}
+              rowKey="id"
+              group={{ key: () => 'Group', title: (groupKey) => groupKey }}
+              itemRender={(item) => item.title}
+            />
+          </ConfigProvider>
+        );
+
+        const expectMarginInlineEnd = (element: Element | null, value: string) => {
+          expect(element).toBeTruthy();
+          const style = window.getComputedStyle(element!);
+          // Jest's jsdom reports an unset margin-inline-end as '' instead of
+          // '0px', so normalize it before comparing.
+          const marginInlineEnd = Number.parseFloat(style.marginInlineEnd) || 0;
+          expect(marginInlineEnd).toBe(Number.parseFloat(value));
+        };
+
+        // A short list has no scrollbar, so no width is reserved.
+        // Rerender so the sticky header portal can mount into the root element.
+        const short = render(renderVirtualListy(1));
+        short.rerender(renderVirtualListy(1));
+        triggerResize(short.container.querySelector('.ant-listy-holder')!);
+        await act(async () => {
+          await Promise.resolve();
+        });
+        expect(short.container.querySelector('.ant-listy-scrollbar-vertical')).toBeFalsy();
+        expectMarginInlineEnd(short.container.querySelector('.ant-listy-item'), '0px');
+        expectMarginInlineEnd(short.container.querySelector('.ant-listy-group-header'), '0px');
+        short.unmount();
+
+        // An overflowing list renders the 8px scrollbar, so the item and the
+        // sticky group header reserve that width on the inline-end side.
+        const overflowing = render(renderVirtualListy(40));
+        overflowing.rerender(renderVirtualListy(40));
+        triggerResize(overflowing.container.querySelector('.ant-listy-holder')!);
+        await act(async () => {
+          await Promise.resolve();
+        });
+        expect(overflowing.container.querySelector('.ant-listy-scrollbar-vertical')).toBeTruthy();
+        expectMarginInlineEnd(overflowing.container.querySelector('.ant-listy-item'), '8px');
+        expectMarginInlineEnd(
+          overflowing.container.querySelector('.ant-listy-group-header'),
+          '8px',
+        );
+        expectMarginInlineEnd(
+          overflowing.container.querySelector('.ant-listy-group-header-holder'),
+          '8px',
+        );
+        overflowing.unmount();
+
+        // A short Listy nested inside an overflowing one has no scrollbar of
+        // its own, so the outer reserve must not shrink its rows or header.
+        const renderNestedListy = () => (
+          <ConfigProvider direction={direction}>
+            <Listy<DataItem, string>
+              virtual
+              sticky
+              height={180}
+              style={{ width: 430 }}
+              items={Array.from({ length: 40 }, (_, index) => ({
+                id: index,
+                title: `Item ${index}`,
+              }))}
+              rowKey="id"
+              group={{ key: () => 'Group', title: (groupKey) => groupKey }}
+              itemRender={(item, index) =>
+                index === 0 ? (
+                  <Listy<DataItem, string>
+                    virtual
+                    sticky
+                    height={100}
+                    style={{ width: 240 }}
+                    items={[{ id: 0, title: 'Nested item' }]}
+                    rowKey="id"
+                    group={{ key: () => 'Nested group', title: (groupKey) => groupKey }}
+                    itemRender={(nestedItem) => nestedItem.title}
+                  />
+                ) : (
+                  item.title
+                )
+              }
+            />
+          </ConfigProvider>
+        );
+        const nested = render(renderNestedListy());
+        nested.rerender(renderNestedListy());
+        triggerResize(nested.container.querySelector('.ant-listy-holder')!);
+        await act(async () => {
+          await Promise.resolve();
+        });
+        // Rerender so the nested sticky header portal can mount too.
+        triggerResize(nested.container.querySelector('.ant-listy-item .ant-listy-holder')!);
+        nested.rerender(renderNestedListy());
+        await act(async () => {
+          await Promise.resolve();
+        });
+        const outerRoot = nested.container.querySelector('.ant-listy')!;
+        const nestedRoot = outerRoot.querySelector('.ant-listy-item .ant-listy')!;
+        expect(outerRoot.querySelector(':scope > .ant-listy-scrollbar-vertical')).toBeTruthy();
+        expect(nestedRoot.querySelector('.ant-listy-scrollbar-vertical')).toBeFalsy();
+        expectMarginInlineEnd(outerRoot.querySelector('.ant-listy-item'), '8px');
+        expectMarginInlineEnd(nestedRoot.querySelector('.ant-listy-item'), '0px');
+        expectMarginInlineEnd(nestedRoot.querySelector('.ant-listy-group-header'), '0px');
+        nested.unmount();
+      } finally {
+        domSpy.mockRestore();
+      }
+    },
+  );
+
+  it('does not reserve scrollbar width for non-virtual Listy', () => {
+    const { container } = render(renderListy({ virtual: false }));
+
+    expect(container.querySelector('.ant-listy-holder-inner')).toBeFalsy();
+    expect(container.querySelector('.ant-listy-scrollbar-vertical')).toBeFalsy();
   });
 });
