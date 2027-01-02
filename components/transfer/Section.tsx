@@ -340,9 +340,10 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
 
   // Custom Layout
   const footerDom = footer?.(props, { direction });
+  const hasFooter = isReactRenderable(footerDom);
 
   // Get filtered, checked item list
-  const listFooter = footerDom ? (
+  const listFooter = hasFooter ? (
     <div className={clsx(`${listPrefixCls}-footer`, classNames.footer)} style={styles.footer}>
       {footerDom}
     </div>
@@ -426,7 +427,7 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     <div
       className={clsx(sectionPrefixCls, classNames.section, {
         [`${sectionPrefixCls}-with-pagination`]: !!pagination,
-        [`${sectionPrefixCls}-with-footer`]: !!footerDom,
+        [`${sectionPrefixCls}-with-footer`]: hasFooter,
       })}
       style={{ ...style, ...styles.section }}
     >
