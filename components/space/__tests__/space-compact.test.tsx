@@ -1,4 +1,5 @@
 import React from 'react';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 
 import Space from '..';
 import mountTest from '../../../tests/shared/mountTest';
@@ -161,6 +162,20 @@ describe('Space.Compact', () => {
     );
     expect(container.querySelector('.ant-input-search')).toBeTruthy();
     expect(container.querySelector(`.ant-input-search`)).toHaveClass('ant-space-compact');
+  });
+
+  it('should apply compact styles to link buttons', () => {
+    const cache = createCache();
+    render(
+      <StyleProvider cache={cache}>
+        <Space.Compact>
+          <Button href="https://ant.design">Docs</Button>
+          <Button href="https://github.com/ant-design/ant-design">GitHub</Button>
+        </Space.Compact>
+      </StyleProvider>,
+    );
+
+    expect(extractStyle(cache, { plain: true })).toContain('.ant-btn-compact-first-item');
   });
 
   it('size', () => {
