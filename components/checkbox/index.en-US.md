@@ -27,6 +27,7 @@ demo:
 <code src="./demo/debug-line.tsx" debug>Same line</code>
 <code src="./demo/debug-disable-popover.tsx" debug>Disabled to show Tooltip</code>
 <code src="./demo/debug-group-width.tsx" debug>Group same width</code>
+<code src="./demo/debug-label-ellipsis.tsx" debug>Label ellipsis</code>
 <code src="./demo/custom-line-width.tsx" debug>customize lineWidth</code>
 
 ## API

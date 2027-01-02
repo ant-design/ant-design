@@ -333,6 +333,114 @@ exports[`renders components/checkbox/demo/debug-group-width.tsx extend context c
 
 exports[`renders components/checkbox/demo/debug-group-width.tsx extend context correctly 2`] = `[]`;
 
+exports[`renders components/checkbox/demo/debug-label-ellipsis.tsx extend context correctly 1`] = `
+<div
+  style="width: 280px; border: 1px solid rgb(238, 238, 238); padding: 16px;"
+>
+  <label
+    class="ant-checkbox-wrapper css-var-test-id ant-checkbox-css-var"
+  >
+    <span
+      class="ant-checkbox ant-wave-target"
+    >
+      <input
+        class="ant-checkbox-input"
+        type="checkbox"
+      />
+    </span>
+    <span
+      class="ant-checkbox-label"
+    >
+      <span
+        class="ant-typography ant-typography-ellipsis ant-typography-ellipsis-single-line css-var-test-id"
+      >
+        Ant Design, a design language for background applications, is refined by Ant UED Team
+      </span>
+    </span>
+  </label>
+  <div
+    class="ant-checkbox-group css-var-test-id ant-checkbox-css-var"
+    role="group"
+  >
+    <label
+      class="ant-checkbox-wrapper ant-checkbox-group-item css-var-test-id ant-checkbox-css-var"
+    >
+      <span
+        class="ant-checkbox ant-wave-target"
+      >
+        <input
+          class="ant-checkbox-input"
+          type="checkbox"
+          value="a"
+        />
+      </span>
+      <span
+        class="ant-checkbox-label"
+      >
+        <span
+          class="ant-typography ant-typography-ellipsis ant-typography-ellipsis-single-line css-var-test-id"
+        >
+          Ant Design, a design language for background applications, is refined by Ant UED Team
+        </span>
+      </span>
+    </label>
+  </div>
+  <div
+    class="ant-flex css-var-test-id"
+  >
+    <label
+      class="ant-checkbox-wrapper css-var-test-id ant-checkbox-css-var"
+    >
+      <span
+        class="ant-checkbox ant-wave-target"
+      >
+        <input
+          class="ant-checkbox-input"
+          type="checkbox"
+        />
+      </span>
+      <span
+        class="ant-checkbox-label"
+      >
+        <span
+          class="ant-typography ant-typography-ellipsis ant-typography-ellipsis-single-line css-var-test-id"
+        >
+          Ant Design, a design language for background applications, is refined by Ant UED Team
+        </span>
+      </span>
+    </label>
+    <span
+      style="flex: 0 0 auto;"
+    >
+      Detail
+    </span>
+  </div>
+  <label
+    class="ant-checkbox-wrapper css-var-test-id ant-checkbox-css-var"
+  >
+    <span
+      class="ant-checkbox ant-wave-target"
+    >
+      <input
+        class="ant-checkbox-input"
+        type="checkbox"
+      />
+    </span>
+    <span
+      class="ant-checkbox-label"
+    >
+      <span
+        class="custom-typography custom-typography-ellipsis custom-typography-ellipsis-single-line css-var-test-id"
+      >
+        Ant Design, a design language for background applications, is refined by Ant UED Team
+      </span>
+    </span>
+  </label>
+</div>
+`;
+
+exports[`renders components/checkbox/demo/debug-label-ellipsis.tsx extend context correctly 2`] = `[]`;
+
 exports[`renders components/checkbox/demo/debug-line.tsx extend context correctly 1`] = `
 <div>
   <div
