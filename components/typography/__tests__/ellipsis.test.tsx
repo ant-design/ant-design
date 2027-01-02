@@ -637,6 +637,38 @@ describe('Typography.Ellipsis', () => {
     );
   });
 
+  it('should update suffix when it changes', () => {
+    const { container, rerender } = render(
+      <Base component="p" ellipsis={{ suffix: '--A' }}>
+        test
+      </Base>,
+    );
+    expect(container.textContent).toBe('test--A');
+
+    rerender(
+      <Base component="p" ellipsis={{ suffix: '--B' }}>
+        test
+      </Base>,
+    );
+    expect(container.textContent).toBe('test--B');
+  });
+
+  it('should measure again when the length of suffix changes', async () => {
+    const ref = React.createRef<HTMLElement>();
+    const renderDemo = (suffix: string) => (
+      <Base ellipsis={{ suffix }} component="p" ref={ref}>
+        {fullStr}
+      </Base>
+    );
+    const { container, rerender } = render(renderDemo('--suffix'));
+    triggerResize(ref.current!);
+    await waitFakeTimer();
+    expect(container.querySelector('p')?.textContent).toBe('Bamboo is...--suffix');
+
+    rerender(renderDemo('--long-suffix'));
+    expect(container.querySelector('p')?.textContent).toBe('Bamb...--long-suffix');
+  });
+
   it('js ellipsis should update aria-label with children', () => {
     const { container, rerender } = render(
       <Base component="p" ellipsis={{ expandable: true }}>
