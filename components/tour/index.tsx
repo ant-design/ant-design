@@ -36,12 +36,14 @@ const Tour: React.FC<TourProps> & { _InternalPanelDoNotUseOrYouWillBeFired: type
     styles,
     className,
     style,
+    getPopupContainer,
     ...restProps
   } = props;
 
   const {
     getPrefixCls,
     direction,
+    getPopupContainer: getContextPopupContainer,
     closeIcon: contextCloseIcon,
     className: contextClassName,
     style: contextStyle,
@@ -125,6 +127,33 @@ const Tour: React.FC<TourProps> & { _InternalPanelDoNotUseOrYouWillBeFired: type
     />
   );
 
+  // ======================= Popup Container ========================
+  // `getPopupContainer` can be `false` (inline mode), so only fall back on `undefined`
+  const useContextContainer = getPopupContainer === undefined && !!getContextPopupContainer;
+
+  // `RCTour` only resolves the target of the current step, so record it from there
+  const currentTargetRef = React.useRef<HTMLElement | null>(null);
+
+  const rcSteps = React.useMemo<TourProps['steps']>(() => {
+    if (!useContextContainer) {
+      return mergedSteps;
+    }
+    return mergedSteps?.map((step) => ({
+      ...step,
+      target: () => {
+        const { target } = step;
+        currentTargetRef.current = (typeof target === 'function' ? target() : target) || null;
+        return currentTargetRef.current!;
+      },
+    }));
+  }, [mergedSteps, useContextContainer]);
+
+  const getTourContainer = () => {
+    const container = getContextPopupContainer!(currentTargetRef.current || document.body);
+    // A step without target passes `body`, whose parent is not a valid container
+    return !container || container === document.documentElement ? document.body : container;
+  };
+
   // ============================ zIndex ============================
   const [zIndex, contextZIndex] = useZIndex('Tour', restProps.zIndex);
 
@@ -137,12 +166,13 @@ const Tour: React.FC<TourProps> & { _InternalPanelDoNotUseOrYouWillBeFired: type
         closeIcon={closeIcon ?? contextCloseIcon}
         keyboard={keyboard}
         zIndex={zIndex}
+        getPopupContainer={useContextContainer ? getTourContainer : getPopupContainer}
         rootClassName={mergedRootClassName}
         prefixCls={prefixCls}
         animated
         renderPanel={mergedRenderPanel}
         builtinPlacements={builtinPlacements}
-        steps={mergedSteps}
+        steps={rcSteps}
       />
     </ZIndexContext.Provider>
   );
