@@ -22,7 +22,7 @@ const scrollTo = (y: number, options: ScrollToOptions = {}) => {
     if (isWindow(container)) {
       container.scrollTo(container.pageXOffset, top);
     } else if (isDocument(container)) {
-      container.documentElement.scrollTop = top;
+      (container.scrollingElement ?? container.documentElement).scrollTop = top;
     } else {
       container.scrollTop = top;
     }
