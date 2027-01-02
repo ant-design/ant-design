@@ -987,6 +987,51 @@ describe('Table.rowSelection', () => {
       },
     );
 
+    it('SELECTION_INVERT should not select all children of a half checked parent', () => {
+      jest.useFakeTimers();
+      const onChange = jest.fn();
+      const { container } = render(
+        createTable({
+          dataSource: [
+            {
+              key: 'parent',
+              name: 'Parent',
+              children: [
+                { key: 'a', name: 'A' },
+                { key: 'b', name: 'B' },
+                { key: 'disabled', name: 'Disabled', disabled: true },
+              ],
+            },
+            { key: 'other', name: 'Other', children: [{ key: 'c', name: 'C' }] },
+          ],
+          expandable: { defaultExpandAllRows: true },
+          rowSelection: {
+            checkStrictly: false,
+            onChange,
+            defaultSelectedRowKeys: ['a'],
+            getCheckboxProps: (record) => ({ disabled: record.disabled }),
+            selections: [Table.SELECTION_INVERT],
+          },
+        }),
+      );
+
+      const invert = () => {
+        fireEvent.mouseEnter(container.querySelector('.ant-dropdown-trigger')!);
+        act(() => {
+          jest.runAllTimers();
+        });
+        fireEvent.click(container.querySelector('li.ant-dropdown-menu-item')!);
+      };
+
+      invert();
+      expect([...onChange.mock.lastCall![0]].sort()).toEqual(['b', 'c', 'other']);
+      expect(getSelections(container)).toEqual(['b', 'other', 'c']);
+
+      invert();
+      expect(onChange.mock.lastCall![0]).toEqual(['a']);
+      expect(getSelections(container)).toEqual(['a']);
+    });
+
     it('SELECTION_NONE', () => {
       jest.useFakeTimers();
       const onChange = jest.fn();

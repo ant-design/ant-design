@@ -25,6 +25,7 @@ import type {
   GetRowKey,
   Key,
   RowSelectMethod,
+  SafeKey,
   SelectionItem,
   TableLocale,
   TableRowSelection,
@@ -87,10 +88,7 @@ interface UseSelectionConfig<RecordType = AnyObject> {
 }
 
 export type INTERNAL_SELECTION_ITEM =
-  | SelectionItem
-  | typeof SELECTION_ALL
-  | typeof SELECTION_INVERT
-  | typeof SELECTION_NONE;
+  SelectionItem | typeof SELECTION_ALL | typeof SELECTION_INVERT | typeof SELECTION_NONE;
 
 const flattenData = <RecordType extends AnyObject = AnyObject>(
   childrenColumnName: keyof RecordType,
@@ -413,7 +411,12 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
               const checkProps = checkboxPropsMap.get(key);
 
               if (!checkProps?.disabled) {
-                if (keySet.has(key)) {
+                // A linked parent follows its children, so only invert the children.
+                const isLinkedParent = keyEntities?.[key as SafeKey]?.children?.some(
+                  ({ node }) => !isCheckboxDisabled(node as unknown as RecordType),
+                );
+
+                if (isLinkedParent || keySet.has(key)) {
                   keySet.delete(key);
                 } else {
                   keySet.add(key);
@@ -421,7 +424,14 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
               }
             });
 
-            setSelectedKeys(Array.from(keySet), 'invert');
+            const keys = Array.from(keySet);
+            setSelectedKeys(
+              checkStrictly
+                ? keys
+                : conductCheck(keys, true, keyEntities as any, isCheckboxDisabled as any)
+                    .checkedKeys,
+              'invert',
+            );
           },
         };
       } else if (selection === SELECTION_NONE) {
@@ -458,6 +468,7 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
     tableLocale.selectInvert,
     tableLocale.selectNone,
     checkboxPropsMap,
+    checkStrictly,
     isCheckboxDisabled,
     derivedSelectedKeySet,
     data,
@@ -465,6 +476,7 @@ const useSelection = <RecordType extends AnyObject = AnyObject>(
     flattedData,
     getRowKey,
     getSelectedRecord,
+    keyEntities,
     setSelectedKeys,
   ]);
 
