@@ -15,6 +15,8 @@ export type { SearchProps } from './Search';
 export type { TextAreaProps } from './TextArea';
 
 type CompoundedComponent = typeof InternalInput & {
+  /** @internal */
+  __ANT_INPUT: boolean;
   /** @deprecated Please use `Space.Compact` */
   Group: typeof Group;
   Search: typeof Search;
@@ -25,10 +27,11 @@ type CompoundedComponent = typeof InternalInput & {
 
 const Input = InternalInput as CompoundedComponent;
 
+Input.__ANT_INPUT = true;
 Input.Group = Group;
-Input.Search = Search;
-Input.TextArea = TextArea;
-Input.Password = Password;
+Input.Search = Object.assign(Search, { __ANT_TEXT_INPUT: true });
+Input.TextArea = Object.assign(TextArea, { __ANT_TEXT_INPUT: true });
+Input.Password = Object.assign(Password, { __ANT_TEXT_INPUT: true });
 Input.OTP = OTP;
 
 export default Input;

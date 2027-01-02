@@ -294,7 +294,32 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   }
 
   if (!hasName && !isRenderProps && !dependencies) {
-    return renderLayout(mergedChildren) as JSX.Element;
+    let controlId: string | undefined;
+    if (React.isValidElement<{ id?: string; type?: string }>(mergedChildren)) {
+      const { type, props: childProps } = mergedChildren;
+      // An arbitrary component may render a submit button. Only infer labels
+      // for known value controls. Wrappers can opt in with htmlFor.
+      const control = type as {
+        __ANT_INPUT?: boolean;
+        __ANT_TEXT_INPUT?: boolean;
+        __ANT_SWITCH?: boolean;
+        __ANT_CHECKBOX?: boolean;
+        __ANT_RADIO?: boolean;
+      };
+      if (
+        type === 'select' ||
+        type === 'textarea' ||
+        control.__ANT_TEXT_INPUT ||
+        control.__ANT_SWITCH ||
+        control.__ANT_CHECKBOX ||
+        control.__ANT_RADIO ||
+        ((type === 'input' || control.__ANT_INPUT) &&
+          !/^(button|submit|reset|image|hidden)$/i.test(childProps.type ?? 'text'))
+      ) {
+        controlId = childProps.id;
+      }
+    }
+    return renderLayout(mergedChildren, undefined, undefined, controlId) as JSX.Element;
   }
 
   let variables: Record<string, string> = {};

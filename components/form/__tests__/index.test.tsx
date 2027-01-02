@@ -1603,6 +1603,128 @@ describe('Form', () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
+  it('should associate the label with a direct control by id without a field name', () => {
+    const onClick = jest.fn();
+    const { getByRole, getByText } = render(
+      <Form>
+        <Form.Item label="Email">
+          <Input id="contact-email" onClick={onClick} />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(getByRole('textbox', { name: 'Email' })).toBeInTheDocument();
+    fireEvent.click(getByText('Email'));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['TextArea', <Input.TextArea key="TextArea" id="contact" />],
+    ['Password', <Input.Password key="Password" id="contact" type="hidden" />],
+    ['Search', <Input.Search key="Search" id="contact" type="submit" />],
+  ] as const)('should label an unnamed Input.%s by its rendered control', (_, control) => {
+    const { getByLabelText } = render(<Form.Item label="Contact">{control}</Form.Item>);
+
+    expect(getByLabelText('Contact')).toHaveAttribute('id', 'contact');
+  });
+
+  it('should not activate action buttons from an unnamed item label', () => {
+    const SaveButton = (props: React.ComponentProps<typeof Button>) => <Button {...props} />;
+    const onClick = jest.fn();
+    const { getByRole, getByText } = render(
+      <Form>
+        <Form.Item label="Actions">
+          <Button id="save" htmlType="submit" onClick={onClick}>
+            Save
+          </Button>
+        </Form.Item>
+        <Form.Item label="Wrapped action">
+          <SaveButton id="wrapped-save" htmlType="submit" onClick={onClick}>
+            Confirm
+          </SaveButton>
+        </Form.Item>
+        <Form.Item label="Native">
+          <button id="cancel" type="button" onClick={onClick}>
+            Cancel
+          </button>
+        </Form.Item>
+        <Form.Item label="Reset form">
+          <input id="reset" type="reset" value="Reset" onClick={onClick} />
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.click(getByText('Actions'));
+    fireEvent.click(getByText('Wrapped action'));
+    fireEvent.click(getByText('Native'));
+    fireEvent.click(getByText('Reset form'));
+    expect(onClick).not.toHaveBeenCalled();
+    expect(getByRole('button', { name: 'Save' })).toBeInTheDocument();
+  });
+
+  it('should keep Switch labels and explicit button targets in unnamed items', () => {
+    const onClick = jest.fn();
+    const { getByRole, getByText } = render(
+      <Form>
+        <Form.Item label="Enabled">
+          <Switch id="enabled" />
+        </Form.Item>
+        <Form.Item label="Actions" htmlFor="save">
+          <Button id="save" onClick={onClick}>
+            Save
+          </Button>
+        </Form.Item>
+      </Form>,
+    );
+
+    fireEvent.click(getByText('Enabled'));
+    expect(getByRole('switch', { name: 'Enabled' })).toBeChecked();
+    fireEvent.click(getByText('Actions'));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('should associate unnamed checkable and native value controls', () => {
+    const { getByLabelText } = render(
+      <Form>
+        <Form.Item label="Notify">
+          <Checkbox id="notify" />
+        </Form.Item>
+        <Form.Item label="Choice">
+          <Radio id="choice" />
+        </Form.Item>
+        <Form.Item label="Notes">
+          <textarea id="notes" />
+        </Form.Item>
+        <Form.Item label="Region">
+          <select id="region" />
+        </Form.Item>
+      </Form>,
+    );
+
+    expect(getByLabelText('Notify')).toHaveAttribute('id', 'notify');
+    expect(getByLabelText('Choice')).toHaveAttribute('id', 'choice');
+    expect(getByLabelText('Notes')).toHaveAttribute('id', 'notes');
+    expect(getByLabelText('Region')).toHaveAttribute('id', 'region');
+  });
+
+  it('should not use a nested Form.Item id as the label target', () => {
+    const { getByRole, getByText } = render(
+      <Form>
+        <Form.Item label="Email">
+          <Form.Item noStyle name="email" id="other">
+            <Input />
+          </Form.Item>
+        </Form.Item>
+        <input id="other" type="checkbox" />
+      </Form>,
+    );
+
+    expect(getByRole('textbox')).toHaveAttribute('id', 'email');
+    fireEvent.click(getByText('Email'));
+    expect(getByRole('checkbox')).not.toBeChecked();
+    expect(getByText('Email')).not.toHaveAttribute('for');
+  });
+
   it('should associate label with the explicit id of the control', () => {
     const { container, getByLabelText } = render(
       <Form>

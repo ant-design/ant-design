@@ -12192,6 +12192,7 @@ exports[`renders components/form/demo/validate-static.tsx correctly 1`] = `
       >
         <label
           class=""
+          for="error"
           title="Fail"
         >
           Fail
@@ -12229,6 +12230,7 @@ exports[`renders components/form/demo/validate-static.tsx correctly 1`] = `
       >
         <label
           class=""
+          for="warning"
           title="Warning"
         >
           Warning
@@ -12293,6 +12295,7 @@ exports[`renders components/form/demo/validate-static.tsx correctly 1`] = `
       >
         <label
           class=""
+          for="validating"
           title="Validating"
         >
           Validating
@@ -12361,6 +12364,7 @@ exports[`renders components/form/demo/validate-static.tsx correctly 1`] = `
       >
         <label
           class=""
+          for="success"
           title="Success"
         >
           Success
@@ -12429,6 +12433,7 @@ exports[`renders components/form/demo/validate-static.tsx correctly 1`] = `
       >
         <label
           class=""
+          for="warning2"
           title="Warning"
         >
           Warning
@@ -12497,6 +12502,7 @@ exports[`renders components/form/demo/validate-static.tsx correctly 1`] = `
       >
         <label
           class=""
+          for="error2"
           title="Fail"
         >
           Fail
