@@ -192,11 +192,11 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
     let text: React.ReactNode;
     const textFormatter = format || ((number) => `${number}%`);
     const isBrightInnerColor = isLineType && strokeColorIsBright && infoPosition === 'inner';
-    if (
-      infoPosition === 'inner' ||
-      format ||
-      (progressStatus !== 'exception' && progressStatus !== 'success')
-    ) {
+    const isStatusIcon =
+      infoPosition !== 'inner' &&
+      !format &&
+      (progressStatus === 'exception' || progressStatus === 'success');
+    if (!isStatusIcon) {
       text = textFormatter(validProgress(percent), validProgress(successPercent));
     } else if (progressStatus === 'exception') {
       text = isLineType ? <CloseCircleFilled /> : <CloseOutlined />;
@@ -210,6 +210,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>((props, ref) =>
           `${prefixCls}-indicator`,
           {
             [`${prefixCls}-indicator-bright`]: isBrightInnerColor,
+            [`${prefixCls}-indicator-status-icon`]: isStatusIcon && !isLineType,
             [`${prefixCls}-indicator-${infoAlign}`]: isPureLineType,
             [`${prefixCls}-indicator-${infoPosition}`]: isPureLineType,
           },
