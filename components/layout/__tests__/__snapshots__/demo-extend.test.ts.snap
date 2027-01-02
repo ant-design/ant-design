@@ -2426,9 +2426,7 @@ exports[`renders components/layout/demo/responsive.tsx extend context correctly 
             class="ant-tooltip-container"
             id="test-id"
             role="tooltip"
-          >
-            nav 1
-          </div>
+          />
         </div>
         <li
           aria-describedby="test-id"
@@ -2479,9 +2477,7 @@ exports[`renders components/layout/demo/responsive.tsx extend context correctly 
             class="ant-tooltip-container"
             id="test-id"
             role="tooltip"
-          >
-            nav 2
-          </div>
+          />
         </div>
         <li
           aria-describedby="test-id"
@@ -2532,9 +2528,7 @@ exports[`renders components/layout/demo/responsive.tsx extend context correctly 
             class="ant-tooltip-container"
             id="test-id"
             role="tooltip"
-          >
-            nav 3
-          </div>
+          />
         </div>
         <li
           aria-describedby="test-id"
@@ -2585,9 +2579,7 @@ exports[`renders components/layout/demo/responsive.tsx extend context correctly 
             class="ant-tooltip-container"
             id="test-id"
             role="tooltip"
-          >
-            nav 4
-          </div>
+          />
         </div>
       </ul>
       <div
