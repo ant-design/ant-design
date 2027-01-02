@@ -436,6 +436,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
         return empty;
       }
       if (filterMode === 'tree') {
+        // Selected values can outlive their options when the filters change.
+        const checkedCount = new Set(selectedKeys.filter((key) => byKey.has(key))).size;
         return (
           <>
             <FilterSearch<TreeColumnFilterItem>
@@ -448,8 +450,8 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
             <div className={`${tablePrefixCls}-filter-dropdown-tree`}>
               {filterMultiple ? (
                 <Checkbox
-                  checked={selectedKeys.length === values.length}
-                  indeterminate={selectedKeys.length > 0 && selectedKeys.length < values.length}
+                  checked={checkedCount === byKey.size}
+                  indeterminate={checkedCount > 0 && checkedCount < byKey.size}
                   className={`${tablePrefixCls}-filter-dropdown-checkall`}
                   onChange={onCheckAll}
                 >
