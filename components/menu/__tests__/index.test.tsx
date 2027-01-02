@@ -818,6 +818,21 @@ describe('Menu', () => {
     );
   });
 
+  it('should not break leading emoji when collapsed', () => {
+    const { container } = render(
+      <Menu
+        mode="inline"
+        inlineCollapsed
+        items={[
+          { key: 'sub', label: '🎉 Light', children: [{ key: 'child', label: 'Child' }] },
+          { key: 'item', label: '🚀 Bamboo' },
+        ]}
+      />,
+    );
+    const nodes = container.querySelectorAll('.ant-menu-inline-collapsed-noicon');
+    expect(Array.from(nodes).map((node) => node.textContent)).toEqual(['🎉', '🚀']);
+  });
+
   it('divider should show', () => {
     const { container } = render(
       <Menu mode="vertical">
