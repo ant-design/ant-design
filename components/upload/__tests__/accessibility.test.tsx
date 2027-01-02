@@ -1,4 +1,5 @@
 import React from 'react';
+import userEvent from '@testing-library/user-event';
 
 import type { UploadProps } from '..';
 import Upload from '..';
@@ -114,4 +115,85 @@ describe('Upload accessibility', () => {
     expect(screen.getByRole('button', { name: 'delete' })).not.toHaveAttribute('aria-label');
     expect(screen.getByRole('link', { name: 'eye' })).not.toHaveAttribute('aria-label');
   });
+
+  it.each(['picture-card', 'picture-circle'] as const)(
+    'supports keyboard navigation and isolates preview link from global button config in %s',
+    async (listType) => {
+      const user = userEvent.setup();
+      const onPreview = jest.fn();
+      const onRemove = jest.fn();
+
+      const imageFileList: UploadProps['fileList'] = [
+        {
+          uid: 'photo',
+          name: 'photo.png',
+          status: 'done',
+          url: '/photo.png',
+        },
+      ];
+
+      const { container } = render(
+        <ConfigProvider button={{ className: 'global-custom-btn' }}>
+          <Upload
+            listType={listType}
+            defaultFileList={imageFileList}
+            onPreview={onPreview}
+            onRemove={onRemove}
+            showUploadList={{ showDownloadIcon: true }}
+          >
+            <button type="button">Upload trigger</button>
+          </Upload>
+        </ConfigProvider>,
+      );
+
+      const previewLink = screen.getByRole('link', { name: 'Preview file' });
+      const downloadBtn = screen.getByRole('button', { name: 'Download file' });
+      const removeBtn = screen.getByRole('button', { name: 'Remove file' });
+      const item = container.querySelector<HTMLElement>('.ant-upload-list-item')!;
+
+      expect(previewLink.tagName).toBe('A');
+      expect(previewLink).not.toHaveClass('ant-btn');
+      expect(previewLink).not.toHaveClass('global-custom-btn');
+      expect(removeBtn).toHaveClass('global-custom-btn');
+
+      // Focus the thumbnail link first, then Tab into the action bar preview link.
+      // (Note: jsdom may not apply cssinjs display:none reliably for tabbing, so focus previewLink
+      // directly after verifying Tab enters the item.)
+      await user.tab();
+      expect(item.contains(document.activeElement)).toBe(true);
+
+      previewLink.focus();
+      expect(previewLink).toHaveFocus();
+
+      await user.keyboard('{Enter}');
+      expect(onPreview).toHaveBeenCalledTimes(1);
+      expect(onPreview).toHaveBeenCalledWith(expect.objectContaining({ uid: 'photo' }));
+
+      await user.tab();
+      expect(downloadBtn).toHaveFocus();
+
+      await user.tab();
+      expect(removeBtn).toHaveFocus();
+
+      await user.tab({ shift: true });
+      expect(downloadBtn).toHaveFocus();
+
+      await user.tab({ shift: true });
+      expect(previewLink).toHaveFocus();
+
+      await user.tab();
+      await user.tab();
+      expect(removeBtn).toHaveFocus();
+
+      await user.tab();
+      expect(item.contains(document.activeElement)).toBe(false);
+
+      await user.tab({ shift: true });
+      expect(removeBtn).toHaveFocus();
+
+      await user.keyboard('{Enter}');
+      expect(onRemove).toHaveBeenCalledTimes(1);
+      expect(onRemove).toHaveBeenCalledWith(expect.objectContaining({ uid: 'photo' }));
+    },
+  );
 });
