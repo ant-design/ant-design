@@ -217,6 +217,11 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
   const { cancelButtonProps: contextCancelButtonProps, okButtonProps: contextOkButtonProps } =
     useComponentConfig('modal');
 
+  const mergedOkButtonProps = { ...contextOkButtonProps, ...okButtonProps };
+  const mergedCancelButtonProps = { ...contextCancelButtonProps, ...cancelButtonProps };
+  mergedOkButtonProps.disabled ??= false;
+  mergedCancelButtonProps.disabled ??= false;
+
   if (process.env.NODE_ENV !== 'production') {
     const warning = devUseWarning('Modal');
 
@@ -295,8 +300,8 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = (props) => {
           <ConfirmContent
             {...props}
             confirmPrefixCls={confirmPrefixCls}
-            okButtonProps={{ ...contextOkButtonProps, ...okButtonProps }}
-            cancelButtonProps={{ ...contextCancelButtonProps, ...cancelButtonProps }}
+            okButtonProps={mergedOkButtonProps}
+            cancelButtonProps={mergedCancelButtonProps}
             contentClassName={mergedClassNames.body}
             contentStyle={mergedStyles.body}
           />
