@@ -34541,6 +34541,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 2 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34553,6 +34554,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 3 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34565,6 +34567,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 4 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34577,6 +34580,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 5 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34589,6 +34593,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 6 of 6"
                   class="ant-input ant-input-outlined ant-input-status-success ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34648,6 +34653,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 2 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34660,6 +34666,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 3 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34672,6 +34679,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 4 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34684,6 +34692,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 5 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34696,6 +34705,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 6 of 6"
                   class="ant-input ant-input-outlined ant-input-status-warning ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34757,6 +34767,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 2 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34770,6 +34781,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 3 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34783,6 +34795,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 4 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34796,6 +34809,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 5 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
@@ -34809,6 +34823,7 @@ exports[`renders components/form/demo/validate-static.tsx extend context correct
                   aria-label="Character 6 of 6"
                   class="ant-input ant-input-outlined ant-input-status-error ant-otp-input css-var-test-id ant-input-css-var"
                   size="1"
+                  tabindex="-1"
                   type="text"
                   value=""
                 />
