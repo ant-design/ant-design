@@ -8,6 +8,7 @@ import { clsx } from 'clsx';
 
 import { isFunction, isString } from '../../_util/is';
 import { devUseWarning } from '../../_util/warning';
+import Button from '../../button/Button';
 import { ConfigContext } from '../../config-provider/context';
 import Progress from '../../progress';
 import Tooltip from '../../tooltip';
@@ -187,16 +188,6 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
             locale.downloadFile,
           )
         : null;
-    const downloadOrDelete = listType !== 'picture-card' && listType !== 'picture-circle' && (
-      <span
-        key="download-delete"
-        className={clsx(`${prefixCls}-list-item-actions`, { picture: listType === 'picture' })}
-      >
-        {downloadIcon}
-        {removeIcon}
-      </span>
-    );
-
     const extraContent = isFunction(customExtra) ? customExtra(file) : customExtra;
     const extra = isReactRenderable(extraContent) && (
       <span className={`${prefixCls}-list-item-extra`}>{extraContent}</span>
@@ -245,31 +236,47 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       </span>
     );
 
-    const previewIcon =
-      (isFunction(showPreviewIcon) ? showPreviewIcon(file) : showPreviewIcon) &&
-      (file.url || file.thumbUrl) ? (
-        <a
-          href={file.url || file.thumbUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => onPreview(file, e)}
-          title={locale.previewFile}
-          aria-label={locale.previewFile || undefined}
-        >
-          {isFunction(customPreviewIcon)
-            ? customPreviewIcon(file)
-            : customPreviewIcon || <EyeOutlined />}
-        </a>
-      ) : null;
+    const isCard = listType === 'picture-card' || listType === 'picture-circle';
+    const renderPreviewIcon = () => {
+      const visible = isFunction(showPreviewIcon)
+        ? showPreviewIcon(file)
+        : (showPreviewIcon ?? isCard);
+      const href = file.url || file.thumbUrl || undefined;
+      if (!visible || mergedStatus === 'uploading' || (!href && (isCard || !hasPreview))) {
+        return null;
+      }
 
-    const pictureCardActions = (listType === 'picture-card' || listType === 'picture-circle') &&
-      mergedStatus !== 'uploading' && (
-        <span className={`${prefixCls}-list-item-actions`}>
-          {previewIcon}
-          {mergedStatus === 'done' && downloadIcon}
-          {removeIcon}
-        </span>
+      const preview = isFunction(customPreviewIcon)
+        ? customPreviewIcon(file)
+        : customPreviewIcon || <EyeOutlined />;
+      const previewProps = {
+        ...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}),
+        onClick: (e: React.MouseEvent<HTMLElement>) => onPreview(file, e),
+        title: locale.previewFile,
+        'aria-label': locale.previewFile || undefined,
+      };
+
+      return isCard ? (
+        <a {...previewProps}>{preview}</a>
+      ) : (
+        <Button
+          {...previewProps}
+          type="text"
+          size="small"
+          disabled={false}
+          className={`${prefixCls}-list-item-action`}
+          icon={preview}
+        />
       );
+    };
+
+    const actions = (!isCard || mergedStatus !== 'uploading') && (
+      <span className={clsx(`${prefixCls}-list-item-actions`, { picture: listType === 'picture' })}>
+        {renderPreviewIcon()}
+        {downloadIcon}
+        {removeIcon}
+      </span>
+    );
 
     const { getPrefixCls } = React.useContext(ConfigContext);
     const rootPrefixCls = getPrefixCls();
@@ -278,8 +285,7 @@ const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(
       <div className={listItemClassName} style={styles?.item}>
         {icon}
         {fileName}
-        {downloadOrDelete}
-        {pictureCardActions}
+        {actions}
         {showProgress && (
           <CSSMotion
             motionName={`${rootPrefixCls}-fade`}
