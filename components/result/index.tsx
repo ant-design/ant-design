@@ -9,6 +9,7 @@ import { clsx } from 'clsx';
 import type { HTMLAriaDataAttributes } from '../_util/aria-data-attrs';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
+import { isNumber, isString } from '../_util/is';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
 import noFound from './noFound';
@@ -83,14 +84,14 @@ const ExceptionStatus = Object.keys(ExceptionMap);
  * @param {status, icon}
  */
 
-interface IconProps {
+interface IconProps extends Pick<ResultProps, 'title' | 'subTitle'> {
   className: string;
   icon: React.ReactNode;
   status: ResultStatusType;
   style?: React.CSSProperties;
 }
 
-const Icon: React.FC<IconProps> = ({ icon, status, className, style }) => {
+const Icon: React.FC<IconProps> = ({ icon, status, className, style, title, subTitle }) => {
   if (process.env.NODE_ENV !== 'production') {
     const warning = devUseWarning('Result');
     warning(
@@ -106,8 +107,11 @@ const Icon: React.FC<IconProps> = ({ icon, status, className, style }) => {
 
   if (ExceptionStatus.includes(`${status}`)) {
     const SVGComponent = ExceptionMap[status as ExceptionStatusType];
+    const decorative = [title, subTitle].some(
+      (node) => isNumber(node) || (isString(node) && node.trim()),
+    );
     return (
-      <div className={className} style={style}>
+      <div className={className} style={style} aria-hidden={decorative || undefined}>
         <SVGComponent />
       </div>
     );
@@ -236,7 +240,14 @@ const Result = React.forwardRef<ResultRef, ResultProps>((props, ref) => {
 
   return (
     <div ref={nativeElementRef} {...restProps} className={rootClassNames} style={rootStyles}>
-      <Icon className={iconClassNames} style={mergedStyles.icon} status={status} icon={icon} />
+      <Icon
+        className={iconClassNames}
+        style={mergedStyles.icon}
+        status={status}
+        icon={icon}
+        title={title}
+        subTitle={subTitle}
+      />
       {isReactRenderable(title) && (
         <div className={titleClassNames} style={mergedStyles.title}>
           {title}

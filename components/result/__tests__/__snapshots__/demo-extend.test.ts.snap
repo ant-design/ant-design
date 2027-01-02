@@ -5,6 +5,7 @@ exports[`renders components/result/demo/403.tsx extend context correctly 1`] = `
   class="ant-result ant-result-403 css-var-test-id"
 >
   <div
+    aria-hidden="true"
     class="ant-result-icon ant-result-image"
   >
     <svg
@@ -309,6 +310,7 @@ exports[`renders components/result/demo/404.tsx extend context correctly 1`] = `
   class="ant-result ant-result-404 css-var-test-id"
 >
   <div
+    aria-hidden="true"
     class="ant-result-icon ant-result-image"
   >
     <svg
@@ -613,6 +615,7 @@ exports[`renders components/result/demo/500.tsx extend context correctly 1`] = `
   class="ant-result ant-result-500 css-var-test-id"
 >
   <div
+    aria-hidden="true"
     class="ant-result-icon ant-result-image"
   >
     <svg
