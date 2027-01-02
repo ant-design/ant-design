@@ -316,6 +316,53 @@ describe('Splitter', () => {
       fireEvent.touchEnd(draggerEle);
     }
 
+    describe('panels added later', () => {
+      const expectPanelSizes = (container: HTMLElement, sizes: number[]) => {
+        const panels = container.querySelectorAll<HTMLElement>('.ant-splitter-panel');
+        expect(panels).toHaveLength(sizes.length);
+        sizes.forEach((size, index) => {
+          expect(Number.parseFloat(panels[index].style.flexBasis)).toBeCloseTo(size);
+        });
+      };
+
+      it('should get an average share after dragging', async () => {
+        const { container, rerender } = render(<SplitterDemo items={[{}, {}]} />);
+        await resizeSplitter();
+        mockDrag(container.querySelector('.ant-splitter-bar-dragger')!, -20);
+        expectPanelSizes(container, [30, 70]);
+
+        rerender(<SplitterDemo items={[{}, {}, {}]} />);
+        expectPanelSizes(container, [20, 140 / 3, 100 / 3]);
+      });
+
+      it('should respect `defaultSize` after dragging', async () => {
+        const { container, rerender } = render(<SplitterDemo items={[{}, {}]} />);
+        await resizeSplitter();
+        mockDrag(container.querySelector('.ant-splitter-bar-dragger')!, -20);
+
+        rerender(<SplitterDemo items={[{}, {}, { defaultSize: 25 }]} />);
+        expectPanelSizes(container, [24, 56, 20]);
+      });
+
+      it('should respect `defaultSize` when the existing panels fill the container', async () => {
+        const items = [{ defaultSize: '40%' }, { defaultSize: '60%' }];
+        const { container, rerender } = render(<SplitterDemo items={items} />);
+        await resizeSplitter();
+
+        rerender(<SplitterDemo items={[...items, { defaultSize: '25%' }]} />);
+        expectPanelSizes(container, [32, 48, 20]);
+      });
+
+      it('should fill the rest space before dragging', async () => {
+        const items = [{ defaultSize: 20 }, { defaultSize: 20 }];
+        const { container, rerender } = render(<SplitterDemo items={items} />);
+        await resizeSplitter();
+
+        rerender(<SplitterDemo items={[...items, {}]} />);
+        expectPanelSizes(container, [20, 20, 60]);
+      });
+    });
+
     it('The mousemove should work fine', async () => {
       const onResize = jest.fn();
       const onResizeEnd = jest.fn();
