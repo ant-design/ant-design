@@ -143,6 +143,22 @@ describe('Typography.Ellipsis', () => {
     ).toBe('2');
   });
 
+  it('expands a two-row paragraph after the first resize', async () => {
+    const ref = React.createRef<HTMLElement>();
+    const { container } = render(
+      <Base component="p" ellipsis={{ rows: 2, expandable: true }} ref={ref}>
+        {fullStr}
+      </Base>,
+    );
+
+    triggerResize(ref.current!);
+    await waitFakeTimer();
+
+    expect(ref.current!.textContent).not.toContain(fullStr);
+    fireEvent.click(container.querySelector('.ant-typography-expand')!);
+    expect(ref.current!.textContent).toBe(fullStr);
+  });
+
   it('should skip native ellipsis measure when tooltip is not configured', async () => {
     const ellipsisSpy = jest.spyOn(baseUtil, 'isEleEllipsis').mockReturnValue(true);
     const ref = React.createRef<HTMLElement>();
