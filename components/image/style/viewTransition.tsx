@@ -1,7 +1,8 @@
 import * as React from 'react';
+import type { CSSObject } from '@ant-design/cssinjs';
 
 import { ConfigContext } from '../../config-provider/context';
-import type { OverrideToken } from '../../theme/interface';
+import type { AliasToken, OverrideToken } from '../../theme/interface';
 import { useStyleRegister, useToken } from '../../theme/internal';
 
 const staticViewTransitionName = 'ant-image';
@@ -20,7 +21,56 @@ export function useViewTransitionName(enabled?: boolean) {
   return zeroRuntime ? staticViewTransitionName : `${staticViewTransitionName}-${_tokenKey}`;
 }
 
-export function ViewTransitionStyle({ name = staticViewTransitionName }: { name?: string }) {
+export function genViewTransitionStyle(
+  token: AliasToken,
+  name = staticViewTransitionName,
+): CSSObject {
+  const {
+    motionDurationFast,
+    motionDurationMid,
+    motionDurationSlow,
+    motionEaseOutCirc,
+    motionEaseInOutCirc,
+  } = token;
+  const enter = `${name}-expand`;
+  const leave = `${name}-collapse`;
+  return {
+    [`::view-transition-group(${enter})`]: {
+      zIndex: 1,
+      animationDuration: motionDurationSlow,
+      animationTimingFunction: motionEaseOutCirc,
+    },
+    [`::view-transition-group(${leave})`]: {
+      zIndex: 1,
+      animationDuration: motionDurationMid,
+      animationTimingFunction: motionEaseInOutCirc,
+    },
+    [`::view-transition-new(${enter}-overlay), ::view-transition-old(${leave}-overlay)`]: {
+      animationDuration: motionDurationSlow,
+      animationTimingFunction: 'ease',
+    },
+    [`::view-transition-image-pair(${enter}), ::view-transition-image-pair(${leave})`]: {
+      overflow: 'clip',
+    },
+    // Resize a single snapshot when the thumbnail and preview have different crops.
+    [`::view-transition-old(${enter}), ::view-transition-new(${leave})`]: { display: 'none' },
+    [`::view-transition-new(${enter}), ::view-transition-old(${leave})`]: {
+      height: '100%',
+      objectFit: 'cover',
+    },
+    [`::view-transition-new(${enter}), ::view-transition-old(${name}-thumbnail)`]: {
+      animation: 'none',
+    },
+    // Finish shrinking before fading back to the thumbnail and its cover.
+    [`::view-transition-old(${leave})`]: {
+      animationDelay: motionDurationMid,
+      animationDuration: motionDurationFast,
+      animationTimingFunction: 'linear',
+    },
+  };
+}
+
+function ViewTransitionStyle({ name }: { name: string }) {
   const [theme, token] = useToken();
   const { csp } = React.useContext(ConfigContext);
   const imageToken: OverrideToken['Image'] = token.Image;
@@ -33,51 +83,7 @@ export function ViewTransitionStyle({ name = staticViewTransitionName }: { name?
       layer: { name: 'antd' },
       nonce: csp?.nonce,
     },
-    () => {
-      const {
-        motionDurationFast,
-        motionDurationMid,
-        motionDurationSlow,
-        motionEaseOutCirc,
-        motionEaseInOutCirc,
-      } = { ...token, ...imageToken };
-      const enter = `${name}-expand`;
-      const leave = `${name}-collapse`;
-      return {
-        [`::view-transition-group(${enter})`]: {
-          zIndex: 1,
-          animationDuration: motionDurationSlow,
-          animationTimingFunction: motionEaseOutCirc,
-        },
-        [`::view-transition-group(${leave})`]: {
-          zIndex: 1,
-          animationDuration: motionDurationMid,
-          animationTimingFunction: motionEaseInOutCirc,
-        },
-        [`::view-transition-new(${enter}-overlay), ::view-transition-old(${leave}-overlay)`]: {
-          animationDuration: motionDurationSlow,
-          animationTimingFunction: 'ease',
-        },
-        [`::view-transition-image-pair(${enter}), ::view-transition-image-pair(${leave})`]: {
-          overflow: 'clip',
-        },
-        // Resize a single snapshot when the thumbnail and preview have different crops.
-        [`::view-transition-old(${enter}), ::view-transition-new(${leave})`]: { display: 'none' },
-        [`::view-transition-new(${enter}), ::view-transition-old(${leave})`]: {
-          height: '100%',
-          objectFit: 'cover',
-        },
-        [`::view-transition-new(${enter}), ::view-transition-old(${name}-thumbnail)`]: {
-          animation: 'none',
-        },
-        // Finish shrinking before fading back to the thumbnail and its cover.
-        [`::view-transition-old(${leave})`]: {
-          animationDelay: motionDurationMid,
-          animationDuration: motionDurationFast,
-          animationTimingFunction: 'linear',
-        },
-      };
-    },
+    () => genViewTransitionStyle({ ...token, ...imageToken }, name),
   );
 
   return null;

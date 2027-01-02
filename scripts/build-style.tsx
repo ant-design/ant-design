@@ -5,7 +5,6 @@ import fs from 'fs-extra';
 import minimist from 'minimist';
 
 import { ConfigProvider } from '../components';
-import { ViewTransitionStyle } from '../components/image/style/viewTransition';
 
 const originalResolve = (Module as any)._resolveFilename;
 
@@ -51,8 +50,6 @@ const run = async () => {
         }}
       >
         {node}
-        {/* Image only registers these styles when preview.viewTransition is enabled. */}
-        <ViewTransitionStyle />
       </ConfigProvider>
     ));
 
