@@ -827,6 +827,379 @@ exports[`renders components/carousel/demo/component-token.tsx extend context cor
 
 exports[`renders components/carousel/demo/component-token.tsx extend context correctly 2`] = `[]`;
 
+exports[`renders components/carousel/demo/debug-flex-grid.tsx extend context correctly 1`] = `
+<div
+  style="display: flex; flex-direction: column; gap: 16px;"
+>
+  <div
+    style="display: grid; grid-template-columns: 1fr 1fr; width: 700px;"
+  >
+    <div
+      class="ant-carousel css-var-test-id"
+    >
+      <div
+        class="slick-slider slick-initialized"
+        dir="ltr"
+      >
+        <div
+          class="slick-list"
+        >
+          <div
+            class="slick-track"
+            style="opacity: 1; -webkit-transform: translate3d(0px, 0px, 0px); transform: translate3d(0px, 0px, 0px);"
+          >
+            <div
+              aria-hidden="true"
+              class="slick-slide slick-cloned"
+              data-index="-1"
+              style="width: 0px;"
+              tabindex="-1"
+            >
+              <div>
+                <div
+                  style="width: 100%; display: inline-block;"
+                  tabindex="-1"
+                >
+                  <h3
+                    style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                  >
+                    4
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div
+              aria-hidden="false"
+              class="slick-slide slick-active slick-current"
+              data-index="0"
+              style="outline: none; width: 0px;"
+              tabindex="-1"
+            >
+              <div>
+                <div
+                  style="width: 100%; display: inline-block;"
+                  tabindex="-1"
+                >
+                  <h3
+                    style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                  >
+                    1
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              class="slick-slide"
+              data-index="1"
+              style="outline: none; width: 0px;"
+              tabindex="-1"
+            >
+              <div>
+                <div
+                  style="width: 100%; display: inline-block;"
+                  tabindex="-1"
+                >
+                  <h3
+                    style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                  >
+                    2
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              class="slick-slide"
+              data-index="2"
+              style="outline: none; width: 0px;"
+              tabindex="-1"
+            >
+              <div>
+                <div
+                  style="width: 100%; display: inline-block;"
+                  tabindex="-1"
+                >
+                  <h3
+                    style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                  >
+                    3
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              class="slick-slide"
+              data-index="3"
+              style="outline: none; width: 0px;"
+              tabindex="-1"
+            >
+              <div>
+                <div
+                  style="width: 100%; display: inline-block;"
+                  tabindex="-1"
+                >
+                  <h3
+                    style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                  >
+                    4
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              class="slick-slide slick-cloned"
+              data-index="4"
+              style="width: 0px;"
+              tabindex="-1"
+            >
+              <div>
+                <div
+                  style="width: 100%; display: inline-block;"
+                  tabindex="-1"
+                >
+                  <h3
+                    style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                  >
+                    1
+                  </h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul
+          class="slick-dots slick-dots-bottom"
+          style="display: block;"
+        >
+          <li
+            class="slick-active"
+          >
+            <button>
+              1
+            </button>
+          </li>
+          <li
+            class=""
+          >
+            <button>
+              2
+            </button>
+          </li>
+          <li
+            class=""
+          >
+            <button>
+              3
+            </button>
+          </li>
+          <li
+            class=""
+          >
+            <button>
+              4
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div
+      style="display: flex; align-items: center; justify-content: center; height: 160px; color: rgb(51, 51, 51); background: rgb(245, 245, 245);"
+    >
+      Grid sibling
+    </div>
+  </div>
+  <div
+    style="display: flex; width: 700px;"
+  >
+    <div
+      style="flex: 1 1 0%;"
+    >
+      <div
+        class="ant-carousel css-var-test-id"
+      >
+        <div
+          class="slick-slider slick-initialized"
+          dir="ltr"
+        >
+          <div
+            class="slick-list"
+          >
+            <div
+              class="slick-track"
+              style="opacity: 1; -webkit-transform: translate3d(0px, 0px, 0px); transform: translate3d(0px, 0px, 0px);"
+            >
+              <div
+                aria-hidden="true"
+                class="slick-slide slick-cloned"
+                data-index="-1"
+                style="width: 0px;"
+                tabindex="-1"
+              >
+                <div>
+                  <div
+                    style="width: 100%; display: inline-block;"
+                    tabindex="-1"
+                  >
+                    <h3
+                      style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                    >
+                      4
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div
+                aria-hidden="false"
+                class="slick-slide slick-active slick-current"
+                data-index="0"
+                style="outline: none; width: 0px;"
+                tabindex="-1"
+              >
+                <div>
+                  <div
+                    style="width: 100%; display: inline-block;"
+                    tabindex="-1"
+                  >
+                    <h3
+                      style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                    >
+                      1
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div
+                aria-hidden="true"
+                class="slick-slide"
+                data-index="1"
+                style="outline: none; width: 0px;"
+                tabindex="-1"
+              >
+                <div>
+                  <div
+                    style="width: 100%; display: inline-block;"
+                    tabindex="-1"
+                  >
+                    <h3
+                      style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                    >
+                      2
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div
+                aria-hidden="true"
+                class="slick-slide"
+                data-index="2"
+                style="outline: none; width: 0px;"
+                tabindex="-1"
+              >
+                <div>
+                  <div
+                    style="width: 100%; display: inline-block;"
+                    tabindex="-1"
+                  >
+                    <h3
+                      style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                    >
+                      3
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div
+                aria-hidden="true"
+                class="slick-slide"
+                data-index="3"
+                style="outline: none; width: 0px;"
+                tabindex="-1"
+              >
+                <div>
+                  <div
+                    style="width: 100%; display: inline-block;"
+                    tabindex="-1"
+                  >
+                    <h3
+                      style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                    >
+                      4
+                    </h3>
+                  </div>
+                </div>
+              </div>
+              <div
+                aria-hidden="true"
+                class="slick-slide slick-cloned"
+                data-index="4"
+                style="width: 0px;"
+                tabindex="-1"
+              >
+                <div>
+                  <div
+                    style="width: 100%; display: inline-block;"
+                    tabindex="-1"
+                  >
+                    <h3
+                      style="margin: 0px; height: 160px; color: rgb(255, 255, 255); line-height: 160px; text-align: center; background: rgb(54, 77, 121);"
+                    >
+                      1
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ul
+            class="slick-dots slick-dots-bottom"
+            style="display: block;"
+          >
+            <li
+              class="slick-active"
+            >
+              <button>
+                1
+              </button>
+            </li>
+            <li
+              class=""
+            >
+              <button>
+                2
+              </button>
+            </li>
+            <li
+              class=""
+            >
+              <button>
+                3
+              </button>
+            </li>
+            <li
+              class=""
+            >
+              <button>
+                4
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div
+      style="display: flex; align-items: center; justify-content: center; height: 160px; color: rgb(51, 51, 51); background: rgb(245, 245, 245); flex: 1 1 0%;"
+    >
+      Flex sibling
+    </div>
+  </div>
+</div>
+`;
+
+exports[`renders components/carousel/demo/debug-flex-grid.tsx extend context correctly 2`] = `[]`;
+
 exports[`renders components/carousel/demo/dot-duration.tsx extend context correctly 1`] = `
 <div
   class="ant-carousel css-var-test-id"
