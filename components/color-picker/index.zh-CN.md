@@ -63,7 +63,7 @@ group:
 | panelRender | 自定义渲染面板 | `(panel: React.ReactNode, extra: { components: { Picker: FC; Presets: FC } }) => React.ReactNode` | - | 5.7.0 | × |
 | showText | 显示颜色文本 | boolean \| `(color: Color) => React.ReactNode` | - | 5.7.0 | × |
 | size | 设置触发器大小 | `large` \| `medium` \| `small` | `medium` | 5.7.0 | × |
-| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
+| styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数。`styles.popupOverlayInner` 自 6.7.0 起废弃，请使用 `styles.popup.container` 代替（将在 v7 中移除）。 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | trigger | 颜色选择器的触发模式 | `hover` \| `click` | `click` |  | × |
 | value | 颜色的值 | [ColorType](#colortype) | - |  | × |
 | onChange | 颜色变化的回调 | `(value: Color, css: string) => void` | - |  | × |
