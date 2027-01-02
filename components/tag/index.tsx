@@ -190,6 +190,9 @@ const InternalTag = React.forwardRef<HTMLSpanElement | HTMLAnchorElement, TagPro
     };
 
     const handleCloseKeyDown: React.KeyboardEventHandler<HTMLElement> = (e) => {
+      if (mergedDisabled) {
+        return;
+      }
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         if (!e.repeat) {
@@ -216,10 +219,16 @@ const InternalTag = React.forwardRef<HTMLSpanElement | HTMLAnchorElement, TagPro
         );
         return replaceElement(iconNode, replacement, (originProps) => ({
           onClick: (e: React.MouseEvent<HTMLElement>) => {
+            if (mergedDisabled) {
+              return;
+            }
             originProps?.onClick?.(e);
             triggerClose(e);
           },
           onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+            if (mergedDisabled) {
+              return;
+            }
             originProps?.onKeyDown?.(e);
 
             if (!e.defaultPrevented) {

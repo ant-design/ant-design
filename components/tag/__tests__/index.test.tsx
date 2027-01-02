@@ -235,6 +235,64 @@ describe('Tag', () => {
       expect(onClick).not.toHaveBeenCalled();
     });
 
+    it.each([
+      { name: 'disabled prop', useConfigProvider: false },
+      { name: 'ConfigProvider componentDisabled', useConfigProvider: true },
+    ])('should ignore custom closeIcon handlers when disabled via $name', ({ useConfigProvider }) => {
+      const onClose = jest.fn();
+      const onIconClick = jest.fn();
+      const onIconKeyDown = jest.fn();
+      const tag = (
+        <Tag
+          disabled={useConfigProvider ? undefined : true}
+          closable
+          closeIcon={<CloseCircleOutlined onClick={onIconClick} onKeyDown={onIconKeyDown} />}
+          onClose={onClose}
+        >
+          Disabled Tag
+        </Tag>
+      );
+      const { container } = render(
+        useConfigProvider ? <ConfigProvider componentDisabled>{tag}</ConfigProvider> : tag,
+      );
+
+      const closeIcon = container.querySelector('.ant-tag-close-icon')!;
+      fireEvent.click(closeIcon);
+
+      ['Enter', ' '].forEach((key) => {
+        const keyDownEvent = createEvent.keyDown(closeIcon, { key });
+        fireEvent(closeIcon, keyDownEvent);
+        expect(keyDownEvent.defaultPrevented).toBe(false);
+      });
+
+      expect(onIconClick).not.toHaveBeenCalled();
+      expect(onIconKeyDown).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it('should ignore click and keyboard activation on disabled plain closeIcon', () => {
+      const onClose = jest.fn();
+      const { container } = render(
+        <Tag disabled closable closeIcon="x" onClose={onClose}>
+          Disabled Tag
+        </Tag>,
+      );
+
+      const closeIcon = container.querySelector<HTMLElement>('.ant-tag-close-icon')!;
+      fireEvent.click(closeIcon);
+      const clickSpy = jest.spyOn(closeIcon, 'click');
+
+      ['Enter', ' '].forEach((key) => {
+        const keyDownEvent = createEvent.keyDown(closeIcon, { key });
+        fireEvent(closeIcon, keyDownEvent);
+        expect(keyDownEvent.defaultPrevented).toBe(false);
+      });
+
+      expect(clickSpy).not.toHaveBeenCalled();
+      expect(onClose).not.toHaveBeenCalled();
+      clickSpy.mockRestore();
+    });
+
     it('should render numeric 0 inside content span when icon is present', () => {
       const { container } = render(<Tag icon={<span className="my-icon" />}>{0}</Tag>);
       expect(container.querySelector('.ant-tag')?.textContent).toContain('0');
