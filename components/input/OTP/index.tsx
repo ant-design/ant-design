@@ -232,10 +232,14 @@ const OTP = React.forwardRef<OTPRef, OTPProps>((props, ref) => {
   );
   const valueCells = getValueCells();
 
+  const prevValueRef = React.useRef(value);
+
   React.useEffect(() => {
-    if (value !== undefined) {
-      setValueCells(strToArr(value));
+    // Also sync when a controlled value is reset to `undefined`, but keep `defaultValue` on mount
+    if (value !== undefined || prevValueRef.current !== undefined) {
+      setValueCells(strToArr(value || ''));
     }
+    prevValueRef.current = value;
   }, [value]);
 
   const triggerValueCellsChange = useEvent((nextValueCells: string[]) => {
