@@ -51,6 +51,7 @@ interface HolderRef extends NotificationAPI {
   prefixCls: string;
   notification?: CPNotificationConfig;
   closeLabel: string;
+  hookConfig: HolderProps;
 }
 
 const Wrapper: FC<PropsWithChildren<{ prefixCls: string }>> = ({ children, prefixCls }) => {
@@ -143,6 +144,7 @@ const Holder = React.forwardRef<HolderRef, HolderProps>((props, ref) => {
     prefixCls,
     notification,
     closeLabel: contextLocale.close ?? defaultLocale.global?.close ?? 'Close',
+    hookConfig: props,
   }));
 
   return holder;
@@ -171,7 +173,13 @@ export function useInternalNotification(
         return;
       }
 
-      const { open: originOpen, prefixCls, notification, closeLabel } = holderRef.current;
+      const {
+        open: originOpen,
+        prefixCls,
+        notification,
+        closeLabel,
+        hookConfig,
+      } = holderRef.current;
       const contextClassName = notification?.className || {};
 
       const noticePrefixCls = `${prefixCls}-notice`;
@@ -206,10 +214,10 @@ export function useInternalNotification(
 
       const realCloseIcon = getCloseIcon(
         noticePrefixCls,
-        getCloseIconConfig(closeIcon, notificationConfig, notification),
+        getCloseIconConfig(closeIcon, hookConfig, notification),
       );
       const [rawClosable, mergedCloseIcon, , ariaProps] = computeClosable(
-        pickClosable({ ...(notificationConfig || {}), ...config }),
+        pickClosable({ ...hookConfig, ...config }),
         pickClosable(notification),
         {
           closable: true,
@@ -234,7 +242,7 @@ export function useInternalNotification(
 
       return originOpen({
         // use placement from props instead of hard-coding "topRight"
-        placement: notificationConfig?.placement ?? DEFAULT_PLACEMENT,
+        placement: hookConfig.placement ?? DEFAULT_PLACEMENT,
         ...restConfig,
         title: hasTitle ? mergedTitle : null,
         description,
@@ -269,7 +277,7 @@ export function useInternalNotification(
     });
 
     return clone;
-  }, [notificationConfig]);
+  }, []);
 
   // ============================== Return ===============================
   return [
