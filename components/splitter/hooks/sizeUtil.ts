@@ -9,8 +9,11 @@ function fitPtgSizes(sizes: number[], minSizes: SizeUnit[], maxSizes: SizeUnit[]
   const totalMin = mergedMinSizes.reduce((sum, size) => sum + size, 0);
   const totalMax = mergedMaxSizes.reduce((sum, size) => sum + size, 0);
 
+  // Allow for rounding when summing normalized size limits.
+  const epsilon = Number.EPSILON * sizes.length;
+
   // Keep the normalized proportions when the limits cannot fit the container.
-  if (invalidLimits || totalMin > 1 || totalMax < 1) {
+  if (invalidLimits || totalMin > 1 + epsilon || totalMax < 1 - epsilon) {
     return sizes;
   }
 
@@ -19,7 +22,7 @@ function fitPtgSizes(sizes: number[], minSizes: SizeUnit[], maxSizes: SizeUnit[]
   );
   const total = result.reduce((sum, size) => sum + size, 0);
 
-  if (total === 1) {
+  if (Math.abs(total - 1) <= epsilon) {
     return result;
   }
 

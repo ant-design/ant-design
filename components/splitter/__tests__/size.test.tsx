@@ -102,6 +102,66 @@ describe('useSizes', () => {
     expect(large.current[1]).toEqual([300, 1300]);
   });
 
+  it.each([
+    {
+      name: 'maximum',
+      items: [
+        { defaultSize: '20%', max: 60 },
+        { defaultSize: '30%', max: 570 },
+        { defaultSize: '50%', max: 370 },
+      ],
+      expected: [60, 570, 370],
+    },
+    {
+      name: 'minimum',
+      items: [
+        { defaultSize: '20%', min: 330 },
+        { defaultSize: '30%', min: 560 },
+        { defaultSize: '50%', min: 110 },
+      ],
+      expected: [330, 560, 110],
+    },
+    {
+      name: 'fixed',
+      items: [
+        { defaultSize: '20%', min: 60, max: 60 },
+        { defaultSize: '30%', min: 570, max: 570 },
+        { defaultSize: '50%', min: 370, max: 370 },
+      ],
+      expected: [60, 570, 370],
+    },
+  ])('should respect $name limits that exactly fill the container', ({ items, expected }) => {
+    const { result } = renderHook(() => useSizes(items, containerSize));
+    const [, postPxSizes] = result.current;
+
+    expected.forEach((size, index) => {
+      expect(postPxSizes[index]).toBeCloseTo(size);
+    });
+  });
+
+  it.each([
+    {
+      name: 'maximum',
+      items: [
+        { defaultSize: '20%', max: 60 },
+        { defaultSize: '30%', max: 570 },
+        { defaultSize: '50%', max: 369 },
+      ],
+    },
+    {
+      name: 'minimum',
+      items: [
+        { defaultSize: '20%', min: 330 },
+        { defaultSize: '30%', min: 560 },
+        { defaultSize: '50%', min: 111 },
+      ],
+    },
+  ])('should preserve percentage sizes for impossible $name limits', ({ items }) => {
+    const { result } = renderHook(() => useSizes(items, containerSize));
+
+    expect(result.current[1]).toEqual([200, 300, 500]);
+  });
+
   it('should keep percentage sizes before the container is measured', () => {
     const items = [{ size: '25%' }, { size: '75%' }];
     const { result } = renderHook(() => useSizes(items));
@@ -161,6 +221,14 @@ describe('useSizes', () => {
     const [, postPxSizes] = result.current;
 
     expect(postPxSizes).toEqual([200, 800]);
+  });
+
+  it('should keep exact pixel sizes from a collapse when they fill the container', () => {
+    const items = [{ size: 0, min: 200 }, { size: 500, max: 300 }, { size: 500 }];
+
+    const { result } = renderHook(() => useSizes(items, containerSize));
+
+    expect(result.current[1]).toEqual([0, 500, 500]);
   });
 
   it('should keep collapsed panel at zero when container changes', () => {
