@@ -306,6 +306,18 @@ describe('CheckboxGroup', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it.each([true, false])('respects componentDisabled=%s when skipping a group', (disabled) => {
+    const { getByRole } = render(
+      <ConfigProvider componentDisabled={disabled}>
+        <Checkbox.Group disabled={!disabled}>
+          <Checkbox skipGroup>Standalone</Checkbox>
+        </Checkbox.Group>
+      </ConfigProvider>,
+    );
+
+    expect(getByRole('checkbox')).toHaveProperty('disabled', disabled);
+  });
+
   it('Table rowSelection', () => {
     const onChange = jest.fn();
     const { container } = render(
