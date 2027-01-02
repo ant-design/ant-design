@@ -270,6 +270,17 @@ describe('TimeLine', () => {
     });
   });
 
+  it('reserves the vertical title column for a zero timestamp', () => {
+    const items = [{ title: 0, content: 'Start' }, { content: 'End' }];
+    const { container, rerender } = render(<TimeLine items={items} />);
+    const root = () => container.querySelector('.ant-timeline');
+    expect(root()).toHaveClass('ant-timeline-layout-alternate');
+    rerender(<TimeLine orientation="horizontal" items={items} />);
+    expect(root()).not.toHaveClass('ant-timeline-layout-alternate');
+    rerender(<TimeLine items={[{ title: false, content: 'Start' }]} />);
+    expect(root()).not.toHaveClass('ant-timeline-layout-alternate');
+  });
+
   it('renders Timeline item with label correctly', () => {
     const label = '2020-01-01';
     const { container } = render(
