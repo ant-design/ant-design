@@ -415,6 +415,27 @@ exports[`renders components/checkbox/demo/debug-label-ellipsis.tsx extend contex
       Detail
     </span>
   </div>
+  <label
+    class="ant-checkbox-wrapper css-var-test-id ant-checkbox-css-var"
+  >
+    <span
+      class="ant-checkbox ant-wave-target"
+    >
+      <input
+        class="ant-checkbox-input"
+        type="checkbox"
+      />
+    </span>
+    <span
+      class="ant-checkbox-label"
+    >
+      <span
+        class="custom-typography custom-typography-ellipsis custom-typography-ellipsis-single-line css-var-test-id"
+      >
+        Ant Design, a design language for background applications, is refined by Ant UED Team
+      </span>
+    </span>
+  </label>
 </div>
 `;
 

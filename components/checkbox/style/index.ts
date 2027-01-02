@@ -29,7 +29,8 @@ interface CheckboxToken extends FullToken<'Checkbox'> {
 export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
   const { checkboxCls, checkboxSize, lineWidth } = token;
   const wrapperCls = `${checkboxCls}-wrapper`;
-  const ellipsisCls = `${token.antCls}-typography-ellipsis-single-line`;
+  // Match by suffix since Typography supports custom `prefixCls`
+  const ellipsisCls = '[class*="-ellipsis-single-line"]';
   const hoverMediaQuery = '@media (hover: hover) and (pointer: fine)';
 
   return [
