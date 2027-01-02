@@ -630,7 +630,7 @@ exports[`Table.filter renders menu correctly 1`] = `
       </span>
     </li>
     <li
-      class="ant-dropdown-menu-submenu ant-dropdown-menu-submenu-vertical"
+      class="ant-dropdown-menu-submenu ant-dropdown-menu-submenu-vertical ant-table-filter-dropdown-submenu-item"
       role="none"
     >
       <div
@@ -765,7 +765,7 @@ exports[`Table.filter renders radio filter correctly 1`] = `
       </span>
     </li>
     <li
-      class="ant-dropdown-menu-submenu ant-dropdown-menu-submenu-vertical"
+      class="ant-dropdown-menu-submenu ant-dropdown-menu-submenu-vertical ant-table-filter-dropdown-submenu-item"
       role="none"
     >
       <div
