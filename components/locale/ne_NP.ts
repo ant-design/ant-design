@@ -1,9 +1,9 @@
 import Pagination from '@rc-component/pagination/locale/ne_NP';
 
 import type { Locale } from '.';
-import Calendar from '../calendar/locale/en_US';
-import DatePicker from '../date-picker/locale/en_US';
-import TimePicker from '../time-picker/locale/en_US';
+import Calendar from '../calendar/locale/ne_NP';
+import DatePicker from '../date-picker/locale/ne_NP';
+import TimePicker from '../time-picker/locale/ne_NP';
 
 const typeTemplate = '${label} यो एक मान्य ${type} होइन';
 

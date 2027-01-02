@@ -92515,7 +92515,7 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
       <input
         aria-invalid="false"
         autocomplete="off"
-        placeholder="Select date"
+        placeholder="मिति चयन गर्नुहोस्"
         size="12"
         value=""
       />
@@ -92554,7 +92554,7 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
       <input
         aria-invalid="false"
         autocomplete="off"
-        placeholder="Select time"
+        placeholder="समय चयन गर्नुहोस्"
         size="10"
         value=""
       />
@@ -93207,7 +93207,7 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
           <span
             class="ant-radio-button-label"
           >
-            Month
+            महिना
           </span>
         </label>
         <label
@@ -93226,7 +93226,7 @@ exports[`Locale Provider > should display the text as ne-np 1`] = `
           <span
             class="ant-radio-button-label"
           >
-            Year
+            वर्ष
           </span>
         </label>
       </div>

@@ -212785,7 +212785,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
       <input
         aria-invalid="false"
         autocomplete="off"
-        placeholder="Select date"
+        placeholder="मिति चयन गर्नुहोस्"
         size="12"
         value=""
       />
@@ -212839,7 +212839,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 class="ant-picker-header"
               >
                 <button
-                  aria-label="Last year"
+                  aria-label="गत वर्ष"
                   class="ant-picker-header-super-prev-btn"
                   tabindex="-1"
                   type="button"
@@ -212849,7 +212849,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   />
                 </button>
                 <button
-                  aria-label="Previous month"
+                  aria-label="अघिल्लो महिना"
                   class="ant-picker-header-prev-btn"
                   tabindex="-1"
                   type="button"
@@ -212862,7 +212862,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   class="ant-picker-header-view"
                 >
                   <button
-                    aria-label="Choose a month"
+                    aria-label="एक महिना छान्नुहोस्"
                     class="ant-picker-month-btn"
                     tabindex="-1"
                     type="button"
@@ -212870,7 +212870,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                     Sep
                   </button>
                   <button
-                    aria-label="Choose a year"
+                    aria-label="एक वर्ष छान्नुहोस्"
                     class="ant-picker-year-btn"
                     tabindex="-1"
                     type="button"
@@ -212879,7 +212879,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   </button>
                 </div>
                 <button
-                  aria-label="Next month"
+                  aria-label="अर्को महिना"
                   class="ant-picker-header-next-btn"
                   tabindex="-1"
                   type="button"
@@ -212889,7 +212889,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                   />
                 </button>
                 <button
-                  aria-label="Next year"
+                  aria-label="आउने साल"
                   class="ant-picker-header-super-next-btn"
                   tabindex="-1"
                   type="button"
@@ -213378,7 +213378,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 class="ant-picker-now"
                 type="button"
               >
-                Today
+                आज
               </button>
             </div>
           </div>
@@ -213395,7 +213395,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
       <input
         aria-invalid="false"
         autocomplete="off"
-        placeholder="Select time"
+        placeholder="समय चयन गर्नुहोस्"
         size="10"
         value=""
       />
@@ -214115,14 +214115,14 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                 class="ant-picker-now"
                 type="button"
               >
-                Now
+                अब
               </button>
               <button
                 class="ant-btn css-var-root ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-sm ant-picker-ok"
                 type="button"
               >
                 <span>
-                  OK
+                  ठिक छ
                 </span>
               </button>
             </div>
@@ -214250,7 +214250,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                     class="ant-picker-header"
                   >
                     <button
-                      aria-label="Last year"
+                      aria-label="गत वर्ष"
                       class="ant-picker-header-super-prev-btn"
                       tabindex="-1"
                       type="button"
@@ -214260,7 +214260,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       />
                     </button>
                     <button
-                      aria-label="Previous month"
+                      aria-label="अघिल्लो महिना"
                       class="ant-picker-header-prev-btn"
                       tabindex="-1"
                       type="button"
@@ -214273,7 +214273,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       class="ant-picker-header-view"
                     >
                       <button
-                        aria-label="Choose a month"
+                        aria-label="एक महिना छान्नुहोस्"
                         class="ant-picker-month-btn"
                         tabindex="-1"
                         type="button"
@@ -214281,7 +214281,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                         Sep
                       </button>
                       <button
-                        aria-label="Choose a year"
+                        aria-label="एक वर्ष छान्नुहोस्"
                         class="ant-picker-year-btn"
                         tabindex="-1"
                         type="button"
@@ -214290,7 +214290,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       </button>
                     </div>
                     <button
-                      aria-label="Next month"
+                      aria-label="अर्को महिना"
                       class="ant-picker-header-next-btn"
                       style="visibility: hidden;"
                       tabindex="-1"
@@ -214301,7 +214301,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       />
                     </button>
                     <button
-                      aria-label="Next year"
+                      aria-label="आउने साल"
                       class="ant-picker-header-super-next-btn"
                       style="visibility: hidden;"
                       tabindex="-1"
@@ -214792,7 +214792,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                     class="ant-picker-header"
                   >
                     <button
-                      aria-label="Last year"
+                      aria-label="गत वर्ष"
                       class="ant-picker-header-super-prev-btn"
                       style="visibility: hidden;"
                       tabindex="-1"
@@ -214803,7 +214803,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       />
                     </button>
                     <button
-                      aria-label="Previous month"
+                      aria-label="अघिल्लो महिना"
                       class="ant-picker-header-prev-btn"
                       style="visibility: hidden;"
                       tabindex="-1"
@@ -214817,7 +214817,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       class="ant-picker-header-view"
                     >
                       <button
-                        aria-label="Choose a month"
+                        aria-label="एक महिना छान्नुहोस्"
                         class="ant-picker-month-btn"
                         tabindex="-1"
                         type="button"
@@ -214825,7 +214825,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                         Oct
                       </button>
                       <button
-                        aria-label="Choose a year"
+                        aria-label="एक वर्ष छान्नुहोस्"
                         class="ant-picker-year-btn"
                         tabindex="-1"
                         type="button"
@@ -214834,7 +214834,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       </button>
                     </div>
                     <button
-                      aria-label="Next month"
+                      aria-label="अर्को महिना"
                       class="ant-picker-header-next-btn"
                       tabindex="-1"
                       type="button"
@@ -214844,7 +214844,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
                       />
                     </button>
                     <button
-                      aria-label="Next year"
+                      aria-label="आउने साल"
                       class="ant-picker-header-super-next-btn"
                       tabindex="-1"
                       type="button"
@@ -215947,7 +215947,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
           <span
             class="ant-radio-button-label"
           >
-            Month
+            महिना
           </span>
         </label>
         <label
@@ -215966,7 +215966,7 @@ exports[`Locale Provider should display the text as ne-np 1`] = `
           <span
             class="ant-radio-button-label"
           >
-            Year
+            वर्ष
           </span>
         </label>
       </div>
