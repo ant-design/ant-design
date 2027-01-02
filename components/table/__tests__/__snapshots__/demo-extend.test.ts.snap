@@ -28129,17 +28129,23 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent: 0px;"
                     >
                       <span
-                        class="ant-table-row-indent indent-level-0"
-                        style="padding-left: 0px;"
-                      />
-                      <button
-                        aria-expanded="false"
-                        aria-label="Expand row"
-                        class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                        type="button"
-                      />
+                        data-table-tree-controls=""
+                      >
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left: 0px;"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
                       John Brown sr.
                     </td>
                     <td
@@ -28176,17 +28182,23 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent: 0px;"
                     >
                       <span
-                        class="ant-table-row-indent indent-level-0"
-                        style="padding-left: 0px;"
-                      />
-                      <button
-                        aria-expanded="false"
-                        aria-label="Expand row"
-                        class="ant-table-row-expand-icon ant-table-row-expand-icon-spaced"
-                        type="button"
-                      />
+                        data-table-tree-controls=""
+                      >
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left: 0px;"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-spaced"
+                          type="button"
+                        />
+                      </span>
                       Joe Black
                     </td>
                     <td
@@ -29183,17 +29195,23 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent: 0px;"
                     >
                       <span
-                        class="ant-table-row-indent indent-level-0"
-                        style="padding-left: 0px;"
-                      />
-                      <button
-                        aria-expanded="false"
-                        aria-label="Expand row"
-                        class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                        type="button"
-                      />
+                        data-table-tree-controls=""
+                      >
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left: 0px;"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
                       Edward 0
                     </td>
                     <td
@@ -29230,17 +29248,23 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent: 0px;"
                     >
                       <span
-                        class="ant-table-row-indent indent-level-0"
-                        style="padding-left: 0px;"
-                      />
-                      <button
-                        aria-expanded="false"
-                        aria-label="Expand row"
-                        class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                        type="button"
-                      />
+                        data-table-tree-controls=""
+                      >
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left: 0px;"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
                       Edward 1
                     </td>
                     <td
@@ -29277,17 +29301,23 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent: 0px;"
                     >
                       <span
-                        class="ant-table-row-indent indent-level-0"
-                        style="padding-left: 0px;"
-                      />
-                      <button
-                        aria-expanded="false"
-                        aria-label="Expand row"
-                        class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                        type="button"
-                      />
+                        data-table-tree-controls=""
+                      >
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left: 0px;"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
                       Edward 2
                     </td>
                     <td
@@ -29324,17 +29354,23 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent: 0px;"
                     >
                       <span
-                        class="ant-table-row-indent indent-level-0"
-                        style="padding-left: 0px;"
-                      />
-                      <button
-                        aria-expanded="false"
-                        aria-label="Expand row"
-                        class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                        type="button"
-                      />
+                        data-table-tree-controls=""
+                      >
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left: 0px;"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
                       Edward 3
                     </td>
                     <td
@@ -29371,17 +29407,23 @@ Array [
                     </td>
                     <td
                       class="ant-table-cell ant-table-cell-with-append"
+                      data-table-tree-cell=""
+                      style="--table-tree-indent: 0px;"
                     >
                       <span
-                        class="ant-table-row-indent indent-level-0"
-                        style="padding-left: 0px;"
-                      />
-                      <button
-                        aria-expanded="false"
-                        aria-label="Expand row"
-                        class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
-                        type="button"
-                      />
+                        data-table-tree-controls=""
+                      >
+                        <span
+                          class="ant-table-row-indent indent-level-0"
+                          style="padding-left: 0px;"
+                        />
+                        <button
+                          aria-expanded="false"
+                          aria-label="Expand row"
+                          class="ant-table-row-expand-icon ant-table-row-expand-icon-collapsed"
+                          type="button"
+                        />
+                      </span>
                       Edward 4
                     </td>
                     <td

@@ -145,19 +145,18 @@ interface ChangeEventInfo<RecordType = AnyObject> {
   resetPagination: (current?: number, pageSize?: number) => void;
 }
 
-export interface TableProps<RecordType = AnyObject>
-  extends Omit<
-    RcTableProps<RecordType>,
-    | 'transformColumns'
-    | 'internalHooks'
-    | 'internalRefs'
-    | 'data'
-    | 'columns'
-    | 'scroll'
-    | 'emptyText'
-    | 'classNames'
-    | 'styles'
-  > {
+export interface TableProps<RecordType = AnyObject> extends Omit<
+  RcTableProps<RecordType>,
+  | 'transformColumns'
+  | 'internalHooks'
+  | 'internalRefs'
+  | 'data'
+  | 'columns'
+  | 'scroll'
+  | 'emptyText'
+  | 'classNames'
+  | 'styles'
+> {
   classNames?: TableSemanticAllType<RecordType>['classNamesAndFn'];
   styles?: TableSemanticAllType<RecordType>['stylesAndFn'];
   dropdownPrefixCls?: string;
@@ -263,13 +262,6 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   const components = tableProps.components as RcTableProps<RecordType>['components'];
   const ariaProps = pickAttrs(tableProps, { aria: true }) as React.AriaAttributes;
   const hasAriaProps = Object.keys(ariaProps).length > 0;
-  const headerTableContext = React.useMemo<HeaderTableContextValue>(
-    () => ({
-      ariaProps,
-      component: components?.header?.table as React.ElementType | undefined,
-    }),
-    [ariaProps, components?.header?.table],
-  );
 
   const { locale: contextLocale, table } = React.useContext<ConfigConsumerProps>(ConfigContext);
 
@@ -636,32 +628,92 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
   }
 
   // ========================== Components ==========================
-  const mergedComponents = React.useMemo<RcTableProps<RecordType>['components']>(() => {
-    let nextComponents = components;
+  const body = components?.body;
+  const customBody = isFunction(body);
+  const bodyCell = customBody ? undefined : body?.cell;
+  const WrappedCell = React.useMemo(
+    () =>
+      React.forwardRef<
+        HTMLElement,
+        React.ComponentPropsWithoutRef<'td'> & { 'data-table-tree-cell'?: boolean }
+      >(({ children, 'data-table-tree-cell': treeCell, ...props }, ref) => {
+        const Cell = bodyCell || (virtual ? 'div' : props.scope ? 'th' : 'td');
+        if (treeCell) {
+          const [controls, content] = children as [React.ReactNode, React.ReactNode];
+          const controlChildren = React.isValidElement<{ children: React.ReactNode }>(controls)
+            ? controls.props.children
+            : undefined;
+          const indent = Array.isArray(controlChildren) ? controlChildren[0] : undefined;
+          if (React.isValidElement<{ style?: React.CSSProperties }>(indent)) {
+            const style = {
+              ...props.style,
+              '--table-tree-indent': indent.props.style?.paddingLeft,
+            };
+            return React.createElement(
+              Cell,
+              { ...props, ref, style, 'data-table-tree-cell': '' },
+              <span data-table-tree-controls="">{controls}</span>,
+              content,
+            );
+          }
+        }
+        return React.createElement(Cell, { ...props, ref }, children);
+      }),
+    [bodyCell, virtual],
+  );
 
-    if (hasAriaProps) {
-      nextComponents = {
-        ...nextComponents,
-        header: {
-          ...nextComponents?.header,
-          table: HeaderTable,
-        },
-      };
-    }
-
-    return {
-      ...nextComponents,
+  const mergedComponents = React.useMemo<RcTableProps<RecordType>['components']>(
+    () => ({
+      ...components,
+      ...(hasAriaProps && { header: { ...components?.header, table: HeaderTable } }),
+      body: customBody ? body : { ...body, cell: WrappedCell },
       ExpandIcon: MergedExpandIcon,
-    };
-  }, [components, hasAriaProps, MergedExpandIcon]);
+    }),
+    [components, hasAriaProps, customBody, body, WrappedCell, MergedExpandIcon],
+  );
 
   // ============================ Render ============================
+  const hasCustomExpandIcon =
+    components?.ExpandIcon || expandable?.expandIcon || table?.expandable?.expandIcon || expandIcon;
+  const treeColumnIndex =
+    !customBody && !hasCustomExpandIcon && expandType === 'nest'
+      ? (mergedExpandable.expandIconColumnIndex ?? 0)
+      : -1;
   const transformColumns = React.useCallback(
-    (innerColumns: ColumnsType<RecordType>): ColumnsType<RecordType> =>
-      transformTitleColumns(
+    (innerColumns: ColumnsType<RecordType>): ColumnsType<RecordType> => {
+      const columns = transformTitleColumns(
         transformSelectionColumns(transformFilterColumns(transformSorterColumns(innerColumns))),
-      ),
-    [transformSorterColumns, transformFilterColumns, transformSelectionColumns],
+      );
+      if (treeColumnIndex < 0) {
+        return columns;
+      }
+      let leafIndex = 0;
+      const markTreeCell = (
+        column: ColumnsType<RecordType>[number],
+      ): ColumnsType<RecordType>[number] => {
+        if ('children' in column && column.children.length) {
+          return { ...column, children: column.children.map(markTreeCell) };
+        }
+        if (leafIndex++ !== treeColumnIndex || column.ellipsis) {
+          return column;
+        }
+        return {
+          ...column,
+          onCell: (record, index) => ({
+            ...column.onCell?.(record, index),
+            'data-table-tree-cell': true,
+          }),
+        };
+      };
+      return columns.map(markTreeCell);
+    },
+    [
+      transformSorterColumns,
+      transformFilterColumns,
+      transformSelectionColumns,
+      transformTitleColumns,
+      treeColumnIndex,
+    ],
   );
 
   let topPaginationNode: React.ReactNode;
@@ -771,7 +823,7 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     <div ref={rootRef} className={wrappercls} style={mergedStyles.root}>
       <Spin spinning={false} {...spinProps}>
         {topPaginationNode}
-        <HeaderTableContext.Provider value={headerTableContext}>
+        <HeaderTableContext.Provider value={{ ariaProps, component: components?.header?.table }}>
           <TableComponent
             {...virtualProps}
             {...tableProps}

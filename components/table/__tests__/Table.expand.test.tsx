@@ -1,11 +1,11 @@
 import React from 'react';
 
-import type { FormInstance } from '../../form';
-import Form from '../../form';
-import Input from '../../input';
 import type { TableProps } from '..';
 import Table from '..';
 import { fireEvent, render } from '../../../tests/utils';
+import type { FormInstance } from '../../form';
+import Form from '../../form';
+import Input from '../../input';
 
 const columns: TableProps['columns'] = [
   {
@@ -57,6 +57,158 @@ describe('Table.expand', () => {
     fireEvent.click(container.querySelector('.ant-table-row-expand-icon')!);
     expect(asFragment().firstChild).toMatchSnapshot();
     expect(warnSpy).not.toHaveBeenCalled();
+  });
+
+  it('preserves input value and focus outside the expand column when tree data is added', () => {
+    const editableColumns: TableProps<typeof John>['columns'] = [
+      { dataIndex: 'firstName' },
+      { key: 'edit', render: (_, record) => <input aria-label={record.firstName} /> },
+    ];
+    const { getByRole, rerender } = render(<Table columns={editableColumns} dataSource={[John]} />);
+    const input = getByRole('textbox', { name: 'John' });
+    input.focus();
+    fireEvent.change(input, { target: { value: 'Edited name' } });
+
+    rerender(<Table columns={editableColumns} dataSource={[John, { ...Jim, children: [] }]} />);
+
+    const existingInput = getByRole('textbox', { name: 'John' });
+    expect(existingInput).toHaveValue('Edited name');
+    expect(existingInput).toHaveFocus();
+  });
+
+  it.each([false, true])(
+    'preserves the expand-column input, value and focus when tree data is added (selection %s)',
+    (withSelection) => {
+      const rowSelection = withSelection ? {} : undefined;
+      const editableColumns: TableProps<typeof John>['columns'] = [
+        { title: 'Name', children: [{ key: 'edit', render: () => <input aria-label="Name" /> }] },
+      ];
+      const { getByRole, rerender } = render(
+        <Table columns={editableColumns} dataSource={[John]} rowSelection={rowSelection} />,
+      );
+      const input = getByRole('textbox', { name: 'Name' });
+      expect(input.parentElement).toBe(input.closest('td'));
+      expect(input.closest('[data-table-tree-cell]')).toBeNull();
+      input.focus();
+      fireEvent.change(input, { target: { value: 'Edited name' } });
+      expect(input).toHaveValue('Edited name');
+      expect(input).toHaveFocus();
+
+      rerender(<Table columns={editableColumns} dataSource={data} rowSelection={rowSelection} />);
+
+      const nestedInput = getByRole('textbox', { name: 'Name' });
+      const cell = nestedInput.closest('td');
+      expect(nestedInput).toBe(input);
+      expect(nestedInput).toHaveValue('Edited name');
+      expect(nestedInput).toHaveFocus();
+      expect(nestedInput.parentElement).toBe(cell);
+      expect(cell).toHaveAttribute('data-table-tree-cell', '');
+      expect(cell?.querySelector('[data-table-tree-controls]')).toContainElement(
+        getByRole('button', { name: 'Expand row' }),
+      );
+    },
+  );
+
+  it('preserves tree row headers and cell props with a custom prefix and expand column', () => {
+    const { getByRole } = render(
+      <Table
+        prefixCls="tree-table"
+        columns={[
+          { dataIndex: 'age' },
+          {
+            dataIndex: 'firstName',
+            rowScope: 'row',
+            onCell: () => ({ title: 'Full name' }),
+          },
+        ]}
+        dataSource={data}
+        expandable={{ expandIconColumnIndex: 1 }}
+      />,
+    );
+
+    const cell = getByRole('rowheader', { name: /John/ });
+    expect(cell).toHaveAttribute('scope', 'row');
+    expect(cell).toHaveAttribute('title', 'Full name');
+    expect(cell).toHaveClass('tree-table-cell-with-append');
+    expect(cell.querySelector('[data-table-tree-controls]')).toContainElement(
+      getByRole('button', { name: 'Expand row' }),
+    );
+  });
+
+  it('preserves the title and native content of an ellipsized expand cell', () => {
+    const { getByRole } = render(
+      <Table columns={[{ dataIndex: 'firstName', ellipsis: true }]} dataSource={data} />,
+    );
+
+    const cell = getByRole('cell', { name: /John/ });
+    expect(cell).toHaveAttribute('title', 'John');
+    expect(cell).toHaveClass('ant-table-cell-ellipsis');
+    expect(cell).not.toHaveAttribute('data-table-tree-cell');
+  });
+
+  it('places a nested React label beside the tree expand control', () => {
+    const label = 'A long tree label with enough words to wrap across multiple lines';
+    const { getByRole } = render(
+      <Table
+        columns={[
+          {
+            dataIndex: 'name',
+            render: (name: string) => <span className="tree-label">{name}</span>,
+          },
+        ]}
+        dataSource={[{ key: 'parent', name: label, children: [{ key: 'child', name: 'Child' }] }]}
+        pagination={false}
+      />,
+    );
+
+    const cell = getByRole('cell', { name: label });
+    const controls = cell.querySelector('[data-table-tree-controls]');
+    const text = cell.querySelector('.tree-label');
+    expect(controls).toContainElement(getByRole('button', { name: 'Expand row' }));
+    expect(text?.parentElement).toBe(cell);
+    expect(text).toHaveTextContent(label);
+  });
+
+  it('keeps a flat editable cell on the native cell and focused while typing', () => {
+    const columns: TableProps['columns'] = [
+      { dataIndex: 'name', render: () => <input aria-label="Name" /> },
+    ];
+    const dataSource = [{ key: '1', name: 'Ada' }];
+    const { getByRole, rerender } = render(
+      <Table columns={columns} dataSource={dataSource} pagination={false} />,
+    );
+    const input = getByRole('textbox', { name: 'Name' });
+    expect(input.parentElement).toBe(input.closest('td'));
+    expect(input.closest('td')?.querySelector('[data-table-tree-cell]')).toBeNull();
+
+    input.focus();
+    fireEvent.change(input, { target: { value: 'Ada Lovelace' } });
+    rerender(<Table columns={columns} dataSource={dataSource} pagination={false} />);
+
+    const typed = getByRole('textbox', { name: 'Name' });
+    expect(typed.parentElement).toBe(typed.closest('td'));
+    expect(typed).toHaveValue('Ada Lovelace');
+    expect(typed).toHaveFocus();
+  });
+
+  it('renders a custom scroll body with tree data', () => {
+    const body = jest.fn((records: ReadonlyArray<(typeof data)[number]>) => (
+      <div>{records[0].firstName}</div>
+    ));
+    const { getByText } = render(
+      <Table
+        columns={[{ dataIndex: 'firstName', width: 120 }]}
+        components={{ body }}
+        dataSource={data}
+        scroll={{ y: 120 }}
+      />,
+    );
+
+    expect(getByText('John')).toBeInTheDocument();
+    expect(body).toHaveBeenCalledWith(
+      data,
+      expect.objectContaining({ onScroll: expect.any(Function) }),
+    );
   });
 
   it('force renders expanded form fields before expansion', async () => {
