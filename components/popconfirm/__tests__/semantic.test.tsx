@@ -109,4 +109,40 @@ describe('Popconfirm.semantic', () => {
 
     expectSemanticRootStylePriority(container.querySelector('.ant-popover'));
   });
+
+  it('passes the merged arrow to semantic functions', () => {
+    const renderPopconfirm = (contextArrow?: boolean, arrow?: boolean) => (
+      <ConfigProvider popconfirm={{ arrow: contextArrow }}>
+        <Popconfirm
+          open
+          title="Test"
+          arrow={arrow}
+          classNames={({ props }) => ({
+            root: props.arrow ? 'semantic-arrow' : 'semantic-no-arrow',
+          })}
+          styles={({ props }) => ({ root: { opacity: props.arrow ? 1 : 0.5 } })}
+        >
+          <span>Test</span>
+        </Popconfirm>
+      </ConfigProvider>
+    );
+
+    const { container, rerender } = render(renderPopconfirm());
+    const root = container.querySelector('.ant-popover');
+    const expectArrow = (show: boolean) => {
+      expect(root).toHaveClass(show ? 'semantic-arrow' : 'semantic-no-arrow');
+      expect(root).toHaveStyle({ opacity: show ? 1 : 0.5 });
+      expect(!!container.querySelector('.ant-popover-arrow')).toBe(show);
+    };
+    expectArrow(true);
+
+    rerender(renderPopconfirm(false));
+    expectArrow(false);
+
+    // The own arrow comes first
+    rerender(renderPopconfirm(false, true));
+    expectArrow(true);
+    rerender(renderPopconfirm(true, false));
+    expectArrow(false);
+  });
 });

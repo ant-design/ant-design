@@ -25,4 +25,11 @@ const useMergedArrow = (
     };
   }, [providedArrow, providedContextArrow]);
 };
+
+/**
+ * The merged `arrow` for semantic functions: a boolean, unless `pointAtCenter` is configured.
+ */
+export const getSemanticArrow = (arrow: MergedArrow): AbstractTooltipProps['arrow'] =>
+  arrow.show && (arrow.pointAtCenter === undefined || arrow);
+
 export default useMergedArrow;
