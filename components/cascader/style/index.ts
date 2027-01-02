@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react';
 
+import type { ClearIconToken } from '../../input/style/token';
 import { genCompactItemStyle } from '../../style/compact-item';
 import type { FullToken, GenerateStyle, GlobalToken } from '../../theme/internal';
 import { genStyleHooks } from '../../theme/internal';
 import getColumnsStyle from './columns';
 
-export interface ComponentToken {
+export interface ComponentToken extends ClearIconToken {
   /**
    * @desc 选择器宽度
    * @descEN Width of Cascader
@@ -61,6 +62,9 @@ const genBaseStyle: GenerateStyle<CascaderToken> = (token) => {
     {
       [componentCls]: {
         width: token.controlWidth,
+        [`${antCls}-select-clear, ${componentCls}-clear`]: {
+          color: token.clearIconColor,
+        },
       },
     },
     // =====================================================
@@ -98,6 +102,7 @@ export const prepareComponentToken = (token: GlobalToken): ComponentToken => {
   );
   return {
     controlWidth: 184,
+    clearIconColor: token.colorTextQuaternary,
     controlItemWidth: 111,
     dropdownHeight: 180,
     optionSelectedBg: token.controlItemBgActive,

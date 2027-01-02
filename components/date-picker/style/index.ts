@@ -205,7 +205,7 @@ const genPickerStyle: GenerateStyle<PickerToken> = (token) => {
           position: 'absolute',
           top: '50%',
           insetInlineEnd: 0,
-          color: colorTextQuaternary,
+          color: token.clearIconColor,
           lineHeight: 1,
           padding: 0,
           fontSize: 'inherit',

@@ -3,7 +3,7 @@ import type { CSSObject } from '@ant-design/cssinjs';
 import type { GenerateStyle } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
 import type { ComponentToken, InputToken } from './token';
-import { initComponentToken, initInputToken } from './token';
+import { initComponentToken, initInputToken, prepareComponentToken } from './token';
 
 export type { ComponentToken };
 export { initComponentToken, initInputToken };
@@ -132,7 +132,7 @@ export default genStyleHooks(
     const inputToken = mergeToken<InputToken>(token, initInputToken(token));
     return genTextAreaStyle(inputToken);
   },
-  initComponentToken,
+  prepareComponentToken,
   {
     resetFont: false,
   },

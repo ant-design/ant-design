@@ -7,11 +7,27 @@ import mountTest from '../../../tests/shared/mountTest';
 import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render } from '../../../tests/utils';
 import Button from '../../button';
+import ConfigProvider from '../../config-provider';
 
 describe('InputNumber', () => {
   focusTest(InputNumber, { refFocus: true });
   mountTest(InputNumber);
   rtlTest(InputNumber);
+
+  it('should support clearIconColor token', () => {
+    render(
+      <ConfigProvider theme={{ components: { InputNumber: { clearIconColor: '#112233' } } }}>
+        <InputNumber allowClear defaultValue={1} />
+      </ConfigProvider>,
+    );
+    const css = Array.from(document.querySelectorAll('style'))
+      .map((style) => style.innerHTML)
+      .join('');
+    expect(css.match(/\.ant-input-number-clear-icon\{[^}]*\}/)?.[0]).toContain(
+      'color:var(--ant-input-number-clear-icon-color)',
+    );
+    expect(css).toContain('--ant-input-number-clear-icon-color:#112233');
+  });
 
   // https://github.com/ant-design/ant-design/issues/13896
   it('should return null when blur a empty input number', () => {
