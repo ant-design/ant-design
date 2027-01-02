@@ -15,7 +15,7 @@ import {
   genOutlinedStyle,
   genUnderlinedStyle,
 } from '../../input/style/variants';
-import { resetComponent, textEllipsis } from '../../style';
+import { genClearIconStyle, resetComponent, textEllipsis } from '../../style';
 import type { FullToken, GenerateStyle, GetDefaultToken } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
 import { genCssVar } from '../../theme/util/genStyleUtils';
@@ -256,15 +256,12 @@ const genMentionsStyle: GenerateStyle<MentionsToken, CSSObject> = (token) => {
           columnGap: token.marginXS,
 
           [`${componentCls}-clear-icon`]: {
+            ...genClearIconStyle(token),
             // https://github.com/ant-design/ant-design/pull/18151
             // https://codesandbox.io/s/wizardly-sun-u10br
             cursor: 'pointer',
             border: 0,
             background: 'transparent',
-
-            '&:hover': {
-              color: token.colorIcon,
-            },
 
             '&:active': {
               color: token.colorText,

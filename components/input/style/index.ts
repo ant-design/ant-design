@@ -1,7 +1,7 @@
 import type { CSSObject } from '@ant-design/cssinjs';
 import { unit } from '@ant-design/cssinjs';
 
-import { clearFix, genFocusOutline, resetComponent } from '../../style';
+import { clearFix, genClearIconStyle, resetComponent } from '../../style';
 import { genCompactItemStyle } from '../../style/compact-item';
 import type { GenerateStyle } from '../../theme/internal';
 import { genStyleHooks, mergeToken } from '../../theme/internal';
@@ -378,10 +378,10 @@ export const genAllowClearStyle: GenerateStyle<InputToken, CSSObject> = (token) 
   return {
     // ========================= Input =========================
     [`${componentCls}-clear-icon`]: {
+      ...genClearIconStyle(token),
       margin: 0,
       padding: 0,
       lineHeight: 0,
-      color: token.colorTextQuaternary,
       fontSize: token.fontSizeIcon,
       verticalAlign: -1,
       // https://github.com/ant-design/ant-design/pull/18151
@@ -391,15 +391,6 @@ export const genAllowClearStyle: GenerateStyle<InputToken, CSSObject> = (token) 
       border: 'none',
       outline: 'none',
       backgroundColor: 'transparent',
-      '&:hover': {
-        color: token.colorIcon,
-      },
-
-      '&:focus-visible': {
-        color: token.colorIcon,
-        borderRadius: token.borderRadiusSM,
-        ...genFocusOutline(token),
-      },
 
       '&:active': {
         color: token.colorText,

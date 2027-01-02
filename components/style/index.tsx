@@ -77,6 +77,18 @@ export const genFocusStyle = (token: AliasToken, offset?: number): CSSObject => 
   '&:focus-visible': genFocusOutline(token, offset),
 });
 
+export const genClearIconStyle = (token: AliasToken): CSSObject => ({
+  color: token.colorIcon,
+  '&:hover': {
+    color: token.colorIconHover,
+  },
+  '&:focus-visible': {
+    color: token.colorIconHover,
+    borderRadius: token.borderRadiusSM,
+    ...genFocusOutline(token),
+  },
+});
+
 export const genLinkStyle: GenerateStyle<AliasToken, CSSObject> = (token) => ({
   a: {
     color: token.colorLink,

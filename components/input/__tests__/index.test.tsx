@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { createPortal } from 'react-dom';
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
+import { FastColor } from '@ant-design/fast-color';
 
 import type { InputProps, InputRef } from '..';
 import Input from '..';
@@ -10,6 +11,7 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { fireEvent, render, waitFor } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import Form from '../../form';
+import theme from '../../theme';
 import { triggerFocus } from '../Input';
 
 describe('Input', () => {
@@ -709,6 +711,54 @@ describe('Input allowClear a11y', () => {
       </ConfigProvider>,
     );
     expect(container.querySelector('.ant-input-clear-icon')).toHaveAttribute('aria-label', 'Clear');
+  });
+
+  describe('clear icon contrast (WCAG 1.4.11)', () => {
+    const contrast = (color: FastColor, background: FastColor) => {
+      const fg = color.onBackground(background).getLuminance();
+      const bg = background.getLuminance();
+      return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+    };
+
+    it.each([
+      ['light', theme.defaultAlgorithm, undefined],
+      ['dark', theme.darkAlgorithm, undefined],
+      ['custom', theme.defaultAlgorithm, { colorIcon: '#234567', colorFillTertiary: '#ede7df' }],
+    ])(
+      'renders a clear icon with at least 3:1 contrast on a filled input (%s)',
+      (_name, algorithm, token) => {
+        const cache = createCache();
+        const { colorBgContainer } = theme.getDesignToken({ algorithm, token });
+        const { getByRole } = render(
+          <StyleProvider cache={cache}>
+            <ConfigProvider theme={{ algorithm, token }}>
+              <Input allowClear defaultValue="a" variant="filled" />
+            </ConfigProvider>
+          </StyleProvider>,
+        );
+
+        const icon = getByRole('button', { name: 'Clear' });
+        expect(icon).toHaveClass('ant-input-clear-icon');
+        expect(icon.closest('.ant-input-affix-wrapper')).toHaveClass('ant-input-filled');
+
+        // JSDOM does not resolve the CSS variables used by the input and its icon.
+        const css = extractStyle(cache, { plain: true });
+        expect(css.match(/\.ant-input-clear-icon\{[^}]*\}/)?.[0]).toContain(
+          'color:var(--ant-color-icon)',
+        );
+        expect(css.match(/\.ant-input-filled\{[^}]*\}/)?.[0]).toContain(
+          'background:var(--ant-color-fill-tertiary)',
+        );
+        const [, colorIcon] = css.match(/--ant-color-icon:([^;}]+)/)!;
+        const [, colorFillTertiary] = css.match(/--ant-color-fill-tertiary:([^;}]+)/)!;
+        if (token) {
+          expect(colorIcon).toBe(token.colorIcon);
+          expect(colorFillTertiary).toBe(token.colorFillTertiary);
+        }
+        const background = new FastColor(colorFillTertiary).onBackground(colorBgContainer);
+        expect(contrast(new FastColor(colorIcon), background)).toBeGreaterThanOrEqual(3);
+      },
+    );
   });
 
   it('should keep a custom clearIcon', () => {
