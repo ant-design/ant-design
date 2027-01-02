@@ -33,7 +33,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | --- | --- | --- | --- | --- | --- |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |
 | extra | Operating area | ReactNode | - |  | × |
-| icon | Custom icon. Set to `null` or `false` to hide the icon | ReactNode | - |  | × |
+| icon | Custom icon (ignored for the `403`, `404` and `500` statuses). Set to `null` or `false` to hide the icon | ReactNode | - |  | × |
 | status | Result status, decide icons and colors | `success` \| `error` \| `info` \| `warning` \| `404` \| `403` \| `500` | `info` |  | × |
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |
 | subTitle | The subTitle | ReactNode | - |  | × |
