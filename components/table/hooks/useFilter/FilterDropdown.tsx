@@ -301,7 +301,7 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   // ======================= Submit ========================
   const internalTriggerFilter = (keys?: FilterValue) => {
     const mergedKeys = keys?.length ? keys : null;
-    if (mergedKeys === null && (!filterState || !filterState.filteredKeys)) {
+    if (mergedKeys === null && (!propFilteredKeys || propFilteredKeys.length === 0)) {
       return null;
     }
 

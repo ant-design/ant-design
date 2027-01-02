@@ -873,6 +873,26 @@ describe('Table.filter', () => {
     await waitFor(() => expect(handleChange).not.toHaveBeenCalled());
   });
 
+  it.each(['filteredValue', 'defaultFilteredValue'] as const)(
+    'should not fire change event or go back to page 1 when close filterDropdown with empty %s',
+    (propName) => {
+      const handleChange = jest.fn();
+      const { container } = render(
+        createTable({
+          onChange: handleChange,
+          dataSource: longData,
+          pagination: { defaultCurrent: 2 },
+          columns: [{ ...column, [propName]: [] }],
+        }),
+      );
+      fireEvent.click(container.querySelector('.ant-dropdown-trigger')!);
+      fireEvent.click(container.querySelector('.ant-dropdown-trigger')!);
+
+      expect(handleChange).not.toHaveBeenCalled();
+      expect(container.querySelector('.ant-pagination-item-active')).toHaveTextContent('2');
+    },
+  );
+
   it('three levels menu', () => {
     const onChange = jest.fn();
     const filters = [
