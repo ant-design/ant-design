@@ -1,7 +1,7 @@
 import type { TimePickerLocale } from '..';
 
 const locale: TimePickerLocale = {
-  placeholder: 'اختيار الوقت',
+  placeholder: 'اختر الوقت',
   rangePlaceholder: ['وقت البدء', 'وقت الانتهاء'],
 };
 
