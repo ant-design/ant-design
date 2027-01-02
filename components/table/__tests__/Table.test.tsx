@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { renderHook } from '@testing-library/react';
 
 import type { TableProps, TableRef } from '..';
 import Table from '..';
@@ -7,6 +8,7 @@ import rtlTest from '../../../tests/shared/rtlTest';
 import { act, fireEvent, render, waitFakeTimer } from '../../../tests/utils';
 import ConfigProvider from '../../config-provider';
 import Popover from '../../popover';
+import useContainerWidth from '../hooks/useContainerWidth';
 
 const { Column, ColumnGroup } = Table;
 
@@ -18,6 +20,15 @@ describe('Table', () => {
 
   afterAll(() => {
     warnSpy.mockRestore();
+  });
+
+  it('subtracts fractional borders when measuring the table container', () => {
+    const { result } = renderHook(() => useContainerWidth('ant-table'));
+    const { container } = render(
+      <div className="ant-table-container" style={{ border: '0.8px solid' }} />,
+    );
+
+    expect(result.current(container, 400)).toBeCloseTo(398.4);
   });
 
   it('renders JSX correctly', () => {
