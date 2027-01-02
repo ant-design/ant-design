@@ -179,9 +179,8 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
   const collectItemSize = useDelay(() => {
     const nextItemsHeight = mergedItems.map<ItemHeightData>((item, index) => {
       const itemKey = item.key ?? index;
-      const itemEle = getItemRef(itemKey);
-      const rect = itemEle?.getBoundingClientRect();
-      return [itemKey, rect ? rect.height : 0, item.column];
+      const height = getItemRef(itemKey)?.getBoundingClientRect().height || item.height || 0;
+      return [itemKey, height, item.column];
     });
 
     setItemHeights((prevItemsHeight) =>
@@ -289,6 +288,7 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
               [varName('item-width')]: `calc((100% + ${horizontalGutter}px) / ${columnCount})`,
               insetInlineStart: `calc(${varRef('item-width')} * ${columnIndex})`,
               width: `calc(${varRef('item-width')} - ${horizontalGutter}px)`,
+              ...(isNumber(item.height) && { height: item.height }),
               top: position.top,
               position: 'absolute',
             };
