@@ -1,7 +1,7 @@
 import React from 'react';
 
 import type { WatermarkContentLine } from './utils';
-import { getCanvasFont, getFontSize } from './utils';
+import { getCanvasFont, getFontSize, getTextPosition } from './utils';
 
 export const FontGap = 3;
 
@@ -59,10 +59,12 @@ const useClips = () => {
       let top = 0;
 
       content.forEach(({ text, font }) => {
+        const [textAlign, textX] = getTextPosition(font.textAlign, contentWidth);
+
         ctx.font = getCanvasFont(font, ratio, height);
         ctx.fillStyle = font.color;
-        ctx.textAlign = font.textAlign;
-        ctx.fillText(text, contentWidth / 2, top);
+        ctx.textAlign = textAlign;
+        ctx.fillText(text, textX, top);
 
         top += getFontSize(font, ratio) + FontGap * ratio;
       });

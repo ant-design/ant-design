@@ -143,6 +143,35 @@ describe('Watermark', () => {
     }
   });
 
+  it.each([
+    ['left', 'left', 0],
+    ['start', 'left', 0],
+    ['center', 'center', 60],
+    ['right', 'right', 120],
+    ['end', 'right', 120],
+  ] as const)(
+    'should draw %s aligned text inside the watermark',
+    async (textAlign, expectedAlign, x) => {
+      const draws: Array<{ align: CanvasTextAlign; x: number }> = [];
+      const fillText = jest
+        .spyOn(CanvasRenderingContext2D.prototype, 'fillText')
+        .mockImplementation(function (this: CanvasRenderingContext2D, _text, fillX) {
+          draws.push({ align: this.textAlign, x: fillX as number });
+        });
+
+      try {
+        render(<Watermark width={120} content="Ant Design" font={{ textAlign }} />);
+        await waitFakeTimer();
+
+        // `start` / `end` are drawn as `left` / `right`, so the position does
+        // not depend on the direction the detached canvas resolves.
+        expect(draws[draws.length - 1]).toEqual({ align: expectedAlign, x });
+      } finally {
+        fillText.mockRestore();
+      }
+    },
+  );
+
   it('Interleaved watermark backgroundSize is correct', () => {
     const { container } = render(
       <Watermark
