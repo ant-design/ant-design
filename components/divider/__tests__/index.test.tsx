@@ -53,6 +53,17 @@ describe('Divider', () => {
   describe('orientation', () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
 
+    it('exposes the resolved orientation to assistive technology', () => {
+      const { getByRole, rerender } = render(<Divider orientation="vertical" />);
+      expect(getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical');
+
+      rerender(<Divider vertical />);
+      expect(getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical');
+
+      rerender(<Divider orientation="horizontal" vertical />);
+      expect(getByRole('separator')).not.toHaveAttribute('aria-orientation');
+    });
+
     it('gives orientation precedence over vertical', () => {
       const { container } = render(
         <Divider orientation="horizontal" vertical>

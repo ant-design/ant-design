@@ -77,16 +77,19 @@ exports[`renders components/divider/demo/_semantic.tsx correctly 1`] = `
         </div>
         These
         <div
+          aria-orientation="vertical"
           class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail semantic-mark-rail semantic-mark-root"
           role="separator"
         />
         are
         <div
+          aria-orientation="vertical"
           class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail semantic-mark-rail semantic-mark-root"
           role="separator"
         />
         vertical
         <div
+          aria-orientation="vertical"
           class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail semantic-mark-rail semantic-mark-root"
           role="separator"
         />

@@ -3622,6 +3622,7 @@ Array [
   </button>,
    Change Mode,
   <div
+    aria-orientation="vertical"
     class="ant-divider css-var-test-id ant-divider-vertical ant-divider-rail"
     role="separator"
   />,

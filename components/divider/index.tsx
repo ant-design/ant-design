@@ -223,6 +223,7 @@ const Divider = React.forwardRef<DividerRef, DividerProps>((props, ref) => {
         ...(hasChildren ? {} : mergedStyles.rail),
         ...style,
       }}
+      aria-orientation={mergedVertical ? 'vertical' : undefined}
       {...restProps}
       role="separator"
     >
