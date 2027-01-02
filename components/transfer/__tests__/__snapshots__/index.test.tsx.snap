@@ -590,6 +590,7 @@ exports[`Transfer should show sorted targetKey 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -597,6 +598,7 @@ exports[`Transfer should show sorted targetKey 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             a
           </span>
@@ -730,6 +732,7 @@ exports[`Transfer should show sorted targetKey 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -737,6 +740,7 @@ exports[`Transfer should show sorted targetKey 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             c
           </span>
@@ -752,6 +756,7 @@ exports[`Transfer should show sorted targetKey 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -759,6 +764,7 @@ exports[`Transfer should show sorted targetKey 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             b
           </span>
@@ -837,6 +843,7 @@ exports[`Transfer should support render value and label in item 1`] = `
               class="ant-checkbox ant-wave-target"
             >
               <input
+                aria-labelledby="test-id"
                 class="ant-checkbox-input"
                 type="checkbox"
               />
@@ -844,6 +851,7 @@ exports[`Transfer should support render value and label in item 1`] = `
           </label>
           <span
             class="ant-transfer-list-content-item-text"
+            id="test-id"
           >
             label
           </span>

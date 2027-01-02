@@ -6063,6 +6063,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6071,6 +6072,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 1
                         </span>
@@ -6086,6 +6088,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6094,6 +6097,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 3
                         </span>
@@ -6109,6 +6113,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6117,6 +6122,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 5
                         </span>
@@ -6132,6 +6138,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6140,6 +6147,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 7
                         </span>
@@ -6155,6 +6163,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6163,6 +6172,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 8
                         </span>
@@ -6178,6 +6188,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6186,6 +6197,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 9
                         </span>
@@ -6201,6 +6213,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6209,6 +6222,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 10
                         </span>
@@ -6224,6 +6238,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6232,6 +6247,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 11
                         </span>
@@ -6247,6 +6263,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6255,6 +6272,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 12
                         </span>
@@ -6270,6 +6288,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6278,6 +6297,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 13
                         </span>
@@ -6293,6 +6313,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6301,6 +6322,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 14
                         </span>
@@ -6316,6 +6338,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6324,6 +6347,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 15
                         </span>
@@ -6339,6 +6363,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6347,6 +6372,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 16
                         </span>
@@ -6362,6 +6388,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6370,6 +6397,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 17
                         </span>
@@ -6385,6 +6413,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6393,6 +6422,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 18
                         </span>
@@ -6408,6 +6438,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6416,6 +6447,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 19
                         </span>
@@ -6431,6 +6463,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6439,6 +6472,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 20
                         </span>
@@ -6651,6 +6685,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6659,6 +6694,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 2
                         </span>
@@ -6674,6 +6710,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6682,6 +6719,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 4
                         </span>
@@ -6697,6 +6735,7 @@ Array [
                             class="ant-checkbox ant-wave-target ant-checkbox-disabled"
                           >
                             <input
+                              aria-labelledby="test-id"
                               class="ant-checkbox-input"
                               disabled=""
                               type="checkbox"
@@ -6705,6 +6744,7 @@ Array [
                         </label>
                         <span
                           class="ant-transfer-list-content-item-text"
+                          id="test-id"
                         >
                           Content 6
                         </span>

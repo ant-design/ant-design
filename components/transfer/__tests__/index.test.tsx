@@ -173,6 +173,23 @@ describe('Transfer', () => {
     expect(rootNode).not.toHaveAttribute('title');
   });
 
+  it('names the item checkbox after its visible label in either list', () => {
+    const dataSource = [{ key: 'a', title: 'Alpha' }];
+    const { getByRole, rerender } = render(
+      <Transfer dataSource={dataSource} render={(item) => item.title} />,
+    );
+    expect(getByRole('checkbox', { name: 'Alpha' })).toBeEnabled();
+
+    rerender(
+      <Transfer
+        dataSource={[{ ...dataSource[0], disabled: true }]}
+        targetKeys={['a']}
+        render={() => ({ label: <strong>Beta</strong>, value: 'internal' })}
+      />,
+    );
+    expect(getByRole('checkbox', { name: 'Beta' })).toBeDisabled();
+  });
+
   it('should move selected keys to corresponding list', () => {
     const handleChange = jest.fn();
     const { container } = render(<Transfer {...listCommonProps} onChange={handleChange} />);
