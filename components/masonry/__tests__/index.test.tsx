@@ -333,4 +333,53 @@ describe('Masonry', () => {
       mockMatchMedia.mockRestore();
     });
   });
+
+  it('only subscribes to breakpoints when columns or gutter use responsive objects', async () => {
+    const originalMatchMedia = window.matchMedia;
+    const media = jest.fn((query: string) => ({
+      matches: query === '(min-width: 576px)',
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    }));
+    window.matchMedia = media as unknown as typeof window.matchMedia;
+
+    try {
+      const { container, rerender } = render(<DemoMasonry columns={3} gutter={[8, 16]} />);
+      await resizeMasonry();
+      expect(media).not.toHaveBeenCalled();
+
+      rerender(<DemoMasonry columns={{}} gutter={{}} />);
+      await resizeMasonry();
+      expect(media).not.toHaveBeenCalled();
+
+      rerender(<DemoMasonry columns={{ xs: 1, sm: 2, md: 3 }} gutter={16} />);
+      await resizeMasonry();
+      const columnOrders = Array.from(container.querySelectorAll('.bamboo'), (element) =>
+        element.getAttribute('data-column'),
+      );
+      expect(columnOrders.slice(0, 3)).toEqual(['0', '1', '1']);
+      const subscribed = media.mock.results
+        .map((result) => result.value as MediaQueryList)
+        .filter((mql) => jest.mocked(mql.addEventListener).mock.calls.length > 0);
+      expect(subscribed.length).toBeGreaterThan(0);
+
+      rerender(<DemoMasonry columns={3} gutter={16} />);
+      await resizeMasonry();
+      subscribed.forEach((mql) => {
+        expect(mql.removeEventListener).toHaveBeenCalledTimes(
+          jest.mocked(mql.addEventListener).mock.calls.length,
+        );
+      });
+
+      media.mockClear();
+      rerender(<DemoMasonry columns={3} gutter={[8, { sm: 24, md: 32 }]} />);
+      await resizeMasonry();
+      expect(media).toHaveBeenCalled();
+      expect(document.body.querySelectorAll<HTMLElement>('.ant-masonry-item')[3].style.top).toBe(
+        '54px',
+      );
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
 });

@@ -81,4 +81,36 @@ describe('List', () => {
       'ant-list-something-after-last-item',
     );
   });
+
+  it('only subscribes to breakpoints when grid uses responsive columns', () => {
+    const media = jest.mocked(window.matchMedia).mockClear();
+    const renderItem: ListProps<string>['renderItem'] = (item) => <List.Item>{item}</List.Item>;
+    const dataSource = ['item-1', 'item-2'];
+
+    const { container, rerender } = render(
+      <List pagination={{}} dataSource={dataSource} renderItem={renderItem} />,
+    );
+    expect(media).not.toHaveBeenCalled();
+
+    rerender(
+      <List grid={{ gutter: 16, column: 4 }} dataSource={dataSource} renderItem={renderItem} />,
+    );
+    expect(media).not.toHaveBeenCalled();
+    expect(container.querySelector<HTMLElement>('.ant-row > div')?.style.width).toBe('25%');
+
+    rerender(<List grid={{ xs: 2 }} dataSource={dataSource} renderItem={renderItem} />);
+    expect(container.querySelector<HTMLElement>('.ant-row > div')?.style.width).toBe('50%');
+    const subscribed = media.mock.results
+      .map((result) => result.value as MediaQueryList)
+      .filter((mql) => jest.mocked(mql.addEventListener).mock.calls.length > 0);
+    expect(subscribed.length).toBeGreaterThan(0);
+
+    rerender(<List grid={{ column: 4 }} dataSource={dataSource} renderItem={renderItem} />);
+    expect(container.querySelector<HTMLElement>('.ant-row > div')?.style.width).toBe('25%');
+    subscribed.forEach((mql) => {
+      expect(mql.removeEventListener).toHaveBeenCalledTimes(
+        jest.mocked(mql.addEventListener).mock.calls.length,
+      );
+    });
+  });
 });

@@ -235,8 +235,6 @@ const Steps = (props: StepsProps) => {
   const mergedItems = React.useMemo(() => (items || []).filter(Boolean), [items]);
 
   // ============================ Layout ============================
-  const { xs } = useBreakpoint(responsive);
-
   // Type
   const mergedType = React.useMemo(() => {
     if (type && type !== 'default') {
@@ -250,6 +248,12 @@ const Steps = (props: StepsProps) => {
     return type;
   }, [progressDot, type]);
 
+  const nextOrientation = orientation || direction;
+  const needResponsive = Boolean(
+    responsive && mergedType !== 'panel' && nextOrientation !== 'vertical',
+  );
+  const screens = useBreakpoint(true, null, needResponsive);
+
   const isInline = mergedType === 'inline';
   const isDot = mergedType === 'dot' || mergedType === 'inline';
 
@@ -259,14 +263,14 @@ const Steps = (props: StepsProps) => {
   }, [mergedType, progressDot]);
 
   const mergedOrientation = React.useMemo<StepsProps['orientation']>(() => {
-    const nextOrientation = orientation || direction;
-
     if (mergedType === 'panel') {
       return 'horizontal';
     }
 
-    return (responsive && xs) || nextOrientation === 'vertical' ? 'vertical' : 'horizontal';
-  }, [orientation, direction, mergedType, responsive, xs]);
+    return (responsive && screens?.xs) || nextOrientation === 'vertical'
+      ? 'vertical'
+      : 'horizontal';
+  }, [nextOrientation, mergedType, responsive, screens?.xs]);
 
   const mergedTitlePlacement = React.useMemo<StepsProps['titlePlacement']>(() => {
     if (isDot || mergedOrientation === 'vertical') {

@@ -8,7 +8,7 @@ import { clsx } from 'clsx';
 import type { HTMLAriaDataAttributes } from '../_util/aria-data-attrs';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
-import { isNumber } from '../_util/is';
+import { isNumber, isPlainObject } from '../_util/is';
 import { responsiveArray } from '../_util/responsiveObserver';
 import type { Breakpoint } from '../_util/responsiveObserver';
 import { useComponentConfig } from '../config-provider/context';
@@ -77,6 +77,10 @@ export interface MasonryRef {
 
 type ItemColumnsType = [item: MasonryItemType, column: number];
 
+const isResponsiveRecord = (value: unknown) =>
+  isPlainObject(value) &&
+  Object.keys(value).some((key) => responsiveArray.includes(key as Breakpoint));
+
 const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
   const {
     rootClassName,
@@ -130,7 +134,10 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
   }, [items]);
 
   // ==================== Breakpoint ====================
-  const screens = useBreakpoint();
+  const needResponsive =
+    isResponsiveRecord(columns) ||
+    (Array.isArray(gutter) ? gutter.some(isResponsiveRecord) : isResponsiveRecord(gutter));
+  const screens = useBreakpoint(true, null, needResponsive);
   const gutters = useGutter(gutter, screens);
   const [horizontalGutter = 0, verticalGutter = horizontalGutter] = gutters;
 
@@ -146,7 +153,7 @@ const Masonry = React.forwardRef<MasonryRef, MasonryProps>((props, ref) => {
 
     // Find first matching responsive breakpoint
     const matchingBreakpoint = responsiveArray.find(
-      (breakpoint) => screens[breakpoint] && columns[breakpoint] !== undefined,
+      (breakpoint) => screens?.[breakpoint] && columns[breakpoint] !== undefined,
     );
 
     if (matchingBreakpoint) {

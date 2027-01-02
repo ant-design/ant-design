@@ -379,4 +379,41 @@ describe('Steps', () => {
       },
     });
   });
+
+  it('only subscribes to breakpoints when orientation depends on responsive xs', () => {
+    const media = jest.mocked(window.matchMedia).mockClear();
+    const items = [{ title: 'Step 1' }, { title: 'Step 2' }];
+
+    const { container, rerender, unmount } = render(<Steps responsive={false} items={items} />);
+    expect(container.querySelector('.ant-steps')).toHaveClass('ant-steps-horizontal');
+    expect(media).not.toHaveBeenCalled();
+
+    rerender(<Steps orientation="vertical" items={items} />);
+    expect(container.querySelector('.ant-steps')).toHaveClass('ant-steps-vertical');
+    expect(media).not.toHaveBeenCalled();
+
+    rerender(<Steps type="panel" items={items} />);
+    expect(container.querySelector('.ant-steps')).toHaveClass('ant-steps-horizontal');
+    expect(media).not.toHaveBeenCalled();
+
+    rerender(<Steps items={items} />);
+    expect(container.querySelector('.ant-steps')).toHaveClass('ant-steps-vertical');
+    const subscribed = media.mock.results
+      .map((result) => result.value as MediaQueryList)
+      .filter((mql) => jest.mocked(mql.addEventListener).mock.calls.length > 0);
+    expect(subscribed.length).toBeGreaterThan(0);
+
+    rerender(<Steps responsive={false} items={items} />);
+    expect(container.querySelector('.ant-steps')).toHaveClass('ant-steps-horizontal');
+    subscribed.forEach((mql) => {
+      expect(mql.removeEventListener).toHaveBeenCalledTimes(
+        jest.mocked(mql.addEventListener).mock.calls.length,
+      );
+    });
+    unmount();
+
+    media.mockClear();
+    render(<Timeline items={[{ content: 'Event 1' }]} />);
+    expect(media).not.toHaveBeenCalled();
+  });
 });

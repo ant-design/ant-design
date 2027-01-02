@@ -745,4 +745,46 @@ describe('Table', () => {
       textAlign: 'right',
     });
   });
+
+  it('only subscribes to breakpoints when columns use responsive', () => {
+    const media = jest.mocked(window.matchMedia).mockClear();
+    const dataSource = [{ key: '1', name: 'Jack', age: 20 }];
+    const staticColumns = [
+      { title: 'Name', dataIndex: 'name' },
+      { title: 'Age', dataIndex: 'age' },
+    ];
+
+    const { container, rerender } = render(
+      <Table columns={staticColumns} dataSource={dataSource} />,
+    );
+    expect(media).not.toHaveBeenCalledWith(expect.stringContaining('width'));
+
+    rerender(
+      <Table
+        columns={[
+          { title: 'Name', dataIndex: 'name' },
+          { title: 'Age', dataIndex: 'age', responsive: ['md'] },
+        ]}
+        dataSource={dataSource}
+      />,
+    );
+    expect(Array.from(container.querySelectorAll('th'), (th) => th.textContent)).toEqual(['Name']);
+
+    const subscribed = media.mock.results
+      .filter((_, index) => media.mock.calls[index][0].includes('width'))
+      .map((result) => result.value as MediaQueryList)
+      .filter((mql) => jest.mocked(mql.addEventListener).mock.calls.length > 0);
+    expect(subscribed.length).toBeGreaterThan(0);
+
+    rerender(<Table columns={staticColumns} dataSource={dataSource} />);
+    expect(Array.from(container.querySelectorAll('th'), (th) => th.textContent)).toEqual([
+      'Name',
+      'Age',
+    ]);
+    subscribed.forEach((mql) => {
+      expect(mql.removeEventListener).toHaveBeenCalledTimes(
+        jest.mocked(mql.addEventListener).mock.calls.length,
+      );
+    });
+  });
 });
