@@ -1,7 +1,7 @@
 import * as React from 'react';
 import FilterFilled from '@ant-design/icons/FilterFilled';
 import type { FieldDataNode } from '@rc-component/tree';
-import { isEqual, mergeProps } from '@rc-component/util';
+import { isEqual, isNonNullable, mergeProps } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import type { FilterState } from '.';
@@ -83,6 +83,25 @@ export function getFilterOptions(filters?: ColumnFilterItem[]) {
 
 function hasSubMenu(filters: ColumnFilterItem[]) {
   return filters.some(({ children }) => children);
+}
+
+function getTabbableFilterControl(icon: React.ReactNode) {
+  if (!React.isValidElement<React.HTMLProps<HTMLElement>>(icon)) {
+    return null;
+  }
+
+  const { type, props } = icon;
+  if (props.disabled || props.hidden || (props.tabIndex ?? 0) < 0) {
+    return null;
+  }
+
+  const tabbable =
+    type === 'button' ||
+    (type === 'a' && isNonNullable(props.href)) ||
+    (type === 'input' && props.type?.toLowerCase() !== 'hidden') ||
+    type === 'select' ||
+    type === 'textarea';
+  return tabbable ? icon : null;
 }
 
 const searchValueMatched = (normalizedSearchValue: string, text: React.ReactNode) => {
@@ -563,22 +582,62 @@ const FilterDropdown = <RecordType extends AnyObject = AnyObject>(
   );
 
   const getDropdownTrigger = () => {
+    const { disabled } = filterDropdownProps;
     let filterIcon: React.ReactNode;
     if (isFunction(column.filterIcon)) {
       filterIcon = column.filterIcon(filtered);
     } else if (column.filterIcon) {
       filterIcon = column.filterIcon;
     } else {
-      filterIcon = <FilterFilled />;
+      filterIcon = <FilterFilled aria-hidden />;
     }
+
+    const control = getTabbableFilterControl(filterIcon);
+    if (control) {
+      const setExpanded =
+        (control.type === 'button' || control.type === 'a') &&
+        control.props['aria-expanded'] === undefined;
+
+      if (inMeasureRow) {
+        // The hidden copy must not take focus or replace the visible control's ref.
+        filterIcon = React.cloneElement(control, { tabIndex: -1, ref: null });
+      } else if (disabled || setExpanded) {
+        filterIcon = React.cloneElement(control, {
+          ...(disabled && { tabIndex: -1 }),
+          ...(setExpanded && { 'aria-expanded': mergedVisible }),
+        });
+      }
+    }
+
+    const buttonProps = control
+      ? {}
+      : {
+          role: 'button',
+          'aria-label': locale.filterTitle,
+          'aria-disabled': inMeasureRow ? undefined : disabled,
+          'aria-expanded': inMeasureRow ? undefined : mergedVisible,
+          tabIndex: inMeasureRow || disabled ? -1 : 0,
+        };
 
     return (
       <span
-        role="button"
-        tabIndex={-1}
+        {...buttonProps}
         className={clsx(`${prefixCls}-trigger`, { active: filtered })}
         onClick={(e) => {
           e.stopPropagation();
+        }}
+        onKeyDown={(e) => {
+          if (!inMeasureRow && (e.key === 'Enter' || e.key === ' ')) {
+            e.stopPropagation();
+            if (control || e.target !== e.currentTarget) {
+              return;
+            }
+
+            e.preventDefault();
+            if (!disabled && !e.repeat) {
+              onDropdownOpenChange(!mergedVisible, { source: 'trigger' });
+            }
+          }
         }}
       >
         {filterIcon}
