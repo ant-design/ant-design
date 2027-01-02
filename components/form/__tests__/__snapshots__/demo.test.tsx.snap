@@ -69,7 +69,7 @@ Array [
               class="ant-col ant-form-item-label css-var-test-id"
             >
               <label
-                class="ant-form-item-required"
+                class="ant-form-item-required ant-form-item-required-mark-accessible"
                 for="advanced_search_field-1"
                 title="Field 1"
               >
@@ -240,7 +240,7 @@ Array [
               class="ant-col ant-form-item-label css-var-test-id"
             >
               <label
-                class="ant-form-item-required"
+                class="ant-form-item-required ant-form-item-required-mark-accessible"
                 for="advanced_search_field-4"
                 title="Field 4"
               >
@@ -1274,7 +1274,7 @@ exports[`renders components/form/demo/control-hooks.tsx correctly 1`] = `
         class="ant-col ant-col-8 ant-form-item-label css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="control-hooks_gender"
           title="Gender"
         >
@@ -5755,7 +5755,7 @@ exports[`renders components/form/demo/getValueProps-normalize.tsx correctly 1`] 
         class="ant-col ant-col-8 ant-form-item-label css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="getValueProps_date"
           title="Date"
         >
@@ -7722,7 +7722,7 @@ exports[`renders components/form/demo/register.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="register_residence"
           title="Habitual Residence"
         >
@@ -7826,7 +7826,7 @@ exports[`renders components/form/demo/register.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="register_phone"
           title="Phone Number"
         >
@@ -7918,7 +7918,7 @@ exports[`renders components/form/demo/register.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="register_donation"
           title="Donation"
         >
@@ -8074,7 +8074,7 @@ exports[`renders components/form/demo/register.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="register_website"
           title="Website"
         >
@@ -8177,7 +8177,7 @@ exports[`renders components/form/demo/register.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="register_gender"
           title="Gender"
         >
@@ -9596,7 +9596,7 @@ exports[`renders components/form/demo/time-related-controls.tsx correctly 1`] = 
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="time_related_controls_date-picker"
           title="DatePicker"
         >
@@ -9668,7 +9668,7 @@ exports[`renders components/form/demo/time-related-controls.tsx correctly 1`] = 
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="time_related_controls_date-time-picker"
           title="DatePicker[showTime]"
         >
@@ -9740,7 +9740,7 @@ exports[`renders components/form/demo/time-related-controls.tsx correctly 1`] = 
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="time_related_controls_month-picker"
           title="MonthPicker"
         >
@@ -9812,7 +9812,7 @@ exports[`renders components/form/demo/time-related-controls.tsx correctly 1`] = 
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="time_related_controls_range-picker"
           title="RangePicker"
         >
@@ -9930,7 +9930,7 @@ exports[`renders components/form/demo/time-related-controls.tsx correctly 1`] = 
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="time_related_controls_range-time-picker"
           title="RangePicker[showTime]"
         >
@@ -10048,7 +10048,7 @@ exports[`renders components/form/demo/time-related-controls.tsx correctly 1`] = 
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-8 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="time_related_controls_time-picker"
           title="TimePicker"
         >
@@ -10489,7 +10489,7 @@ exports[`renders components/form/demo/validate-other.tsx correctly 1`] = `
         class="ant-col ant-col-6 ant-form-item-label css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="validate_other_select"
           title="Select"
         >
@@ -10570,7 +10570,7 @@ exports[`renders components/form/demo/validate-other.tsx correctly 1`] = `
         class="ant-col ant-col-6 ant-form-item-label css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="validate_other_select-multiple"
           title="Select[multiple]"
         >
@@ -11037,7 +11037,7 @@ exports[`renders components/form/demo/validate-other.tsx correctly 1`] = `
         class="ant-col ant-col-6 ant-form-item-label css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="validate_other_radio-button"
           title="Radio.Button"
         >
@@ -11827,7 +11827,7 @@ exports[`renders components/form/demo/validate-other.tsx correctly 1`] = `
         class="ant-col ant-col-6 ant-form-item-label css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="validate_other_color-picker"
           title="ColorPicker"
         >
@@ -14627,7 +14627,7 @@ exports[`renders components/form/demo/variant.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-6 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="InputNumber"
           title="InputNumber"
         >
@@ -14766,7 +14766,7 @@ exports[`renders components/form/demo/variant.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-6 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="Mentions"
           title="Mentions"
         >
@@ -14807,7 +14807,7 @@ exports[`renders components/form/demo/variant.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-6 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="Select"
           title="Select"
         >
@@ -14886,7 +14886,7 @@ exports[`renders components/form/demo/variant.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-6 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="Cascader"
           title="Cascader"
         >
@@ -14965,7 +14965,7 @@ exports[`renders components/form/demo/variant.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-6 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="TreeSelect"
           title="TreeSelect"
         >
@@ -15044,7 +15044,7 @@ exports[`renders components/form/demo/variant.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-6 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="DatePicker"
           title="DatePicker"
         >
@@ -15116,7 +15116,7 @@ exports[`renders components/form/demo/variant.tsx correctly 1`] = `
         class="ant-col ant-form-item-label ant-col-xs-24 ant-col-sm-6 css-var-test-id"
       >
         <label
-          class="ant-form-item-required"
+          class="ant-form-item-required ant-form-item-required-mark-accessible"
           for="RangePicker"
           title="RangePicker"
         >
