@@ -140,6 +140,7 @@ export interface UploadProps<T = any> extends Pick<
   ) => BeforeUploadValueType | Promise<BeforeUploadValueType>;
   onChange?: (info: UploadChangeParam<UploadFile<T>>) => void;
   onDrop?: (event: React.DragEvent<HTMLDivElement>) => void;
+  onSelectFiles?: (files: RcFile[]) => void;
   onFocus?: React.FocusEventHandler<HTMLSpanElement>;
   listType?: UploadListType;
   className?: string;

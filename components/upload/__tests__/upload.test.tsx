@@ -113,6 +113,37 @@ describe('Upload', () => {
     expect(done).toHaveBeenCalled();
   });
 
+  it('reports each non-empty selection once for manual uploads', async () => {
+    const onSelectFiles = jest.fn();
+    const onChange = jest.fn();
+    const { container } = render(
+      <Upload
+        multiple
+        beforeUpload={(file) => (file.name === 'ignore.txt' ? Upload.LIST_IGNORE : false)}
+        onSelectFiles={onSelectFiles}
+        onChange={onChange}
+      />,
+    );
+    const select = async (...files: File[]) => {
+      fireEvent.change(container.querySelector('input')!, { target: { files } });
+      await waitFakeTimer();
+    };
+    const first = new File(['a'], 'a.txt');
+    const second = new File(['b'], 'b.txt');
+    await select(first, new File([], 'ignore.txt'), second);
+    expect(onSelectFiles).toHaveBeenCalledTimes(1);
+    expect(onSelectFiles).toHaveBeenCalledWith([first, second]);
+    expect(onChange).toHaveBeenCalledTimes(2);
+
+    await select(new File([], 'ignore.txt'));
+    expect(onSelectFiles).toHaveBeenCalledTimes(1);
+
+    const next = new File(['c'], 'c.txt');
+    await select(next);
+    expect(onSelectFiles).toHaveBeenCalledTimes(2);
+    expect(onSelectFiles).toHaveBeenLastCalledWith([next]);
+  });
+
   it('keeps the paths and modification dates of files selected for manual directory upload', async () => {
     const onChange = jest.fn();
     const { container } = render(

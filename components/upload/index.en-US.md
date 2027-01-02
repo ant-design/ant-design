@@ -83,6 +83,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | onFocus | Called when focus enters the Upload component | (event: React.FocusEvent&lt;HTMLSpanElement>) => void | - | 6.7.0 | - |
 | onPreview | A callback function, will be executed when the file link or preview icon is clicked | function(file) | - |  | - |
 | onRemove | A callback function, will be executed when removing file button is clicked, remove event will be prevented when the return value is false or a Promise which resolve(false) or reject | function(file): boolean \| Promise | - |  | - |
+| onSelectFiles | Called once after `beforeUpload` with the original files from this selection, before `maxCount` limits the list. Includes files stopped with `false` and excludes `Upload.LIST_IGNORE`. Skipped if all files are ignored | (files: RcFile[]) => void | - | 6.8.0 | - |
 
 ## Ref
 
@@ -199,6 +200,57 @@ Please set property `url` of each item in `fileList` to control the content of t
 ### How to use `customRequest`? {#faq-custom-request}
 
 See <https://github.com/react-component/upload#customrequest>.
+
+`customRequest` runs once per file.
+
+### How can I upload a selection in one request? {#faq-batch-upload}
+
+Set `beforeUpload={() => false}` to stop automatic uploads and send the selected files together in `onSelectFiles`. This callback only reports the selection. Upload does not track per-file progress or update file statuses when the returned promise settles.
+
+This example controls `fileList` and assumes the server returns one result for the whole batch. It updates files by `uid` so requests can finish in any order without affecting other batches.
+
+```tsx
+import React, { useState } from 'react';
+import { Button, Upload } from 'antd';
+import type { UploadFile, UploadProps } from 'antd';
+
+export default function BatchUpload() {
+  const [fileList, setFileList] = useState<UploadFile[]>([]);
+
+  const sendBatch: UploadProps['onSelectFiles'] = async (files) => {
+    const body = new FormData();
+    const ids = new Set(files.map((file) => file.uid));
+    const batch = files.map(({ uid, name }) => ({ uid, name, status: 'uploading' as const }));
+    setFileList((current) => [...current, ...batch]);
+    files.forEach((file) => body.append('files', file));
+
+    const finish = (status: 'done' | 'error') => {
+      setFileList((current) =>
+        current.map((file) => (ids.has(file.uid) ? { ...file, status } : file)),
+      );
+    };
+
+    try {
+      const response = await fetch('/upload', { method: 'POST', body });
+      finish(response.ok ? 'done' : 'error');
+    } catch {
+      finish('error');
+    }
+  };
+
+  return (
+    <Upload
+      multiple
+      fileList={fileList}
+      beforeUpload={() => false}
+      onSelectFiles={sendBatch}
+      onRemove={({ uid }) => setFileList((current) => current.filter((file) => file.uid !== uid))}
+    >
+      <Button>Select files</Button>
+    </Upload>
+  );
+}
+```
 
 ### Why will the `fileList` that's in control not trigger `onChange` `status` update when the file is not in the list? {#faq-filelist-controlled-status}
 
