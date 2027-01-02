@@ -22,7 +22,7 @@ const useItems = (
   // Merge items and children
   const parseItems = React.useMemo<TimelineItemType[]>(() => {
     return Array.isArray(items)
-      ? items
+      ? items.filter(Boolean)
       : toArray(children).map((ele: React.ReactElement<any>) => ({ ...ele.props }));
   }, [items, children]);
 
