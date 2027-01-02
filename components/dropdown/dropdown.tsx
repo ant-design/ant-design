@@ -277,6 +277,7 @@ const Dropdown: CompoundedComponent = React.forwardRef<HTMLElement, DropdownProp
     offset: token.marginXXS,
     arrowWidth: arrow ? token.sizePopupArrow : 0,
     borderRadius: token.borderRadius,
+    arrowRadius: token.borderRadiusLG,
   });
 
   const onMenuClick = useEvent(() => {
