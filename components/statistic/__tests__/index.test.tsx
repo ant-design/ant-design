@@ -55,6 +55,14 @@ describe('Statistic', () => {
     expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(expected);
   });
 
+  it('preserves long numeric strings, leading zeros and the fractional part', () => {
+    const digits = '123'.repeat(1000);
+    const { container } = render(<Statistic value={`-00${digits}.50`} groupSeparator=":" />);
+    expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(
+      `-00${':123'.repeat(1000)}.50`,
+    );
+  });
+
   it('groupSeparator', () => {
     const { container } = render(<Statistic value={1128} groupSeparator="__TEST__" />);
     expect(container.querySelector('.ant-statistic-content-value')!.textContent).toBe(
