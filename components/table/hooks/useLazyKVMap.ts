@@ -31,8 +31,9 @@ const useLazyKVMap = <RecordType extends AnyObject = AnyObject>(
           const rowKey = getRowKey(record, index);
           kvMap.set(rowKey, record);
 
-          if (isPlainObject(record) && childrenColumnName in record) {
-            dig(record[childrenColumnName] || []);
+          const children = isPlainObject(record) && record[childrenColumnName];
+          if (Array.isArray(children)) {
+            dig(children);
           }
         });
       }
