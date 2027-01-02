@@ -180,13 +180,6 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
     handleClear();
   };
 
-  const matchFilter = (text: string, item: RecordType) => {
-    if (isFunction(filterOption)) {
-      return filterOption(filterValue, item, direction);
-    }
-    return text.includes(filterValue);
-  };
-
   const checkedKeysSet = useMemo(() => new Set(checkedKeys), [checkedKeys]);
 
   const customRenderListBody = (listProps: TransferListBodyProps<RecordType>) => {
@@ -236,9 +229,13 @@ const TransferSection = <RecordType extends KeyWiseTransferItem>(
   const [filteredItems, filteredRenderItems] = useMemo(() => {
     const filterItems: RecordType[] = [];
     const filterRenderItems: RenderedItem<RecordType>[] = [];
+    const customFilter = isFunction(filterOption) ? filterOption : undefined;
     dataSource.forEach((item) => {
+      if (filterValue && customFilter && !customFilter(filterValue, item, direction)) {
+        return;
+      }
       const renderedItem = renderItem(item);
-      if (filterValue && !matchFilter(renderedItem.renderedText, item)) {
+      if (filterValue && !customFilter && !renderedItem.renderedText.includes(filterValue)) {
         return;
       }
       filterItems.push(item);
