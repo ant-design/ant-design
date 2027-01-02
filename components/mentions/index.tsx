@@ -323,10 +323,10 @@ const PurePanel = genPurePanel(Mentions, undefined, undefined, 'mentions');
 Mentions._InternalPanelDoNotUseOrYouWillBeFired = PurePanel;
 
 Mentions.getMentions = (value = '', config: MentionsConfig = {}): MentionsEntity[] => {
-  const { prefix = '@', split = ' ' } = config;
+  const { prefix = '@', split } = config;
   const prefixList: string[] = toList(prefix);
 
-  const separator = split === ' ' ? /[ \r\n]+/ : split;
+  const separator = split === ' ' ? /[ \r\n]+/ : (split ?? /[ \t\r\n]+/);
   return value.split(separator).reduce<MentionsEntity[]>((list, str = '') => {
     let hitPrefix: string | null = null;
 
