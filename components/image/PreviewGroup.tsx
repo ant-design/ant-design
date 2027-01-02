@@ -10,7 +10,7 @@ import ZoomOutOutlined from '@ant-design/icons/ZoomOutOutlined';
 import RcImage from '@rc-component/image';
 import { clsx } from 'clsx';
 
-import type { DeprecatedPreviewConfig, ImageProps, ImageSemanticAllType } from '.';
+import type { DeprecatedPreviewConfig, ImageProps, ImageSemanticAllType, PreviewConfig } from '.';
 import type { MaskType } from '../_util/hooks';
 import { useMergeSemantic } from '../_util/hooks/useMergeSemantic';
 import type { GetProps } from '../_util/type';
@@ -19,6 +19,7 @@ import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import useMergedPreviewConfig from './hooks/useMergedPreviewConfig';
 import usePreviewConfig from './hooks/usePreviewConfig';
 import useStyle from './style';
+import { wrapViewTransitionStyle } from './style/viewTransition';
 
 export const icons = {
   rotateLeft: <RotateLeftOutlined />,
@@ -36,10 +37,11 @@ type RcPreviewGroupProps = GetProps<typeof RcImage.PreviewGroup>;
 
 type OriginPreviewConfig = Omit<
   NonNullable<Exclude<RcPreviewGroupProps['preview'], boolean>>,
-  'maskClosable'
+  'maskClosable' | 'viewTransitionName'
 >;
 
 export type GroupPreviewConfig = OriginPreviewConfig &
+  Pick<PreviewConfig, 'viewTransition'> &
   DeprecatedPreviewConfig & {
     /** @deprecated Use `onOpenChange` instead */
     onVisibleChange?: (visible: boolean, prevVisible: boolean, current: number) => void;
@@ -108,7 +110,7 @@ const InternalPreviewGroup: React.FC<PreviewGroupProps> = ({
     memoizedIcons,
   );
 
-  const { mask: mergedMask, blurClassName } = mergedPreview ?? {};
+  const { mask: mergedMask, blurClassName, viewTransitionName } = mergedPreview ?? {};
 
   // =========== Merged Props for Semantic ===========
   const mergedProps: PreviewGroupProps = {
@@ -145,7 +147,7 @@ const InternalPreviewGroup: React.FC<PreviewGroupProps> = ({
     },
   );
 
-  return (
+  const image = (
     <RcImage.PreviewGroup
       preview={mergedPreview}
       previewPrefixCls={previewPrefixCls}
@@ -155,6 +157,8 @@ const InternalPreviewGroup: React.FC<PreviewGroupProps> = ({
       styles={mergedStyles}
     />
   );
+
+  return wrapViewTransitionStyle(image, viewTransitionName);
 };
 
 export default InternalPreviewGroup;

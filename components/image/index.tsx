@@ -17,10 +17,11 @@ import PreviewGroup, { icons } from './PreviewGroup';
 import Progress from './Progress';
 import type { ProgressClassNames, ProgressStyles } from './Progress';
 import useStyle from './style';
+import { wrapViewTransitionStyle } from './style/viewTransition';
 
 type OriginPreviewConfig = Omit<
   NonNullable<Exclude<RcImageProps['preview'], boolean>>,
-  'maskClosable'
+  'maskClosable' | 'viewTransitionName'
 >;
 
 export type DeprecatedPreviewConfig = {
@@ -44,6 +45,8 @@ export type DeprecatedPreviewConfig = {
 
 export type PreviewConfig = OriginPreviewConfig &
   DeprecatedPreviewConfig & {
+    /** Animate between the visible thumbnail and the preview. Defaults to false. */
+    viewTransition?: boolean;
     /** @deprecated Use `onOpenChange` instead */
     onVisibleChange?: (visible: boolean, prevVisible: boolean) => void;
     /** @deprecated Use `classNames.cover` instead */
@@ -199,7 +202,7 @@ const Image: CompositionImage<ImageProps> = (props) => {
     ],
   );
 
-  const { mask: mergedMask, blurClassName } = mergedPreviewConfig ?? {};
+  const { mask: mergedMask, blurClassName, viewTransitionName } = mergedPreviewConfig ?? {};
 
   const mergedPopupClassNames = React.useMemo(
     () => ({
@@ -296,7 +299,7 @@ const Image: CompositionImage<ImageProps> = (props) => {
     );
   }
 
-  return (
+  const image = (
     <RcImage
       prefixCls={prefixCls}
       preview={mergedPreviewConfig || false}
@@ -313,6 +316,8 @@ const Image: CompositionImage<ImageProps> = (props) => {
       styles={restMergedStyles}
     />
   );
+
+  return wrapViewTransitionStyle(image, viewTransitionName);
 };
 
 export type { PreviewConfig as ImagePreviewType };
