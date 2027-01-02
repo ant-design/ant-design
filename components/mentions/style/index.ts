@@ -7,7 +7,11 @@ import {
   initComponentToken,
   initInputToken,
 } from '../../input/style';
-import type { SharedComponentToken, SharedInputToken } from '../../input/style/token';
+import type {
+  ClearIconToken,
+  SharedComponentToken,
+  SharedInputToken,
+} from '../../input/style/token';
 import {
   genBorderlessStyle,
   genDisabledStyle,
@@ -20,7 +24,7 @@ import type { FullToken, GenerateStyle, GetDefaultToken } from '../../theme/inte
 import { genStyleHooks, mergeToken } from '../../theme/internal';
 import { genCssVar } from '../../theme/util/genStyleUtils';
 
-export interface ComponentToken extends SharedComponentToken {
+export interface ComponentToken extends SharedComponentToken, ClearIconToken {
   /**
    * @desc 弹层 z-index
    * @descEN z-index of popup
@@ -256,6 +260,7 @@ const genMentionsStyle: GenerateStyle<MentionsToken, CSSObject> = (token) => {
           columnGap: token.marginXS,
 
           [`${componentCls}-clear-icon`]: {
+            color: token.clearIconColor,
             // https://github.com/ant-design/ant-design/pull/18151
             // https://codesandbox.io/s/wizardly-sun-u10br
             cursor: 'pointer',
@@ -323,6 +328,7 @@ const genMentionsStyle: GenerateStyle<MentionsToken, CSSObject> = (token) => {
 // ============================== Tokens ==============================
 export const prepareComponentToken: GetDefaultToken<'Mentions'> = (token) => ({
   ...initComponentToken(token),
+  clearIconColor: token.colorTextQuaternary,
   dropdownHeight: 250,
   controlItemWidth: 100,
   zIndexPopup: token.zIndexPopupBase + 50,

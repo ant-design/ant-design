@@ -66,7 +66,7 @@ const genBaseStyle: GenerateStyle<SelectToken, CSSObject> = (token) => {
         marginTop: token.calc(token.fontSizeIcon).mul(-1).div(2).equal(),
         padding: 0,
         background: 'transparent',
-        color: token.colorTextQuaternary,
+        color: token.clearIconColor,
         fontSize: token.fontSizeIcon,
         fontFamily: 'inherit',
         fontStyle: 'normal',

@@ -1,6 +1,7 @@
 import { unit } from '@ant-design/cssinjs';
 
 import { getStyle as getCheckboxStyle } from '../../checkbox/style';
+import type { ClearIconToken } from '../../input/style/token';
 import type {
   AliasToken,
   CSSUtil,
@@ -12,7 +13,7 @@ import { genStyleHooks, mergeToken } from '../../theme/internal';
 import type { TreeSharedToken } from '../../tree/style';
 import { genTreeStyle, initComponentToken } from '../../tree/style';
 
-export interface ComponentToken extends TreeSharedToken {}
+export interface ComponentToken extends TreeSharedToken, ClearIconToken {}
 
 interface TreeSelectToken extends FullToken<'TreeSelect'> {
   treePrefixCls: string;
@@ -24,6 +25,13 @@ const genBaseStyle: GenerateStyle<TreeSelectToken> = (token) => {
   const treeCls = `.${treePrefixCls}`;
 
   return [
+    {
+      [componentCls]: {
+        [`${token.antCls}-select-clear, ${componentCls}-clear`]: {
+          color: token.clearIconColor,
+        },
+      },
+    },
     // ======================================================
     // ==                     Dropdown                     ==
     // ======================================================
@@ -76,7 +84,10 @@ const genBaseStyle: GenerateStyle<TreeSelectToken> = (token) => {
   ];
 };
 
-export const prepareComponentToken: GetDefaultToken<'TreeSelect'> = initComponentToken;
+export const prepareComponentToken: GetDefaultToken<'TreeSelect'> = (token) => ({
+  ...initComponentToken(token),
+  clearIconColor: token.colorTextQuaternary,
+});
 
 // ============================== Export ==============================
 export default function useTreeSelectStyle(
@@ -90,7 +101,7 @@ export default function useTreeSelectStyle(
       const treeSelectToken = mergeToken<TreeSelectToken>(token, { treePrefixCls });
       return genBaseStyle(treeSelectToken);
     },
-    initComponentToken,
+    prepareComponentToken,
     {
       resetFont: false,
     },

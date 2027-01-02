@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 
+import type { ClearIconToken } from '../../input/style/token';
 import type { FullToken, GetDefaultToken } from '../../theme/internal';
 
 export interface MultipleSelectorToken {
@@ -48,7 +49,7 @@ export interface MultipleSelectorToken {
    */
 }
 
-export interface ComponentToken extends MultipleSelectorToken {
+export interface ComponentToken extends MultipleSelectorToken, ClearIconToken {
   /**
    * @desc 下拉菜单 z-index
    * @descEN z-index of dropdown
@@ -208,6 +209,7 @@ export const prepareComponentToken: GetDefaultToken<'Select'> = (token) => {
     optionLineHeight: lineHeight,
     optionHeight: controlHeight,
     selectorBg: colorBgContainer,
+    clearIconColor: token.colorTextQuaternary,
     clearBg: colorBgContainer,
     singleItemHeightLG: controlHeightLG,
     multipleItemBg: colorFillSecondary,

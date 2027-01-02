@@ -1,6 +1,10 @@
 import { FastColor } from '@ant-design/fast-color';
 
-import type { SharedComponentToken, SharedInputToken } from '../../input/style/token';
+import type {
+  ClearIconToken,
+  SharedComponentToken,
+  SharedInputToken,
+} from '../../input/style/token';
 import { initComponentToken } from '../../input/style/token';
 import type { MultipleSelectorToken, SelectorToken } from '../../select/style/token';
 import type { ArrowToken } from '../../style/roundedArrow';
@@ -76,8 +80,10 @@ export interface PanelComponentToken extends MultipleSelectorToken {
 }
 
 export interface ComponentToken
-  extends Exclude<SharedComponentToken, 'addonBg'>,
+  extends
+    Exclude<SharedComponentToken, 'addonBg'>,
     PanelComponentToken,
+    ClearIconToken,
     ArrowToken {
   /**
    * @desc 预设区域宽度
@@ -110,10 +116,7 @@ export type PickerPanelToken = {
 };
 
 export interface PickerToken
-  extends FullToken<'DatePicker'>,
-    PickerPanelToken,
-    SharedInputToken,
-    SelectorToken {
+  extends FullToken<'DatePicker'>, PickerPanelToken, SharedInputToken, SelectorToken {
   /** @private Used for internal calculation */
   INTERNAL_FIXED_ITEM_MARGIN: number;
 }
@@ -200,6 +203,7 @@ export const initPanelComponentToken = (token: GlobalToken): PanelComponentToken
 
 export const prepareComponentToken: GetDefaultToken<'DatePicker'> = (token) => ({
   ...initComponentToken(token),
+  clearIconColor: token.colorTextQuaternary,
   ...initPanelComponentToken(token),
   ...getArrowToken(token),
   presetsWidth: 120,
