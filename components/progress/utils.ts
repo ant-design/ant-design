@@ -38,13 +38,12 @@ export const getStrokeColor = ({
 export const getSize = (
   size: ProgressProps['size'],
   type: ProgressProps['type'] | 'step',
-  extra?: { steps?: number; strokeWidth?: number },
+  extra?: { strokeWidth?: number },
 ): [number, number] => {
   let width = -1;
   let height = -1;
   if (type === 'step') {
-    const steps = extra!.steps!;
-    const strokeWidth = extra!.strokeWidth!;
+    const strokeWidth = extra?.strokeWidth;
     if (typeof size === 'string' || typeof size === 'undefined') {
       width = size === 'small' ? 2 : 14;
       height = strokeWidth ?? 8;
@@ -56,8 +55,6 @@ export const getSize = (
         number,
       ];
     }
-
-    width *= steps;
   } else if (type === 'line') {
     const strokeWidth = extra?.strokeWidth;
     if (typeof size === 'string' || typeof size === 'undefined') {

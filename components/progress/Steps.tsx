@@ -37,8 +37,7 @@ const Steps: React.FC<ProgressStepsProps> = (props) => {
     : customRounding(steps * (percent / 100));
   const stepWidth = size === 'small' ? 2 : 14;
   const mergedSize = size ?? [stepWidth, strokeWidth];
-  const [width, height] = getSize(mergedSize, 'step', { steps, strokeWidth });
-  const unitWidth = width / steps;
+  const [unitWidth, height] = getSize(mergedSize, 'step', { strokeWidth });
   const styledSteps = Array.from<React.ReactNode>({ length: steps });
 
   const mergedRailColor = railColor ?? trailColor;

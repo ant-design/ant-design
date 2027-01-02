@@ -335,6 +335,15 @@ describe('Progress', () => {
   });
 
   describe('progress size', () => {
+    it('preserves CSS widths for each step', () => {
+      const { container } = render(<Progress size={['2rem', 8]} steps={3} />);
+      const items = container.querySelectorAll('.ant-progress-steps-item');
+      expect(items).toHaveLength(3);
+      items.forEach((item) => {
+        expect(item).toHaveStyle({ width: '2rem', height: '8px' });
+      });
+    });
+
     const App = (props: { size: ProgressProps['size'] }) => (
       <>
         <Progress size={props.size} />
