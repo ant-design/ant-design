@@ -69,11 +69,11 @@ const TransferListBody = <RecordType extends KeyWiseTransferItem>(
     return parsePagination(convertPagination);
   }, [pagination]);
 
-  const [pageSize, setPageSize] = useControlledState<number>(10, mergedPagination?.pageSize);
+  const [pageSize = 10, setPageSize] = useControlledState<number>(10, mergedPagination?.pageSize);
 
   React.useEffect(() => {
     if (mergedPagination) {
-      const maxPageCount = Math.ceil(filteredRenderItems.length / pageSize!);
+      const maxPageCount = Math.ceil(filteredRenderItems.length / pageSize);
       setCurrent(Math.max(1, Math.min(current, maxPageCount)));
     }
   }, [filteredRenderItems, mergedPagination, pageSize]);
@@ -97,7 +97,7 @@ const TransferListBody = <RecordType extends KeyWiseTransferItem>(
 
   const memoizedItems = React.useMemo<RenderedItem<RecordType>[]>(() => {
     const displayItems = mergedPagination
-      ? filteredRenderItems.slice((current - 1) * pageSize!, current * pageSize!)
+      ? filteredRenderItems.slice((current - 1) * pageSize, current * pageSize)
       : filteredRenderItems;
     return displayItems;
   }, [current, filteredRenderItems, mergedPagination, pageSize]);

@@ -1190,6 +1190,23 @@ describe('Transfer', () => {
       expect(container.querySelectorAll('.ant-transfer-list-content-item').length).toBe(20);
     });
 
+    it('falls back to the default page size when pageSize is removed', () => {
+      const dataSource = generateData(30);
+      const pagination = { showSizeChanger: true, simple: false };
+      const { container, rerender } = render(
+        <Transfer dataSource={dataSource} pagination={{ ...pagination, pageSize: 20 }} />,
+      );
+      const rows = () => container.querySelectorAll('.ant-transfer-list-content-item');
+      expect(rows()).toHaveLength(20);
+
+      rerender(<Transfer dataSource={dataSource} pagination={pagination} />);
+      expect(rows()).toHaveLength(10);
+
+      fireEvent.mouseDown(container.querySelector('.ant-select')!);
+      fireEvent.click(container.querySelectorAll('.ant-select-item-option')[1]);
+      expect(rows()).toHaveLength(20);
+    });
+
     it('should be used first when pagination has pagesize', () => {
       const dataSource = generateData(30);
 
