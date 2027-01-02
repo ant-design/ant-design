@@ -56,23 +56,24 @@ demo:
 | defaultValue | 默认选中的选项 | (string \| number \| boolean)\[] | \[] |  |
 | disabled | 整组失效 | boolean | false |  |
 | name | CheckboxGroup 下所有 `input[type="checkbox"]` 的 `name` 属性 | string | - |  |
-| options | 指定可选项 | string\[] \| number\[] \| Option\[] | \[] |  |
+| options | 指定可选项 | ([CheckboxOptionType](#option) \| string \| number)\[] | \[] |  |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-group), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-group), CSSProperties> | - | 6.7.0 |
 | value | 指定选中的选项 | (string \| number \| boolean)\[] | \[] |  |
-| title | 选项的 title | `string` | - |  |
-| className | 选项的类名 | `string` | - | 5.25.0 |
-| style | 选项的样式 | `React.CSSProperties` | - |  |
 | onChange | 变化时的回调函数 | (checkedValue: T[]) => void | - |  |
 
-##### Option
+##### CheckboxOptionType {#option}
 
-```typescript
-interface Option {
-  label: React.ReactNode;
-  value: string | number | boolean;
-  disabled?: boolean;
-}
-```
+| 参数 | 说明 | 类型 | 默认值 | 版本 |
+| --- | --- | --- | --- | --- |
+| className | Checkbox 选项的类名 | `string` | - | 5.25.0 |
+| disabled | 是否禁用 Checkbox 选项，未设置时跟随 Checkbox.Group 的 `disabled` | `boolean` | - | - |
+| id | Checkbox 选项的 `id` 属性 | `string` | - | - |
+| label | Checkbox 选项展示的内容 | `React.ReactNode` | - | - |
+| required | Checkbox 选项是否必填 | `boolean` | false | - |
+| style | Checkbox 选项的样式 | `React.CSSProperties` | - | - |
+| title | Checkbox 选项的 `title` 属性 | `string` | - | - |
+| value | Checkbox 选项的值 | `string` \| `number` \| `boolean` | - | - |
+| onChange | Checkbox 选项选中状态变化时的回调函数 | `(e: CheckboxChangeEvent) => void` | - | - |
 
 ### 方法 {#methods}
 
