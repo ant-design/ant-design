@@ -59,6 +59,31 @@ describe('Table.pagination', () => {
     }).not.toThrow();
   });
 
+  it('uses the default page size when defaultPageSize is undefined', () => {
+    const { container } = render(
+      createTable({
+        dataSource: longData.slice(0, 11),
+        pagination: { defaultCurrent: 2, defaultPageSize: undefined },
+      }),
+    );
+
+    expect(renderedNames(container)).toEqual(['10']);
+  });
+
+  it('reports the first page when sorting with an undefined defaultCurrent', () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      createTable({
+        columns: [{ ...columns[0], sorter: true }],
+        pagination: { defaultCurrent: undefined },
+        onChange,
+      }),
+    );
+
+    fireEvent.click(container.querySelector('.ant-table-column-sorters')!);
+    expect(onChange.mock.calls[0][0]).toMatchObject({ current: 1, pageSize: 10 });
+  });
+
   it('should not show pager if pagination.hideOnSinglePage is true and only 1 page', () => {
     const { container, rerender } = render(
       createTable({ pagination: { pageSize: 3, hideOnSinglePage: true } }),

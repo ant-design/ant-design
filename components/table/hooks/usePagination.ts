@@ -39,9 +39,8 @@ function usePagination(
 
   const [innerPagination, setInnerPagination] = useState<{ current?: number; pageSize?: number }>(
     () => ({
-      current: 'defaultCurrent' in paginationObj ? paginationObj.defaultCurrent : 1,
-      pageSize:
-        'defaultPageSize' in paginationObj ? paginationObj.defaultPageSize : DEFAULT_PAGE_SIZE,
+      current: paginationObj.defaultCurrent ?? 1,
+      pageSize: paginationObj.defaultPageSize ?? DEFAULT_PAGE_SIZE,
     }),
   );
 
