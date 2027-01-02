@@ -186,6 +186,16 @@ describe('Table.sorter', () => {
     expect(getNameColumn()?.getAttribute('aria-label')).toBe('Name');
   });
 
+  it('keeps the accessible name supplied by onHeaderCell when sorting', () => {
+    const { getByRole } = render(
+      createTable({}, { title: 'Qty', onHeaderCell: () => ({ 'aria-label': 'Quantity' }) }),
+    );
+
+    const header = getByRole('columnheader', { name: 'Quantity' });
+    fireEvent.click(header);
+    expect(getByRole('columnheader', { name: 'Quantity' })).toHaveAttribute('aria-sort', 'ascending');
+  });
+
   it('sort records', () => {
     const { container } = render(createTable());
     const getNameColumn = () => container.querySelector('th');
