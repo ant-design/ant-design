@@ -1,5 +1,5 @@
 import React from 'react';
-import { Checkbox, Typography } from 'antd';
+import { Checkbox, Flex, Typography } from 'antd';
 
 const label = (
   <Typography.Text ellipsis>
@@ -11,6 +11,10 @@ const App: React.FC = () => (
   <div style={{ width: 280, border: '1px solid #eee', padding: 16 }}>
     <Checkbox>{label}</Checkbox>
     <Checkbox.Group options={[{ label, value: 'a' }]} />
+    <Flex>
+      <Checkbox>{label}</Checkbox>
+      <span style={{ flex: 'none' }}>Detail</span>
+    </Flex>
   </div>
 );
 

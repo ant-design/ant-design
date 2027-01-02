@@ -29,6 +29,7 @@ interface CheckboxToken extends FullToken<'Checkbox'> {
 export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
   const { checkboxCls, checkboxSize, lineWidth } = token;
   const wrapperCls = `${checkboxCls}-wrapper`;
+  const ellipsisCls = `${token.antCls}-typography-ellipsis-single-line`;
   const hoverMediaQuery = '@media (hover: hover) and (pointer: fine)';
 
   return [
@@ -40,7 +41,6 @@ export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
 
         display: 'inline-flex',
         flexWrap: 'wrap',
-        maxWidth: '100%',
         columnGap: token.marginXS,
 
         // Group > Grid
@@ -55,7 +55,6 @@ export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
 
         display: 'inline-flex',
         alignItems: 'baseline',
-        maxWidth: '100%',
         cursor: 'pointer',
 
         // Fix checkbox & radio in flex align #30260
@@ -69,12 +68,6 @@ export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
         // Checkbox near checkbox
         [`& + ${wrapperCls}`]: {
           marginInlineStart: 0,
-        },
-
-        // Allow the label to shrink so that its content can be truncated
-        // https://github.com/ant-design/ant-design/issues/47296
-        [`${checkboxCls}-label`]: {
-          minWidth: 0,
         },
       },
 
@@ -145,6 +138,22 @@ export const genCheckboxStyle: GenerateStyle<CheckboxToken> = (token) => {
           paddingInlineStart: token.paddingXS,
           paddingInlineEnd: token.paddingXS,
         },
+      },
+    },
+
+    // ==================== Ellipsis ===================
+    // Only shrink for ellipsis content, other labels would overlap their siblings
+    // https://github.com/ant-design/ant-design/issues/47296
+    {
+      [`${checkboxCls}-group, ${wrapperCls}`]: {
+        [`&:has(${ellipsisCls})`]: {
+          minWidth: 0,
+          maxWidth: '100%',
+        },
+      },
+
+      [`${wrapperCls} ${checkboxCls}-label:has(${ellipsisCls})`]: {
+        minWidth: 0,
       },
     },
 

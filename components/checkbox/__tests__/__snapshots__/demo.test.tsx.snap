@@ -348,6 +348,36 @@ exports[`renders components/checkbox/demo/debug-label-ellipsis.tsx correctly 1`]
       </span>
     </label>
   </div>
+  <div
+    class="ant-flex css-var-test-id"
+  >
+    <label
+      class="ant-checkbox-wrapper css-var-test-id ant-checkbox-css-var"
+    >
+      <span
+        class="ant-checkbox ant-wave-target"
+      >
+        <input
+          class="ant-checkbox-input"
+          type="checkbox"
+        />
+      </span>
+      <span
+        class="ant-checkbox-label"
+      >
+        <span
+          class="ant-typography ant-typography-ellipsis ant-typography-ellipsis-single-line css-var-test-id"
+        >
+          Ant Design, a design language for background applications, is refined by Ant UED Team
+        </span>
+      </span>
+    </label>
+    <span
+      style="flex:none"
+    >
+      Detail
+    </span>
+  </div>
 </div>
 `;
 
