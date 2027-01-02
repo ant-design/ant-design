@@ -201,7 +201,56 @@ Please set property `url` of each item in `fileList` to control the content of t
 
 See <https://github.com/react-component/upload#customrequest>.
 
-`customRequest` runs once per file. To send a whole selection in one request, set `beforeUpload={() => false}` and send the files together in `onSelectFiles`.
+`customRequest` runs once per file.
+
+### How can I upload a selection in one request? {#faq-batch-upload}
+
+Set `beforeUpload={() => false}` to stop automatic uploads and send the selected files together in `onSelectFiles`. This callback only reports the selection. Upload does not track per-file progress or update file statuses when the returned promise settles.
+
+This example controls `fileList` and assumes the server returns one result for the whole batch. It updates files by `uid` so requests can finish in any order without affecting other batches.
+
+```tsx
+import React, { useState } from 'react';
+import { Button, Upload } from 'antd';
+import type { UploadFile, UploadProps } from 'antd';
+
+export default function BatchUpload() {
+  const [fileList, setFileList] = useState<UploadFile[]>([]);
+
+  const sendBatch: UploadProps['onSelectFiles'] = async (files) => {
+    const body = new FormData();
+    const ids = new Set(files.map((file) => file.uid));
+    const batch = files.map(({ uid, name }) => ({ uid, name, status: 'uploading' as const }));
+    setFileList((current) => [...current, ...batch]);
+    files.forEach((file) => body.append('files', file));
+
+    const finish = (status: 'done' | 'error') => {
+      setFileList((current) =>
+        current.map((file) => (ids.has(file.uid) ? { ...file, status } : file)),
+      );
+    };
+
+    try {
+      const response = await fetch('/upload', { method: 'POST', body });
+      finish(response.ok ? 'done' : 'error');
+    } catch {
+      finish('error');
+    }
+  };
+
+  return (
+    <Upload
+      multiple
+      fileList={fileList}
+      beforeUpload={() => false}
+      onSelectFiles={sendBatch}
+      onRemove={({ uid }) => setFileList((current) => current.filter((file) => file.uid !== uid))}
+    >
+      <Button>Select files</Button>
+    </Upload>
+  );
+}
+```
 
 ### Why will the `fileList` that's in control not trigger `onChange` `status` update when the file is not in the list? {#faq-filelist-controlled-status}
 

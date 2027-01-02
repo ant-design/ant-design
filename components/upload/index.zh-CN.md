@@ -201,7 +201,56 @@ demo:
 
 请参考 <https://github.com/react-component/upload#customrequest>。
 
-`customRequest` 会为每个文件分别发起请求。如需在一次请求中上传本次选择的所有文件，可设置 `beforeUpload={() => false}`，在 `onSelectFiles` 中统一提交。
+`customRequest` 为每个文件分别执行一次。
+
+### 如何将一次选择的文件合并为一个请求？ {#faq-batch-upload}
+
+设置 `beforeUpload={() => false}` 阻止自动上传，再通过 `onSelectFiles` 提交本次选择的文件。这个回调只通知你选中了哪些文件。即使它返回的 Promise 已完成，Upload 也不会自动更新各文件的进度或状态。
+
+下面的示例用受控的 `fileList` 管理状态，假设服务端对整批文件返回同一个结果。按 `uid` 更新本批文件，这样即使多次请求的完成顺序不同，也不会影响其他批次。
+
+```tsx
+import React, { useState } from 'react';
+import { Button, Upload } from 'antd';
+import type { UploadFile, UploadProps } from 'antd';
+
+export default function BatchUpload() {
+  const [fileList, setFileList] = useState<UploadFile[]>([]);
+
+  const sendBatch: UploadProps['onSelectFiles'] = async (files) => {
+    const body = new FormData();
+    const ids = new Set(files.map((file) => file.uid));
+    const batch = files.map(({ uid, name }) => ({ uid, name, status: 'uploading' as const }));
+    setFileList((current) => [...current, ...batch]);
+    files.forEach((file) => body.append('files', file));
+
+    const finish = (status: 'done' | 'error') => {
+      setFileList((current) =>
+        current.map((file) => (ids.has(file.uid) ? { ...file, status } : file)),
+      );
+    };
+
+    try {
+      const response = await fetch('/upload', { method: 'POST', body });
+      finish(response.ok ? 'done' : 'error');
+    } catch {
+      finish('error');
+    }
+  };
+
+  return (
+    <Upload
+      multiple
+      fileList={fileList}
+      beforeUpload={() => false}
+      onSelectFiles={sendBatch}
+      onRemove={({ uid }) => setFileList((current) => current.filter((file) => file.uid !== uid))}
+    >
+      <Button>选择文件</Button>
+    </Upload>
+  );
+}
+```
 
 ### 为何 `fileList` 受控时，上传不在列表中的文件不会触发 `onChange` 后续的 `status` 更新事件？ {#faq-filelist-controlled-status}
 
