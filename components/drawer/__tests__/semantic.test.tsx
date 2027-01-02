@@ -247,6 +247,30 @@ describe('Drawer.Semantic', () => {
     errorSpy.mockRestore();
   });
 
+  it('should apply deprecated classNames.content and styles.content to section', () => {
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { container } = render(
+      <Drawer
+        open
+        getContainer={false}
+        classNames={{ content: 'custom-content', section: 'custom-section' }}
+        styles={{
+          content: { color: 'rgb(255, 0, 0)', padding: '10px' },
+          section: { padding: '20px' },
+        }}
+      >
+        test
+      </Drawer>,
+    );
+
+    const section = container.querySelector('.ant-drawer-section');
+    expect(section).toHaveClass('custom-content', 'custom-section');
+    expect(section).toHaveStyle({ color: 'rgb(255, 0, 0)', padding: '20px' });
+
+    errorSpy.mockRestore();
+  });
+
   it('should follow section style priority', () => {
     const { container } = render(
       <ConfigProvider
