@@ -1,8 +1,11 @@
+import { commonLocale } from '@rc-component/picker/locale/common';
+
 import TimePickerLocale from '../../time-picker/locale/sq_AL';
 import type { PickerLocale } from '../generatePicker';
 
 const locale: PickerLocale = {
   lang: {
+    ...commonLocale,
     locale: 'sq',
     placeholder: 'Zgjidh datën',
     yearPlaceholder: 'Zgjidh vitin',
