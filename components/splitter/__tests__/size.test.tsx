@@ -1,4 +1,7 @@
-import { renderHook } from '../../../tests/utils';
+import { act, renderHook } from '../../../tests/utils';
+import type { ItemType } from '../hooks/useItems';
+import useResizable from '../hooks/useResizable';
+import useResize from '../hooks/useResize';
 import useSizes from '../hooks/useSizes';
 
 describe('useSizes', () => {
@@ -222,6 +225,48 @@ describe('useSizes', () => {
 
     expect(postPxSizes).toEqual([200, 800]);
   });
+
+  it.each<[string, string, number]>([
+    ['24%', '75%', 307.258064516129],
+    ['20%', '79%', 319.5],
+  ])(
+    'should preserve rendered sizes after collapsing a percentage panel (%s, %s)',
+    (second, third, expectedThird) => {
+      const items: ItemType[] = [
+        { defaultSize: '1%', collapsible: { end: true, showCollapsibleIcon: 'auto' } },
+        { defaultSize: second, max: 60, collapsible: { showCollapsibleIcon: 'auto' } },
+        { defaultSize: third, collapsible: { showCollapsibleIcon: 'auto' } },
+      ];
+      const { result } = renderHook(() => {
+        const [panelSizes, pxSizes, percentSizes, , , updateSizes] = useSizes(items, 400);
+        const resizableInfos = useResizable(items, pxSizes, false);
+        const [, , , collapse] = useResize(
+          items,
+          resizableInfos,
+          percentSizes,
+          400,
+          updateSizes,
+          false,
+        );
+        return { panelSizes, pxSizes, collapse };
+      });
+
+      expect(result.current.pxSizes[1]).toBeCloseTo(60);
+      expect(result.current.pxSizes[2]).toBeCloseTo(expectedThird);
+
+      let collapsedSizes: number[] = [];
+      act(() => {
+        collapsedSizes = result.current.collapse(0, 'start');
+      });
+
+      expect(collapsedSizes[0]).toBe(0);
+      expect(collapsedSizes[1]).toBeCloseTo(400 - expectedThird);
+      expect(collapsedSizes[2]).toBeCloseTo(expectedThird);
+      const expectedSizes = collapsedSizes.map((size) => expect.closeTo(size));
+      expect(result.current.pxSizes).toEqual(expectedSizes);
+      expect(result.current.panelSizes).toEqual(expectedSizes);
+    },
+  );
 
   it('should keep exact pixel sizes from a collapse when they fill the container', () => {
     const items = [{ size: 0, min: 200 }, { size: 500, max: 300 }, { size: 500 }];

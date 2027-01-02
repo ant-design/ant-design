@@ -56,8 +56,14 @@ export function autoPtgSizes(
   const restPtg = 1 - currentTotalPtg;
   const undefinedCount = undefinedIndexes.length;
 
-  // Percentage sizes can still violate pixel limits even when they sum to 1.
-  if (ptgSizes.length && !undefinedCount && (currentTotalPtg !== 1 || fitPercentSizes)) {
+  if (ptgSizes.length && !undefinedCount) {
+    // Keep the pixel sizes from a drag or collapse when they fill the container,
+    // even if conversion to percentages introduces rounding errors.
+    // Explicit percentage sizes still need to be fitted to pixel limits.
+    if (!fitPercentSizes && Math.abs(restPtg) <= Number.EPSILON * ptgSizes.length) {
+      return [...ptgSizes] as number[];
+    }
+
     // Handle the case when all sizes are 0
     if (currentTotalPtg === 0) {
       const avg = 1 / ptgSizes.length;
