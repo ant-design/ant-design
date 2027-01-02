@@ -44,6 +44,7 @@ Common props ref：[Common props](/docs/react/common-props)
 | --- | --- | --- | --- | --- | --- |
 | affix | Fixed mode of Anchor | boolean \| Omit<AffixProps, 'offsetTop' \| 'target' \| 'children'> | true | object: 5.19.0 | × |
 | bounds | Bounding distance of anchor area | number | 5 |  | × |
+| ~~children~~ | Nested Anchor.Link elements. Please use `items` instead | ReactNode | - |  | × |
 | classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |
 | getContainer | Scrolling container | () => HTMLElement | () => window |  | × |
 | getCurrentAnchor | Customize the anchor highlight | (activeLink: string) => string | - |  | × |
