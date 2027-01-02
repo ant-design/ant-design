@@ -61,6 +61,7 @@ const getVerticalStyle: GenerateStyle<MenuToken> = (token) => {
     padding,
     paddingXL,
     itemMarginInline,
+    itemMarginBlock,
     fontSizeLG,
     motionDurationSlow,
     paddingXS,
@@ -68,6 +69,11 @@ const getVerticalStyle: GenerateStyle<MenuToken> = (token) => {
     collapsedWidth,
     collapsedIconSize,
   } = token;
+
+  const inlineItemMarginBlock = token
+    .calc(itemMarginBlock as number)
+    .div(2)
+    .equal();
 
   const inlineItemStyle: CSSObject = {
     height: itemHeight,
@@ -119,8 +125,39 @@ const getVerticalStyle: GenerateStyle<MenuToken> = (token) => {
       [`${componentCls}-inline`]: {
         width: '100%',
 
+        // Avoid margin collapse jitter during submenu expand/collapse animation
+        // https://github.com/ant-design/ant-design/issues/46886
+        [`&:not(${componentCls}-hidden), ${componentCls}-sub${componentCls}-inline:not(${componentCls}-hidden)`]:
+          {
+            display: 'flex',
+            flexDirection: 'column',
+
+            '&::before, &::after': {
+              content: 'none',
+            },
+
+            '> *': {
+              flex: 'none',
+            },
+          },
+
+        [`${componentCls}-submenu-inline:not(${componentCls}-submenu-hidden), ${componentCls}-item-group-list`]:
+          {
+            display: 'flex',
+            flexDirection: 'column',
+
+            '> *': {
+              flex: 'none',
+            },
+          },
+
+        [`${componentCls}-item, ${componentCls}-submenu-title`]: {
+          marginBlock: inlineItemMarginBlock,
+        },
+
         // Motion enhance for first level
         [`&${componentCls}-root`]: {
+          paddingBlock: inlineItemMarginBlock,
           [`${componentCls}-item, ${componentCls}-submenu-title`]: {
             display: 'flex',
             alignItems: 'center',
