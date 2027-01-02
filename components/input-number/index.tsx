@@ -204,6 +204,7 @@ const InternalInputNumber = React.forwardRef<RcInputNumberRef, InternalInputNumb
       ...props,
       size: mergedSize,
       disabled: mergedDisabled,
+      variant,
       controls: mergedControls,
       allowClear: mergedAllowClear,
     };

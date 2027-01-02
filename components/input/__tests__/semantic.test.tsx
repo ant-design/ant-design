@@ -8,6 +8,7 @@ import {
   semanticRootStylePriority,
 } from '../../../tests/shared/semanticStylePriority';
 import ConfigProvider from '../../config-provider';
+import Form from '../../form';
 import Space from '../../space';
 
 const testClassNames = {
@@ -252,6 +253,95 @@ describe('Input.Semantic', () => {
       backgroundColor: 'rgb(0, 0, 255)',
     });
   });
+  describe('inherited variant and status', () => {
+    const semanticProps: Pick<InputProps, 'classNames' | 'styles'> = {
+      classNames: ({ props: { variant, status } }) => ({
+        root: `semantic-${variant}-${status}`,
+      }),
+      styles: ({ props: { variant, status } }) => ({
+        root: { '--semantic': `${variant}-${status}` } as React.CSSProperties,
+      }),
+    };
+
+    const expectEffectiveProps = (container: HTMLElement, variant: string, status?: string) => {
+      const root = container.querySelector<HTMLElement>('.ant-input')!;
+      expect(root).toHaveClass(`semantic-${variant}-${status}`, `ant-input-${variant}`);
+      expect(root.style.getPropertyValue('--semantic')).toBe(`${variant}-${status}`);
+      expect(root.className.includes('ant-input-status-')).toBe(!!status);
+      if (status) {
+        expect(root).toHaveClass(`ant-input-status-${status}`);
+      }
+    };
+
+    it('should pass the inherited variant and status to semantic functions', () => {
+      const { container, rerender } = render(
+        <ConfigProvider variant="filled">
+          <Form.Item validateStatus="error">
+            <Input {...semanticProps} />
+          </Form.Item>
+        </ConfigProvider>,
+      );
+      expectEffectiveProps(container, 'filled', 'error');
+
+      rerender(
+        <ConfigProvider variant="filled">
+          <Form.Item validateStatus="error">
+            <Input {...semanticProps} variant="borderless" status="warning" />
+          </Form.Item>
+        </ConfigProvider>,
+      );
+      expectEffectiveProps(container, 'borderless', 'warning');
+    });
+
+    it('should follow the variant precedence', () => {
+      const { container, rerender } = render(
+        <ConfigProvider variant="filled">
+          <Input {...semanticProps} />
+        </ConfigProvider>,
+      );
+      expectEffectiveProps(container, 'filled');
+
+      rerender(
+        <ConfigProvider variant="filled" input={{ variant: 'underlined' }}>
+          <Input {...semanticProps} />
+        </ConfigProvider>,
+      );
+      expectEffectiveProps(container, 'underlined');
+
+      rerender(
+        <ConfigProvider variant="filled" input={{ variant: 'underlined' }}>
+          <Form variant="borderless">
+            <Input {...semanticProps} />
+          </Form>
+        </ConfigProvider>,
+      );
+      expectEffectiveProps(container, 'borderless');
+
+      rerender(
+        <ConfigProvider variant="filled" input={{ variant: 'underlined' }}>
+          <Form variant="borderless">
+            <Input {...semanticProps} variant="outlined" />
+          </Form>
+        </ConfigProvider>,
+      );
+      expectEffectiveProps(container, 'outlined');
+    });
+
+    it('should resolve `bordered={false}` over the inherited variant', () => {
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      try {
+        const { container } = render(
+          <ConfigProvider variant="filled">
+            <Input {...semanticProps} bordered={false} />
+          </ConfigProvider>,
+        );
+        expectEffectiveProps(container, 'borderless');
+      } finally {
+        errorSpy.mockRestore();
+      }
+    });
+  });
+
   it('input should follow root style priority', () => {
     const { container } = render(
       <ConfigProvider
