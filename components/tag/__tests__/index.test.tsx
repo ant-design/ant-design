@@ -697,4 +697,26 @@ describe('Tag', () => {
     );
     expect(getByRole('button')).toHaveAttribute('aria-label', 'Remove This Filter');
   });
+
+  it('should keep the style of the icon together with styles.icon', () => {
+    const { container } = render(
+      <Tag
+        icon={<CheckCircleOutlined style={{ color: 'red' }} />}
+        styles={{ icon: { fontSize: 20 } }}
+      >
+        success
+      </Tag>,
+    );
+    const icon = container.querySelector<HTMLElement>('.anticon')!;
+    expect(icon.style.color).toBe('red');
+    expect(icon.style.fontSize).toBe('20px');
+  });
+
+  it('should not override the default style of a custom icon', () => {
+    const CustomIcon: React.FC<{ style?: React.CSSProperties }> = ({ style = { color: 'red' } }) => (
+      <span className="custom-icon" style={style} />
+    );
+    const { container } = render(<Tag icon={<CustomIcon />}>success</Tag>);
+    expect(container.querySelector<HTMLElement>('.custom-icon')!.style.color).toBe('red');
+  });
 });
