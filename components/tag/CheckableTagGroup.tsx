@@ -8,6 +8,7 @@ import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticT
 import { isPlainObject } from '../_util/is';
 import { devUseWarning } from '../_util/warning';
 import { useComponentConfig } from '../config-provider/context';
+import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import CheckableTag from './CheckableTag';
 import useStyle from './style';
@@ -89,7 +90,7 @@ const CheckableTagGroup = React.forwardRef<
     classNames,
     styles,
 
-    disabled,
+    disabled: customDisabled,
     options,
     value,
     defaultValue,
@@ -125,6 +126,16 @@ const CheckableTagGroup = React.forwardRef<
   const rootCls = useCSSVarCls(prefixCls);
   const [hashId, cssVarCls] = useStyle(prefixCls, rootCls);
 
+  // ===================== Disabled =====================
+  const disabled = React.useContext(DisabledContext);
+  const mergedDisabled = customDisabled ?? disabled;
+
+  // =========== Merged Props for Semantic ==========
+  const mergedProps: CheckableTagGroupBaseProps<CheckableTagValue> = {
+    ...props,
+    disabled: mergedDisabled,
+  };
+
   // ====================== Styles ======================
   const contextStyleRoot = useSemanticRootStyle(contextStyle);
   const styleRoot = useSemanticRootStyle(style);
@@ -137,7 +148,7 @@ const CheckableTagGroup = React.forwardRef<
     [contextClassNames as CheckableTagGroupProps['classNames'], classNames],
     [contextStyles as CheckableTagGroupProps['styles'], contextStyleRoot, styles, styleRoot],
     {
-      props,
+      props: mergedProps,
     },
   );
 
@@ -200,7 +211,7 @@ const CheckableTagGroup = React.forwardRef<
         contextClassName,
         rootClassName,
         {
-          [`${groupPrefixCls}-disabled`]: disabled,
+          [`${groupPrefixCls}-disabled`]: mergedDisabled,
           [`${groupPrefixCls}-rtl`]: direction === 'rtl',
         },
         hashId,
@@ -219,7 +230,7 @@ const CheckableTagGroup = React.forwardRef<
           style={{ ...mergedStyles.item, ...option.style }}
           checked={multiple ? valueList.includes(option.value) : valueList[0] === option.value}
           onChange={(checked) => handleChange(checked, option)}
-          disabled={disabled}
+          disabled={mergedDisabled}
         >
           {option.label}
         </CheckableTag>
