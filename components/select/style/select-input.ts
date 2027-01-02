@@ -295,6 +295,11 @@ const genSelectInputStyle: GenerateStyle<SelectToken, CSSObject> = (token) => {
       // ============================================================
       {
         [`&-single:not(${componentCls}-customize)`]: {
+          // Keep the natural minimum width of Select in horizontal Space.Compact groups.
+          [`&:where(:not(${componentCls}-compact-item))`]: {
+            minWidth: 0,
+          },
+
           [`${componentCls}-input`]: {
             position: 'absolute',
             inset: 0,
