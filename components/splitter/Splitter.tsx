@@ -1,7 +1,6 @@
-/* eslint-disable react/no-array-index-key */
 import React, { useState } from 'react';
 import ResizeObserver from '@rc-component/resize-observer';
-import { useEvent } from '@rc-component/util';
+import { useEvent, useLayoutEffect } from '@rc-component/util';
 import { clsx } from 'clsx';
 
 import { useOrientation } from '../_util/hooks';
@@ -130,6 +129,8 @@ const InternalSplitter = (
     const nextSizes = onOffsetUpdate(index, offset);
 
     if (lazyEnd) {
+      // End the drag first since `onResizeEnd` may change panels
+      onOffsetEnd();
       onResizeEnd?.(nextSizes);
     } else {
       onResize?.(nextSizes);
@@ -143,6 +144,15 @@ const InternalSplitter = (
       onResizeEnd?.(itemPxSizes);
     }
   });
+
+  // Indexes and cached sizes of the drag are outdated once panels are added, removed or reordered
+  const panelsKey = items.map((item) => item.panelKey).join();
+
+  useLayoutEffect(() => {
+    if (isNumber(movingIndex)) {
+      onInternalResizeEnd();
+    }
+  }, [panelsKey]);
 
   const onInternalCollapse = useEvent((index: number, type: 'start' | 'end') => {
     const nextSizes = onCollapse(index, type);
@@ -252,6 +262,7 @@ const InternalSplitter = (
 
             splitBar = (
               <SplitBar
+                panelsKey={panelsKey}
                 lazy={lazy}
                 index={idx}
                 active={movingIndex === idx}
@@ -287,7 +298,7 @@ const InternalSplitter = (
           }
 
           return (
-            <React.Fragment key={`split-panel-${idx}`}>
+            <React.Fragment key={item.panelKey}>
               {panel}
               {splitBar}
             </React.Fragment>

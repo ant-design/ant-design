@@ -1,4 +1,5 @@
 import React from 'react';
+import { flushSync } from 'react-dom';
 import { spyElementPrototypes, warning } from '@rc-component/util';
 import { createEvent, fireEvent, render } from '@testing-library/react';
 
@@ -139,6 +140,35 @@ describe('Splitter lazy', () => {
 
     // mask should hide
     expect(container.querySelector('.ant-splitter-mask')).toBeFalsy();
+  });
+
+  it('should trigger onResizeEnd once when it removes a panel', async () => {
+    const onResizeEnd = jest.fn();
+    const App = () => {
+      const [items, setItems] = React.useState(['a', 'b', 'c']);
+      return (
+        <Splitter
+          lazy
+          onResizeEnd={(sizes) => {
+            onResizeEnd(sizes);
+            // eslint-disable-next-line react-dom/no-flush-sync
+            flushSync(() => setItems(['b', 'c']));
+          }}
+        >
+          {items.map((key) => (
+            <Splitter.Panel key={key} defaultSize={key === 'a' ? 20 : 40} />
+          ))}
+        </Splitter>
+      );
+    };
+    const { container } = render(<App />);
+    await resizeSplitter();
+
+    mockDrag(container.querySelector('.ant-splitter-bar-dragger')!, jest.fn(), 10, container);
+    expect(container.querySelectorAll('.ant-splitter-panel')).toHaveLength(2);
+    expect(container.querySelector('.ant-splitter-mask')).not.toBeInTheDocument();
+    expect(onResizeEnd).toHaveBeenCalledTimes(1);
+    expect(onResizeEnd).toHaveBeenCalledWith([30, 30, 40]);
   });
 
   it('should not move preview when adjacent panels have zero size', async () => {

@@ -97,6 +97,111 @@ describe('Splitter', () => {
     expect(container.querySelector('.ant-splitter-bar')).toBeTruthy();
   });
 
+  it.each<[string, (showMenu: boolean) => React.ReactNode]>([
+    [
+      'panels with key',
+      (showMenu) => [
+        showMenu && (
+          <Splitter.Panel key="menu">
+            <input aria-label="menu" />
+          </Splitter.Panel>
+        ),
+        <Splitter.Panel key="editor">
+          <input aria-label="editor" />
+        </Splitter.Panel>,
+      ],
+    ],
+    [
+      'panels without key in a fragment',
+      (showMenu) => (
+        <>
+          {showMenu && (
+            <Splitter.Panel>
+              <input aria-label="menu" />
+            </Splitter.Panel>
+          )}
+          <Splitter.Panel>
+            <input aria-label="editor" />
+          </Splitter.Panel>
+        </>
+      ),
+    ],
+  ])('should keep the content of a panel when another one is removed: %s', (_, getPanels) => {
+    const { getByLabelText, rerender } = render(<Splitter>{getPanels(true)}</Splitter>);
+    const editor = getByLabelText('editor');
+    fireEvent.change(editor, { target: { value: 'typed text' } });
+
+    rerender(<Splitter>{getPanels(false)}</Splitter>);
+    expect(getByLabelText('editor')).toBe(editor);
+
+    rerender(<Splitter>{getPanels(true)}</Splitter>);
+    expect(getByLabelText('editor')).toBe(editor);
+    expect(editor).toHaveValue('typed text');
+  });
+
+  it('should not mix up the key of a panel in a fragment and a top level one', () => {
+    render(
+      <Splitter>
+        <React.Fragment key="group">
+          <Splitter.Panel>First</Splitter.Panel>
+        </React.Fragment>
+        <Splitter.Panel key="group.0">Second</Splitter.Panel>
+      </Splitter>,
+    );
+
+    expect(errSpy).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['the dragged bar', 0],
+    ['another bar', 1],
+  ])('should end dragging when a panel next to %s is removed', async (_, barIndex) => {
+    const onError = jest.fn();
+    window.addEventListener('error', onError);
+
+    const onResize = jest.fn();
+    const onResizeEnd = jest.fn();
+    const items = ['a', 'b', 'c'].map((key) => <Splitter.Panel key={key}>{key}</Splitter.Panel>);
+    const props: SplitterProps = { onResize, onResizeEnd };
+    const { container, rerender } = render(<Splitter {...props}>{items}</Splitter>);
+    await resizeSplitter();
+
+    fireEvent.mouseDown(container.querySelectorAll('.ant-splitter-bar-dragger')[barIndex]);
+    fireEvent.mouseMove(window, { clientX: 10 });
+    expect(container.querySelector('.ant-splitter-mask')).toBeInTheDocument();
+    onResize.mockReset();
+
+    rerender(<Splitter {...props}>{items.slice(1)}</Splitter>);
+    expect(container.querySelector('.ant-splitter-mask')).not.toBeInTheDocument();
+    expect(onResizeEnd).toHaveBeenCalledTimes(1);
+
+    fireEvent.mouseMove(window, { clientX: 20 });
+    fireEvent.mouseUp(window);
+    expect(onResize).not.toHaveBeenCalled();
+    expect(onResizeEnd).toHaveBeenCalledTimes(1);
+    expect(onError).not.toHaveBeenCalled();
+
+    window.removeEventListener('error', onError);
+  });
+
+  it('should keep the focus of a collapse button when a panel is added', async () => {
+    const items = ['a', 'b', 'c'].map((key) => (
+      <Splitter.Panel key={key} collapsible>
+        {key}
+      </Splitter.Panel>
+    ));
+    const { container, rerender } = render(<Splitter>{items.slice(0, 2)}</Splitter>);
+    await resizeSplitter();
+
+    const button = container.querySelector<HTMLElement>('.ant-splitter-bar-collapse-bar-start')!;
+    button.focus();
+    expect(button).toHaveFocus();
+
+    rerender(<Splitter>{items}</Splitter>);
+    expect(container.querySelectorAll('.ant-splitter-panel')).toHaveLength(3);
+    expect(button).toHaveFocus();
+  });
+
   it('should correct render panel size', async () => {
     const { container } = render(<SplitterDemo items={[{ size: 20 }, { size: '45%' }, {}]} />);
 
@@ -207,6 +312,7 @@ describe('Splitter', () => {
 
       const { container } = render(
         <SplitBar
+          panelsKey=""
           index={0}
           active={false}
           prefixCls="ant-splitter"
