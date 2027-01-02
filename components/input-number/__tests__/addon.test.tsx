@@ -3,6 +3,7 @@ import React from 'react';
 import InputNumber from '..';
 import { render } from '../../../tests/utils';
 import Button from '../../button';
+import ConfigProvider from '../../config-provider';
 
 describe('addon', () => {
   it('disabled status when prefix is active', () => {
@@ -23,6 +24,25 @@ describe('addon', () => {
     );
     expect(container.querySelector('.ant-space-addon-disabled')).toBeTruthy();
     expect(container.querySelector('input')).toBeDisabled();
+  });
+
+  it('applies the inherited disabled state to addons', () => {
+    const { container } = render(
+      <ConfigProvider componentDisabled>
+        <InputNumber addonBefore="Before" addonAfter="After" />
+      </ConfigProvider>,
+    );
+    expect(container.querySelector('input')).toBeDisabled();
+    expect(container.querySelectorAll('.ant-space-addon-disabled')).toHaveLength(2);
+  });
+
+  it('applies the inherited variant to addons', () => {
+    const { container } = render(
+      <ConfigProvider variant="filled">
+        <InputNumber addonBefore="Before" addonAfter="After" />
+      </ConfigProvider>,
+    );
+    expect(container.querySelectorAll('.ant-space-addon-variant-filled')).toHaveLength(2);
   });
 
   it('passes size to addons', () => {
