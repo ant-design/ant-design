@@ -196,6 +196,33 @@ describe('Statistic', () => {
       expect(onFinish).toHaveBeenCalled();
       expect(onFinish).toHaveBeenCalledTimes(1);
     });
+
+    it.each([0, 1])('finishes at zero when a tick is %i ms past the deadline', (delay) => {
+      const deadline = Date.now() + 1000;
+      const onChange = jest.fn();
+      const onFinish = jest.fn();
+      render(
+        <Statistic.Timer
+          type="countdown"
+          value={deadline}
+          onChange={onChange}
+          onFinish={onFinish}
+        />,
+      );
+
+      const clock = jest.spyOn(Date, 'now').mockReturnValue(deadline + delay);
+      try {
+        act(() => {
+          jest.advanceTimersByTime(100);
+        });
+        expect(onChange).toHaveBeenCalledTimes(1);
+        expect(onChange).toHaveBeenCalledWith(0);
+        expect(onFinish).toHaveBeenCalledTimes(1);
+      } finally {
+        clock.mockRestore();
+      }
+    });
+
     it('should show warning when using countdown', () => {
       const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
       render(<Statistic.Countdown />);
