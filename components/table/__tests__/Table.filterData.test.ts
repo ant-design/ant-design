@@ -16,6 +16,31 @@ describe('Table.filterData', () => {
     expect(flattenKeys(filters)).toEqual([1, '1', false, 0, 1]);
   });
 
+  it('resolves filter options once per tree and refreshes them on the next call', () => {
+    const readValue = jest.fn(() => 1 as number | string);
+    const option = {
+      text: 'One',
+      get value() {
+        return readValue();
+      },
+    };
+    const onFilter = jest.fn(() => true);
+    const states = [{ key: 'id', column: { filters: [option], onFilter }, filteredKeys: ['1'] }];
+    const data = [
+      { id: 1, children: [{ id: 2 }] },
+      { id: 3, children: [{ id: 4 }] },
+    ];
+
+    getFilterData(data, states, 'children');
+    expect(readValue).toHaveBeenCalledTimes(1);
+    expect(onFilter).toHaveBeenCalledWith(1, data[0].children[0]);
+
+    readValue.mockReturnValue('1');
+    getFilterData(data, states, 'children');
+    expect(readValue).toHaveBeenCalledTimes(2);
+    expect(onFilter).toHaveBeenCalledWith('1', data[0].children[0]);
+  });
+
   it.each(['children', 'nodes'])(
     'should not repeatedly filter descendants with multiple filters and %s',
     (childrenColumnName) => {
