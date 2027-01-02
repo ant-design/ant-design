@@ -62,6 +62,53 @@ describe('Pagination', () => {
     expect(onChange).toHaveBeenCalledWith(1, 20, expect.objectContaining({ recommendPage: 1 }));
   });
 
+  it('keeps the page size numeric when the size changer uses labelInValue', () => {
+    const onChange = jest.fn();
+    const onShowSizeChange = jest.fn();
+    const onSelectChange = jest.fn();
+    const { container } = render(
+      <Pagination
+        defaultCurrent={4}
+        total={500}
+        showSizeChanger={{ labelInValue: true, onChange: onSelectChange }}
+        onChange={onChange}
+        onShowSizeChange={onShowSizeChange}
+      />,
+    );
+
+    fireEvent.mouseDown(container.querySelector('.ant-select')!);
+    fireEvent.click(container.querySelectorAll('.ant-select-item-option')[1]);
+
+    expect(onShowSizeChange).toHaveBeenCalledWith(4, 20);
+    expect(onChange).toHaveBeenCalledWith(4, 20, expect.objectContaining({ recommendPage: 2 }));
+    expect(onSelectChange).toHaveBeenCalledWith(
+      expect.objectContaining({ value: 20, label: expect.anything() }),
+      expect.objectContaining({ value: 20 }),
+    );
+    expect(container.querySelector('.ant-pagination-item-25')).toBeInTheDocument();
+  });
+
+  it('keeps the current page size when the size changer is cleared', () => {
+    const onChange = jest.fn();
+    const onShowSizeChange = jest.fn();
+    const onSelectChange = jest.fn();
+    const { container } = render(
+      <Pagination
+        total={500}
+        showSizeChanger={{ allowClear: true, onChange: onSelectChange }}
+        onChange={onChange}
+        onShowSizeChange={onShowSizeChange}
+      />,
+    );
+
+    fireEvent.click(container.querySelector('.ant-select-clear')!);
+
+    expect(onSelectChange).toHaveBeenCalledWith(undefined, undefined);
+    expect(onShowSizeChange).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(container.querySelector('.ant-pagination-item-50')).toBeInTheDocument();
+  });
+
   it('should support custom selectComponentClass', () => {
     const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
