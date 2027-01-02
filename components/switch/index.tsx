@@ -120,6 +120,7 @@ const InternalSwitch = React.forwardRef<HTMLButtonElement, SwitchProps>((props, 
 
   const mergedProps: SwitchProps = {
     ...props,
+    checked,
     size: mergedSize,
     disabled: mergedDisabled,
   };

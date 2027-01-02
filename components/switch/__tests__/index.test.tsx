@@ -51,11 +51,18 @@ describe('Switch', () => {
   it('should be controlled by value', () => {
     const mockChangeHandler = jest.fn();
 
-    const { getByRole } = render(<Switch value onChange={mockChangeHandler} />);
+    const { getByRole } = render(
+      <Switch
+        value
+        onChange={mockChangeHandler}
+        styles={({ props }) => ({ root: { opacity: props.checked ? 1 : 0.5 } })}
+      />,
+    );
 
     const switchNode = getByRole('switch');
     expect(switchNode).toBeTruthy();
     expect(getByRole('switch')).toBeChecked();
+    expect(switchNode).toHaveStyle({ opacity: 1 });
 
     fireEvent.click(switchNode);
 
@@ -67,17 +74,25 @@ describe('Switch', () => {
   it('should be uncontrolled by defaultValue', () => {
     const mockChangeHandler = jest.fn();
 
-    const { getByRole } = render(<Switch defaultValue onChange={mockChangeHandler} />);
+    const { getByRole } = render(
+      <Switch
+        defaultValue
+        onChange={mockChangeHandler}
+        classNames={({ props }) => ({ root: `checked-${props.checked}` })}
+      />,
+    );
 
     const switchNode = getByRole('switch');
     expect(switchNode).toBeTruthy();
     expect(getByRole('switch')).toBeChecked();
+    expect(switchNode).toHaveClass('checked-true');
 
     fireEvent.click(switchNode);
 
     expect(mockChangeHandler).toHaveBeenCalledWith(false, expect.anything());
     // uncontrolled component, so false after click
     expect(getByRole('switch')).not.toBeChecked();
+    expect(switchNode).toHaveClass('checked-false');
   });
 
   it('have static property for type detecting', () => {
