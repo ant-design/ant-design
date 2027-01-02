@@ -42,6 +42,32 @@ describe('Popconfirm', () => {
     jest.useRealTimers();
   });
 
+  it('keeps a numeric zero on either action and restores locale labels when omitted', () => {
+    const { container, rerender } = render(
+      <Popconfirm open title="Choose" okText={0} cancelText={1}>
+        <span>Choose</span>
+      </Popconfirm>,
+    );
+    const labels = () =>
+      Array.from(
+        container.querySelectorAll('.ant-popconfirm-buttons button'),
+        (button) => button.textContent,
+      );
+    expect(labels()).toEqual(['1', '0']);
+    rerender(
+      <Popconfirm open title="Choose" okText={1} cancelText={0}>
+        <span>Choose</span>
+      </Popconfirm>,
+    );
+    expect(labels()).toEqual(['0', '1']);
+    rerender(
+      <Popconfirm open title="Choose">
+        <span>Choose</span>
+      </Popconfirm>,
+    );
+    expect(labels()).toEqual(['Cancel', 'OK']);
+  });
+
   it('should popup Popconfirm dialog', () => {
     const onOpenChange = jest.fn();
 
