@@ -52,6 +52,7 @@ coverDark: https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*LVQ3R5JjjJEAAA
 | src | 图片地址 | string | - |  | × |
 | styles | 用于自定义组件内部各语义化结构的行内 style，支持对象或函数 | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |
 | width | 图像宽度 | string \| number | - |  | × |
+| ~~wrapperStyle~~ | 图像包裹容器的样式。已废弃，请使用 `styles.root` | CSSProperties | - |  | × |
 | onError | 加载错误回调 | (event: Event) => void | - |  | × |
 
 其他属性见 [&lt;img>](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#Attributes)

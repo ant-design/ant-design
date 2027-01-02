@@ -55,6 +55,7 @@ Properties that shared by all types.
 | styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |
 | success | Configs of successfully progress bar | { percent: number, strokeColor: string } | - | - | × |
 | ~~trailColor~~ | The color of unfilled part. Please use `railColor` instead | string | - | - | × |
+| ~~width~~ | The width of the circle and dashboard progress. Please use `size` instead | number | - | - | × |
 | type | To set the type, options: `line` `circle` `dashboard` | string | `line` | - | × |
 | size | Progress size | number \| \[number \| string, number] \| { width: number, height: number } \| "small" \| "medium" | "medium" | 5.3.0, Object: 5.18.0 | × |
 

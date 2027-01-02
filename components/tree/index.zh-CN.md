@@ -62,6 +62,7 @@ demo:
 | draggable | 设置节点可拖拽，可以通过 `icon: false` 关闭拖拽提示图标 | boolean \| ((node: DataNode) => boolean) \| { icon?: React.ReactNode \| false, nodeDraggable?: (node: DataNode) => boolean } | false | `config`: 4.17.0 | × |
 | expandedKeys | （受控）展开指定的树节点 | string\[] | \[] |  | × |
 | fieldNames | 自定义节点 title、key、children 的字段 | object | { title: `title`, key: `key`, children: `children` } | 4.17.0 | × |
+| ~~filterAntTreeNode~~ | 无实际效果，组件内部不会读取该属性。请使用 `filterTreeNode` | function(node) | - | - | × |
 | filterTreeNode | 按需筛选树节点（高亮），返回 true | function(node) | - |  | × |
 | height | `height` 为正数时，无论 `virtual` 如何设置，均限制树的纵向滚动区域的最大高度。省略 `height` 或将其设为 `0` 时，树的高度随内容增长。 | number | - |  | × |
 | icon | 在标题之前插入自定义图标。需要设置 `showIcon` 为 true | ReactNode \| (props) => ReactNode | - |  | × |
