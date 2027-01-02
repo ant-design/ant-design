@@ -299,6 +299,78 @@ describe('Watermark', () => {
     spy.mockRestore();
   });
 
+  it.each([
+    [100, 100, 45, 1],
+    [100, 100, undefined, 1],
+    [64, 120, 200, 1],
+    [139, 139, 45, 1.25],
+  ])(
+    'should not cut the corners of a %sx%s watermark rotated by %s at ratio %s',
+    async (width, height, rotate, ratio) => {
+      const devicePixelRatio = jest.replaceProperty(window, 'devicePixelRatio', ratio);
+      const drawImage = jest.spyOn(CanvasRenderingContext2D.prototype, 'drawImage');
+      render(<Watermark content="Ant Design" width={width} height={height} rotate={rotate} />);
+      await waitFakeTimer();
+
+      // Copy the rotated content from its canvas: `drawImage(canvas, x, y, width, height, ...)`
+      const copyCalls = drawImage.mock.calls.filter((args) => args.length === 9);
+      drawImage.mockRestore();
+      devicePixelRatio.restore();
+
+      expect(copyCalls.length).toBeGreaterThan(0);
+      copyCalls.forEach(([canvas, x, y, copyWidth, copyHeight]: any[]) => {
+        expect(x).toBeGreaterThanOrEqual(0);
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(x + copyWidth).toBeLessThanOrEqual(canvas.width);
+        expect(y + copyHeight).toBeLessThanOrEqual(canvas.height);
+      });
+    },
+  );
+
+  it('should copy the content as it is when not rotated', async () => {
+    const devicePixelRatio = jest.replaceProperty(window, 'devicePixelRatio', 2);
+    const drawImage = jest.spyOn(CanvasRenderingContext2D.prototype, 'drawImage');
+    render(<Watermark content="Ant Design" width={48} height={21} rotate={0} />);
+    await waitFakeTimer();
+
+    const { calls } = drawImage.mock;
+    drawImage.mockRestore();
+    devicePixelRatio.restore();
+
+    expect(calls.length).toBeGreaterThan(0);
+    calls.forEach(([canvas, ...source]: any[]) => {
+      expect([canvas.width, canvas.height]).toEqual([96, 42]);
+      expect(source.slice(0, 4)).toEqual([0, 0, 96, 42]);
+    });
+  });
+
+  it.each([
+    [48, 21, 90, 2],
+    [49, 21, 90, 1],
+  ])(
+    'should keep a %sx%s watermark rotated by %s at ratio %s on whole pixels',
+    async (width, height, rotate, ratio) => {
+      const devicePixelRatio = jest.replaceProperty(window, 'devicePixelRatio', ratio);
+      const translate = jest.spyOn(CanvasRenderingContext2D.prototype, 'translate');
+      const drawImage = jest.spyOn(CanvasRenderingContext2D.prototype, 'drawImage');
+      render(<Watermark content="Ant Design" width={width} height={height} rotate={rotate} />);
+      await waitFakeTimer();
+
+      const [centerX, centerY] = translate.mock.calls[0];
+      // Draw the content around the center: `drawImage(canvas, x, y)`
+      const [canvas, x, y] = drawImage.mock.calls.find(
+        (args: any[]) => args.length === 3,
+      )! as any[];
+      translate.mockRestore();
+      drawImage.mockRestore();
+      devicePixelRatio.restore();
+
+      expect([canvas.width, canvas.height]).toEqual([width * ratio, height * ratio]);
+      expect(Number.isInteger(centerX + x)).toBe(true);
+      expect(Number.isInteger(centerY + y)).toBe(true);
+    },
+  );
+
   it('should call onRemove when watermark is hard removed', async () => {
     const onRemove = jest.fn();
     const { container } = render(<Watermark content="Ant" onRemove={onRemove} />);
