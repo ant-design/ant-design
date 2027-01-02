@@ -63,12 +63,12 @@ Common props ref：[Common props](/docs/react/common-props)
 
 | Property | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
-| collapsible | Quick folding | `boolean \| { start?: boolean; end?: boolean; showCollapsibleIcon?: boolean \| 'auto' }` | `false` | showCollapsibleIcon: 5.27.0 |
+| collapsible | Quick folding | `boolean \| { start?: boolean; end?: boolean; showCollapsibleIcon?: boolean \| 'auto' }` | false | showCollapsibleIcon: 5.27.0 |
 | defaultSize | Initial panel size support number for px or 'percent%' usage | `number \| string` | - | - |
 | destroyOnHidden | Destroy panel content when collapsed (size is 0). Overrides Splitter's `destroyOnHidden` | `boolean` | - | 6.4.0 |
 | max | Maximum threshold support number for px or 'percent%' usage | `number \| string` | - | - |
 | min | Minimum threshold support number for px or 'percent%' usage | `number \| string` | - | - |
-| resizable | Whether to enable drag and drop | `boolean` | `true` | - |
+| resizable | Whether to enable drag and drop | `boolean` | true | - |
 | size | Controlled panel size support number for px or 'percent%' usage | `number \| string` | - | - |
 
 ## Semantic DOM
